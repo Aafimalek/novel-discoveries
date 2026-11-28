@@ -1,0 +1,4 @@
+'FranklForcingFiber.actual_alternating_cycle_saturates_four_triples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit=0
