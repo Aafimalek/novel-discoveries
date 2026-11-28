@@ -1,0 +1,8 @@
+'FranklForcingFiber.omittedStars_sdiff_isolate_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHole_of_relative_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHole_ne_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHole_ne_sourceWitnessTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHole_notMem_pairMaxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHole_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHole_noncanonical_containing' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
