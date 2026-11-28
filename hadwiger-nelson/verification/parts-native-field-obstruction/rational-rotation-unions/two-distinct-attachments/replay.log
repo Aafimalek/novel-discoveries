@@ -1,0 +1,76 @@
+{
+  "sites": 114,
+  "copy_sizes": [
+    46,
+    22,
+    46
+  ],
+  "norm_pairs": 6441,
+  "unit_edges": 252,
+  "within_copy_edges": [
+    100,
+    48,
+    100
+  ],
+  "cross_edges": [
+    [
+      13,
+      56
+    ],
+    [
+      31,
+      63
+    ],
+    [
+      56,
+      100
+    ],
+    [
+      63,
+      82
+    ]
+  ],
+  "four_color_sizes": [
+    27,
+    25,
+    33,
+    29
+  ],
+  "marked_sites": 10,
+  "marked_edges": 13,
+  "marked_induced_pentagons": [
+    [
+      13,
+      22,
+      31,
+      63,
+      56
+    ],
+    [
+      13,
+      23,
+      31,
+      63,
+      56
+    ],
+    [
+      56,
+      63,
+      82,
+      90,
+      100
+    ],
+    [
+      56,
+      63,
+      82,
+      91,
+      100
+    ]
+  ],
+  "spindle_normalized_three_color_assignments_excluded": 729,
+  "relative_direction_constant": "1051/21660",
+  "its_v5": -1,
+  "exact_graph_sha256": "8be00784e3b4e51a8f4c8953ac2a782ddaf13187308259b7cc174ef450510b1b"
+}
+1.099 s
