@@ -1,0 +1,9 @@
+{
+  "end": 9439,
+  "learned": 614,
+  "leaf_count": 9,
+  "theorem": "exactArchiveThrough9439",
+  "archive_aggregate": "C14ExactThrough9439",
+  "receipt": "ca24d1eaf318707a8325f793fe6c9ca6babc15975cb9e95fe69d1036062120f8",
+  "closure": "c338773eb47e446a3c1f1fae78a578bce1f16d392218c881fa3a81068ee658b5:0e2a045cd091fd045ed588b9c7cb9b3d40ed664479f4fb90397fb88000aa845f:8af1d28768e6a13a2315b59b2312c2b09e60a53fc42308ab91405efacec20cd2"
+}
