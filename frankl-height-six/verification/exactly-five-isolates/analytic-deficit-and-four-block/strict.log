@@ -1,0 +1,7 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FranklAllocationCaps.fourBlock_triple_no_slack' depends on axioms: [propext, Quot.sound]
+'FranklAllocationCaps.sole_fourBlock_no_slack' depends on axioms: [propext, Quot.sound]
+'FranklAllocationCaps.allocation_table' does not depend on any axioms
+'FranklAllocationCaps.total_excess_cap' depends on axioms: [propext, Quot.sound]
+'FranklAllocationCaps.merged_anchor_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
