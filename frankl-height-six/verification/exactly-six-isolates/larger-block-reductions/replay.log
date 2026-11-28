@@ -1,0 +1,5 @@
+k=4 checked=1 survivors=0 fc-boundary=1
+k=5 checked=6 survivors=0 fc-boundary=1 round1=5
+k=6 checked=82 survivors=0 fc-boundary=1 round1=81
+k=7 checked=2794 survivors=0 fc-boundary=1 round0=2282 round1=511
+k=8 checked=201462 survivors=0 fc-boundary=1 round0=199319 round1=2142
