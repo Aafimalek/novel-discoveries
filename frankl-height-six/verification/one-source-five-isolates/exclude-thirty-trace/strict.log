@@ -1,0 +1,4 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FranklJoinDeletion.erase_preserves_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklJoinDeletion.exists_irred_subset_with_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
