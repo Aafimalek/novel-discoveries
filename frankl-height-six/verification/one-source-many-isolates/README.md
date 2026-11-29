@@ -5,7 +5,7 @@ ground-minimal counterexample of height at most six, with one forcing
 source and $q$ isolated points, let $m$ count the missing
 source-containing isolate traces of cardinality at least three. Then:
 
-- If $q=7$, then $m\ge5$.
+- If $q=7$, then $m\ge8$ by the [seven-omission exclusion](seven-isolates-omissions/seven-omissions.md) below.
 - If $q=8$, then $m\ge5$.
 - If $q\ge9$, then $m\ge(q-8)\binom q2$.
 
@@ -147,8 +147,8 @@ $\binom q2$, giving the stated numerical lower bound.
 
 ## Replay and scope
 
-Run `python3 replay.py`. It checks the small chain, graph and
-arithmetic constants, not the general structural argument or any Lean
-proof. Next in the seven-isolate one-source case: cover five or more
-high holes, where even a two-trace can lack a present three-trace
-superset. The other numbers of forcing sources are not covered here.
+Run `python3 replay.py` for the original small chain, graph and arithmetic
+checks. The [seven-omission exclusion](seven-isolates-omissions/seven-omissions.md)
+has its own exact replay and supporting Lean lemmas on comparable
+avoiding slices. Eight omissions is the first unexcluded seven-isolate
+budget. The other numbers of forcing sources are not covered here.
