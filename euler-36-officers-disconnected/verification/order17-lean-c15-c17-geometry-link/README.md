@@ -99,8 +99,33 @@ The five new support lemmas and conditional final-four composition also
 passed strict builds. Their reports are in `support-geometry-audit.log` and
 `archive-closure-audit.log`. The latter checks the exact thirteen-case
 complement without any axioms. For C17, use `--fast-support --max-rows 768`.
-The clean Linux build checked the first 11 of its 16 geometry bands, and
-the independent arithmetic replay checked all 11,501 signed rows.
-`c17-geometry-prefix.log` and `c17-geometry-prefix.sha256` record the
-checkpoint. The final geometry link requires the complete C17 core
-refutation.
+A fresh clean Linux build from the pinned packet (`--stage-dependencies`)
+checked all 28 units: the C14 dependency modules, the transport and support modules, all
+16 geometry bands, `C17GeometryCore`, and `C17Linked` (`c17-geometry-build.log`,
+`c17-linked.log`, `c17-geometry-receipts.sha256`). The independent
+arithmetic replay checked all 11,501 signed rows. The earlier 11-band prefix
+is kept in `c17-geometry-prefix.log`.
+
+## C17 closed
+
+`C17Linked.exactRawCore : coreFormula = Euler.Batch.C17.core.cnf` (by `rfl`,
+no axioms), `C17Linked.noNumberedArchiveModel` for
+`[111,1022,2203,3330]`, and `C17Linked.allUsed_geometry_except_c17` are
+kernel-checked. They are linked to **both** complete C17 refutations: the join
+module `LinkC17KernelTerminal` (stage with `--terminal-module
+LinkC17KernelTerminal`) and the serial `C17KernelTerminal`. The two exclusion
+theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+`AuditC17Geometry.lean` restates the exact types and re-imports each route
+(`c17-import-audit.log`).
+
+Memory note: `C17Linked` aborted at load under `-M2450` (peak 2.98 GB). The
+final environment must contain the 2 GB kernel chain together with the
+geometry's Mathlib imports. Splitting the three-line final unit cannot shrink
+that, so only this unit and the audit ran alone with `-M4500` (peaks 4.47
+and 3.22 GB). All 27 other units stayed under `-M2450`.
+
+```sh
+python3 stage-geometry.py 17 "$IN/c17.cnf" "$IN/c17.core.cnf" "$OUT"   --fast-support --max-rows 768 --stage-dependencies   --terminal-module LinkC17KernelTerminal   # omit for the serial terminal
+# build build-order.txt with -j1 -M2450; C17Linked.lean with -M4500
+LEAN_PATH="$OUT:$JOIN:$SERIAL:$MATHLIB" lean -j1 -M4500 -DwarningAsError=true AuditC17Geometry.lean
+```

@@ -1,0 +1,25 @@
+2026-11-29T17:14:31Z
+32901cd1f72033fd9f41182e4a0f2b2c7f294b892c1227fc9df78a91e076537f  /var/tmp/codex-euler-lean-v436/c17-negative/C17KernelBand023.olean
+1a2e647cf3d7e1bec5de28d7561cd213124348162e465ff799484f8b7b35f89c  join-after-23/LocalC17KernelBand024.olean
+56d78f231c5a5eb60c6c2f88b0b109e6b79b8d5b7481e74a978167b372099809  join-after-23/LocalC17KernelBand025.olean
+447df6e8925dd4b72e43ebaf20c35eb43d99dd2210dac2af898209b79b85c2f1  join-after-23/LocalC17KernelBand026.olean
+983b23f2c67b357668690fc0819721bbc3f3197c1299e43130fdbaf35d52b9d7  join-after-23/LocalC17KernelBand027.olean
+93941df346cc6158f162c7815bf9b3b20bd878271b3f5d871dad37e971c788d8  join-after-23/LocalC17KernelBand028.olean
+9313ad2d3b6128dbfc22722896d11bd6e4cf9e4b04f6d98164b6ebf9076bd411  join-after-23/LocalC17KernelBand029.olean
+6528a7ac4e414a10c5e2b44a8bbf85ebfa6f3e28de1775c45ea341b470757d23  join-after-23/LocalC17KernelBand030.olean
+052d1164f6e701d9b31e53348fbba1a87629edf92e016e0fc13f3f506bdd1696  join-after-23/LocalC17KernelBand031.olean
+450955b875ee5c0bc64cc14eb21faa762e49541b10b1c8dd0b7254f47f16902b  join-after-23/LocalC17KernelBand032.olean
+42e6043e452634b0da902864bb530b6d9847b5371da87f6ab4c38c2ec2534bc6  join-after-23/LocalC17KernelTerminal.olean
+elapsed_s=2.18 peak_rss_kib=2062788 exit=0
+elapsed_s=2.06 peak_rss_kib=2106404 exit=0
+elapsed_s=2.03 peak_rss_kib=2153056 exit=0
+elapsed_s=1.67 peak_rss_kib=2199152 exit=0
+elapsed_s=2.13 peak_rss_kib=2238736 exit=0
+elapsed_s=1.81 peak_rss_kib=2284028 exit=0
+elapsed_s=1.73 peak_rss_kib=2321620 exit=0
+elapsed_s=2.05 peak_rss_kib=2363440 exit=0
+elapsed_s=2.45 peak_rss_kib=2407340 exit=0
+'Euler.Batch.C17.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.72 peak_rss_kib=2425284 exit=0
+build-profile exit=0
+2026-11-29T17:14:59Z

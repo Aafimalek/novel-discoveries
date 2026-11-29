@@ -1,0 +1,19 @@
+2026-11-29T17:34:19Z
+Mem:            7817         596        6887           4         485        7220
+== route A: join (LinkC17KernelTerminal)
+b9551683e75ca8cce59f6363805f95811ad799f0f96fa56e0dcdcdf426e748c6  C17Linked.lean
+'LatinGap.PairEncoding.C17Linked.exactRawCore' does not depend on any axioms
+'LatinGap.PairEncoding.C17Linked.noNumberedArchiveModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C17Linked.allUsed_geometry_except_c17' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17Linked[join] elapsed_s=32.66 peak_rss_kib=4469948 exit=0
+63cdf3cd3b81e5d16e0c42299172a50e42be65b8a237fb0fc84cb45dbc1fe083  C17Linked.olean
+== route B: serial (C17KernelTerminal)
+66be35f1759cfc25de444c360afaa1d0aaef7957607ea0e23c4587aa0ca0d00a  C17Linked.lean
+import C17GeometryCore
+import C17KernelTerminal
+'LatinGap.PairEncoding.C17Linked.exactRawCore' does not depend on any axioms
+'LatinGap.PairEncoding.C17Linked.noNumberedArchiveModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C17Linked.allUsed_geometry_except_c17' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17Linked[serial] elapsed_s=20.84 peak_rss_kib=4384296 exit=0
+fb0323ec07c0e9130765226a12c7a85e3aa77e177b9829e07cf1154163c5ad4e  C17Linked.olean
+2026-11-29T17:35:12Z

@@ -1,0 +1,69 @@
+== C17KernelBand001-1795970023847627015.log
+'Euler.Batch.C17.through15130' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand002-1795970205903274236.log
+'Euler.Batch.C17.through16112' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand003-1795970380270973668.log
+'Euler.Batch.C17.through17108' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand004-1795970534043432093.log
+'Euler.Batch.C17.through18021' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand005-1795970677208004586.log
+'Euler.Batch.C17.through19711' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand006-1795970818110008113.log
+'Euler.Batch.C17.through20926' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand007-1795970928595373123.log
+'Euler.Batch.C17.through21962' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand008-1795971031997242155.log
+'Euler.Batch.C17.through23013' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand009-1795971123970602241.log
+'Euler.Batch.C17.through24083' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand010-1795971230802114661.log
+'Euler.Batch.C17.through25206' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand011-1795971339331912457.log
+'Euler.Batch.C17.through26350' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand012-1795971422448858703.log
+'Euler.Batch.C17.through27331' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand013-1795971520053111597.log
+'Euler.Batch.C17.through28827' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand014-1795971606167015297.log
+'Euler.Batch.C17.through30144' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand015-1795971702362768907.log
+'Euler.Batch.C17.through31231' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand016-1795971791434224651.log
+'Euler.Batch.C17.through32349' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand017-1795971873480312608.log
+'Euler.Batch.C17.through33523' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand018-1795971936660668555.log
+'Euler.Batch.C17.through34563' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand019-1795972004240856259.log
+'Euler.Batch.C17.through35651' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand020-1795972072901149099.log
+'Euler.Batch.C17.through36708' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand021-1795972140435323579.log
+'Euler.Batch.C17.through37746' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand022-1795972219724709972.log
+'Euler.Batch.C17.through38746' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand023-1795972295531017171.log
+'Euler.Batch.C17.through39912' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand024-1795972355384557602.log
+'Euler.Batch.C17.through40841' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand025-1795972400652485723.log
+'Euler.Batch.C17.through41858' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand026-1795972456903033025.log
+'Euler.Batch.C17.through42817' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand027-1795972512813638528.log
+'Euler.Batch.C17.through43716' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand028-1795972564994740042.log
+'Euler.Batch.C17.through44637' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand029-1795972669992130123.log
+'Euler.Batch.C17.through45666' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand030-1795972750328435659.log
+'Euler.Batch.C17.through46651' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand031-1795972835399106796.log
+'Euler.Batch.C17.through47674' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelBand032-1795972916262042145.log
+'Euler.Batch.C17.through50359' depends on axioms: [propext, Classical.choice, Quot.sound]
+== C17KernelTerminal-1795972978947883612.log
+'Euler.Batch.C17.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08  core.cnf
+a2b318c635674a34b36118dd9f3e19d8910b66435e3359de4ea2d9ac7318dd74  manifest.json
+10d2a157d727762895ee3c9cae80f37fe8a9ce6f241f750204beba4e88d5da0b  C17KernelTerminal.olean
