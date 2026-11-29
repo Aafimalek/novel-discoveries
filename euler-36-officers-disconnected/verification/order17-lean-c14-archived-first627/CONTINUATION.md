@@ -174,6 +174,18 @@ for name in RupThroughDriver C15First128 C16First128 C17First128; do
 done
 ```
 
+A second C15 band also compiled in a separate process. The final theorem
+`Euler.Batch.C15.through256` checks through raw ID 12744 and uses only
+`propext`. To stage the next C16 band, run:
+
+```sh
+python3 stage-other-prefixes.py /tmp/c14-c17 /tmp/c15-c17-rup /tmp/c16-next --next-case 16
+```
+
+Use the same strict Lean command, with the previous prefix objects, the
+new staging directory and pinned Mathlib on `LEAN_PATH`. Compile
+`RupContinueDriver` and then `C16Next128`.
+
 The geometry staging command recreated 8,825 exact ordered row witnesses
 in the 60,248-clause C14 numbered formula and independently reevaluated
 the signed row arithmetic. It generates C14 sources for the already

@@ -21,7 +21,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def lrat_prefix(path, expected):
+def lrat_prefix(path, expected, count):
     digest = hashlib.sha256()
     prefix = bytearray()
     additions = 0
@@ -34,7 +34,7 @@ def lrat_prefix(path, expected):
                 fields = row.split()
                 if fields[1] != b"d":
                     additions += 1
-                    if additions == 128:
+                    if additions == count:
                         endpoint = int(fields[0])
     if digest.hexdigest() != expected or endpoint is None:
         raise SystemExit(f"unexpected pure RUP trace {path}")
@@ -46,6 +46,7 @@ def main():
     parser.add_argument("cases", type=Path)
     parser.add_argument("rup", type=Path)
     parser.add_argument("output", type=Path, help="directory that does not yet exist")
+    parser.add_argument("--next-case", type=int, choices=PINS, help="also stage additions 129–256")
     args = parser.parse_args()
     out = args.output
     out.mkdir()
@@ -54,7 +55,8 @@ def main():
         core = (args.cases / f"c{case}.core.cnf").read_bytes()
         if sha(core) != core_pin:
             raise SystemExit(f"unexpected C{case} core")
-        endpoint, prefix = lrat_prefix(args.rup / f"c{case}.lrat", trace_pin)
+        trace = args.rup / f"c{case}.lrat"
+        endpoint, prefix = lrat_prefix(trace, trace_pin, 128)
         (out / f"c{case}.cnf").write_bytes(core)
         (out / f"c{case}.128.lrat").write_bytes(prefix)
         source = f"""import RupThroughDriver
@@ -70,6 +72,24 @@ end Euler.Batch.C{case}
         (out / f"C{case}First128.lean").write_text(source, encoding="utf-8", newline="\n")
         print(f"C{case} core {core_pin}, complete LRAT {trace_pin}")
         print(f"C{case} first 128 additions through {endpoint}, prefix SHA-256 {sha(prefix)}")
+        if case == args.next_case:
+            end, second = lrat_prefix(trace, trace_pin, 256)
+            shutil.copyfile(Path(__file__).with_name("RupContinueDriver.lean"), out / "RupContinueDriver.lean")
+            (out / f"c{case}.256.lrat").write_bytes(second)
+            source = f"""import RupContinueDriver
+import C{case}First128
+
+namespace Euler.Batch.C{case}
+
+rup_continue through256 Euler.Batch.C{case}.first128 {endpoint} {endpoint} {end}
+  (include_str "c{case}.cnf") (include_str "c{case}.256.lrat")
+
+#print axioms Euler.Batch.C{case}.through256
+
+end Euler.Batch.C{case}
+"""
+            (out / f"C{case}Next128.lean").write_text(source, encoding="utf-8", newline="\n")
+            print(f"C{case} next 128 additions through {end}, prefix SHA-256 {sha(second)}")
 
 
 if __name__ == "__main__":
