@@ -1,0 +1,2 @@
+'Euler.C14.Production.bandThrough9452' depends on axioms: [propext]
+'Euler.C14.Production.exactArchiveThrough9452' depends on axioms: [propext, Classical.choice, Quot.sound]
