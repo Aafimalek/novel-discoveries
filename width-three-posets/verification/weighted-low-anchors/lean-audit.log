@@ -10,4 +10,7 @@ Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6
 'WidthThree.WeightedLowAnchors.weighted_anchor_clipping' depends on axioms: [propext, Quot.sound]
 'WidthThree.WeightedLowAnchors.weighted_capped_sum' depends on axioms: [propext, Quot.sound]
 'WidthThree.WeightedLowAnchors.weighted_anchor_prefix_counts' depends on axioms: [propext, Quot.sound]
-Clean build exit 0; all seven weighted-anchor axiom audits passed.
+'WidthThree.WeightedLowAnchors.fiberCount_le' depends on axioms: [propext, Quot.sound]
+'WidthThree.WeightedLowAnchors.weighted_gap_impossible' depends on axioms: [propext, Quot.sound]
+'WidthThree.WeightedLowAnchors.weighted_fiber_gap_impossible' depends on axioms: [propext, Quot.sound]
+Clean build exit 0. All 10 weighted-anchor axiom audits passed.

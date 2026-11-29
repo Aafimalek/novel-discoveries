@@ -70,19 +70,19 @@ strict thresholds 2/3 and 1/3, so that proposed gap cannot occur.
 ## Lean statements and replay
 
 `weighted_deficit_optimum` proves
-((p+q)\alpha\beta \le (\alpha+\beta)\max(p\alpha,q\beta))
+\((p+q)\alpha\beta \le (\alpha+\beta)\max(p\alpha,q\beta)\)
 for all natural deficits and weights. `weighted_deficit_attained`
-checks equality at ((p,q)=(\beta,\alpha)).
+checks equality at \((p,q)=(\beta,\alpha)\).
 
-`weighted_anchor_clipping` takes (0<U), (\alpha,\beta\le U), and
-either (U-\alpha\le r, U\le s) or (U\le r, U-\beta\le s)
-for the two low ranks (r,s). For head ranks (x,y) and head weights
-(p,q), its head hypothesis is the denominator-cleared budget
+`weighted_anchor_clipping` takes \(0<U\), \(\alpha,\beta\le U\), and
+either \(U-\alpha\le r, U\le s\) or \(U\le r, U-\beta\le s\)
+for the two low ranks \(r,s\). For head ranks \(x,y\) and head weights
+\(p,q\), its head hypothesis is the denominator-cleared budget
 
     (alpha+beta) * (p*x+q*y) + 2*(p+q)*alpha*beta
       <= 2*(p+q)*(alpha+beta)*U.
 
-At every natural clipping length (k) the conclusion is
+At every natural clipping length \(k\) the conclusion is
 
     (alpha+beta) * (p*min(x,k)+q*min(y,k))
       <= 2*(p+q)*(beta*min(r,k)+alpha*min(s,k)).
@@ -91,8 +91,19 @@ At every natural clipping length (k) the conclusion is
 of natural cut masses. It proves the same inequality with each clipped
 rank replaced by its weighted prefix count. The source states all
 hypotheses, including the base case of zero cuts. Interpreting the
-inequality with normalized weights uses positive (p+q) and
-(\alpha+\beta).
+inequality with normalized weights uses positive \(p+q\) and
+\(\alpha+\beta\).
+
+`weighted_fiber_gap_impossible` takes a finite list of restricted order
+fibers, with per-fiber cut bins and ranks of the same four labels.
+Assume the bins are antitone and both rank hypotheses of
+`weighted_anchor_clipping` hold on every fiber with the same positive
+total head and anchor weights. If \(T\) is the sum of the bin sizes and
+\(X,Y,R,S\) are the four pooled prefix counts, the theorem forbids
+\(2T<3X, 2T<3Y, 3R<T, 3S<T\) simultaneously. The fiber sizes may vary
+and the fiberwise maps may be arbitrary. Applying this theorem to an
+ambient poset uses the written identification of its fibers, ranks, and
+swap injection.
 
 Run from this directory with Python 3 and Elan:
 
@@ -100,12 +111,12 @@ Run from this directory with Python 3 and Elan:
 python3 check-lean.py /path/to/new-build-directory
 ```
 
-The runner verifies the four source SHA-256 digests after restoring LF
+The runner verifies the five source SHA-256 digests after restoring LF
 line endings, pins Lean 4.36.0 at commit
 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, and builds each module in
-dependency order with warnings as errors. The final two theorems use
+dependency order with warnings as errors. The final three theorems use
 `propext` and `Quot.sound`. The [strict build log](lean-audit.log)
-records all seven new axiom audits.
+records all ten new axiom audits.
 
 ## Poset scope
 
