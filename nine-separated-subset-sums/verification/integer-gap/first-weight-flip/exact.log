@@ -1,0 +1,3 @@
+Prior vector satisfies all 1703 rows; 322 necessary flip rows, violating first flip from cell 40.
+Exact checked feasible relaxation: 560 bounds and 2025 rows.
+Maximum occupied upper endpoint: cell 194, [382,382].
