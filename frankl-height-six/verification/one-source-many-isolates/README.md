@@ -5,7 +5,7 @@ ground-minimal counterexample of height at most six, with one forcing
 source and $q$ isolated points, let $m$ count the missing
 source-containing isolate traces of cardinality at least three. Then:
 
-- If $q=7$, then $m\ge13$ by the [leaf-weighted twelve-omission exclusion](seven-isolates-omissions/twelve-omissions.md) (earlier: $m\ge8$, then $m\ge9$).
+- If $q=7$, then $m\ge15$ by the leaf-weighted [twelve-](seven-isolates-omissions/twelve-omissions.md) and [fourteen-omission](seven-isolates-omissions/fourteen-omissions.md) exclusions (earlier: $m\ge8$, then $m\ge9$).
 - If $q=8$, then $m\ge5$.
 - If $q\ge9$, then $m\ge(q-8)\binom q2$.
 
@@ -155,5 +155,9 @@ Budgets nine through twelve are excluded in [twelve-omissions.md](seven-isolates
 (written proof + two independent exact replays, log `twelve-budget.log`) by
 adding the leaf frequency inequalities with weight $1/L$:
 $\sum_X(|X\cap I|-3-\mu(X)/L)\le0$, where $\mu(X)$ counts the leaves
-missing from $X$. Thirteen omissions is the first unexcluded seven-isolate
-budget. The other numbers of forcing sources are not covered here.
+missing from $X$. Budgets thirteen and fourteen are excluded in
+[fourteen-omissions.md](seven-isolates-omissions/fourteen-omissions.md) (written + two exact
+replays, log `fourteen-budget.log`), using the exact maximum number of
+exceptional pairs and, for a triple all of whose four-extensions are missing,
+a reweighted isolate inequality. Fifteen omissions is the first unexcluded
+seven-isolate budget. The other numbers of forcing sources are not covered here.
