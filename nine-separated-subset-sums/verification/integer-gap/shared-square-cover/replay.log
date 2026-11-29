@@ -1,0 +1,7 @@
+{"control": "synthetic: two perfect matchings and all local squares, but no disjoint cover", "half_grid_bounds": [[2, 2], [6, 6]], "atoms": 1, "top_square_atoms": 1, "local_support_atoms": 1, "exact_cover_atoms": 0}
+{"atoms": 399, "exact_cover_atoms": 0, "half_grid_bounds": [[87, 96], [115, 125]], "local_support_atoms": 0, "profile": "shared-delta-support/checked/result.json", "top_square_atoms": 169}
+{"atoms": 118, "exact_cover_atoms": 0, "half_grid_bounds": [[95, 100], [99, 104]], "local_support_atoms": 0, "profile": "shared-delta-matching-cuts/candidate-after-cut-192.json", "top_square_atoms": 5}
+{"atoms": 231, "exact_cover_atoms": 0, "half_grid_bounds": [[59, 64], [115, 125]], "local_support_atoms": 0, "profile": "multicut round 1", "top_square_atoms": 91}
+{"atoms": 121, "exact_cover_atoms": 0, "half_grid_bounds": [[67, 72], [79, 84]], "local_support_atoms": 0, "profile": "multicut round 2", "top_square_atoms": 9}
+{"atoms": 358, "exact_cover_atoms": 0, "half_grid_bounds": [[87, 96], [95, 104]], "local_support_atoms": 0, "profile": "post-162 round 1", "top_square_atoms": 216}
+{"atoms": 231, "exact_cover_atoms": 0, "half_grid_bounds": [[15, 20], [115, 125]], "local_support_atoms": 0, "profile": "post-162 round 2", "top_square_atoms": 16}
