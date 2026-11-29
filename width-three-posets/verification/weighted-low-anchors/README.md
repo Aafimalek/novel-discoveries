@@ -2,8 +2,9 @@
 
 A local sufficient test for a proposed low/high gap in the width-three
 good-pair method. This strictly improves the equal-weight/repeated-anchor
-budget at a specific cut. It is a written argument with exact replay, not
-a Lean formalization or a proof of the overall conjecture.
+budget at a specific cut. The rank and antitone-count inequalities have a
+Lean proof. The reduction from posets to the rank and antitonicity
+hypotheses is a written argument.
 
 Use the good pair, exclusive branch S, and ordinal two-rail block of the
 [downset criterion](../ordinal-downset-credit/README.md). In a hypothetical
@@ -65,6 +66,48 @@ Sum these inequalities over the intervals and over the branch orders.
 A convex average of the two high probabilities is then at most twice
 the convex average of the two low probabilities. This contradicts the
 strict thresholds 2/3 and 1/3, so that proposed gap cannot occur.
+
+## Lean statements and replay
+
+`weighted_deficit_optimum` proves
+((p+q)\alpha\beta \le (\alpha+\beta)\max(p\alpha,q\beta))
+for all natural deficits and weights. `weighted_deficit_attained`
+checks equality at ((p,q)=(\beta,\alpha)).
+
+`weighted_anchor_clipping` takes (0<U), (\alpha,\beta\le U), and
+either (U-\alpha\le r, U\le s) or (U\le r, U-\beta\le s)
+for the two low ranks (r,s). For head ranks (x,y) and head weights
+(p,q), its head hypothesis is the denominator-cleared budget
+
+    (alpha+beta) * (p*x+q*y) + 2*(p+q)*alpha*beta
+      <= 2*(p+q)*(alpha+beta)*U.
+
+At every natural clipping length (k) the conclusion is
+
+    (alpha+beta) * (p*min(x,k)+q*min(y,k))
+      <= 2*(p+q)*(beta*min(r,k)+alpha*min(s,k)).
+
+`weighted_anchor_prefix_counts` assumes in addition an antitone sequence
+of natural cut masses. It proves the same inequality with each clipped
+rank replaced by its weighted prefix count. The source states all
+hypotheses, including the base case of zero cuts. Interpreting the
+inequality with normalized weights uses positive (p+q) and
+(\alpha+\beta).
+
+Run from this directory with Python 3 and Elan:
+
+```sh
+python3 check-lean.py /path/to/new-build-directory
+```
+
+The runner verifies the four source SHA-256 digests after restoring LF
+line endings, pins Lean 4.36.0 at commit
+`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, and builds each module in
+dependency order with warnings as errors. The final two theorems use
+`propext` and `Quot.sound`. The [strict build log](lean-audit.log)
+records all seven new axiom audits.
+
+## Poset scope
 
 This is a local replacement for the two-incomparable-head check in
 ordinal propagation. It does not remove the need to check other
