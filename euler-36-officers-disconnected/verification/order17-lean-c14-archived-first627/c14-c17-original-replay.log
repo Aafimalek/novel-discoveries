@@ -1,0 +1,40 @@
+
+s VERIFIED
+c VERIFIED
+5744993e2a80ca64a9992b5585f08cbeb8102956fff18cb1bb4cffb1b0623168  work/euler-support/remaining-cases/c14.cnf
+12c563eecad82e44ad77f0c18f6ca045d1cbcdde62c338523b9a3f9e9b5e2628  work/euler-support/remaining-cases/c14.drat
+803fd3c08c5d72c65bb4c55a5989de990ad453de91acfff37bbba131cb3212bb  work/euler-support/remaining-cases/c14.core.cnf
+35b4a390acb96632968b515489d3ea85069f10bb44d726c8d6ec030582899fd2  work/euler-support/remaining-cases/c14.original.lrat
+
+s VERIFIED
+c VERIFIED
+fa1092902ffe57cbcd4ea99c8a275d93b2221fabdd9c6fef059ff5ef8daab52b  work/euler-support/remaining-cases/c15.cnf
+2cc8f89ef525478269bed5aed1d97a547ae1397c4fc80ad394537ca8105e5779  work/euler-support/remaining-cases/c15.drat
+dcff99c040007aa78519e581b7f147b7b81eb5da81129a1fdede015df012a7ed  work/euler-support/remaining-cases/c15.core.cnf
+74b4ea37c19bdec2f39c2f89da08fc165dd0061b37a6bf9f1ed3a84cabbd89a3  work/euler-support/remaining-cases/c15.original.lrat
+
+s VERIFIED
+c VERIFIED
+5f6f6f9c53fec3ba22335ac830fa665a05fd12ade837e09f4917d200585660f4  work/euler-support/remaining-cases/c16.cnf
+950652a1f80603560f63ca26058d7b739bba7993d026fa4f8528bc408ae3bd4b  work/euler-support/remaining-cases/c16.drat
+95bba31d8aa4669a480d4fa7c152b2378964123c90667014608b43df323b8ecf  work/euler-support/remaining-cases/c16.core.cnf
+1be21a1cfcb899c57e2234b400e344017ec9820667e326b4629cb071b829c90d  work/euler-support/remaining-cases/c16.original.lrat
+
+s VERIFIED
+c VERIFIED
+94f6123c65cf55345533383de77f33f05a383d7aeba9d7b9fb5d766480823814  work/euler-support/remaining-cases/c17.cnf
+e2e5b7442781b3122de12642360d610bf1959b4b0139dafc786fbe66ae79fe04  work/euler-support/remaining-cases/c17.drat
+4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08  work/euler-support/remaining-cases/c17.core.cnf
+c7a5f0a6316cf8b9eb0a6d5af7f3eed055caee8edad758fbc6064016d62c2ad7  work/euler-support/remaining-cases/c17.original.lrat
+
+c 580 RAT lemmas in core; 0 redundant literals in core lemmas
+
+s VERIFIED
+d458a118db4bf0d659a43a754586edd104494a78ea0ad04d20d3a35c8598b1c4  work/euler-support/c14-direct/default.lrat
+additions 5615
+
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+
+s VERIFIED
+bc70268e380895a051d8a6c2b354a3af0dd39318d2e4595b321563d85257b101  work/euler-support/c14-direct/plain.lrat
+additions 5085
