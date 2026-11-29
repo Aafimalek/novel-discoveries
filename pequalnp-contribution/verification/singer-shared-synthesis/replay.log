@@ -2,3 +2,8 @@ Python 3.13.17
 orbit 0; witnesses (39, 71); 55 gates; 59894 variables; 3697940 clauses; body SHA-256 cdb30558244ce9e6290178e5bc4450affe089eb709c9428755af9c55db8d2da1
 orbit 0; witnesses (39, 71); 68 gates; 73076 variables; 5144866 clauses; body SHA-256 e094e5d3988d86c20d9134d8570a147b52077afc4d69b40f02c19c6ef1020d3f
 constructed shared circuit and every CNF clause checked
+Generation: python3 replay.py --orbit 0 --gates 55 --cnf orbit-000.cnf
+Header: p cnf 59894 3697940
+Separate binary read confirmed 3697940 data rows and the recorded body digest.
+Full DIMACS SHA-256: e8aee67cb65a0992eb0320b294c6766befab500e1e03cd41baf9c0589068ba87
+No solver search was run on this DIMACS.
