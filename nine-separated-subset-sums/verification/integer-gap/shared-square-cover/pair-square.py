@@ -31,6 +31,8 @@ CUTS = 451
 Z2_MAX = 262  # 2*(438-307): the second largest noncentral magnitude is >= 307.
 Z1_MIN = 4    # x1 >= 1 (separation from the empty sum); doubled z = 4*x.
 GAP = 4       # x2 - x1 >= 1 (separation of {x1} and {x2}).
+Z3_RANGE = (12, 402)  # even only: x3 >= 3; 4th largest noncentral magnitude >= 237.
+KINDS = ('d1_cuts', 'd2_cuts', 'square_cuts', 'nogoods', 'd3_cuts')
 STATIC = ("static-anchor-cuts.json.gz", "5b8a40b495ad01129c82303024fb759b1bf78a4b32c8edf29ca05585ac1aba15")
 
 
@@ -44,7 +46,7 @@ def pinned(path, digest):
 class Model:
     """Rebuild the exact 451-row model of shared-delta-multicut/replay.py."""
 
-    def __init__(self, prior, static=True):
+    def __init__(self, prior, static=True, third=False):
         m = json.loads(pinned(prior / MODEL[0], MODEL[1]))
         s = json.loads(pinned(prior / SOURCE[0], SOURCE[1]))
         self.m, self.s = m, s
@@ -134,6 +136,43 @@ class Model:
         if static and STATIC[1]:
             self.static = json.loads(gzip.decompress(pinned(HERE / STATIC[0], STATIC[1])))['anchor_cuts']
             self.new_rows += [[w['row'][0], w['row'][1], f'anchor cut {k}'] for k, w in enumerate(self.static)]
+        self.third = third
+        self.fvar = {}
+        if third:
+            atoms = list(range(Z3_RANGE[0], Z3_RANGE[1] + 1, 2))
+            self.fvar = {z: len(self.upper) + i for i, z in enumerate(atoms)}
+            self.upper = self.upper + [1] * len(atoms)
+            self.new_rows += self.third_flip_rows()
+
+    def third_flip_rows(self):
+        """S-d3 is the third or fourth largest noncentral magnitude (README)."""
+        out = []
+        S0, S1 = self.S
+        f = self.fvar
+        out.append([sorted([j, 1] for j in f.values()), 1, 'one third atom at most'])
+        out.append([sorted([j, -1] for j in f.values()), -1, 'one third atom at least'])
+        noncentral = [i for i in range(len(self.items)) if i != self.central]
+        for z in f:
+            high = [i for i in noncentral if 2 * self.items[i][1][1] >= 2 * S0 - z]
+            fixed = sum(1 for i in high if i in self.F)
+            coeff = [[f[z], 3]] + [[self.items[i][0], -1] for i in high if i not in self.F]
+            out.append([sorted(coeff), fixed, f'third order hull low {z}'])
+            above = [i for i in noncentral if 2 * self.items[i][1][0] > 2 * S1 - z]
+            fixed = sum(1 for i in above if i in self.F)
+            free = [i for i in above if i not in self.F]
+            K = len(free) + fixed - 3
+            if K <= 0:
+                continue
+            coeff = [[f[z], K]] + [[self.items[i][0], 1] for i in free]
+            out.append([sorted(coeff), 3 + K - fixed, f'third order hull high {z}'])
+        return out
+
+    def third_atoms(self, X):
+        S0, S1 = self.S
+        boxes = [self.items[i][1] for i in X if i != self.central]
+        lows = sorted((b[0] for b in boxes), reverse=True)
+        highs = sorted((b[1] for b in boxes), reverse=True)
+        return [z for z in self.fvar if 2 * (S0 - highs[2]) <= z <= 2 * (S1 - lows[3])]
 
     def second_flip_rows(self):
         """Structural rows for e (README, 'Pair-square method', items 1-3)."""
@@ -389,7 +428,7 @@ def build_static(M, sq, max_h=2):
 # --- driver ----------------------------------------------------------------------------
 def all_rows(M, state):
     rows = M.base + M.rows + M.new_rows
-    for kind in ('d1_cuts', 'd2_cuts', 'square_cuts', 'nogoods'):
+    for kind in KINDS:
         rows += [[w['row'][0], w['row'][1], f'{kind} {k}'] for k, w in enumerate(state[kind])]
     return rows
 
@@ -404,7 +443,7 @@ def process(M, graph, sq, state, x, log, seed=False):
     else:
         t, z1, z2 = M.selected(x)
         assert (z1, z2) in pairs
-    seen = {json.dumps(w['row']) for k in ('d1_cuts', 'd2_cuts', 'square_cuts', 'nogoods') for w in state[k]}
+    seen = {json.dumps(w['row']) for k in KINDS for w in state[k]}
     seen |= {json.dumps(r[:2]) for r in M.rows}
     added = Counter()
 
@@ -423,6 +462,17 @@ def process(M, graph, sq, state, x, log, seed=False):
     for z in z2s:
         for w in matching_cuts(M, graph, X, z, M.evar[z]) or []:
             push('d2_cuts', w)
+    merged = {}
+    for z in (M.third_atoms(X) if M.third else []):
+        for w in matching_cuts(M, graph, X, z, M.fvar[z]) or []:
+            q = len(w['odd'])
+            rest = [t for t in w['row'][0] if t[0] != M.fvar[z]]
+            key = json.dumps([w['odd'], rest, w['row'][1], q])
+            merged.setdefault(key, []).append(z)
+    for key, zs in merged.items():
+        odd, rest, rhs, q = json.loads(key)
+        row = sorted(rest + [[M.fvar[z], q] for z in zs])
+        push('d3_cuts', {'atoms': zs, 'odd': odd, 'row': [row, rhs]})
     sqw, unresolved = square_cuts(M, sq, X, pairs)
     for w in sqw:
         push('square_cuts', w)
@@ -477,6 +527,7 @@ def main():
     p.add_argument('--seconds', type=float, default=60)
     p.add_argument('--rounds', type=int, default=1)
     p.add_argument('--resume-sha', help='expected SHA-256 of --resume')
+    p.add_argument('--third', action='store_true', help='add the third-flip atom and its matching cuts')
     p.add_argument('--build-static', action='store_true', help='write the static anchor-cut archive to OUT')
     p.add_argument('--seed-archive', type=Path, action='append', default=[],
                    help='earlier pair-square archive whose solver vectors become extra seeds')
@@ -488,10 +539,15 @@ def main():
         args.out.write_bytes(blob)
         print(f"{len(cuts)} static anchor cuts; wrote {args.out.name} sha256 {sha256(blob).hexdigest()}")
         return
-    M = Model(args.prior)
+    third = args.third
+    if args.resume:
+        third = json.loads(gzip.decompress(args.resume.read_bytes())).get('options', {}).get('third', False)
+    M = Model(args.prior, third=third)
     graph = make_graph(M.items)
     sq = Squares(M)
-    state = {'trials': [], 'd1_cuts': [], 'd2_cuts': [], 'square_cuts': [], 'nogoods': []}
+    state = {'trials': [], **{k: [] for k in KINDS}}
+    if third:
+        state['options'] = {'third': True}
 
     def log(s):
         print(s, flush=True)
@@ -514,10 +570,10 @@ def main():
             rec = process(M, graph, sq, state, x, log)
             assert rec == trial['result'], (rec, trial['result'])
             state['trials'].append(trial)
-        for k in ('d1_cuts', 'd2_cuts', 'square_cuts', 'nogoods'):
-            assert state[k] == saved[k], k
-        log(f"Exact replay verified {sum(len(state[k]) for k in ('d1_cuts', 'd2_cuts', 'square_cuts', 'nogoods'))} "
-            f"new rows beyond the 397 cuts, {len(state['trials'])} trials.")
+        for k in KINDS:
+            assert state[k] == saved.get(k, []), k
+        log(f"Exact replay verified {sum(len(state[k]) for k in KINDS)} "
+            f"new rows beyond the 451 cuts, {len(state['trials'])} trials.")
         if args.audit:
             return
     else:

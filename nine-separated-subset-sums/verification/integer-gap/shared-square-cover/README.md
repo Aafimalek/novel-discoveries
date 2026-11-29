@@ -148,3 +148,130 @@ step, as the pre-397 version did. On Windows, `build.py prepare` writes
 `model-with-sieve.json` with CRLF line endings. Normalize them to LF
 before checking the pinned SHA-256 `90255c3f…02c3`
 ([replay log](claude-397-replay.log)).
+
+## Pair-square method: a second flip atom and square-support cuts
+
+The 451-row loop had eliminated one occupancy per round six times in a row.
+`pair-square.py` therefore changes the model. It keeps all 1,703 + 451
+earlier rows and the first-flip atom columns `d[z1]`, and adds:
+
+1. **Second-flip atom.** Binary columns `e[z2]` for `z2 = 1..262`, with
+   exactly one equal to 1.
+2. **Separation rows.** `d[z1] = 0` for `z1 < 4`, and
+   `sum z*e[z] - sum z*d[z] >= 4`.
+3. **Order-statistic hull rows.** For each `z2`, `e[z2]=1` forces
+   (a) at least two occupied noncentral boxes with `2*hi >= 2*433 - z2`,
+   and (b) at most one occupied noncentral box with `2*lo > 2*438 - z2`.
+4. **Second-flip matching cuts.** These are Tutte-barrier rows of
+   exactly the earlier form, at shift `z2` and conditioned on `e[z2]`.
+5. **Square-support cuts.** Fix a pair `(z1,z2)` and a slot `v`. Let
+   `H` be a set of non-anchor slots meeting every signed square through
+   `v` at that pair. The row is
+   `x_v + d[z1] + sum_{z2 in Z} e[z2] - sum_{u in H} x_u <= 2`, where
+   `Z` is a set of `z2` values with the same `(v,H)`. For an anchor `v`,
+   drop `x_v` and use right side 1. The loop chooses `v` and a greedy `H`
+   among the unoccupied slots of each proposed occupancy, at every pair
+   of that occupancy's half-grid hull. The 14,152 static rows in
+   `static-anchor-cuts.json.gz` do this for the nine anchors at every
+   pair `4 <= z1`, `z1+4 <= z2 <= 262`, with `|H| <= 2`. They do not
+   depend on an occupancy.
+6. **No-goods.** If every occupied slot has local support at a hull
+   pair but no exact cover exists there, forbid that occupancy at that
+   pair. So far this has never been needed.
+
+Squares are taken over the full universe of 219 slots: 210 active cells
+and 9 anchors. They use the same rules as `replay.py`. Corners are
+positive. The central slot is the corner of an all-positive square, and
+no other square contains it.
+
+### Why every added row is necessary
+
+Assume six weights realize the occupancy, with all hypotheses of the
+singleton-sieve model. These are the first six of nine weights whose 512
+subset sums are pairwise at least 1 apart. Thus `x1 >= 1` and
+`x2 - x1 >= 1`. Work in magnitude units, with `d_i = 2x_i`. Doubled
+columns use `z = 2d`. Consider the actual assignment of the 32
+magnitudes to the 8 signed squares (README, first section). Let `Q` be
+the set of real `(d1,d2)` satisfying all of the following:
+
+* the shifted-box intersection inequalities for these 8 squares, with
+  integer constants and normals in `{-1,0,1}^2`;
+* `S0 - maxhi <= d1 <= S1 - maxlo`, where `maxhi` and `maxlo` are the
+  largest occupied noncentral endpoints;
+* `S0 - hi2 <= d2 <= S1 - lo2`, using the second largest endpoints;
+* `d1 >= 1`, `d2 - d1 >= 2` and `d2 <= 131`.
+
+The true pair lies in `Q`. The hull bounds hold because the k-th largest
+magnitude lies between the k-th largest lower endpoint and the k-th
+largest upper endpoint. The two largest noncentral magnitudes are
+`S-d1` and `S-d2` (README, first section). For `d2 <= 131`, note that
+the anchors `[313,318]` and `[307,312]` are distinct noncentral slots.
+Hence `S-d2 >= 307`, and `d2 <= 438 - 307`. Separation gives `d1 >= 2`
+and `d2 - d1 >= 2`.
+
+`Q` is a nonempty polytope in the plane. Every constraint has integer
+constants and normals in `{-1,0,1}^2`. Any vertex `(d1',d2')` therefore
+lies in `(1/2 Z)^2`, so `z1 = 2d1'` and `z2 = 2d2'` are integers. At
+`(z1,z2)` all 8 actual squares are valid signed squares, and the
+following hold.
+
+* The first-flip interval `[S0-maxhi, S1-maxlo]` lies inside the
+  selected top's `tags` range. Each square splits into two `d1`-pairs,
+  so there is a perfect matching at `z1`. Thus every earlier row holds
+  with `d[z1]=1`.
+* Rows 1–3 hold by construction of `Q`. With `z1 >= 2`, `z1 >= 4`
+  holds, and `z2 - z1 >= 4`.
+* Each square also splits into two `d2`-pairs, `(c, c-d2)` and
+  `(c-d1, c-d1-d2)`. Their signed differences are `d2`, which is the
+  compatibility test used by the matching rows. Hence the row-4 cuts
+  hold.
+* Every occupied slot lies in an actual square whose four slots are all
+  occupied. Any `H` meeting all squares through it contains an occupied
+  slot, so the row-5 cuts hold.
+* An actual exact cover exists at `(z1,z2)`, so no row-6 no-good
+  applies.
+
+Thus the true occupancy, with `d[z1]=e[z2]=1`, satisfies every row. An
+infeasible pair-square relaxation would therefore exclude the ID0/m=9
+duty. Such a claim requires an independently checked certificate, not
+a solver status.
+
+### Independent checks
+
+`check-pair-square.py` does not import the generator, except under
+`--compare`. It re-derives slot order and column offsets. It re-checks
+every square witness by a different enumeration: it anchors at the
+witness slot in each of the 4 roles and each sign, scans all slots with
+progressive exact integer interval intersection, and confirms that every
+square found meets `H`. It also re-checks every `d1` and `d2` matching
+witness, rebuilds the structural rows independently, and re-checks
+every no-good with its own exact-cover search. Its positive control is
+the genuine weights 5, 6, 7, 9, 19, 38: their own pair (20,24) admits a
+cover, and the shifted pair (22,24) does not. Under `--compare`, it
+also checks that its square sets equal the generator's on 40 random
+`(z1,z2,v)` triples.
+
+### Optional third-flip atom (`--third`)
+
+Flipping `x3` is also a fixed-point-free involution on the 32 sign-pattern
+pairs, so the occupied slots have a perfect matching at shift `d3 = 2x3`.
+`--third` adds binary columns `f[z3]` for even `z3` in `[12,402]`, exactly one
+equal to 1, together with:
+
+* hull rows: `f[z3]=1` forces at least three occupied noncentral boxes with
+  `2*hi >= 2*433 - z3`, and at most three with `2*lo > 2*438 - z3`;
+* Tutte-barrier matching rows at shift `z3`, conditioned on `f[z3]`.
+  Identical rows at several atoms are merged as `q * sum f[z]`.
+
+These rows are necessary. Only subsets of `{1,2}` have subset sum below
+`x3`, so `S-d3` is the third or fourth largest noncentral magnitude. Fix
+the actual `x3`-matching. Each matched pair restricts `d3` to an interval
+with integer endpoints. The hull bounds `S0-hi3 <= d3 <= S1-lo4` and the
+constants `6 <= d3 <= 201` also have integer endpoints. Here `x3 >= 3` by
+separation. The four noncentral anchors `[313,318]`, `[307,312]`,
+`[243,246]` and `[237,240]` give a fourth largest magnitude of at least
+237. The intersection contains the true `d3`, so it is a nonempty
+interval with integer endpoints and contains an integer `d3'`. At
+`z3 = 2d3'` (even), every pair of the actual matching is compatible. The
+hull rows hold at `z3`. These constraints are independent of `(d1,d2)`,
+so this choice does not interact with the planar vertex argument above.

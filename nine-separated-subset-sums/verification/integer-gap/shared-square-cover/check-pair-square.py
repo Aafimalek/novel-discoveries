@@ -19,6 +19,7 @@ from replay import INPUT, pinned
 
 Z2_MAX = 262
 Z1_MIN, GAP = 4, 4
+Z3_LO, Z3_HI = 12, 402
 
 
 def setup(prior):
@@ -135,6 +136,31 @@ def check_matching(slots, w, selector, graphs):
     assert w["row"] == [[list(t) for t in sorted(coeff.items())], rhs]
 
 
+def check_matching_multi(slots, w, selector, graphs):
+    """A merged barrier row: the same odd groups and outside set at every listed atom."""
+    groups = [set(g) for g in w["odd"]]
+    assert groups and all(len(g) % 2 for g in groups)
+    union = set().union(*groups)
+    assert len(union) == sum(map(len, groups))
+    rows = set()
+    for z in w["atoms"]:
+        if z not in graphs:
+            graphs[z] = compatible_graph(slots, z)
+        E = graphs[z]
+        assert all(E[v].isdisjoint(union - g) for g in groups for v in g)
+        outside = set().union(*(E[v] for v in union)) - union
+        coeff = {slots[v][0]: 1 for v in union if slots[v][0] is not None}
+        coeff.update({slots[v][0]: -1 for v in outside if slots[v][0] is not None})
+        rhs = sum(slots[v][0] is not None for v in union) + sum(slots[v][0] is None for v in outside)
+        rows.add(json.dumps([sorted(coeff.items()), rhs]))
+    assert len(rows) == 1
+    base, rhs = json.loads(rows.pop())
+    coeff = dict(base)
+    for z in w["atoms"]:
+        coeff[selector[z]] = len(groups)
+    assert w["row"] == [[list(t) for t in sorted((int(k), v) for k, v in coeff.items())], rhs]
+
+
 def cover_exists(sets, universe):
     universe = frozenset(universe)
     sets = [s for s in sets if s <= universe]
@@ -204,6 +230,14 @@ def main():
         check_matching(slots, w, dsel, graphs)
     for w in data["d2_cuts"]:
         check_matching(slots, w, esel, graphs)
+    third = data.get("options", {}).get("third", False)
+    fsel = {}
+    if third:
+        base = max(esel.values()) + 1
+        fsel = {z: base + i for i, z in enumerate(range(Z3_LO, Z3_HI + 1, 2))}
+    for w in data.get("d3_cuts", []):
+        assert all(Z3_LO <= z <= Z3_HI and z % 2 == 0 for z in w["atoms"])
+        check_matching_multi(slots, w, fsel, graphs)
     # 3. No-goods.
     for w in data["nogoods"]:
         X = set(w["occupied"])
@@ -238,7 +272,7 @@ def main():
         spec = importlib.util.spec_from_file_location("pair_square", Path(__file__).with_name("pair-square.py"))
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        model = mod.Model(args.prior, static=False)
+        model = mod.Model(args.prior, static=False, third=third)
         assert sorted(json.dumps(r) for r in mine) == sorted(json.dumps(r[:2]) for r in model.new_rows)
         import random
         rng = random.Random(2026)
@@ -248,7 +282,21 @@ def main():
             z2 = rng.randint(z1 + GAP, Z2_MAX)
             v = rng.randrange(len(slots))
             assert squares_through(slots, central, v, z1, z2) == set(sq.at(z1, z2).get(v, [])), (z1, z2, v)
+    if third:
+        f = fsel
+        mine += [[sorted([j, 1] for j in f.values()), 1], [sorted([j, -1] for j in f.values()), -1]]
+        for z in f:
+            high = [i for i in noncentral if 2 * slots[i][1][1] >= 2 * S0 - z]
+            mine.append([sorted([[f[z], 3]] + [[slots[i][0], -1] for i in high if i not in anchors]),
+                         sum(i in anchors for i in high)])
+            above = [i for i in noncentral if 2 * slots[i][1][0] > 2 * S1 - z]
+            fixed = sum(i in anchors for i in above)
+            free = [i for i in above if i not in anchors]
+            K = len(free) + fixed - 3
+            if K > 0:
+                mine.append([sorted([[f[z], K]] + [[slots[i][0], 1] for i in free]), 3 + K - fixed])
     print(json.dumps({"control": "six-weight cover found; shifted pair rejected", "static_pair_checks": nstatic,
+                      "d3_witnesses": len(data.get("d3_cuts", [])),
                       "square_witnesses": len(data["square_cuts"]), "square_pair_checks": nsq,
                       "d1_witnesses": len(data["d1_cuts"]), "d2_witnesses": len(data["d2_cuts"]),
                       "nogoods": len(data["nogoods"]), "trials": len(data["trials"]),
