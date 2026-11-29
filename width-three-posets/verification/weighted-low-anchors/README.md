@@ -2,9 +2,9 @@
 
 A local sufficient test for a proposed low/high gap in the width-three
 good-pair method. This strictly improves the equal-weight/repeated-anchor
-budget at a specific cut. The rank and comparison-count inequalities
-have a Lean proof. The downset and gate bounds that supply the rank
-hypotheses for ordinal two-rail blocks use the written argument.
+budget at a specific cut. The anchor rank and comparison-count
+inequalities have a Lean proof. The head gate bounds for ordinal two-rail
+blocks use the written argument.
 
 Use the good pair, exclusive branch S, and ordinal two-rail block of the
 [downset criterion](../ordinal-downset-credit/README.md). In a hypothetical
@@ -139,8 +139,32 @@ bash check-poset.sh /path/to/new-build-directory /path/to/mathlib
 The [poset build log](poset-audit.log) reports the theorem axiom audits.
 The new modules build with warnings as errors. Two older archived
 prerequisites emit style warnings on the pinned toolchain.
-The downset and head gate estimates for the specific branch below, and
-the full ordinal propagation, use the written structural argument.
+The head gate estimates for the specific branch below, and the full
+ordinal propagation, use the written structural argument.
+
+### Static anchor downsets
+
+`weightedAnchorRanks_of_downsets` discharges the ordered anchor-rank
+hypothesis for every `Ranking P n`. Here `pooledLower a b z` is the
+inclusive downset of \(z\) within the exclusive branch. Suppose the union
+of the two downsets has size \(U\), and the two downsets have sizes
+\(U-\alpha\) and \(U-\beta\). If \(u\) ranks earlier, the proof counts
+its own downset up to its position and the entire union up to \(v\)'s
+position. The reverse rank order gives the symmetric bound. The exact
+Lean hypotheses state the deficit equalities without subtraction.
+
+Reuse the directory produced by the pinned poset replay above, with the
+same `LEAN_BIN` and `LEAN_PATH` values, and build the new module in a
+fresh directory:
+
+```sh
+bash check-anchor-ranks.sh /path/to/checked-poset-build /path/to/new-anchor-build
+```
+
+The [targeted build log](anchor-ranks-audit.log) records the theorem axiom
+audit. The script verifies the source digests for this module and the
+checked poset bridge. To apply the lemma to a concrete cut, identify its
+low ideal with the union and check the cardinalities and head budget.
 
 This is a local replacement for the two-incomparable-head check in
 ordinal propagation. It does not remove the need to check other
