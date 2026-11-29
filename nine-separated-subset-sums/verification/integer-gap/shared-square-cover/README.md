@@ -87,3 +87,27 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 ```
 
 Use `--from-368` to start the next search beyond this checkpoint.
+
+## Fifth bounded solve
+
+A single 25-second round using every one of the 368 rows yielded a new
+integer occupancy with top box [418,418]. Its first-flip hull gives
+11 doubled atoms, from 30 through 40. Each has an odd component. The
+selected atom 40 has four odd components. The exact audit reconstructed
+29 new cuts and 397 cumulative inequalities. The separate signed-square
+replay found 206 half-grid pairs, 10 with a central square, and none
+with local support on every slot.
+
+The SHA-256 of `rounds-after-368.json.gz` is
+`041b610aede1cf7f2927078d1ed3da2bbee7916c0436fa2a6808797976e334b0`.
+The [solve](post-368-solve.log) and [replays](post-368-audit.log) record
+the checks. This is again a single-occupancy elimination.
+
+```sh
+python3 resume-270.py EXTRACTED_SIEVE OUT --audit rounds-after-368.json.gz
+python3 audit-270-squares.py EXTRACTED_SIEVE --after 368
+```
+
+To regenerate the search, pass `--from-368 --seconds 25 --rounds 1`
+with the pinned solver environment above. Pass `--from-397` for the
+next bounded search.

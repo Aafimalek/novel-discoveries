@@ -12,6 +12,11 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+CHECKPOINTS = (
+    ("rounds-after-162.json.gz", "b10e063a259fc9d116fdcc2f1dba5b4ac2d7b53de67e49dc8eaef81057f1e01a", 270),
+    ("rounds-after-270.json.gz", "58d23ac7a2266cdb21414accb1b7b56d0dd18317ecfa7d65c475dcd0c2ac73d9", 368),
+    ("rounds-after-368.json.gz", "041b610aede1cf7f2927078d1ed3da2bbee7916c0436fa2a6808797976e334b0", 397),
+)
 
 
 def read_gzip_json(path, expected):
@@ -36,7 +41,9 @@ def main():
     parser.add_argument("out", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--audit", type=Path)
-    mode.add_argument("--from-368", action="store_true", help="solve from the new 368-cut checkpoint")
+    mode.add_argument("--from-368", dest="through", action="store_const", const=368)
+    mode.add_argument("--from-397", dest="through", action="store_const", const=397)
+    parser.set_defaults(through=270)
     parser.add_argument("--seconds", type=float, default=25)
     parser.add_argument("--rounds", type=int, default=2)
     args = parser.parse_args()
@@ -44,20 +51,14 @@ def main():
         ROOT / "shared-delta-multicut/rounds.json.gz",
         "2411b3cad64e79c3994d90c948c52f10ff4c127b9ab067996d3d1573f24ecc84",
     )
-    checkpoint = read_gzip_json(
-        HERE / "rounds-after-162.json.gz",
-        "b10e063a259fc9d116fdcc2f1dba5b4ac2d7b53de67e49dc8eaef81057f1e01a",
-    )
-    assert len(checkpoint["cuts"]) == 270
-    assert checkpoint["cuts"][:162] == old["cuts"]
-    if args.from_368:
-        extension = read_gzip_json(
-            HERE / "rounds-after-270.json.gz",
-            "58d23ac7a2266cdb21414accb1b7b56d0dd18317ecfa7d65c475dcd0c2ac73d9",
-        )
-        if (len(extension["cuts"]) != 368 or extension["cuts"][:270] != checkpoint["cuts"]
+    checkpoint = old
+    for name, digest, row_count in CHECKPOINTS:
+        if row_count > args.through:
+            break
+        extension = read_gzip_json(HERE / name, digest)
+        if (len(extension["cuts"]) != row_count or extension["cuts"][:len(checkpoint["cuts"])] != checkpoint["cuts"]
                 or extension["trials"][:len(checkpoint["trials"])] != checkpoint["trials"]):
-            raise ValueError("the continuation does not extend the exact 270-cut checkpoint")
+            raise ValueError(f"{name} does not extend the previous exact checkpoint")
         checkpoint = extension
     with tempfile.TemporaryDirectory() as folder:
         temp = Path(folder)
