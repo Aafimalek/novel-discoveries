@@ -145,23 +145,26 @@ some containing pair other than \(U\) has at least five triple
 extensions that do not contain \(U\). These small traces and the
 nonexceptional triples have nonnegative score by the chain caps.
 
-If two of the seven core slices (\(U\) and the six \(U+i\))
-had negative score, both would have to repeat. For two core
-triples, take the upper member of a comparable pair in one slice
-and join a member in the other. If one slice is over \(U\), use
-its comparable pair and a member with a triple trace. The join
-has rank at most four, and a containing four has a present
-five-extension because \(b\le2\). This gives a four-member
-\(P\)-chain from rank five through rank eight, contradicting
-the three-member avoiding chain. The one possible negative core
-slice costs at most \(4L\); the one extra exceptional slice
-costs at most \(2L\) by the same length-four cap (a present
-exceptional triple would have a length-five cap). Thus
-\(S\ge8(L+1)-4L-2L-4>0\).
+An absent core slice (`U` or one of the six triples `U+i`) has
+negative score only if it repeats. Two repeated absent core slices
+would contradict the join obstruction. For two core triples, take
+the upper member of a comparable pair in one slice and join a member
+in the other. If one slice is over `U`, use its comparable pair and
+a member with a triple trace. The join has rank at most four, and
+a containing four has a present five-extension because \(b\le2\).
+This gives a four-member \(P\)-chain from rank five through rank
+eight, contradicting the three-member avoiding chain.
+
+The one possible negative absent core slice costs at most \(4L\).
+The one possible present core triple has a length-five chain and
+costs at most 2. The one extra exceptional slice costs at most
+\(2L\) by the same length-four cap (a present exceptional triple
+would have a length-five cap). Thus \(S\ge8(L+1)-4L-2-2L-4>0\).
 
 ## Replay
 
 Run `python3 replay-forty-one-shape.py` in this directory. It checks
 the equality case after fixing the two missing sixes by symmetry, using
-only exact subset operations. The remaining task at budget 41 is the
+only exact subset operations. The replay used CPython 3.13.17 and the
+script had SHA-256 `cac13c8939b6c7ffe1e79776a13f7bdb75f0267c3dd4a9164600852795b18ce0`. The remaining task at budget 41 is the
 projected score and exceptional-triple graph check with these reductions.
