@@ -1,0 +1,14 @@
+Kissat 4.0.4 revision 8af8e56f174b778aef3aa45af9f739b2a5f492c2
+command: timeout 60 nice -n 10 /path/to/kissat cube-0.cnf cube-0.drat >cube-0.solve.log 2>&1
+work/erdos-support/cubes/cube-0.cnf: OK
+exit 124
+c stable glue 31   used   469 clauses  0.66% accumulated 89.94%
+c stable glue 32   used   494 clauses  0.70% accumulated 90.64% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:         82841600 bytes         79 MB
+c process-time:                             1m              59.64 seconds
+c raising signal 15 (SIGTERM)
+11534336 work/erdos-support/cubes/cube-0.drat
+5ebb41c8802ba8822456ccaec6044730e5af7cf0c6bf13e3e763a6a20e108c0d  work/erdos-support/cubes/cube-0.drat

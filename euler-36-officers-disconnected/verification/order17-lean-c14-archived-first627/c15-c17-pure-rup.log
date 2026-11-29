@@ -1,0 +1,24 @@
+checked exact signed membership of 10532 rows (6672 with unchanged literal order)
+c 7116 of 11775 lemmas in core using 4098637 resolution steps
+c 0 RAT lemmas in core; 139 redundant literals in core lemmas
+s VERIFIED
+c VERIFIED
+dcff99c040007aa78519e581b7f147b7b81eb5da81129a1fdede015df012a7ed  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-cases/c15.core.cnf
+d9637e94afe2b948f3e4e08fa783bc7f32137dd6227040248f0b440c52c7461a  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-rup-final/c15.drat
+ac26ff9f2c8b59bc284785c563bbd020e451d2108960f5d1b14eef2a5b9551df  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-rup-final/c15.lrat
+checked exact signed membership of 9898 rows (6093 with unchanged literal order)
+c 8374 of 13410 lemmas in core using 5444383 resolution steps
+c 0 RAT lemmas in core; 142 redundant literals in core lemmas
+s VERIFIED
+c VERIFIED
+95bba31d8aa4669a480d4fa7c152b2378964123c90667014608b43df323b8ecf  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-cases/c16.core.cnf
+2d2ff8db681129b8730cf6f45f70e4f8adfdaa417856870c79b526379b544de3  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-rup-final/c16.drat
+ded84b8c38f8fc878d5b5d0a66afb81424046311232ac93f88a366529e8febb9  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-rup-final/c16.lrat
+checked exact signed membership of 11501 rows (7174 with unchanged literal order)
+c 40172 of 49517 lemmas in core using 30496018 resolution steps
+c 0 RAT lemmas in core; 136 redundant literals in core lemmas
+s VERIFIED
+c VERIFIED
+4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-cases/c17.core.cnf
+f07b86e19fa47352b481f693607f12476aedd3548e1242b3c0883ee1ea8320fe  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-rup-final/c17.drat
+75ab2b0215d9fa03897d6afe2f14009663542b4887e7201d46c8faa9d1d06cc5  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/remaining-rup-final/c17.lrat

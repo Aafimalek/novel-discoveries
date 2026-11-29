@@ -1,0 +1,10 @@
+Python 3.13.17
+python-sat 1.8.dev24 CaDiCaL 1.9.5
+7939 vertices; 38682 edges; 63 unoriented edge directions
+graph SHA-256 ce55a7204246e8f587f828dd77afa468e3bb6edc45d290f085a5e54da52b053a
+three-color diamond contradiction None
+independently checked color classes [2064, 1964, 1772, 992, 749, 398]
+22051 vertices; 102270 edges; 105 unoriented edge directions
+graph SHA-256 d4f022a5540ad93b7a6279a815ca5e60e4a4f7f0578a657ea3cd3ee01c2c816b
+three-color diamond contradiction None
+independently checked color classes [5729, 5085, 6750, 2440, 1325, 722]

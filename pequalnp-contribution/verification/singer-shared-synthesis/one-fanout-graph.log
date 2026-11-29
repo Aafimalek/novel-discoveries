@@ -1,0 +1,4 @@
+Python 3.13.17
+Command: python3 check_read_twice.py
+24 active vertices; 45 incidence edges; 231 other pairs covered by rejected quadrangles
+no four-cycles; all 24 vertex deletions remain connected and incomplete bipartite

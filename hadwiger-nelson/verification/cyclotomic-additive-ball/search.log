@@ -1,0 +1,5 @@
+pole-limit 1, full graph, 5 colors, 10000 conflicts: unknown
+pole-limit 1, 7687-vertex 5-core, 5 colors, 15000 conflicts: unknown
+pole-limit 1, full graph, 6 colors, 15000 conflicts: SAT; graph and color vector independently checked
+pole-limit 2, 21631-vertex 6-core, 6 colors, 15000 conflicts: SAT; graph and color vector independently checked
+Random fixed linear projections did not yield a coloring; seed Random(882), 100000 independent 12-coefficient vectors modulo 5 followed by 150000 modulo 6, seeking a nonzero dot product on all 63 unoriented displacement vectors.

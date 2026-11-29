@@ -1,0 +1,15 @@
+8 tail bands staged
+RupContinueDriver (verified checkpoint)
+C14RawBand01 (verified checkpoint)
+C14RawBand02 (verified checkpoint)
+C14RawBand03 (verified checkpoint)
+C14RawBand04
+'Euler.Batch.C14Archive.through12340' depends on axioms: [propext]
+C14RawBand05
+'Euler.Batch.C14Archive.through12577' depends on axioms: [propext]
+C14RawBand06
+'Euler.Batch.C14Archive.through12725' depends on axioms: [propext]
+C14RawBand07
+'Euler.Batch.C14Archive.through12873' depends on axioms: [propext]
+C14RawBand08
+'Euler.Batch.C14Archive.through13023' depends on axioms: [propext]

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import subprocess,sys,pathlib; root=pathlib.Path.cwd(); sys.exit(subprocess.run([sys.argv[1],'-j1','-M2450','-DwarningAsError=true','-R',root,'-o','C14RederivedPrefix.olean',root/'C14RederivedPrefix.lean'],timeout=120).returncode)
+                                                                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aafim\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aafim\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1242, in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+  File "C:\Users\aafim\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1281, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\aafim\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1610, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0/bin/lean.exe', '-j1', '-M2450', '-DwarningAsError=true', '-R', WindowsPath('C:/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/alternative-c14-trimmed'), '-o', 'C14RederivedPrefix.olean', WindowsPath('C:/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/alternative-c14-trimmed/C14RederivedPrefix.lean')]' timed out after 120 seconds

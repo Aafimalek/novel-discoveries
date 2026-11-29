@@ -1,0 +1,10 @@
+C14: 8825 of 8825 ordered signed rows; {'pins': 26, 'anchors': 2, 'support': 8151, 'excessHi': 181, 'degreeOrder': 2, 'lex': 42, 'degreeRow': 254, 'saturation': 167}
+exact recipe arithmetic: all 8825 core leaf rows match independently
+Counter({'support': 8151, 'degreeRow': 254, 'excessHi': 181, 'saturation': 167, 'lex': 42, 'pins': 26, 'anchors': 2, 'degreeOrder': 2})
+256 tree-aligned chunks 64 membership shards Counter({'support': 8151, 'degreeRow': 254, 'excessHi': 181, 'saturation': 167, 'lex': 42, 'pins': 26, 'anchors': 2, 'degreeOrder': 2})
+Moved all 256 unchanged signed chunk definitions plus rows into an Init-only module.
+Existing geometry proof bodies unchanged; only their import line changed.
+SAT equality proof text unchanged; final linkage now imports it directly.
+This optional source variant has not been compiled.
+plan.json sha256=a1faced08a9f5905c8b266b628eca7b1c83a0ebb97cc8c594a66524aed690247
+Lean sources staged; run the split replay with the pinned geometry dependencies.

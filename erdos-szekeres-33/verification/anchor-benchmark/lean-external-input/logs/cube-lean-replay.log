@@ -1,0 +1,31 @@
+Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Strict module and executable checks used -j1 -M2250 -DwarningAsError=true
+Outputs below are from an empty overlay for the new sources with the pinned previously rebuilt dependency closure.
+0b1cde8746b02bf6cf98c6ed5e1158a22dbcd854c356ed8bac70ac8754aad76c CubePartition.lean
+ff51201784e446707b259423c1c1974a95fd2fd33d0cf84be8e2bbb5800e5a0b CubeTargetReduction.lean
+8949d6e32279985acf869faa63058086fb17ae4d5c72413bce4101d9da0cbe24 CubeSmoke.lean
+fb2d5824407ca21d765bc73d451965eaa4a477450fc8943ddb2899299214173f VerifyCubeInputs.lean
+c99e694fa545609786f563e520f7f283c2ee97c4b59e42f4cc0970227493184b VerifyCubeProof.lean
+2c2266e9c8778bc3d3a9c65a9beaade2acbd8510c9af94875f8b10678a70e04f replay.py
+7f79b4e0e4186450489292b4cf823b75b0d85e7c70cae14d4ab0fbbf61cccd95 anchor-7-32.cnf
+bf9e9ec44a30b4b4fb3b4e165e27686102ebf1191aa5898994b31fbb6edc755c cube-0.cnf
+3f76ef7d9a403d86196de3b743d2254a34ea68887cf48ed7821142b45021ae00 cube-1.cnf
+5c46999d0a7f37c12118e75b2c8748f54ee45e4bf40634b5f3bc61036bf9fa67 cube-2.cnf
+d366f2ca3f43c85af8d7565d2b03839714e9795094fabd6b7629769289be067f cube-3.cnf
+[partition]
+'ES33.ExternalInput.parent_unsat_of_cubes' depends on axioms: [propext, Quot.sound]
+'ES33.ExternalInput.isCube_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.cube_unsat_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.parsed_cube_unsat_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+[reduction]
+'ES33.ExternalInput.es33_of_parsed_target32_four_lrats' depends on axioms: [propext, Classical.choice, Quot.sound]
+[smoke]
+CUBE SMOKE PASSED: checked refutation, wrong polarity and invalid proof
+[inputs]
+accepted exact cube false,false with 474146 rows
+accepted exact cube false,true with 474146 rows
+accepted exact cube true,false with 474146 rows
+accepted exact cube true,true with 474146 rows
+[wrong-order]
+uncaught exception: cube false,false does not match parent: work/erdos-support/cubes/cube-1.cnf

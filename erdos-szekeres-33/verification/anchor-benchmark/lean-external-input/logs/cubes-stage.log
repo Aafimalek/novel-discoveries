@@ -1,0 +1,38 @@
+{
+  "parent_sha256": "7f79b4e0e4186450489292b4cf823b75b0d85e7c70cae14d4ab0fbbf61cccd95",
+  "cubes": [
+    {
+      "file": "cube-0.cnf",
+      "units": [
+        -1,
+        -2
+      ],
+      "sha256": "bf9e9ec44a30b4b4fb3b4e165e27686102ebf1191aa5898994b31fbb6edc755c"
+    },
+    {
+      "file": "cube-1.cnf",
+      "units": [
+        -1,
+        2
+      ],
+      "sha256": "3f76ef7d9a403d86196de3b743d2254a34ea68887cf48ed7821142b45021ae00"
+    },
+    {
+      "file": "cube-2.cnf",
+      "units": [
+        1,
+        -2
+      ],
+      "sha256": "5c46999d0a7f37c12118e75b2c8748f54ee45e4bf40634b5f3bc61036bf9fa67"
+    },
+    {
+      "file": "cube-3.cnf",
+      "units": [
+        1,
+        2
+      ],
+      "sha256": "d366f2ca3f43c85af8d7565d2b03839714e9795094fabd6b7629769289be067f"
+    }
+  ]
+}
+independent reread: 474144 original rows byte-identical in each of the four exhaustive cubes

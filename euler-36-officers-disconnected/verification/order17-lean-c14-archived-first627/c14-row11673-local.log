@@ -1,0 +1,6 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Commands: see CONTINUATION.md, 1 worker, 2450 MB, warning-as-error.
+d06275e4c2561ac4c6ce67096ea14e6e58487deb051d5696fa8795195f5cf14a archived-row.cnf
+1cb16dbc34c58131c584c355b365e6e18936af161de5f17bf4815db65f561885 archived-row.lrat
+'Euler.C14.Production.archive11673_signed' depends on axioms: [propext]

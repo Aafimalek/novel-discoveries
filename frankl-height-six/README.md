@@ -57,3 +57,11 @@ The same file proves a minimum-ground reduction exists, that every forcing princ
 ### Further isolate and star restrictions
 
 The [checked reductions and build order](further-reductions.md) strengthen the leaf count to `leaves + sources ≤ choose(isolates + sources − 2, 2)` when there are at least two sources. A branching star with another nontrivial star requires at least four isolated points. A hypothetical ground-minimal counterexample with exactly one isolate and any proper forcing needs at least nine sources; an all-isolated case needs at least `4n − 2` members on `n` ground points. This does not solve the height-six case.
+
+### One forcing source and six isolates
+
+The [written proof and exact finite replay](verification/one-source-six-isolates/remaining-large-omissions/README.md)
+exclude the configuration with exactly one forcing source and six isolates
+in a weak ground-minimal height-six counterexample. The replay covers
+the remaining omission counts up to 35 and uses bounds valid for every
+allowed number of leaves. This case exclusion is computational.

@@ -1,0 +1,8 @@
+3 tail bands staged
+RupContinueDriver
+C14RawBand01
+'Euler.Batch.C14Archive.through11822' depends on axioms: [propext]
+C14RawBand02
+'Euler.Batch.C14Archive.through11980' depends on axioms: [propext]
+C14RawBand03
+'Euler.Batch.C14Archive.through12120' depends on axioms: [propext]

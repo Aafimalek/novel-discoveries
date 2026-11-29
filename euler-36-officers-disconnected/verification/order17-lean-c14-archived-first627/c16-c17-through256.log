@@ -1,0 +1,9 @@
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9); -j1 -M2450 -DwarningAsError=true -R ROOT -o MODULE.olean MODULE.lean; 120 seconds per module.
+C16 core 95bba31d8aa4669a480d4fa7c152b2378964123c90667014608b43df323b8ecf, complete LRAT ded84b8c38f8fc878d5b5d0a66afb81424046311232ac93f88a366529e8febb9
+C16 first 128 additions through 11910, prefix SHA-256 e42400cc073d9f54c3936304a60ef718bd0f7c75d090b2ad709ca31a2d77862a
+C16 next 128 additions through 12433, prefix SHA-256 dc6b3a4cc74f246333312db3d128708f12e6f924125cb3bc47210117e4c6faca
+'Euler.Batch.C16.through256' depends on axioms: [propext]
+C17 core 4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08, complete LRAT 75ab2b0215d9fa03897d6afe2f14009663542b4887e7201d46c8faa9d1d06cc5
+C17 first 128 additions through 13550, prefix SHA-256 5ad2a750aeefabd13260de09344149090e6d1dc93e84b1728b480b85a9fbb2f9
+C17 next 128 additions through 14135, prefix SHA-256 01abb10cb0de914c414d177f1f2ea1a35a053929446835a3c1a45056cfcc23e6
+'Euler.Batch.C17.through256' depends on axioms: [propext]

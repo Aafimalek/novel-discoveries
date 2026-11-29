@@ -1,0 +1,4 @@
+Python 3.13.17
+{"checked_margins": 516, "extensions": 924, "failing_heads": 6, "shape": "disjoint-six-six"}
+{"checked_margins": 324, "extensions": 210, "failing_heads": 0, "shape": "downset-credit-example"}
+{"checked_margins": 276, "extensions": 600, "failing_heads": 0, "shape": "bidirectional-crosses"}
