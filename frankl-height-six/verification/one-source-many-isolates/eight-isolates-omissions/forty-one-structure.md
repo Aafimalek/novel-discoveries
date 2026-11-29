@@ -13,7 +13,8 @@ Suppose \(d+a+b+c\le41\), where \((d,a,b,c)\) are the counts of missing
 2. Every present four has a present five-extension.
 3. Some four extending each pair is present.
 
-The overall budget of 41 remains open. This is a written proof. The
+The [41-omission proof](forty-one-omissions.md) uses these reductions.
+This is a written proof. The
 companion replay independently checks the finite equality pattern in
 the first reduction.
 
@@ -166,5 +167,5 @@ would have a length-five cap). Thus \(S\ge8(L+1)-4L-2-2L-4>0\).
 Run `python3 replay-forty-one-shape.py` in this directory. It checks
 the equality case after fixing the two missing sixes by symmetry, using
 only exact subset operations. The replay used CPython 3.13.17 and the
-script had SHA-256 `cac13c8939b6c7ffe1e79776a13f7bdb75f0267c3dd4a9164600852795b18ce0`. The remaining task at budget 41 is the
-projected score and exceptional-triple graph check with these reductions.
+script had SHA-256 `cac13c8939b6c7ffe1e79776a13f7bdb75f0267c3dd4a9164600852795b18ce0`. The [next proof](forty-one-omissions.md) applies the projected score
+and exceptional-triple graph check with these reductions.

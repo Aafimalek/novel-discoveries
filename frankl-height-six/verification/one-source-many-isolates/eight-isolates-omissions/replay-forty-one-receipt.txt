@@ -1,0 +1,124 @@
+Environment: Node.js 26.13.1, CPython 3.13.17, Windows x64.
+Scope: one forcing source, exactly eight isolates, L >= 4, weak ground-minimal counterexample, height at most six.
+The base research checkout was 57cf1073edd61ac9a6ad4585b3db495dbe16c089.
+
+Replay commands from this directory:
+  python3 replay-forty-one-shape.py
+  node enumerate-forty.cjs 41 > projected-forty-one.json
+  python3 refine-forty-one.py projected-forty-one.json refined-forty-one.json
+  python3 exclude-forty-one.py refined-forty-one.json
+  node enumerate-forty.cjs > projected-forty.json
+  node exclude-forty-residuals.cjs projected-forty.json
+
+SHA-256 for source inputs (LF):
+a1da59ec60f57eef6adccb3db74993f3482885b1e45260d7c13a9224d912420e  enumerate-forty.cjs
+7ec2969b81549d28c23f473dedb610176575b9564d08e3e7ba5c29dc78c486be  refine-forty-one.py
+3925d12a7ebf2fb49946a01bc7202ba29d65ca9532f6dae51d8cdeab909badde  exclude-forty-one.py
+0d8fa62d43c738ab19e330c1c460b3eb7fab87961f15cf4fed43d2dc3c8f6f1c  exclude-forty-residuals.cjs
+d252fb74e0654cea0dd719480fe12c30a1ba0ad40572e2c1e288fa8fc40bc53a  replay-forty-one-shape.py
+
+SHA-256 for generated data:
+019a95c5f37170039557ee02e3bbb5ed6e5e698f3791fdfd5af640ef6709f145  projected-forty-one.json
+46628aca9e617b5d6bbe66e87d8dc395b66070e264edd42c52e4024caa9cfd16  refined-forty-one.json
+a01e9e9901d96bff61c33d2138d48a93720f4ac5f2ac646ecc696a8c1bb1a982  projected-forty.json
+
+Budget-41 projected replay (group diagnostics):
+COMMAND node work/handoff29-frankl/frankl-height-six/verification/one-source-many-isolates/eight-isolates-omissions/enumerate-forty.cjs 41
+{"phase":"begin","t":5,"a":15,"d":26}
+{"phase":"end","t":5,"a":15,"d":26,"found":1,"stars":1,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":5,"a":16,"d":25}
+{"phase":"end","t":5,"a":16,"d":25,"found":55,"stars":55,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":5,"a":17,"d":24}
+{"phase":"end","t":5,"a":17,"d":24,"found":1380,"stars":1380,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":5,"a":18,"d":23}
+{"phase":"end","t":5,"a":18,"d":23,"found":14386,"stars":14380,"exactTs":0,"scored":0,"surviving":6}
+{"phase":"begin","t":5,"a":19,"d":22}
+{"phase":"end","t":5,"a":19,"d":22,"found":107853,"stars":107591,"exactTs":0,"scored":0,"surviving":262}
+{"phase":"begin","t":5,"a":20,"d":21}
+{"phase":"end","t":5,"a":20,"d":21,"found":697284,"stars":692694,"exactTs":0,"scored":0,"surviving":4590}
+{"phase":"begin","t":5,"a":21,"d":20}
+{"phase":"end","t":5,"a":21,"d":20,"found":149400,"stars":143400,"exactTs":0,"scored":0,"surviving":6000}
+{"phase":"begin","t":5,"a":22,"d":19}
+{"phase":"end","t":5,"a":22,"d":19,"found":205,"stars":0,"exactTs":0,"scored":0,"surviving":205}
+{"phase":"begin","t":5,"a":23,"d":18}
+{"phase":"end","t":5,"a":23,"d":18,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":5,"a":24,"d":17}
+{"phase":"end","t":5,"a":24,"d":17,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":5,"a":25,"d":16}
+{"phase":"end","t":5,"a":25,"d":16,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":2,"a":12,"d":18}
+{"phase":"end","t":2,"a":12,"d":18,"found":11648,"stars":0,"exactTs":4,"scored":11644,"surviving":0}
+{"phase":"begin","t":2,"a":13,"d":17}
+{"phase":"end","t":2,"a":13,"d":17,"found":29758,"stars":0,"exactTs":2,"scored":29756,"surviving":0}
+{"phase":"begin","t":2,"a":14,"d":16}
+{"phase":"end","t":2,"a":14,"d":16,"found":9168,"stars":0,"exactTs":36,"scored":9132,"surviving":0}
+{"phase":"begin","t":2,"a":15,"d":15}
+{"phase":"end","t":2,"a":15,"d":15,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":2,"a":16,"d":14}
+{"phase":"end","t":2,"a":16,"d":14,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":2,"a":17,"d":13}
+{"phase":"end","t":2,"a":17,"d":13,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":2,"a":18,"d":12}
+{"phase":"end","t":2,"a":18,"d":12,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":3,"a":12,"d":22}
+{"phase":"end","t":3,"a":12,"d":22,"found":1,"stars":0,"exactTs":0,"scored":1,"surviving":0}
+{"phase":"begin","t":3,"a":13,"d":21}
+{"phase":"end","t":3,"a":13,"d":21,"found":61,"stars":0,"exactTs":0,"scored":61,"surviving":0}
+{"phase":"begin","t":3,"a":14,"d":20}
+{"phase":"end","t":3,"a":14,"d":20,"found":1027,"stars":0,"exactTs":3,"scored":1024,"surviving":0}
+{"phase":"begin","t":3,"a":15,"d":19}
+{"phase":"end","t":3,"a":15,"d":19,"found":8925,"stars":0,"exactTs":0,"scored":8925,"surviving":0}
+{"phase":"begin","t":3,"a":16,"d":18}
+{"phase":"end","t":3,"a":16,"d":18,"found":16916,"stars":0,"exactTs":18,"scored":16838,"surviving":60}
+{"phase":"begin","t":3,"a":17,"d":17}
+{"phase":"end","t":3,"a":17,"d":17,"found":255,"stars":0,"exactTs":0,"scored":30,"surviving":225}
+{"phase":"begin","t":3,"a":18,"d":16}
+{"phase":"end","t":3,"a":18,"d":16,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":3,"a":19,"d":15}
+{"phase":"end","t":3,"a":19,"d":15,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":3,"a":20,"d":14}
+{"phase":"end","t":3,"a":20,"d":14,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":4,"a":14,"d":23}
+{"phase":"end","t":4,"a":14,"d":23,"found":1,"stars":0,"exactTs":0,"scored":1,"surviving":0}
+{"phase":"begin","t":4,"a":15,"d":22}
+{"phase":"end","t":4,"a":15,"d":22,"found":41,"stars":1,"exactTs":0,"scored":40,"surviving":0}
+{"phase":"begin","t":4,"a":16,"d":21}
+{"phase":"end","t":4,"a":16,"d":21,"found":815,"stars":40,"exactTs":0,"scored":772,"surviving":3}
+{"phase":"begin","t":4,"a":17,"d":20}
+{"phase":"end","t":4,"a":17,"d":20,"found":5368,"stars":20,"exactTs":0,"scored":5215,"surviving":133}
+{"phase":"begin","t":4,"a":18,"d":19}
+{"phase":"end","t":4,"a":18,"d":19,"found":8403,"stars":0,"exactTs":0,"scored":7065,"surviving":1338}
+{"phase":"begin","t":4,"a":19,"d":18}
+{"phase":"end","t":4,"a":19,"d":18,"found":76,"stars":0,"exactTs":4,"scored":0,"surviving":72}
+{"phase":"begin","t":4,"a":20,"d":17}
+{"phase":"end","t":4,"a":20,"d":17,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":4,"a":21,"d":16}
+{"phase":"end","t":4,"a":21,"d":16,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":4,"a":22,"d":15}
+{"phase":"end","t":4,"a":22,"d":15,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":4,"a":23,"d":14}
+{"phase":"end","t":4,"a":23,"d":14,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":1,"a":14,"d":12}
+{"phase":"end","t":1,"a":14,"d":12,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":1,"a":15,"d":11}
+{"phase":"end","t":1,"a":15,"d":11,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":1,"a":16,"d":10}
+{"phase":"end","t":1,"a":16,"d":10,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"phase":"begin","t":2,"a":10,"d":20}
+{"phase":"end","t":2,"a":10,"d":20,"found":62,"stars":0,"exactTs":0,"scored":62,"surviving":0}
+{"phase":"begin","t":2,"a":11,"d":19}
+{"phase":"end","t":2,"a":11,"d":19,"found":1620,"stars":0,"exactTs":0,"scored":1620,"surviving":0}
+{"phase":"begin","t":3,"a":21,"d":13}
+{"phase":"end","t":3,"a":21,"d":13,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"budget":41,"groups":43,"checked":15260,"unresolved":382}
+EXIT 0
+
+Budget-41 exact refinement and residual audit:
+projected_cases: 382
+feasible_five_six_choices: 229
+open_cases: 13
+Verified six two-budget masks, against 178 source traces. Avoiding capacities [(4, 53), (5, 68)].
+Verified one four-triple core with all five-extensions missing and the outside join obstruction.
+
+Budget-40 regression replay exited 0 and reported:
+All 18 residual cases excluded. In the last six, source-avoiding capacity is at most 44 or 59, versus 179 known source traces.
