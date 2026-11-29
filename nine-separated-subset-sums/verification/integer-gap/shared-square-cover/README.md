@@ -119,3 +119,32 @@ records its result.
 To regenerate the search, pass `--from-368 --seconds 25 --rounds 1`
 with the pinned solver environment above. Pass `--from-397` for the
 next bounded search.
+
+## Sixth bounded solve (451 rows)
+
+A 25-second round using all 397 rows ended at the time limit without an
+incumbent (SciPy status 1, [log](post-397-solve-25s.log)). This is
+inconclusive. A 600-second round found an integer occupancy after about
+40 seconds: top box [366,370], selected doubled atom 144, two odd
+components there. Each of its 19 allowed atoms has odd components. The
+exact audit reconstructed 54 new cuts and 451 cumulative rows. The
+signed-square replay found 209 half-grid pairs, 4 with a central square,
+and none with local support on every slot ([audit](post-397-audit.log)).
+This is again a single-occupancy elimination.
+
+The SHA-256 of `rounds-after-397.json.gz` is
+`a3e093bbc414e67ca2ac028bdc03cba5ef4b9cf5b3a97c9d3b84054c8322c4b6`.
+
+```sh
+python3 resume-270.py EXTRACTED_SIEVE OUT --audit rounds-after-397.json.gz
+python3 audit-270-squares.py EXTRACTED_SIEVE --after 397
+python3 audit-matching-rows.py EXTRACTED_SIEVE --after 397
+```
+
+`resume-270.py` also had a regression. The 162-row archive relabels the
+two original solve rounds as seeds, so it failed the generalized
+trial-prefix check. The script again checks only cuts for that first
+step, as the pre-397 version did. On Windows, `build.py prepare` writes
+`model-with-sieve.json` with CRLF line endings. Normalize them to LF
+before checking the pinned SHA-256 `90255c3f…02c3`
+([replay log](claude-397-replay.log)).
