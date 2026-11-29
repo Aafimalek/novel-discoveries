@@ -11,8 +11,12 @@ p.add_argument('--candidate',type=Path)
 p.add_argument('--seed',type=Path,action='append',required=True)
 p.add_argument('--seconds',type=float,default=26)
 p.add_argument('--rounds',type=int,default=2)
-p.add_argument('--audit',type=Path)
+audit_mode=p.add_mutually_exclusive_group()
+audit_mode.add_argument('--audit',type=Path)
+audit_mode.add_argument('--resume-audit',type=Path,help='verify all previous cuts before solving')
 args=p.parse_args()
+if args.resume_audit and not args.solve:
+    p.error('--resume-audit requires --solve')
 def load(path,sha=None):
     b=path.read_bytes()
     if sha:assert hashlib.sha256(b).hexdigest()==sha
@@ -196,25 +200,28 @@ for seed in args.seed:
     rounds.append({'seed':seed.name,'result':rec})
 
 args.out.mkdir(parents=True,exist_ok=True)
-if args.audit:
-    for expected in load(args.audit)['trials']:
+if args.audit or args.resume_audit:
+    saved=load(args.audit or args.resume_audit)
+    for expected in saved['trials']:
         if 'seed' in expected:continue
         x=expected['integer_candidate']
         if x is not None:
             assert not check(x,allrows)
             prior=len(records);got=add_profile(x);got['new_cuts']=len(records)-prior
             assert got==expected['result']
-    saved=load(args.audit)
     assert records==saved['cuts'] and rounds==saved['trials'][:len(rounds)]
     print(f"Exact replay verified {len(records)} cut rows.")
-    raise SystemExit
+    if args.audit:
+        raise SystemExit
+    rounds=saved['trials']
 
 if args.solve:
     import numpy as np
     from scipy.optimize import milp,Bounds,LinearConstraint
     from scipy.sparse import coo_matrix
     import warnings
-    for q in range(args.rounds):
+    start=sum('round' in r for r in rounds)
+    for q in range(start,start+args.rounds):
         ii=[];jj=[];vv=[];bb=[]
         for i,(co,b,_) in enumerate(allrows):
             bb.append(b)

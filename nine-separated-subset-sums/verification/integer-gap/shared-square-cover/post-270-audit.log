@@ -1,0 +1,4 @@
+Exact replay verified 368 cut rows.
+{"control": "synthetic: two perfect matchings and all local squares, but no disjoint cover", "half_grid_bounds": [[2, 2], [6, 6]], "atoms": 1, "top_square_atoms": 1, "local_support_atoms": 1, "exact_cover_atoms": 0}
+{"atoms": 399, "exact_cover_atoms": 0, "half_grid_bounds": [[23, 32], [115, 125]], "local_support_atoms": 0, "round": 3, "top_square_atoms": 340}
+{"atoms": 358, "exact_cover_atoms": 0, "half_grid_bounds": [[59, 68], [67, 76]], "local_support_atoms": 0, "round": 4, "top_square_atoms": 251}
