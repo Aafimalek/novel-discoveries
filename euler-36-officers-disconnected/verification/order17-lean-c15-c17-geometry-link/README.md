@@ -98,5 +98,9 @@ the 2,450 MB process budget. The individual C15 and C16 audits passed.
 The five new support lemmas and conditional final-four composition also
 passed strict builds. Their reports are in `support-geometry-audit.log` and
 `archive-closure-audit.log`. The latter checks the exact thirteen-case
-complement without any axioms. The C17 terminal link has a separate
-build checkpoint.
+complement without any axioms. For C17, use `--fast-support --max-rows 768`.
+The clean Linux build checked the first 11 of its 16 geometry bands, and
+the independent arithmetic replay checked all 11,501 signed rows.
+`c17-geometry-prefix.log` and `c17-geometry-prefix.sha256` record the
+checkpoint. The final geometry link requires the complete C17 core
+refutation.

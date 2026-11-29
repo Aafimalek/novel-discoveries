@@ -106,6 +106,11 @@ DRAT-trim and `lrat-check` at `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`.
 The independent C17 results prove unsatisfiability computationally.
 The Linux kernel run passed nine default-phase bands through raw ID 22216.
 It was stopped once the smaller negative-phase replay was underway. The
-negative-phase first band passed through raw ID 15130. Both audits list
-only `propext`, `Classical.choice`, and `Quot.sound`. The full kernel
-refutation and geometry exclusion are separate checkpoints.
+negative-phase replay passed eleven bands through raw ID 26350, covering
+10,785 of the 31,451 additions. Both audits list only `propext`,
+`Classical.choice`, and `Quot.sound`. Resume with the same profile and
+schedule and add `--resume` to the kernel command above. The full kernel
+refutation and geometry exclusion remain open. The parallel research
+branch has separately checked the terminal refutation conditional on its
+seed clauses and the method for joining serial and independent bands.
+See [the parallel replay checkpoint](https://github.com/Aafimalek/novel-discoveries/commit/b4b1ed0461a0d8b54d7e9b3950bcf654dbd56168).
