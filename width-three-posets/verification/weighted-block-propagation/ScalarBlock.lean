@@ -208,6 +208,46 @@ theorem mem_gateSet {x z : P} {L : List P} : z ∈ gateSet x L ↔ z ∈ L ∧ �
   classical
   simp [gateSet]
 
+omit [Fintype P] in
+/-- The gate increment is the written `u - J`: if `u ≥ J` is the first index
+whose label is a strict successor of `x` (or `u = |L|` if there is none),
+then exactly the labels at indices `J, ..., u - 1` are not above `x`. -/
+theorem gateInc_eq_firstSucc {x : P} {L : List P} (hL : L.Pairwise (· < ·)) {J u : Nat}
+    (hJu : J ≤ u) (hu : u ≤ L.length)
+    (before : ∀ m (hm : m < L.length), J ≤ m → m < u → ¬ x < L[m])
+    (atU : ∀ hu' : u < L.length, x < L[u]) :
+    gateInc x (L.drop J) = u - J := by
+  have nd : ((L.drop J).take (u - J)).Nodup :=
+    (hL.nodup.sublist (List.drop_sublist J L)).sublist (List.take_sublist _ _)
+  have eq : gateSet x (L.drop J) = ((L.drop J).take (u - J)).toFinset := by
+    ext z
+    rw [mem_gateSet, List.mem_toFinset]
+    constructor
+    · rintro ⟨hz, hxz⟩
+      obtain ⟨m, hm, rfl⟩ := List.mem_drop_iff_getElem.mp hz
+      rcases Nat.lt_or_ge (J + m) u with h | h
+      · refine List.mem_take_iff_getElem.mpr ⟨m, ?_, ?_⟩
+        · simp only [List.length_drop]
+          omega
+        · rw [List.getElem_drop]
+      · exfalso
+        apply hxz
+        have hu' : u < L.length := by omega
+        rcases Nat.lt_or_ge u (J + m) with h' | h'
+        · exact (atU hu').trans (List.pairwise_iff_getElem.mp hL u (J + m) hu' (by omega) h')
+        · have e : J + m = u := by omega
+          simp only [e]
+          exact atU hu'
+    · intro hz
+      obtain ⟨m, hm, rfl⟩ := List.mem_take_iff_getElem.mp hz
+      simp only [List.length_drop] at hm
+      refine ⟨List.getElem_mem _, ?_⟩
+      rw [List.getElem_drop]
+      exact before (J + m) (by omega) (by omega) (by omega)
+  unfold gateInc
+  rw [eq, List.toFinset_card_of_nodup nd, List.length_take, List.length_drop]
+  omega
+
 omit [PartialOrder P] [Fintype P] in
 theorem mem_railCut {X Y : List P} {I J : Nat} {z : P} :
     z ∈ railCut X Y I J ↔ z ∈ X.take I ∨ z ∈ Y.take J := by
@@ -564,6 +604,7 @@ theorem exists_balanced_of_rail_scalar {a b m₁ m₂ : P} (X Y : List P)
 #print axioms cutCertificate_of_scalar
 #print axioms earlierGate_eq_insert
 #print axioms card_pooledUpper_eq
+#print axioms gateInc_eq_firstSucc
 #print axioms exists_railCut_anchors
 #print axioms railCut_certificate_of_scalar
 #print axioms exists_balanced_of_rail_scalar

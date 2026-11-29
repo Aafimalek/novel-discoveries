@@ -5,9 +5,10 @@ good-pair method. This strictly improves the equal-weight/repeated-anchor
 budget at a specific cut. The anchor rank and comparison-count
 inequalities have a Lean proof. The head gate bounds and the propagation
 through every cut of the branch are now Lean-checked in
-[weighted-block-propagation](../weighted-block-propagation/README.md); the
-symbolic derivation of cut certificates from the scalar block condition
-remains a written argument.
+[weighted-block-propagation](../weighted-block-propagation/README.md). That
+directory also derives cut certificates symbolically from the written scalar
+block condition. The clipped optimal-weight test of this note has no symbolic
+block form yet; there it is checked cut by cut.
 
 Use the good pair, exclusive branch S, and ordinal two-rail block of the
 [downset criterion](../ordinal-downset-credit/README.md). In a hypothetical

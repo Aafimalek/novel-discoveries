@@ -42,10 +42,14 @@ SOURCES = (
     (HERE / "GateBounds.lean", "6f23f420d40612d8b5c283d306a4a15cc759666545af29de4d4523f69f7bd6d9", True),
     (HERE / "CutPropagation.lean", "6bd8f89f9edd4f4cfafddd61d5b7f4d37a231c71dbcbbf9897722715c97072c3", True),
     (HERE / "TwoRailPropagation.lean", "94aa8005191e3914e6e40156139b416f9e745d0ba76a9bbff1a69b1f46e091aa", True),
+    (HERE / "ScalarBlock.lean", "cffc48151d206ecee19c09c135c9efe9219997c722a502a24f3bbceb5de5e559", True),
+    (HERE / "OrdinalBlocks.lean", "d835a8589febcccec259397cd1bbf3776e01f76e077e39153b207d51320fe0a0", True),
     (HERE / "IsolatedHalf.lean", "0377d65bc803125803bb9aa9019f8bba006f549aabb8888cf1b730935a025669", True),
+    (HERE / "WrittenBlockExample.lean", "971b94145efedc09632a7c82682f8f4445481770c3e7d2c2f67ce48e7f83fdce", True),
     (HERE / "WholeBranchExample.lean", "983a084bedd5d1414689bc6a2e2e60bd417dce4d9bce3ad897c1a5eab5cb431c", True),
 )
-NEW = {"GateBounds", "CutPropagation", "TwoRailPropagation", "IsolatedHalf", "WholeBranchExample"}
+NEW = {"GateBounds", "CutPropagation", "TwoRailPropagation", "ScalarBlock", "OrdinalBlocks",
+       "IsolatedHalf", "WholeBranchExample", "WrittenBlockExample"}
 THEOREMS = {
     "BlockPropagation.branchPosition_le_gate",
     "BlockPropagation.branchPosition_le_earlierGate",
@@ -59,10 +63,23 @@ THEOREMS = {
     "BlockPropagation.filter_eq_take_of_down",
     "BlockPropagation.branchIdeal_eq_railCut",
     "BlockPropagation.exists_balanced_of_rail_certificates",
+    "BlockPropagation.weighted_budget_of_max",
+    "BlockPropagation.cutCertificate_of_scalar",
+    "BlockPropagation.earlierGate_eq_insert",
+    "BlockPropagation.card_pooledUpper_eq",
+    "BlockPropagation.gateInc_eq_firstSucc",
+    "BlockPropagation.exists_railCut_anchors",
+    "BlockPropagation.railCut_certificate_of_scalar",
+    "BlockPropagation.exists_balanced_of_rail_scalar",
+    "BlockPropagation.levelAnchor_bound",
+    "BlockPropagation.scalar_of_written",
+    "BlockPropagation.exists_balanced_of_written_blocks",
     "BlockPropagation.half_of_isolated",
     "BlockPropagation.WholeBranch.table_valid",
     "BlockPropagation.WholeBranch.cut_certificates",
     "BlockPropagation.WholeBranch.wholeBranch_balanced",
+    "BlockPropagation.WrittenExample.written_table",
+    "BlockPropagation.WrittenExample.wholeBranch_balanced_written",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN = re.compile(r"\bsorry\b|\badmit\b|^\s*axiom\b|native_decide|implemented_by|extern",
