@@ -79,6 +79,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prepared", type=Path, help="split subdirectory from stage-geometry.py")
     parser.add_argument("output", type=Path, help="new build directory")
+    parser.add_argument("--direct-core", action="store_true",
+                        help="check the signed rows against C14DirectPrefix before terminal replay")
     args = parser.parse_args()
     prepared = args.prepared.resolve()
     output = args.output.resolve()
@@ -106,15 +108,26 @@ def main():
     audit = "#print axioms LatinGap.PairEncoding.C14Linked.all_core_rows_local"
     write(output / "C14GeometryAllMembers.lean", imports + IMPORT.sub("", membership) + "\n"
           + audit + "\nend LatinGap.PairEncoding.C14Linked\n")
-    conclusion = "import C14GeometryAllMembers\nimport C14RawFactored\n\n" + """namespace LatinGap.PairEncoding.C14Linked
+    raw = read(prepared / "C14RawFactored.lean")
+    core_import = ""
+    if args.direct_core:
+        core_import, raw = raw.split("\n", 1)
+        target = "Euler.Batch.C14Archive.coreUnsat.cnf"
+        if not core_import.startswith("import ") or raw.count(target) != 2:
+            raise SystemExit("expected the exact C14 archive core theorem")
+        raw = "import C14DirectPrefix\n" + raw.replace(target, "Euler.C14.Production.ordered11673.cnf")
+        raw = raw.replace("namespace Euler.C14RawFactored",
+                          "set_option maxRecDepth 18000\nset_option maxHeartbeats 0\n\nnamespace Euler.C14RawFactored")
+        core_import += "\n"
+    conclusion = "import C14GeometryAllMembers\nimport C14RawFactored\n" + core_import + "\n" + """namespace LatinGap.PairEncoding.C14Linked
 open Euler.C14RawFactored
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
 """ + "/-- The numbered formula" + conclusion
     write(output / "C14Linked.lean", conclusion)
-    for name in ("C14RawFactored", "C14ImportAudit"):
-        shutil.copyfile(prepared / f"{name}.lean", output / f"{name}.lean")
+    write(output / "C14RawFactored.lean", raw)
+    shutil.copyfile(prepared / "C14ImportAudit.lean", output / "C14ImportAudit.lean")
     order += ["C14GeometryAllMembers", "C14RawFactored", "C14Linked", "C14ImportAudit"]
     write(output / "build-order.txt", "".join(f"{name}.lean\n" for name in order))
     print(f"{len(order)} Lean build units staged")

@@ -1,0 +1,12 @@
+C14SignedRows: exit 0
+C14Codes: exit 0
+C14GeometryMembers00: exit 0
+C14GeometryMembers01: exit 0
+C14GeometryMembers02: exit 0
+C14GeometryMembers03: exit 0
+C14GeometryMembers04: exit 0
+C14GeometryMembers05: exit 0
+C14GeometryMembers06: exit 0
+C14GeometryMembers07: exit 0
+C14GeometryAllMembers: exit 0
+'LatinGap.PairEncoding.C14Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound]

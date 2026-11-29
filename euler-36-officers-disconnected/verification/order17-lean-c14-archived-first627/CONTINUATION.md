@@ -143,7 +143,7 @@ bash replay-other-rup-cores.sh /tmp/c14-c17 /tmp/c15-c17-rup \
   /path/to/kissat /path/to/drat-trim /path/to/lrat-check
 python3 stage-geometry.py /tmp/c14-c17/c14.cnf /tmp/c14-exact/1.cnf /tmp/c14-geometry \
   --core-module C14RawBand35
-python3 stage-geometry-build.py /tmp/c14-geometry/split /tmp/c14-geometry-build
+python3 stage-geometry-build.py /tmp/c14-geometry/split /tmp/c14-geometry-build --direct-core
 ```
 
 The regenerated original CNF and binary DRAT hashes matched the published
@@ -167,9 +167,25 @@ geometric hypotheses of the all-used family and a kernel refutation of
 the exact sorted core. Its compilation and axiom audit remain pending,
 as do the new Lean refutations for C15, C16 and C17.
 
-The grouped geometry source layout updates the four deprecated
+The grouped geometry source layout updates four deprecated
 conditional-rewrite names and removes the same unused simp argument
-from two archived proofs. The generated `build-order.txt` lists the
-strict replay order. The dependency groups and the first four of eight
-membership groups compiled. The last three units need the terminal
-certificate module and can only be verified after its kernel replay.
+from two archived proofs. All 64 membership shards compiled in eight
+groups. The theorem `LatinGap.PairEncoding.C14Linked.all_core_rows_local`
+checks membership of every core row in the numbered geometry formula.
+It audits to `propext`, `Classical.choice`, and `Quot.sound`.
+`Euler.C14RawFactored.rows_match_checked_core` independently proves the
+complete SAT formula equality with just `propext`. Its balanced input
+identity `expected_matches_checked_core` has no axioms. The final
+geometry exclusion needs the terminal certificate module.
+
+With the completed prefix and tail directories and pinned Mathlib on
+`LEAN_PATH`, use the generated `build-order.txt`:
+
+```sh
+BUILD=/tmp/c14-geometry-build
+export LEAN_PATH="$BUILD:/tmp/c14-prefix:/tmp/c14-tail:$LEAN_PATH"
+while IFS= read -r f; do
+  timeout 220 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true -R "$BUILD" \
+    -o "$BUILD/${f%.lean}.olean" "$BUILD/$f" || exit $?
+done < "$BUILD/build-order.txt"
+```
