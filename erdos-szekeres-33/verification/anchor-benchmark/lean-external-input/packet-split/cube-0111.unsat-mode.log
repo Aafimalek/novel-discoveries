@@ -1,0 +1,111 @@
+Command: timeout 60 nice -n 10 KISSAT --unsat CUBES/cube-0111.cnf CUBES/cube-0111.unsat-mode.partial.drat
+Input SHA-256: c1cafd01f6b2b42767c3b9bb719f6ad9d31bd0961bb23b308e456b431662dbd7
+Partial proof SHA-256: f427e8f7f2a15130198d0ddf3f2fa18e9cb710623253ccce6107f89bde768d77
+
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c
+c Version 4.0.4 8af8e56f174b778aef3aa45af9f739b2a5f492c2
+c gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 -W -Wall -O3 -DNDEBUG
+c Sun Nov 29 10:50:35 UTC 2026 Linux Aafi-Datumquest 6.18.58.1-microsoft-standard-WSL2 x86_64
+c
+c ---- [ proving ] -----------------------------------------------------------
+c
+c opened and writing proof to DRAT file:
+c
+c   work/nov29-es33-packets/cube-0111.unsat-mode.partial.drat
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   work/nov29-es33-packets/cube-0111.cnf
+c
+c parsed 'p cnf 37365 474148' header
+c closing input after reading 8630197 bytes (8 MB)
+c finished parsing after 0.69 seconds
+c
+c ---- [ options ] -----------------------------------------------------------
+c
+c --stable=0                       (different from default '1')
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1  binary           remaining
+c        MB reductions conflicts size  tier2     irredundant
+c         level restarts redundant glue  trail           variables
+c
+c *  0.69 28 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 61339 401766 28661 77%
+c (  1.57 37 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 61339 401766 28661 77%
+c .  1.78 37 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 85769 376873 28661 77%
+c f 16.19 39 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 55728 342226 32940 88%
+c ) 16.24 39 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 55728 342226 32940 88%
+c { 18.35 41 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 55728 342226 32940 88%
+c - 25.68 42 68 0 1 168 15 1002 701 3.1 32 10 6 15 47% 55728 342226 32940 88%
+c - 30.33 42 71 0 2 258 14 2003 1304 3.3 35 10 7 16 49% 55728 342226 32940 88%
+c u 34.88 42 72 0 2 345 14 2662 1915 3.5 37 11 7 16 49% 55729 342226 32940 88%
+c v 35.32 42 72 0 2 345 14 2662 1914 3.5 37 11 7 16 49% 55729 342226 32940 88%
+c w 35.59 42 72 0 2 345 14 2662 1914 3.5 37 11 7 16 49% 55729 342226 32940 88%
+c x 35.87 43 72 0 2 345 14 2662 1914 3.5 37 11 7 16 49% 55729 342222 32940 88%
+c t 36.05 43 72 0 2 345 14 2662 1914 3.5 37 11 7 16 49% 55594 342222 32940 88%
+c - 39.56 44 71 0 3 395 13 3418 2054 3.5 37 11 7 16 50% 55594 342222 32940 88%
+c - 47.12 44 71 0 4 554 12 5151 2956 3.3 35 11 7 16 50% 55594 342222 32940 88%
+c - 56.67 44 70 0 5 773 13 7151 3917 3.2 35 11 7 16 50% 55594 342222 32940 88%
+c caught signal 15 (SIGTERM)
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c          39.00   65.56 %  search
+c          39.00   65.56 %  focused
+c          16.60   27.91 %  probe
+c          14.67   24.67 %  preprocess
+c          13.42   22.55 %  factor
+c           2.98    5.02 %  lucky
+c           2.13    3.59 %  simplify
+c           1.48    2.49 %  vivify
+c           0.73    1.24 %  congruence
+c           0.69    1.16 %  parse
+c           0.41    0.69 %  substitute
+c           0.37    0.63 %  sweep
+c           0.12    0.19 %  reduce
+c           0.09    0.15 %  backbone
+c           0.09    0.15 %  transitive
+c =============================================
+c          59.48  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c chronological:                           15                0 %  conflicts
+c conflicts:                             7901              132.81 per second
+c decisions:                            95414               12.08 per conflict
+c factored:                              4279               11 %  variables
+c propagations:                      33648307           565595    per second
+c reductions:                               5             1580    interval
+c restarts:                               818               10    interval
+c switched:                                 0                0    interval
+c vivified:                               153                2 %  checks
+c
+c ---- [ proof ] -------------------------------------------------------------
+c
+c proof_added:                         121269               40 %  per line
+c proof_bytes:                        3145728                3 MB
+c proof_deleted:                       184230               60 %  per line
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 7    used  632 clauses  8.02% accumulated 55.18% tier1
+c focused glue 8    used  494 clauses  6.27% accumulated 61.45%
+c focused glue 9-14 used 1939 clauses 24.59% accumulated 86.04%
+c focused glue 15   used  191 clauses  2.42% accumulated 88.46%
+c focused glue 16   used  167 clauses  2.12% accumulated 90.58% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:         45854720 bytes         44 MB
+c process-time:                            59s              59.48 seconds
+c raising signal 15 (SIGTERM)
+EXIT 124

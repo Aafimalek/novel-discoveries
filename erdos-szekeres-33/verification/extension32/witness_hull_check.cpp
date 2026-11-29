@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <utility>
 #include <vector>
 
 struct Point {
@@ -32,7 +33,7 @@ int hull(std::array<Point,7> const& v,int n) {
     return m-1;
 }
 
-void verify_size(std::vector<Point> const& p,int target) {
+std::pair<uint64_t,uint64_t> verify_size(std::vector<Point> const& p,int target) {
     std::array<Point,7> sub;
     uint64_t cases=0,convex=0;
     auto rec=[&](auto&& self,int depth,int first)->void{
@@ -48,15 +49,15 @@ void verify_size(std::vector<Point> const& p,int target) {
     };
     rec(rec,0,0);
     std::cout << "size " << target << ": " << cases << " checked, " << convex << " convex\n";
-    if(target==6) assert(cases==906192 && convex==39648);
-    if(target==7) assert(cases==3365856 && convex==0);
+    return {cases,convex};
 }
 
 int main(int argc,char** argv){
-    if(argc!=2) return 2;
+    if(argc!=2 && argc!=3) return 2;
     std::ifstream in(argv[1]);
     std::string line;
     std::getline(in,line);
+    if (!line.empty() && line.back()=='\r') line.pop_back();
     assert(line=="x,y");
     std::vector<Point> p;
     while(std::getline(in,line)){
@@ -65,13 +66,24 @@ int main(int argc,char** argv){
         p.push_back({std::stoll(line.substr(0,pos)),std::stoll(line.substr(pos+1))});
     }
     assert(p.size()==32);
-    for(int i=0;i<31;i++) assert(p[i].x<p[i+1].x);
+    if (argc==3) {
+        int removed=std::stoi(argv[2]);
+        if (removed<0 || removed>=32) return 2;
+        p.erase(p.begin()+removed);
+    }
+    const int n=static_cast<int>(p.size());
+    for(int i=0;i<n-1;i++) assert(p[i].x<p[i+1].x);
     int triples=0;
-    for(int i=0;i<32;i++) for(int j=i+1;j<32;j++) for(int k=j+1;k<32;k++){
+    for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) for(int k=j+1;k<n;k++){
         assert(orient(p[i],p[j],p[k])!=0);
         ++triples;
     }
     std::cout << triples << " noncollinear triples\n";
-    verify_size(p,6);
-    verify_size(p,7);
+    if (argc==3) verify_size(p,5);
+    auto [cases6,convex6]=verify_size(p,6);
+    auto [cases7,convex7]=verify_size(p,7);
+    if (argc==2) {
+        assert(cases6==906192 && convex6==39648);
+        assert(cases7==3365856 && convex7==0);
+    }
 }

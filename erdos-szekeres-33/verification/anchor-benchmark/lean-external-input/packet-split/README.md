@@ -44,8 +44,12 @@ timeout 60 nice -n 10 "$KISSAT" "$CUBES/cube-0011.cnf" "$CUBES/cube-0011.partial
 
 The [manifest](manifest.json) pins the ordered inputs and LRATs. The
 [checker log](independent-check.log) and [solver log](cube-0011.solve.log)
-record the observed runs. Try `0111` with the same bounded command after
-replacing the two `0011` path components.
+record the observed runs. A second bounded run used `--unsat` on
+`0111` and also exited 124 after 60 seconds. The partial DRAT has
+SHA-256 `f427e8f7f2a15130198d0ddf3f2fa18e9cb710623253ccce6107f89bde768d77`.
+The exact command and captured output are in
+[the second solver log](cube-0111.unsat-mode.log). The next method
+tested was the [restricted two-insertion search](../../../replacement32/README.md).
 
 ## Lean reduction for the surviving cubes
 

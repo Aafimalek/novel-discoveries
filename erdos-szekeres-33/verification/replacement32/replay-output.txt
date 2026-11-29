@@ -1,0 +1,145 @@
+Stage
+Removed original point 15; insert at final sorted positions (15, 16)
+961 new orientation variables, 9455 new four-set bits
+57660 local clauses, 42618 old convex pentagons, 33015 old convex hexagons, zero old convex heptagons
+10416 variables and 166308 clauses
+SHA-256 99611b76cbc22b72c9029fbe4f2a729e6116eb16941b8d9f52f8a6bbb8c35819
+
+Independent hull
+4495 noncollinear triples
+size 5: 169911 checked, 42618 convex
+size 6: 736281 checked, 33015 convex
+size 7: 2629575 checked, 0 convex
+
+32-point hull regression control
+4960 noncollinear triples
+size 6: 906192 checked, 39648 convex
+size 7: 3365856 checked, 0 convex
+
+Kissat
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c
+c Version 4.0.4 8af8e56f174b778aef3aa45af9f739b2a5f492c2
+c gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 -W -Wall -O3 -DNDEBUG
+c Sun Nov 29 10:50:35 UTC 2026 Linux Aafi-Datumquest 6.18.58.1-microsoft-standard-WSL2 x86_64
+c
+c ---- [ proving ] -----------------------------------------------------------
+c
+c opened and writing proof to DRAT file:
+c
+c   work/nov29-es33-packets/replace15-15-16.drat
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   work/nov29-es33-packets/replace15-15-16.cnf
+c
+c parsed 'p cnf 10416 166308' header
+c closing input after reading 14120864 bytes (13 MB)
+c finished parsing after 0.48 seconds
+c
+c ---- [ options ] -----------------------------------------------------------
+c
+c --stable=0                       (different from default '1')
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1  binary           remaining
+c        MB reductions conflicts size  tier2     irredundant
+c         level restarts redundant glue  trail           variables
+c
+c *  0.48 22 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 17980 148328 10416 100%
+c (  0.52 25 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 17980 148328 10416 100%
+c .  0.52 25 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 17980 148328 10416 100%
+c =  0.92 52 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 35960 148301 10412 100%
+c f  1.28 52 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 23515 148084 11257 108%
+c )  1.29 52 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 23515 148084 11257 108%
+c {  1.39 53 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 23515 148084 11257 108%
+c i  1.53 38 18 0 0  2 2 162 144 3.5 12 3 2 6 47% 23522 148084 9810 94%
+c i  1.58 39 16 0 0  2 2 201 168 3.4 11 3 2 6 51% 23529 148084 9480 91%
+c i  1.58 39 16 0 0  2 2 202 168 3.4 11 3 2 6 51% 23529 148084 9145 88%
+c i  1.65 40 15 0 0  2 2 245 199 3.2 10 3 2 6 52% 23534 148084 9106 87%
+c i  1.66 40 15 0 0  2 2 249 197 3.2 10 3 2 6 52% 23536 148084 9104 87%
+c }  1.67 40 15 0 0  2 2 252 197 3.2 10 3 2 6 52% 23537 148084 7063 68%
+c 0  1.67 40 15 0 0  2 2 252 197 3.2 10 3 2 6 52% 23537 148084 7063 68%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.77   46.20 %  preprocess
+c           0.77   46.18 %  probe
+c           0.48   28.58 %  parse
+c           0.30   18.03 %  factor
+c           0.28   16.88 %  search
+c           0.28   16.88 %  focused
+c           0.26   15.77 %  sweep
+c           0.13    7.93 %  congruence
+c           0.13    7.93 %  lucky
+c           0.07    4.23 %  substitute
+c           0.00    0.19 %  backbone
+c           0.00    0.00 %  simplify
+c =============================================
+c           1.67  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c conflicts:                              252              149.05 per second
+c decisions:                              572                2.27 per conflict
+c factored:                               845                8 %  variables
+c iterations:                               6                0 %  variables
+c propagations:                        307976           182153    per second
+c restarts:                                 2              126    interval
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 2 used 116 clauses 43.61% accumulated 59.02% tier1
+c focused glue 3 used  41 clauses 15.41% accumulated 74.44%
+c focused glue 4 used  28 clauses 10.53% accumulated 84.96%
+c focused glue 5 used  29 clauses 10.90% accumulated 95.86% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:         54575104 bytes         52 MB
+c process-time:                             2s               1.67 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
+EXIT 20
+
+DRAT-trim with LRAT extraction
+
+c turning on binary mode checking
+
+c parsing input formula with 10416 variables and 166308 clauses
+
+c finished parsing, read 300587 bytes from proof file
+
+c detected empty clause; start verification via backward checking
+
+c 4187 of 166308 clauses in core
+
+c 1624 of 29517 lemmas in core using 14033 resolution steps
+
+c 329 RAT lemmas in core; 0 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 11.640 seconds
+
+Independent LRAT checker
+c parsed a formula with 10416 variables and 166308 clauses
+c VERIFIED
+c allocated 1024 3788703 234360
+c Added clauses = 167932.  Deleted clauses = 167894.  Max live clauses = 166308
+c verification time = 4.16 secs
