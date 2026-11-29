@@ -1,0 +1,5 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Command: lean -j1 -M500 -DwarningAsError=true -o TEMP/OneFanout.olean OneFanout.lean
+'SingerCircuit.interface_rectangle' depends on axioms: [propext]
+'SingerCircuit.rectangle_one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerCircuit.one_excess' depends on axioms: [propext, Classical.choice, Quot.sound]

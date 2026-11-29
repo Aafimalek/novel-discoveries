@@ -1,8 +1,22 @@
-# Shared Singer circuit synthesis and a 23-gate lower checkpoint
+# Shared Singer circuit synthesis and a 24-gate lower checkpoint
 
 This uses the normalized flag (point 0, line 0) and the exact gate basis of NormalizeGap17744.lean and upstream revision 44678d135906cbc2060a55ec227b229b6dadd38f. Both outputs accept every one of the 45 retained incidences. Their hit families on all 234 reduced quadrangle profiles are disjoint. In each of the 318 witness cases, each output must accept its assigned quadrangle and reject the other.
 
 ## Written gate bound
+
+The [one-fanout argument](one-fanout-proof.md) proves that every shared list
+in this normalized setting needs at least 24 gates. Its exact replay
+checks that the conjunction's true pairs are exactly the retained
+incidences. The verified graph stays connected under every vertex
+deletion and has no 4-cycle. Lean checks the outdegree, Boolean interface
+and rectangle lemmas in `OneFanout.lean`. The full circuit argument is
+written mathematics. The 56-gate target remains open.
+
+Run `python3 check_read_twice.py` and
+`lean -j1 -M500 -DwarningAsError=true OneFanout.lean`. The logs record
+the exact graph counts and the axiom audit.
+
+### Read-once checkpoint
 
 The conjunction of the two outputs can be computed with one extra gate on the shared list. The conjunction accepts every retained incidence and rejects every reduced quadrangle. Every active singleton occurs in a reduced quadrangle, so the conjunction rejects all of them. As every active variable occurs in a positive incidence, toggling that variable on its incident partner's singleton shows that all 24 active variables are essential.
 
