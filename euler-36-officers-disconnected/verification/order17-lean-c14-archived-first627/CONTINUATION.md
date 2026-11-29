@@ -74,16 +74,17 @@ C result verifies unsatisfiability of the sorted core computationally.
 
 The smaller proof bands carry the verified prefix declarations into a fresh
 Lean process and retain the same sorted-core constant. They process the
-original LRAT in order, including deletions. The first three 128-addition
-bands compiled through raw IDs 11822, 11980, and 12120 with `propext` only.
-The clean `Euler.C14.Production.exactArchiveThrough9837` then binds these
-384 additional declarations to the indexed archive. Its audit is
-`propext`, `Classical.choice`, and `Quot.sound`. Its statement covers
-1,012 additions inclusive through raw ID 12120.
+original LRAT in order, including deletions. The first eight 128-addition
+bands compiled through raw ID 13023, each with `propext` only.
+`Euler.C14.Production.exactArchiveThrough9837` and
+`Euler.C14.Production.exactArchiveThrough10477` bind the first 384 and
+1,024 additional declarations to the indexed archive. Each audits to
+`propext`, `Classical.choice`, and `Quot.sound`. They cover 1,012 and
+1,652 additions inclusive, ending at raw IDs 12120 and 13023.
 
 ```sh
-python3 replay-tail.py /tmp/c14-prefix /tmp/c14-tail --lean "$LEAN_BIN" --max-bands 3
-python3 replay-tail.py /tmp/c14-prefix /tmp/c14-tail --lean "$LEAN_BIN" --max-bands 4 --resume
+python3 replay-tail.py /tmp/c14-prefix /tmp/c14-tail --lean "$LEAN_BIN" --max-bands 8
+python3 replay-tail.py /tmp/c14-prefix /tmp/c14-tail --lean "$LEAN_BIN" --resume
 ```
 
 Use pinned Mathlib on `LEAN_PATH`. To rebuild the additional indexed

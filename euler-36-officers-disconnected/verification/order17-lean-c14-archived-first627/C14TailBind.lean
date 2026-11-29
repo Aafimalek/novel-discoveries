@@ -1,5 +1,5 @@
 import C14DirectBind
-import C14RawBand03
+import C14RawBand08
 
 open Lean Elab Command Term
 
@@ -41,17 +41,19 @@ elab "bind_archived_tail " lrat:term:max : command =>
             value := mkApp2 (Lean.mkConst ``transportDirect) row (Lean.mkConst previous)
           }
           proofs := proofs.push (mkApp2 (Lean.mkConst ``directSingleton) (mkNatLit slot) (Lean.mkConst claim))
-          if id == 12120 then break
-    unless proofs.size == 384 do
-      throwError "expected the first three tail bands"
-    let name := `Euler.C14.Production.exactArchiveThrough9837
-    let ty := mkAppN (Lean.mkConst ``GoodBelow) #[
-      Lean.mkConst ``archivedGlobalCore, Lean.mkConst ``rowAt, mkNatLit 9837]
-    let value := mkApp (balanceTail proofs 0 proofs.size) (Lean.mkConst ``exactArchiveThrough9453)
-    addDecl <| .thmDecl {name, levelParams := [], type := ty, value}
+          if id == 13023 then break
+    unless proofs.size == 1024 do
+      throwError "expected the first eight tail bands"
+    for (suffix, count) in [("exactArchiveThrough9837", 384), ("exactArchiveThrough10477", 1024)] do
+      let name := Name.str `Euler.C14.Production suffix
+      let ty := mkAppN (Lean.mkConst ``GoodBelow) #[
+        Lean.mkConst ``archivedGlobalCore, Lean.mkConst ``rowAt, mkNatLit (9453 + count)]
+      let value := mkApp (balanceTail proofs 0 count) (Lean.mkConst ``exactArchiveThrough9453)
+      addDecl <| .thmDecl {name, levelParams := [], type := ty, value}
 
 bind_archived_tail (include_str "1.lrat")
 
 #print axioms Euler.C14.Production.exactArchiveThrough9837
+#print axioms Euler.C14.Production.exactArchiveThrough10477
 
 end Euler.C14.Production
