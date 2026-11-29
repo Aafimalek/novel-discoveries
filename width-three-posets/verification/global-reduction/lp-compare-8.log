@@ -1,0 +1,9 @@
+{"n": 1, "both": 0, "lean_only": 0, "lp_only": 0, "neither": 0, "neither_fork_at_b": 0, "neither_other": 0, "seconds": 0.0}
+{"n": 2, "both": 0, "lean_only": 0, "lp_only": 0, "neither": 0, "neither_fork_at_b": 0, "neither_other": 0, "seconds": 0.0}
+{"n": 3, "both": 2, "lean_only": 0, "lp_only": 0, "neither": 0, "neither_fork_at_b": 0, "neither_other": 0, "seconds": 0.0}
+{"n": 4, "both": 30, "lean_only": 0, "lp_only": 0, "neither": 2, "neither_fork_at_b": 2, "neither_other": 0, "seconds": 0.0}
+{"n": 5, "both": 266, "lean_only": 0, "lp_only": 0, "neither": 24, "neither_fork_at_b": 24, "neither_other": 0, "seconds": 0.3}
+{"n": 6, "both": 2160, "lean_only": 0, "lp_only": 0, "neither": 214, "neither_fork_at_b": 214, "neither_other": 0, "seconds": 4.0}
+{"n": 7, "both": 17520, "lean_only": 0, "lp_only": 0, "neither": 1778, "neither_fork_at_b": 1778, "neither_other": 0, "seconds": 53.0}
+{"n": 8, "both": 147862, "lean_only": 0, "lp_only": 0, "neither": 14862, "neither_fork_at_b": 14848, "neither_other": 14, "seconds": 633.2}
+{"examples": [{"down": [0, 168, 208, 160, 192, 128, 128, 0], "a": 0, "b": 7, "D": [5, 7], "S": [1, 2, 3, 4, 5, 6, 7]}, {"down": [0, 168, 208, 160, 192, 128, 128, 0], "a": 0, "b": 7, "D": [6, 7], "S": [1, 2, 3, 4, 5, 6, 7]}, {"down": [0, 200, 240, 192, 160, 128, 128, 0], "a": 0, "b": 7, "D": [6, 7], "S": [1, 2, 3, 4, 5, 6, 7]}, {"down": [0, 200, 240, 192, 224, 128, 128, 0], "a": 0, "b": 7, "D": [6, 7], "S": [1, 2, 3, 4, 5, 6, 7]}, {"down": [0, 136, 240, 128, 224, 192, 128, 0], "a": 0, "b": 7, "D": [6, 7], "S": [1, 2, 3, 4, 5, 6, 7]}]}

@@ -97,8 +97,13 @@ def simplex_max(rows, nvars):
     return y, const
 
 
-def lp_certificate(S, D, down, exts=None):
-    """S: branch list, D: set of labels (ideal). Returns weights dict or None."""
+def lp_certificate(S, D, down, exts=None, extra=()):
+    """S: branch list, D: set of labels (ideal). Returns weights dict or None.
+
+    `extra` is a list of ordered pairs (u, w) of branch labels; each adds the
+    hypothesis Pr(u before w) > 2/3, i.e. the constraint
+    sum_sigma [u <_sigma w] sum_k delta_{sigma,k} k > (2/3) sum delta k,
+    with its own nonnegative multiplier (coefficient 3k[u<w] - 2k)."""
     if exts is None:
         exts = linear_extensions(S, down)
     m = len(S)
@@ -106,12 +111,13 @@ def lp_certificate(S, D, down, exts=None):
     for sigma in exts:
         pos = {z: i + 1 for i, z in enumerate(sigma)}
         for k in range(1, m + 2):
-            rows.add(tuple((k - 3 * min(pos[z], k)) if z in D else (3 * min(pos[z], k) - 2 * k)
-                           for z in S))
-    y, val = simplex_max(sorted(rows), m)
+            rows.add(tuple([(k - 3 * min(pos[z], k)) if z in D else (3 * min(pos[z], k) - 2 * k)
+                            for z in S] +
+                           [3 * k * (pos[u] < pos[w]) - 2 * k for (u, w) in extra]))
+    y, val = simplex_max(sorted(rows), m + len(extra))
     if val == 0:
         return None
     assert val == 1
     for r in rows:                         # exact re-check of the certificate
         assert sum(c * w for c, w in zip(r, y)) <= 0
-    return dict(zip(S, y))
+    return dict(zip(list(S) + [tuple(p) for p in extra], y))
