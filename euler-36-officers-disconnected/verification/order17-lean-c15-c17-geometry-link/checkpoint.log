@@ -1,0 +1,16 @@
+Lean 4.36.0 revision 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Staging: python stage-geometry.py case original.cnf core.cnf NEW_DIR
+C15 arithmetic replay: 10532 core leaf rows matched
+C16 arithmetic replay: 9898 core leaf rows matched
+C17 arithmetic replay: 11501 core leaf rows matched
+Lean command: lean -j1 -M2450 -DwarningAsError=true -R ROOT -o MODULE.olean MODULE.lean
+'LatinGap.PairEncoding.SatGeometryTransport.holdsRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SatGeometryTransport.satOrderedLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SatGeometryTransport.satRawLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SatGeometryTransport.satAnd' depends on axioms: [propext]
+C15GeometryCodes exit 0
+C15GeometryBand00 exit 0
+C15GeometryBand01 exit 0
+C15GeometryBand02 exit 0
+C15GeometryBand03 exit 0
