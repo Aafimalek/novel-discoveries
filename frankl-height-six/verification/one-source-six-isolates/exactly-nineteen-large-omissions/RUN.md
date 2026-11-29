@@ -19,3 +19,22 @@ flags had SHA-256
 `aa2ffec36b7a4be1224d054f37b6c33d7cdcc3a2b195edf6cd8c20b33b73fed6`.
 This hash records the run, since the binary can vary with the compiler
 and platform. The portable checks compare source and stdout bytes.
+
+The first nineteen-omission JavaScript trial reused the archived graph
+census with a 240-second deadline and exited 124 with empty stdout. The
+checked retry below used the same graph census with a 540-second deadline
+and affinity mask 2. It returned zero after 239 wall seconds with empty
+stderr. Its stdout is [replay-archive-19.log](replay-archive-19.log).
+The executable definitions come from the checksummed eighteen-omission
+source. The wrapper changes the omission count and checks the resulting
+counts against the C++ replay.
+
+```powershell
+$process = Start-Process -FilePath (Get-Command node).Source `
+    -ArgumentList 'replay-archive-19.cjs' -PassThru -WindowStyle Hidden `
+    -RedirectStandardOutput 'archive-19.stdout' -RedirectStandardError 'archive-19.stderr'
+$process.ProcessorAffinity = 2
+if (-not $process.WaitForExit(540000)) { Stop-Process -Id $process.Id; exit 124 }
+$process.Refresh()
+exit $process.ExitCode
+```

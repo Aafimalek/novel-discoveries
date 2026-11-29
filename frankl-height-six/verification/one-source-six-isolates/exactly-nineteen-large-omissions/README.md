@@ -15,9 +15,10 @@ absent there are at least `k` absent triples. Consequently `k ≤ 9` here.
 The [C++ checker](replay.cpp) enumerates all size-`k` four-set hole families
 up to the six-isolate permutation group. Fixing each such family, it
 enumerates every size-`(19−k)` triple mask satisfying the incidence test,
-up to the stabilizer of the four-set holes. The earlier JavaScript
-construction first chooses three missing triples below each absent
-four-set and then fills the remaining triple holes.
+up to the stabilizer of the four-set holes. The [independent replay](replay-archive-19.cjs)
+reuses the archived JavaScript construction. It first chooses three
+missing triples below each absent four-set and then fills the remaining
+triple holes.
 
 For fixed holes, the C++ checker tests all potentially present pairs of
 distinct traces whose union is a high hole. Both high traces present make
@@ -50,11 +51,15 @@ timeout 240s /tmp/frankl-replay 18 19 > /tmp/frankl-replay-18-19.log
 cmp replay.log /tmp/frankl-replay-18-19.log
 timeout 240s node ../exactly-eighteen-large-omissions/replay.cjs > /tmp/frankl-archive-18.log
 cmp ../exactly-eighteen-large-omissions/replay.log /tmp/frankl-archive-18.log
+timeout 540s node replay-archive-19.cjs > /tmp/frankl-archive-19.log
+cmp replay-archive-19.log /tmp/frankl-archive-19.log
 ```
 
 The C++ control at eighteen omissions matches each archived filter count.
-The unmodified archived eighteen-omission replay also passed. This packet
-contains no Lean theorem.
+The unmodified archived eighteen-omission replay passed, as did the
+independent nineteen-omission replay. Both implementations give the
+same nineteen-omission type counts, filter counts and survivor orbit
+count. This packet contains no Lean theorem.
 
 The [follow-up packet](../remaining-large-omissions/README.md) covers
 twenty through thirty-five with the same C++ checker.
