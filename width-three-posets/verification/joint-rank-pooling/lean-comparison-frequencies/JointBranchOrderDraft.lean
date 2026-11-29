@@ -10,9 +10,9 @@ namespace WidthThree
 
 noncomputable section
 
-private abbrev countJoint {γ : Type*} (E : γ → Prop) := Nat.card {r : γ // E r}
+abbrev countJoint {γ : Type*} (E : γ → Prop) := Nat.card {r : γ // E r}
 
-private theorem countJoint_iff {γ : Type*} {E F : γ → Prop}
+theorem countJoint_iff {γ : Type*} {E F : γ → Prop}
     (h : ∀ r, E r ↔ F r) : countJoint E = countJoint F :=
   Nat.card_congr (Equiv.subtypeEquivProp (funext fun r => propext (h r)))
 
@@ -40,7 +40,7 @@ private theorem countJoint_split {γ : Type*} [Finite γ] (E F : γ → Prop) :
   rw [Nat.card_sum, Nat.card_congr e₁, Nat.card_congr e₂] at h
   exact h.symm
 
-private theorem jointPartition {γ κ : Type*} [Finite γ] [Fintype κ]
+theorem jointPartition {γ κ : Type*} [Finite γ] [Fintype κ]
     (E : γ → Prop) (tag : γ → κ) :
     countJoint E = ∑ t : κ, countJoint (fun r => E r ∧ tag r = t) := by
   let S := Σ t : κ, {r : γ // E r ∧ tag r = t}
@@ -61,10 +61,10 @@ variable {α : Type*} [PartialOrder α] [Fintype α] {n : ℕ}
 private abbrev jointCutIndex (a b : α) (R : Ranking α n) :=
   (beforeSet R a (Branch a b)).card
 
-private abbrev jointCondPrefix (a b : α) (E : Ranking α n → Prop) (k : ℕ) :=
+abbrev jointCondPrefix (a b : α) (E : Ranking α n → Prop) (k : ℕ) :=
   countJoint (fun R => E R ∧ jointCutIndex a b R < k)
 
-private theorem jointCondPrefix_succ (a b : α) (E : Ranking α n → Prop) (k : ℕ) :
+theorem jointCondPrefix_succ (a b : α) (E : Ranking α n → Prop) (k : ℕ) :
     jointCondPrefix a b E (k + 1) = jointCondPrefix a b E k + Nat.card (BinGiven a b k E) := by
   have h := countJoint_split (fun R => E R ∧ jointCutIndex a b R < k + 1)
     (fun R => jointCutIndex a b R < k)
@@ -86,11 +86,11 @@ private theorem jointCondPrefix_succ (a b : α) (E : Ranking α n → Prop) (k :
     · exact fun hr => ⟨⟨hr.2,by have := hr.1; omega⟩,by have := hr.1; omega⟩
   simpa only [h₁,h₂] using h
 
-private theorem jointCondPrefix_zero (a b : α) (E : Ranking α n → Prop) :
+theorem jointCondPrefix_zero (a b : α) (E : Ranking α n → Prop) :
     jointCondPrefix a b E 0 = 0 := by
   exact Nat.card_eq_zero.mpr (Or.inl ⟨fun R => Nat.not_lt_zero _ R.property.2⟩)
 
-private theorem jointBefore_eq_condPrefix_of_constant
+theorem jointBefore_eq_condPrefix_of_constant
     {a b z : α} (hba : ¬ b ≤ a) (hz : Branch a b z) (E : Ranking α n → Prop)
     (k : ℕ) (hk : ∀ R, E R → branchPosition R a b z = k) :
     countJoint (fun R => E R ∧ R.rank a < R.rank z) = jointCondPrefix a b E k := by

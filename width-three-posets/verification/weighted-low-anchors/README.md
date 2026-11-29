@@ -2,9 +2,9 @@
 
 A local sufficient test for a proposed low/high gap in the width-three
 good-pair method. This strictly improves the equal-weight/repeated-anchor
-budget at a specific cut. The rank and antitone-count inequalities have a
-Lean proof. The reduction from posets to the rank and antitonicity
-hypotheses is a written argument.
+budget at a specific cut. The rank and comparison-count inequalities
+have a Lean proof. The downset and gate bounds that supply the rank
+hypotheses for ordinal two-rail blocks use the written argument.
 
 Use the good pair, exclusive branch S, and ordinal two-rail block of the
 [downset criterion](../ordinal-downset-credit/README.md). In a hypothetical
@@ -101,9 +101,7 @@ Assume the bins are antitone and both rank hypotheses of
 total head and anchor weights. If \(T\) is the sum of the bin sizes and
 \(X,Y,R,S\) are the four pooled prefix counts, the theorem forbids
 \(2T<3X, 2T<3Y, 3R<T, 3S<T\) simultaneously. The fiber sizes may vary
-and the fiberwise maps may be arbitrary. Applying this theorem to an
-ambient poset uses the written identification of its fibers, ranks, and
-swap injection.
+and the fiberwise maps may be arbitrary.
 
 Run from this directory with Python 3 and Elan:
 
@@ -119,6 +117,30 @@ dependency order with warnings as errors. The final three theorems use
 records all ten new axiom audits.
 
 ## Poset scope
+
+`weightedRankingGap_impossible` applies the same threshold contradiction
+to the actual finite-poset `Ranking P n` type. All four labels must
+belong to the exclusive branch, and `b ≤ a` is excluded. Every strict
+predecessor of `a` must strictly precede `b`. Assume the two rank
+hypotheses on every full ranking. The proof invokes the finite-poset
+swap injection to make the cut bins antitone on each fixed
+four-position class, then sums over all such classes. The two audited
+endpoints are `weightedComparisonCount_of_anchor_budget` and
+`weightedRankingGap_impossible`.
+
+Use a clean Linux build with the pinned compiled Mathlib and package
+paths exported as `LEAN_PATH` and the pinned Lean on `PATH` or given by
+`LEAN_BIN`. Run from this directory:
+
+```sh
+bash check-poset.sh /path/to/new-build-directory /path/to/mathlib
+```
+
+The [poset build log](poset-audit.log) reports the theorem axiom audits.
+The new modules build with warnings as errors. Two older archived
+prerequisites emit style warnings on the pinned toolchain.
+The downset and head gate estimates for the specific branch below, and
+the full ordinal propagation, use the written structural argument.
 
 This is a local replacement for the two-incomparable-head check in
 ordinal propagation. It does not remove the need to check other
