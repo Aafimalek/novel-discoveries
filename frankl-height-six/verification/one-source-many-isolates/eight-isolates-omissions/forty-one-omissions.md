@@ -186,3 +186,30 @@ The same enumerator's default 40-budget mode and the previous
 40-budget exclusion were replayed as a regression control. Replay
 logs and hashes are in [the receipt](replay-forty-one-receipt.txt).
 The next unexcluded eight-isolate count is 42.
+
+## Lean check for the leaf-frequency step
+
+[FranklColeafSlice.lean](../../../lean/FranklColeafSlice.lean) proves
+`FranklForcingFiber.coleaf_slice_pair_omissions_unique` and
+`FranklForcingFiber.coleaf_slice_one_leaf_missed_at_most_half`.
+Assume a finite union-closed family of subsets of `D` with no strict
+four-member chain that contains both `D` and each `D.erase x`
+for `x ∈ D`. For any distinct `u,v ∈ D`, there is at most one
+member omitting both, and at least one of `u,v` has twice its
+omission count at most the family size. This is the leaf-slice
+step after erasing the common isolate trace `U`. The full
+41-omission proof uses the preceding written reductions and replays.
+
+With the pinned Mathlib dependency objects on `LEAN_PATH`, replay
+from the Frankl project directory:
+
+```sh
+SRC="$PWD/lean/FranklColeafSlice.lean"
+OUT="$(mktemp -d)"
+lean -j1 -M2450 -DwarningAsError=true --root="$PWD/lean" \
+  -o "$OUT/FranklColeafSlice.olean" "$SRC"
+```
+
+Both audits list only `propext`, `Classical.choice`, and
+`Quot.sound`. The [clean replay](coleaf-lean-replay.txt) records
+the pinned revisions, source hash and checker output.
