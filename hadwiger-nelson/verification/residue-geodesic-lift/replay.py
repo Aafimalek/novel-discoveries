@@ -86,7 +86,24 @@ def quotient_spectrum(residues, norm_one):
     print(f"quotient adjacency spectrum {dict(sorted(spectrum.items()))}", flush=True)
 
 
-def lift():
+def geodesic_section(reps, ordered_steps):
+    start = (0,) * K
+    base = {start: (0,) * ball.K}
+    depth = {start: 0}
+    pending = deque([start])
+    while pending:
+        u = pending.popleft()
+        for step in ordered_steps:
+            v = plus(u, step)
+            if v in base:
+                continue
+            base[v] = ball.add(base[u], reps[step])
+            depth[v] = depth[u] + 1
+            pending.append(v)
+    return base, depth
+
+
+def lift(reverse_section=False):
     residues, norm_one = field_rows()
     quotient_spectrum(residues, norm_one)
     directions = ball.complete_directions()
@@ -105,26 +122,17 @@ def lift():
             reps[tuple(-x % 3 for x in r)] = ball.neg(v)
     assert set(reps) == norm_one
 
-    # One canonical lift for each residue along a shortest residue path,
-    # followed by one local star per canonical lift.
-    start = (0,) * K
-    base = {start: (0,) * ball.K}
-    depth = {start: 0}
-    pending = deque([start])
+    # Lift each residue along a shortest path and add the star at every lift.
     ordered_steps = sorted(reps)
-    while pending:
-        u = pending.popleft()
-        for step in ordered_steps:
-            v = plus(u, step)
-            if v in base:
-                continue
-            base[v] = ball.add(base[u], reps[step])
-            depth[v] = depth[u] + 1
-            pending.append(v)
+    base, depth = geodesic_section(reps, ordered_steps)
     assert set(base) == set(residues) and all(residue(v) == r for r, v in base.items())
     assert len(set(base.values())) == len(base)
-    points = sorted(set(base.values()) |
-                    {ball.add(v, d) for v in base.values() for d in reps.values()})
+    centers = set(base.values())
+    if reverse_section:
+        reverse, reverse_depth = geodesic_section(reps, ordered_steps[::-1])
+        assert reverse_depth == depth and all(residue(v) == r for r, v in reverse.items())
+        centers.update(reverse.values())
+    points = sorted(centers | {ball.add(v, d) for v in centers for d in reps.values()})
     index = {v: i for i, v in enumerate(points)}
     edges = [(i, j) for i, v in enumerate(points) for d in unoriented
              if (j := index.get(ball.add(v, d))) is not None]
@@ -150,7 +158,7 @@ def lift():
         pending.extend(reached)
     assert len(seen) == len(points)
 
-    print(f"{len(base)} canonical lifts, maximum residue distance {max(depth.values())}", flush=True)
+    print(f"{len(centers)} canonical lifts, maximum residue distance {max(depth.values())}", flush=True)
     print(f"{len(points)} points; {len(edges)} edges; {len(used)} directions", flush=True)
     print(f"all {len(quotient)} quotient edges have a unit-distance lift", flush=True)
     print(f"graph SHA-256 {sha256(canon_json([points, sorted(edges)])).hexdigest()}", flush=True)
@@ -183,12 +191,14 @@ def main():
     group.add_argument("--solve", type=int, choices=(3, 4, 5, 6))
     group.add_argument("--verify", type=Path)
     group.add_argument("--three-color-cnf", type=Path)
+    p.add_argument("--reverse-section", action="store_true",
+                   help="include the stars from both shortest-path tie orders")
     p.add_argument("--conflicts", type=int, default=20000)
     p.add_argument("--write", type=Path)
     args = p.parse_args()
     if args.write is not None and args.solve is None:
         p.error("--write requires --solve")
-    points, edges, adjacent, directions = lift()
+    points, edges, adjacent, directions = lift(args.reverse_section)
     contradiction = ball.diamond_obstruction(edges, adjacent)
     print(f"three-color diamond contradiction {contradiction}", flush=True)
     if args.three_color_cnf:

@@ -26,3 +26,28 @@ lrat-check /tmp/lift3.cnf /tmp/lift3.lrat
 Use `drat-trim` and `lrat-check` built from `marijnheule/drat-trim` at `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`. To regenerate the DRAT, run `cadical --no-binary -c 12000 /tmp/lift3.cnf /tmp/lift3.drat` with CaDiCaL 2.1.2. The recorded run used the Windows binary bundled with Lean 4.36.0, SHA-256 `86eac1820396f4cd8b052f9596e41533fe6d561fee2fb161460215ecf6cf60f6`. It returned exit 20 after 165 conflicts.
 
 The input code and catalogue come from commit `57cf1073edd61ac9a6ad4585b3db495dbe16c089`. `SHA256SUMS` uses LF checkouts. The replay log records the hashes of the generated graph, CNF, LRAT and checker binaries.
+
+## Two shortest-path sections
+
+Using both orders of the residue steps for breadth-first search gives 1,014
+distinct geometric star centers. The union lifts to a connected induced
+unit-distance graph with 14,419 points, 58,416 edges, and 38 unoriented
+directions. It witnesses all 10,206 quotient edges. An independent
+translation check verifies the four-color class sizes
+3,975, 3,488, 4,467, and 2,489. Three-colorability of this exact graph is
+refuted by the checked 43,257-variable, 189,667-clause CNF. The refutation
+uses 104 derived clauses after trimming, each reverse unit propagation.
+Thus the two-section graph also has chromatic number four.
+
+```sh
+python3 replay.py --reverse-section --verify double-section-colors-4.json
+python3 replay.py --reverse-section --three-color-cnf /tmp/lift-double-3.cnf
+drat-trim /tmp/lift-double-3.cnf double-section-three-color.drat -L /tmp/lift-double-3.lrat
+lrat-check /tmp/lift-double-3.cnf /tmp/lift-double-3.lrat
+```
+
+Use the same Python and checker versions as above. The four-color search
+used `--reverse-section --solve 4 --conflicts 12000`. The DRAT generation
+used `cadical --no-binary -c 12000 /tmp/lift-double-3.cnf /tmp/lift-double.drat`.
+The exact inputs and independent check results are in
+`double-section-replay.log`.

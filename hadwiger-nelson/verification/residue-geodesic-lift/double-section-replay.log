@@ -1,0 +1,57 @@
+Python 3.13.17
+Four-color search via python-sat 1.8.dev24 / CaDiCaL 1.9.5: python3 replay.py --reverse-section --solve 4 --conflicts 12000 --write double-section-colors-4.json
+quotient adjacency spectrum {-8: 112, -5: 84, -2: 168, 1: 84, 4: 168, 7: 84, 10: 28, 28: 1}
+1014 canonical lifts, maximum residue distance 3
+14419 points; 58416 edges; 38 directions
+all 10206 quotient edges have a unit-distance lift
+graph SHA-256 39dd650ae248bb1a9e5509ec0fac1b2fada3670d402be30765e44d9ca48ac685
+three-color diamond contradiction None
+4-core has 12535 vertices
+search 4 colors, conflict budget 12000, status True
+independently verified 4-color class sizes [3975, 3488, 4467, 2489]
+Independent translation audit: python3 replay.py --reverse-section --verify double-section-colors-4.json
+quotient adjacency spectrum {-8: 112, -5: 84, -2: 168, 1: 84, 4: 168, 7: 84, 10: 28, 28: 1}
+1014 canonical lifts, maximum residue distance 3
+14419 points; 58416 edges; 38 directions
+all 10206 quotient edges have a unit-distance lift
+graph SHA-256 39dd650ae248bb1a9e5509ec0fac1b2fada3670d402be30765e44d9ca48ac685
+three-color diamond contradiction None
+independently verified 4-color class sizes [3975, 3488, 4467, 2489]
+Three-color encoding: python3 replay.py --reverse-section --three-color-cnf /tmp/lift-double-3.cnf
+CaDiCaL 2.1.2: cadical --no-binary -c 12000 /tmp/lift-double-3.cnf /tmp/lift-double.drat
+Independent checker revision 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+drat-trim /tmp/lift-double-3.cnf double-section-three-color.drat -L /tmp/lift-double-3.lrat
+
+c parsing input formula with 43257 variables and 189667 clauses
+
+c finished parsing
+
+c detected empty clause; start verification via backward checking
+
+c 1323 of 189667 clauses in core
+
+c 104 of 906 lemmas in core using 5540 resolution steps
+
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 1.254 seconds
+lrat-check /tmp/lift-double-3.cnf /tmp/lift-double-3.lrat
+c parsed a formula with 43257 variables and 189667 clauses
+c VERIFIED
+c allocated 1024 853501 432570
+c Added clauses = 189771.  Deleted clauses = 189729.  Max live clauses = 189667
+c verification time = 0.88 secs
+Default one-section regression: python3 replay.py --verify colors-4.json
+quotient adjacency spectrum {-8: 112, -5: 84, -2: 168, 1: 84, 4: 168, 7: 84, 10: 28, 28: 1}
+729 canonical lifts, maximum residue distance 3
+10094 points; 38346 edges; 34 directions
+all 10206 quotient edges have a unit-distance lift
+graph SHA-256 15b60490981ebe15e2f35ad0bc1c26ba09f2bacaa0f3a3612f3ec8476f9d3e50
+three-color diamond contradiction None
+independently verified 4-color class sizes [3859, 2413, 3076, 746]
+c2a04d573c31aac6b77c1d6f78bada7f6bdb534c30c45c2bc674eff6e8252973  nov29-double-section-3.cnf
+9c7e2fb8614c59e58baa34e9cd6f7290e545c8c5d795bb0eaa96f4697ebbffe2  nov29-double-section-3.drat
+0d48b6708684adc79da93c2e1ad5d86c518a17bb9fb38a4d5917adbb131bff3d  nov29-double-section-3.lrat
+44958870397d2864c18a23a0c079ddb0861c2b9f374f6daf6bf064c7ed3f58ef  nov29-double-section-4.json
