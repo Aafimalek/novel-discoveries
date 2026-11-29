@@ -1,0 +1,64 @@
+python3 replay.py --solve 4 --conflicts 12000 --write /tmp/lift-colors-4.json
+729 canonical lifts, maximum residue distance 3
+10094 points; 38346 edges; 34 directions
+all 10206 quotient edges have a unit-distance lift
+graph SHA-256 15b60490981ebe15e2f35ad0bc1c26ba09f2bacaa0f3a3612f3ec8476f9d3e50
+three-color diamond contradiction None
+4-core has 8671 vertices
+search 4 colors, conflict budget 12000, status True
+independently verified 4-color class sizes [3859, 2413, 3076, 746]
+
+python3 replay.py --verify colors-4.json
+quotient adjacency spectrum {-8: 112, -5: 84, -2: 168, 1: 84, 4: 168, 7: 84, 10: 28, 28: 1}
+729 canonical lifts, maximum residue distance 3
+10094 points; 38346 edges; 34 directions
+all 10206 quotient edges have a unit-distance lift
+graph SHA-256 15b60490981ebe15e2f35ad0bc1c26ba09f2bacaa0f3a3612f3ec8476f9d3e50
+three-color diamond contradiction None
+independently verified 4-color class sizes [3859, 2413, 3076, 746]
+
+python3 replay.py --three-color-cnf /tmp/lift3.cnf
+quotient adjacency spectrum {-8: 112, -5: 84, -2: 168, 1: 84, 4: 168, 7: 84, 10: 28, 28: 1}
+729 canonical lifts, maximum residue distance 3
+10094 points; 38346 edges; 34 directions
+all 10206 quotient edges have a unit-distance lift
+graph SHA-256 15b60490981ebe15e2f35ad0bc1c26ba09f2bacaa0f3a3612f3ec8476f9d3e50
+three-color diamond contradiction None
+
+cadical --no-binary -c 12000 /tmp/lift3.cnf /tmp/lift3.drat
+c Version 2.1.2
+c found 'p cnf 30282 125132' header
+c DRAT 25047 bytes (0.02 MB)
+s UNSATISFIABLE
+c conflicts:                   165      2112.00    per second
+c exit 20
+
+drat-trim /tmp/lift3.cnf three-color.drat -L /tmp/lift3.lrat
+/mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects
+
+c parsing input formula with 30282 variables and 125132 clauses
+
+c finished parsing
+
+c detected empty clause; start verification via backward checking
+
+c 1303 of 125132 clauses in core
+
+c 73 of 2069 lemmas in core using 4988 resolution steps
+
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 0.941 seconds
+
+lrat-check /tmp/lift3.cnf /tmp/lift3.lrat
+c parsed a formula with 30282 variables and 125132 clauses
+c VERIFIED
+c allocated 1024 563094 302820
+c Added clauses = 125205.  Deleted clauses = 125090.  Max live clauses = 125132
+c verification time = 0.93 secs
+f424f54fae3b78a4ac2e7a95d72d2afd911ebddd0b0ed44f8c180fe8dac034ea  nov29-lift3.cnf
+db049ec9bbc68aac33401f13e78685a2d36d3a187a889fbd294c0c4b464cbd7c  nov29-lift3.lrat
+d2efb621fc0a659fa6fed8279938dd13cd57a4fc6604760ee2f9419456bd3f23  drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  lrat-check
