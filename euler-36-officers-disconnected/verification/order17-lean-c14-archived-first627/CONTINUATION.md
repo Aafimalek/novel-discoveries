@@ -156,7 +156,20 @@ The second command independently reverified pure RUP certificates for the
 C15, C16 and C17 extracted cores, with 7,116, 8,374 and 40,172 additions.
 It checks each core clause against the original signed clauses, comparing
 literal multisets because DRAT-trim may permute literals. The pure RUP
-certificates are ready for separate kernel replay.
+certificates are ready for separate kernel replay. The first 128 additions
+of all three also compiled in a fresh overlay with `propext` only. The
+endpoints are raw IDs 12495, 11910 and 13550, respectively. Reproduce those
+three checks with the pinned library paths:
+
+```sh
+python3 stage-other-prefixes.py /tmp/c14-c17 /tmp/c15-c17-rup /tmp/c15-c17-lean
+BUILD=/tmp/c15-c17-lean
+export LEAN_PATH="$BUILD:$LEAN_PATH"
+for name in RupThroughDriver C15First128 C16First128 C17First128; do
+  timeout 120 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true -R "$BUILD" \
+    -o "$BUILD/$name.olean" "$BUILD/$name.lean" || exit $?
+done
+```
 
 The geometry staging command recreated 8,825 exact ordered row witnesses
 in the 60,248-clause C14 numbered formula and independently reevaluated
