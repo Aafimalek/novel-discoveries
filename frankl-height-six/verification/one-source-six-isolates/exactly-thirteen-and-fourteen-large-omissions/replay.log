@@ -1,0 +1,2 @@
+{"types":[161,1391,3431,2129,251,3,0],"total":{"closed":9485856,"noLow":5765449,"repair":2390263,"weighted":1327549,"survives":2595},"counts":{"pair":1837,"remaining":5,"three highs 1":1,"three highs 2":1},"checked":5}
+{"types":[94,1049,4081,4535,1206,49,0,0],"total":{"closed":10769391,"noLow":6260650,"repair":2805113,"weighted":1701061,"survives":2567},"counts":{"pair":1985,"remaining":4},"checked":{"arithmetic":2,"structural":2}}
