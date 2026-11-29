@@ -46,3 +46,36 @@ The [manifest](manifest.json) pins the ordered inputs and LRATs. The
 [checker log](independent-check.log) and [solver log](cube-0011.solve.log)
 record the observed runs. Try `0111` with the same bounded command after
 replacing the two `0011` path components.
+
+## Lean reduction for the surviving cubes
+
+`ES33.ExternalInput.es33_of_parsed_target32_quartet_lrats` concludes that
+every injective planar configuration `p : Fin 33 ↪ Plane` in
+`GeneralPositionAll p` has a seven-point subset in convex position.
+Its inputs are acceptance of the exact parent by `parseTarget32`,
+acceptance of the six-row packet at its designated ordered positions,
+and, for each of the eight allowed four-bit values, a parsed cube plus
+LRAT actions accepted by `checkParsedQuartetProof`. The cube checker
+compares all parent rows and the corresponding four signed units.
+`quartetAllowed_of_satisfies` proves inside Lean that each parent model
+selects an allowed cube. No further certificate is required for the
+eight packet-forbidden cubes in this conditional theorem.
+
+Use the [parent replay](../README.md) to build the pinned dependency
+objects and let `BRIDGE_OBJECTS` point to its object directory. From this
+directory, use a fresh `QUARTET_OBJECTS` directory:
+
+```sh
+python3 replay_lean.py --lean "$LEAN" --objects "$BRIDGE_OBJECTS" \
+  --mathlib-packages "$MATHLIB_PACKAGES" --out "$QUARTET_OBJECTS" \
+  --target "$TARGET" --cubes "$CUBES"
+```
+
+The strict build uses Lean 4.36.0 revision
+`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9` and checks the Mathlib package
+revisions against the project's manifest, including Mathlib revision
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The theorem's `#print axioms`
+uses only `propext`, `Classical.choice` and `Quot.sound`. The eight
+allowed-cube LRAT premises remain open. [The clean build and runtime log](lean-replay.log)
+also records acceptance of the exact parent packet and the independently
+replayed forbidden-cube `0010` LRAT by the Lean executable checker.

@@ -1,0 +1,27 @@
+Lean SHA-256 f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532
+["C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe", "--version"]
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Source closure SHA-256 d0404d49bf2831a5cdbf4aa7c7ced46e9d99a377f710ee9b2342ec5c768219fc
+TargetReduction.olean SHA-256 f1365ae10c893b405ea9ced490bdeaabe4210cffd8a051dbaef8ea1ae23bbd0b
+package mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+package plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+package LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+package importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+package proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+package aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+package Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+package batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+package Cli 50810f72af7618bee62fe9800dc26e806c188703
+Source SHA-256 47eedb5d361787ea3e7aead8cefdecf8276254acec6d4443f41fe5da2bf826f5
+["C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe", "-j1", "-M2450", "-DwarningAsError=true", "--root=C:\\Users\\aafim\\Documents\\Codex\\2026-11-29\\continue-the-seven-math-research-projects\\work\\handoff29-erdos\\erdos-szekeres-33\\verification\\anchor-benchmark\\lean-external-input\\packet-split", "-o", "C:\\Users\\aafim\\Documents\\Codex\\2026-11-29\\continue-the-seven-math-research-projects\\work\\nov29-es33-packets\\lean-final\\QuartetReduction.olean", "C:\\Users\\aafim\\Documents\\Codex\\2026-11-29\\continue-the-seven-math-research-projects\\work\\handoff29-erdos\\erdos-szekeres-33\\verification\\anchor-benchmark\\lean-external-input\\packet-split\\QuartetReduction.lean"]
+'ES33.ExternalInput.quartetAllowed_of_satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.parent_unsat_of_quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.checkQuartetPacket_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.parsed_quartet_unsat_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.es33_of_parsed_target32_quartet_lrats' depends on axioms: [propext, Classical.choice, Quot.sound]
+anchor-7-32.cnf SHA-256 7f79b4e0e4186450489292b4cf823b75b0d85e7c70cae14d4ab0fbbf61cccd95
+cube-0010.cnf SHA-256 711e5cc10e3c99996c8d1704e27a2958d89aae16215a6c2767fa9636dc3dd169
+cube-0010.lrat SHA-256 99274102ba64698cf55e6a5f00b67a0fb942bba45504c4365f1f730cb57d45a3
+VerifyQuartetExclusion.lean SHA-256 28f80722fba81daa122eda0fe26decb7844e86ad165b65f2bd5685d06e871f3e
+["C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe", "-j1", "-M2450", "-DwarningAsError=true", "--root=C:\\Users\\aafim\\Documents\\Codex\\2026-11-29\\continue-the-seven-math-research-projects\\work\\handoff29-erdos\\erdos-szekeres-33\\verification\\anchor-benchmark\\lean-external-input\\packet-split", "--run", "C:\\Users\\aafim\\Documents\\Codex\\2026-11-29\\continue-the-seven-math-research-projects\\work\\handoff29-erdos\\erdos-szekeres-33\\verification\\anchor-benchmark\\lean-external-input\\packet-split\\VerifyQuartetExclusion.lean", "C:\\Users\\aafim\\Documents\\Codex\\2026-11-29\\continue-the-seven-math-research-projects\\work\\erdos-support\\generated-inputs\\anchor-7-32.cnf", "C:\\Users\\aafim\\Documents\\Codex\\2026-11-29\\continue-the-seven-math-research-projects\\work\\nov29-es33-packets\\cube-0010.cnf", "C:\\Users\\aafim\\Documents\\Codex\\2026-11-29\\continue-the-seven-math-research-projects\\work\\nov29-es33-packets\\cube-0010.lrat"]
+Exact quartet packet and the 0010 LRAT were accepted
