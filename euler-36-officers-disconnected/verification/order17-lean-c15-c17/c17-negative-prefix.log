@@ -1,0 +1,29 @@
+C17: 39 build units
+FastRupDriver: exit 0 (7.7s)
+C17ProofCore: exit 0 (11.24s)
+C17Inputs00001: exit 0 (18.54s)
+C17Inputs03073: exit 0 (20.01s)
+C17Inputs06145: exit 0 (21.59s)
+C17Inputs09217: exit 0 (12.58s)
+C17KernelBand001: exit 0 (181.69s)
+'Euler.Batch.C17.through15130' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand002: exit 0 (173.89s)
+'Euler.Batch.C17.through16112' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand003: exit 0 (153.41s)
+'Euler.Batch.C17.through17108' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand004: exit 0 (142.84s)
+'Euler.Batch.C17.through18021' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand005: exit 0 (140.56s)
+'Euler.Batch.C17.through19711' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand006: exit 0 (110.09s)
+'Euler.Batch.C17.through20926' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand007: exit 0 (103.09s)
+'Euler.Batch.C17.through21962' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand008: exit 0 (91.56s)
+'Euler.Batch.C17.through23013' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand009: exit 0 (106.42s)
+'Euler.Batch.C17.through24083' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand010: exit 0 (108.32s)
+'Euler.Batch.C17.through25206' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17KernelBand011: exit 0 (82.86s)
+'Euler.Batch.C17.through26350' depends on axioms: [propext, Classical.choice, Quot.sound]

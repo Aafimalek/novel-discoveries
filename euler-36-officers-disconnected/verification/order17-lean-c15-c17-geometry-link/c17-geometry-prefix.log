@@ -1,0 +1,30 @@
+python3 stage-geometry.py 17 INPUTS/c17.cnf INPUTS/c17.core.cnf C17_GEOMETRY --fast-support --max-rows 768
+lean -j1 -M2450 -DwarningAsError=true -R C17_GEOMETRY -o MODULE.olean MODULE.lean
+C17: 11501 of 11501 ordered signed rows; {'saturation': 217, 'support': 10459, 'projectionLo': 98, 'projectionHi': 99, 'anchors': 2, 'degreeRow': 375, 'degreeOrder': 2, 'excessHi': 182, 'pins': 26, 'lex': 41}
+exact recipe arithmetic: all 11501 core leaf rows match independently
+Counter({'support': 10459, 'degreeRow': 375, 'saturation': 217, 'excessHi': 182, 'projectionHi': 99, 'projectionLo': 98, 'lex': 41, 'pins': 26, 'anchors': 2, 'degreeOrder': 2})
+C17: 21 build units through the final link
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SatGeometryTransport.lean: exit 0 (48s)
+'LatinGap.PairEncoding.SatGeometryTransport.holdsRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SatGeometryTransport.satOrderedLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SatGeometryTransport.satRawLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SatGeometryTransport.satAnd' depends on axioms: [propext]
+SupportGeometryFast.lean: exit 0 (44s)
+'LatinGap.PairEncoding.SupportGeometryFast.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17GeometryCodes.lean: exit 0 (40s)
+C17GeometryBand00.lean: exit 0 (112s)
+C17GeometryBand01.lean: exit 0 (94s)
+C17GeometryBand02.lean: exit 0 (96s)
+C17GeometryBand03.lean: exit 0 (81s)
+C17GeometryBand04.lean: exit 0 (76s)
+C17GeometryBand05.lean: exit 0 (73s)
+C17GeometryBand06.lean: exit 0 (67s)
+C17GeometryBand07.lean: exit 0 (71s)
+C17GeometryBand08.lean: exit 0 (85s)
+C17GeometryBand09.lean: exit 0 (79s)
+C17GeometryBand10.lean: exit 0 (79s)

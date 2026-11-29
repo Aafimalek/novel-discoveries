@@ -1,0 +1,18 @@
+C15
+c parsed a formula with 10646 variables and 10532 clauses
+c VERIFIED
+c allocated 1024 106636 106460
+c Added clauses = 17648.  Deleted clauses = 17574.  Max live clauses = 10532
+c verification time = 2.94 secs
+C16
+c parsed a formula with 10646 variables and 9898 clauses
+c VERIFIED
+c allocated 1024 100216 106460
+c Added clauses = 18272.  Deleted clauses = 18218.  Max live clauses = 9898
+c verification time = 3.87 secs
+C17
+c parsed a formula with 10646 variables and 11501 clauses
+c VERIFIED
+c allocated 1024 174669 106460
+c Added clauses = 51673.  Deleted clauses = 50671.  Max live clauses = 11890
+c verification time = 21.76 secs

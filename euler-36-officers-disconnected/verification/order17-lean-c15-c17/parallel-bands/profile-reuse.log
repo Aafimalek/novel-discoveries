@@ -1,0 +1,11 @@
+24 local modules and 24 links through raw ID 51512: {'seeds': 143785, 'exports': 3400, 'additions': 22717, 'hints': 3769602}
+Smallest full-profile local module: {'module': 'LocalC17KernelTerminal', 'link': 'LinkC17KernelTerminal', 'seeds': 4139, 'exports': 1, 'additions': 520, 'hints': 91986}
+Reused 1 local objects with byte-identical source inputs: LocalC17KernelTerminal
+import C17KernelBand009
+LocalC17KernelTerminal.olean: OK
+23 local modules and 23 links through raw ID 51512: {'seeds': 137622, 'exports': 3228, 'additions': 21701, 'hints': 3609603}
+Smallest full-profile local module: {'module': 'LocalC17KernelTerminal', 'link': 'LinkC17KernelTerminal', 'seeds': 4139, 'exports': 1, 'additions': 520, 'hints': 91986}
+Reused 2 local objects with byte-identical source inputs: LocalC17KernelBand032, LocalC17KernelTerminal
+import C17KernelBand010
+LocalC17KernelTerminal.olean: OK
+LocalC17KernelBand032.olean: OK

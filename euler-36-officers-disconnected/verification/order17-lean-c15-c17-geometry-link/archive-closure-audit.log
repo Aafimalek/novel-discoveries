@@ -1,0 +1,3 @@
+'LatinGap.PairEncoding.AllUsedArchiveClosure.complement' does not depend on any axioms
+'LatinGap.PairEncoding.AllUsedArchiveClosure.earlierModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.AllUsedArchiveClosure.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

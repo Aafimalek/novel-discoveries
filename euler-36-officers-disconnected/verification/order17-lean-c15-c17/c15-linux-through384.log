@@ -1,0 +1,8 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib.Tactic.Sat.buildConj (arr : Array (Array Int)) (start stop : ℕ) : Lean.Expr
+staged 3 bands for C15
+RupThroughDriver: checked
+RupContinueDriver: checked
+C15First128: checked
+C15RupBand001: checked
+C15RupBand002: checked

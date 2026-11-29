@@ -31,8 +31,9 @@ fc4f59e577feb1a4956671bc04ac18aaaf8cd842 checked both endpoint
 declarations and a separate import-and-type audit. The endpoints
 depend only on propext, Classical.choice, and Quot.sound. The generic
 conditional-list connector depends only on propext and Quot.sound.
-The filenames and top comments still say Draft to preserve the
-exact compiled source bytes.
+The archive preserves the original compiled source bytes. The adjacent
+`JointBranchOrderDraft.lean` also exposes its cardinality and prefix
+helpers for the [weighted low-anchor replay](../../weighted-low-anchors/README.md).
 
 This result does not transfer the geometric rank estimates for the
 ladder or crossed-tail families, and does not prove the width-three

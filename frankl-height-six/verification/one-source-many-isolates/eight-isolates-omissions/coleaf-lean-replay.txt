@@ -1,0 +1,11 @@
+Source SHA-256: 2b801b579d350d0d5ba1e7ac8450769568230d46ca29a7520b8890efb73a6329
+Lean executable SHA-256: f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532
+Lean 4.36.0 commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Fresh object directory, -j1 -M2450 -DwarningAsError=true.
+Exit 0.
+
+'FranklForcingFiber.coleaf_slice_pair_omissions_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.coleaf_slice_one_leaf_missed_at_most_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

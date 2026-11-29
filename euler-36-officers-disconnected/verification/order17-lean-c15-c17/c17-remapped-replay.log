@@ -1,0 +1,16 @@
+c 41055 of 49803 lemmas in core using 7353649 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+s VERIFIED
+41055 learned additions, 7353649 positive RUP hints
+c parsed a formula with 10646 variables and 11501 clauses
+c VERIFIED
+c allocated 1024 116446 106460
+c Added clauses = 52556.  Deleted clauses = 52478.  Max live clauses = 11501
+c verification time = 5.74 secs
+c VERIFIED
+4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08  work/euler-support/remaining-cases/c17.core.cnf
+036ba33183094aeef34fc187240ae7606ab4ff4d3f945bde88a8d7530d7d7c7b  work/euler-support/c17-sort-scout/length-stable.cnf
+4e7f5fe84c19c91d6064cc059f8a461b8b99b50a11da121e28d27ab5f5a963c7  work/euler-support/c17-sort-scout/length-stable.map
+08ff2995d5ed22739740ef38831c3246d1d59bdb74834af0fddd3b772dd932d0  work/euler-support/c17-sort-scout/length-stable.drat
+2add115692ca4b9fb082045cd3ce417e1f92707f906df45437381543a284f5da  work/euler-support/c17-remapped/sorted.lrat
+136d34912a91393d297485fe9bc15db9bf33ca35b08d4287881901bb8b14b3c2  work/euler-support/c17-remapped/c17.lrat

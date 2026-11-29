@@ -1,0 +1,10 @@
+Independent checker binary SHA-256 d6829f281eb859be83cabdc9d0ac3f265589bbccc6f3cf46a38c8441c7c701c6
+cube-0010: c VERIFIED
+cube-0100: c VERIFIED
+cube-0101: c VERIFIED
+cube-0110: c VERIFIED
+cube-1001: c VERIFIED
+cube-1010: c VERIFIED
+cube-1011: c VERIFIED
+cube-1101: c VERIFIED
+Verified 16 ordered cube inputs and 8 independent LRAT exclusions.

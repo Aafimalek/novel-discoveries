@@ -1,0 +1,25 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08  /var/tmp/codex-euler-lean-v436/c17-negative/core.cnf
+f90890b83cf489bbfcc3d681cf072327bea22388441097ee40039503a189e531  /var/tmp/codex-euler-lean-v436/reproductions/c17-negative/c17.lrat
+b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86  /var/tmp/codex-euler-lean-v436/c17-negative/FastRupDriver.lean
+SmokeBand1: 45 seeds; 14 additions; 273 hints; last raw ID 13736
+SmokeBand2: 14 seeds; 7 additions; 23 hints; last raw ID 14042
+14 crossing rows; exact-core endpoint 14042 is (-1381,)
+'Euler.ParallelSmoke.SmokeBand1.checkedLocalLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.ParallelSmoke.SmokeBand2.checkedLocalLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Euler.ParallelSmoke.through14042 : Batch.C17.core.cnf.proof (Sat.Clause.cons (Sat.Literal.neg 1380) Sat.Clause.nil)
+'Euler.ParallelSmoke.through14042' depends on axioms: [propext, Classical.choice, Quot.sound]
+94334bf63c2eb171dbf215caea7e06fec954042ede32094cf06e7acd72d51394  ParallelBandBridge.lean
+cce498dd6326b53a7e551e878833c5a15c5edebc0d8101648657ae9fb354957d  SmokeBand1.lean
+27af6cb8e155be52ac7c66147e9d2ad6f6161e86af0afa8049d34bba72ffd4e4  SmokeBand2.lean
+732f624ef94b029b63d8bab655ebfebbd5802769e94de87ec9ada59ade621ade  SmokeCompose.lean
+4696b08b4000033d617977f0546b976f027cf7da9c2e886b8bc58ab7535115e5  SmokeBand1.cnf
+aafada69e0951b17f541e4d010b50fbff811674bcec842eb4807ec1c094f4d81  SmokeBand2.cnf
+bbb64cf10d53051b353427d22b92dd445b88a0faac43e39405a6a05ec90109d9  SmokeBand1.exports.lrat
+ae5cb18967810ff01764c6bfc797ee181d515215e2701731862f142a39ffc1e0  SmokeBand1.imports.lrat
+8265f3985394c367f149fd29c9841436c008e072d7e1092cd1d6b4dd5012c869  SmokeBand1.seeds.lrat
+073eab857bc010083435baf205860cb5c7352cae33da27bdcd740cdb741a2fd2  SmokeBand1.steps.lrat
+858bf9feefa93e288f064e9e216ff3719bf003934d8144f881ff8f88908d6c04  SmokeBand2.exports.lrat
+c613740d9949569cbec9109d03243475defe4f71e23d7f15551e16e77c7b497f  SmokeBand2.imports.lrat
+1f5cdbd1b77e869af33b298a9d9c360bb1b4ea869028397758ad18ee2335fe37  SmokeBand2.seeds.lrat
+d3c991cf73afa53b6f69caa795918290a2ab5046dc57450cc6a92ef3da7602c2  SmokeBand2.steps.lrat

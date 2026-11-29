@@ -1,0 +1,9 @@
+SmokeBand1: 45 seeds; 14 additions; 273 hints; last raw ID 13736
+SmokeBand2: 14 seeds; 7 additions; 23 hints; last raw ID 14042
+14 crossing rows; exact-core endpoint 14042 is (-1381,)
+c7669774e90117b78b1dacf0821d2965d6fb05a34a9c0d4a4c3e79b08159b1ea  /var/tmp/codex-euler-lean-v436/c17-negative/C17KernelBand001.olean
+650010f6491f66f0f955f5a615d5e2509352a49396497fb3713c32e9a22d25ff  /var/tmp/codex-euler-lean-v436/parallel-smoke-audit/SmokeHybrid.lean
+270c367cf50a62278f71bfeb85c7eded364503f6b2e966b263432c618167e167  /var/tmp/codex-euler-lean-v436/parallel-smoke-audit/SmokeHybrid.exports.lrat
+Euler.ParallelSmoke.through14042Hybrid :
+  Batch.C17.core.cnf.proof (Sat.Clause.cons (Sat.Literal.neg 1380) Sat.Clause.nil)
+'Euler.ParallelSmoke.through14042Hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]

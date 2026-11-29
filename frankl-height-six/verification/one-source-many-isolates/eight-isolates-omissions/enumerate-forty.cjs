@@ -76,10 +76,18 @@ function representatives(t,a){const src=bases(t,a),out=new Set();
 
 
 
-const budget=40;
+const budget = process.argv[2] === undefined ? 40 : Number(process.argv[2]);
+const group = process.argv[3];
+if (process.argv.length > 4 || (budget !== 40 && budget !== 41) ||
+    (group !== undefined && (budget !== 41 || !/^\d+,\d+$/.test(group)))) {
+ throw new Error('usage: node enumerate-forty.cjs [40|41 [T,A]]');
+}
+const groups = tasks(budget).filter(([t,a]) => group === undefined || group === t+','+a);
+if (!groups.length) throw new Error('no groups match the requested exceptional-triple and four counts');
 const results=[];
 const pairs=rank(2);
-for(const [t,a,d] of tasks(budget)){
+for(const [t,a,d] of groups){
+ if (budget === 41) console.error(JSON.stringify({phase:"begin",t,a,d}));
  const r=enumerate(t,a,d,true);
  
  const surviving=new Set();
@@ -104,6 +112,8 @@ for(const [t,a,d] of tasks(budget)){
  }
  const z={t,a,d,found:r.found.length,stars,exactTs,scored,surviving:[...surviving]};
  results.push(z);
+ if (budget === 41) console.error(JSON.stringify({phase:"end",t,a,d,
+   found:z.found,stars:z.stars,exactTs:z.exactTs,scored:z.scored,surviving:z.surviving.length}));
 }
 
 function scoreResidual(results,budget){
@@ -142,15 +152,20 @@ function scoreResidual(results,budget){
  return {all,lower,open};
 }
 
-const assert = require('node:assert/strict');
-assert.equal(results.length,40);
-assert.equal(results.filter(row=>row.found).length,22);
-assert.equal(results.reduce((n,row)=>n+row.found,0),240466);
-assert.equal(results.reduce((n,row)=>n+row.stars,0),220402);
-assert.equal(results.reduce((n,row)=>n+row.scored,0),18140);
-assert.equal(results.reduce((n,row)=>n+row.exactTs,0),2);
-assert.equal(results.reduce((n,row)=>n+row.surviving.length,0),1922);
-const checked=scoreResidual(results,budget);
-assert.equal(checked.all,2192);
-assert.equal(checked.open.length,18);
+const checked = scoreResidual(results, budget);
+if (budget === 40) {
+ const assert = require('node:assert/strict');
+ assert.equal(results.length,40);
+ assert.equal(results.filter(row=>row.found).length,22);
+ assert.equal(results.reduce((n,row)=>n+row.found,0),240466);
+ assert.equal(results.reduce((n,row)=>n+row.stars,0),220402);
+ assert.equal(results.reduce((n,row)=>n+row.scored,0),18140);
+ assert.equal(results.reduce((n,row)=>n+row.exactTs,0),2);
+ assert.equal(results.reduce((n,row)=>n+row.surviving.length,0),1922);
+ assert.equal(checked.all,2192);
+ assert.equal(checked.open.length,18);
+} else {
+ console.error(JSON.stringify({budget, groups: results.length, checked: checked.all,
+                                unresolved: checked.open.length}));
+}
 console.log(JSON.stringify(checked.open));

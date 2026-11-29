@@ -47,4 +47,75 @@ The checked integer vectors and cut witnesses are packed in `rounds-after-162.js
 sh audit-cuts.sh /path/to/extracted-singleton-sieve
 ```
 
-Expected: `Exact replay verified 270 cut rows.` Optionally pass a second argument pointing to an alternate integer-gap checkout. The 56 final rows are audited but have not been fed to another solve. No entire duty was excluded.
+Expected: `Exact replay verified 270 cut rows.` Optionally pass a second argument pointing to an alternate integer-gap checkout. The next experiment loads all 270 rows.
+
+## Two new occupants after all 270 cuts
+
+The same ID0/m=9 model, with all 270 prior constraints, yielded two new
+integer occupancies in two single-threaded SciPy 1.17.0 / NumPy 2.4.3
+iterations with a 25-second limit each. The second solve also loaded and
+checked the 50 rows from the first. Each occupancy fails the first-flip
+matching test at all 19 allowed doubled atoms.
+
+| New top box | Selected doubled first-flip delta | Odd components at selected atom | New conditional cuts | Half-grid pairs / central-square pairs |
+| --- | ---: | ---: | ---: | ---: |
+| [406,410] | 56 | 2 | 50 | 399 / 340 |
+| [370,374] | 120 | 2 | 48 | 358 / 251 |
+
+The solver-free replay reconstructed all 368 cumulative cuts from these
+and the previous witnesses. The separate signed-square checker found
+zero atoms with local support on every slot in either new profile.
+The exact optimum remains in 149–161. The ID0/m=9 duty remains open.
+
+Use the singleton-sieve dependencies linked above. The scripts pin the
+model and source JSONs, prior candidate inputs, and checkpoint archives.
+The SHA-256 of `rounds-after-270.json.gz` is
+`58d23ac7a2266cdb21414accb1b7b56d0dd18317ecfa7d65c475dcd0c2ac73d9`.
+
+```sh
+python3 resume-270.py EXTRACTED_SIEVE OUT --audit rounds-after-270.json.gz
+python3 audit-270-squares.py EXTRACTED_SIEVE
+```
+
+The [solve](post-270-solve.log) and [replays](post-270-audit.log) record
+the integer checks. To rerun the bounded search after installing
+`scipy==1.17.0` and `numpy==2.4.3` in an isolated Python 3.13 environment:
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 resume-270.py EXTRACTED_SIEVE OUT --seconds 25 --rounds 2
+```
+
+Use `--from-368` to start the next search beyond this checkpoint.
+
+## Fifth bounded solve
+
+A single 25-second round using every one of the 368 rows yielded a new
+integer occupancy with top box [418,418]. Its first-flip hull gives
+11 doubled atoms, from 30 through 40. Each has an odd component. The
+selected atom 40 has four odd components. The exact audit reconstructed
+29 new cuts and 397 cumulative inequalities. The separate signed-square
+replay found 206 half-grid pairs, 10 with a central square, and none
+with local support on every slot.
+
+The SHA-256 of `rounds-after-368.json.gz` is
+`041b610aede1cf7f2927078d1ed3da2bbee7916c0436fa2a6808797976e334b0`.
+The [solve](post-368-solve.log) and [replays](post-368-audit.log) record
+the checks. This is again a single-occupancy elimination.
+
+```sh
+python3 resume-270.py EXTRACTED_SIEVE OUT --audit rounds-after-368.json.gz
+python3 audit-270-squares.py EXTRACTED_SIEVE --after 368
+python3 audit-matching-rows.py EXTRACTED_SIEVE
+```
+
+The third command checks all 397 stored row witnesses without
+regenerating the trial profiles or loading the matching-cut generator.
+It builds the full compatibility graph using intersections of translated
+signed boxes, then independently reconstructs the outside neighborhoods
+and exact row coefficients. The [standalone audit log](matching-397.log)
+records its result.
+
+To regenerate the search, pass `--from-368 --seconds 25 --rounds 1`
+with the pinned solver environment above. Pass `--from-397` for the
+next bounded search.

@@ -1,0 +1,50 @@
+python3 stage-geometry.py 15 ORIGINAL/c15.cnf INPUTS/c15.core.cnf C15_GEOMETRY
+Lean 4.36.0, pinned Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+lean -j1 -M2450 -DwarningAsError=true -R C15_GEOMETRY -o MODULE.olean MODULE.lean
+C15 signed witness plan SHA-256 17e892a29be661b87e871014e1600d0918aab87ff8b50ee5e7013518780ce6cf
+C15: 10532 of 10532 ordered signed rows; {'saturation': 222, 'support': 9688, 'anchors': 2, 'degreeRow': 359, 'degreeOrder': 3, 'excessHi': 180, 'pins': 26, 'lex': 52}
+exact recipe arithmetic: all 10532 core leaf rows match independently
+Counter({'support': 9688, 'degreeRow': 359, 'saturation': 222, 'excessHi': 180, 'lex': 52, 'pins': 26, 'degreeOrder': 3, 'anchors': 2})
+C15: 36 build units through the final link
+SatGeometryTransport.lean: exit 0 in 121.22s
+C15GeometryCodes.lean: exit 0 in 16.05s
+C15GeometryBand00.lean: exit 0 in 45.63s
+C15GeometryBand01.lean: exit 0 in 50.33s
+C15GeometryBand02.lean: exit 0 in 32.75s
+C15GeometryBand03.lean: exit 0 in 31.32s
+C15GeometryBand04.lean: exit 0 in 33.92s
+C15GeometryBand05.lean: exit 0 in 52.57s
+C15GeometryBand06.lean: exit 0 in 47.33s
+C15GeometryBand07.lean: exit 0 in 41.74s
+C15GeometryBand08.lean: exit 0 in 40.02s
+C15GeometryBand09.lean: exit 0 in 45.04s
+C15GeometryBand10.lean: exit 0 in 45.35s
+C15GeometryBand11.lean: exit 0 in 105.22s
+C15GeometryBand12.lean: exit 0 in 70.41s
+C15GeometryBand13.lean: exit 0 in 66.48s
+C15GeometryBand14.lean: exit 0 in 62.69s
+C15GeometryBand15.lean: exit 0 in 51.88s
+C15GeometryBand16.lean: exit 0 in 61.81s
+C15GeometryBand17.lean: exit 0 in 68.12s
+C15GeometryBand18.lean: exit 0 in 64.74s
+C15GeometryBand19.lean: exit 0 in 59.25s
+C15GeometryBand20.lean: exit 0 in 70.30s
+C15GeometryBand21.lean: exit 0 in 76.98s
+C15GeometryBand22.lean: exit 0 in 71.56s
+C15GeometryBand23.lean: exit 0 in 86.06s
+C15GeometryBand24.lean: exit 0 in 89.70s
+C15GeometryBand25.lean: exit 0 in 95.04s
+C15GeometryBand26.lean: exit 0 in 96.76s
+C15GeometryBand27.lean: exit 0 in 87.66s
+C15GeometryBand28.lean: exit 0 in 80.78s
+C15GeometryBand29.lean: exit 0 in 77.26s
+C15GeometryBand30.lean: exit 0 in 76.91s
+C15GeometryBand31.lean: exit 0 in 65.32s
+C15GeometryCore.lean: exit 0 in 29.01s
+C15Linked.lean: exit 0 in 59.76s
+'LatinGap.PairEncoding.C15Linked.exactRawCore' does not depend on any axioms
+'LatinGap.PairEncoding.C15Linked.noNumberedArchiveModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C15Linked.allUsed_geometry_except_c15' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'LatinGap.PairEncoding.C15Linked.geometryModel_satisfiesCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C15Linked.archiveNoModel_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]

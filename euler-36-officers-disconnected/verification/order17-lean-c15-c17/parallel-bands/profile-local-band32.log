@@ -1,0 +1,8 @@
+build-profile.sh LEAN_BIN SERIAL_BUILD PARALLEL_BUILD local LocalC17KernelBand032
+'Euler.ParallelC17.LocalC17KernelBand032.checkedLocalLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=131.82 peak_rss_kib=1611048 exit=0
+fa676191847e8840f9b31c19d8bb5f12012f226d301f63c3cadfe0e8f655a56e  LocalC17KernelBand032.lean
+09b6ff99c8dba9902093236acb32b8a1960dac9bcd8e0552ffd04e41b2acd301  LocalC17KernelBand032.cnf
+aab56fbaa68596f909010bc8f3c5ab756363082603e9cf55ad8f897440394e9b  LocalC17KernelBand032.seeds.lrat
+8791bcb159028be2ae3be32f810e13deb2ab8e0bcf234186edd5d82855ab299a  LocalC17KernelBand032.steps.lrat
+450955b875ee5c0bc64cc14eb21faa762e49541b10b1c8dd0b7254f47f16902b  LocalC17KernelBand032.olean
