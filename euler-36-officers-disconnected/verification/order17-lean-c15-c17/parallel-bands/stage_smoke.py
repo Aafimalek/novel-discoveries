@@ -44,7 +44,7 @@ end {namespace}
 ''')
 
 
-def stage(core, trace, out):
+def stage(core, trace, out, hybrid):
     assert digest(core) == "4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08"
     assert digest(trace) == "f90890b83cf489bbfcc3d681cf072327bea22388441097ee40039503a189e531"
     header, *initial = [row.split() for row in core.read_text().splitlines()
@@ -109,6 +109,25 @@ rup_publish_clause Euler.Batch.C17.core {endpoint} through{endpoint}
 end Euler.ParallelSmoke
 ''')
     print(f"{len(crossing)} crossing rows; exact-core endpoint {endpoint} is {live[endpoint]}")
+    if not hybrid:
+        return
+    # The serial first band already contains the smoke endpoint. Give the new
+    # proof a fresh internal ID so declaration checking cannot reuse that name.
+    alias = 60000
+    exports = (out / "SmokeBand2.exports.lrat").read_text()
+    put(out, "SmokeHybrid.exports.lrat", f"{alias} " + exports.split(" ", 1)[1])
+    put(out, "SmokeHybrid.lean", f'''import ParallelBandBridge
+import C17KernelBand001
+import SmokeBand2
+
+namespace Euler.ParallelSmoke
+rup_link_band Euler.Batch.C17.core Euler.ParallelSmoke.SmokeBand2.localCore {original}
+  (include_str "SmokeBand2.imports.lrat") (include_str "SmokeHybrid.exports.lrat")
+rup_publish_clause Euler.Batch.C17.core {alias} through{endpoint}Hybrid
+#check Euler.ParallelSmoke.through{endpoint}Hybrid
+#print axioms Euler.ParallelSmoke.through{endpoint}Hybrid
+end Euler.ParallelSmoke
+''')
 
 
 if __name__ == "__main__":
@@ -116,5 +135,6 @@ if __name__ == "__main__":
     parser.add_argument("core", type=Path)
     parser.add_argument("trace", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--hybrid", action="store_true", help="also stage the serial-to-local bridge test")
     args = parser.parse_args()
-    stage(args.core, args.trace, args.out)
+    stage(args.core, args.trace, args.out, args.hybrid)

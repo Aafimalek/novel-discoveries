@@ -1,0 +1,9 @@
+3bfca1b43879823e95c27f1673e2a710406925cfbd3cf947fcdcda33c65f1d9a  /var/tmp/codex-euler-lean-v436/parallel-full-other/manifest.json
+93e689ab2f16be56876def525fe479d6e1e1bd57b4af686abe6f1f24215cba56  /var/tmp/codex-euler-lean-v436/parallel-full-other/LocalC17KernelTerminal.lean
+a6dfceb7744b0237a2c99f87adfe2a79f7f5a19eb2cd3a3f7fe5161f682f8e56  /var/tmp/codex-euler-lean-v436/parallel-full-other/LocalC17KernelTerminal.cnf
+10eee8bda652036befccc8b48f45bb7e9eb3f48f6394c76d329b9a0e9936ea93  /var/tmp/codex-euler-lean-v436/parallel-full-other/LocalC17KernelTerminal.steps.lrat
+'Euler.ParallelC17.LocalC17KernelTerminal.checkedLocalLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=85.30 peak_rss_kib=1440100 exit=0
+
+Lean flags: -j1 -M2450 -DwarningAsError=true, timeout 240, nice -n 15
+42e6043e452634b0da902864bb530b6d9847b5371da87f6ab4c38c2ec2534bc6  /var/tmp/codex-euler-lean-v436/parallel-full-other/LocalC17KernelTerminal.olean

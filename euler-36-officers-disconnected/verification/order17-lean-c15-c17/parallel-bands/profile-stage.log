@@ -1,0 +1,8 @@
+33 local modules and 33 links through raw ID 51512: {'seeds': 197374, 'exports': 5429, 'additions': 31451, 'hints': 5207857}
+Smallest full-profile local module: {'module': 'LocalC17KernelTerminal', 'link': 'LinkC17KernelTerminal', 'seeds': 4139, 'exports': 1, 'additions': 520, 'hints': 91986}
+8a83fcab4b4b5645bca8ee168a9074b5a76c95f71cad53fa6db5f265fd31a2d6  /var/tmp/codex-euler-lean-v436/parallel-profile-final/manifest.json
+27 local modules and 27 links through raw ID 51512: {'seeds': 161171, 'exports': 3901, 'additions': 25571, 'hints': 4249219}
+Smallest full-profile local module: {'module': 'LocalC17KernelTerminal', 'link': 'LinkC17KernelTerminal', 'seeds': 4139, 'exports': 1, 'additions': 520, 'hints': 91986}
+3ae223afcf792e06cebd5c470691cc4980561f9b30a5ba37f41e3d91c9532280  /var/tmp/codex-euler-lean-v436/parallel-profile-after-six/manifest.json
+import C17KernelBand006
+Terminal files match the independently checked pilot byte for byte.

@@ -1,0 +1,8 @@
+c parsed a formula with 10646 variables and 4139 clauses
+c VERIFIED
+c allocated 1024 41905 106460
+c Added clauses = 4659.  Deleted clauses = 0.  Max live clauses = 4659
+c verification time = 0.12 secs
+
+checker invocation: timeout 30 lrat-check LocalC17KernelTerminal.cnf LocalC17KernelTerminal.steps.lrat
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  work/euler-support/drat-trim/lrat-check
