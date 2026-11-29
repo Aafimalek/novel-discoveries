@@ -56,8 +56,13 @@ def main():
         if row_count > args.through:
             break
         extension = read_gzip_json(HERE / name, digest)
+        # The 162-row archive relabels the two old solve rounds as seeds, so
+        # (as in the pre-397 version of this script) only its cuts extend the
+        # original archive; later checkpoints must extend cuts and trials.
+        same_trials = (checkpoint is old
+                       or extension["trials"][:len(checkpoint["trials"])] == checkpoint["trials"])
         if (len(extension["cuts"]) != row_count or extension["cuts"][:len(checkpoint["cuts"])] != checkpoint["cuts"]
-                or extension["trials"][:len(checkpoint["trials"])] != checkpoint["trials"]):
+                or not same_trials):
             raise ValueError(f"{name} does not extend the previous exact checkpoint")
         checkpoint = extension
     with tempfile.TemporaryDirectory() as folder:
