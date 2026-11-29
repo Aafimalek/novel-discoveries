@@ -42,9 +42,32 @@ compiles before the final `CnnLinked` module. The final unit imports
 theorem, and the diagram exclusion. Use Lean 4.36.0 and the pinned Mathlib
 build in the C14 continuation. Each final theorem has a separate axiom print.
 
+`stage-geometry.py --fast-support` uses structural list-membership lemmas
+for the backward row, the forward rows, and the three kinds of sequential
+counter row. Each generated row must still prove exact equality with the
+geometry recipe. The theorem for a raw row whose literal order differs
+still checks coverage of the signed literals in Lean. The independently
+replayed plan and the resulting ordered core are identical in both modes.
+
+The audited composition in `ArchiveClosure.lean` takes the existing C14
+link and explicit no-model hypotheses for C15, C16 and C17. It proves
+that a linear, saturated size-17 design of minimum frequency two in
+which every pair of degree-two labels in distinct coordinates is used
+must have a numbered model in the listed thirteen earlier diagrams.
+The final impossibility theorem also assumes a numbered exclusion for
+each of those thirteen diagrams. To build the composition separately,
+set `C14_LINK_PATH` to the completed C14 geometry, prefix and tail
+object directories joined by colons, then run:
+
+```sh
+LEAN_PATH="$C14_LINK_PATH:$LEAN_PATH" "$LEAN_BIN" \
+  -j1 -M2450 -DwarningAsError=true ArchiveClosure.lean
+```
+
 ## Checked progress
 
 The pinned staging and independent arithmetic replay covered every listed
-row for all three cases. Lean checked the four transport lemmas and the
-first four C15 geometry bands with warnings treated as errors. The
-case-wide geometry compilation and terminal links are pending.
+row for all three cases. The five new support lemmas and the conditional
+composition passed strict builds. Their axiom reports are recorded in
+`support-geometry-audit.log` and `archive-closure-audit.log`. The latter
+also checks the exact thirteen-case complement without any axioms.

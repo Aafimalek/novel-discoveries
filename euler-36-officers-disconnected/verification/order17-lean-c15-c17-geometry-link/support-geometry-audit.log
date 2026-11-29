@@ -1,0 +1,5 @@
+'LatinGap.PairEncoding.SupportGeometryFast.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.stop' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -111,7 +111,19 @@ def balancing_tree(start, stop, leaf, join):
     return join(balancing_tree(start, middle, leaf, join), balancing_tree(middle, stop, leaf, join))
 
 
-def gen_geometry(source, out, case, codes, max_rows):
+def support_arguments(pair, index):
+    if index == 0:
+        return "backward", f"{pair} rfl"
+    if index <= 36:
+        return "forward", f"{pair} {index - 1} (by decide) rfl"
+    row, kind = divmod(index - 37, 3)
+    if not (0 <= row <= 34) or (row == 34 and kind == 2):
+        raise ValueError(f"unexpected support-block index {index}")
+    name = ("start", "carry", "stop")[kind] if row < 34 else ("start", "stop")[kind]
+    return name, f"{pair} {row} (by decide) rfl"
+
+
+def gen_geometry(source, out, case, codes, max_rows, fast_support):
     rows = json.loads((source / "plan.json").read_text(encoding="utf-8"))
     meta = json.loads((source / "case.json").read_text(encoding="utf-8"))
     declared = f"LatinGap.PairEncoding.{case}Linked"
@@ -135,8 +147,12 @@ set_option maxHeartbeats 0
 
     def leaf_proof(i):
         raw, block, data, row_index, ordered, _ = rows[i]
-        args = recipe_arguments(block, data, row_index, meta["degreeOrderPairs"])
-        mem = f"ArchiveCoreBlocks.{block} (codes := codes) (c := {lean_list(ordered)}) {args}"
+        if fast_support and block == "support":
+            lemma, args = support_arguments(data[0], row_index)
+            mem = f"SupportGeometryFast.{lemma} (codes := codes) (row := {lean_list(ordered)}) {args}"
+        else:
+            args = recipe_arguments(block, data, row_index, meta["degreeOrderPairs"])
+            mem = f"ArchiveCoreBlocks.{block} (codes := codes) (c := {lean_list(ordered)}) {args}"
         if raw == ordered:
             return f"satOrderedLeaf modeled ({mem})"
         return f"satRawLeaf (raw := {lean_list(raw)}) modeled ({mem}) rfl"
@@ -165,7 +181,9 @@ end {declared}
         right, rp = partition(middle, stop)
         return combine_formula(left, right), combine_proof(lp, rp)
 
+    fast_import = "import SupportGeometryFast\n" if fast_support else ""
     write(out / f"{case}GeometryCodes.lean", f"""import SatGeometryTransport
+{fast_import}
 
 namespace {declared}
 def codes : List Nat := [{codes}]
@@ -233,6 +251,7 @@ def main():
     parser.add_argument("--stage-dependencies", action="store_true")
     parser.add_argument("--terminal-module")
     parser.add_argument("--terminal-theorem")
+    parser.add_argument("--fast-support", action="store_true")
     args = parser.parse_args()
     if args.max_rows < 1:
         parser.error("--max-rows must be positive")
@@ -259,7 +278,10 @@ def main():
         order += dependency_stage.geometry_dependencies(verification, recipe_dir, out)
     shutil.copyfile(here / "SatGeometryTransport.lean", out / "SatGeometryTransport.lean")
     order += ["SatGeometryTransport"]
-    order += gen_geometry(recipe_dir, out, case, codes, args.max_rows)
+    if args.fast_support:
+        shutil.copyfile(here / "SupportGeometryFast.lean", out / "SupportGeometryFast.lean")
+        order.append("SupportGeometryFast")
+    order += gen_geometry(recipe_dir, out, case, codes, args.max_rows, args.fast_support)
     write(out / "build-order.txt", "".join(f"{module}.lean\n" for module in order))
     print(f"{case}: {len(order)} build units through the final link")
 
