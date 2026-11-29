@@ -139,7 +139,11 @@ Using `python-sat==1.8.dev24`, Kissat 4.0.4 commit
 
 ```sh
 bash replay-original-cases.sh /tmp/c14-c17 /path/to/kissat /path/to/drat-trim
-python3 stage-geometry.py /tmp/c14-c17/c14.cnf /tmp/c14-exact/1.cnf /tmp/c14-geometry
+bash replay-other-rup-cores.sh /tmp/c14-c17 /tmp/c15-c17-rup \
+  /path/to/kissat /path/to/drat-trim /path/to/lrat-check
+python3 stage-geometry.py /tmp/c14-c17/c14.cnf /tmp/c14-exact/1.cnf /tmp/c14-geometry \
+  --core-module C14RawBand35
+python3 stage-geometry-build.py /tmp/c14-geometry/split /tmp/c14-geometry-build
 ```
 
 The regenerated original CNF and binary DRAT hashes matched the published
@@ -147,6 +151,12 @@ manifests for C14, C15, C16, and C17. DRAT-trim independently accepted
 each and emitted cores and LRAT streams, and the C LRAT checker accepted
 all four. The historical sorted-core LRAT is the distinct C14 trace
 produced in plain mode above.
+
+The second command independently reverified pure RUP certificates for the
+C15, C16 and C17 extracted cores, with 7,116, 8,374 and 40,172 additions.
+It checks each core clause against the original signed clauses, comparing
+literal multisets because DRAT-trim may permute literals. The pure RUP
+certificates are ready for separate kernel replay.
 
 The geometry staging command recreated 8,825 exact ordered row witnesses
 in the 60,248-clause C14 numbered formula and independently reevaluated
@@ -156,3 +166,10 @@ checked C13 split construction. The generated terminal theorem
 geometric hypotheses of the all-used family and a kernel refutation of
 the exact sorted core. Its compilation and axiom audit remain pending,
 as do the new Lean refutations for C15, C16 and C17.
+
+The grouped geometry source layout updates the four deprecated
+conditional-rewrite names and removes the same unused simp argument
+from two archived proofs. The generated `build-order.txt` lists the
+strict replay order. The dependency groups and the first four of eight
+membership groups compiled. The last three units need the terminal
+certificate module and can only be verified after its kernel replay.
