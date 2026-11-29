@@ -1,0 +1,4 @@
+Python 3.13.17
+orbit 0; witnesses (39, 71); 55 gates; 59894 variables; 3697940 clauses; body SHA-256 cdb30558244ce9e6290178e5bc4450affe089eb709c9428755af9c55db8d2da1
+orbit 0; witnesses (39, 71); 68 gates; 73076 variables; 5144866 clauses; body SHA-256 e094e5d3988d86c20d9134d8570a147b52077afc4d69b40f02c19c6ef1020d3f
+constructed shared circuit and every CNF clause checked
