@@ -1,0 +1,124 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/PlanarPrelude.olean src/ES33/PlanarPrelude.lean
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/QuadrupleReduction.olean src/ES33/QuadrupleReduction.lean
+'ES33.small_nonvertex_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.convexPosition_iff_quadruples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.no_heptagon_iff_every_seven_has_bad_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/TriangleOrientation.olean src/ES33/TriangleOrientation.lean
+'_private.src.ES33.TriangleOrientation.0.ES33.orient_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.mem_triangle_iff_orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/QuadrupleParity.olean src/ES33/QuadrupleParity.lean
+'_private.src.ES33.QuadrupleParity.0.ES33.parity_table' does not depend on any axioms
+'ES33.not_convex_quad_iff_odd_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/OrientationClauses.olean src/ES33/OrientationClauses.lean
+'ES33.no_heptagon_iff_orientation_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.es33_counterexample_gives_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/Signotope.olean src/ES33/Signotope.lean
+'_private.src.ES33.Signotope.0.ES33.curvature_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ordered_quad_signotope' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/FullReduction.olean src/ES33/FullReduction.lean
+'ES33.orient_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.geometric_counterexample_gives_signotope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.es33_of_clause_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/LocalCNF.olean src/ES33/LocalCNF.lean
+'ES33.compact_packet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.compact_clause_family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.es33_of_compact_clause_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.compact_dimensions' does not depend on any axioms
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/EndpointPacket.olean src/ES33/EndpointPacket.lean
+'ES33.opposite_chains_no_shared_interior' depends on axioms: [propext, Quot.sound]
+'ES33.selected_chain_sign_of_consecutive' depends on axioms: [propext, Quot.sound]
+'ES33.chain_sign_of_consecutive' depends on axioms: [propext, Quot.sound]
+'ES33.endpointPacket_iff' depends on axioms: [propext]
+'ES33.endpointPacket_of_ordered_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.endpointPacket_eq_of_outer_eq' depends on axioms: [propext]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/EndpointRecurrence.olean src/ES33/EndpointRecurrence.lean
+'ES33.Endpoint.ends_two_iff' depends on axioms: [propext, Quot.sound]
+'ES33.Endpoint.Ends.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.IsChain.all_signs' depends on axioms: [propext, Quot.sound]
+'ES33.Endpoint.end_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.start_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.forward_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.backward_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.ends_iff_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.ends_iff_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/AnchorReduction.olean src/ES33/AnchorReduction.lean
+'ES33.Anchor.anchored_ES33_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Anchor.even_with_anchor_iff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Anchor.has_even_set_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Anchor.signotope_residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Anchor.anchored_avoidance_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/EndpointExclusionGeometry.olean src/ES33/EndpointExclusionGeometry.lean
+'ES33.Endpoint.Ends.to_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.union_even_and_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.even_set_of_endpoint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.positive_set_of_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/EndpointModel.olean src/ES33/EndpointModel.lean
+'ES33.Endpoint.actual_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.Propagation.cap_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.Propagation.cup_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.Endpoint.typed_model_iff_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/RealChainValuation.olean src/RealChainValuation.lean
+'ES33.EndpointConcrete.chainVal_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.guard_propagation' does not depend on any axioms
+'ES33.EndpointConcrete.chainVal_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.chainVal_cap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.chainVal_cup_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.chainVal_cap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.chainVal_cup_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.chainVal_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.real_chainVal_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ReflectionAlgebra.olean src/ReflectionAlgebra.lean
+'ES33.ReflectionAlgebra.orient_reverse' depends on axioms: [propext]
+'ES33.ReflectionAlgebra.orient_mirror' depends on axioms: [propext]
+'ES33.ReflectionAlgebra.orient_mirror_reverse' depends on axioms: [propext]
+lean -j1 -M2250 -DwarningAsError=true -o out/RealDeterminantAdapter.olean src/RealDeterminantAdapter.lean
+'ES33.GeometricReflection.project_orient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.GeometricReflection.orient_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.GeometricReflection.orient_mirror_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/ProjectiveAnchor.olean src/ES33/ProjectiveAnchor.lean
+'ES33.geometric_counterexample_gives_positive_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.exists_angular_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.positive_anchor_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.finite_anchor_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.orient_anchorChart_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.orient_anchorChart_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.positiveBit_orient_anchorChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.orient_origin_pos_iff_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.anchor_x_lt_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ES33/AnchoredTarget.olean src/ES33/AnchoredTarget.lean
+'ES33.es33_counterexample_gives_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.es33_of_residual_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/GeometricReflection.olean src/GeometricReflection.lean
+'ES33.GeometricReflection.orient_mirror_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.GeometricReflection.orientations_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.GeometricReflection.reflected_no_heptagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.GeometricReflection.reflected_residual32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.GeometricReflection.pairsWord_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ReflectionLexTransport.olean src/ReflectionLexTransport.lean
+'ES33.ReflectionLex.exists_lex_representative' depends on axioms: [propext]
+'ES33.ReflectionLex.compare_clause' depends on axioms: [propext]
+'ES33.ReflectionLex.advance_clauses' depends on axioms: [propext]
+'ES33.ReflectionLex.leader_last' does not depend on any axioms
+'ES33.ReflectionLex.leader_iff_lex' depends on axioms: [propext, Quot.sound]
+'ES33.ReflectionLex.exists_leader_representative' depends on axioms: [propext, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/GeometricReflectionLeader.olean src/GeometricReflectionLeader.lean
+'ES33.GeometricReflection.reflected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.GeometricReflection.real_lex_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/RealResidualExtraction.olean src/RealResidualExtraction.lean
+'ES33.GeometricReflection.es33_counterexample_gives_real_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ES33.GeometricReflection.es33_counterexample_gives_real_lex_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ES33.GeometricReflection.es33_of_real_lex_witness_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/RealLiteralConnector.olean src/RealLiteralConnector.lean
+'ES33.EndpointConcrete.numbered_of_real_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/ActualRealConnector.olean src/ActualRealConnector.lean
+'ES33.EndpointConcrete.target32_numbered_of_real_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2250 -DwarningAsError=true -o out/RealChainExclusions.olean src/RealChainExclusions.lean
+'ES33.EndpointConcrete.chainVal_excludes32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.real_residual_satisfies_target32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.es33_of_internal_target32_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+input file 'c:\Users\aafim\Documents\Codex\2026-11-29\continue-the-seven-math-research-projects\work\erdos\erdos-szekeres-33\verification\anchor-benchmark\lean-external-input\TargetReduction.lean' must be contained in root directory (C:\Users\aafim\Documents\Codex\2026-11-29\continue-the-seven-math-research-projects\work\erdos-support\internal\)

@@ -1,0 +1,121 @@
+lrat-check.c: In function ‘main’:
+lrat-check.c:398:5: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  398 |     fgets (ignore, sizeof (ignore), cnf);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  drat-trim
+d6829f281eb859be83cabdc9d0ac3f265589bbccc6f3cf46a38c8441c7c701c6  lrat-check
+5bcd109d3bd5d0181d33048d27503792cf798b59df847121dad0bb895a551c71  ../erdos/erdos-szekeres-33/verification/anchor-benchmark/anchor-5-8.cnf
+bcfe2d809b9870d68f407a59e946ba8f4e6d6e25be827139870e6a38c1b98021  kissat/build/kissat
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  drat-trim/drat-trim
+d6829f281eb859be83cabdc9d0ac3f265589bbccc6f3cf46a38c8441c7c701c6  drat-trim/lrat-check
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c
+c Version 4.0.4 8af8e56f174b778aef3aa45af9f739b2a5f492c2
+c gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 -W -Wall -O3 -DNDEBUG
+c Sun Nov 29 10:50:35 UTC 2026 Linux Aafi-Datumquest 6.18.58.1-microsoft-standard-WSL2 x86_64
+c
+c ---- [ proving ] -----------------------------------------------------------
+c
+c opened and writing proof to DRAT file:
+c
+c   solve/anchor-5-8.drat
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   ../erdos/erdos-szekeres-33/verification/anchor-benchmark/anchor-5-8.cnf
+c
+c parsed 'p cnf 284 1000' header
+c closing input after reading 11059 bytes (11 KB)
+c finished parsing after 0.01 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1 binary     remaining
+c        MB reductions conflicts size  tier2  irredundant
+c         level restarts redundant glue  trail     variables
+c
+c *  0.01  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 247 525 148 52%
+c (  0.01  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 247 525 148 52%
+c .  0.01  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 282 490 148 52%
+c f  0.04  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 272 486 156 55%
+c )  0.04  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 272 486 156 55%
+c {  0.04  4 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 272 486 156 55%
+c i  0.04  4 9 0 0  0 2  21  13 1.5 4 3 3 4 64% 275 486 145 51%
+c }  0.04  4 7 0 0  0 2  28  13 1.5 3 2 3 4 61% 279 486 41 14%
+c 0  0.04  4 7 0 0  0 2  28  13 1.5 3 2 3 4 61% 279 486 41 14%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.03   60.37 %  preprocess
+c           0.03   59.58 %  probe
+c           0.03   55.23 %  sweep
+c           0.00    8.85 %  parse
+c           0.00    5.75 %  search
+c           0.00    5.73 %  focused
+c           0.00    2.06 %  factor
+c           0.00    1.53 %  congruence
+c           0.00    1.21 %  lucky
+c           0.00    0.16 %  substitute
+c           0.00    0.11 %  backbone
+c           0.00    0.00 %  simplify
+c =============================================
+c           0.05  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c conflicts:                               28              538.00 per second
+c decisions:                               47                1.68 per conflict
+c factored:                                 8                3 %  variables
+c iterations:                               2                1 %  variables
+c propagations:                          3488            67019    per second
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 3 used 7 clauses 36.84% accumulated 73.68% tier1
+c focused glue 4 used 4 clauses 21.05% accumulated 94.74% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:          4349952 bytes          4 MB
+c process-time:                                              0.05 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
+
+c turning on binary mode checking
+
+c parsing input formula with 284 variables and 1000 clauses
+
+c finished parsing, read 3344 bytes from proof file
+
+c detected empty clause; start verification via backward checking
+
+c 221 of 1000 clauses in core
+
+c 124 of 346 lemmas in core using 1708 resolution steps
+
+c 16 RAT lemmas in core; 0 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 0.230 seconds
+c parsed a formula with 284 variables and 1000 clauses
+c VERIFIED
+c allocated 1024 6750 2840
+c Added clauses = 1124.  Deleted clauses = 1078.  Max live clauses = 1000
+c verification time = 0.06 secs
+47fee6f2fe113c758fc8455f1d0c554ae3e142fc6394a329542f9093c92749da  solve/anchor-5-8.drat
+81b2ea4cfaca1b0696bbc847f78725c080fee9ba377108b4708a34be5b9f12c5  solve/anchor-5-8.lrat
