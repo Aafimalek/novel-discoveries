@@ -1,0 +1,6 @@
+'FranklForcingFiber.rawPairHoleWitnesses_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHole_ne_mixedStarOmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHoleWitnesses_disjoint_pairMaxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHoleWitnesses_disjoint_sourceTops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.rawPairHoleWitnesses_disjoint_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

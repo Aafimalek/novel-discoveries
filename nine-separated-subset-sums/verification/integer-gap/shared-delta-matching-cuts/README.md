@@ -1,0 +1,27 @@
+# Matching cuts for a shared first-flip delta
+
+Fix an atom of the published shared-delta model. Its permissive graph G has a vertex for each fixed anchor or possible occupied anonymous box, and an edge whenever the two boxes can contain magnitudes related by that first flip. The graph is constant on an atom. A genuine weight vector gives a perfect matching on its occupied slots. [Published shared-delta model and candidate audit](https://github.com/Aafimalek/novel-discoveries/tree/ab4cff2cb0a62d35d174a93e6d90e5533b987099/nine-separated-subset-sums/verification/integer-gap/shared-delta-support)
+
+Given a candidate occupied set X and a barrier T⊆X, let C₁,…,C_q be the odd connected components of G[X∖T], U their union, and V=N_G(U)∖U. Different Cᵢ have no edges in G between them because the subgraph used here is induced. For any occupancy X' in this same atom that has a matching, each Cᵢ either loses at least one previously occupied vertex or keeps all its odd vertices. In the latter case at least one matching edge leaves U, and these edges use different endpoints in V. Therefore
+
+    |U ∖ X'| + |V ∩ X'| ≥ q.
+
+A missing free slot can be charged to at most one Cᵢ, and fixed anchors always remain. With active atom indicator z, free mass variables x_v and fixed set F, one linear cut is
+
+    q z + Σ_{v∈U∖F} x_v − Σ_{v∈V∖F} x_v ≤ |U∖F| + |V∩F|.
+
+When z=0 it holds trivially. At the candidate X with z=1, all of U is present and any occupied V vertex lies in T. Hence when q>|T| this row rejects X. This combines every odd component in one neighbor-count condition and also handles connected graphs of even size with no perfect matching.
+
+If some connected components of G[X] are odd, use T=∅ immediately. Otherwise find an exact maximum matching number ν by the recurrence that either leaves a vertex unmatched or matches it to one of its remaining neighbors. The set D of vertices that can be exposed in a maximum matching consists exactly of vertices v with ν(G[X]−v)=ν(G[X]). The Gallai–Edmonds barrier is N_{G[X]}(D)∖D. Its predicted separating property is verified directly by counting the odd connected components after removing the proposed barrier, so input to the cut is checkable without trusting any optimizer. The helper is exact, with BigInt masks. It was checked exhaustively on 1,098 graphs of orders two through five, emitting 24,444 cuts and testing 109,771 compatible feasible occupancy instances. The four-vertex star control has no isolated vertex and its single full component is even, but its center barrier gives three odd singletons and a gap of two. [Tutte's matching theorem](https://doi.org/10.1112/JLMS/S1-22.2.107) [Exact helper](matching.cjs)
+
+For the published candidate at atom twiceDelta=192, use all four odd components and T empty. The six anchor slots in U are 1,43,41,59,64,61. The sixteen free slots in U are 175,28,79,57,97,101,105,108,145,147,149,151,153,155,61,111. Distinguish anchor 61 from cell 61. No fixed slot outside U belongs to V, because every fixed slot was occupied in the candidate. Thus the row specializes to 4z192 plus the sum of the sixteen U cell variables minus the occupied feasible neighbors outside U, bounded by 16. The candidate violates it by four. To instantiate the negative coefficients, use all active boxes from the prepared archive, including currently unoccupied boxes. This row is stored in `cut-192.json` and was applied in the bounded follow-up solve below.
+
+At binary occupancies these cuts are complete for the compatibility matching condition within a fixed atom. If the occupied induced graph has no perfect matching, Tutte gives a barrier with strictly more odd components than its size. The resulting row is violated as above. Conversely, a perfect matching satisfies every row from any pairwise anticomplete odd sets. This exactness is specific to the interval compatibility graph. It does not ensure jointly realizable numerical magnitudes or actual weights.
+
+## Bounded follow-up
+
+A one-thread 45-second-budget MILP run with the atom-192 row returned a checked integer occupancy of the strengthened relaxation. Its top box is [338,338] and its atom is `twiceDelta=200`. That occupancy still fails a necessary matching condition: its odd occupied components have sizes 5 and 9. Independent reconstruction over all possible boxes gives 52 potential outside neighbors, none occupied, and the second row, in `cut-200.json`, is violated by 2. Neither occupancy is a solution, no search duty is excluded, and the bound remains 149–161. The second cut has not yet been added to a solve.
+
+`current_row.py` accepts, in order, the previous shared-delta `replay.py`, the extracted earlier inputs folder, the earlier top-profile candidate JSON, the specific shared-delta candidate JSON, and an output folder. It reconstructs the interval compatibility graph directly, verifies the baseline and atom-support rows, and writes `cut.json`. The previous shared-delta directory documents the pinned inputs. For the second row use the included `candidate-after-cut-192.json` as the specific candidate. `solve_with_cut.py` follows the same interface as the previous `replay.py`, with `--cut cut-192.json` added (and `--solve` for a new run). The solver is not a proof checker; exact row checks and connected component counts justify rejection of these two particular vectors.
+
+No Lean verification was attempted for this relaxation strengthening.

@@ -1,0 +1,42 @@
+{
+  "baseline_rows": 1703,
+  "candidate_tops": 58,
+  "active_cells": 210,
+  "structure_rows": 116,
+  "flip_rows": 6897,
+  "variables": 618,
+  "older_top": 194,
+  "older_violations": [
+    "flip top 194, target cell 100",
+    "flip top 194, target cell 102",
+    "flip top 194, target cell 104",
+    "flip top 194, target cell 106",
+    "flip top 194, target cell 155",
+    "flip top 194, target anchor 41",
+    "flip top 194, target anchor 61",
+    "flip top 194, target anchor 62",
+    "flip top 194, target anchor 64"
+  ],
+  "checked_candidate_top": 172,
+  "checked_candidate_box": [
+    338,
+    338
+  ],
+  "checked_feasible": true,
+  "common_delta_representatives": 11,
+  "isolated_at_representatives": [
+    "95",
+    "191/2",
+    "96",
+    "193/2",
+    "97",
+    "195/2",
+    "98",
+    "197/2",
+    "99",
+    "199/2",
+    "100"
+  ],
+  "perfect_matching_at_representatives": [],
+  "largest_matching_memo": 0
+}

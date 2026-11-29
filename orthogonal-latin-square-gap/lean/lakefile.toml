@@ -1,5 +1,5 @@
 name = "LatinGap"
-defaultTargets = ["LatinGap", "EulerOfficers"]
+defaultTargets = ["LatinGap", "EulerOfficers", "EulerSeventeen", "EulerPairClauses", "EulerSequentialAMO", "EulerSequentialCount"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,21 @@ name = "LatinGap"
 
 [[lean_lib]]
 name = "EulerOfficers"
+
+[[lean_lib]]
+name = "EulerSeventeen"
+
+[[lean_lib]]
+name = "EulerPairEncoding"
+
+[[lean_lib]]
+name = "EulerPairClauses"
+
+[[lean_lib]]
+name = "EulerNumbering"
+
+[[lean_lib]]
+name = "EulerSequentialAMO"
+
+[[lean_lib]]
+name = "EulerSequentialCount"

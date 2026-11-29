@@ -1,0 +1,143 @@
+{
+  "baseline_rows": 1703,
+  "selector_rows": 176,
+  "support_rows": 13959,
+  "variables": 868,
+  "delta_atoms": 250,
+  "old_top": 172,
+  "old_profile_isolated_by_atom": {
+    "190": [
+      "cell 84",
+      "cell 96",
+      "cell 100",
+      "cell 124",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 41",
+      "anchor 44",
+      "anchor 62"
+    ],
+    "191": [
+      "cell 84",
+      "cell 96",
+      "cell 100",
+      "cell 124",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 41",
+      "anchor 44",
+      "anchor 62"
+    ],
+    "192": [
+      "cell 84",
+      "cell 124",
+      "cell 135",
+      "cell 146",
+      "anchor 44",
+      "anchor 62"
+    ],
+    "193": [
+      "cell 84",
+      "cell 96",
+      "cell 124",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 44",
+      "anchor 62"
+    ],
+    "194": [
+      "cell 84",
+      "cell 96",
+      "cell 124",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 62"
+    ],
+    "195": [
+      "cell 84",
+      "cell 96",
+      "cell 124",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 43",
+      "anchor 62"
+    ],
+    "196": [
+      "cell 84",
+      "cell 96",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 43"
+    ],
+    "197": [
+      "cell 28",
+      "cell 70",
+      "cell 84",
+      "cell 96",
+      "cell 124",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 43"
+    ],
+    "198": [
+      "cell 28",
+      "cell 70",
+      "cell 84",
+      "cell 96",
+      "cell 124",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 43"
+    ],
+    "199": [
+      "cell 28",
+      "cell 70",
+      "cell 75",
+      "cell 84",
+      "cell 96",
+      "cell 124",
+      "cell 135",
+      "cell 144",
+      "cell 146",
+      "cell 148",
+      "anchor 43",
+      "anchor 44",
+      "anchor 59"
+    ],
+    "200": [
+      "cell 28",
+      "cell 70",
+      "cell 75",
+      "cell 124",
+      "cell 144",
+      "cell 148",
+      "anchor 43",
+      "anchor 44",
+      "anchor 59"
+    ]
+  },
+  "checked_candidate": {
+    "top": 175,
+    "top_box": [
+      342,
+      346
+    ],
+    "delta_atom_twice_representative": 192
+  }
+}

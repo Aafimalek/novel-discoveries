@@ -1,0 +1,5 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'WidthThree.OrdinalPrefix.two_maxima_rank_baseline' depends on axioms: [propext, Quot.sound]
+'WidthThree.OrdinalPrefix.exists_fixed_prefix_anchors' depends on axioms: [propext, Quot.sound]
+'WidthThree.OrdinalPrefix.prefixCredit_ge_first_head' depends on axioms: [propext, Quot.sound]
+exit=0

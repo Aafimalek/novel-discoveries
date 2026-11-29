@@ -1,0 +1,51 @@
+{
+  "sites": 184,
+  "all_norm_pairs": 16836,
+  "unit_edges": 196,
+  "block_sizes": [
+    22,
+    97,
+    65
+  ],
+  "native_edges": 181,
+  "block_pair_weights": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      1,
+      2,
+      5
+    ]
+  ],
+  "weighted_block_degrees": [
+    10,
+    10,
+    10
+  ],
+  "weighted_block_five_core": [
+    0,
+    1,
+    2
+  ],
+  "whole_graph_connected": true,
+  "each_native_block_connected": true,
+  "vertex_five_core_size": 0,
+  "native_palette_conflicts": 0,
+  "checked_coloring_colors": 4,
+  "class_sizes_if_checked": {
+    "0": 45,
+    "1": 49,
+    "2": 45,
+    "3": 45
+  },
+  "invariant_mod5_ratio_valuation": -1,
+  "graph_sha256": "e744a1416116e912afdc1756e88b1b5a997bd28959ea0efc622eefd048813ec4"
+}

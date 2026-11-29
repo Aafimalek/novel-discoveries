@@ -1,0 +1,3 @@
+'PEqualNP.SingerFlagProfiles.coexistence_iff_nonincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.SingerFlagProfiles.coexists_of_nonincident' depends on axioms: [propext]
+'PEqualNP.SingerFlagProfiles.supports_every_active_singleton' depends on axioms: [propext]

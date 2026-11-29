@@ -28,7 +28,7 @@ The remaining obstacle is controlling $\eta$ or replacing it with a smaller, bin
 - [Aires, Chan, Pak and Panova on the general bound](https://arxiv.org/abs/2609.30888)
 - [Gupta's census through fourteen elements](https://arxiv.org/abs/2607.23926)
 
-Aafi Khan Malek selected and directed this project. ChatGPT assisted with literature and proof development. Codex was not used. This working note has not been formalized in Lean.
+Aafi Khan Malek selected and directed this project. ChatGPT assisted with literature and proof development. Codex was not used. The conditional swap injection and the fork/diamond result are checked in Lean 4.36.0. See [`WidthThree.forkDiamond_balanced`](lean/ForkDiamond.lean), with only `propext`, `Classical.choice`, and `Quot.sound` reported by `#print axioms`. The theorem assumes the stated upset shape and threshold; it does not settle the width-three conjecture.
 
 [Exact small-instance check](verification/check.mjs): run `node width-three-posets/verification/check.mjs` from the repository root. The script enumerates linear extensions on five elements and checks conditional monotonicity; it does not prove the conjecture.
 
@@ -43,3 +43,19 @@ The first layer is low and the last cannot be low. If the last is a singleton, i
 For that double layer, label its members $x,y$ so that $y<x$ is the minority order, of probability less than $1/3$. Within this order, bin 2 has at most a third of its probability: conditional monotonicity applies after fixing, or averaging over, the rest of the induced order of $S$. Hence $\Pr(a<x)<q_0+q_1+1/9\le2p+1/9$. This cannot be high if $p\le5/18$, a contradiction.
 
 This adds an infinite class of configurations with repeated branching. It does not remove the layered-order hypothesis. It is a written proof, not a Lean formalization.
+
+## A checked rank-reachability criterion
+
+[`balanced_of_branchRankReach`](lean/ForkDiamond.lean) gives a balanced pair when the starting vertex reaches two vertices whose downsets cover the exclusive upset. A step from x to y is allowed when the number of upset vertices that are not strict successors of y is at most twice the number at or below x. The criterion can apply to nonlayered upsets but does not cover all width-three posets. Lean reports only the standard three axioms.
+
+The theorem [`balanced_of_singletonHeadLayers`](lean/ForkDiamond.lean) checks the layered sufficient condition when the second layer is a singleton. It derives the doubling comparisons from the actual ordinal layers. This does not cover arbitrary width-three upsets or a general two-element second layer.
+
+### Two-element second layer in Lean
+
+[`LayeredSecondDouble.lean`](lean/LayeredSecondDouble.lean) extends the checked sufficient condition to an exclusive upset that is an ordinal sum of nonempty layers of size one or two, including arbitrarily many later layers when the second layer has two elements and the required initial probability is at most (5/18). For a singleton second layer the earlier threshold is (1/2). The final theorem `WidthThree.balanced_of_layeredBranch` checks both alternatives with only standard Lean axioms. Arbitrary width-three posets need not have this shape and remain outside the theorem.
+
+The same module also proves `balanced_of_frontForkRankReach` and `balanced_of_frontForkSmallSeed` for a common upper tail that need not be layered. They use low rank seeds and certified rank-step reachability; an immediate fork into two interleaving long chains still falls outside this sufficient condition.
+
+### Two intertwined arms
+
+[Lean verifies](lean/TwoArmsRankings.lean) a balanced pair when the exclusive upset consists of a bottom element and two ordered two-element arms, under the usual good-pair hypotheses and with `P(a < b) ≤ 1/4`. Extra comparisons between the arms are allowed. The [proof and certificate](verification/two-arms/two-arm-result.md) also explain the limit of the histogram relaxation, not a counterexample in actual posets. General width three is still open.

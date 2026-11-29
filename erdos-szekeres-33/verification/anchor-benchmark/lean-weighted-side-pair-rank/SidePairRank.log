@@ -1,0 +1,6 @@
+'ES33.EndpointConcrete.SideRankSpec.side_dictionary_split' depends on axioms: [propext, Quot.sound]
+'ES33.EndpointConcrete.SideRankSpec.side_dictionary_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.SideRankSpec.signPart_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.SideRankSpec.pairPart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.SideRankSpec.side_pair_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.SideRankSpec.pairIds_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

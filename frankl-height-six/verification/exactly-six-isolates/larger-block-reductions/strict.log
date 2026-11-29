@@ -1,0 +1,6 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FranklSixDeficit.allocation_table' does not depend on any axioms
+'FranklSixDeficit.total_cap' depends on axioms: [propext, Quot.sound]
+'FranklSixDeficit.split_boundary' depends on axioms: [propext, Quot.sound]
+'FranklSixDeficit.fc_profiles_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

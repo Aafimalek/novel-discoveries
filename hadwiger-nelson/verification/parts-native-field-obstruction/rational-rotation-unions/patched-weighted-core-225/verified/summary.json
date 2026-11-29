@@ -1,0 +1,81 @@
+{
+  "sites": 225,
+  "pairs": 25200,
+  "unit_edges": 269,
+  "native_edges": 248,
+  "copy_sizes": [
+    37,
+    110,
+    78
+  ],
+  "patch_additions": 29,
+  "bridge_additions": 12,
+  "cross_weights": [
+    [
+      0,
+      1,
+      8
+    ],
+    [
+      0,
+      2,
+      8
+    ],
+    [
+      1,
+      2,
+      5
+    ]
+  ],
+  "native_component_sizes": [
+    31,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    107,
+    1,
+    1,
+    1,
+    75,
+    1,
+    1,
+    1
+  ],
+  "component_sizes": [
+    213,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "bridges_in_main": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "main_component_size": 213,
+  "main_component_edges": 263,
+  "weighted_block_five_core": [
+    0,
+    7,
+    11
+  ],
+  "degeneracy": 3,
+  "verified_color_count": 4,
+  "palette_class_sizes": {
+    "0": 101,
+    "1": 105,
+    "2": 16,
+    "3": 3
+  }
+}
