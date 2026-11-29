@@ -35,7 +35,9 @@ Once capacity is available, omit the final argument of the build command to chec
 
 Given an audited serial run through band `K` on the 160,000-hint schedule, stage just its suffix with `python3 stage-profile.py "$CORE_BUILD" "$PARALLEL_BUILD" --after-band "$K"`. Build that stage with the same `local` and `link` commands. The first link imports the selected serial band's kernel object and checks it against the serial run's build receipt. Earlier learned clauses resolve directly to their checked serial proof names.
 
-`bash run-tail-worker.sh "$LEAN_BIN" "$CORE_BUILD" "$PARALLEL_BUILD"` runs one worker from the last band toward the current serial frontier. The worker locks the stage, resumes local objects with matching SHA-256 receipts, and stops when the serial run already covers its next band. If the serial frontier advances, stage a new join at that frontier and reuse only local objects whose inputs match byte for byte.
+`bash run-tail-worker.sh "$LEAN_BIN" "$CORE_BUILD" "$PARALLEL_BUILD"` runs one worker from the last band toward the current serial frontier. The worker locks the stage, resumes local objects with matching SHA-256 receipts, and stops when the serial run already covers its next band. Keep its script files fixed during the run. When the serial frontier advances, use `python3 stage-profile.py "$CORE_BUILD" "$NEW_PARALLEL_BUILD" --after-band "$K" --reuse-local "$PARALLEL_BUILD"`. It checks every local module input and the object receipt before transplanting an already checked module.
+
+Local band 32 and the terminal local proof both rebuilt cleanly and moved into a new stage that joins serial band 10. Band 32 took 131.82 seconds and peaked at 1,611,048 KiB RSS. Both object hashes were verified in the new stage. The logs are `profile-local-band32.log` and `profile-reuse.log`.
 
 The reduced hybrid example imports checked serial band 1 and independently checked local smoke band 2. It proves `Euler.ParallelSmoke.through14042Hybrid`, with the same exact statement and standard axioms as the original smoke theorem. Its internal output declaration has a fresh ID so the kernel cannot reuse the serial theorem for that clause.
 

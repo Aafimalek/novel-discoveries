@@ -17,6 +17,33 @@ ORIGIN = "Euler.Batch.C17.core"
 SCOPE = "Euler.ParallelC17"
 
 
+def reuse_local(previous, out, manifest):
+    earlier = json.loads((previous / "manifest.json").read_bytes())
+    if any(earlier[key] != manifest[key] for key in ("lean", "core", "trace")):
+        raise ValueError("cannot reuse a different core, trace, or Lean version")
+    reused = []
+    for unit in manifest["units"]:
+        module = unit["module"]
+        obj = f"{module}.olean"
+        receipt = f"{obj}.sha256"
+        if not (previous / receipt).exists() or not (previous / obj).is_file():
+            continue
+        fields = (previous / receipt).read_text().split()
+        if len(fields) != 2 or fields[1] != obj or digest(previous / obj) != fields[0]:
+            continue
+        inputs = [name for name in manifest["sources"] if name.startswith(f"{module}.")]
+        if any(earlier["sources"].get(name) != manifest["sources"][name]
+               or digest(previous / name) != manifest["sources"][name] for name in inputs):
+            continue
+        shutil.copyfile(previous / obj, out / obj)
+        shutil.copyfile(previous / receipt, out / receipt)
+        log = previous / f"{module}.log"
+        if log.exists():
+            shutil.copyfile(log, out / log.name)
+        reused.append(module)
+    print(f"Reused {len(reused)} local objects with byte-identical source inputs: {', '.join(reused)}")
+
+
 def read_additions(path):
     rows = []
     with path.open() as stream:
@@ -29,7 +56,7 @@ def read_additions(path):
     return rows
 
 
-def stage(source, out, after_band):
+def stage(source, out, after_band, previous):
     manifest = json.loads((source / "manifest.json").read_bytes())
     if (manifest["case"], manifest["profile"], manifest["core_sha256"], manifest["trace_sha256"]) != (
             17, "length-stable-negative", CORE, TRACE):
@@ -97,13 +124,15 @@ rup_link_band {ORIGIN} {SCOPE}.{module}.localCore {ORIGINALS}
                       "additions": len(steps), "hints": sum(len(hints) for _, _, hints in steps)})
     totals = {k: sum(unit[k] for unit in units) for k in ("seeds", "exports", "additions", "hints")}
     sources = {path.name: digest(path) for path in sorted(out.iterdir())}
-    put(out, "manifest.json", json.dumps({"lean": manifest["lean"], "core": CORE, "trace": TRACE,
-                                         "core_import": existing[-1], "join_import": join_import,
-                                         "after_band": after_band, "terminal_raw": last,
-                                         "units": units, "totals": totals, "sources": sources}, indent=2) + "\n")
+    result = {"lean": manifest["lean"], "core": CORE, "trace": TRACE, "core_import": existing[-1],
+              "join_import": join_import, "after_band": after_band, "terminal_raw": last,
+              "units": units, "totals": totals, "sources": sources}
+    put(out, "manifest.json", json.dumps(result, indent=2) + "\n")
     print(f"{len(units)} local modules and {len(units)} links through raw ID {last}: {totals}")
     smallest = min(units, key=lambda unit: unit["hints"])
     print(f"Smallest full-profile local module: {smallest}")
+    if previous is not None:
+        reuse_local(previous, out, result)
 
 
 if __name__ == "__main__":
@@ -112,5 +141,7 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--after-band", type=int, default=0, metavar="K",
                         help="import checked serial band K, then stage only its suffix")
+    parser.add_argument("--reuse-local", type=Path,
+                        help="reuse previously checked local objects when all module inputs match")
     args = parser.parse_args()
-    stage(args.serial_stage, args.out, args.after_band)
+    stage(args.serial_stage, args.out, args.after_band, args.reuse_local)
