@@ -174,9 +174,11 @@ for name in RupThroughDriver C15First128 C16First128 C17First128; do
 done
 ```
 
-A second C15 band also compiled in a separate process. The final theorem
-`Euler.Batch.C15.through256` checks through raw ID 12744 and uses only
-`propext`. To stage the next C16 band, run:
+A second band for each case also compiled in separate processes. The
+theorems `Euler.Batch.C15.through256`, `Euler.Batch.C16.through256`, and
+`Euler.Batch.C17.through256` use only `propext`. The two new builds and
+their exact input hashes are in `c16-c17-through256.log`. To reproduce
+the second C16 band, run:
 
 ```sh
 python3 stage-other-prefixes.py /tmp/c14-c17 /tmp/c15-c17-rup /tmp/c16-next --next-case 16
