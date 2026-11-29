@@ -3,8 +3,11 @@
 A local sufficient test for a proposed low/high gap in the width-three
 good-pair method. This strictly improves the equal-weight/repeated-anchor
 budget at a specific cut. The anchor rank and comparison-count
-inequalities have a Lean proof. The head gate bounds for ordinal two-rail
-blocks use the written argument.
+inequalities have a Lean proof. The head gate bounds and the propagation
+through every cut of the branch are now Lean-checked in
+[weighted-block-propagation](../weighted-block-propagation/README.md); the
+symbolic derivation of cut certificates from the scalar block condition
+remains a written argument.
 
 Use the good pair, exclusive branch S, and ordinal two-rail block of the
 [downset criterion](../ordinal-downset-credit/README.md). In a hypothetical
@@ -139,8 +142,9 @@ bash check-poset.sh /path/to/new-build-directory /path/to/mathlib
 The [poset build log](poset-audit.log) reports the theorem axiom audits.
 The new modules build with warnings as errors. Two older archived
 prerequisites emit style warnings on the pinned toolchain.
-The head gate estimates for the specific branch below, and the full
-ordinal propagation, use the written structural argument.
+The head gate estimates and the full propagation through all cuts are
+Lean-checked in [weighted-block-propagation](../weighted-block-propagation/README.md),
+which also replays the 77-cut example below in the kernel.
 
 ### Static anchor downsets
 

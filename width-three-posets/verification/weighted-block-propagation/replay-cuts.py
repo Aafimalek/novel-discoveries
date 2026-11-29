@@ -80,6 +80,10 @@ def main():
         return ((al + be) * (p * gate[x, y] + q * upper[y]) + extra <= rhs and
                 (al + be) * (p * upper[x] + q * gate[y, x]) + extra <= rhs)
 
+    # At the separating cut (heads x2, y3; H=2, i=2, j=3) the static gate sets
+    # reproduce the written head bounds C=8, C+A=16, C+B=17 with A=8, B=9.
+    assert (gate["x2", "y3"], gate["y3", "x2"], upper["x2"], upper["y3"]) == (8, 8, 16, 17)
+
     all_ideals, preds = ideals(labels, less, "b")
     full = frozenset(S)
     proper = [D for D in all_ideals if D != full]
@@ -122,6 +126,7 @@ def main():
         "weighted_certificates": stats["weighted"],
         "failures": failures,
         "two_maxima_dominate": True,
+        "weighted_cuts": [w for w in witnesses if w[1][0] == "weighted"],
     }, sort_keys=True))
     return witnesses, failures
 
