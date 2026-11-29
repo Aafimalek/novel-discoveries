@@ -104,11 +104,26 @@ With a complete proof, independently replay the original CNF and proof with
 DRAT-trim, generate LRAT, and supply that LRAT with `--lrat /path/to/proof.lrat`
 to the Lean replay. The original unaugmented input remains unresolved.
 
-A follow-up search can use Kissat's satisfiability-focused schedule. Any
-satisfying orientation pattern must also produce an exact general-position
-33-point coordinate witness and pass a separate convex-subset check.
+A follow-up run used Kissat's satisfiability-focused schedule. It timed out
+at 180 seconds with exit 124 and a partial trace. The same requirement
+applies to any future satisfiable orientation pattern. It must produce an
+exact general-position 33-point coordinate witness and pass a separate
+convex-subset check.
 
 ```sh
 bash lean-external-input/replay_search.sh anchor-7-32.cnf /path/to/kissat \
   /path/to/sat-focused.drat --sat --seed=1
+```
+
+The four derived target files add the four sign combinations on DIMACS
+variables 1 and 2. An independent byte reread verified all 474,144
+original ordered rows in every derived formula. Every parent assignment
+satisfies one of the four pairs of extra units, so exclusion of the parent
+requires a checked exclusion in all four cubes. The first cube timed out
+at 60 seconds. The manifest and both new run receipts record the exact
+input and partial proof hashes.
+
+```sh
+python3 lean-external-input/stage_cubes.py anchor-7-32.cnf /tmp/es33-cubes
+timeout 60 nice -n 10 /path/to/kissat /tmp/es33-cubes/cube-1.cnf /tmp/es33-cubes/cube-1.drat
 ```
