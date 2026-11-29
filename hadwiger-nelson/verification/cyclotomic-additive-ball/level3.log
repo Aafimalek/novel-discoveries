@@ -1,0 +1,13 @@
+python-sat 1.8.dev24 / CaDiCaL 1.9.5
+Command: timeout 75s python3 replay.py --pole-limit 3 --solve 6 --conflicts 15000 --write /tmp/colors-b3.json
+43219 vertices; 194082 edges; 147 unoriented edge directions
+graph SHA-256 0b50cd3e22d4b8b934f241a32d715fc0ed736805186d8107f1fbd3a9dc70cf76
+three-color diamond contradiction None
+6-core has 42631 vertices
+search 6 colors, conflict budget 15000, status True
+independently checked color classes [11281, 10520, 13746, 4119, 2537, 1016]
+Command: python3 replay.py --pole-limit 3 --verify colors-level3.json
+43219 vertices; 194082 edges; 147 unoriented edge directions
+graph SHA-256 0b50cd3e22d4b8b934f241a32d715fc0ed736805186d8107f1fbd3a9dc70cf76
+three-color diamond contradiction None
+independently checked color classes [11281, 10520, 13746, 4119, 2537, 1016]
