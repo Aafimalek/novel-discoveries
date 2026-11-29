@@ -149,16 +149,23 @@ def controls():
     # The powers of two give every odd absolute magnitude through 63.
     powers = [(str(x), (x, x)) for x in range(1, 64, 2)]
     assert all(support(powers, i, [(2, 2), (4, 4)])[1] for i in range(32))
-    # Every slot belongs to an explicit first-flip pair, but the pair
-    # 100,102 has no second-flip partner at the fixed top deltas.
-    pairs = [(198, 200), (188, 190), (100, 102)]
-    pairs.extend((20 + 4 * i, 22 + 4 * i) for i in range(13))
-    synthetic = [(str(x), (x, x)) for pair in pairs for x in pair]
-    assert len({x for x, _ in synthetic}) == 32 and all(b-a == 2 for a, b in pairs)
-    assert support(synthetic, 0, [(2, 2), (10, 10)])[1] is not None
-    assert support(synthetic, 4, [(2, 2), (10, 10)])[1] is None
+    # Two independent matchings cannot be chosen as commuting flips.
+    offsets = (0, 2, 3, 4, 5, 6, 7, 8, 9, 11)
+    filled = {base + k for base in (100, 500) for k in offsets}
+    filled.update(base + k for base in (200, 300, 992) for k in (0, 3, 5, 8))
+    assert len(filled) == 32 and sorted(filled)[-4:] == [992, 995, 997, 1000]
+    for delta in (3, 5):
+        # Each loop consumes an explicit pair at the appropriate difference.
+        unmatched = set(filled)
+        while unmatched:
+            a = min(unmatched)
+            unmatched.remove(a)
+            unmatched.remove(a + delta)
+    synthetic = [(str(x), (x, x)) for x in sorted(filled)]
+    assert support(synthetic, 1, [(3, 3), (5, 5)])[1] is None
+    assert synthetic[1][0] == "102"
     print("controls: all 32 powers-of-two slots supported; "
-          "synthetic perfect first matching has a slot without a signed square")
+          "synthetic perfect matchings at both deltas leave slot 102 without a signed square")
 
 
 def main():
