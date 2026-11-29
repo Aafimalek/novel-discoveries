@@ -16,6 +16,7 @@ CHECKPOINTS = (
     ("rounds-after-162.json.gz", "b10e063a259fc9d116fdcc2f1dba5b4ac2d7b53de67e49dc8eaef81057f1e01a", 270),
     ("rounds-after-270.json.gz", "58d23ac7a2266cdb21414accb1b7b56d0dd18317ecfa7d65c475dcd0c2ac73d9", 368),
     ("rounds-after-368.json.gz", "041b610aede1cf7f2927078d1ed3da2bbee7916c0436fa2a6808797976e334b0", 397),
+    ("rounds-after-397.json.gz", "a3e093bbc414e67ca2ac028bdc03cba5ef4b9cf5b3a97c9d3b84054c8322c4b6", 451),
 )
 
 
@@ -43,6 +44,7 @@ def main():
     mode.add_argument("--audit", type=Path)
     mode.add_argument("--from-368", dest="through", action="store_const", const=368)
     mode.add_argument("--from-397", dest="through", action="store_const", const=397)
+    mode.add_argument("--from-451", dest="through", action="store_const", const=451)
     parser.set_defaults(through=270)
     parser.add_argument("--seconds", type=float, default=25)
     parser.add_argument("--rounds", type=int, default=2)

@@ -70,11 +70,14 @@ def matching_rows(model, source, witnesses):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prior", type=Path)
+    parser.add_argument("--after", choices=(368, 397), default=368, type=int)
     args = parser.parse_args()
-    archive = Path(__file__).with_name("rounds-after-368.json.gz")
-    digest = "041b610aede1cf7f2927078d1ed3da2bbee7916c0436fa2a6808797976e334b0"
-    witnesses = json.loads(gzip.decompress(pinned(archive, digest)))["cuts"]
-    assert len(witnesses) == 397
+    archive, digest, count = {
+        368: ("rounds-after-368.json.gz", "041b610aede1cf7f2927078d1ed3da2bbee7916c0436fa2a6808797976e334b0", 397),
+        397: ("rounds-after-397.json.gz", "a3e093bbc414e67ca2ac028bdc03cba5ef4b9cf5b3a97c9d3b84054c8322c4b6", 451),
+    }[args.after]
+    witnesses = json.loads(gzip.decompress(pinned(Path(__file__).with_name(archive), digest)))["cuts"]
+    assert len(witnesses) == count
     model, source = (json.loads(pinned(args.prior / name, checksum)) for name, checksum in INPUT)
     matching_rows(model, source, witnesses)
     print(f"Independent signed-interval audit verified {len(witnesses)} matching rows.")
