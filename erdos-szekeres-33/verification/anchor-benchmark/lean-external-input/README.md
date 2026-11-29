@@ -127,3 +127,28 @@ input and partial proof hashes.
 python3 lean-external-input/stage_cubes.py anchor-7-32.cnf /tmp/es33-cubes
 timeout 60 nice -n 10 /path/to/kissat /tmp/es33-cubes/cube-1.cnf /tmp/es33-cubes/cube-1.drat
 ```
+
+## Lean replay of the four-cube bridge
+
+`CubePartition.lean` proves that an assignment of the parent satisfies
+its matching two-unit cube. It checks each parsed derived document for the
+complete ordered parent body and the two signed units before calling the
+existing LRAT checker. `CubeTargetReduction.lean` composes the resulting
+four checks with the geometric reduction. The final theorem
+`es33_of_parsed_target32_four_lrats` audits to `propext`,
+`Classical.choice`, and `Quot.sound`.
+
+Add `--cube-dir /tmp/es33-cubes` to the fresh-overlay replay above. The
+actual four canonical files were accepted with 474,146 rows each. Swapping
+the first two files was rejected. A separate two-variable smoke case
+accepted its valid LRAT, rejected the wrong cube polarity, and rejected an
+invalid refutation of a satisfiable matching cube. No target cube LRAT
+was supplied.
+
+Once a derived cube has a complete LRAT, replay it from `anchor-benchmark`
+with the built overlay on `LEAN_PATH`:
+
+```sh
+lean --run lean-external-input/VerifyCubeProof.lean anchor-7-32.cnf \
+  /tmp/es33-cubes/cube-1.cnf /tmp/es33-cubes/cube-1.lrat 0 1
+```

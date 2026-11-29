@@ -27,7 +27,10 @@ CORE = [
     "CoverageInequalities",
     "ActualCoverage",
 ]
-NEW = ["CanonicalDimacs", "FastNumbering", "TargetInput", "Certificate", "CertificateSmoke"]
+NEW = [
+    "CanonicalDimacs", "FastNumbering", "TargetInput", "Certificate", "CertificateSmoke",
+    "CubePartition", "CubeSmoke",
+]
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -74,11 +77,14 @@ def main():
     p.add_argument("--mathlib-packages", type=Path, help="pinned compiled packages for the full geometry leg")
     p.add_argument("--cnf", type=Path, help="exact upstream target; also exercises rejection of an altered copy")
     p.add_argument("--lrat", type=Path, help="optional LRAT proof for this target")
+    p.add_argument("--cube-dir", type=Path, help="optional directory of four externally staged cubes")
     p.add_argument("--control-cnf", type=Path, help="optional DIMACS file for LRAT calibration")
     p.add_argument("--control-lrat", type=Path, help="optional LRAT proof for the calibration formula")
     args = p.parse_args()
     if args.lrat and not args.cnf:
         p.error("--lrat requires --cnf")
+    if args.cube_dir and not args.cnf:
+        p.error("--cube-dir requires --cnf")
     if bool(args.control_cnf) != bool(args.control_lrat):
         p.error("--control-cnf and --control-lrat must be supplied together")
     lean, out = args.lean.resolve(), args.out.resolve()
@@ -121,6 +127,7 @@ def main():
         build(ROOT, module)
     if args.mathlib_packages:
         build(ROOT, "TargetReduction")
+        build(ROOT, "CubeTargetReduction")
     if args.control_cnf:
         cnf, proof = args.control_cnf.resolve(), args.control_lrat.resolve()
         print(f"calibration DIMACS {cnf} sha256 {sha256(cnf)}", flush=True)
@@ -144,6 +151,13 @@ def main():
             proof = args.lrat.resolve()
             print(f"LRAT proof {proof} sha256 {sha256(proof)}", flush=True)
             run([*opts, "--run", ROOT / "VerifyCertificate.lean", cnf, proof], env=env, cwd=ROOT)
+        if args.cube_dir:
+            cubes = [args.cube_dir.resolve() / f"cube-{i}.cnf" for i in range(4)]
+            for cube in cubes:
+                print(f"derived input {cube.name} sha256 {sha256(cube)}", flush=True)
+            run([*opts, "--run", ROOT / "VerifyCubeInputs.lean", cnf, *cubes], env=env, cwd=ROOT)
+            run([*opts, "--run", ROOT / "VerifyCubeInputs.lean", cnf, cubes[1], cubes[0],
+                 *cubes[2:]], env=env, cwd=ROOT, expected=1)
 
 
 if __name__ == "__main__":
