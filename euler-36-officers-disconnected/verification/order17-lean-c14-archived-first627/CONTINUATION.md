@@ -70,6 +70,30 @@ remaining historical proof bands. A separate one-piece attempt to
 verify the complete exact LRAT timed out at 300 seconds. The independent
 C result verifies unsatisfiability of the sorted core computationally.
 
+## Continue from the 628th step
+
+The smaller proof bands carry the verified prefix declarations into a fresh
+Lean process and retain the same sorted-core constant. They process the
+original LRAT in order, including deletions. The first three 128-addition
+bands compiled through raw IDs 11822, 11980, and 12120 with `propext` only.
+The clean `Euler.C14.Production.exactArchiveThrough9837` then binds these
+384 additional declarations to the indexed archive. Its audit is
+`propext`, `Classical.choice`, and `Quot.sound`. Its statement covers
+1,012 additions inclusive through raw ID 12120.
+
+```sh
+python3 replay-tail.py /tmp/c14-prefix /tmp/c14-tail --lean "$LEAN_BIN" --max-bands 3
+python3 replay-tail.py /tmp/c14-prefix /tmp/c14-tail --lean "$LEAN_BIN" --max-bands 4 --resume
+```
+
+Use pinned Mathlib on `LEAN_PATH`. To rebuild the additional indexed
+theorem, copy `C14TailBind.lean` into `/tmp/c14-tail`, then add the tail,
+the prefix and the prefix's generated `base/olean` to `LEAN_PATH` and run
+Lean with `-j1 -M2450 -DwarningAsError=true` and an absolute source path.
+The one-process full build, the 3,500-addition initial slice, and the
+672-addition tail band timed out. The 128-addition bands were adopted
+after those failures. The terminal empty clause remains pending in Lean.
+
 The archived renderer can also be run directly on the recovered inputs.
 
 ```sh
@@ -114,7 +138,7 @@ Using `python-sat==1.8.dev24`, Kissat 4.0.4 commit
 
 ```sh
 bash replay-original-cases.sh /tmp/c14-c17 /path/to/kissat /path/to/drat-trim
-python3 stage-geometry.py /tmp/c14-c17/c14.cnf /tmp/c14-separate/separate.cnf /tmp/c14-geometry
+python3 stage-geometry.py /tmp/c14-c17/c14.cnf /tmp/c14-exact/1.cnf /tmp/c14-geometry
 ```
 
 The regenerated original CNF and binary DRAT hashes matched the published
