@@ -1,0 +1,14 @@
+/mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler/euler-36-officers-disconnected/verification/order17-lean-c14-archived-first24/c14-first24-exact-archive-checked-source.tar.gz: OK
+learned_order sha256=336b95809cb762af7de18f0e3ab9f02a7ba52ed39fc46bb6a6edcc54828fdab4
+dense slot 9452 clause: [-1316, -322, 323, 324, -347, 350, 353, 356, 360, 396, 432, 1304, 1308, -1323, 1352, 1358, 1400, 1416]
+separate certificate dense slot 9452 ID 9453 uses 712 hints
+RUP steps 5085, hints 1052977
+/mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/rederived-wrapper-check/separate.lrat: OK
+c parsed a formula with 10646 variables and 8825 clauses
+c VERIFIED
+c allocated 1024 201042 106460
+c Added clauses = 13910.  Deleted clauses = 0.  Max live clauses = 13910
+c verification time = 0.49 secs
+1250abf3c7bab4709e3c5d22c4c57b0beb833052bf308092690668e7346ceb50  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/rederived-wrapper-check/separate.cnf
+336b95809cb762af7de18f0e3ab9f02a7ba52ed39fc46bb6a6edcc54828fdab4  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/rederived-wrapper-check/learned.cnf
+87909781aa24e6dad6d4b9dc1fe73d23257170b025bcd898a6dddb535bd1cd73  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/rederived-wrapper-check/separate.lrat
