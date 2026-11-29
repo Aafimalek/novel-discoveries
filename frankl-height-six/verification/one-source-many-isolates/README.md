@@ -150,5 +150,5 @@ $\binom q2$, giving the stated numerical lower bound.
 Run `python3 replay.py` for the original small chain, graph and arithmetic
 checks. The [seven-omission exclusion](seven-isolates-omissions/seven-omissions.md)
 has its own exact replay and supporting Lean lemmas on comparable
-avoiding slices. Eight omissions is the first unexcluded seven-isolate
+avoiding slices. Budget eight is excluded in [eight-omissions.md](seven-isolates-omissions/eight-omissions.md) (written + exhaustive finite check), so nine omissions is the first unexcluded seven-isolate
 budget. The other numbers of forcing sources are not covered here.
