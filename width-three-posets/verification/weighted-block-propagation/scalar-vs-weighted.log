@@ -1,0 +1,2 @@
+77 incomparable ideal cuts; 1 fail the rail scalar condition
+fails at I=4 J=3 D=[1, 2, 3, 4, 14, 15, 16] C=8 A=8 B=9 best credit=12: A*B=72 > (credit-C)*(A+B)=68
