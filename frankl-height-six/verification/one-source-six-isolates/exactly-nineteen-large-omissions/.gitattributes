@@ -1,0 +1,4 @@
+*.cpp text eol=lf
+*.cjs text eol=lf
+*.log text eol=lf
+SHA256SUMS text eol=lf
