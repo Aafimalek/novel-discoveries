@@ -32,7 +32,8 @@ export LEAN_PATH="$LP"
 
 # module name -> source file (dependency order)
 declare -a ORDER=(LatinGap EulerAllUsed EulerAllUsedProfile EulerAllUsedFrequencies
-  EulerDegreeZeroCauchy EulerSeventeenDegrees EulerMinTwoCaseSplit EulerSeventeenStructure)
+  EulerDegreeZeroCauchy EulerSeventeenDegrees EulerMinTwoCaseSplit EulerSeventeenStructure
+  EulerPairEncoding EulerStructurePairKey)
 declare -A SRC=(
   [LatinGap]="$ROOT/orthogonal-latin-square-gap/lean/LatinGap.lean"
   [EulerAllUsed]="$VER/order17-lean-all-used/EulerAllUsed.lean"
@@ -42,6 +43,8 @@ declare -A SRC=(
   [EulerSeventeenDegrees]="$HERE/EulerSeventeenDegrees.lean"
   [EulerMinTwoCaseSplit]="$HERE/EulerMinTwoCaseSplit.lean"
   [EulerSeventeenStructure]="$HERE/EulerSeventeenStructure.lean"
+  [EulerPairEncoding]="$ROOT/orthogonal-latin-square-gap/lean/EulerPairEncoding.lean"
+  [EulerStructurePairKey]="$HERE/EulerStructurePairKey.lean"
 )
 
 if [ $# -gt 0 ]; then MODS=("$@"); else MODS=("${ORDER[@]}"); fi

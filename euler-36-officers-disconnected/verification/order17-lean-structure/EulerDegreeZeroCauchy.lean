@@ -85,8 +85,9 @@ theorem freq_le (hD : Linear D) (x : Label n) : freq D x ≤ n := by
 theorem sum_missing_add_card (hD : Linear D) (i : Coord) :
     (∑ u : Fin n, (n - freq D (i, u))) + D.card = n * n := by
   rw [← sum_freq D i, ← sum_add_distrib]
-  rw [sum_congr rfl (fun u _ => Nat.sub_add_cancel (freq_le hD (i, u)))]
-  simp
+  calc _ = ∑ _u : Fin n, n :=
+        sum_congr rfl (fun u _ => Nat.sub_add_cancel (freq_le hD (i, u)))
+    _ = n * n := by simp
 
 /-- **Degree zero, Cauchy form.**  If some label has frequency zero, then
 `n^2 ≤ 2 |D|`. -/
@@ -98,59 +99,64 @@ theorem sq_le_two_card_of_freq_zero (hD : Linear D) (hS : Saturated D)
     have h : ∀ c : Coord, ∃ i j k : Coord,
         c ≠ i ∧ c ≠ j ∧ c ≠ k ∧ i ≠ j ∧ i ≠ k ∧ j ≠ k := by decide
     exact h z.1
-  set e : Fin n → ℕ := fun u => n - freq D (i, u) with he
-  set f : Fin n → ℕ := fun v => n - freq D (j, v) with hf
-  set M := ∑ u : Fin n, e u with hM
-  have hME : M + D.card = n * n := sum_missing_add_card hD i
-  have hMF : (∑ v : Fin n, f v) = M := by
-    have := sum_missing_add_card hD (D := D) j
-    change (∑ v : Fin n, f v) + D.card = n * n at this
-    omega
-  -- The edge sum over missing pairs between coordinates `i` and `j`.
-  let T := ∑ u : Fin n, ∑ v ∈ unused D (i, u) j, (e u + f v)
-  have hTle : T ≤ M * n := by
-    calc T ≤ ∑ u : Fin n, ∑ v ∈ unused D (i, u) j, n := by
+  have hME := sum_missing_add_card hD (D := D) i
+  have hMF := sum_missing_add_card hD (D := D) j
+  -- The edge sum over the missing pairs between coordinates `i` and `j`.
+  have hTle : (∑ u : Fin n, ∑ v ∈ unused D (i, u) j,
+      ((n - freq D (i, u)) + (n - freq D (j, v)))) ≤
+      (∑ u : Fin n, (n - freq D (i, u))) * n := by
+    calc _ ≤ ∑ u : Fin n, ∑ v ∈ unused D (i, u) j, n := by
           apply sum_le_sum; intro u _; apply sum_le_sum; intro v hv
           exact missing_degree_sum_le hD hS hz hzi hzj hzk hij hik hjk
             ((mem_unused hij).1 hv)
-      _ = ∑ u : Fin n, e u * n := by
+      _ = ∑ u : Fin n, (n - freq D (i, u)) * n := by
           apply sum_congr rfl; intro u _
           rw [sum_const, smul_eq_mul, card_unused hD hij]
-      _ = M * n := by rw [hM, sum_mul]
-  have hTe : (∑ u : Fin n, ∑ v ∈ unused D (i, u) j, e u) = ∑ u : Fin n, e u ^ 2 := by
+      _ = _ := by rw [sum_mul]
+  have hTe : (∑ u : Fin n, ∑ v ∈ unused D (i, u) j, (n - freq D (i, u))) =
+      ∑ u : Fin n, (n - freq D (i, u)) ^ 2 := by
     apply sum_congr rfl; intro u _
     rw [sum_const, smul_eq_mul, card_unused hD hij, sq]
-  have hswap : (∑ u : Fin n, ∑ v ∈ unused D (i, u) j, f v) =
-      ∑ v : Fin n, ∑ u ∈ unused D (j, v) i, f v := by
+  have hswap : (∑ u : Fin n, ∑ v ∈ unused D (i, u) j, (n - freq D (j, v))) =
+      ∑ v : Fin n, ∑ u ∈ unused D (j, v) i, (n - freq D (j, v)) := by
     apply sum_comm'
     intro u v
     simp only [mem_univ, true_and, and_true]
     rw [mem_unused hij, mem_unused (Ne.symm hij)]
     exact ⟨fun h hu => h (used_symm hu), fun h hu => h (used_symm hu)⟩
-  have hTf : (∑ u : Fin n, ∑ v ∈ unused D (i, u) j, f v) = ∑ v : Fin n, f v ^ 2 := by
+  have hTf : (∑ u : Fin n, ∑ v ∈ unused D (i, u) j, (n - freq D (j, v))) =
+      ∑ v : Fin n, (n - freq D (j, v)) ^ 2 := by
     rw [hswap]
     apply sum_congr rfl; intro v _
     rw [sum_const, smul_eq_mul, card_unused hD (Ne.symm hij), sq]
-  have hTsum : T = (∑ u : Fin n, e u ^ 2) + ∑ v : Fin n, f v ^ 2 := by
-    change (∑ u : Fin n, ∑ v ∈ unused D (i, u) j, (e u + f v)) = _
-    simp only [sum_add_distrib]
-    rw [hTe, hTf]
+  have hTsum : (∑ u : Fin n, ∑ v ∈ unused D (i, u) j,
+      ((n - freq D (i, u)) + (n - freq D (j, v)))) =
+      (∑ u : Fin n, (n - freq D (i, u)) ^ 2) + ∑ v : Fin n, (n - freq D (j, v)) ^ 2 := by
+    rw [← hTe, ← hTf, ← sum_add_distrib]
+    apply sum_congr rfl; intro u _
+    rw [sum_add_distrib]
   -- Cauchy on both sides.
-  have hcE : M ^ 2 ≤ n * ∑ u : Fin n, e u ^ 2 := by
-    have h := sq_sum_le_card_mul_sum_sq (s := (univ : Finset (Fin n))) (f := e)
-    simpa [card_univ, Fintype.card_fin] using h
-  have hcF : M ^ 2 ≤ n * ∑ v : Fin n, f v ^ 2 := by
-    have h := sq_sum_le_card_mul_sum_sq (s := (univ : Finset (Fin n))) (f := f)
-    rw [hMF] at h
-    simpa [card_univ, Fintype.card_fin] using h
-  have key : (2 * M) * M ≤ (n * n) * M := by
-    calc (2 * M) * M = M ^ 2 + M ^ 2 := by ring
-      _ ≤ n * (∑ u : Fin n, e u ^ 2) + n * ∑ v : Fin n, f v ^ 2 := add_le_add hcE hcF
+  have hcE := sq_sum_le_card_mul_sum_sq (s := (univ : Finset (Fin n)))
+    (f := fun u => n - freq D (i, u))
+  have hcF := sq_sum_le_card_mul_sum_sq (s := (univ : Finset (Fin n)))
+    (f := fun v => n - freq D (j, v))
+  simp only [card_univ, Fintype.card_fin] at hcE hcF
+  generalize (∑ u : Fin n, ∑ v ∈ unused D (i, u) j,
+      ((n - freq D (i, u)) + (n - freq D (j, v)))) = T at hTle hTsum
+  generalize (∑ u : Fin n, (n - freq D (i, u)) ^ 2) = X at hTsum hcE
+  generalize (∑ v : Fin n, (n - freq D (j, v)) ^ 2) = Y at hTsum hcF
+  generalize (∑ u : Fin n, (n - freq D (i, u))) = M at hME hTle hcE
+  generalize (∑ v : Fin n, (n - freq D (j, v))) = M' at hMF hcF
+  have hMM : M' = M := by omega
+  subst hMM
+  have key : (2 * M') * M' ≤ (n * n) * M' := by
+    calc (2 * M') * M' = M' ^ 2 + M' ^ 2 := by ring
+      _ ≤ n * X + n * Y := add_le_add hcE hcF
       _ = n * T := by rw [hTsum]; ring
-      _ ≤ n * (M * n) := Nat.mul_le_mul_left _ hTle
-      _ = (n * n) * M := by ring
+      _ ≤ n * (M' * n) := Nat.mul_le_mul_left _ hTle
+      _ = (n * n) * M' := by ring
   rw [sq]
-  rcases Nat.eq_zero_or_pos M with h0 | hpos
+  rcases Nat.eq_zero_or_pos M' with h0 | hpos
   · omega
   · have := Nat.le_of_mul_le_mul_right key hpos
     omega

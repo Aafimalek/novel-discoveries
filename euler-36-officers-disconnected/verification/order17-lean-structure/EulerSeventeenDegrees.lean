@@ -30,14 +30,17 @@ theorem group_sum_lower {n : ℕ} {D : Design n} (i : Coord) (S : Finset (Fin n)
     {t m : ℕ} (hS : ∀ c ∈ S, t ≤ freq D (i, c)) (hm : ∀ c, m ≤ freq D (i, c)) :
     t * S.card + m * (n - S.card) ≤ D.card := by
   have total := sum_sdiff (f := fun c : Fin n => freq D (i, c)) (subset_univ S)
+  change (∑ c ∈ univ \ S, freq D (i, c)) + (∑ c ∈ S, freq D (i, c)) =
+    ∑ c : Fin n, freq D (i, c) at total
   rw [sum_freq] at total
-  have h1 : t * S.card ≤ ∑ c ∈ S, freq D (i, c) := by
-    have := sum_le_sum hS
-    simpa [sum_const, smul_eq_mul, mul_comm] using this
-  have h2 : m * (n - S.card) ≤ ∑ c ∈ univ \ S, freq D (i, c) := by
-    have := sum_le_sum (s := univ \ S) (fun c _ => hm c)
-    rw [sum_const, smul_eq_mul, card_sdiff_of_subset (subset_univ S)] at this
-    simpa [card_univ, Fintype.card_fin, mul_comm] using this
+  have h1 : t * S.card ≤ ∑ c ∈ S, freq D (i, c) :=
+    calc t * S.card = ∑ _c ∈ S, t := by rw [sum_const, smul_eq_mul, mul_comm]
+      _ ≤ _ := sum_le_sum hS
+  have h2 : m * (n - S.card) ≤ ∑ c ∈ univ \ S, freq D (i, c) :=
+    calc m * (n - S.card) = ∑ _c ∈ univ \ S, m := by
+          rw [sum_const, smul_eq_mul, card_sdiff_of_subset (subset_univ S), card_univ,
+            Fintype.card_fin, mul_comm]
+      _ ≤ _ := sum_le_sum (fun c _ => hm c)
   omega
 
 section Seventeen
@@ -55,8 +58,8 @@ theorem seventeen_exists_le_two (hc : D.card = 17) (i : Coord) :
     ∃ a : Fin 6, freq D (i, a) ≤ 2 := by
   by_contra! h
   have := group_sum_lower (D := D) i univ (t := 3) (m := 3)
-    (fun c _ => h c) (fun c => h c)
-  simp at this
+    (fun c _ => by have := h c; omega) (fun c => by have := h c; omega)
+  rw [card_univ, Fintype.card_fin] at this
   omega
 
 /-- Higher minimum degree is impossible at size 17. -/
@@ -84,7 +87,7 @@ theorem seventeen_degree_dichotomy (hD : Linear D) (hS : Saturated D)
     ((∀ x : Label 6, 2 ≤ freq D x) ∧ ∀ i : Coord, ∃ a : Fin 6, freq D (i, a) = 2) := by
   by_cases h : ∃ x : Label 6, freq D x = 1
   · exact Or.inl ⟨seventeen_freq_pos hD hS hc, h⟩
-  · push_neg at h
+  · push Not at h
     have hm : ∀ x : Label 6, 2 ≤ freq D x := fun x => by
       have h1 := seventeen_freq_pos hD hS hc x
       have h2 := h x
@@ -135,9 +138,9 @@ theorem seventeen_leaves_same_word (hD : Linear D) (hS : Saturated D)
   obtain ⟨v, hv⟩ := card_eq_one.mp hy
   rw [hu, mem_singleton] at hwX
   rw [hv, mem_singleton] at hwY
-  subst hwX
-  subst hwY
-  exact ⟨u, hw, hu, hv⟩
+  rw [← hwX] at hu
+  rw [← hwY] at hv
+  exact ⟨w, hw, hu, hv⟩
 
 /-- If some group other than `i` contains a frequency-one label, group `i`
 contains at most one frequency-one label. -/
@@ -146,7 +149,7 @@ theorem seventeen_leaf_unique_in_group (hD : Linear D) (hS : Saturated D)
     (hx : freq D x = 1) (hy : freq D y = 1) (hy' : freq D y' = 1) : y = y' := by
   obtain ⟨w, hw, hxw, hyw⟩ := seventeen_leaves_same_word hD hS hc hxy hx hy
   obtain ⟨w', hw', hxw', hyw'⟩ :=
-    seventeen_leaves_same_word hD hS hc (hyy' ▸ hxy) hx hy'
+    seventeen_leaves_same_word hD hS hc (by rw [← hyy']; exact hxy) hx hy'
   rw [hxw, singleton_inj] at hxw'
   subst hxw'
   have h1 : w ∈ incident D y := by rw [hyw]; exact mem_singleton_self w
@@ -171,14 +174,15 @@ theorem lowCount_add_highCount (hm : ∀ x : Label 6, 2 ≤ freq D x) (g : Coord
     lowCount D g + highCount D g = 6 := by
   have h := filter_card_add_filter_neg_card_eq_card
     (s := (univ : Finset (Fin 6))) (fun c : Fin 6 => freq D (g, c) = 2)
-  have heq : (univ.filter fun c : Fin 6 => ¬ freq D (g, c) = 2) =
-      univ.filter fun c : Fin 6 => 3 ≤ freq D (g, c) := by
-    ext c
-    simp only [mem_filter, mem_univ, true_and]
+  have heq : (univ.filter fun c : Fin 6 => 3 ≤ freq D (g, c)) =
+      univ.filter fun c : Fin 6 => ¬ freq D (g, c) = 2 := by
+    apply filter_congr
+    intro c _
     have := hm (g, c)
-    omega
-  rw [heq] at h
-  simpa [lowCount, highCount] using h
+    constructor <;> intro <;> omega
+  unfold lowCount highCount
+  rw [heq]
+  simpa using h
 
 /-- Excess identity: in each group the frequencies exceed two by five in
 total. -/
@@ -187,7 +191,7 @@ theorem mintwo_group_excess (hc : D.card = 17) (hm : ∀ x : Label 6, 2 ≤ freq
   have h : ∑ c : Fin 6, (freq D (g, c) - 2) + ∑ _c : Fin 6, 2 = 17 := by
     rw [← sum_add_distrib, ← hc, ← sum_freq D g]
     exact sum_congr rfl fun c _ => Nat.sub_add_cancel (hm (g, c))
-  simp at h
+  rw [sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h
   omega
 
 /-- Every group of a minimum-two size-17 design has at least one low label
@@ -198,7 +202,9 @@ theorem mintwo_group_profile (hc : D.card = 17) (hm : ∀ x : Label 6, 2 ≤ fre
     1 ≤ lowCount D g ∧ (4 ≤ highCount D g ∨ 3 ≤ lowCount D g) := by
   have hp := lowCount_add_highCount hm g
   obtain ⟨a, ha⟩ := mintwo_low_in_every_group hc hm g
-  have h1 : 1 ≤ lowCount D g := card_pos.mpr ⟨a, mem_filter.mpr ⟨mem_univ a, ha⟩⟩
+  have h1 : 0 < lowCount D g := by
+    unfold lowCount
+    exact card_pos.mpr ⟨a, mem_filter.mpr ⟨mem_univ a, ha⟩⟩
   exact ⟨h1, by omega⟩
 
 end Seventeen

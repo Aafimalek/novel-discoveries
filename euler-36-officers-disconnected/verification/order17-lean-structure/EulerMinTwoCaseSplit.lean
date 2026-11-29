@@ -165,7 +165,7 @@ theorem neighbors_eq_pair (hD : Linear D) {x : Label 6} {k : Coord} (hxk : x.1 �
     rcases hc with rfl | rfl
     · exact (mem_neighbors hxk).2 ha
     · exact (mem_neighbors hxk).2 hb
-  · rw [card_neighbors hD hxk, hx, card_pair hab]
+  · exact ((card_neighbors hD hxk).trans (hx.trans (card_pair hab).symm)).le
 
 /-- Case 2 analysis: two common neighbours in `k` forbid any common
 neighbour in the opposite group `l` and force the `4 × 2` rectangle. -/
@@ -237,7 +237,7 @@ theorem profileSplit_of (hc : D.card = 17) (hm : ∀ x : Label 6, 2 ≤ freq D x
   by_cases hhigh : ∀ g : Coord, 4 ≤ highCount D g
   · exact Or.inl hhigh
   right
-  push_neg at hhigh
+  push Not at hhigh
   obtain ⟨g, hg⟩ := hhigh
   have hg3 : 3 ≤ lowCount D g := by
     have := (mintwo_group_profile hc hm g).2
@@ -245,7 +245,7 @@ theorem profileSplit_of (hc : D.card = 17) (hm : ∀ x : Label 6, 2 ≤ freq D x
   by_cases hin : ∃ g' : Coord, (g' = x.1 ∨ g' = y.1) ∧ 3 ≤ lowCount D g'
   · exact Or.inl hin
   right
-  push_neg at hin
+  push Not at hin
   refine ⟨fun g' hg' => by have := hin g' hg'; omega, g, ?_, ?_, hg3⟩
   · intro e; have := hin g (Or.inl e); omega
   · intro e; have := hin g (Or.inr e); omega
@@ -277,7 +277,7 @@ theorem allUsed_structure (hD : Linear D) (hc : D.card = 17)
     · exact mem_filter.mpr ⟨hwD, rfl⟩
     · exact mem_filter.mpr ⟨hoD, hoi⟩
   · change freq D (i, w i) ≤ _
-    rw [hwlow i, card_pair (Ne.symm hne)]
+    exact ((hwlow i).trans (card_pair (Ne.symm hne)).symm).le
 
 /-- **The exhaustive degree-two case split at size 17.** -/
 theorem minTwo_case_split (hD : Linear D) (hS : Saturated D) (hc : D.card = 17)
@@ -335,11 +335,11 @@ theorem minTwo_case_split (hD : Linear D) (hS : Saturated D) (hc : D.card = 17)
       refine ⟨rfl, ?_⟩
       by_contra hca
       exact h2 ⟨x, y, g, c, a, hp, hca, hgc, ha⟩
-    · exact absurd ⟨x, y, k, g, a, c, hp, Ne.symm hgk, ha, hgc⟩ h3
+    · exact (h3 ⟨x, y, k, g, a, c, hp, Ne.symm hgk, ha, hgc⟩).elim
   · right
     refine ⟨?_, fun x y hp g c hgc => h4 ⟨x, y, g, c, hp, hgc⟩⟩
     unfold AllLowPairsUsed at h1
-    push_neg at h1
+    push Not at h1
     obtain ⟨x, y, hxy, hx, hy, hU⟩ := h1
     exact ⟨x, y, hxy, hx, hy, hU⟩
 
