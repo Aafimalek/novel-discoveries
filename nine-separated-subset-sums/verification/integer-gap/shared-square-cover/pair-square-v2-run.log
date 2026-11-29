@@ -1,0 +1,199 @@
+{"top": [342, 346], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 151, "square_cuts": 162}}
+{"top": [418, 418], "z1": null, "z2": null, "hull_pairs": 231, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 327, "square_cuts": 87}}
+{"top": [406, 410], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 292, "square_cuts": 158}}
+{"top": [370, 374], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 195, "square_cuts": 130}}
+{"top": [418, 418], "z1": null, "z2": null, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 275, "square_cuts": 90}}
+{"top": [366, 370], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 197, "square_cuts": 64}}
+{"top": [418, 422], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 56, "d2_cuts": 275, "square_cuts": 128}}
+{"top": [370, 370], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 28, "d2_cuts": 226, "square_cuts": 83}}
+{"top": [362, 366], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 72, "d2_cuts": 247, "square_cuts": 188}}
+{"top": [342, 346], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 58, "d2_cuts": 128, "square_cuts": 181}}
+{"top": [422, 426], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 36, "d2_cuts": 315, "square_cuts": 110}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 32, "d2_cuts": 129, "square_cuts": 61}}
+{"top": [410, 414], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 69, "d2_cuts": 281, "square_cuts": 145}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 31, "d2_cuts": 170, "square_cuts": 52}}
+SciPy 1.17.0, NumPy 2.4.3, threads 1, 60 rounds of up to 300s
+{"top": [430, 434], "z1": 8, "z2": 138, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 110, "square_cuts": 55}}
+{"round": 1, "status": 0, "rows": 36184}
+wrote ps2.json.gz sha256 c6b1eeb4a184c5269ba91963b95de3de4e9f5cb63897995574fed7f7854e7d3e
+{"top": [430, 434], "z1": 8, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 33, "d2_cuts": 105, "square_cuts": 54}}
+{"round": 2, "status": 0, "rows": 36383}
+wrote ps2.json.gz sha256 c086639f0d7f68fbcb91ed9ffea65176d0b4fce476405708d5aeccef6b420b04
+{"top": [426, 430], "z1": 16, "z2": 25, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 283, "square_cuts": 102}}
+{"round": 3, "status": 0, "rows": 36575}
+wrote ps2.json.gz sha256 9da8e23c1c48fc72bb9f2ea8120ea5d94a3745cd4e20562058422cff859bedc8
+{"top": [414, 414], "z1": 40, "z2": 96, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 38, "d2_cuts": 276, "square_cuts": 74}}
+{"round": 4, "status": 0, "rows": 37007}
+wrote ps2.json.gz sha256 d5db5108bd973010f2abe30ad5c4734744d2f7caf135603e70a261be8cb46d5a
+{"top": [426, 430], "z1": 16, "z2": 248, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 54, "d2_cuts": 288, "square_cuts": 179}}
+{"round": 5, "status": 0, "rows": 37395}
+wrote ps2.json.gz sha256 c7880c62ae0a82b85d2aa1d078cd5b2a07b6a97950ee8ce0105befe159dcff9e
+{"top": [398, 402], "z1": 80, "z2": 88, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 165, "square_cuts": 100}}
+{"round": 6, "status": 0, "rows": 37916}
+wrote ps2.json.gz sha256 7f8d61ed614ad3e80aeb3fd4bbf48673f3dce54de6475b1f22a221397a8583b7
+{"top": [426, 430], "z1": 8, "z2": 248, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 48, "d2_cuts": 170, "square_cuts": 98}}
+{"round": 7, "status": 0, "rows": 38228}
+wrote ps2.json.gz sha256 ea6e223c1fc5c92e6db3a9bea4fcde67a0cbea414dff437421ab86e6f57f590e
+{"top": [426, 430], "z1": 16, "z2": 92, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 183, "square_cuts": 185}}
+{"round": 8, "status": 0, "rows": 38544}
+wrote ps2.json.gz sha256 23278612527e32c8624f1639f4f6f17fec523a1583fd119ca1528163cca578ef
+{"top": [430, 434], "z1": 9, "z2": 17, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 51, "d2_cuts": 129, "square_cuts": 66}}
+{"round": 9, "status": 0, "rows": 38973}
+wrote ps2.json.gz sha256 99722ceb7de31ae342428907a78f54f867f4d353741b4f51ef6df07cf04232d1
+{"top": [418, 422], "z1": 40, "z2": 56, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 104, "square_cuts": 85}}
+{"round": 10, "status": 0, "rows": 39219}
+wrote ps2.json.gz sha256 e7b658e90a2d3d1a912949eef6e0b79670db3d562c70886b05ca90a147425b27
+{"top": [414, 418], "z1": 40, "z2": 56, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 67, "d2_cuts": 180, "square_cuts": 120}}
+{"round": 11, "status": 0, "rows": 39469}
+wrote ps2.json.gz sha256 70d77c6e83fbc7a5211b7da91ef647a8265323ba3751553b1aadb97329d8ad57
+{"top": [374, 378], "z1": 115, "z2": 144, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 152, "square_cuts": 142}}
+{"round": 12, "status": 0, "rows": 39836}
+wrote ps2.json.gz sha256 568545dcb9b023b70f35bb107465403272b996c5ff75910da8a1761858173901
+{"top": [426, 430], "z1": 8, "z2": 236, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 51, "d2_cuts": 174, "square_cuts": 96}}
+{"round": 13, "status": 0, "rows": 40191}
+wrote ps2.json.gz sha256 4da5d20030b8f855d3e6872aacf3e76a48aeb62b5b52d2dc418c84663fe8202b
+{"top": [430, 430], "z1": 16, "z2": 224, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 21, "d2_cuts": 137, "square_cuts": 64}}
+{"round": 14, "status": 0, "rows": 40512}
+wrote ps2.json.gz sha256 579c309a3081e4930b3971ce8ea771503d83513c6682de8996f22d4aaf664472
+{"top": [430, 434], "z1": 14, "z2": 18, "hull_pairs": 226, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 74, "d2_cuts": 148, "square_cuts": 76}}
+{"round": 15, "status": 0, "rows": 40734}
+wrote ps2.json.gz sha256 a4dd8f0bfa73a1abe25402fff3a6274857b0635f486802be229e9c59af72026b
+{"top": [430, 430], "z1": 8, "z2": 190, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 30, "d2_cuts": 219, "square_cuts": 100}}
+{"round": 16, "status": 0, "rows": 41032}
+wrote ps2.json.gz sha256 e3157d34d24d73ad3ba6842e947d704d58e745649af7ac008fb3ef8c7d63cc03
+{"top": [406, 410], "z1": 51, "z2": 132, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 70, "d2_cuts": 238, "square_cuts": 140}}
+{"round": 17, "status": 0, "rows": 41381}
+wrote ps2.json.gz sha256 254da1cdbdb25977ca015196111690bc722a858326970b107be9816f4eacc13d
+{"top": [414, 418], "z1": 32, "z2": 174, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 56, "d2_cuts": 209, "square_cuts": 156}}
+{"round": 18, "status": 0, "rows": 41829}
+wrote ps2.json.gz sha256 cadeb7f0ad7020080dbad9379bf30482cc7e40525958772cb069b71941af76b9
+{"top": [426, 426], "z1": 18, "z2": 216, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 155, "square_cuts": 56}}
+{"round": 19, "status": 0, "rows": 42250}
+wrote ps2.json.gz sha256 16394cacd14d3780d4a254e08d342c7289842bd773476ed2ea53779bf342516a
+{"top": [430, 430], "z1": 8, "z2": 16, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 16, "d2_cuts": 220, "square_cuts": 68}}
+{"round": 20, "status": 0, "rows": 42495}
+wrote ps2.json.gz sha256 1cb293a6b4b35007f7372cd0cff7557f561a4e4a97c7d9e2ea577201ef4566df
+{"top": [430, 430], "z1": 8, "z2": 18, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 37, "d2_cuts": 167, "square_cuts": 64}}
+{"round": 21, "status": 0, "rows": 42799}
+wrote ps2.json.gz sha256 f3725bdc5a2cdca38b0eabba0cb5f40267d893e064993aef8779b65b68917a7c
+{"top": [390, 394], "z1": 92, "z2": 184, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 54, "d2_cuts": 287, "square_cuts": 159}}
+{"round": 22, "status": 0, "rows": 43067}
+wrote ps2.json.gz sha256 89d636eab3ac680a5f017d07b3f97b2507df3cfaa57e2e7af8582266925fcbf1
+{"top": [426, 426], "z1": 18, "z2": 136, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 26, "d2_cuts": 234, "square_cuts": 71}}
+{"round": 23, "status": 0, "rows": 43567}
+wrote ps2.json.gz sha256 aee2ec9704c3ec467271a28f24c19f73e8e94a24cfc7be17d4247b1c6317d67c
+{"top": [430, 434], "z1": 8, "z2": 104, "hull_pairs": 247, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 37, "d2_cuts": 319, "square_cuts": 106}}
+{"round": 24, "status": 0, "rows": 43898}
+wrote ps2.json.gz sha256 376437a94bc94e3821aa5b184b282726ed349e5870e3ceb71aa74e5d86f7625a
+{"top": [406, 410], "z1": 56, "z2": 104, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 58, "d2_cuts": 164, "square_cuts": 142}}
+{"round": 25, "status": 0, "rows": 44360}
+wrote ps2.json.gz sha256 c2050ec2cb99bde78e283fa5ae4d2c2eedaded365ec98b9dc4057bfbda27668e
+{"top": [426, 426], "z1": 16, "z2": 48, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 41, "d2_cuts": 288, "square_cuts": 90}}
+{"round": 26, "status": 0, "rows": 44724}
+wrote ps2.json.gz sha256 48b088d20d08398865add94c56842553b9aca170f7a12169336225c9523419e2
+{"top": [430, 434], "z1": 8, "z2": 18, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 40, "d2_cuts": 87, "square_cuts": 15}}
+{"round": 27, "status": 0, "rows": 45143}
+wrote ps2.json.gz sha256 e88088a031a677c4eba5660a67c8d61205eabdbfea89d2fd6aa576f203d3730f
+{"top": [430, 434], "z1": 16, "z2": 136, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 39, "d2_cuts": 105, "square_cuts": 58}}
+{"round": 28, "status": 0, "rows": 45285}
+wrote ps2.json.gz sha256 30fa7dbda1c8639529d64ce74f4a8fc6c933818afdf9901207a48b20515c94cb
+{"top": [430, 430], "z1": 8, "z2": 88, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 28, "d2_cuts": 129, "square_cuts": 45}}
+{"round": 29, "status": 0, "rows": 45487}
+wrote ps2.json.gz sha256 d7f6e85d408548cad0a64f70d040e1ce630774410a06135cef01e09469beca44
+{"top": [430, 430], "z1": 8, "z2": 16, "hull_pairs": 100, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 30, "d2_cuts": 92, "square_cuts": 45}}
+{"round": 30, "status": 0, "rows": 45689}
+wrote ps2.json.gz sha256 b138a32e8ce006aefce2033b3e7a512bf5ad0046a26bb044189e1d1256f2e1e8
+{"top": [430, 434], "z1": 12, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 35, "d2_cuts": 96, "square_cuts": 53}}
+{"round": 31, "status": 0, "rows": 45856}
+wrote ps2.json.gz sha256 33c847262e68c9c6875117fe646674ebb559d2431088f3f1f5405c7ea7b59286
+{"top": [386, 390], "z1": 101, "z2": 144, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 69, "d2_cuts": 128, "square_cuts": 90}}
+{"round": 32, "status": 0, "rows": 46040}
+wrote ps2.json.gz sha256 1219be5604fc1b1eb682fbdfe185a33092750bfbbe32164805abe30c0e1f88d1
+{"top": [386, 390], "z1": 88, "z2": 160, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 71, "d2_cuts": 100, "square_cuts": 79}}
+{"round": 33, "status": 0, "rows": 46327}
+wrote ps2.json.gz sha256 29aee243462f7f0a59cc6d8d70e3d4b20a4357a2fdae6633c1a9859c27e32540
+{"top": [430, 434], "z1": 12, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 110, "square_cuts": 48}}
+{"round": 34, "status": 0, "rows": 46577}
+wrote ps2.json.gz sha256 16b5cdb9de8b9f047768f473687dceafdf896c4d2b9682336263c973e9e5a8c6
+{"top": [430, 434], "z1": 8, "z2": 188, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 126, "square_cuts": 81}}
+{"round": 35, "status": 0, "rows": 46782}
+wrote ps2.json.gz sha256 309c92354ec373047aca0740a33e54dced9a20f79acecc73c7014482ef539cce
+{"top": [430, 434], "z1": 8, "z2": 17, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 26, "d2_cuts": 54, "square_cuts": 52}}
+{"round": 36, "status": 0, "rows": 47023}
+wrote ps2.json.gz sha256 91846725b0f3f9ecaa35d916cd11dcea72d31bf4649c7c7c632ed61e822a0afd
+{"top": [426, 430], "z1": 16, "z2": 39, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 58, "d2_cuts": 249, "square_cuts": 172}}
+{"round": 37, "status": 0, "rows": 47155}
+wrote ps2.json.gz sha256 a2b98599af202b6f8181bb33236f416d8b3746f5164a0217ae8bcd416b900c9a
+{"top": [430, 430], "z1": 8, "z2": 148, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 29, "d2_cuts": 242, "square_cuts": 44}}
+{"round": 38, "status": 0, "rows": 47634}
+wrote ps2.json.gz sha256 a4293f774ac6d3cb278015ee996660dfae9e082168a8eba27810af59bc1716cd
+{"top": [430, 430], "z1": 8, "z2": 38, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 26, "d2_cuts": 186, "square_cuts": 64}}
+{"round": 39, "status": 0, "rows": 47949}
+wrote ps2.json.gz sha256 5a090bae1afd3e7e2292a5bbaafecd975002f610c630f84fef5640f53cbd131c
+{"top": [430, 434], "z1": 8, "z2": 120, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 40, "d2_cuts": 137, "square_cuts": 42}}
+{"round": 40, "status": 0, "rows": 48225}
+wrote ps2.json.gz sha256 0c6e508223452c7931688be41cc677f459bdf8bceb43899826b021b02900a6d3
+{"top": [430, 434], "z1": 16, "z2": 248, "hull_pairs": 273, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 184, "square_cuts": 65}}
+{"round": 41, "status": 0, "rows": 48444}
+wrote ps2.json.gz sha256 782d5806d34bc86123690829a84edf1e5a8f58e81681990b55137fe481bca31a
+{"top": [430, 434], "z1": 8, "z2": 78, "hull_pairs": 247, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 212, "square_cuts": 55}}
+{"round": 42, "status": 0, "rows": 48727}
+wrote ps2.json.gz sha256 324b1a4cc465493885cee72ccac713fb46c1a9dd5ef243c66aef49bb2404b2a2
+{"top": [430, 434], "z1": 8, "z2": 12, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 42, "d2_cuts": 198, "square_cuts": 62}}
+{"round": 43, "status": 0, "rows": 49028}
+wrote ps2.json.gz sha256 3664fbf5476f3451be291ed45c4bc3b84a55b76d8f55207b2e24a2bebb48b1d1
+{"top": [402, 402], "z1": 64, "z2": 72, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 32, "d2_cuts": 167, "square_cuts": 76}}
+{"round": 44, "status": 0, "rows": 49330}
+wrote ps2.json.gz sha256 e64a33fed30a5092569d2b52a333a8ed9e2279655443763074c96419e1d5a8f3
+{"top": [422, 426], "z1": 16, "z2": 212, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 40, "d2_cuts": 122, "square_cuts": 81}}
+{"round": 45, "status": 0, "rows": 49605}
+wrote ps2.json.gz sha256 d63b31a6eeacc116199ecf9abb91d8a31c85df83b53621eac3f4a77ff2bdde9f
+{"top": [430, 434], "z1": 16, "z2": 232, "hull_pairs": 273, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 29, "d2_cuts": 122, "square_cuts": 104}}
+{"round": 46, "status": 0, "rows": 49848}
+wrote ps2.json.gz sha256 e002e939f55e6dea7cdb766a38e731c2d09dfab21d9472975c414b5ee629fb7c
+{"top": [402, 406], "z1": 61, "z2": 72, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 55, "d2_cuts": 150, "square_cuts": 87}}
+{"round": 47, "status": 0, "rows": 50103}
+wrote ps2.json.gz sha256 4a09f8ab571817934069db37c57366dcf2d7921a269e0a86145eeaecad7dc8cd
+{"top": [418, 422], "z1": 32, "z2": 124, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 73, "d2_cuts": 175, "square_cuts": 123}}
+{"round": 48, "status": 0, "rows": 50395}
+wrote ps2.json.gz sha256 feda1815bbb2ec143072697ba3203045e29c23e2baea05efd1ebdb52f82c816b
+{"top": [430, 430], "z1": 8, "z2": 240, "hull_pairs": 231, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 21, "d2_cuts": 190, "square_cuts": 46}}
+{"round": 49, "status": 0, "rows": 50766}
+wrote ps2.json.gz sha256 512a3adfa073e5e6fe8b79e8feeafa91347c27ff47b9ccc0ad141f554a2f2d04
+{"top": [406, 406], "z1": 56, "z2": 198, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 38, "d2_cuts": 118, "square_cuts": 40}}
+{"round": 50, "status": 0, "rows": 51023}
+wrote ps2.json.gz sha256 3d73e2fffb022a7f93ea2aa7431b666902b6e7b02170ba5cccc0685053328e95
+{"top": [426, 426], "z1": 16, "z2": 72, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 62, "d2_cuts": 158, "square_cuts": 45}}
+{"round": 51, "status": 0, "rows": 51219}
+wrote ps2.json.gz sha256 78fe40bf7ae979182e5f1f0eda0e128ffd3ec2ac093a04b001d9483e14f6919e
+{"top": [426, 430], "z1": 16, "z2": 91, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 57, "d2_cuts": 188, "square_cuts": 117}}
+{"round": 52, "status": 0, "rows": 51484}
+wrote ps2.json.gz sha256 093b02107b41adc0219ec435ea2bdc092ba9dad6573b91ddcea59fd4e901914e
+{"top": [426, 430], "z1": 11, "z2": 17, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 70, "d2_cuts": 127, "square_cuts": 118}}
+{"round": 53, "status": 0, "rows": 51846}
+wrote ps2.json.gz sha256 f399db181f2172ab71f5a09a4c5da49347f65c18929b38c5148f77c795fb0917
+{"top": [430, 434], "z1": 12, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 45, "d2_cuts": 96, "square_cuts": 40}}
+{"round": 54, "status": 0, "rows": 52161}
+wrote ps2.json.gz sha256 565472f81bd2711c07db9f3a603a6a023b56be6caa6b484b827439b3a32c10e6
+{"top": [430, 430], "z1": 8, "z2": 18, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 31, "d2_cuts": 114, "square_cuts": 42}}
+{"round": 55, "status": 0, "rows": 52342}
+wrote ps2.json.gz sha256 279a6c1183ae37efa2ade0249df14c002493167363239f6d6297b1f806dab874
+{"top": [378, 382], "z1": 120, "z2": 128, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 62, "d2_cuts": 99, "square_cuts": 100}}
+{"round": 56, "status": 0, "rows": 52529}
+wrote ps2.json.gz sha256 6fd5766fadc160331ea9fd04e4b24b7e0d2dce12afcc1ca0c6af00f6ba5281ef
+{"top": [390, 394], "z1": 96, "z2": 116, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 48, "d2_cuts": 128, "square_cuts": 80}}
+{"round": 57, "status": 0, "rows": 52790}
+wrote ps2.json.gz sha256 a7de5f4708c63a75db566612425eac2a47518c671394dd03d93a1103a97d2e47
+{"top": [430, 430], "z1": 8, "z2": 16, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 27, "d2_cuts": 114, "square_cuts": 83}}
+{"round": 58, "status": 0, "rows": 53046}
+wrote ps2.json.gz sha256 321305e8bc6e3f568c61d30a4a57a064230802a84009d55b255116c0c6c5cc98
+{"top": [430, 434], "z1": 12, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 31, "d2_cuts": 59, "square_cuts": 32}}
+{"round": 59, "status": 0, "rows": 53270}
+wrote ps2.json.gz sha256 eb193b9a2a7510e61bf1c031c538979d0c2d7a0b8a03a180be0de41d62a6801f
+{"top": [394, 398], "z1": 70, "z2": 90, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 72, "d2_cuts": 137, "square_cuts": 151}}
+{"round": 60, "status": 0, "rows": 53392}
+wrote ps2.json.gz sha256 cce67e5696d6eecbd9545851bd7a0f9220cb51cb650cfff9972e3e503b4e11b0
+
+real	55m9.738s
+user	0m0.046s
+sys	0m0.000s

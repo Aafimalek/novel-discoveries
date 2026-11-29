@@ -1,0 +1,14 @@
+# pair-square v2 final archive pair-square-v2.json.gz (14 seeds + 60 HiGHS rounds)
+# sha256 cce67e5696d6eecbd9545851bd7a0f9220cb51cb650cfff9972e3e503b4e11b0
+$ python pair-square.py EXTRACTED_SIEVE OUT --resume pair-square-v2.json.gz --resume-sha cce67e56... --audit
+Exact replay verified 22797 new rows beyond the 451 cuts, 74 trials.
+
+real	8m50.685s
+user	0m0.015s
+sys	0m0.046s
+$ python check-pair-square.py EXTRACTED_SIEVE pair-square-v2.json.gz --sha cce67e56... --static static-anchor-cuts.json.gz --static-sha 5b8a40b4... --compare
+{"control": "six-weight cover found; shifted pair rejected", "static_pair_checks": 33122, "d3_witnesses": 0, "square_witnesses": 6722, "square_pair_checks": 17063, "d1_witnesses": 3064, "d2_witnesses": 13011, "nogoods": 0, "trials": 74, "structural_rows": 514}
+
+real	12m35.843s
+user	0m0.031s
+sys	0m0.030s
