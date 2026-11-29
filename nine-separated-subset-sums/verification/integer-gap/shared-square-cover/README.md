@@ -106,7 +106,15 @@ the checks. This is again a single-occupancy elimination.
 ```sh
 python3 resume-270.py EXTRACTED_SIEVE OUT --audit rounds-after-368.json.gz
 python3 audit-270-squares.py EXTRACTED_SIEVE --after 368
+python3 audit-matching-rows.py EXTRACTED_SIEVE
 ```
+
+The third command checks all 397 stored row witnesses without
+regenerating the trial profiles or loading the matching-cut generator.
+It builds the full compatibility graph using intersections of translated
+signed boxes, then independently reconstructs the outside neighborhoods
+and exact row coefficients. The [standalone audit log](matching-397.log)
+records its result.
 
 To regenerate the search, pass `--from-368 --seconds 25 --rounds 1`
 with the pinned solver environment above. Pass `--from-397` for the
