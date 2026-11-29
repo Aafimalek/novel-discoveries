@@ -492,6 +492,25 @@ def process(M, graph, sq, state, x, log, seed=False):
     return rec
 
 
+def solve_cpsat(M, rows, seconds, workers):
+    from ortools.sat.python import cp_model
+    model = cp_model.CpModel()
+    x = [model.NewIntVar(0, u, f'x{i}') for i, u in enumerate(M.upper)]
+    for co, b, _ in rows:
+        model.Add(sum(a * x[j] for j, a in co) <= b)
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = seconds
+    solver.parameters.num_workers = workers
+    solver.parameters.random_seed = 2026
+    status = solver.Solve(model)
+    name = 'cpsat:' + solver.StatusName(status)
+    if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        w = [int(solver.Value(v)) for v in x]
+        if not M.check(w, rows):
+            return name, w
+    return name, None
+
+
 def solve(M, rows, seconds):
     import numpy as np
     from scipy.optimize import milp, Bounds, LinearConstraint
@@ -527,6 +546,10 @@ def main():
     p.add_argument('--seconds', type=float, default=60)
     p.add_argument('--rounds', type=int, default=1)
     p.add_argument('--resume-sha', help='expected SHA-256 of --resume')
+    p.add_argument('--solver', choices=('highs', 'cpsat'), default='highs')
+    p.add_argument('--workers', type=int, default=2, help='CP-SAT workers')
+    p.add_argument('--inject', type=Path, action='append', default=[],
+                   help='externally found vector {"integers": [...]}, exactly checked and processed as a round')
     p.add_argument('--third', action='store_true', help='add the third-flip atom and its matching cuts')
     p.add_argument('--build-static', action='store_true', help='write the static anchor-cut archive to OUT')
     p.add_argument('--seed-archive', type=Path, action='append', default=[],
@@ -592,11 +615,27 @@ def main():
                     rec = process(M, graph, sq, state, x, log, seed=True)
                     state['trials'].append({'seed': f'{extra.name}:{trial["round"]}', 'integer_candidate': x,
                                             'result': rec})
+    for path in args.inject:
+        x = json.loads(path.read_text())['integers']
+        rows = all_rows(M, state)
+        assert len(x) == len(M.upper) and not M.check(x, rows), 'injected vector violates a row'
+        trial = {'round': sum('round' in t for t in state['trials']) + 1, 'status': 'external',
+                 'rows': len(rows), 'integer_candidate': x}
+        trial['result'] = process(M, graph, sq, state, x, log)
+        log(json.dumps({k: v for k, v in trial.items() if k not in ('integer_candidate', 'result')}))
+        state['trials'].append(trial)
     import numpy, scipy
-    log(f"SciPy {scipy.__version__}, NumPy {numpy.__version__}, threads 1, {args.rounds} rounds of up to {args.seconds:g}s")
+    engine = 'HiGHS threads 1'
+    if args.solver == 'cpsat':
+        import ortools
+        engine = f'OR-Tools {ortools.__version__} CP-SAT workers {args.workers} seed 2026'
+    log(f"SciPy {scipy.__version__}, NumPy {numpy.__version__}, {engine}, {args.rounds} rounds of up to {args.seconds:g}s")
     for _ in range(args.rounds):
         rows = all_rows(M, state)
-        status, x = solve(M, rows, args.seconds)
+        if args.solver == 'cpsat':
+            status, x = solve_cpsat(M, rows, args.seconds, args.workers)
+        else:
+            status, x = solve(M, rows, args.seconds)
         trial = {'round': sum('round' in t for t in state['trials']) + 1, 'status': status, 'rows': len(rows), 'integer_candidate': x}
         if x is not None:
             trial['result'] = process(M, graph, sq, state, x, log)

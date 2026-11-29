@@ -267,6 +267,19 @@ def main():
         K = len(free) + fixed - 1
         if K > 0:
             mine.append([sorted([[esel[z], K]] + [[slots[i][0], 1] for i in free]), 1 + K - fixed])
+    if third:
+        f = fsel
+        mine += [[sorted([j, 1] for j in f.values()), 1], [sorted([j, -1] for j in f.values()), -1]]
+        for z in f:
+            high = [i for i in noncentral if 2 * slots[i][1][1] >= 2 * S0 - z]
+            mine.append([sorted([[f[z], 3]] + [[slots[i][0], -1] for i in high if i not in anchors]),
+                         sum(i in anchors for i in high)])
+            above = [i for i in noncentral if 2 * slots[i][1][0] > 2 * S1 - z]
+            fixed = sum(i in anchors for i in above)
+            free = [i for i in above if i not in anchors]
+            K = len(free) + fixed - 3
+            if K > 0:
+                mine.append([sorted([[f[z], K]] + [[slots[i][0], 1] for i in free]), 3 + K - fixed])
     if args.compare:
         import importlib.util
         spec = importlib.util.spec_from_file_location("pair_square", Path(__file__).with_name("pair-square.py"))
@@ -282,19 +295,6 @@ def main():
             z2 = rng.randint(z1 + GAP, Z2_MAX)
             v = rng.randrange(len(slots))
             assert squares_through(slots, central, v, z1, z2) == set(sq.at(z1, z2).get(v, [])), (z1, z2, v)
-    if third:
-        f = fsel
-        mine += [[sorted([j, 1] for j in f.values()), 1], [sorted([j, -1] for j in f.values()), -1]]
-        for z in f:
-            high = [i for i in noncentral if 2 * slots[i][1][1] >= 2 * S0 - z]
-            mine.append([sorted([[f[z], 3]] + [[slots[i][0], -1] for i in high if i not in anchors]),
-                         sum(i in anchors for i in high)])
-            above = [i for i in noncentral if 2 * slots[i][1][0] > 2 * S1 - z]
-            fixed = sum(i in anchors for i in above)
-            free = [i for i in above if i not in anchors]
-            K = len(free) + fixed - 3
-            if K > 0:
-                mine.append([sorted([[f[z], K]] + [[slots[i][0], 1] for i in free]), 3 + K - fixed])
     print(json.dumps({"control": "six-weight cover found; shifted pair rejected", "static_pair_checks": nstatic,
                       "d3_witnesses": len(data.get("d3_cuts", [])),
                       "square_witnesses": len(data["square_cuts"]), "square_pair_checks": nsq,
