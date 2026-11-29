@@ -1,0 +1,9 @@
+# One source, six isolates: sixteen large omissions are impossible
+
+**Written exclusion with exact computational replay, not a Lean theorem.** Here the candidate is a weak ground-minimal height-six Frankl counterexample with one forcing source and exactly six isolates. By the [previous exclusion](../exactly-fifteen-large-omissions/README.md), at least sixteen size-at-least-three traces of the source-containing family would have to be absent. This package rules out exactly sixteen. Seventeen or more and the full height-six result remain open.
+
+The co-isolate maxima force all five-sets and the top. Each missing four-set forces at least three missing contained triples; each missing triple is counted for at most three such four-sets. Thus eight is an upper bound on missing four-sets. Enumerate the missing four-sets up to permutations of the six isolates, then choose their forced triples and fill the remaining triple holes modulo the stabilizer. The verified counts are 21, 313, 2,656, 8,071, 7,915, 1,946, 87, 1 and 0 by number of missing four-sets.
+
+Across these **21,010** patterns, there are **12,276,845** closure-height profiles. The previous strict-majority, single-coordinate repair and weighted-frequency conditions remove 6,613,735, 3,352,548 and 2,307,016, respectively. The **3,546** surviving profiles fall in **2,569** stabilizer orbits. Every one is ruled out by the [pair cap](../exactly-six-large-omissions/README.md#pair-cap-on-two-isolates), so no linear optimizer, Farkas certificates or additional actual-set arguments are needed.
+
+Run `node replay.cjs`. In addition to the main graph census, replay compares complete survivor keys, margins and summary counts against the separate direct enumeration on the highest-survivor pattern in each of the eight nonempty four-set categories. Both use the written combinatorial reductions from earlier cases. The expected output is in `replay.log`.
