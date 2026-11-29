@@ -275,3 +275,73 @@ interval with integer endpoints and contains an integer `d3'`. At
 `z3 = 2d3'` (even), every pair of the actual matching is compatible. The
 hull rows hold at `z3`. These constraints are independent of `(d1,d2)`,
 so this choice does not interact with the planar vertex argument above.
+
+### Results (computation, bounded; no exclusion)
+
+All runs use the pinned inputs, Python 3.13.17, SciPy 1.17.0 and NumPy 2.4.3,
+single-threaded HiGHS unless noted. Every proposed vector was checked exactly
+against every row before its cuts were generated. Every archive below passes
+both the exact replay (`--audit`) and the independent checker.
+
+| Archive | SHA-256 | Trials | Rows at last solve | Result |
+| --- | --- | ---: | ---: | --- |
+| `pair-square-seeds-v1.json.gz` | `416763f1…5491` | 14 | — | seed vectors only (an earlier draft without rows 2 and 5-static); not a claim |
+| `static-anchor-cuts.json.gz` | `5b8a40b4…ba15` | — | 14,152 rows | rebuilt bit-for-bit by `--build-static` |
+| `pair-square-v2.json.gz` | `cce67e56…11b0` | 14 seeds + 60 rounds | 53,392 | 60 new occupancies, all excluded |
+| `pair-square-v3.json.gz` (`--third`) | `36709f95…f832` | 34 seeds + 43 rounds | 70,187 | 42 new occupancies (round 9: timeout), all excluded |
+
+Full digests:
+`pair-square-v2.json.gz` `cce67e5696d6eecbd9545851bd7a0f9220cb51cb650cfff9972e3e503b4e11b0`,
+`pair-square-v3.json.gz` `36709f9519575141a33974fa86cb131ef622a3c627f6284729ba68e71a84f832`,
+`pair-square-v3-r9.json.gz` (v3 after 9 rounds) `fc7080788cab0e33fab50b1bafa95b721559cdb3f9da4b51a791acd30eede2fe`,
+`static-anchor-cuts.json.gz` `5b8a40b495ad01129c82303024fb759b1bf78a4b32c8edf29ca05585ac1aba15`.
+
+* **v2** (HiGHS, 300 s per round): each of the 60 rounds found a new occupancy.
+  At every one of its half-grid hull pairs (17,864 pairs over 74 trials), some
+  occupied slot lacked local square support, so no exact-cover search or
+  no-good was needed. The archive holds 3,064 new first-flip, 13,011
+  second-flip and 6,722 square-support witnesses. Square witnesses mostly use
+  hitting sets of size 1 or 2 (475 have `H = ∅`).
+* **v3** (`--third`): rounds 1–8 used HiGHS. Round 9 reached the 300 s limit
+  without an incumbent (status 1, inconclusive). On the same 55,796-row
+  relaxation, `cpsat-feasibility.py` (OR-Tools 9.12.4544 CP-SAT, 2 workers,
+  seed 2026) found an exactly feasible vector in 51.5 s. It was injected as
+  round 10. Rounds 11–43 used CP-SAT (3 workers, 600 s limit), each finding a
+  new occupancy within the limit. The run was stopped by the operator after
+  round 43 for time. All 18,264 hull pairs again failed local support. There
+  are 15,702 merged third-flip witnesses.
+* Proposals concentrate on large top boxes: 59 of 102 solver occupancies
+  across both runs have top in `[426,434]`, so `x1` is at most about 3.
+  The method now removes families of occupancies (most rows involve one to
+  three occupancy columns), but within this budget the solver kept finding new
+  occupancies. The relaxation was never shown infeasible.
+
+No candidate passed the necessary shared-square test, so there was nothing to
+validate as a construction. **The exact optimum remains in 149–161; the
+ID0/m=9 duty remains open.** CP-SAT with several workers is not
+deterministic, but the replay only needs the stored vectors.
+
+Replay (solver-free; about 10 to 25 minutes each on one core):
+
+```sh
+python3 pair-square.py EXTRACTED_SIEVE OUT --resume pair-square-v2.json.gz \
+  --resume-sha cce67e5696d6eecbd9545851bd7a0f9220cb51cb650cfff9972e3e503b4e11b0 --audit
+python3 check-pair-square.py EXTRACTED_SIEVE pair-square-v2.json.gz \
+  --sha cce67e5696d6eecbd9545851bd7a0f9220cb51cb650cfff9972e3e503b4e11b0 \
+  --static static-anchor-cuts.json.gz \
+  --static-sha 5b8a40b495ad01129c82303024fb759b1bf78a4b32c8edf29ca05585ac1aba15 --compare
+# the same two commands with pair-square-v3.json.gz and 36709f95...f832
+python3 pair-square.py EXTRACTED_SIEVE static-rebuild.json.gz --build-static   # 5b8a40b4...ba15
+```
+
+Logs: [v2 run](pair-square-v2-run.log), [v2 audit](pair-square-v2-final-audit.log),
+[v3 run](pair-square-v3-run.log), [v3 audit](pair-square-v3-final-audit.log).
+
+To continue (needs `ortools==9.12.4544` beside the pinned SciPy/NumPy):
+
+```sh
+python3 pair-square.py EXTRACTED_SIEVE pair-square-v3-next.json.gz \
+  --resume pair-square-v3.json.gz \
+  --resume-sha 36709f9519575141a33974fa86cb131ef622a3c627f6284729ba68e71a84f832 \
+  --solver cpsat --workers 3 --seconds 600 --rounds 100
+```

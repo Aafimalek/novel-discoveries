@@ -21,10 +21,14 @@ preserved. The merge was verified as a file union, not as a fresh Lean build.
    `*.parallel-handoff.*`. The separate parallel branch remains a runnable
    checkout of that checkpoint.
 2. **Nine separated subset sums: clearest next exact optimization target.**
-   Bounds remain 149–161, with checked endpoints. Start at
-   [397 audited cuts](nine-separated-subset-sums/verification/integer-gap/shared-square-cover/README.md)
-   (`--from-397`), or encode the shared-square condition directly. Validate all
-   subset sums for any new construction. A rejected relaxation is not a bound.
+   Bounds remain 149–161, with checked endpoints. The matching-cut loop now
+   has 451 audited rows (`--from-451`). The shared-square condition is encoded
+   by `pair-square.py`: a second (and optional third) flip atom, square-support
+   cuts and a CP-SAT proposal engine. Its audited archive `pair-square-v3.json.gz`
+   holds 102 excluded occupancies and is not yet infeasible. Resume it; see the
+   [shared-square README](nine-separated-subset-sums/verification/integer-gap/shared-square-cover/README.md).
+   Validate all subset sums for any new construction. A rejected relaxation
+   is not a bound.
 3. **Width three: strong near-term formalization target, not a solved conjecture.**
    The [weighted-anchor bridge](width-three-posets/verification/weighted-low-anchors/README.md)
    is Lean-checked and the 77-cut example passes exact replay. Connect the bridge

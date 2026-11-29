@@ -1,0 +1,22 @@
+# pair-square v3 (--third) final archive pair-square-v3.json.gz (34 seeds + 43 rounds; HiGHS r1-9, external CP-SAT r10, CP-SAT r11-43)
+# sha256 36709f9519575141a33974fa86cb131ef622a3c627f6284729ba68e71a84f832
+# second-solver evidence for round 10:
+{"status": "OPTIMAL", "rows": 55796, "columns": 1326, "seconds": 51.5, "archive_sha256": "fc7080788cab0e33fab50b1bafa95b721559cdb3f9da4b51a791acd30eede2fe", "exactly_feasible": true}
+$ python pair-square.py EXTRACTED_SIEVE OUT --resume pair-square-v3.json.gz --resume-sha 36709f95... --audit
+Exact replay verified 39189 new rows beyond the 451 cuts, 77 trials.
+
+real	9m58.115s
+user	0m0.000s
+sys	0m0.031s
+$ python check-pair-square.py EXTRACTED_SIEVE pair-square-v3.json.gz --sha 36709f95... --static static-anchor-cuts.json.gz --static-sha 5b8a40b4... --compare
+{"control": "six-weight cover found; shifted pair rejected", "static_pair_checks": 33122, "d3_witnesses": 15702, "square_witnesses": 7340, "square_pair_checks": 17703, "d1_witnesses": 3240, "d2_witnesses": 12907, "nogoods": 0, "trials": 77, "structural_rows": 901}
+
+real	13m20.492s
+user	0m0.015s
+sys	0m0.015s
+$ python check-pair-square.py EXTRACTED_SIEVE pair-square-v3-r9.json.gz --sha fc708078... --static ... --compare
+{"control": "six-weight cover found; shifted pair rejected", "static_pair_checks": 33122, "d3_witnesses": 10398, "square_witnesses": 4269, "square_pair_checks": 10440, "d1_witnesses": 1683, "d2_witnesses": 8104, "nogoods": 0, "trials": 43, "structural_rows": 901}
+
+real	7m32.769s
+user	0m0.015s
+sys	0m0.015s
