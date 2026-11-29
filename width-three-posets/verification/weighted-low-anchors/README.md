@@ -129,3 +129,37 @@ as well as both exact numerical extrema. Adjoining an isolated a
 realizes the branch in width exactly three. The separation compares
 the rules at this one putative cut; it does not assert that the older
 methods fail to find a balanced pair in this poset.
+
+## A separating whole branch
+
+Let a good pair \(a,b\) have exclusive branch \(S\) consisting of the
+chain \(b<p\) followed ordinally by two rails of length 11. In the block,
+add \(x_0<y_2\), \(x_1<y_3\), and \(y_2<x_2\), then take transitive
+closure. Under these hypotheses some \(z\in S\) is balanced with \(a\).
+The example is realizable in width three by adjoining an isolated \(a\),
+which gives \(\Pr(a<b)=1/25\).
+
+The initial chain, one-head/comparable-head, and final-cut steps are
+those of the [ordinal propagation proof](../lean-ordinal-prefix-credit/ordinal-block-credit.md).
+At each of the 77 incomparable candidate cuts, use the two weighted
+maxima or repeat the unique maximum. The replay checks each head bound
+and anchor credit by optimizing exact linear rank objectives over all
+218,790 branch extensions with a dynamic program on order ideals.
+At the cut just before \(x_2,y_3\), the ideal has size 7 and its two
+maxima have downset sizes 4 and 6. The transposed head weights are
+\((9,8)/17\), giving head bound \(208/17\). The low weights \((1,3)/4\)
+give doubled credit \(25/2\). Every weighted cut passes.
+
+The older fixed equal/repeated-anchor test fails at that cut. Every low
+anchor is dominated by \(x_1\) or \(y_2\), so only their pairs are needed.
+For each pair, the replay gives two linear extensions with the same
+anchor rank sum (8, 11, or 12 according to the pair) and head ranks
+\((8,17)\) and \((16,8)\). Any fixed convex head weighting has value at
+least \(208/17\) in one of those extensions. This also excludes the
+unclipped joint rank comparison with that anchor rule at this cut.
+
+Run `python3 whole-branch.py` from this directory. The input rails and
+cross relations are in the script, and it pins the rank DP source by
+SHA-256. The [replay log](whole-branch.log) records the exact margins.
+This whole-branch application uses a written structural proof and exact
+computation. The Lean modules above prove its weighted count inequality.
