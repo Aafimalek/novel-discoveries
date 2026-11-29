@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\leanname}[1]{\texttt{#1}}
+\title{Kernel-checked certificate replay for Euler's maximal partial officer problem}
+\author{Aafi Khan Malek}
+\date{29 November 2026\\\small Working draft for author review}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The computational minimum size of a maximal partial arrangement of Euler's
+36 officers is 18. We describe how to connect a normalized size-17 geometry
+case to a refutation of its exact numbered clause formula in the Lean kernel.
+For the all-used diagram C14, the checked argument includes membership of all
+8,825 signed core clauses in the 60,248-clause geometry formula, equality with
+the solver core, and all 5,085 additions of the original LRAT certificate.
+C15 also has a checked geometry exclusion and a complete core refutation.
+C16 has a complete core refutation. We describe how to preserve the derivations
+across separately checked modules and state the remaining proof obligations.
+\end{abstract}
+
+\section{Normalized designs}
+
+A partial arrangement is represented by a set $D\subseteq[6]^4$ of words
+recording row, column, rank, and regiment. We use $[6]=\{0,1,2,3,4,5\}$.
+The design is linear if any two distinct words agree in at most one
+coordinate. A pair of labels in distinct coordinates is used if it occurs
+in a word of $D$. The design is saturated if every candidate word has
+a used pair. For a linear design, saturation is the maximality condition.
+
+The size-17 case split of the computational proof \cite{malek}
+has 56 numbered formulas. In the all-used family the minimum label degree
+is at least two, and every pair of degree-two labels in distinct
+coordinates is used. The geometry reduction normalizes an all-used design
+to one of 17 diagrams and constructs a valuation satisfying that diagram's
+numbered formula. A four-entry diagram records four words as decimal codes
+with a leading zero supplied where needed. Thus the first entry $111$ stands
+for the word $0111$.
+
+\begin{theorem}[C14 exclusion in Lean]
+Suppose $D$ is linear and saturated, $|D|=17$, its minimum label degree is
+at least two, and every two degree-two labels in distinct coordinates form
+a used pair. Then the published normalization can be chosen from the
+all-used diagrams other than $[111,1012,2201,3320]$.
+\end{theorem}
+
+The precise conclusion is the existence of a code in the complement of C14
+together with a Boolean valuation satisfying every numbered clause of
+that code. The final declaration is
+\begin{quote}
+\leanname{LatinGap.PairEncoding.C14Linked.}\\
+\leanname{allUsed\_geometry\_except\_c14}.
+\end{quote}
+
+Under the same assumptions, the checked declaration
+\begin{quote}
+\leanname{LatinGap.PairEncoding.C15Linked.}\\
+\leanname{allUsed\_geometry\_except\_c15}
+\end{quote}
+excludes the diagram $[111,1012,2203,3310]$. Its axiom audit lists the same
+three standard axioms as the C14 geometry theorem.
+
+\section{From geometry to the ordered core}
+
+Write $F_C$ for the numbered clause list for diagram $C$. Symbols for
+used pairs, counts, and auxiliary variables are mapped to numbered
+literals before the SAT certificate is applied. For C14, the signed core
+has 8,825 clauses and the numbered formula has 60,248 clauses.
+The checker constructs a proof of membership in $F_{C14}$ for each
+ordered core clause. Those proofs are grouped in 64 shards so that a
+module can check a bounded portion of the membership argument.
+
+There are two lists at the interface. The geometry list consists of
+ordered signed integers, while the replay list uses positive and
+negative Lean literals. A nonzero signed literal $s$ maps to the
+variable $|s|-1$ with the indicated polarity. Lean checks equality of
+the resulting core clause lists. The equality uses the literal order,
+the clause order, and the actual terms. The independent file hash
+records which bytes were used to construct those terms.
+
+Let $G$ be the sorted C14 core formula. A valuation satisfying the
+numbered geometry formula induces a valuation satisfying $G$, by the
+membership and conversion lemmas. The final geometry theorem excludes
+the diagram by applying the checked refutation of $G$ to that valuation.
+
+For C15 through C17, the extracted rows may order the literals differently
+from their witnesses in the geometry formula. A signed literal witnessing
+satisfaction of a geometry row also witnesses satisfaction of a raw row if
+that literal appears in the raw row. Lean checks this coverage condition
+locally. All variables, polarities, and the order of the rows and literals
+in the extracted core remain those of the pinned solver input.
+
+\section{Kernel replay}
+
+An LRAT addition supplies a proposed clause and an ordered list of
+premise identifiers \cite{lrat}. In the pure RUP fragment used here,
+falsifying all literals of the proposed clause causes the prescribed
+unit propagations to reach a conflict. The ordered hints are replayed
+against live clauses. A deletion removes an identifier from the live
+database. The kernel's previously checked proof of the corresponding
+clause remains available.
+
+\begin{lemma}[Semantic invariant for the replay]
+Each accepted addition is satisfied by every valuation of the input core.
+If an accepted addition is empty, the input core has no satisfying
+valuation.
+\end{lemma}
+
+\begin{proof}
+Each input clause is satisfied by the choice of valuation. At an
+addition, assume every literal of the proposed clause is false. If all
+but one literal of a live premise clause are false, its remaining
+literal must be true. This supplies one additional falsified literal
+of the opposite polarity for later hints. A final wholly falsified
+premise contradicts satisfaction of that premise. Induction along the
+addition order proves the invariant. The empty clause is false under
+every valuation.
+\end{proof}
+
+The implementation constructs ordinary proof declarations. It uses
+the proof-term infrastructure in Mathlib's \leanname{Sat.FromLRAT}
+\cite{mathlib}. A band depends on the checked declarations it needs
+from earlier bands and reuses the same core definition. The method
+creates no axiom standing for a solver result. The compiler checks each
+generated declaration. Separate checker runs verify the certificate
+bytes and the relevant live hint identifiers.
+
+The C14 replay checked the original 5,085 additions through raw ID 17658.
+An intermediate archive checkpoint is raw ID 11673, the 628th
+addition, with 580 hints. The checked terminal declaration
+\leanname{Euler.Batch.C14Archive.coreUnsat} depends only on
+\leanname{propext}. The C14 geometry theorem's fresh import audit
+lists \leanname{propext}, \leanname{Classical.choice}, and
+\leanname{Quot.sound}.
+
+The complete C15 and C16 core refutations are the Lean declarations
+\begin{quote}
+\leanname{Euler.Batch.C15.coreUnsat}\par
+\leanname{Euler.Batch.C16.coreUnsat}.
+\end{quote}
+Each asserts \leanname{Sat.Fmla.proof} of the empty clause from its pinned
+core. The audits list the same three axioms as the C14 geometry
+theorem. A separate clean Linux replay of the archived driver checked the
+first 384 C15 additions, and a fresh Linux import checked both full
+refutation statements against their exact core definitions.
+
+\section{Reproduction and scope}
+
+The C14 inputs were recovered using the original solver configuration and
+an LRAT export from DRAT-trim \cite{drat}. Both the core and the complete
+trace match the archive hashes. The companion branch records the exact
+commands, input digests, and theorem audits. Table~\ref{tab:scope} records
+what is established by the companion evidence.
+
+\begin{table}[h]
+\centering
+\caption{Scope of the certificate evidence.}
+\label{tab:scope}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Case & Core clauses & RUP additions & Kernel refutation & Geometry link \\
+\midrule
+C14 & 8,825  & 5,085  & Checked & Checked \\
+C15 & 10,532 & 7,116  & Checked & Checked \\
+C16 & 9,898  & 8,374  & Checked & In progress \\
+C17 & 11,501 & 40,172 & In progress & In progress \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The independent checker verified each original C15--C17 certificate.
+The original C17 certificate uses 30,496,018 propagation hints. Sorting
+its input rows by length, breaking ties by input order, and using a false
+initial phase produced another pure RUP certificate with 31,451 additions
+and 5,207,857 hints. Translating its input identifiers back to the original
+order gives an independently checked refutation of the same exact C17 core.
+The complete lower bound in Lean also requires coverage of the other
+case families in the computational proof.
+
+\paragraph{Artifacts.}
+The \href{https://github.com/Aafimalek/novel-discoveries/tree/research/nov29-euler-20261129/euler-36-officers-disconnected}{research branch}
+contains the replay drivers and their receipts. The C14 certificate
+and build instructions are under
+\path{verification/order17-lean-c14-archived-first627}.
+The C15--C17 drivers are under
+\path{verification/order17-lean-c15-c17}.
+Lean is pinned to 4.36.0 at
+\leanname{611c117bfaf7}; the Mathlib revision is
+\leanname{fc4f59e577fe}.
+
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted with the replay implementation, verification, and draft.
+
+\begin{thebibliography}{9}
+\bibitem{malek}
+A.~K.~Malek.
+\newblock The minimum size of a maximal partial arrangement of Euler's
+36 officers.
+\newblock Author preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.24624423}{doi:10.5281/zenodo.24624423}.
+
+\bibitem{lrat}
+L.~Cruz-Filipe, M.~Heule, W.~Hunt, M.~Kaufmann, and P.~Schneider-Kamp.
+\newblock Efficient certified RAT verification.
+\newblock In \emph{CADE 26}, 2017.
+\href{https://arxiv.org/abs/1612.02353}{arXiv:1612.02353}.
+
+\bibitem{mathlib}
+Mathlib contributors.
+\newblock \leanname{Mathlib.Tactic.Sat.FromLRAT}.
+\newblock Source at
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic/Sat/FromLRAT.lean}{revision \leanname{fc4f59e577fe}}.
+
+\bibitem{drat}
+M.~Heule.
+\newblock DRAT-trim and the accompanying LRAT checker.
+\newblock \href{https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985}{Revision \leanname{2e3b2dc}}.
+\end{thebibliography}
+
+\end{document}
