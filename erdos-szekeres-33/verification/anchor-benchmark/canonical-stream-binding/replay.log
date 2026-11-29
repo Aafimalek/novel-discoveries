@@ -1,0 +1,4 @@
+All target-bound decimal words: 74731 ; wrong canonical literal rejected
+All two-cut segmentations: 666  malformed rejected: 19
+Complete small fixtures: 63; 28041 clauses across 30206 arbitrary chunks.
+Target locally regenerated (not external): 37365 variables, 474144 clauses, 560 chunks, 8630171 exact bytes; SHA256 7f79b4e0e4186450489292b4cf823b75b0d85e7c70cae14d4ab0fbbf61cccd95
