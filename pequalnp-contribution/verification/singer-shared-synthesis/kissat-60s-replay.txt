@@ -1,0 +1,13 @@
+solver: Kissat 4.0.4, Git 8af8e56f174b778aef3aa45af9f739b2a5f492c2
+host: Ubuntu WSL2, one single-threaded solver
+command: nice -n 10 timeout 60 /path/to/kissat orbit-000.cnf orbit-000.drat >kissat.log 2>&1
+orbit-000.cnf: 74,657,409 bytes, 3,697,940 clauses
+input SHA-256: e8aee67cb65a0992eb0320b294c6766befab500e1e03cd41baf9c0589068ba87
+timeout exit: 124
+verdict: none
+last Kissat lines:
+  c maximum-resident-set-size:        214589440 bytes        205 MB
+  c process-time:                            59s              58.81 seconds
+  c raising signal 15 (SIGTERM)
+partial orbit-000.drat: 48,234,496 bytes
+partial SHA-256: 29574e0366fa21051ecaa939b5e4c93a5973ba2fd2e2ead25875823efa7ff17d
