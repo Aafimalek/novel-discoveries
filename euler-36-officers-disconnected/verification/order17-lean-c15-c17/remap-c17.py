@@ -6,6 +6,20 @@ import hashlib
 from pathlib import Path
 
 
+PROFILES = {
+    "length-stable": (
+        "2add115692ca4b9fb082045cd3ce417e1f92707f906df45437381543a284f5da",
+        "136d34912a91393d297485fe9bc15db9bf33ca35b08d4287881901bb8b14b3c2",
+        41055, 7353649,
+    ),
+    "length-stable-negative": (
+        "7a329e85ea862882b15eb45ba5e0ad4fa2ec2b7d42b0776b0ec1cfa58e9b9f81",
+        "f90890b83cf489bbfcc3d681cf072327bea22388441097ee40039503a189e531",
+        31451, 5207857,
+    ),
+}
+
+
 def read(core):
     header, *rows = [line for line in core.read_bytes().splitlines() if line and not line.startswith(b"c")]
     if header.split() != [b"p", b"cnf", b"10646", b"11501"] or len(rows) != 11501:
@@ -24,6 +38,7 @@ def main():
     parser.add_argument("original", type=Path)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--remap", action="store_true", help="translate the directory's sorted.lrat")
+    parser.add_argument("--profile", choices=PROFILES, default="length-stable")
     args = parser.parse_args()
     check(args.original, "4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08")
     header, original = read(args.original)
@@ -40,7 +55,8 @@ def main():
     indices = [int(row) for row in (root / "sorted.map").read_bytes().splitlines()]
     if sorted(indices) != list(range(1, len(original) + 1)) or permuted != [original[i - 1] for i in indices]:
         raise ValueError("core row permutation mismatch")
-    check(root / "sorted.lrat", "2add115692ca4b9fb082045cd3ce417e1f92707f906df45437381543a284f5da")
+    sorted_sha, original_order_sha, expected_additions, expected_hints = PROFILES[args.profile]
+    check(root / "sorted.lrat", sorted_sha)
 
     def reference(word):
         i = int(word)
@@ -62,9 +78,9 @@ def main():
                 additions += 1
                 hints += len(row) - mark - 1
             write.write(b" ".join(row) + b" 0\n")
-    if (additions, hints) != (41055, 7353649):
+    if (additions, hints) != (expected_additions, expected_hints):
         raise ValueError("unexpected alternate trace dimensions")
-    check(root / "c17.lrat", "136d34912a91393d297485fe9bc15db9bf33ca35b08d4287881901bb8b14b3c2")
+    check(root / "c17.lrat", original_order_sha)
     print(f"{additions} additions, {hints} positive RUP hints")
 
 

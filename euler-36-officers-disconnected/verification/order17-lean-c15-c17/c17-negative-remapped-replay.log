@@ -1,0 +1,20 @@
+4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08  work/euler-support/remaining-cases/c17.core.cnf
+036ba33183094aeef34fc187240ae7606ab4ff4d3f945bde88a8d7530d7d7c7b  work/euler-support/c17-sort-scout/length-stable.cnf
+4e7f5fe84c19c91d6064cc059f8a461b8b99b50a11da121e28d27ab5f5a963c7  work/euler-support/c17-sort-scout/length-stable.map
+5d388b131fa99cef34fe66ae437e3d05a64616180ea7fa1039fb1dc7d6333a6b  work/euler-support/c17-solver-scout/baseline-negative.drat
+
+c 31451 of 40011 lemmas in core using 5207857 resolution steps
+
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c parsed a formula with 10646 variables and 11501 clauses
+c VERIFIED
+c allocated 1024 116446 106460
+c Added clauses = 42952.  Deleted clauses = 42652.  Max live clauses = 11501
+c verification time = 6.48 secs
+c parsed a formula with 10646 variables and 11501 clauses
+c VERIFIED
+c allocated 1024 116446 106460
+c Added clauses = 42952.  Deleted clauses = 42652.  Max live clauses = 11501
+c verification time = 5.51 secs
+7a329e85ea862882b15eb45ba5e0ad4fa2ec2b7d42b0776b0ec1cfa58e9b9f81  work/euler-support/c17-negative-remapped/sorted.lrat
+f90890b83cf489bbfcc3d681cf072327bea22388441097ee40039503a189e531  work/euler-support/c17-negative-remapped/c17.lrat

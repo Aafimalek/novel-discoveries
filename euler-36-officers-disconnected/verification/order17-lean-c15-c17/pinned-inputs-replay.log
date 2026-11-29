@@ -1,0 +1,34 @@
+708d099e4f72a95d335f09e245b70bf715c75a4f3c74cc81a6b3d158dc528952  work/euler-support/nov29-pinned-inputs.tar.gz
+c15.cnf: OK
+c15.core.cnf: OK
+c15.lrat: OK
+c16.cnf: OK
+c16.core.cnf: OK
+c16.lrat: OK
+c17.cnf: OK
+c17.core.cnf: OK
+c17.lrat: OK
+fa1092902ffe57cbcd4ea99c8a275d93b2221fabdd9c6fef059ff5ef8daab52b  c15.cnf
+dcff99c040007aa78519e581b7f147b7b81eb5da81129a1fdede015df012a7ed  c15.core.cnf
+ac26ff9f2c8b59bc284785c563bbd020e451d2108960f5d1b14eef2a5b9551df  c15.lrat
+5f6f6f9c53fec3ba22335ac830fa665a05fd12ade837e09f4917d200585660f4  c16.cnf
+95bba31d8aa4669a480d4fa7c152b2378964123c90667014608b43df323b8ecf  c16.core.cnf
+ded84b8c38f8fc878d5b5d0a66afb81424046311232ac93f88a366529e8febb9  c16.lrat
+94f6123c65cf55345533383de77f33f05a383d7aeba9d7b9fb5d766480823814  c17.cnf
+4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08  c17.core.cnf
+f90890b83cf489bbfcc3d681cf072327bea22388441097ee40039503a189e531  c17.lrat
+c parsed a formula with 10646 variables and 10532 clauses
+c VERIFIED
+c allocated 1024 106636 106460
+c Added clauses = 17648.  Deleted clauses = 17574.  Max live clauses = 10532
+c verification time = 2.83 secs
+c parsed a formula with 10646 variables and 9898 clauses
+c VERIFIED
+c allocated 1024 100216 106460
+c Added clauses = 18272.  Deleted clauses = 18218.  Max live clauses = 9898
+c verification time = 3.75 secs
+c parsed a formula with 10646 variables and 11501 clauses
+c VERIFIED
+c allocated 1024 116446 106460
+c Added clauses = 42952.  Deleted clauses = 42652.  Max live clauses = 11501
+c verification time = 3.79 secs

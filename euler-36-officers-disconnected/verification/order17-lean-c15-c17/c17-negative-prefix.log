@@ -1,0 +1,9 @@
+C17: 39 build units
+FastRupDriver: exit 0 (7.7s)
+C17ProofCore: exit 0 (11.24s)
+C17Inputs00001: exit 0 (18.54s)
+C17Inputs03073: exit 0 (20.01s)
+C17Inputs06145: exit 0 (21.59s)
+C17Inputs09217: exit 0 (12.58s)
+C17KernelBand001: exit 0 (181.69s)
+'Euler.Batch.C17.through15130' depends on axioms: [propext, Classical.choice, Quot.sound]

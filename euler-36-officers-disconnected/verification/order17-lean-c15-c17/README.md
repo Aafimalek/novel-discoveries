@@ -26,6 +26,25 @@ Set `LEAN_BIN` to the absolute executable. Generate the numbered cores
 and pure RUP inputs using the
 [C14 continuation commands](../order17-lean-c14-archived-first627/CONTINUATION.md).
 
+The pinned input packet includes all three original CNFs, their ordered
+cores, the original C15/C16 RUP traces, and the negative-phase C17 trace.
+Replaying these inputs can start from the checked packet:
+
+```sh
+sha256sum euler-c15-c17-pinned-inputs.tar.gz
+mkdir /tmp/euler-c15-c17-inputs
+tar -xzf euler-c15-c17-pinned-inputs.tar.gz -C /tmp/euler-c15-c17-inputs
+(cd /tmp/euler-c15-c17-inputs && sha256sum -c SHA256SUMS)
+for n in 15 16 17; do
+  "$LRAT_CHECK" "/tmp/euler-c15-c17-inputs/c$n.core.cnf" "/tmp/euler-c15-c17-inputs/c$n.lrat" || exit $?
+done
+```
+
+The packet SHA-256 is
+`708d099e4f72a95d335f09e245b70bf715c75a4f3c74cc81a6b3d158dc528952`.
+The extraction, each input hash, and all three independent checks are in
+`pinned-inputs-replay.log`.
+
 ```sh
 python3 replay-case.py 15 /tmp/c14-c17/c15.core.cnf \
   /tmp/c15-c17-rup/c15.lrat /tmp/c15-kernel --lean "$LEAN_BIN"
@@ -51,30 +70,42 @@ proof or an axiom into the result.
 
 ## Smaller C17 certificate for the same core
 
-Reordering the clauses by length, with ties left in input order, gives a
-pure RUP trace with 41,055 additions and 7,353,649 positive hints. The
-original trace contains 30,496,018 hints. The row permutation preserves
-the order of literals within every clause. The remapper translates input
-IDs in hints and deletions and preserves all learned IDs and clauses.
-Independent `lrat-check` accepted the remapped trace against the original
-ordered core. Three different seeds with the original order reproduced
-the same binary proof.
+Reordering the clauses by length, with ties left in input order, and using
+the negative initial phase gives a pure RUP trace with 31,451 additions
+and 5,207,857 positive hints. The same order with the default phase gives
+41,055 additions and 7,353,649 hints. The original trace contains 30,496,018
+hints. The row permutation preserves the order of literals within every
+clause. The remapper translates input IDs in hints and deletions and
+preserves all learned IDs and clauses. Independent `lrat-check` accepted
+both remapped traces against the original ordered core. Three different
+seeds with the original order reproduced the same binary proof.
 
 ```sh
 CORE=/tmp/c14-c17/c17.core.cnf
-OUT=/tmp/c17-remap
+OUT=/tmp/c17-remap-negative
 python3 remap-c17.py "$CORE" "$OUT"
-timeout 40 "$KISSAT" --plain "$OUT/sorted.cnf" "$OUT/sorted.drat"
+timeout 40 "$KISSAT" --plain --phase=0 "$OUT/sorted.cnf" "$OUT/sorted.drat"
 # Kissat exit 20 is the UNSAT result.
 timeout 80 "$DRAT_TRIM" "$OUT/sorted.cnf" "$OUT/sorted.drat" -U -L "$OUT/sorted.lrat"
 timeout 90 "$LRAT_CHECK" "$OUT/sorted.cnf" "$OUT/sorted.lrat"
-python3 remap-c17.py "$CORE" "$OUT" --remap
+python3 remap-c17.py "$CORE" "$OUT" --remap --profile length-stable-negative
 timeout 90 "$LRAT_CHECK" "$CORE" "$OUT/c17.lrat"
-python3 replay-case.py 17 "$CORE" "$OUT/c17.lrat" /tmp/c17-kernel \
-  --lean "$LEAN_BIN" --profile length-stable --hints 120000 --cache-size 3072 --timeout 220
+python3 replay-case.py 17 "$CORE" "$OUT/c17.lrat" /tmp/c17-kernel-negative \
+  --lean "$LEAN_BIN" --profile length-stable-negative \
+  --hints 160000 --cache-size 3072 --timeout 240
 ```
+
+The negative-phase DRAT has SHA-256
+`5d388b131fa99cef34fe66ae437e3d05a64616180ea7fa1039fb1dc7d6333a6b`.
+To reproduce the default-phase checkpoint, use a fresh `OUT` directory,
+omit `--phase=0`, use `--profile length-stable` for both Python commands,
+and set `--hints 120000 --cache-size 3072 --timeout 220` for kernel replay.
 
 Use Kissat 4.0.4 at `8af8e56f174b778aef3aa45af9f739b2a5f492c2` and
 DRAT-trim and `lrat-check` at `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`.
-The independent C17 result proves unsatisfiability computationally. Its
-kernel replay and geometry exclusion are separate checkpoints.
+The independent C17 results prove unsatisfiability computationally.
+The Linux kernel run passed nine default-phase bands through raw ID 22216.
+It was stopped once the smaller negative-phase replay was underway. The
+negative-phase first band passed through raw ID 15130. Both audits list
+only `propext`, `Classical.choice`, and `Quot.sound`. The full kernel
+refutation and geometry exclusion are separate checkpoints.

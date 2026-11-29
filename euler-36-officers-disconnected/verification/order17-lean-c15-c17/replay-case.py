@@ -20,7 +20,10 @@ PINS = {
          "75ab2b0215d9fa03897d6afe2f14009663542b4887e7201d46c8faa9d1d06cc5", 40172),
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-C17_LENGTH_STABLE = ("136d34912a91393d297485fe9bc15db9bf33ca35b08d4287881901bb8b14b3c2", 41055)
+C17_PROFILES = {
+    "length-stable": ("136d34912a91393d297485fe9bc15db9bf33ca35b08d4287881901bb8b14b3c2", 41055),
+    "length-stable-negative": ("f90890b83cf489bbfcc3d681cf072327bea22388441097ee40039503a189e531", 31451),
+}
 
 
 def sha_file(path):
@@ -138,7 +141,7 @@ def main():
     parser.add_argument("trace", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--lean", type=Path, required=True)
-    parser.add_argument("--profile", choices=("original", "length-stable"), default="original")
+    parser.add_argument("--profile", choices=("original", *C17_PROFILES), default="original")
     parser.add_argument("--hints", type=int, default=45000)
     parser.add_argument("--cache-size", type=int, default=1024)
     parser.add_argument("--timeout", type=int, default=180)
@@ -157,8 +160,8 @@ def main():
     core_pin, trace_pin, count = PINS[args.case]
     if args.profile != "original":
         if args.case != 17:
-            parser.error("length-stable is a pinned alternate certificate for C17")
-        trace_pin, count = C17_LENGTH_STABLE
+            parser.error("alternate certificate profiles are available only for C17")
+        trace_pin, count = C17_PROFILES[args.profile]
     hashes = sha_file(args.core), sha_file(args.trace)
     if hashes != (core_pin, trace_pin):
         raise SystemExit("unexpected numbered core or pure RUP trace hash")
