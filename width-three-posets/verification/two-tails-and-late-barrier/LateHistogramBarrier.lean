@@ -78,8 +78,57 @@ instance (condition : Bool → Nat → Bool) (outgoing : Bool) (x u v : Label) :
 are x₂<a and y₂<a, with 36 trials, counts 14 and 9, and joint count 3. -/
 theorem fails_conditional_xyz : ¬ xyz (before 0 2) false 2 3 6 := by decide
 
+private def marginalTest (x u v : Label) : Bool :=
+  decide (xyz (fun _ _ => true) false x u v) &&
+    decide (xyz (fun _ _ => true) true x u v)
+
+private def checkCenter (x : Label) : Bool :=
+  everyLabel (fun u => everyLabel (marginalTest x u))
+
+-- Separate kernel computations keep each center's reduction small.
+private theorem center0 : checkCenter 0 = true := by decide
+private theorem center1 : checkCenter 1 = true := by decide
+private theorem center2 : checkCenter 2 = true := by decide
+private theorem center3 : checkCenter 3 = true := by decide
+private theorem center4 : checkCenter 4 = true := by decide
+private theorem center5 : checkCenter 5 = true := by decide
+private theorem center6 : checkCenter 6 = true := by decide
+private theorem center7 : checkCenter 7 = true := by decide
+private theorem center8 : checkCenter 8 = true := by decide
+
+private theorem checkedCenter (x : Label) : checkCenter x = true :=
+  match x with
+  | ⟨0, _⟩ => center0
+  | ⟨1, _⟩ => center1
+  | ⟨2, _⟩ => center2
+  | ⟨3, _⟩ => center3
+  | ⟨4, _⟩ => center4
+  | ⟨5, _⟩ => center5
+  | ⟨6, _⟩ => center6
+  | ⟨7, _⟩ => center7
+  | ⟨8, _⟩ => center8
+  | ⟨n + 9, hn⟩ => False.elim (Nat.not_lt_of_ge (Nat.le_add_left 9 n) hn)
+
+/-- Every same-sided, unconditioned XYZ inequality holds in the histogram,
+including repeated labels. -/
+theorem marginal_xyz (outgoing : Bool) (x u v : Label) :
+    xyz (fun _ _ => true) outgoing x u v := by
+  have checked := everyLabel_of_true (everyLabel_of_true (checkedCenter x) u) v
+  have both := Bool.and_eq_true_iff.mp checked
+  cases outgoing
+  · exact of_decide_eq_true both.1
+  · exact of_decide_eq_true both.2
+
+/-- Marginal XYZ is strictly weaker than XYZ after this single comparison,
+even with antitone cuts and the exact majority counts above. -/
+theorem marginal_does_not_force_conditioned_xyz :
+    (∀ (outgoing : Bool) (x u v : Label), xyz (fun _ _ => true) outgoing x u v) ∧
+      ¬ xyz (before 0 2) false 2 3 6 :=
+  ⟨marginal_xyz, fails_conditional_xyz⟩
+
 #print axioms exact_mass_and_cut
 #print axioms no_balanced_pair
 #print axioms fails_conditional_xyz
+#print axioms marginal_does_not_force_conditioned_xyz
 
 end WidthThree.LateHistogramBarrier

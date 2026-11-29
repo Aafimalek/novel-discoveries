@@ -1,0 +1,6 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Command: lean -j1 -M650 -DwarningAsError=true -o TEMP/LateHistogramBarrier.olean LateHistogramBarrier.lean
+'WidthThree.LateHistogramBarrier.exact_mass_and_cut' depends on axioms: [propext]
+'WidthThree.LateHistogramBarrier.no_balanced_pair' depends on axioms: [propext, Quot.sound]
+'WidthThree.LateHistogramBarrier.fails_conditional_xyz' depends on axioms: [propext]
+'WidthThree.LateHistogramBarrier.marginal_does_not_force_conditioned_xyz' depends on axioms: [propext, Quot.sound]

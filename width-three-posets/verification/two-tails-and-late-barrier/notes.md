@@ -130,9 +130,10 @@ conditioning a uniform linear extension on b<a, when that event is nonempty,
 gives the uniform linear extension law of the poset with b<a added and closed
 transitively. In the conditioned law, Shepp’s XYZ inequality on x2<a and
 y2<a would require 14·9≤36·3,
-which fails. Nevertheless all unconditional XYZ correlations hold
-(by separate exact arithmetic enumeration), so marginal XYZ is not
-enough to exclude this particular pattern.
+which fails. Lean verifies that the same histogram satisfies every
+unconditional, same-sided XYZ inequality in
+`marginal_does_not_force_conditioned_xyz`. This pattern therefore survives
+imposing only the marginal constraints.
 
 ## References and dependencies
 
