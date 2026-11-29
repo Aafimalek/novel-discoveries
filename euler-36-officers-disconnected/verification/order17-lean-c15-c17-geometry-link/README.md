@@ -35,9 +35,10 @@ while IFS= read -r file; do
 done < build-order.txt
 ```
 
-Use case 16 or 17 and its corresponding input files for the remaining
-replays. Each `CnnGeometryCore` module is independent of the refutation and
-compiles before the final `CnnLinked` module. The final unit imports
+Use case 16 or 17 and its corresponding input files for the other replays.
+The checked C16 configuration uses `--fast-support`. Each `CnnGeometryCore`
+module is independent of the refutation and compiles before the final
+`CnnLinked` module. The final unit imports
 `CnnKernelTerminal` and checks exact formula equality, the no-model
 theorem, and the diagram exclusion. Use Lean 4.36.0 and the pinned Mathlib
 build in the C14 continuation. Each final theorem has a separate axiom print.
@@ -83,8 +84,19 @@ pinned Mathlib on `LEAN_PATH`. The fresh Linux import checked all three
 statements and repeated the axiom reports. See `c15-linux-import-audit.log`,
 `c15-geometry-build.log`, and `c15-geometry-receipts.jsonl`.
 
+C16 independently passed all 37 build units. Both geometry staging modes
+emitted the same signed witness plan, SHA-256
+`a053d23222145ae57e36f799bb62e589e34fe9d3dbab27060b399a88a77d1a75`.
+`LatinGap.PairEncoding.C16Linked.exactRawCore` is axiom-free.
+`C16Linked.noNumberedArchiveModel` and
+`C16Linked.allUsed_geometry_except_c16` exclude `[111,1012,2203,3320]`
+under the same respective scopes as C15, using the three standard axioms
+above. The fresh `AuditC16Geometry.lean` Linux import repeated the exact
+statements and axiom checks. The combined C14–C16 import attempt exceeded
+the 2,450 MB process budget. The individual C15 and C16 audits passed.
+
 The five new support lemmas and conditional final-four composition also
 passed strict builds. Their reports are in `support-geometry-audit.log` and
 `archive-closure-audit.log`. The latter checks the exact thirteen-case
-complement without any axioms. The C16 and C17 terminal links have
-separate build checkpoints.
+complement without any axioms. The C17 terminal link has a separate
+build checkpoint.

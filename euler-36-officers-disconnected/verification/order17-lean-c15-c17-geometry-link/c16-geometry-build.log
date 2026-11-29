@@ -1,0 +1,51 @@
+python3 stage-geometry.py 16 INPUTS/c16.cnf INPUTS/c16.core.cnf C16_GEOMETRY --fast-support
+Lean 4.36.0, pinned Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+lean -j1 -M2450 -DwarningAsError=true -R C16_GEOMETRY -o MODULE.olean MODULE.lean
+C16 signed witness plan SHA-256 a053d23222145ae57e36f799bb62e589e34fe9d3dbab27060b399a88a77d1a75
+C16: 9898 of 9898 ordered signed rows; {'saturation': 201, 'support': 9079, 'anchors': 2, 'degreeRow': 358, 'degreeOrder': 2, 'excessHi': 183, 'pins': 26, 'lex': 47}
+exact recipe arithmetic: all 9898 core leaf rows match independently
+Counter({'support': 9079, 'degreeRow': 358, 'saturation': 201, 'excessHi': 183, 'lex': 47, 'pins': 26, 'anchors': 2, 'degreeOrder': 2})
+C16: 37 build units through the final link
+SatGeometryTransport.lean: reused previously checked object
+SupportGeometryFast.lean: reused previously checked object
+C16GeometryCodes.lean: exit 0 in 90.87s
+C16GeometryBand00.lean: exit 0 in 76.60s
+C16GeometryBand01.lean: exit 0 in 63.75s
+C16GeometryBand02.lean: exit 0 in 47.12s
+C16GeometryBand03.lean: exit 0 in 40.56s
+C16GeometryBand04.lean: exit 0 in 56.15s
+C16GeometryBand05.lean: exit 0 in 51.22s
+C16GeometryBand06.lean: exit 0 in 51.94s
+C16GeometryBand07.lean: exit 0 in 58.45s
+C16GeometryBand08.lean: exit 0 in 40.00s
+C16GeometryBand09.lean: exit 0 in 45.16s
+C16GeometryBand10.lean: exit 0 in 60.14s
+C16GeometryBand11.lean: exit 0 in 54.54s
+C16GeometryBand12.lean: exit 0 in 62.40s
+C16GeometryBand13.lean: exit 0 in 73.95s
+C16GeometryBand14.lean: exit 0 in 78.66s
+C16GeometryBand15.lean: exit 0 in 86.01s
+C16GeometryBand16.lean: exit 0 in 91.48s
+C16GeometryBand17.lean: exit 0 in 89.07s
+C16GeometryBand18.lean: exit 0 in 81.30s
+C16GeometryBand19.lean: exit 0 in 71.77s
+C16GeometryBand20.lean: exit 0 in 70.35s
+C16GeometryBand21.lean: exit 0 in 71.39s
+C16GeometryBand22.lean: exit 0 in 64.58s
+C16GeometryBand23.lean: exit 0 in 61.76s
+C16GeometryBand24.lean: exit 0 in 75.86s
+C16GeometryBand25.lean: exit 0 in 54.21s
+C16GeometryBand26.lean: exit 0 in 50.32s
+C16GeometryBand27.lean: exit 0 in 58.32s
+C16GeometryBand28.lean: exit 0 in 43.85s
+C16GeometryBand29.lean: exit 0 in 52.70s
+C16GeometryBand30.lean: exit 0 in 59.53s
+C16GeometryBand31.lean: exit 0 in 56.34s
+C16GeometryCore.lean: exit 0 in 22.54s
+C16Linked.lean: exit 0 in 53.22s
+'LatinGap.PairEncoding.C16Linked.exactRawCore' does not depend on any axioms
+'LatinGap.PairEncoding.C16Linked.noNumberedArchiveModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C16Linked.allUsed_geometry_except_c16' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'LatinGap.PairEncoding.C16Linked.geometryModel_satisfiesCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C16Linked.archiveNoModel_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
