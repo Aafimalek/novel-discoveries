@@ -55,3 +55,6 @@ cmp ../exactly-eighteen-large-omissions/replay.log /tmp/frankl-archive-18.log
 The C++ control at eighteen omissions matches each archived filter count.
 The unmodified archived eighteen-omission replay also passed. This packet
 contains no Lean theorem.
+
+The [follow-up packet](../remaining-large-omissions/README.md) covers
+twenty through thirty-five with the same C++ checker.

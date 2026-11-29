@@ -1,0 +1,16 @@
+{"omissions":20,"types":[1,3,51,668,4697,13571,14015,4073,225,4,1],"total":{"closed":8726941,"noLow":4595500,"repair":2362588,"weighted":1766781,"pair":2072,"residual":0},"orbits":{"pair":1525,"residual":0}}
+{"omissions":21,"types":[0,1,10,165,1684,8138,15227,9401,1401,36,1],"total":{"closed":6876503,"noLow":3715032,"repair":1811213,"weighted":1349037,"pair":1221,"residual":0},"orbits":{"pair":946,"residual":0}}
+{"omissions":22,"types":[0,0,2,30,419,3207,10657,12849,4601,332,4,0],"total":{"closed":5072091,"noLow":2808543,"repair":1300069,"weighted":962742,"pair":737,"residual":0},"orbits":{"pair":563,"residual":0}}
+{"omissions":23,"types":[0,0,0,5,69,828,4681,10674,8158,1637,53,0],"total":{"closed":3479621,"noLow":1992769,"repair":847815,"weighted":638597,"pair":440,"residual":0},"orbits":{"pair":325,"residual":0}}
+{"omissions":24,"types":[0,0,0,0,9,132,1280,5295,8208,3894,415,5,0],"total":{"closed":2207208,"noLow":1296857,"repair":516500,"weighted":393628,"pair":223,"residual":0},"orbits":{"pair":156,"residual":0}}
+{"omissions":25,"types":[0,0,0,0,0,15,205,1560,4659,4854,1380,75,0],"total":{"closed":1285798,"noLow":782003,"repair":279675,"weighted":224012,"pair":108,"residual":0},"orbits":{"pair":71,"residual":0}}
+{"omissions":26,"types":[0,0,0,0,0,0,21,254,1499,3196,2185,359,10,0],"total":{"closed":683851,"noLow":424239,"repair":141580,"weighted":117972,"pair":60,"residual":0},"orbits":{"pair":33,"residual":0}}
+{"omissions":27,"types":[0,0,0,0,0,0,0,24,254,1140,1695,744,69,1],"total":{"closed":329710,"noLow":211376,"repair":62195,"weighted":56114,"pair":25,"residual":0},"orbits":{"pair":14,"residual":0}}
+{"omissions":28,"types":[0,0,0,0,0,0,0,0,24,205,683,688,193,10,0],"total":{"closed":143936,"noLow":94004,"repair":25773,"weighted":24141,"pair":18,"residual":0},"orbits":{"pair":8,"residual":0}}
+{"omissions":29,"types":[0,0,0,0,0,0,0,0,0,21,132,321,214,37,1],"total":{"closed":56729,"noLow":38418,"repair":9244,"weighted":9061,"pair":6,"residual":0},"orbits":{"pair":2,"residual":0}}
+{"omissions":30,"types":[0,0,0,0,0,0,0,0,0,0,15,69,119,48,6,0],"total":{"closed":20771,"noLow":14275,"repair":3150,"weighted":3340,"pair":6,"residual":0},"orbits":{"pair":1,"residual":0}}
+{"omissions":31,"types":[0,0,0,0,0,0,0,0,0,0,0,9,30,34,8,1],"total":{"closed":6878,"noLow":5121,"repair":894,"weighted":863,"pair":0,"residual":0},"orbits":{"pair":0,"residual":0}}
+{"omissions":32,"types":[0,0,0,0,0,0,0,0,0,0,0,0,5,10,8,1],"total":{"closed":2149,"noLow":1706,"repair":232,"weighted":211,"pair":0,"residual":0},"orbits":{"pair":0,"residual":0}}
+{"omissions":33,"types":[0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,2],"total":{"closed":635,"noLow":561,"repair":32,"weighted":42,"pair":0,"residual":0},"orbits":{"pair":0,"residual":0}}
+{"omissions":34,"types":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1],"total":{"closed":236,"noLow":219,"repair":0,"weighted":17,"pair":0,"residual":0},"orbits":{"pair":0,"residual":0}}
+{"omissions":35,"types":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],"total":{"closed":134,"noLow":134,"repair":0,"weighted":0,"pair":0,"residual":0},"orbits":{"pair":0,"residual":0}}
