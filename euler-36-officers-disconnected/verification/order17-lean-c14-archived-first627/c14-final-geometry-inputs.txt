@@ -1,0 +1,9 @@
+Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Each module used -j1 -M2450 -DwarningAsError=true -R ROOT -o MODULE.olean MODULE.lean with 180 seconds per unit.
+See c14-geometry-build-units.txt for exact prerequisite source and object digests.
+9ecc85734730067ee2d76c0467760cc4ddceddbde31847384ea8bc8442121059  C14Linked.lean
+ab8a472886a25a3ea859e6358cf016fb0968eb292111b7d921567932e3f6096a  C14Linked.olean
+c77a18130c3f3ba8b7134b84b2653385475efac6a8f6237fd7bba9db61f272f1  C14ImportAudit.lean
+dfcb9fc8ddd76fff111432bd8e9902dfaba92a0e598efca7b12613b5a8ac14c6  C14ImportAudit.olean
+6a5d85335c153a51e6402f496c5095c1321d8bdecca865083e6989d0c1c994aa  C14RawBand35.lean
+8f07b4d4d6218be3e0552dd83051b1a37ca395672109f7223bd26c761aacbd68  C14RawBand35.olean

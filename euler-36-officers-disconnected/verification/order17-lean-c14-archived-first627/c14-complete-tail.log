@@ -1,0 +1,64 @@
+35 tail bands staged
+RupContinueDriver (verified checkpoint)
+C14RawBand01 (verified checkpoint)
+C14RawBand02 (verified checkpoint)
+C14RawBand03 (verified checkpoint)
+C14RawBand04 (verified checkpoint)
+C14RawBand05 (verified checkpoint)
+C14RawBand06 (verified checkpoint)
+C14RawBand07 (verified checkpoint)
+C14RawBand08 (verified checkpoint)
+C14RawBand09
+'Euler.Batch.C14Archive.through13157' depends on axioms: [propext]
+C14RawBand10
+'Euler.Batch.C14Archive.through13288' depends on axioms: [propext]
+C14RawBand11
+'Euler.Batch.C14Archive.through13427' depends on axioms: [propext]
+C14RawBand12
+'Euler.Batch.C14Archive.through13573' depends on axioms: [propext]
+C14RawBand13
+'Euler.Batch.C14Archive.through13736' depends on axioms: [propext]
+C14RawBand14
+'Euler.Batch.C14Archive.through13896' depends on axioms: [propext]
+C14RawBand15
+'Euler.Batch.C14Archive.through14051' depends on axioms: [propext]
+C14RawBand16
+'Euler.Batch.C14Archive.through14201' depends on axioms: [propext]
+C14RawBand17
+'Euler.Batch.C14Archive.through14349' depends on axioms: [propext]
+C14RawBand18
+'Euler.Batch.C14Archive.through14485' depends on axioms: [propext]
+C14RawBand19
+'Euler.Batch.C14Archive.through14637' depends on axioms: [propext]
+C14RawBand20
+'Euler.Batch.C14Archive.through14802' depends on axioms: [propext]
+C14RawBand21
+'Euler.Batch.C14Archive.through14987' depends on axioms: [propext]
+C14RawBand22
+'Euler.Batch.C14Archive.through15178' depends on axioms: [propext]
+C14RawBand23
+'Euler.Batch.C14Archive.through15319' depends on axioms: [propext]
+C14RawBand24
+'Euler.Batch.C14Archive.through15473' depends on axioms: [propext]
+C14RawBand25
+'Euler.Batch.C14Archive.through15645' depends on axioms: [propext]
+C14RawBand26
+'Euler.Batch.C14Archive.through15817' depends on axioms: [propext]
+C14RawBand27
+'Euler.Batch.C14Archive.through16090' depends on axioms: [propext]
+C14RawBand28
+'Euler.Batch.C14Archive.through16243' depends on axioms: [propext]
+C14RawBand29
+'Euler.Batch.C14Archive.through16388' depends on axioms: [propext]
+C14RawBand30
+'Euler.Batch.C14Archive.through16578' depends on axioms: [propext]
+C14RawBand31
+'Euler.Batch.C14Archive.through16730' depends on axioms: [propext]
+C14RawBand32
+'Euler.Batch.C14Archive.through17123' depends on axioms: [propext]
+C14RawBand33
+'Euler.Batch.C14Archive.through17283' depends on axioms: [propext]
+C14RawBand34
+'Euler.Batch.C14Archive.through17432' depends on axioms: [propext]
+C14RawBand35
+'Euler.Batch.C14Archive.coreUnsat' depends on axioms: [propext]

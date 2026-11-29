@@ -93,7 +93,10 @@ the prefix and the prefix's generated `base/olean` to `LEAN_PATH` and run
 Lean with `-j1 -M2450 -DwarningAsError=true` and an absolute source path.
 The one-process full build, the 3,500-addition initial slice, and the
 672-addition tail band timed out. The 128-addition bands were adopted
-after those failures. The terminal empty clause remains pending in Lean.
+after those failures. All 35 tail bands subsequently compiled, completing
+the exact 5,085-addition certificate. The named theorem
+`Euler.Batch.C14Archive.coreUnsat` uses only `propext`. The terminal empty
+clause is raw ID 17658.
 
 The archived renderer can also be run directly on the recovered inputs.
 
@@ -175,10 +178,12 @@ The geometry staging command recreated 8,825 exact ordered row witnesses
 in the 60,248-clause C14 numbered formula and independently reevaluated
 the signed row arithmetic. It generates C14 sources for the already
 checked C13 split construction. The generated terminal theorem
-`LatinGap.PairEncoding.C14Linked.allUsed_geometry_except_c14` needs the
-geometric hypotheses of the all-used family and a kernel refutation of
-the exact sorted core. Its compilation and axiom audit remain pending,
-as do the new Lean refutations for C15, C16 and C17.
+`LatinGap.PairEncoding.C14Linked.allUsed_geometry_except_c14` proves
+that a linear, saturated, size-17 design of minimum degree two with
+every degree-two pair used must be represented by an all-used diagram
+other than `[111,1012,2201,3320]`. Its clean build and fresh import
+audit both passed with `propext`, `Classical.choice`, and `Quot.sound`.
+The full Lean refutations for C15, C16 and C17 remain open.
 
 The grouped geometry source layout updates four deprecated
 conditional-rewrite names and removes the same unused simp argument
@@ -188,8 +193,10 @@ checks membership of every core row in the numbered geometry formula.
 It audits to `propext`, `Classical.choice`, and `Quot.sound`.
 `Euler.C14RawFactored.rows_match_checked_core` independently proves the
 complete SAT formula equality with just `propext`. Its balanced input
-identity `expected_matches_checked_core` has no axioms. The final
-geometry exclusion needs the terminal certificate module.
+identity `expected_matches_checked_core` has no axioms. The final link
+uses the exact terminal certificate in `C14RawBand35` and confirms that
+the full numbered C14 formula has no model. The geometry exclusion is
+for this one diagram within the all-used family.
 
 With the completed prefix and tail directories and pinned Mathlib on
 `LEAN_PATH`, use the generated `build-order.txt`:
