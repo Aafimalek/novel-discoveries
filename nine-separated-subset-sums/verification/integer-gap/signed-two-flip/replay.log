@@ -1,0 +1,6 @@
+Python 3.13.17
+controls: all 32 powers-of-two slots supported; synthetic perfect first matching has a slot without a signed square
+{"delta_boxes": [[87, 96], [115, 125]], "feasibility_checks": 33, "profile": "single", "top_magnitude_boxes": [[342, 346], [313, 318]], "unsupported": [["anchor 62", 0], ["cell 97", 0], ["cell 108", 0]]}
+{"delta_boxes": [[95, 100], [99, 104]], "feasibility_checks": 28, "profile": "matching", "top_magnitude_boxes": [[338, 338], [334, 334]], "unsupported": [["cell 98", 0], ["cell 100", 0], ["cell 102", 0], ["cell 148", 0], ["cell 150", 0], ["cell 152", 0]]}
+{"delta_boxes": [[59, 64], [115, 125]], "feasibility_checks": 19, "profile": "round 1", "top_magnitude_boxes": [[374, 374], [313, 318]], "unsupported": [["anchor 40", 0], ["anchor 41", 0], ["anchor 43", 0], ["anchor 44", 0], ["cell 2", 0], ["cell 7", 0], ["cell 86", 0], ["cell 89", 0], ["cell 91", 0], ["cell 111", 0], ["cell 118", 0], ["cell 143", 0], ["cell 149", 0], ["cell 151", 0], ["cell 153", 0]]}
+{"delta_boxes": [[67, 72], [79, 84]], "feasibility_checks": 31, "profile": "round 2", "top_magnitude_boxes": [[366, 366], [354, 354]], "unsupported": [["anchor 41", 0], ["anchor 62", 0], ["cell 91", 0], ["cell 129", 0], ["cell 155", 0]]}
