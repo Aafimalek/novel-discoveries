@@ -1,0 +1,14 @@
+/mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler/euler-36-officers-disconnected/verification/order17-lean-c14-archived-first24/c14-first24-exact-archive-checked-source.tar.gz: OK
+/mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/exact-recovery-final/1.cnf: OK
+s VERIFIED
+/mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/exact-recovery-final/1.lrat: OK
+c parsed a formula with 10646 variables and 8825 clauses
+c VERIFIED
+c allocated 1024 59568 106460
+c Added clauses = 13910.  Deleted clauses = 13765.  Max live clauses = 8825
+c verification time = 0.50 secs
+Preserved 0 old segments and generated 66 late segments plus 1 exact terminal conflict, raw ID 11673
+1250abf3c7bab4709e3c5d22c4c57b0beb833052bf308092690668e7346ceb50  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/exact-recovery-final/1.cnf
+72c6ad567a86d674cf1bf6a463f7ba69d993609c5e2a4f3e2bd588c7e8a63f50  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/exact-recovery-final/proof.drat
+bc70268e380895a051d8a6c2b354a3af0dd39318d2e4595b321563d85257b101  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/exact-recovery-final/1.lrat
+5fd64d7e500e816da30fb273dc95b5045408c2603270f42dcfd055416de15a06  /mnt/c/Users/aafim/Documents/Codex/2026-11-29/continue-the-seven-math-research-projects/work/euler-support/exact-recovery-final/row11673/row11673.json
