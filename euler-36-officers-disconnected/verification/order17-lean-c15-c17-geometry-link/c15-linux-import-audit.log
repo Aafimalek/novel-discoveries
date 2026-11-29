@@ -1,0 +1,4 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'LatinGap.PairEncoding.C15Linked.exactRawCore' does not depend on any axioms
+'LatinGap.PairEncoding.C15Linked.noNumberedArchiveModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C15Linked.allUsed_geometry_except_c15' depends on axioms: [propext, Classical.choice, Quot.sound]

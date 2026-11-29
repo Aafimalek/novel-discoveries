@@ -67,7 +67,24 @@ LEAN_PATH="$C14_LINK_PATH:$LEAN_PATH" "$LEAN_BIN" \
 ## Checked progress
 
 The pinned staging and independent arithmetic replay covered every listed
-row for all three cases. The five new support lemmas and the conditional
-composition passed strict builds. Their axiom reports are recorded in
-`support-geometry-audit.log` and `archive-closure-audit.log`. The latter
-also checks the exact thirteen-case complement without any axioms.
+row for all three cases. The 36-unit C15 build passed through the terminal
+link. `LatinGap.PairEncoding.C15Linked.exactRawCore` checks equality with
+the exact ordered solver core without any axioms. `C15Linked.noNumberedArchiveModel`
+rules out a Boolean valuation satisfying all numbered clauses of
+`[111,1012,2203,3310]`. `C15Linked.allUsed_geometry_except_c15` concludes
+that a linear, saturated design of size 17 with minimum frequency two and
+all pairs of degree-two labels used in distinct coordinates has a numbered
+model on one of the other published all-used diagrams. The two exclusion
+theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+
+For a second audit, run `AuditC15Geometry.lean` with the new geometry
+directory, the C15 kernel directory, the C14 geometry dependencies, and
+pinned Mathlib on `LEAN_PATH`. The fresh Linux import checked all three
+statements and repeated the axiom reports. See `c15-linux-import-audit.log`,
+`c15-geometry-build.log`, and `c15-geometry-receipts.jsonl`.
+
+The five new support lemmas and conditional final-four composition also
+passed strict builds. Their reports are in `support-geometry-audit.log` and
+`archive-closure-audit.log`. The latter checks the exact thirteen-case
+complement without any axioms. The C16 and C17 terminal links have
+separate build checkpoints.
