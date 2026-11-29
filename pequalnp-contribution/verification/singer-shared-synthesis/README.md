@@ -1,8 +1,15 @@
-# Shared Singer circuit synthesis and a 24-gate lower checkpoint
+# Shared Singer circuit synthesis and a 31-gate lower checkpoint
 
 This uses the normalized flag (point 0, line 0) and the exact gate basis of NormalizeGap17744.lean and upstream revision 44678d135906cbc2060a55ec227b229b6dadd38f. Both outputs accept every one of the 45 retained incidences. Their hit families on all 234 reduced quadrangle profiles are disjoint. In each of the 318 witness cases, each output must accept its assigned quadrangle and reject the other.
 
 ## Written gate bound
+
+The [fanout deletion argument](peeling-proof.md) raises the scoped
+bound to 31 gates. Independent exact breadth-first and depth-limited
+replays both find minimum depth nine for the induced pair-graph
+restriction game. Its transfer uses a written graph-minor and
+circuit argument, with four supporting Lean lemmas in
+`TwinLeafCut.lean`. The scope is all 318 pinned witness orbits.
 
 The [one-fanout argument](one-fanout-proof.md) proves that every shared list
 in this normalized setting needs at least 24 gates. Its exact replay

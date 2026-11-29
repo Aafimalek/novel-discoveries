@@ -1,0 +1,44 @@
+Clean replay receipt
+====================
+Baseline Git: 57cf1073edd61ac9a6ad4585b3db495dbe16c089
+Circuit basis and input geometry: pinned as given in README.md.
+GNU g++ 15.2.0 (Ubuntu 15.2.0-16ubuntu1), single compiler or replay at a time.
+Python 3.13. Independent verifier regenerated the 45 decimal incidence
+masks with replay.problem(0)[0], from the pinned orbit manifest.
+Incidence file SHA-256, PowerShell ASCII CRLF:
+3f3d8908a2ab29be6776c420cbad3c15a84ea4156acce1e5443a1e872de37c71
+
+python -B check_read_twice.py
+24 active vertices; 45 incidence edges; 231 other pairs covered by rejected quadrangles
+no four-cycles; all 24 vertex deletions remain connected and incomplete bipartite
+
+g++ -std=c++20 -O3 -Wall -Wextra -Werror peel.cpp -o /tmp/singer-peel
+timeout 120s /tmp/singer-peel 12
+depth new_states minimum_surviving_vertices stars
+0 1 24 0
+1 24 23 0
+2 276 22 0
+3 2024 20 0
+4 10620 19 0
+5 42366 17 0
+6 133132 16 0
+7 336420 14 0
+8 689883 12 0
+9 1142936 4 20
+
+g++ -std=c++20 -O3 -Wall -Wextra -Werror verify_peel.cpp -o /tmp/singer-verify
+timeout 120s /tmp/singer-verify 8 </tmp/singer-edges.txt
+budget 8, star reachable 0
+timeout 120s /tmp/singer-verify 9 </tmp/singer-edges.txt
+budget 9, star reachable 1
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), clean overlay:
+lean -j1 -M500 -DwarningAsError=true -o OneFanout.olean OneFanout.lean
+lean -j1 -M500 -DwarningAsError=true -o TwinLeafCut.olean TwinLeafCut.lean
+'SingerCircuit.interface_rectangle' depends on axioms: [propext]
+'SingerCircuit.rectangle_one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerCircuit.one_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerCircuit.interface_left_rejected' does not depend on any axioms
+'SingerCircuit.left_vertices_are_twin_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerCircuit.cone_removal_surplus' depends on axioms: [propext, Quot.sound]
+'SingerCircuit.some_star_within_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
