@@ -1,0 +1,26 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+c6d3af73b2296bf8916ba69911c7cd9d7c696482cfbbcb34f48d7b788bc5eca0  sep_bb_fast.py
+640fdbe5bcfd6ab9caf818b9bd11faf06c110e8f49fe51e33b69ffa871b33e6a  close_projection.py
+90ae2b31429bac1af337262e8d7191138731d9eff5bc4f97cf91f3af63295334  check_close_projection.py
+3fc8fe625b0a523c5026122f63e429902a4a0b7d26ee7f453e8e6b643be3d366  check_sep_bb.py
+Command: python3 -u -B check_close_projection.py WORK/duty-models.json --scratch WORK
+Exact affine substitution checked on 2624 rows of the pinned close models.
+Applied both signs of each equality to 1819 row corrections.
+Independent nine-coordinate replay accepted 1771 lifted leaves.
+Lifted control SHA-256 aecdcf55cdf3d44827e22774fcc72341fc63069e2e737bce070f33837b8370be.
+Independent checker rejected the lifted tree with an equality row removed.
+Command: python3 -B sep_bb_fast.py WORK/duty-models.json C003 WORK/C003-projected-smoke.json.gz --project-close --close-fold --limit 64
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "limit", "nodes": 65, "leaves": 31, "lps": 64, "max_depth": 11, "strong": 1, "rule": "fold", "candidate_forms": 2551, "lp_dimension": 7, "fallbacks": 0, "max_support": 8, "seconds": 0.5}
+Command: python3 -B sep_bb_fast.py WORK/duty-models.json C003 WORK/C003-projected-gap-0.json.gz --project-close --close-fold --slice 0 0 --limit 1
+{"duty": "C003", "slice": [0, 0], "word": "-----++++", "status": "closed", "nodes": 1, "leaves": 1, "lps": 1, "max_depth": 0, "strong": 1, "rule": "fold", "candidate_forms": 2551, "lp_dimension": 7, "fallbacks": 0, "max_support": 1, "seconds": 0.0, "sha256": "f24a936ce2a2c23b2662bd7febac82ddc8828da9c284b385588c982e15729c31", "bytes": 150}
+{"verified": true, "duty": "C003", "slice": [0, 0], "word": "-----++++", "sep_nodes": 0, "leaves": 1, "max_depth": 0, "tree_sha256": "f24a936ce2a2c23b2662bd7febac82ddc8828da9c284b385588c982e15729c31"}
+Command: python3 -B sep_bb_fast.py WORK/duty-models.json C003 WORK/C003-projected-gap-2.json.gz --project-close --close-fold --slice 2 2 --limit 1
+{"duty": "C003", "slice": [2, 2], "word": "-----++++", "status": "closed", "nodes": 1, "leaves": 1, "lps": 1, "max_depth": 0, "strong": 1, "rule": "fold", "candidate_forms": 2551, "lp_dimension": 7, "fallbacks": 0, "max_support": 1, "seconds": 0.0, "sha256": "e753764595c7202b98a6c54214f621e2d246ae9c1cdef4d7a04f17f8f7a975f8", "bytes": 151}
+{"verified": true, "duty": "C003", "slice": [2, 2], "word": "-----++++", "sep_nodes": 0, "leaves": 1, "max_depth": 0, "tree_sha256": "e753764595c7202b98a6c54214f621e2d246ae9c1cdef4d7a04f17f8f7a975f8"}
+Command: python3 -B sep_bb_fast.py WORK/duty-models.json W000-high6 WORK/wide-projection-control.json.gz --project-close --limit 1
+usage: sep_bb_fast.py [-h] [--limit LIMIT] [--strong STRONG] [--close-fold]
+                      [--project-close] [--slice SLICE SLICE]
+                      models duty out
+sep_bb_fast.py: error: --close-fold and --project-close require a close duty with both terminal equalities

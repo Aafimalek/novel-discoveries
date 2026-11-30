@@ -6,7 +6,9 @@ kept in one warm-started HiGHS instance (highspy): DFS adds a separation row on
 the way down and deletes it on the way up.  Optional strong branching: among
 the K smallest violated |c.x|, pick the c whose weaker child has the largest
 elastic infeasibility.  Exact Farkas multipliers on the LP dual support are
-computed in Fractions (../anchor-separation/exactlp.py) as before.
+computed in Fractions (../anchor-separation/exactlp.py) as before. With
+--project-close the LP and support solve use seven coordinates, and the
+certificate is lifted back to the original rows.
 Usage: sep_bb_fast.py duty-models.json DUTY OUT.json.gz [--limit N] [--strong K]
 """
 import argparse, ctypes, gzip, json, itertools, sys, time
@@ -16,6 +18,7 @@ import numpy as np
 from fractions import Fraction as F
 import highspy
 from close_fold import forms as close_forms, inequality as fold_inequality, supported as supports_fold
+from close_projection import CloseProjection, expand, project_row
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'anchor-separation'))
 import exactlp  # noqa: E402
 
@@ -34,25 +37,23 @@ def low_priority():
 def solve_support(rows, J):
     """Exact y >= 0 on support J with sum y_i a_i = 0, sum y_i b_i = -1, if the
     integer system determines it uniquely (fraction-free Bareiss elimination)."""
-    if not J or len(J) > 10:
+    n = len(rows[0][0])
+    if not J or len(J) > n + 1:
         return None
     m = len(J)
-    M = [[int(rows[j][0][r]) for j in J] + [0] for r in range(9)] + [[int(rows[j][1]) for j in J] + [-1]]
+    M = [[int(rows[j][0][r]) for j in J] + [0] for r in range(n)] + [[int(rows[j][1]) for j in J] + [-1]]
     prev = 1
     r = 0
-    piv = []
     for c in range(m):
-        k = next((i for i in range(r, 10) if M[i][c] != 0), None)
+        k = next((i for i in range(r, n + 1) if M[i][c] != 0), None)
         if k is None:
             return None
         M[r], M[k] = M[k], M[r]
-        for i in range(10):
-            if i != r:
-                M[i] = [(M[r][c] * M[i][t] - M[i][c] * M[r][t]) // prev if i > r else M[i][t] for t in range(m + 1)] if i > r else M[i]
+        for i in range(r + 1, n + 1):
+            M[i] = [(M[r][c] * M[i][t] - M[i][c] * M[r][t]) // prev for t in range(m + 1)]
         prev = M[r][c]
-        piv.append(c)
         r += 1
-    if any(M[i][m] != 0 for i in range(r, 10)):
+    if any(M[i][m] != 0 for i in range(r, n + 1)):
         return None
     # back substitution on the upper-triangular m x m block
     y = [F(0)] * m
@@ -62,7 +63,7 @@ def solve_support(rows, J):
     if any(v < 0 for v in y):
         return None
     out = {J[c]: y[c] for c in range(m) if y[c]}
-    return out if exactlp.check(rows, 9, out) else None
+    return out if exactlp.check(rows, n, out) else None
 
 
 def slice_rows(lo, hi):
@@ -73,41 +74,49 @@ def slice_rows(lo, hi):
 
 
 class LP:
-    def __init__(self, rows):
+    def __init__(self, rows, projected):
+        self.projected = projected
+        self.dimension = 7 if projected else 9
+        self.rows = []
         h = highspy.Highs()
         h.setOptionValue('output_flag', False)
         h.setOptionValue('threads', 1)
-        for _ in range(9):
+        for _ in range(self.dimension):
             h.addVar(-INF, INF)
         h.addVar(-1.0, INF)
-        h.changeColCost(9, 1.0)
+        h.changeColCost(self.dimension, 1.0)
         self.h = h
-        self.n = 0
         for a, b in rows:
             self.push(a, b)
 
     def push(self, a, b):
-        idx = np.array([j for j in range(9) if a[j]] + [9], dtype=np.int32)
-        val = np.array([float(a[j]) for j in range(9) if a[j]] + [-1.0])
+        if self.projected:
+            a, b = project_row((a, b))
+        idx = np.array([j for j in range(self.dimension) if a[j]] + [self.dimension], dtype=np.int32)
+        val = np.array([float(a[j]) for j in range(self.dimension) if a[j]] + [-1.0])
         self.h.addRow(-INF, float(b), len(idx), idx, val)
-        self.n += 1
+        self.rows.append((a, b))
 
     def pop(self):
-        self.n -= 1
-        self.h.deleteRows(1, np.array([self.n], dtype=np.int32))
+        self.rows.pop()
+        self.h.deleteRows(1, np.array([len(self.rows)], dtype=np.int32))
 
     def solve(self):
         self.h.run()
         st = self.h.getModelStatus()
         assert st == highspy.HighsModelStatus.kOptimal, st
         sol = self.h.getSolution()
-        return self.h.getInfo().objective_function_value, np.array(sol.col_value[:9]), np.array(sol.row_dual)
+        point = sol.col_value[:self.dimension]
+        if self.projected:
+            point = expand(point)
+        return self.h.getInfo().objective_function_value, np.array(point), np.array(sol.row_dual)
 
 
 class Search:
-    def __init__(self, rows, limit, strong, close_fold):
+    def __init__(self, rows, limit, strong, close_fold, project_close=False):
         self.src = rows
-        self.lp = LP(rows)
+        self.projection = CloseProjection(rows) if project_close else None
+        self.lp = LP(rows, project_close)
         self.limit = limit
         self.strong = strong
         self.nodes = self.leaves = self.maxd = self.lps = 0
@@ -121,16 +130,20 @@ class Search:
         self.fallbacks = 0
 
     def farkas(self, srows, duals):
-        rows = self.src + srows
         hint = [i for i, v in enumerate(duals) if abs(v) > 1e-9]
         self.hint_sizes.append(len(hint))
-        y = solve_support(rows, hint)
-        if y is not None:
-            return y
-        self.fallbacks += 1
-        y = exactlp.farkas(rows, 9, hint)
+        y = solve_support(self.lp.rows, hint)
         if y is None:
-            raise RuntimeError('no exact Farkas certificate at an infeasible node')
+            self.fallbacks += 1
+            y = exactlp.farkas(self.lp.rows, self.lp.dimension, hint)
+            if y is None:
+                raise RuntimeError('no exact Farkas certificate at an infeasible node')
+        if self.projection is None:
+            return y
+        rows = self.src + srows
+        y = self.projection.lift(rows, y)
+        if not exactlp.check(rows, 9, y):
+            raise RuntimeError('failed to lift exact Farkas certificate')
         return y
 
     def row(self, index, sign):
@@ -190,6 +203,8 @@ def main():
     p.add_argument('--limit', type=int, default=2 * 10 ** 6)
     p.add_argument('--strong', type=int, default=1)
     p.add_argument('--close-fold', action='store_true', help='branch on exact grouped close-triple forms')
+    p.add_argument('--project-close', action='store_true',
+                   help='substitute the two close equalities in the LP and lift certificates')
     p.add_argument('--slice', nargs=2, help='restrict to LO <= x8-x7 <= HI (integers; HI may be inf)')
     a = p.parse_args()
     if a.limit <= 0 or a.strong <= 0:
@@ -201,8 +216,8 @@ def main():
     blob = a.models.read_bytes()
     assert sha256(blob).hexdigest() == MODELS_SHA, 'duty-models.json hash mismatch'
     d = next(d for d in json.loads(blob)['duties'] if d['id'] == a.duty)
-    if a.close_fold and not supports_fold(d):
-        p.error('--close-fold requires a close duty with both terminal equalities')
+    if (a.close_fold or a.project_close) and not supports_fold(d):
+        p.error('--close-fold and --project-close require a close duty with both terminal equalities')
     rows = [([int(t) for t in r], int(b)) for r, b in d['rows']]
     sl = None
     if a.slice:
@@ -214,7 +229,7 @@ def main():
             p.error('slice endpoints are reversed')
         sl = [lo, hi]
         rows = rows + slice_rows(lo, hi)
-    S = Search(rows, a.limit, a.strong, a.close_fold)
+    S = Search(rows, a.limit, a.strong, a.close_fold, a.project_close)
     t0 = time.time()
     status = 'closed'
     try:
@@ -225,7 +240,7 @@ def main():
         status, tree = 'point', None
     rec = {'duty': a.duty, 'slice': sl, 'word': d['word'], 'status': status, 'nodes': S.nodes, 'leaves': S.leaves,
            'lps': S.lps, 'max_depth': S.maxd, 'strong': a.strong, 'rule': S.rule, 'candidate_forms': len(S.forms),
-           'fallbacks': S.fallbacks, 'max_support': max(S.hint_sizes, default=0), 'seconds': round(time.time() - t0, 1)}
+           'lp_dimension': S.lp.dimension, 'fallbacks': S.fallbacks, 'max_support': max(S.hint_sizes, default=0), 'seconds': round(time.time() - t0, 1)}
     if status == 'closed':
         hdr = {'models_sha256': MODELS_SHA, 'duty': a.duty, 'tree': tree}
         if sl:

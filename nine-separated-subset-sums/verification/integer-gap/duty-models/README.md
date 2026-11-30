@@ -251,6 +251,58 @@ The C039 duty stays open. [Guarded run log](logs/C039-fold-run.log)
 )
 ```
 
+## Seven-coordinate close LP and certificate lift
+
+For a close model with both signed rows for each terminal equality,
+substitute `(x7,x8,x9) = (X-1,X,X+1)` in every source and path row.
+A row `a·x ≤ b` becomes
+`(a1,…,a6,a7+a8+a9)·(x1,…,x6,X) ≤ b+a7−a9`.
+The resulting inequalities have precisely the feasible points of
+the original model under the substitution.
+
+Suppose a projected Farkas support has positive multipliers, and let
+`A` and `B` be the sums of the original coefficients and right-hand
+sides using those multipliers. Then `A1,…,A6=0`,
+`A7+A8+A9=0` and `B+A7−A9<0`. Add signed multiples `−A7` of
+`x7−x8 = −1` and `−A9` of `x9−x8 = 1`. Implement each signed
+multiple with a nonnegative multiplier on the corresponding original
+row. The new coefficient sum is zero and the new right-hand side is
+`B+A7−A9<0`. This yields an ordinary nine-coordinate certificate
+using at most two correction rows.
+
+`sep_bb_fast.py --project-close` uses seven physical coordinates in the
+warm-started elastic LP and in its exact rational support solves.
+The elastic slack stays separate. The DFS evaluates its existing
+separation or folded disjunctions on the expanded nine-coordinate
+point, and lifts each exclusion leaf before serialization.
+The independent checker and certificate format are unchanged.
+
+```sh
+python3 -B check_close_projection.py "$WORK/duty-models.json" --scratch "$WORK"
+```
+
+The exact control checked row substitution on all 2,624 rows of
+the pinned close models. Stripping equality rows from the 1,771
+archived C003 leaf supports and lifting them again required 1,819
+corrections across both signs of both equalities. The independent
+nine-coordinate checker reaccepted every leaf and rejected the
+tree after one required equality correction was removed. This is a
+replay control for a previously closed duty. The projected producer
+also rechecked two empty slices on either side of its gap domain
+and rejected projection on a wide model. [Control log](logs/close-projection-controls.log)
+
+For a future bounded search on the still-open C039, use the pinned
+HiGHS and NumPy versions above and a fresh output path.
+
+```sh
+(
+  ulimit -v 2500000
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+  timeout 90s nice -n 10 python3 -B sep_bb_fast.py "$WORK/duty-models.json" C039 \
+    "$WORK/C039-projected.json.gz" --project-close --close-fold --limit 45000 --strong 1
+)
+```
+
 ## Replay
 
 ```sh
