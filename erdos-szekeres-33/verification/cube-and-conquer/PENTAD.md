@@ -83,3 +83,30 @@ canonical root `1111:23`, and switched Kissat to `--sat` with seed 13.
 It exited 124 after 50 seconds. [Input, partial trace hash and solver log](pentad-positive-pilot.txt).
 The [partition receipt](pentad-replay.txt) gives the exact hashes and
 independent tree and packet checks.
+
+## Full-formula propagation and a sixth label
+
+A bounded computation probed the exact full formula under every
+pentad leaf. It found unit conflicts in the same 74 leaves as the
+local packet checks. The independent Python LRAT hint interpreter
+replayed each of those full-formula conflicts against the original
+ordered clauses and the appended path units. The remaining 40 leaves
+assigned between 8,725 and 8,908 variables by unit propagation and
+had no unit conflict.
+
+For each open leaf, the pilot added label 15 to the five-label set
+and probed both signs of each of its ten new triple orientations.
+None of the 800 additional probes produced a unit conflict. This
+is an inconclusive search on all 40 leaves, which remain open.
+Assignments made by propagation are partial Boolean assignments.
+
+```sh
+g++ -std=c++20 -Wall -Wextra -Werror -O3 global_unit_probe.cpp -o "$WORK/global_unit_probe"
+(ulimit -v 2500000; python3 -B replay_global_unit.py "$TARGET" "$OUT" \
+  "$WORK/global_unit_probe" "$WORK/global-unit")
+```
+
+The [pilot receipt](global-unit-pilot.log) pins the exact parent,
+compiler, scripts and ordered results. The next split can rank
+choices by the minimum number of additional forced variables over
+the two signs. Any such proof still needs both sibling refutations.

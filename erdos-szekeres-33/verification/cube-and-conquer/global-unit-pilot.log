@@ -1,0 +1,18 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+63cb838b5776fcca6e328b19a0668f42589249e2fb85cac3a1646d110ad0780d  global_unit_probe.cpp
+5d0d141aa16bfcbc2e39bda2c8638db5597250a58572022bfea720a9d9f3410e  replay_global_unit.py
+65d8fae3444c7608ce9fbc5acba25f5ce1f15bdf674511214599a76d5deda4f7  verify_pentad.py
+0000: exact ordered root, complete tree, 14 packet RUP, 9 open
+0001: exact ordered root, complete tree, 15 packet RUP, 7 open
+0011: exact ordered root, complete tree, 16 packet RUP, 8 open
+0111: exact ordered root, complete tree, 15 packet RUP, 7 open
+1111: exact ordered root, complete tree, 14 packet RUP, 9 open
+114 leaves, 74 packet-RUP, 40 open across five roots
+7f79b4e0e4186450489292b4cf823b75b0d85e7c70cae14d4ab0fbbf61cccd95  anchor-7-32.cnf
+d922ea0b0ea98ed8aae6746996e6b8d44fcaa9cb13dac2af35f48fac9292e66b  global_unit_probe
+39bd572fd71ee89a0ea825ffc715012d79ea78c3ab0f8272ccbe612e3f275e85  cases.txt
+f40460394d0643bfc0eb17ce0a11e0ebf9964637afef60eef5698c7209b54b3b  results.txt
+Existing leaves: 74 RUP independently checked, 40 open.
+Open leaves assigned 8725–8908 variables by propagation.
+New signed probes: 0 RUP and 800 open.
