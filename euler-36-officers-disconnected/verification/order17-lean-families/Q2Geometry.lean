@@ -271,7 +271,7 @@ theorem q2_sorted {E : Design 6} (hE : Q2Shape E) :
 
 theorem q2_four_le_freq {G : Design 6} (hG : Q2Shape G) (d : Fin 6) (hd : 4 ≤ d.val) :
     4 ≤ freq G (3, d) := by
-  have hne : (3, d).1 ≠ (2 : Coord) := by decide
+  have hne : (3, d).1 ≠ (2 : Coord) := (by decide : (3 : Coord) ≠ 2)
   rw [← card_neighbors hG.lin hne]
   have sub : ({2, 3, 4, 5} : Finset (Fin 6)) ⊆ neighbors G (3, d) 2 := by
     intro e he
