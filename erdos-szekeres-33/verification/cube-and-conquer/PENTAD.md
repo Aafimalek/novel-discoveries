@@ -127,3 +127,9 @@ python3 -B verify_tree.py "$WORK/balanced/sibling-paths.txt" --variables 37365
 
 Run Kissat and both proof checkers separately on the exact
 `negative.cnf` and `positive.cnf` inputs to close this leaf.
+
+The bounded Kissat run on each child exited 124 at 29 seconds.
+Both generated partial traces and both children remain open.
+The [solver receipt](global-unit-balanced-solver.log) pins the commands,
+input and partial trace hashes. The next method uses restricted
+two-insertion formulas with different retained witness signs.
