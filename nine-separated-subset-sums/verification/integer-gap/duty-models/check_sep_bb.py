@@ -8,7 +8,9 @@ rows from duty-models.json (SHA-256 pinned), then walks the tree and checks
     'neg' (c.x <= -1);
   * each leaf lists rows valid on its path (duty rows or separation rows of
     that path) with multipliers y > 0, sum y_i a_i = 0 and sum y_i b_i < 0.
-Anything else (e.g. an unresolved point) fails.  An optional header 'slice':
+On a close-triple model, a 'fold' node instead uses one grouped exact
+disjunction from close_fold.py. Anything else (e.g. an unresolved point)
+fails. An optional header 'slice':
 [lo, hi] adds the rows lo <= x8-x7 (<= hi); the certificate then covers only
 that slice, and coverage of a branch by slices is checked separately.
 Usage: check_sep_bb.py duty-models.json TREE.json.gz [EXPECTED_TREE_SHA256]
@@ -16,6 +18,10 @@ Usage: check_sep_bb.py duty-models.json TREE.json.gz [EXPECTED_TREE_SHA256]
 import gzip, json, sys
 from fractions import Fraction
 from hashlib import sha256
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from close_fold import inequality as fold_inequality, supported as supports_fold, valid_form
 
 MODELS_SHA = 'c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c'
 
@@ -44,6 +50,7 @@ def main(models_path, tree_path, expected=None):
     match = [d for d in models['duties'] if d['id'] == doc['duty']]
     if len(match) != 1:
         raise SystemExit('unknown duty')
+    can_fold = supports_fold(match[0])
     base = []
     for r, b in match[0]['rows']:
         if len(r) != 9:
@@ -66,12 +73,15 @@ def main(models_path, tree_path, expected=None):
             if not (type(key[1]) is int and 0 <= key[1] < len(base)):
                 raise ValueError('bad source index')
             return base[key[1]]
-        if key[0] == 'sep' and len(key) == 3:
+        if key[0] in ('sep', 'fold') and len(key) == 3:
             c, sg = tuple(key[1]), key[2]
             if any(type(a) is not int for a in c) or type(sg) is not int:
                 raise ValueError('bad separation row')
-            if (c, sg) not in path:
+            if (key[0], c, sg) not in path:
                 raise ValueError('separation row not on path')
+            if key[0] == 'fold':
+                co, rhs = fold_inequality(c, sg)
+                return [Fraction(a) for a in co], Fraction(rhs)
             return [Fraction(-sg * a) for a in c], Fraction(-1)
         raise ValueError('bad row key')
 
@@ -100,17 +110,22 @@ def main(models_path, tree_path, expected=None):
                 raise ValueError('leaf is not a Farkas contradiction')
             stats['leaves'] += 1
             continue
-        if set(node) != {'sep', 'pos', 'neg'}:
+        rule = 'fold' if 'fold' in node else 'sep'
+        if set(node) != {rule, 'pos', 'neg'}:
             raise ValueError('unknown node (an unresolved point is not a certificate)')
-        c = node['sep']
-        if len(c) != 9 or any(type(a) is not int or a not in (-1, 0, 1) for a in c) or not any(c):
-            raise ValueError('bad separation vector')
-        if next(a for a in c if a) != 1:
-            raise ValueError('separation vector not normalised')
+        c = node[rule]
+        if rule == 'fold':
+            if not can_fold or not valid_form(c):
+                raise ValueError('folded separation requires a valid form and both close equalities')
+        else:
+            if len(c) != 9 or any(type(a) is not int or a not in (-1, 0, 1) for a in c) or not any(c):
+                raise ValueError('bad separation vector')
+            if next(a for a in c if a) != 1:
+                raise ValueError('separation vector not normalised')
         stats['sep_nodes'] += 1
         stats['max_depth'] = max(stats['max_depth'], depth + 1)
-        stack.append((node['pos'], path | {(tuple(c), 1)}, depth + 1))
-        stack.append((node['neg'], path | {(tuple(c), -1)}, depth + 1))
+        stack.append((node['pos'], path | {(rule, tuple(c), 1)}, depth + 1))
+        stack.append((node['neg'], path | {(rule, tuple(c), -1)}, depth + 1))
     print(json.dumps({'verified': True, 'duty': doc['duty'], 'slice': sl, 'word': match[0]['word'], **stats,
                       'tree_sha256': sha256(tb).hexdigest()}))
 

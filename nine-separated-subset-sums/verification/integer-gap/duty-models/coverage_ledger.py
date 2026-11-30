@@ -15,6 +15,7 @@ from tempfile import NamedTemporaryFile
 
 HERE = Path(__file__).resolve().parent
 CHECKER = HERE / "check_sep_bb.py"
+FOLD_RULE = HERE / "close_fold.py"
 MODELS_SHA = "c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c"
 DOMAINS = {
     "close": (Fraction(1), Fraction(1)),
@@ -138,8 +139,10 @@ def make_ledger(models, receipts):
         "original_duties": 171, "closed_duties": closed_wide + closed_close,
         "orientations": len(orientations), "closed_orientations": closed_orientations,
     }
-    return {"models_sha256": MODELS_SHA, "checker_sha256": sha256(CHECKER.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
-            "summary": summary, "certificates": receipts, "branches": branches}
+    pins = {f"{name}_sha256": sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for name, path in (("checker", CHECKER), ("fold_rule", FOLD_RULE))}
+    return {"models_sha256": MODELS_SHA, **pins, "summary": summary,
+            "certificates": receipts, "branches": branches}
 
 
 def write_ledger(path, ledger, *, replace=False):

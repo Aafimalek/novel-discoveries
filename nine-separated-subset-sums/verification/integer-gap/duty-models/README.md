@@ -203,6 +203,39 @@ timeout 45s python3 -B sep_bb_fast.py WORK/duty-models.json C039 WORK/C039.json.
 The recorded runs used the producer from `bcafec6`. The current
 producer validates slice endpoints and requires fresh output paths.
 
+## Folded separation for a normalized close triple
+
+Assume the checked equalities `(x7,x8,x9) = (X-1,X,X+1)`.
+For a coefficient vector `c`, let `a = (c1,...,c6)`,
+`k = c7+c8+c9` and `d = c9-c7`. Its separation inequality becomes
+`|a·(x1,...,x6)+kX+d| ≥ 1`. Group by `(a,k)) modulo simultaneous
+negation. For `|k| = 0,1,2,3`, the possible offsets are respectively
+`{-2,-1,0,1,2}`, `{-2,-1,0,1,2}`, `{-1,0,1}` and `{0}`.
+For a nonzero group, the open unit intervals centered at the negatives
+of its offsets overlap consecutively and fill `(-T,T)`. Their
+exclusion is exactly one disjunction `|a·(x1,...,x6)+kX| ≥ T`,
+with `T = 3,3,2,1` respectively. In the zero group, all three nonzero
+original vectors after sign normalization have integer offsets of
+absolute value at least one. Thus the original 9,841 normalized
+conditions are equivalent to 2,551 folded conditions under the two
+equalities.
+
+`sep_bb_fast.py --close-fold` proposes two-child splits using these
+grouped forms. The standard-library certificate checker verifies both
+equalities in the pinned model before accepting a folded split. It
+reconstructs the two exact signed rows and checks path membership in
+every Farkas leaf. The mode is scoped to the 49 close models.
+
+```sh
+python3 -B check_close_fold.py WORK/duty-models.json
+```
+
+This control enumerates all original vectors, verifies all 2,551 offset
+sets and checks the equality rows in every model. It accepts a
+mixed-format certificate for the archived C003 closure, rejects a
+folded split on a wide model and rejects a folded leaf using the wrong
+path. [Control log](logs/close-fold-controls.log)
+
 ## Replay
 
 ```sh

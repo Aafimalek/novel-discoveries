@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 from fractions import Fraction as F
 import highspy
+from close_fold import forms as close_forms, inequality as fold_inequality, supported as supports_fold
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'anchor-separation'))
 import exactlp  # noqa: E402
 
@@ -104,13 +105,17 @@ class LP:
 
 
 class Search:
-    def __init__(self, rows, limit, strong):
+    def __init__(self, rows, limit, strong, close_fold):
         self.src = rows
         self.lp = LP(rows)
         self.limit = limit
         self.strong = strong
         self.nodes = self.leaves = self.maxd = self.lps = 0
-        self.C = np.array(SEPS, float)
+        self.rule = 'fold' if close_fold else 'sep'
+        self.forms = list(close_forms()) if close_fold else SEPS
+        self.negative = [fold_inequality(c, -1) if close_fold else (c, -1) for c in self.forms]
+        self.C = np.array([a for a, _ in self.negative], float)
+        self.threshold = np.array([-rhs for _, rhs in self.negative], float)
         self.point = None
         self.hint_sizes = []
         self.fallbacks = 0
@@ -128,8 +133,12 @@ class Search:
             raise RuntimeError('no exact Farkas certificate at an infeasible node')
         return y
 
-    def child_value(self, c, sg):
-        self.lp.push([-sg * a for a in c], -1)
+    def row(self, index, sign):
+        a, rhs = self.negative[index]
+        return [-sign * coeff for coeff in a], rhs
+
+    def child_value(self, index, sign):
+        self.lp.push(*self.row(index, sign))
         self.lps += 1
         t, _, _ = self.lp.solve()
         self.lp.pop()
@@ -147,11 +156,11 @@ class Search:
             self.leaves += 1
             keys = [['src', i] for i in range(len(self.src))] + skeys
             return {'farkas': [[keys[i], str(v)] for i, v in sorted(y.items())]}
-        v = np.abs(self.C @ x)
+        v = np.abs(self.C @ x) / self.threshold
         used = {tuple(k[1]) for k in skeys}
         low = np.nonzero(v < 1 - 1e-9)[0]
         low = low[np.argsort(v[low], kind='stable')]
-        cand = [int(i) for i in low if SEPS[int(i)] not in used]
+        cand = [int(i) for i in low if self.forms[int(i)] not in used]
         if not cand:
             self.point = [repr(float(q)) for q in x]
             raise LookupError
@@ -159,16 +168,16 @@ class Search:
         if self.strong > 1 and len(cand) > 1:
             best = None
             for i in cand[:self.strong]:
-                sc = min(self.child_value(SEPS[i], 1), self.child_value(SEPS[i], -1))
+                sc = min(self.child_value(i, 1), self.child_value(i, -1))
                 if best is None or sc > best[0] + 1e-12:
                     best = (sc, i)
             ci = best[1]
-        c = SEPS[ci]
-        out = {'sep': list(c)}
+        c = self.forms[ci]
+        out = {self.rule: list(c)}
         for name, sg in (('pos', 1), ('neg', -1)):
-            row = ([-sg * a for a in c], -1)
+            row = self.row(ci, sg)
             self.lp.push(*row)
-            out[name] = self.node(srows + [row], skeys + [['sep', list(c), sg]], depth + 1)
+            out[name] = self.node(srows + [row], skeys + [[self.rule, list(c), sg]], depth + 1)
             self.lp.pop()
         return out
 
@@ -180,6 +189,7 @@ def main():
     p.add_argument('out', type=Path)
     p.add_argument('--limit', type=int, default=2 * 10 ** 6)
     p.add_argument('--strong', type=int, default=1)
+    p.add_argument('--close-fold', action='store_true', help='branch on exact grouped close-triple forms')
     p.add_argument('--slice', nargs=2, help='restrict to LO <= x8-x7 <= HI (integers; HI may be inf)')
     a = p.parse_args()
     if a.limit <= 0 or a.strong <= 0:
@@ -191,6 +201,8 @@ def main():
     blob = a.models.read_bytes()
     assert sha256(blob).hexdigest() == MODELS_SHA, 'duty-models.json hash mismatch'
     d = next(d for d in json.loads(blob)['duties'] if d['id'] == a.duty)
+    if a.close_fold and not supports_fold(d):
+        p.error('--close-fold requires a close duty with both terminal equalities')
     rows = [([int(t) for t in r], int(b)) for r, b in d['rows']]
     sl = None
     if a.slice:
@@ -202,7 +214,7 @@ def main():
             p.error('slice endpoints are reversed')
         sl = [lo, hi]
         rows = rows + slice_rows(lo, hi)
-    S = Search(rows, a.limit, a.strong)
+    S = Search(rows, a.limit, a.strong, a.close_fold)
     t0 = time.time()
     status = 'closed'
     try:
@@ -212,7 +224,8 @@ def main():
     except LookupError:
         status, tree = 'point', None
     rec = {'duty': a.duty, 'slice': sl, 'word': d['word'], 'status': status, 'nodes': S.nodes, 'leaves': S.leaves,
-           'lps': S.lps, 'max_depth': S.maxd, 'strong': a.strong, 'fallbacks': S.fallbacks, 'max_support': max(S.hint_sizes, default=0), 'seconds': round(time.time() - t0, 1)}
+           'lps': S.lps, 'max_depth': S.maxd, 'strong': a.strong, 'rule': S.rule, 'candidate_forms': len(S.forms),
+           'fallbacks': S.fallbacks, 'max_support': max(S.hint_sizes, default=0), 'seconds': round(time.time() - t0, 1)}
     if status == 'closed':
         hdr = {'models_sha256': MODELS_SHA, 'duty': a.duty, 'tree': tree}
         if sl:
