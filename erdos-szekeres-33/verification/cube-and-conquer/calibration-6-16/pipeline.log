@@ -1,0 +1,18 @@
+# pipeline 2026-11-30T09:12:48Z depth 8 leaf-timeout 900
+0c5589c10dc3df593259d54d18960c0d2b815d61915a991146374fe02fc35b19  /var/tmp/claude-es/gen/anchor-6-16.cnf
+7af922816deb724feba81b32159ce48c47b6ce51be3a6289747008ab35e04bfa  /var/tmp/claude-tools/kissat/build/kissat
+a8b7dfdf5af07d2fcc453b9ccabd1c9f5b935ebc888f1c9185914cc886505092  /var/tmp/claude-tools/cnc/march_cu/march_cu
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  /var/tmp/claude-tools/drat-trim/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
+march: c time = 17.91 seconds
+march: c number of cubes 245, including 9 refuted leaves
+leaves 245, missing 0
+leaves 245 (march cubes 245, added siblings 0); cubing seconds 18.075764496
+conquer finished: 245 checked of 245 leaves
+leaf solver seconds: total 903.0 max 120.5; checked 245 of 245; exits [20]
+conquer wall seconds (solve + DRAT-trim + lrat-check) 2088.627089791
+composed 245 leaves, 244 inner nodes, 1038769 lemmas, final id 1061415
+5014a703e2284d59e3e4686b5bc915a299344f51727f591a1a71153f0334ed6a  /var/tmp/claude-es/cal616/d8/composed.lrat
+composed bytes 385380942
+c VERIFIED
+compose + check seconds 1248.872866946; total wall 3355.575721233
