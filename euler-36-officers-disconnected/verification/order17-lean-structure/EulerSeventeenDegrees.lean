@@ -172,7 +172,7 @@ def highCount {n : ℕ} (D : Design n) (g : Coord) : ℕ :=
 /-- With minimum frequency two, low and high labels partition a group. -/
 theorem lowCount_add_highCount (hm : ∀ x : Label 6, 2 ≤ freq D x) (g : Coord) :
     lowCount D g + highCount D g = 6 := by
-  have h := filter_card_add_filter_neg_card_eq_card
+  have h := card_filter_add_card_filter_not
     (s := (univ : Finset (Fin 6))) (fun c : Fin 6 => freq D (g, c) = 2)
   have heq : (univ.filter fun c : Fin 6 => 3 ≤ freq D (g, c)) =
       univ.filter fun c : Fin 6 => ¬ freq D (g, c) = 2 := by

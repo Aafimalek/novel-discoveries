@@ -11,7 +11,7 @@
 #                     oleans (default: the main checkout's LatinGap project).
 #
 # Memory policy (shared machine): one Lean process at a time, -M2450, and wait
-# until Windows reports at least 3,000,000 KB free before each compilation.
+# until Windows reports at least 2,500,000 KB free before each compilation.
 set -euo pipefail
 export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0
 
@@ -53,11 +53,11 @@ wait_for_memory() {
   while true; do
     local free
     free=$(powershell.exe -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory" | tr -d '\r ')
-    if [ "${free:-0}" -ge 3000000 ]; then
+    if [ "${free:-0}" -ge 2500000 ]; then
       echo "free-memory-kb $free"
       return
     fi
-    echo "free-memory-kb $free < 3000000; waiting 60 s" >&2
+    echo "free-memory-kb $free < 2500000; waiting 60 s" >&2
     sleep 60
   done
 }
@@ -69,6 +69,7 @@ for m in "${MODS[@]}"; do
   wait_for_memory
   echo "== $m  $(sha256sum "$src" | cut -d' ' -f1)  ${src#$ROOT/}"
   start=$(date +%s)
-  lean -M2450 -DwarningAsError=true -o "$OUTW/$m.olean" -i "$OUTW/$m.ilean" "$src"
+  srcdir=$(cd "$(dirname "$src")" && pwd -W)
+  (cd "$srcdir" && lean -M2450 -DwarningAsError=true --root="$srcdir" -o "$OUTW/$m.olean" -i "$OUTW/$m.ilean" "$(basename "$src")")
   echo "== $m ok ($(( $(date +%s) - start )) s)"
 done
