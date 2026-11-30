@@ -39,7 +39,7 @@ SOURCES = tuple(s for s in wbp.SOURCES if s[0].stem in NEEDED) + (
     (HERE / "LinearExtensionCount.lean",
      "b5462f4fb8767be07a6e1a22beeeb52a7de3273fbb9676fbab5429d2da805874", True),
     (HERE / "Counterexample10.lean",
-     "09134970a0703d06c1662c64b787ec313e7c25e419513896cf05a3d4bd2a2164", True),)
+     "b7a72d15024a9a3265552f2e4e54ae39269803d8a3334680a355ac7bd9fcd90f", True),)
 NEW = {"GlobalReduction", "DualReduction", "ForkCuts", "LinearExtensionCount", "Counterexample10"}
 THEOREMS = {
     "BlockPropagation.exists_downset_twins",
@@ -94,6 +94,8 @@ THEOREMS = {
     "LinearExtensionCount.jointComparisonCount_eq",
     "BlockPropagation.Counterexample.exts_length",
     "BlockPropagation.Counterexample.t_eq",
+    "BlockPropagation.Counterexample.listed_counts",
+    "BlockPropagation.Counterexample.jcc_eq",
     "BlockPropagation.Counterexample.high_counts",
     "BlockPropagation.Counterexample.high",
     "BlockPropagation.Counterexample.not_globalCertificateReduction",

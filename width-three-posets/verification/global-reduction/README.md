@@ -204,6 +204,9 @@ The unconditional theorem `Counterexample.not_globalCertificateReduction`
 refutes the primal reduction. `Counterexample.hasBalancedPair` proves
 balance for this example using the exact count `321`. The strict build and
 all five target module audits are in `codex-counterexample10-audit.log`.
+`Counterexample.listed_counts` computes the thirteen exact values, in the
+order in `nofork`. The pointwise theorem `jcc_eq` identifies them with the
+ranking counts. Both pass the fresh audit in `codex-thirteen-counts-audit.log`.
 
 ### Twin restriction fails at six elements
 
