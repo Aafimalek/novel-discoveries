@@ -340,3 +340,68 @@ python3 -B audit-census11-deletions.py
 ```
 
 See `codex-census-11-deletions.log` for hashes and the exact result.
+
+### Local extension certificates for the dual witnesses
+
+Let `P` be a finite poset of width at most three and let `a,b` be
+incomparable. Assume every strict predecessor of `a` is a strict
+predecessor of `b`, and the branch `{z : b ≤ z, not a < z}` is a chain.
+Choose a set `T` of auxiliary labels disjoint from `{a,b}`. Write
+`Q = P \ {a,b}`, and partition its linear extensions by their restriction
+to `Q \ T`. This partitions the full extensions of `P` as well.
+
+For an extension `w` of `Q`, number its gaps from zero (before the first
+label) through `|Q|` (after the last). An allowed insertion gap for `a`
+lies at or after its last predecessor and before its first successor.
+Use `A = [l_a,r_a]` and `B = [l_b,r_b]` for the two resulting inclusive
+integer intervals, using the initial or final gap if the corresponding
+predecessor or successor set is empty. They are nonempty by transitivity.
+Since `a,b` are incomparable, a choice `i ∈ A, j ∈ B` yields one extension
+with `a<b` if `i≤j` and one with `b<a` if `j≤i`. A shared gap gives both
+orders. Deleting the two labels recovers the gaps and the reduced order,
+so this counts each full extension exactly once. The two contributions
+from `w` are therefore
+
+```text
+AB(w) = Σ_(i∈A) max(0, r_b - max(i,l_b) + 1)
+BA(w) = Σ_(i∈A) max(0, min(i,r_b) - l_b + 1).
+```
+
+If `Σ_w (2 BA(w) - AB(w)) ≥ 0` in each part, summing over the partition
+gives `3 c(a,b) ≤ 2 t`. The existing chain-branch criterion then
+makes `(a,b)` a certified good pair. This is a written sufficient
+condition. Increasing the auxiliary set can only merge parts and
+preserve their nonnegative margins.
+
+When the two strict predecessor sets coincide, the gap intervals have
+a common start `l`. The test for one reduced order simplifies to
+`2 max(0,r_b-r_a) ≤ r_a-l+2`. Indeed, if `r_b ≤ r_a`, the two formulas
+give `AB ≤ BA`. Otherwise let `m = |A|` and `n = |B|`. Then
+`AB = m(2n-m+1)/2` and `BA = m(m+1)/2`, so the displayed inequality
+is equivalent to `AB ≤ 2 BA`.
+
+`find-gap-certificates.py` searches by auxiliary-set size and computes
+the margins using reduced orders and the insertion formula.
+`check-gap-certificates.py` independently enumerates full linear
+extensions, assigns each extension to its restricted order and adds
+either `-1` or `2` directly. It checks the relation to the primal via
+canonicalization of its transpose, the incomparable good-pair and
+chain-branch conditions, the number of parts and the exact least
+margin. The certificate and counts concern the pinned primal-failure
+rows only. The unrestricted dual reduction remains open.
+
+| Size | No auxiliary label | One label | Two labels | Three labels | Total |
+|---|---:|---:|---:|---:|---:|
+| 10 | 4 | 2 | 3 | 0 | 9 |
+| 11 | 65 | 97 | 35 | 2 | 199 |
+
+The search finds the least auxiliary-set size over all good chain-branch
+pairs in each dual. Every selected certificate passed the independent
+checker. Input, source and output hashes are in
+[`codex-gap-certificates.log`](codex-gap-certificates.log).
+
+```sh
+python3 -B find-gap-certificates.py WORK/gap-certificates.json
+cmp gap-certificates.json WORK/gap-certificates.json
+python3 -B check-gap-certificates.py WORK/gap-certificates.json
+```
