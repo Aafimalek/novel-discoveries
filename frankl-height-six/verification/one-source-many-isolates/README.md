@@ -5,7 +5,7 @@ ground-minimal counterexample of height at most six, with one forcing
 source and $q$ isolated points, let $m$ count the missing
 source-containing isolate traces of cardinality at least three. Then:
 
-- If $q=7$, then $m\ge15$ by the leaf-weighted [twelve-](seven-isolates-omissions/twelve-omissions.md) and [fourteen-omission](seven-isolates-omissions/fourteen-omissions.md) exclusions (earlier: $m\ge8$, then $m\ge9$).
+- If $q=7$, then $m\ge17$ by the leaf-weighted [twelve-](seven-isolates-omissions/twelve-omissions.md), [fourteen-](seven-isolates-omissions/fourteen-omissions.md) and [sixteen-omission](seven-isolates-omissions/sixteen-omissions.md) exclusions (earlier: $m\ge8$, then $m\ge9$).
 - If $q=8$, then $m\ge5$.
 - If $q\ge9$, then $m\ge(q-8)\binom q2$.
 
@@ -159,5 +159,7 @@ missing from $X$. Budgets thirteen and fourteen are excluded in
 [fourteen-omissions.md](seven-isolates-omissions/fourteen-omissions.md) (written + two exact
 replays, log `fourteen-budget.log`), using the exact maximum number of
 exceptional pairs and, for a triple all of whose four-extensions are missing,
-a reweighted isolate inequality. Fifteen omissions is the first unexcluded
-seven-isolate budget. The other numbers of forcing sources are not covered here.
+a reweighted isolate inequality. Budgets fifteen and sixteen are excluded in
+[sixteen-omissions.md](seven-isolates-omissions/sixteen-omissions.md) (written + two exact replays,
+log `sixteen-budget.log`) via an LYM antichain bound on the low avoiding
+traces. Seventeen omissions is the first unexcluded seven-isolate budget. The other numbers of forcing sources are not covered here.
