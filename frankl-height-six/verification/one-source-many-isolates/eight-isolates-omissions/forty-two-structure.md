@@ -219,3 +219,24 @@ Omitting `3,16` stages the full budget-42 enumeration. The
 focus-specific exclusion command applies only to the checked group.
 The [receipt](forty-two-structure-replay.txt) pins the scripts,
 focused inputs, and exact output.
+
+## Bounded continuation of the projection
+
+The Linux group runner finished 24 additional groups under a 90-second
+overall cap and a 14-second per-group cap. The finite projection and
+exact refinement produced an empty residual list in 22 of the completed
+groups. In `(3,17)` the counts were 1,800 projected cases, 810 exact
+choices, and 90 residuals. In `(4,17)` they were 146, 2, and 2.
+The two nonempty outputs are retained as `refined-42-3-17.json` and
+`refined-42-4-17.json`. Groups `(1,14)`, `(1,15)`, and `(4,18)`
+timed out. Later groups were outside the wall-clock cap.
+
+These are exact enumerator and refinement results under the structural
+reductions above. A separate check of the 92 residuals is still needed
+for a budget-42 exclusion. The receipts are
+`budget42-batch-summary.jsonl` and `budget42-batch-replay.log`.
+
+```sh
+node enumerate-forty.cjs 42 --list-groups
+python3 -B run-forty-two-groups.py WORK --node NODE --seconds 90 --group-seconds 14 --skip 3,16
+```

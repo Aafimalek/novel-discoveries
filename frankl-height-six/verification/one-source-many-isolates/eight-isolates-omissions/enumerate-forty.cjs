@@ -79,8 +79,12 @@ function representatives(t,a){const src=bases(t,a),out=new Set();
 const budget = process.argv[2] === undefined ? 40 : Number(process.argv[2]);
 const group = process.argv[3];
 if (process.argv.length > 4 || ![40, 41, 42].includes(budget) ||
-    (group !== undefined && (budget === 40 || !/^\d+,\d+$/.test(group)))) {
- throw new Error('usage: node enumerate-forty.cjs [40|41|42 [T,A]]');
+    (group !== undefined && group !== '--list-groups' && (budget === 40 || !/^\d+,\d+$/.test(group)))) {
+ throw new Error('usage: node enumerate-forty.cjs [40|41|42 [T,A|--list-groups]]');
+}
+if (group === '--list-groups') {
+ console.log(JSON.stringify(tasks(budget)));
+ process.exit(0);
 }
 const groups = tasks(budget).filter(([t,a]) => group === undefined || group === t+','+a);
 if (!groups.length) throw new Error('no groups match the requested exceptional-triple and four counts');
