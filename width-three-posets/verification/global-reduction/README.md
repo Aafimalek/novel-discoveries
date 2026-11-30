@@ -87,6 +87,16 @@ width-at-most-three posets and requires a certified good pair in the poset
 or its dual. This hypothesis remains open. The strict audit is in
 `codex-dual-reduction-audit.log`.
 
+## Cuts with a greatest element
+
+The strict Lean theorem `cutCertificate_iff_of_top` applies to a branch
+ideal `D` containing `b` with greatest element `u ≠ b`. It characterizes
+`CutCertificate a b D` by either one outside head with outside gate size
+at most `D.card`, or two distinct outside heads with nonnegative integer
+weights of positive sum satisfying the two outside-gate inequalities.
+The direction from a certificate to this test and its converse are both
+proved. See `ForkCuts.lean` and the nine audits in `codex-fork-cuts-audit.log`.
+
 ## Censuses
 
 ### Faster canonical class generation

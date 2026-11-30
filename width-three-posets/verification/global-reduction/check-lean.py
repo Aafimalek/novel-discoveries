@@ -35,7 +35,7 @@ SOURCES = tuple(s for s in wbp.SOURCES if s[0].stem in NEEDED) + (
     (HERE / "DualReduction.lean",
      "16163879dc02357effb1022d67369988ef05bf3c914f7a6b7a67e4bade330a8a", True),
     (HERE / "ForkCuts.lean",
-     "0000000000000000000000000000000000000000000000000000000000000000", True),
+     "3bfb5fc40f26d9782fe938a113a6a2ccfa71623a1509e4ab2c2692af63ce4989", True),
     (HERE / "LinearExtensionCount.lean",
      "0000000000000000000000000000000000000000000000000000000000000000", True),
     (HERE / "Counterexample10.lean",
