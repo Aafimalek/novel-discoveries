@@ -35,3 +35,18 @@ lrat-check "$INPUTS/g510-4.cnf" "$INPUTS/g510-4.lrat"
 ```
 
 Use Kissat 4.0.4 revision `8af8e56f174b778aef3aa45af9f739b2a5f492c2` and `drat-trim` / `lrat-check` at `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`. The LRAT matches its original SHA-256 `183e86129ff6f2d90fb772b7afadd0d1341f95f1a482867129509b2af6cf20b1`. The replay logs record commands, hashes, and the independent checker verdicts. No geometric six-chromatic witness follows from this calibration.
+
+## Strict Linux Lean replay on the Windows host
+
+Use Lean 4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, the pinned Mathlib build at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` on `LEAN_PATH`, and a fresh working directory. Staging checks the pinned CNF and LRAT, reconstructs the geometry files, and prepares 65 serial proof build units without starting Lean. Every build module checks the Windows host's free physical memory and waits 60 seconds below 2,500,000 KB. Compilations use one Lean worker, a 2,450 MB memory limit, a 240-second wall limit, and warnings as errors. A stage lock prevents overlapping launches into the same directory.
+
+```sh
+bash stage-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.cnf" "$INPUTS/g510-4.lrat" \
+  "$INPUTS/510.vtx" "$INPUTS/510.edge" "$BUILD"
+bash build-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.lrat" "$BUILD" geometry
+bash build-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.lrat" "$BUILD" proof 1
+# Increase 1 to the next intended cumulative band limit as receipts pass.
+bash build-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.lrat" "$BUILD" final
+```
+
+The geometry command can take explicit module names after `geometry`. The final phase requires a matching terminal kernel-object receipt and audits the exact CNF bridge, the four-colouring exclusion, and the plane lower bound. `strict-stage.log` records the offline stage and gate check. This stage contains sources, with build results recorded separately as they pass.

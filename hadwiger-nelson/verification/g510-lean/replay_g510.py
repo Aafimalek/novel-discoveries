@@ -15,6 +15,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from g510_memory import wait_memory
+
 
 PINS = {
     510: ("402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9",
@@ -22,6 +24,7 @@ PINS = {
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 C17_PROFILES = {}
+PINNED_LINUX_VERSION = "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
 
 
 def sha_file(path):
@@ -123,20 +126,6 @@ def prepare(data, target, case, core, trace, hint_budget, cache_size, expected_a
     return data
 
 
-def wait_memory(min_kb=2500000, poll=20):
-    """Shared-machine rule: start a Lean process only with >= 3 GB free (Windows)."""
-    if os.name != "nt":
-        return
-    while True:
-        out = subprocess.run(["powershell", "-NoProfile", "-Command",
-                              "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory"],
-                             capture_output=True, text=True).stdout.strip()
-        if out.isdigit() and int(out) >= min_kb:
-            return
-        print(f"waiting for memory: {out} KB free", flush=True)
-        time.sleep(poll)
-
-
 def audit(unit, transcript):
     if "audit" not in unit:
         return
@@ -160,13 +149,21 @@ def main():
     parser.add_argument("--max-bands", type=int)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--stage-only", action="store_true")
+    parser.add_argument("--offline-linux-stage", action="store_true",
+                        help="stage for the pinned x86-64 Linux Lean version without starting Lean")
     args = parser.parse_args()
     if min(args.hints, args.cache_size, args.timeout) < 1 or (
             args.max_bands is not None and args.max_bands < 0):
         parser.error("budgets must be positive, except that --max-bands can be zero")
     target = args.out.resolve()
     lean = args.lean.resolve()
-    version = subprocess.check_output([lean, "--version"], text=True).strip()
+    if args.offline_linux_stage:
+        if not args.stage_only or args.resume:
+            parser.error("--offline-linux-stage requires a fresh --stage-only run")
+        version = PINNED_LINUX_VERSION
+    else:
+        wait_memory()
+        version = subprocess.check_output([lean, "--version"], text=True, timeout=20).strip()
     if "version 4.36.0" not in version or "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9" not in version:
         raise SystemExit("expected the archived Lean 4.36.0")
     core_pin, trace_pin, count = PINS[args.case]
