@@ -139,8 +139,8 @@ python3 crosscheck-dual.py 1 codex-census-10.log
 At size eleven the generator produced 3,195,182 canonical classes, including
 the chain. The stream SHA-256 is
 `201f1cf88cafba816e3a67e859c739efe4abe4b9ecc6ebd9e0b15de83b805bbe`.
-`codex-census-11-generation.log` records generation only. The size-eleven
-dual verdicts require the separate second command:
+`codex-census-11-generation.log` records the class stream. For an independent
+pure Python verdict replay, run:
 
 ```sh
 /tmp/generate-width-three 11 11 > /tmp/width-three-11.classes
@@ -166,6 +166,24 @@ and nine independently verified dual repairs. See
 ```sh
 /tmp/generate-width-three --filter-chain < /tmp/width-three-11.classes > /tmp/width-three-11.residual
 python3 census-dual.py 11 11 --classes /tmp/width-three-11.residual --dump /tmp/width-three-11.failures.json
+```
+
+**Size-eleven verdict.** The exact native filter checked a chain witness on
+3,194,327 of the 3,195,181 non-chain classes. The Python checker for the
+854 remaining classes found 655 fork witnesses and 199 primal failures.
+Each of the 199 duals has a certified pair. The separate brute-force
+linear-extension checker confirmed every one of those failures and dual
+repairs. This gives a positive dual-closed census through eleven elements.
+It leaves the unrestricted `DualCertificateReduction` open.
+
+The full inputs and results are described in `codex-census-11.log`. The
+854 residual rows are retained in `codex-census-11-residual.txt`, and
+`codex-census-11-failures.json` records the 199 labeled pairs of a poset
+and its dual. Replay them independently with:
+
+```sh
+python3 census-dual.py 11 11 --classes codex-census-11-residual.txt
+python3 crosscheck-dual.py 1 codex-census-11.log
 ```
 
 All posets of width at most three with at most nine elements, up to isomorphism,
