@@ -232,11 +232,48 @@ The two nonempty outputs are retained as `refined-42-3-17.json` and
 timed out. Later groups were outside the wall-clock cap.
 
 These are exact enumerator and refinement results under the structural
-reductions above. A separate check of the 92 residuals is still needed
-for a budget-42 exclusion. The receipts are
+reductions above. The next section checks and excludes the 92 residuals. The receipts are
 `budget42-batch-summary.jsonl` and `budget42-batch-replay.log`.
 
 ```sh
 node enumerate-forty.cjs 42 --list-groups
 python3 -B run-forty-two-groups.py WORK --node NODE --seconds 90 --group-seconds 14 --skip 3,16
+```
+
+## Excluding the two nonempty batch groups
+
+For every row of `(3,17)`, the three exceptional triples are missing,
+with seven missing fives and one missing six. The score calculation
+from the three-triple case at budget 41 depends on these numbers and
+the nonnegativity of the other low-rank contributions. In particular,
+with total exceptional-slice mass (M), it still gives
+(Sge8L-4-2M). The 17 missing fours determine which upper chains are
+available but do not change this score inequality.
+
+If (Sle0), then (Mge4L-2). Each slice has size at most (L+1),
+so (Lle5) and all three slices repeat. The remaining positive charge
+from ranks five and higher is at most (10-2L). As in the
+[three-triple argument](forty-one-omissions.md#six-masks-with-three-repeated-triples),
+the full slice has (L+1) members, ranks six and seven are empty, and
+at most (lfloor(10-2L)/2floor) members have rank five. For each
+four-hole mask the replay checks all the required joins and bounds
+the remaining rank-at-most-four slices. All 90 masks give
+(|B|le53) at (L=4) and (|B|le68) at (L=5).
+
+The two rows of `(4,17)` have the exact four-hole mask, exceptional
+triples, missing fives and present sixes of the
+[co-leaf core at budget 41](forty-one-omissions.md#the-remaining-four-triple-core).
+The equality argument therefore gives the same leaf-frequency bound.
+Only the total source count changes, to (|mathcal P|ge177). Its
+score for the selected leaf is at least (177-11=166>0).
+
+This excludes both groups under the same weak ground-minimal,
+one-source, eight-isolate and height-at-most-six assumptions. The
+written deductions use the independently replayed longest upper
+chains and rank capacities in `budget42-batch-exclusions.log).
+An unrestricted budget-42 exclusion still requires the unfinished
+groups.
+
+```sh
+python3 -B exclude-batch-forty-two.py
 ```
