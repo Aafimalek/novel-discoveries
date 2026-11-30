@@ -333,3 +333,26 @@ are a written proof. The finite colex and incidence arithmetic audit
 is in `budget42-one-exceptional.log` and can be replayed with
 `python3 -B check-budget42-one-exceptional.py`. This leaves
 `(5,21)` and `(5,22)` as the unfinished budget-42 groups.
+
+## Bounded retry of the last two groups
+
+The 30-second retry closed group `(5,22)`, which represents 22
+missing fours and at least five exceptional triples. Its 60,292
+distinct incidence masks left 9,130 after the earlier reductions.
+The score projection checked 9,336 scenarios and produced an empty
+list. Exact refinement accepted that empty projection. Group
+`(5,21)` exhausted the 256 MB Node heap after a previous wall timeout,
+so this group remains open pending a different enumeration method.
+
+Replay with pinned Node.js 26.13.1 and CPython on Linux.
+
+```sh
+skip=$(python3 -c 'import json; print(*[f"{t},{a}" for t,a,_ in json.load(open("budget42-projection-groups.json")) if (t,a) not in {(5,21),(5,22)}])')
+python3 -B run-forty-two-groups.py WORK --node NODE --seconds 90 --group-seconds 30 \
+  --first 5,21 5,22 --skip $skip
+```
+
+The method, exact input and executable hashes are in the earlier
+batch receipts. The retry group receipts are
+`budget42-retry-summary.jsonl`, `budget42-retry-5-22.log`, and
+`budget42-retry-5-21.log`.

@@ -1,0 +1,6 @@
+{"phase":"begin","t":5,"a":22,"d":20}
+{"phase":"end","t":5,"a":22,"d":20,"found":60292,"stars":51162,"exactTs":0,"scored":0,"surviving":9130}
+{"budget":42,"groups":1,"checked":9336,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
