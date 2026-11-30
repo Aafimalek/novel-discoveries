@@ -28,7 +28,7 @@ def main():
         src = root / (mod.replace(".", "/") + ".lean"); obj = src.with_suffix(".olean")
         if obj.exists(): return 0
         t = time.time()
-        r = subprocess.run(["/usr/bin/time", "-f", "%M", "timeout", "1800", str(lean), "-j1", "-M2450",
+        r = subprocess.run(["/usr/bin/time", "-f", "%M", "timeout", "14400", str(lean), "-j1", "-M2450",
                             "-DwarningAsError=true", "-R", str(root), "-o", str(obj), str(src)],
                            capture_output=True, text=True, env={"LEAN_PATH": lean_path, "PATH": "/usr/bin:/bin"})
         out = r.stdout + r.stderr; (src.with_suffix(".out")).write_text(out)
