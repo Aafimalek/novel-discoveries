@@ -1,0 +1,12 @@
+g++ -std=c++20 -O2 -Wall -Wextra -Werror generate-width-three.cpp -o generate-width-three
+./generate-width-three --filter-chain < WIDTH_10_CLASSES > WIDTH_10_RESIDUAL
+python3 census-dual.py 10 10 --classes WIDTH_10_RESIDUAL
+{"n":10,"classes":155,"trivial_chains":0,"chain_witnesses":146,"residual":9}
+Exact sampled agreement: 155 classes, 9 residual
+Mon Nov 30 11:28:29 UTC 2026
+2b19002e1d47b4d50fbfdbb0c6fa490bbef56a998ce03c0cc4a4b2855629f4b2  generate-width-three.cpp
+9118816a546c92ac7f1f7921b3026e734d6815d6b7db5006ebe765027be6faff  /var/tmp/codex-width/generate-width-three-fast
+201f1cf88cafba816e3a67e859c739efe4abe4b9ecc6ebd9e0b15de83b805bbe  /var/tmp/codex-width/codex-width-11.classes
+{"n":10,"classes":397222,"trivial_chains":1,"chain_witnesses":397166,"residual":55}
+Native chain filter and exact residual census reproduce the full independent size-ten verdict.
+{"n": 10, "classes": 55, "posets": 55, "chain_witness": 0, "fork_witness": 46, "primal_fail": 9, "dual_of_fail_certified": 9, "both_fail": 0, "seconds": 0.0}

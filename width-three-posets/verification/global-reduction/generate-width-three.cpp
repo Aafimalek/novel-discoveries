@@ -164,16 +164,106 @@ void print(const Masks& masks, int n) {
         std::cout << ' ' << masks[v];
     std::cout << '\n';
 }
+class ExtensionCounter {
+    const Masks& down;
+    std::array<std::uint32_t, 1 << max_size> known{};
+    unsigned extra_predecessor;
+    int extra_target;
+
+public:
+    ExtensionCounter(const Masks& masks, int a = -1, int b = -1)
+        : down(masks), extra_predecessor(a == -1 ? 0U : 1U << a), extra_target(b) {
+        known[0] = 1;
+    }
+
+    std::uint32_t count(unsigned remaining) {
+        auto& value = known[remaining];
+        if (value != 0)
+            return value;
+        for (unsigned left = remaining; left; left &= left - 1) {
+            const int v = std::countr_zero(left);
+            const unsigned predecessors = down[v] | (v == extra_target ? extra_predecessor : 0U);
+            if (!(predecessors & remaining))
+                value += count(remaining ^ (1U << v));
+        }
+        return value;
+    }
+};
+
+bool has_chain_witness(const Masks& down, const Masks& up, int n) {
+    Masks comparable{};
+    const unsigned full = (1U << n) - 1;
+    for (int v = 0; v < n; ++v)
+        comparable[v] = down[v] | up[v] | (1U << v);
+
+    std::uint32_t total = 0;
+    for (int a = 0; a < n; ++a)
+        for (int b = 0; b < n; ++b) {
+            if ((comparable[a] & (1U << b)) || (down[a] & ~down[b]))
+                continue;
+            const unsigned branch = (up[b] | (1U << b)) & ~up[a];
+            bool chain = true;
+            for (unsigned left = branch; left; left &= left - 1)
+                chain &= !(branch & ~comparable[std::countr_zero(left)]);
+            if (!chain)
+                continue;
+            if (total == 0)
+                total = ExtensionCounter(down).count(full);
+            const auto before = ExtensionCounter(down, a, b).count(full);
+            if (3U * before <= 2U * total)
+                return true;
+        }
+    return false;
+}
+
+void filter_chain_witnesses() {
+    int level = 0;
+    std::uint64_t classes = 0, trivial_chains = 0, witnesses = 0;
+    int n;
+    while (std::cin >> n) {
+        if (n < 1 || n > max_size || (level != 0 && n != level))
+            throw std::invalid_argument("expected complete class rows for one level");
+        level = n;
+        Masks down{};
+        unsigned bit;
+        for (int v = 0; v < n; ++v) {
+            if (!(std::cin >> bit) || bit >= (1U << n) || (bit & (1U << v)))
+                throw std::invalid_argument("invalid strict downset");
+            down[v] = bit;
+        }
+        ++classes;
+        const auto up = transpose(down, n);
+        bool is_chain = true;
+        for (int v = 0; v < n; ++v)
+            is_chain &= (down[v] | up[v] | (1U << v)) == (1U << n) - 1;
+        if (is_chain)
+            ++trivial_chains;
+        else if (has_chain_witness(down, up, n))
+            ++witnesses;
+        else
+            print(down, n);
+    }
+    if (!std::cin.eof() || classes == 0)
+        throw std::invalid_argument("incomplete class stream");
+    std::cerr << "{\"n\":" << level << ",\"classes\":" << classes
+              << ",\"trivial_chains\":" << trivial_chains
+              << ",\"chain_witnesses\":" << witnesses
+              << ",\"residual\":" << classes - trivial_chains - witnesses << "}\n";
+}
 } // namespace
 
 int main(int argc, char** argv) {
     try {
+        std::ios::sync_with_stdio(false);
+        if (argc == 2 && std::string(argv[1]) == "--filter-chain") {
+            filter_chain_witnesses();
+            return 0;
+        }
         if (argc != 3)
-            throw std::invalid_argument("usage: generate-width-three FIRST LAST");
+            throw std::invalid_argument("usage: generate-width-three FIRST LAST | --filter-chain");
         const int first = std::stoi(argv[1]), last = std::stoi(argv[2]);
         if (first < 1 || last < first || last > max_size)
             throw std::invalid_argument("expected 1 <= FIRST <= LAST <= 11");
-        std::ios::sync_with_stdio(false);
         std::vector<Masks> level(1);
         if (first == 1)
             print(level.front(), 1);
