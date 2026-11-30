@@ -109,10 +109,76 @@ Controls:
 
 | Duty | Word | Status | Leaves | Max depth | Certificate SHA-256 |
 | --- | --- | --- | ---: | ---: | --- |
-| C003 | `-----++++` | **closed, checked** ([log](logs/check-C003.log)) | 1,771 | 66 | `f89ee2943baa56c152eac03249998915c1b1cf6f40b3fe07b1685bd7a8adf458` |
-| other 48 close | | running | | | |
+| C003 | `-----++++` | **closed, checked** ([log](logs/coverage-C003.log)) | 1,771 | 66 | `f89ee2943baa56c152eac03249998915c1b1cf6f40b3fe07b1685bd7a8adf458` |
+| 14 additional close | | **closed, checked in the handoff** ([replay log](logs/verify-all.log)) | | | |
+| other 34 close | | open | | | |
 | 122 `low45`, 122 `high6` | | open | | | |
 | W000-high6 ∩ `e ∈ [9,10]` | `------+++` | closed earlier by [anchor-separation](../anchor-separation/README.md) | 68,176 | 24 | `a357b14c…c30b` |
+
+## Bounded certificate and coverage replay
+
+The 293 branch models regenerated with Python 3.14.4 and matched the
+pinned SHA-256 byte for byte. This census contains 171 original duties
+and 122 central orientations. [Regeneration log](logs/census-20261130.log)
+
+`coverage_ledger.py` checks every model's gap domain by finding the
+corresponding exact source rows. All close models force `e = 1`, and
+the low wide models give `4 ≤ e ≤ 9/2`. For all 122 high wide models,
+`−x7 ≤ −88`, `x8 − x9 ≤ −1` and `x9 ≤ 150` sum to
+`e = x8 − x7 ≤ 61`. Combined with the high branch lower row, this
+allows the ledger to check coverage on the finite interval `[6,61]`.
+
+The ledger replays pinned trees independently of the search, with a
+count limit and a wall timeout per certificate. An unsliced checked
+tree covers its full model. Checked slices cover the union of their
+closed intervals intersected with the model's domain. A shared endpoint
+joins consecutive slices, while any open gap prevents closure. A wide
+duty requires both its branch models. A central orientation requires
+all its listed models closed, with close omissions supplied by the
+prior exact screen. Unreplayed, timed-out, or rejected files contribute
+no coverage. The separate ID0/m=9 tree works with an extended source
+and is outside this ledger's automatic credit.
+
+```sh
+python3 -I coverage_ledger.py WORK/duty-models.json WORK/ledger.json --manifest certs/SHA256SUMS --limit 1 --timeout 5
+python3 -B check_coverage_controls.py WORK/duty-models.json
+```
+
+This bounded pass checked C003 and recorded the other 14 handoff
+certificates as awaiting replay in this invocation. To check all
+currently listed certificates, use `--limit 15 --timeout 60` and a
+fresh output path. Pass `--require-complete` to require closure of all
+293 models from the manifests supplied in the same run. Additional
+manifests use the same SHA-256 file format. [C003 ledger log](logs/coverage-C003.log)
+
+The controls cover exact shared endpoints and genuine integer and
+half-integer gaps. They also check one-node certificates outside the
+model's gap domain without granting any model coverage. An insufficient
+Farkas bound and invalid slice headers are rejected. [Control log](logs/coverage-controls.log)
+
+### Two bounded searches
+
+W000-high6 on `[60,61]` reached its 3,200-node limit. C039 reached
+its 15,000-node limit. Both searches returned `limit` and produced
+no certificate. [Producer log](logs/bounded-20261130.log)
+
+The producer used CPython 3.14.4, `highspy==1.13.0` and
+`numpy==2.4.3`, on Linux x86-64. The respective wheel SHA-256
+digests are
+`d3e989c7386fb71ba0ca772d5d5a1ea4de57f919c323a1220e068e485bbffb12`
+and
+`679f2a834bae9020f81534671c56fd0cc76dd7e5182f57131478e23d0dc59e24`.
+The producer's floating-point results guide the search. Only the exact
+certificate checker can grant closure.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+timeout 45s python3 -B sep_bb_fast.py WORK/duty-models.json W000-high6 WORK/W000-high6-e60-61.json.gz --slice 60 61 --limit 3200 --strong 1
+timeout 45s python3 -B sep_bb_fast.py WORK/duty-models.json C039 WORK/C039.json.gz --limit 15000 --strong 1
+```
+
+The recorded runs used the producer from `bcafec6`. The current
+producer validates slice endpoints and requires fresh output paths.
 
 ## Replay
 

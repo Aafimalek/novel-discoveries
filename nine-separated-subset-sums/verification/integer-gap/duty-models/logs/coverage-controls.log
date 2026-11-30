@@ -1,0 +1,8 @@
+Exact interval controls passed: shared endpoint, integer gap, half-integer gap.
+exact singleton outside the domain: verified, no model credit
+unbounded slice outside the domain: verified, no model credit
+weakened lower bound: rejected, no model credit
+reversed endpoints: rejected, no model credit
+boolean lower endpoint: rejected, no model credit
+float lower endpoint: rejected, no model credit
+explicit null slice header: rejected, no model credit

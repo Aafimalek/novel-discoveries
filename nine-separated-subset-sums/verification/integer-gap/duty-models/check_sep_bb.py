@@ -49,10 +49,12 @@ def main(models_path, tree_path, expected=None):
         if len(r) != 9:
             raise SystemExit('bad row width')
         base.append(([Fraction(a) for a in r], Fraction(b)))
-    if sl is not None:
+    if 'slice' in doc:
         # optional e-slice lo <= x8 - x7 <= hi (hi None = unbounded); appended after the duty rows
+        if type(sl) is not list or len(sl) != 2:
+            raise SystemExit('bad slice')
         lo, hi = sl
-        if not isinstance(lo, int) or not (hi is None or (isinstance(hi, int) and hi > lo)):
+        if type(lo) is not int or not (hi is None or (type(hi) is int and hi >= lo)):
             raise SystemExit('bad slice')
         base.append(([Fraction(a) for a in [0] * 6 + [1, -1, 0]], Fraction(-lo)))
         if hi is not None:
@@ -61,11 +63,13 @@ def main(models_path, tree_path, expected=None):
 
     def row_of(key, path):
         if key[0] == 'src' and len(key) == 2:
-            if not (isinstance(key[1], int) and 0 <= key[1] < len(base)):
+            if not (type(key[1]) is int and 0 <= key[1] < len(base)):
                 raise ValueError('bad source index')
             return base[key[1]]
         if key[0] == 'sep' and len(key) == 3:
             c, sg = tuple(key[1]), key[2]
+            if any(type(a) is not int for a in c) or type(sg) is not int:
+                raise ValueError('bad separation row')
             if (c, sg) not in path:
                 raise ValueError('separation row not on path')
             return [Fraction(-sg * a) for a in c], Fraction(-1)
@@ -99,7 +103,7 @@ def main(models_path, tree_path, expected=None):
         if set(node) != {'sep', 'pos', 'neg'}:
             raise ValueError('unknown node (an unresolved point is not a certificate)')
         c = node['sep']
-        if len(c) != 9 or any(a not in (-1, 0, 1) or isinstance(a, bool) for a in c) or not any(c):
+        if len(c) != 9 or any(type(a) is not int or a not in (-1, 0, 1) for a in c) or not any(c):
             raise ValueError('bad separation vector')
         if next(a for a in c if a) != 1:
             raise ValueError('separation vector not normalised')

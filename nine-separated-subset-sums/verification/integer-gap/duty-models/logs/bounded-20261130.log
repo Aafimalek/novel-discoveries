@@ -1,0 +1,2 @@
+{"duty": "W000-high6", "slice": [60, 61], "word": "------+++", "status": "limit", "nodes": 3201, "leaves": 1597, "lps": 3200, "max_depth": 48, "strong": 1, "fallbacks": 0, "max_support": 10, "seconds": 7.2}
+{"duty": "C039", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 15001, "leaves": 7482, "lps": 15000, "max_depth": 85, "strong": 1, "fallbacks": 0, "max_support": 10, "seconds": 20.7}

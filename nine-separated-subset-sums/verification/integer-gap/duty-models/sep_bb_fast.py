@@ -182,6 +182,10 @@ def main():
     p.add_argument('--strong', type=int, default=1)
     p.add_argument('--slice', nargs=2, help='restrict to LO <= x8-x7 <= HI (integers; HI may be inf)')
     a = p.parse_args()
+    if a.limit <= 0 or a.strong <= 0:
+        p.error('--limit and --strong must be positive')
+    if a.out.exists():
+        p.error('output path already exists')
     low_priority()
     sys.setrecursionlimit(100000)
     blob = a.models.read_bytes()
@@ -190,7 +194,12 @@ def main():
     rows = [([int(t) for t in r], int(b)) for r, b in d['rows']]
     sl = None
     if a.slice:
-        lo, hi = int(a.slice[0]), (None if a.slice[1] == 'inf' else int(a.slice[1]))
+        try:
+            lo, hi = int(a.slice[0]), (None if a.slice[1] == 'inf' else int(a.slice[1]))
+        except ValueError:
+            p.error('slice endpoints must be integers, or use inf for the upper endpoint')
+        if hi is not None and hi < lo:
+            p.error('slice endpoints are reversed')
         sl = [lo, hi]
         rows = rows + slice_rows(lo, hi)
     S = Search(rows, a.limit, a.strong)
