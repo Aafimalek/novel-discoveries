@@ -58,3 +58,5 @@ The geometry data now import `TowerArithmetic`, which uses only core rational ar
 Blocks `G510Edges01` through `G510Edges04` also compiled with warnings as errors, bringing the strict build checkpoint to 1,250 exact unit tests. Their source and object receipts are in `geometry-through04.log`. The explicit theorem audit at this checkpoint covers the point-list length and block `G510Edges00`. The aggregate audit awaits the remaining six blocks.
 
 `G510Edges05` then passed the same strict build, extending the checked compilation to 1,500 edge tests. The gate paused again before `G510Edges06`. The exact source, object receipt and memory readings are in `geometry-through05.log`.
+
+The current strict compilation covers **1,750 of 2,504** listed unit tests through `G510Edges06`. `geometry-later-shards.log` records the latest receipts. The aggregate theorem audit is still pending.
