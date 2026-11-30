@@ -324,3 +324,19 @@ python chain-counterexamples.py > chain-counterexamples.log
    `not_globalCertificateReduction_of_high` are computed, not kernel-checked.
    Proving them would require a verified count of linear extensions, for example
    a verified ideal dynamic program.
+
+### Single deletions of the size-eleven primal failures
+
+Among the 199 recorded size-eleven primal failures, 67 have a one-vertex
+deletion isomorphic to a size-ten primal failure and 132 have zero such
+deletions. Across all 2,189 deletions, 79 have that property. Deleting a
+minimal label works for 13 of the 199 posets, and deleting a maximal
+label works for 50. These are counts over the pinned census rows.
+Canonical forms and a separate search for a relation-preserving
+bijection agree on every deletion.
+
+```sh
+python3 -B audit-census11-deletions.py
+```
+
+See `codex-census-11-deletions.log` for hashes and the exact result.

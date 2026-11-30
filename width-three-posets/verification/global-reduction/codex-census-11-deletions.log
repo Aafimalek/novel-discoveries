@@ -1,0 +1,8 @@
+python3 -B audit-census11-deletions.py
+Python 3.13.17
+b42b3feee2c4bfb1ffe2ff7a3ea1dd6c31815abddbb26cc304a5a637f8a879c7  audit-census11-deletions.py
+77e7330d88f3d4705f6a194c43bf03e86735222033ea2c2bf5f6e4ab5d56806e  posets.py
+06c8371b3ec8bfb8331c4104f546111e0405814860b7940e9ffa8d2602612d90  codex-census-10-failures.json
+4634ee14ecac966e264a06adb6c534de380485132ec7f335f899799315c44aba  codex-census-11-failures.json
+2,189 single deletions checked by both canonical forms and direct order isomorphisms
+{"deletions": 79, "maximal": 50, "minimal": 13, "none": 132, "some": 67}
