@@ -177,7 +177,9 @@ compressed ledger `ledger-all-15.json.gz` has SHA-256
 `9c9f7c87ae1e5abb8205ea244d353157e451ecebc46f3e85ff8ffb6b69d88caf`.
 Its decompressed SHA-256 is
 `2fed20a771882d970642e162e49319ad9ab236c21b25893af4c68ac1258a9d1d`.
-The ledger records the checked model and checker digests.
+The ledger records the checked model and checker digests. Its exact
+bytes were generated with the checker at `5695008`, before the later
+folded-rule metadata field was added.
 
 ### Two bounded searches
 
@@ -235,6 +237,19 @@ sets and checks the equality rows in every model. It accepts a
 mixed-format certificate for the archived C003 closure, rejects a
 folded split on a wide model and rejects a folded leaf using the wrong
 path. [Control log](logs/close-fold-controls.log)
+
+The first folded C039 attempt used CPython 3.14.4 and the pinned
+HiGHS/NumPy versions above. It reached the 90-second wall limit before a
+terminal result. The process exited 124 and produced no certificate.
+The C039 duty stays open. [Guarded run log](logs/C039-fold-run.log)
+
+```sh
+(
+  ulimit -v 2500000
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+  nice -n 10 timeout 90s python3 -B sep_bb_fast.py WORK/duty-models.json C039 WORK/C039-fold.json.gz --close-fold --limit 45000 --strong 1
+)
+```
 
 ## Replay
 
