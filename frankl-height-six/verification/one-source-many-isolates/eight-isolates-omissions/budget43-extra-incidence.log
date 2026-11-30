@@ -1,0 +1,16 @@
+82683a973e6a08682342f46e2ac69be06213c4c7806d8813de13aa6aff8b7100  stage-budget43-projection.py
+d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9  /var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node
+7cd5edc8aa319a9658cc443fc6c8a9a5afc3538e119da1a43ca449a592b40193  enumerate-budget43.cjs
+aeecdc8a663a0b75bedeeecfeec4f4e97da873ce31368e82841418a30fafeaf0  project-five-exceptional-43.cpp
+ef931f5253742f5dd0a151f1a62b539f7b686c6f71bb4b062b14c1cd516e0f39  refine-budget43.py
+cf38cb6d65fbcfb8d4be5a9dce75277a6ee56239b3186cd9f7e248c649210e89  budget43-projection-groups.json
+49 necessary groups; t=1 groups [14, 15, 16, 17]
+One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {14: (20, 14), 15: (20, 14), 16: (23, 14)}
+Extra group exclusions by degree: [(1, 17), (2, 19), (2, 20), (3, 22), (4, 23), (4, 24)]
+Group exclusions by shadow or missing-six bounds: [(1, 14), (1, 15), (1, 16), (2, 10), (2, 11), (2, 12), (2, 13)]
+36 groups remain after the incidence filters
+d8b561c67a5c652062abd3a75fa71703cb77e907dd97268c66089e1671286d96  budget43-remaining-groups.json
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+Empty exact-refinement control matched the budget-42 bytes.

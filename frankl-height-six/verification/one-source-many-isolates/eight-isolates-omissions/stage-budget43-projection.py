@@ -31,20 +31,22 @@ def colex_shadow(n, source_rank, family_size):
     return len({q for s in source[:family_size] for q in combinations(s, source_rank - 1)})
 
 
-def independent_groups(*, exact_exception_cap=False):
+def independent_groups(*, exact_exception_cap=False, shadow_and_six_caps=False):
     bounds = {}
     for t, a in product(range(6), range(BUDGET + 1)):
         if a < colex_shadow(8, 5, t):
             continue
+        a_bound = (4 * a - colex_shadow(8, 4, a)) // 3 if shadow_and_six_caps else a
         for d in range(BUDGET - a + 1):
             incidence = 4 * d + min(t, d) if exact_exception_cap and t < 5 else 5 * d
             if incidence < 3 * a:
                 continue
             if t == 5 or any(
                 40 - 6 * min(t, d) - 2 * t - 2 * b - 4 * c <= 0
-                for b in range(min(a, BUDGET - a - d) + 1) for c in range(2)
+                for b in range(min(a, a_bound, BUDGET - a - d) + 1) for c in range(2)
                 if a + b + c + d <= BUDGET
-                and (c == 0 or (a >= 10 and d >= 10 and b >= 5))
+                and (c == 0 or (a >= 10 and d >= 10 and b >= 5
+                                and (not shadow_and_six_caps or 3 * b + 25 <= 4 * a)))
             ):
                 bounds[t, a] = d
     return bounds
@@ -90,10 +92,11 @@ def main():
     print(f"{len(groups)} necessary groups; t=1 groups {sorted(a for t, a in groups if t == 1)}")
     shadow = excluded_one_exceptional(groups)
     degree_bounds = independent_groups(exact_exception_cap=True)
-    remaining = {(t, a): d for (t, a), d in degree_bounds.items() if not (t == 1 and a in shadow)}
+    remaining = independent_groups(exact_exception_cap=True, shadow_and_six_caps=True)
     print(f"One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {shadow}")
     print(f"Extra group exclusions by degree: {sorted(groups.keys() - degree_bounds.keys())}")
-    print(f"{len(remaining)} groups remain after both filters")
+    print(f"Group exclusions by shadow or missing-six bounds: {sorted(degree_bounds.keys() - remaining.keys())}")
+    print(f"{len(remaining)} groups remain after the incidence filters")
     assert not any(t == 1 for t, _ in remaining)
     surviving = [(t, a, d) for (t, a), d in sorted(remaining.items())]
     path = args.output / "budget43-remaining-groups.json"

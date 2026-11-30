@@ -116,7 +116,7 @@ In each case (4a<|partial A|+3b) using the shadow argument at
 The fourth group, ((t,a)=(1,17)), falls under the stronger incidence
 bound: it needs (dge13), so (a+b+dge44).
 This closes all one-exceptional-triple cases at budget 43 under
-the stated assumptions. Forty groups remain for the full projection.
+the stated assumptions.
 
 ```sh
 python3 -B stage-budget43-projection.py "$WORK" --node "$NODE"
@@ -131,7 +131,29 @@ the generated refiner against the empty control.
 
 ```sh
 (ulimit -v 2500000; timeout 30 nice -n 10 "$NODE" --max-old-space-size=256 \
-   "$WORK/enumerate-budget43.cjs" 43 2,10) > "$WORK/projected-2-10.json"
-python3 -B "$WORK/refine-budget43.py" "$WORK/projected-2-10.json" \
-  "$WORK/refined-2-10.json" --budget 43
+   "$WORK/enumerate-budget43.cjs" 43 2,14) > "$WORK/projected-2-14.json"
+python3 -B "$WORK/refine-budget43.py" "$WORK/projected-2-14.json" \
+  "$WORK/refined-2-14.json" --budget 43
 ```
+
+The shadow argument also gives a uniform upper bound on (b).
+If (sigma(a)) is the lower-shadow size of the first (a)
+fours in colex, then (3b+sigma(a)le4a). This follows because
+the complements of the missing fives each have degree at least
+four, and every other shadow triple has degree at least one.
+
+If (c=1), let (fge5) be the number of missing fives
+contained in the missing six. Their incidences require at
+least (2f) internal missing fours, since each internal four
+has at most two extensions in that six. Each of the (b-f)
+external missing fives contains at most one internal four
+and therefore needs at least three external missing fours.
+Each external four has at most four five-extensions, so
+[
+  3(b-f) le 4(a-2f), qquad 3b+25le 4a .
+]
+Applying both bounds to the necessary group list excludes
+((2,10),(2,11),(2,12),(2,13)) in addition to the one-exceptional
+groups. Exactly 36 coarse groups remain. The updated
+[receipt](budget43-extra-incidence.log) records both derivations'
+group checks and the reduced list hash.
