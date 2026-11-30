@@ -53,7 +53,13 @@ def case_modules(args, tag, scope, ncore):
     # names of the validity predicate and its theorems; --csort: coordinate-sorted (m = 1)
     V, Vargs, sem = "Valid", f"{N} {m}", "SmallCases"
     nm = {k: k for k in ("valid_of_cube", "valid_of_lemmas", "AllValid", "no_design_of_valid")}
-    if args.asym:
+    if args.mh:
+        assert m == 2
+        base, hok = f"LatinGap.Small.okClauseMH {N}", f"(LatinGap.Small.valid_okClauseMH (N := {N}))"
+        V, Vargs, sem = "ValidM", f"{N}", "SmallMinHighs"
+        nm = {"valid_of_cube": "validM_of_cube", "valid_of_lemmas": "validM_of_lemmas",
+              "AllValid": "AllValidM", "no_design_of_valid": "no_design_of_validM (by norm_num)"}
+    elif args.asym:
         assert m == 2
         base, hok = f"LatinGap.Small.okClauseS {N}", f"(LatinGap.Small.valid_okClauseS (N := {N}))"
         V, Vargs, sem = "ValidS", f"{N}", "SmallAnchorSym"
@@ -75,15 +81,18 @@ def case_modules(args, tag, scope, ncore):
     lemmas = [(t, parse_ints(c)) for t, c in (x.split(":", 1) for x in args.lemma)]
     lemma_list = "[" + ",\n    ".join(f"({lean_list(c)}.map Sat.Literal.negate)"
                                       for _, c in lemmas) + "]"
-    # a lemma name ending in "!" is a case proved for plain `Valid N m`; lift it
+    # a lemma name ending in "!" is a case proved for plain `Valid N m`, one ending in "~"
+    # a case proved for `ValidS N`; lift it to the predicate of this case
     lift = {"ValidS": "LatinGap.Small.validS_of_valid ",
-            "ValidC": "LatinGap.Small.validC_of_valid ", "Valid": ""}[V]
+            "ValidC": "LatinGap.Small.validC_of_valid ", "Valid": "",
+            "ValidM": "LatinGap.Small.validM_of_valid "}[V]
+    liftS = {"ValidM": "LatinGap.Small.validM_of_validS "}.get(V, "")
     all_valid = "trivial"
     for t, _ in reversed(lemmas):
-        pre = lift if t.endswith("!") else ""
-        all_valid = (f"And.intro ({pre}LatinGap.Small.{t.rstrip('!').upper()}.valid) "
+        pre = lift if t.endswith("!") else liftS if t.endswith("~") else ""
+        all_valid = (f"And.intro ({pre}LatinGap.Small.{t.rstrip('!~').upper()}.valid) "
                      f"({all_valid})")
-    imports = "".join(f"import {t.rstrip('!').upper()}Linked\n" for t, _ in lemmas)
+    imports = "".join(f"import {t.rstrip('!~').upper()}Linked\n" for t, _ in lemmas)
     yield f"{tag}CoreOk", f'''import {tag}ProofCore
 import {sem}
 import SmallCheck
@@ -192,6 +201,8 @@ def main():
     ap.add_argument("--hints", type=int, default=45000)
     ap.add_argument("--cache", type=int, default=1024)
     ap.add_argument("--match", action="store_true", help="minimum one with matching clauses")
+    ap.add_argument("--mh", action="store_true",
+                    help="minimum two with anchor-symmetry and min-highs clauses (SmallMinHighs)")
     ap.add_argument("--asym", action="store_true",
                     help="minimum two with anchor-symmetry clauses (SmallAnchorSym)")
     ap.add_argument("--csort", action="store_true",
