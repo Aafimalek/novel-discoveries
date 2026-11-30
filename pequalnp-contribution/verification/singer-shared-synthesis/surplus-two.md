@@ -71,4 +71,7 @@ python3 -c 'from replay import problem; print(*problem(0)[0], sep="\n"); print(0
 timeout 60 nice -n 10 "$SCRATCH/witness_check" 11 path6 < "$SCRATCH/orbit0.txt"
 ```
 
-The global threshold command is a search target. `path-worth-control.log` records the passed local controls.
+The orbit-zero threshold replay completed. Its augmented game value is still
+below 11, so this local improvement alone gives no stronger global bound.
+`codex-orbit0-path-threshold.log` pins the input, binary and verdict.
+`path-worth-control.log` records the passed local transfer controls.
