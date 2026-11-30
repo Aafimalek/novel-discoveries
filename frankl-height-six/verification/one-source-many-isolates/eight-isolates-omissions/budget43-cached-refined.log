@@ -1,0 +1,27 @@
+7cd5edc8aa319a9658cc443fc6c8a9a5afc3538e119da1a43ca449a592b40193  enumerate-budget43.cjs
+d5d67adaa4fdbec6433f5116df23fead491c581ee56bf84eef2ffca88e4e0e66  project-five-exceptional-43.cpp
+3c55480e1ece76ede741f6b3b939d39749a0ad3b44a6c0de84e4c2dde086d23b  refine-budget43.py
+cf38cb6d65fbcfb8d4be5a9dce75277a6ee56239b3186cd9f7e248c649210e89  budget43-projection-groups.json
+49 necessary groups; t=1 groups [14, 15, 16, 17]
+One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {14: (20, 14), 15: (20, 14), 16: (23, 14)}
+Extra group exclusions by degree: [(1, 17), (2, 19), (2, 20), (3, 22), (4, 23), (4, 24)]
+Group exclusions by shadow or missing-six bounds: [(1, 14), (1, 15), (1, 16), (2, 10), (2, 11), (2, 12), (2, 13)]
+36 groups remain after the incidence filters
+d8b561c67a5c652062abd3a75fa71703cb77e907dd97268c66089e1671286d96  budget43-remaining-groups.json
+5440140003366d8b9bcd20469a2b48711d353ad1fc1f8547fd32daf813cbea8d  stage-budget43-projection.py
+dc5278d4a1485cfaf6a0460ff5d572c926cc0aa2837a16b8fdfff65a8257f655  refine-forty-one.py
+projected_cases: 150
+feasible_five_six_choices: 66
+open_cases: 18
+Cached refiner control 3-16 matched byte for byte.
+projected_cases: 131
+feasible_five_six_choices: 169
+open_cases: 36
+Cached refiner control 4-18 matched byte for byte.
+Resume exact refinement of the bounded 3,17 projection
+projected_cases: 5985
+feasible_five_six_choices: 1764
+open_cases: 360
+elapsed_s=12.61 peak_rss_kib=21348 exit=0
+6e9a3a0cb0251f6a5f245155155971fe957b854d9f2d2330a30a44b98afdcc72  /var/tmp/codex-frankl/budget43-small-batch/projected-3-17.json
+f829461fc984735d3000db7677fdd3420fca5bf7f1ae871146d37acc56a96b94  /var/tmp/codex-frankl/budget43-cached-refined/refined-3-17.json

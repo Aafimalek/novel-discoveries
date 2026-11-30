@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 BUDGET = 43
 NODE_SHA = "b562e015a997c613e72e2eff6082ce5ae54bbfd8eb864f26f7cfc8a74630ae76"
 CPP_SHA = "b2b8d7675ea4ad07dc02edfdbdba73db592363c49139af54c1250d3ed06f171c"
-REFINER_SHA = "0176ff320260a159489fb0bdf4c86533a3b293f2958831478503a5345e0f3ebd"
+REFINER_SHA = "dc5278d4a1485cfaf6a0460ff5d572c926cc0aa2837a16b8fdfff65a8257f655"
 
 
 def stage_file(name, output, expected, edits):

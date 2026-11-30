@@ -2,6 +2,7 @@
 """Refine projected score cases using exact five- and six-hole sets."""
 import argparse
 import json
+from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 
@@ -22,6 +23,7 @@ def decode_mask(text):
     return frozenset(row for i, row in enumerate(FOURS) if bits >> i & 1)
 
 
+@lru_cache(maxsize=16384)
 def independent_number(exceptional, holes5, cap):
     present5 = set(FIVES) - set(holes5)
     union_has_chain = {
@@ -35,26 +37,35 @@ def independent_number(exceptional, holes5, cap):
     return 0
 
 
+@lru_cache(maxsize=8192)
+def shape(raw):
+    missing4 = decode_mask(raw)
+    exceptional = tuple(t for t in TRIPLES if all(
+        f in missing4 for f in FOURS if subset(t, f)
+    ))
+    eligible5 = tuple(f for f in FIVES if sum(subset(q, f) for q in missing4) >= 4)
+    return len(missing4), exceptional, eligible5
+
+
+@lru_cache(maxsize=16384)
+def six_choices(holes5):
+    return tuple(six for six in SIXES if sum(subset(f, six) for f in holes5) >= 5)
+
+
 def refine(rows, budget):
     input_cases = 0
     exact_cases = 0
     open_cases = []
     for row in rows:
-        missing4 = decode_mask(row["raw"])
-        exceptional = tuple(t for t in TRIPLES if all(
-            f in missing4 for f in FOURS if subset(t, f)
-        ))
-        eligible5 = tuple(f for f in FIVES if sum(subset(q, f) for q in missing4) >= 4)
-        if (len(missing4) != row["a"] or list(exceptional) != row["exceptional"]
+        count4, exceptional, eligible5 = shape(row["raw"])
+        if (count4 != row["a"] or list(exceptional) != row["exceptional"]
                 or list(eligible5) != row["possibleFives"]):
             raise ValueError("projected row disagrees with independent rank scan")
         if row["a"] + row["b"] + row["c"] + row["d"] > budget or row["c"] not in (0, 1):
             raise ValueError("projected row exceeds the scoped budget")
         input_cases += 1
         for holes5 in combinations(eligible5, row["b"]):
-            possible_hole6 = (None,) if not row["c"] else tuple(
-                six for six in SIXES if sum(subset(f, six) for f in holes5) >= 5
-            )
+            possible_hole6 = (None,) if not row["c"] else six_choices(holes5)
             if not possible_hole6:
                 continue
             cap = row.get("e", len(exceptional))

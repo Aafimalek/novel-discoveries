@@ -398,3 +398,24 @@ remaining. Replay the pattern transfer with
 `python3 -B check-budget43-three-sixteen.py`, and see the
 [stream receipt](budget43-small-batch.log) for the individual
 projector commands and hashes.
+
+The exact refiner now caches the rank scan by four-hole mask, the
+eligible sixes by the selected fives, and the repeat bound by its
+exact inputs. The budget-42 controls remained byte identical.
+The interrupted ((3,17)) refinement completed, giving 360
+residual cases. Every one has the old three-repeated-triple
+parameters (b=7,c=1), so (L=4) or 5 and the same score
+bound as in the earlier capacity argument applies. The upper
+chains and rank-five join requirements in these 360 rows were
+rechecked, yielding capacities at most 57 for (L=4) and 68
+for (L=5), both below 176. This excludes ((3,17)).
+
+The remaining 13 projections and their exact refinements also
+completed. Ten returned empty refined lists. The only remaining
+nonempty groups were ((3,18),(4,17),(4,18)), with 180, 3, and
+107 rows respectively. The optimized refiner and all bounded
+commands are pinned in
+[the cache replay](budget43-cached-refined.log) and
+[the final projection sweep](budget43-small-cached-batch.log).
+Run `python3 -B exclude-budget43-three-seventeen.py` to replay
+the ((3,17)) capacity exclusion.
