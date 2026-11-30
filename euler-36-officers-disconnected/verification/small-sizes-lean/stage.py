@@ -53,7 +53,13 @@ def case_modules(args, tag, scope, ncore):
     # names of the validity predicate and its theorems; --csort: coordinate-sorted (m = 1)
     V, Vargs, sem = "Valid", f"{N} {m}", "SmallCases"
     nm = {k: k for k in ("valid_of_cube", "valid_of_lemmas", "AllValid", "no_design_of_valid")}
-    if args.csort:
+    if args.asym:
+        assert m == 2
+        base, hok = f"LatinGap.Small.okClauseS {N}", f"(LatinGap.Small.valid_okClauseS (N := {N}))"
+        V, Vargs, sem = "ValidS", f"{N}", "SmallAnchorSym"
+        nm = {"valid_of_cube": "validS_of_cube", "valid_of_lemmas": "validS_of_lemmas",
+              "AllValid": "AllValidS", "no_design_of_valid": "no_design_of_validS"}
+    elif args.csort:
         assert m == 1
         base, hok = f"LatinGap.Small.okClauseC {N}", f"(LatinGap.Small.valid_okClauseC (N := {N}))"
         V, Vargs, sem = "ValidC", f"{N}", "SmallCoordSort"
@@ -181,6 +187,8 @@ def main():
     ap.add_argument("--hints", type=int, default=45000)
     ap.add_argument("--cache", type=int, default=1024)
     ap.add_argument("--match", action="store_true", help="minimum one with matching clauses")
+    ap.add_argument("--asym", action="store_true",
+                    help="minimum two with anchor-symmetry clauses (SmallAnchorSym)")
     ap.add_argument("--csort", action="store_true",
                     help="minimum one, matching and coordinate-sorting clauses (SmallCoordSort)")
     ap.add_argument("--cube", default=None,
