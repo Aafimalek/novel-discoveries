@@ -83,3 +83,21 @@ The replay pins the imported `TowerArithmetic` object in
 Comparing the full solver CNF in one Lean goal exceeded the memory
 limit with `decide +kernel` and then hit the wall limit with `rfl`.
 Both runs are recorded in `whole-formula-attempts.log`.
+
+The concrete theorem `HN.G510.real_edges_unit` also passed the strict
+one-worker build. For each pair in the pinned edge list, the real
+coordinates obtained by evaluating the rational tower at the square
+roots of 3, 5, and 11 have squared Euclidean distance one. The audit
+reports `propext`, `Classical.choice`, and `Quot.sound`.
+The [replay receipt](real-edges-audit.log) pins both dependency objects.
+
+After checking the aggregate geometry and compiling `RealTowerSoundness`,
+put `G510RealEdges.lean` in the fresh real-arithmetic overlay and run the
+following with the overlay, aggregate build, and pinned Mathlib on
+`LEAN_PATH`.
+
+```sh
+python3 "$REPLAY/g510_memory.py"
+timeout 115 nice -n 10 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true \
+  -R "$OVERLAY" -o "$OVERLAY/G510RealEdges.olean" "$OVERLAY/G510RealEdges.lean"
+```
