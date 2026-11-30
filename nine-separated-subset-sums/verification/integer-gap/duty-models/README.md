@@ -1,0 +1,127 @@
+# Regenerated duty models and separation certificates
+
+**Status: work in progress. The bounds remain 149–161.** This directory
+rebuilds the exact models of all open duties from pinned archives. It then
+closes duties one at a time by an exact unit-separation branch-and-bound.
+See the [progress table](#progress) for what is certified.
+
+## Where the duty sources come from
+
+The previous agent closed the `e ∈ [9,10]` slice of the ID0 wide duty
+([anchor-separation](../anchor-separation/README.md)). Its input,
+`source-id000-m9.json`, came from a "continuous pilot" with ranked anchor
+prefixes and rank labels. **The generator of that pilot is not in this
+repository.** I searched every branch and every committed `.tar.gz` in the
+history of `novel-discoveries` (538 commits, 46 refs) and found only the
+ID0/m=9 file. A source in that format cannot be regenerated faithfully, so
+none were invented.
+
+What can be regenerated exactly is the duty itself. The 171 open duties are
+the output of two verified screens:
+
+* [close-triple slot grammar](../../rank-cuts-below-150/close-triple-slot-grammar/RESULTS.md):
+  of 122 central orientations, 73 close duties are certified and **49 close
+  duties remain** (`x7 = x8 − 1`, `x9 = x8 + 1`);
+* [reflected wide split](../../rank-cuts-below-150/reflected-wide-bands/RESULTS.md):
+  `4.5 ≤ e < 6` is removed for every wide candidate (`e = x8 − x7`). Each of
+  the **122 wide duties** is the union of a `low45` branch (`4 ≤ e ≤ 4.5`)
+  and a `high6` branch (`e ≥ 6`).
+
+That gives 122 + 49 = 171 duties and 122·2 + 49 = **293 branch models**.
+`build_duty_models.py` calls the archived generator code itself:
+`reflected_split.model(branch, word)` and `close_total_root.model(word)`.
+The close survivors are the 69 close words minus the 20 with exact
+certificates in `close-total-*.json`. It checks both archives against the
+SHA-256 pinned in the repo before extracting them. It runs no solver and needs
+only the standard library.
+
+| File | SHA-256 |
+| --- | --- |
+| `exact-reflected-replay.tar.gz` (input) | `44cdc587d39deb080b22c30ffe2c30c355d9a004e52da1bf3112fcb2b6f933a7` |
+| `close-triple-replay.tar.gz` (input) | `53fb7ef2568a509ba5695d3b63960f95af6b69719525498ea5c0822462f771aa` |
+| `duty-models.json` (output, 293 models) | `c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c` |
+
+Duty ids: `W###-low45` and `W###-high6` for the wide branches of shortlist
+word `###` (0–121, the archived order), and `C###` for a close duty, using
+the same word index. Rows mean `a·x ≤ b`. Strict archived rows (`x9 < 150`,
+central sum `< 2`) are relaxed to `≤`, which only enlarges each model.
+
+**Link to the ID0/m=9 source.** `check_id0_m9_link.py` checks that the 45
+`prior[i]` rows of `source-id000-m9.json` equal, in order, the 45 rows of
+`W000-high6` ([log](logs/id0-m9-link.log)). The source is that model plus
+`x8 − x7 ∈ [9,10]` and 154 pilot rows. So ID0/m=9 is exactly the `e ∈ [9,10]`
+slice of `W000-high6`.
+
+### Why the list is exhaustive
+
+Suppose nine reals have unit-separated subset sums and `x9 < 150`. By the
+Lean-checked bound, `x9 ≥ 149`, and [only-floor-148](../../rank-cuts-below-150/only-floor-148/README.md)
+gives `148 ≤ x8 < 149`. The [normalized root](../../rank-cuts-below-150/close-triple-slot-grammar/)
+(archived in the close-triple replay under `two-way-root/normalized-root`)
+replaces `(x8, x9)` by `(C − ½, C + ½)` while keeping the labeled subset order
+and separation, and without raising `x9`. Its exact screen leaves 124 of the 512
+central orientations, and two more exact rejections leave 122.
+The [global block normalization](../../rank-cuts-below-150/close-triple-slot-grammar/)
+(`two-way-root/global-block-normalization.md` in the same archive) leaves two
+branches per orientation: pair-wide (`e ≥ 2`) and triple-close (`e = 1`).
+The written `e ≥ 3`, `e ≥ 4` and reflected `[4.5,6)` results, together with the
+close-triple total row, then give exactly the 293 models here, as rows added
+to that prefix. Every implication in this chain is a written proof in the
+cited packets; none is Lean.
+
+**Consequently**, if all 293 branch models close, no normalized configuration
+exists, and the lower bound rises to 150. Closing every duty of one word
+(`C###`, or the close certificate in the archive, plus both `W###` branches)
+excludes that whole central orientation. **No bound changes until every
+model closes.**
+
+## Method: unit-separation branch-and-bound
+
+`sep_bb.py` uses only two hypotheses: the duty rows, and
+`|c·x| ≥ 1` for each of the 9,841 normalized `c ∈ {−1,0,1}^9 \ {0}`.
+At each node, an elastic float LP (SciPy 1.17.0 HiGHS) either finds a point
+or reports infeasibility.
+
+* At a point, the search branches on the vector `c` with the smallest
+  `|c·x| < 1`, into `c·x ≥ 1` and `c·x ≤ −1`.
+* At an infeasible node, `../anchor-separation/exactlp.py` computes exact
+  rational Farkas multipliers on the dual support, falling back to all rows.
+
+A point satisfying all 9,841 constraints would be reported instead of a
+certificate. It would then be validated independently on all 512 subset sums.
+None has occurred.
+
+`check_sep_bb.py` is a standard-library checker that does not import the
+search. It rebuilds the rows from `duty-models.json` (hash pinned) and the
+branch path. It checks both children at every separation node and sums every
+leaf exactly.
+
+Controls:
+
+* `tamper_sep.py` applies six corruptions, and the checker rejects each
+  ([log](logs/tamper-C003.log)).
+* `control_rows_feasible.py` gives exact rational points satisfying all rows
+  of `C003`, `W000-low45` and `W000-high6` but violating separation
+  ([log](logs/control-rows-feasible.log)). So the rows alone are consistent,
+  and separation is what closes a duty.
+
+## Progress
+
+| Duty | Word | Status | Leaves | Max depth | Certificate SHA-256 |
+| --- | --- | --- | ---: | ---: | --- |
+| C003 | `-----++++` | **closed, checked** ([log](logs/check-C003.log)) | 1,771 | 66 | `f89ee2943baa56c152eac03249998915c1b1cf6f40b3fe07b1685bd7a8adf458` |
+| other 48 close | | running | | | |
+| 122 `low45`, 122 `high6` | | open | | | |
+| W000-high6 ∩ `e ∈ [9,10]` | `------+++` | closed earlier by [anchor-separation](../anchor-separation/README.md) | 68,176 | 24 | `a357b14c…c30b` |
+
+## Replay
+
+```sh
+python3 -I build_duty_models.py \
+  ../../rank-cuts-below-150/reflected-wide-bands/exact-reflected-replay.tar.gz \
+  ../../rank-cuts-below-150/close-triple-slot-grammar/close-triple-replay.tar.gz duty-models.json
+python3 -I check_sep_bb.py duty-models.json certs/C003.json.gz
+python3 -I tamper_sep.py duty-models.json certs/C003.json.gz
+# regenerate a certificate (scipy==1.17.0, numpy==2.4.3):
+python3 sep_bb.py duty-models.json C003 C003.json.gz
+```

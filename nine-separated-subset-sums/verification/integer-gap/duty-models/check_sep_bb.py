@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Independent exact checker for a unit-separation exclusion tree of one duty.
+
+Standard library only; does not import the search code.  It loads the duty's
+rows from duty-models.json (SHA-256 pinned), then walks the tree and checks
+  * each separation node has a nonzero normalized c in {-1,0,1}^9 (first
+    nonzero entry +1) and exactly the two children 'pos' (c.x >= 1) and
+    'neg' (c.x <= -1);
+  * each leaf lists rows valid on its path (duty rows or separation rows of
+    that path) with multipliers y > 0, sum y_i a_i = 0 and sum y_i b_i < 0.
+Anything else (e.g. an unresolved point) fails.
+Usage: check_sep_bb.py duty-models.json TREE.json.gz [EXPECTED_TREE_SHA256]
+"""
+import gzip, json, sys
+from fractions import Fraction
+from hashlib import sha256
+
+MODELS_SHA = 'c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c'
+
+
+def strict_pairs(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError('duplicate key ' + k)
+        out[k] = v
+    return out
+
+
+def main(models_path, tree_path, expected=None):
+    mb = open(models_path, 'rb').read()
+    if sha256(mb).hexdigest() != MODELS_SHA:
+        raise SystemExit('models hash mismatch')
+    tb = open(tree_path, 'rb').read()
+    if expected and sha256(tb).hexdigest() != expected:
+        raise SystemExit('tree hash mismatch')
+    doc = json.loads(gzip.decompress(tb), object_pairs_hook=strict_pairs)
+    if set(doc) != {'models_sha256', 'duty', 'tree'} or doc['models_sha256'] != MODELS_SHA:
+        raise SystemExit('bad tree header')
+    models = json.loads(mb)
+    match = [d for d in models['duties'] if d['id'] == doc['duty']]
+    if len(match) != 1:
+        raise SystemExit('unknown duty')
+    base = []
+    for r, b in match[0]['rows']:
+        if len(r) != 9:
+            raise SystemExit('bad row width')
+        base.append(([Fraction(a) for a in r], Fraction(b)))
+    stats = {'sep_nodes': 0, 'leaves': 0, 'max_depth': 0}
+
+    def row_of(key, path):
+        if key[0] == 'src' and len(key) == 2:
+            if not (isinstance(key[1], int) and 0 <= key[1] < len(base)):
+                raise ValueError('bad source index')
+            return base[key[1]]
+        if key[0] == 'sep' and len(key) == 3:
+            c, sg = tuple(key[1]), key[2]
+            if (c, sg) not in path:
+                raise ValueError('separation row not on path')
+            return [Fraction(-sg * a) for a in c], Fraction(-1)
+        raise ValueError('bad row key')
+
+    stack = [(doc['tree'], frozenset(), 0)]
+    while stack:
+        node, path, depth = stack.pop()
+        if 'farkas' in node:
+            if set(node) != {'farkas'}:
+                raise ValueError('leaf keys')
+            tot = [Fraction(0)] * 9
+            rhs = Fraction(0)
+            seen = set()
+            for key, y in node['farkas']:
+                kk = json.dumps(key)
+                if kk in seen:
+                    raise ValueError('duplicate row in leaf')
+                seen.add(kk)
+                y = Fraction(y)
+                if y <= 0:
+                    raise ValueError('nonpositive multiplier')
+                co, b = row_of(key, path)
+                for j in range(9):
+                    tot[j] += y * co[j]
+                rhs += y * b
+            if any(tot) or not rhs < 0:
+                raise ValueError('leaf is not a Farkas contradiction')
+            stats['leaves'] += 1
+            continue
+        if set(node) != {'sep', 'pos', 'neg'}:
+            raise ValueError('unknown node (an unresolved point is not a certificate)')
+        c = node['sep']
+        if len(c) != 9 or any(a not in (-1, 0, 1) or isinstance(a, bool) for a in c) or not any(c):
+            raise ValueError('bad separation vector')
+        if next(a for a in c if a) != 1:
+            raise ValueError('separation vector not normalised')
+        stats['sep_nodes'] += 1
+        stats['max_depth'] = max(stats['max_depth'], depth + 1)
+        stack.append((node['pos'], path | {(tuple(c), 1)}, depth + 1))
+        stack.append((node['neg'], path | {(tuple(c), -1)}, depth + 1))
+    print(json.dumps({'verified': True, 'duty': doc['duty'], 'word': match[0]['word'], **stats,
+                      'tree_sha256': sha256(tb).hexdigest()}))
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:])
