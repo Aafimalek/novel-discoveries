@@ -329,3 +329,53 @@ cmp "$WORK/control-refined.json" refined-focus42.json
 ```
 
 [Exact controls and source hashes](budget43-small-controls.log).
+
+## Excluding two exceptional triples and fifteen four holes
+
+Take (t=2,a=15). The score requires (b+2cge12). If (c=0),
+the colex bound gives (12le ble13). The lower shadow of the
+complement family (A) has at most 24 triples. A support of at
+most six labels could give no degree-four shadow triple, so
+the support has at least seven labels. Choose a label of minimum
+positive degree (rle8). The same two-part shadow bound as
+for ((2,14)) gives at least 25 shadow triples for (rge2).
+Thus (r=1). Removing the sole four using that label leaves
+14 fours. If those used at least seven labels, their shadow
+would have at least 23 triples and the deleted four would add
+three shadow triples containing its label. So those 14 fours
+use at most six labels. Each shadow triple there has degree
+at most three. The deleted four can raise the degree of only
+one triple avoiding its label, and a triple containing it has
+degree one. There cannot be twelve degree-four shadow triples.
+
+If (c=1), then (10le ble11) by the missing-six bound.
+Fix the missing six. Let (f) be the count of internal five
+holes, and (a_i,b_i) the numbers of four and five holes with
+exactly (i) outside points. The internal holes consume at
+least (2f) fours. Each single-outside five hole needs three
+single-outside four holes and each of those has at most three
+such extensions, so (b_1le a_1). A double-outside five hole
+needs at least one single-outside and at least two double-outside
+four holes. A single-outside four has just one possible
+double-outside five extension. Thus (b_2le a_1) and
+(2b_2le4a_2). If (a_2le2), each double-outside five
+requires at least two single-outside fours and (2b_2le a_1).
+The total exterior incidence is bounded by
+(3b_1+4b_2le4a_1+min(b_2,4)a_2).
+The only surviving profile is
+((b,f,a_1,a_2,b_1,b_2)=(10,5,5,0,5,0)).
+
+In this profile all exterior incidence bounds are equalities.
+A single-outside four hole has three extensions with the same
+outside point, and all three must be missing. Remove that
+outside point and let (T) be the internal triple from the
+four. The three extending internal fours all contain (T).
+Each needs two other internal triples producing four holes
+with the same outside point. The three internal fours share
+only (T) in pairs, so the six other triples are distinct.
+This would require at least seven single-outside four holes.
+
+Both cases contradict (t=2,a=15). The independent finite
+[check](budget43-two-fifteen.log) replays the colex and exterior
+counts with `python3 -B audit43-two-fifteen.py`. This leaves
+20 previously unclosed budget-43 groups.
