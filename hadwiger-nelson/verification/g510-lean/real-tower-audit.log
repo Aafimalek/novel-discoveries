@@ -1,0 +1,9 @@
+Lean 4.36.0 revision 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9. Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+The host memory gate runs before Lean. Build imports the pinned checked TowerArithmetic object.
+timeout 115 nice -n 10 lean -j1 -M2450 -DwarningAsError=true -R WORK -o RealTowerSoundness.olean RealTowerSoundness.lean
+1b6f18fc52c9e1f017dc3eec2d5371a89efa90e8eb856fc1a8e362ab58b548b6  RealTowerSoundness.lean
+cbebae6e69842a6be2feddb41d402ea2261b16dbf8e71c9b6cad9bbcfad66441  RealTowerSoundness.olean
+83b18d86f71fcc87c9781ec861cf83fbcda8e5b7867420f6fb81b0751a488e1e  TowerArithmetic.olean
+'PlaneColouring.Tower.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneColouring.real_sq_dist_of_towerUnitTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=23.66 peak_rss_kib=2208056 exit=0

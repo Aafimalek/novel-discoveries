@@ -70,3 +70,16 @@ use `propext`, `Classical.choice`, and `Quot.sound`, and `edges_length`
 uses only `propext`. The strict commands and exact source and object
 hashes are in `geometry-aggregate-audit.log`. The Euclidean interpretation,
 exact CNF identity, and terminal LRAT replay are separate obligations.
+
+The split real-arithmetic module `RealTowerSoundness.lean` passed a
+strict build. `PlaneColouring.real_sq_dist_of_towerUnitTest` converts
+any successful rational tower unit test into the real squared-distance
+identity of the evaluated point coordinates. Its assumptions are
+nonnegative radicands and the checked Boolean unit-test equality.
+The axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`.
+The replay pins the imported `TowerArithmetic` object in
+`real-tower-audit.log`.
+
+Comparing the full solver CNF in one Lean goal exceeded the memory
+limit with `decide +kernel` and then hit the wall limit with `rfl`.
+Both runs are recorded in `whole-formula-attempts.log`.
