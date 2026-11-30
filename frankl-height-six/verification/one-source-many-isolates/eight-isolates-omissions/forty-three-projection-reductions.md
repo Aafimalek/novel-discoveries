@@ -97,3 +97,33 @@ The budget-43 projection still needs to be run.
 Run `python3 -B check-budget43-projection-reductions.py` for the
 finite replacement, shadow, and score counts. The
 [receipt](budget43-projection-reductions.log) pins the replay.
+
+## Projection groups and the one-exceptional-triple case
+
+The pinned 43-budget enumerator and an independent finite arithmetic
+enumeration agree on 49 coarse groups. For an exact exceptional
+count (t<5), at most (min(t,d)) of the (d) missing triples
+have degree five into the missing fours. The others have degree at
+most four. The necessary incidence bound therefore strengthens to
+(3ale4d+min(t,d)). This excludes six groups outright and
+leaves their complements in the staged list.
+
+For (t=1), nonpositivity requires (bge14) by the score bound
+with (cle1) and at most one repeated missing slice. The groups
+with (a=14,15,16) have colex shadow sizes (20,20,23), respectively.
+In each case (4a<|partial A|+3b) using the shadow argument at
+[budget 42](forty-two-structure.md#one-exceptional-triple-and-fourteen-or-fifteen-four-holes).
+The fourth group, ((t,a)=(1,17)), falls under the stronger incidence
+bound: it needs (dge13), so (a+b+dge44).
+This closes all one-exceptional-triple cases at budget 43 under
+the stated assumptions. Forty groups remain for the full projection.
+
+```sh
+python3 -B stage-budget43-projection.py "$WORK" --node "$NODE"
+```
+
+Use pinned Node.js 26.13.1 and a fresh `WORK` directory. The
+[receipt](budget43-stage.log) gives the exact source and group-list
+hashes. The smaller list is `budget43-remaining-groups.json`.
+Repeat the exact five- and six-hole refinement with budget 43
+on any nonempty projection.
