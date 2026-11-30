@@ -15,7 +15,9 @@ mkdir -p "$OUT"
 OUT=$(cd "$OUT" && pwd)
 TC=/var/tmp/codex-euler-lean-v436
 LEAN=$TC/verified/lean-4.36.0-linux/bin/lean
-export LEAN_PATH="$OUT:$(cat $TC/native-lean-path)"
+# LEAN_EXTRA_PATH (colon separated) is searched after OUT_DIR and before Mathlib, e.g. the
+# flattened size-17 base /var/tmp/claude-c17/c14 and the shared kernel-band objects.
+export LEAN_PATH="$OUT:${LEAN_EXTRA_PATH:+$LEAN_EXTRA_PATH:}$(cat $TC/native-lean-path)"
 TIMEOUT=${LEAN_TIMEOUT:-7200}
 "$LEAN" --version
 for spec in "$@"; do
