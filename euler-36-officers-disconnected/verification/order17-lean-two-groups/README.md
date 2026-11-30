@@ -15,7 +15,7 @@ theorem (Lean 4.36.0 Linux `611c117b`, `-DwarningAsError=true`, `#print axioms` 
 | `lowCNF .cross1 .two` has no model (`TGLoCross12Linked.noNumberedModel`) | generated, `logs/TGLoCross12` | **K** |
 | `lowCNF .cross2 .two` has no model (`TGLoCross22Linked.noNumberedModel`) | generated, `logs/TGLoCross22` | **K** |
 | `no_design_two_groups_of_hard`: case 3 is impossible given `RefutedHard` (the six formulas below have no model) | `TwoGroupsConditional` | **K** |
-| `not_twoGroupsCase_of_hard`, `minTwo_cases_after_twoGroups_of_hard`: joined to `minTwo_cases_after_q2` | `TwoGroupsJoinConditional` | see `logs/join` |
+| `not_twoGroupsCase_of_hard`, `minTwo_cases_after_twoGroups_of_hard`: joined to `minTwo_cases_after_q2` (same environment, `MinTwoAfterQ2.olean` b2faa9d0…) | `TwoGroupsJoinConditional` | **K** (`logs/join`) |
 | the six formulas in `RefutedHard` are UNSAT | `certificates/`, `/var/tmp/claude-case3/cad` | **D** |
 | `no_design_two_groups`, `not_twoGroupsCase`, `minTwo_cases_after_twoGroups` (unconditional) | `TwoGroupsClosed`, `TwoGroupsJoin` | not built: needs the six kernel refutations |
 
