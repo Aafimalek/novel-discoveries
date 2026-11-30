@@ -1,0 +1,202 @@
+C15: 106 build units
+FastRupDriver: exit 0 (8.85s)
+C15ProofCore: exit 0 (4.03s)
+C15Inputs00001: exit 0 (3.43s)
+C15Inputs01025: exit 0 (3.78s)
+C15Inputs02049: exit 0 (4.14s)
+C15Inputs03073: exit 0 (3.33s)
+C15Inputs04097: exit 0 (3.08s)
+C15Inputs05121: exit 0 (3.13s)
+C15Inputs06145: exit 0 (3.13s)
+C15Inputs07169: exit 0 (3.08s)
+C15Inputs08193: exit 0 (3.13s)
+C15Inputs09217: exit 0 (3.28s)
+C15Inputs10241: exit 0 (2.22s)
+C15KernelBand001: exit 0 (23.05s)
+'Euler.Batch.C15.through13058' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand002: exit 0 (31.31s)
+'Euler.Batch.C15.through13142' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand003: exit 0 (29.16s)
+'Euler.Batch.C15.through13276' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand004: exit 0 (22.51s)
+'Euler.Batch.C15.through13365' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand005: exit 0 (33.75s)
+'Euler.Batch.C15.through13954' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand006: exit 0 (20.44s)
+'Euler.Batch.C15.through14054' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand007: exit 0 (20.44s)
+'Euler.Batch.C15.through14134' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand008: exit 0 (22.6s)
+'Euler.Batch.C15.through14272' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand009: exit 0 (23.57s)
+'Euler.Batch.C15.through14390' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand010: exit 0 (28.84s)
+'Euler.Batch.C15.through14572' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand011: exit 0 (26.46s)
+'Euler.Batch.C15.through14655' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand012: exit 0 (24.66s)
+'Euler.Batch.C15.through14740' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand013: exit 0 (26.07s)
+'Euler.Batch.C15.through14838' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand014: exit 0 (27.77s)
+'Euler.Batch.C15.through14918' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand015: exit 0 (28.73s)
+'Euler.Batch.C15.through15435' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand016: exit 0 (24.88s)
+'Euler.Batch.C15.through15521' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand017: exit 0 (25.73s)
+'Euler.Batch.C15.through15617' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand018: exit 0 (30.67s)
+'Euler.Batch.C15.through15688' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand019: exit 0 (28.45s)
+'Euler.Batch.C15.through15789' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand020: exit 0 (28.71s)
+'Euler.Batch.C15.through15876' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand021: exit 0 (26.31s)
+'Euler.Batch.C15.through15969' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand022: exit 0 (21.05s)
+'Euler.Batch.C15.through16069' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand023: exit 0 (18.99s)
+'Euler.Batch.C15.through16168' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand024: exit 0 (21.19s)
+'Euler.Batch.C15.through16237' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand025: exit 0 (25.07s)
+'Euler.Batch.C15.through16300' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand026: exit 0 (26.06s)
+'Euler.Batch.C15.through16380' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand027: exit 0 (26.74s)
+'Euler.Batch.C15.through16452' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand028: exit 0 (31.35s)
+'Euler.Batch.C15.through16548' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand029: exit 0 (46.34s)
+'Euler.Batch.C15.through16638' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand030: exit 0 (44.63s)
+'Euler.Batch.C15.through16719' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand031: exit 0 (47.95s)
+'Euler.Batch.C15.through16827' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand032: exit 0 (52.57s)
+'Euler.Batch.C15.through16911' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand033: exit 0 (41.25s)
+'Euler.Batch.C15.through16974' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand034: exit 0 (46.79s)
+'Euler.Batch.C15.through17050' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand035: exit 0 (32.16s)
+'Euler.Batch.C15.through17210' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand036: exit 0 (29.87s)
+'Euler.Batch.C15.through17293' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand037: exit 0 (31.57s)
+'Euler.Batch.C15.through17378' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand038: exit 0 (31.61s)
+'Euler.Batch.C15.through17447' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand039: exit 0 (40.41s)
+'Euler.Batch.C15.through17524' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand040: exit 0 (36.08s)
+'Euler.Batch.C15.through17592' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand041: exit 0 (33.54s)
+'Euler.Batch.C15.through17670' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand042: exit 0 (30.08s)
+'Euler.Batch.C15.through17758' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand043: exit 0 (23.05s)
+'Euler.Batch.C15.through17834' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand044: exit 0 (28.64s)
+'Euler.Batch.C15.through17914' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand045: exit 0 (25.57s)
+'Euler.Batch.C15.through18021' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand046: exit 0 (27.55s)
+'Euler.Batch.C15.through18092' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand047: exit 0 (27.23s)
+'Euler.Batch.C15.through18154' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand048: exit 0 (26.62s)
+'Euler.Batch.C15.through18210' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand049: exit 0 (25.27s)
+'Euler.Batch.C15.through18292' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand050: exit 0 (25.21s)
+'Euler.Batch.C15.through18370' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand051: exit 0 (27.65s)
+'Euler.Batch.C15.through18466' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand052: exit 0 (26.64s)
+'Euler.Batch.C15.through18533' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand053: exit 0 (30.68s)
+'Euler.Batch.C15.through18614' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand054: exit 0 (34.16s)
+'Euler.Batch.C15.through18694' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand055: exit 0 (32.12s)
+'Euler.Batch.C15.through18748' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand056: exit 0 (33.18s)
+'Euler.Batch.C15.through18839' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand057: exit 0 (30.7s)
+'Euler.Batch.C15.through18906' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand058: exit 0 (32.58s)
+'Euler.Batch.C15.through18989' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand059: exit 0 (30.03s)
+'Euler.Batch.C15.through19063' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand060: exit 0 (32.83s)
+'Euler.Batch.C15.through19145' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand061: exit 0 (36.13s)
+'Euler.Batch.C15.through19207' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand062: exit 0 (33.08s)
+'Euler.Batch.C15.through19260' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand063: exit 0 (32.02s)
+'Euler.Batch.C15.through19362' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand064: exit 0 (55.48s)
+'Euler.Batch.C15.through19445' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand065: exit 0 (47.21s)
+'Euler.Batch.C15.through19534' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand066: exit 0 (46.08s)
+'Euler.Batch.C15.through19605' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand067: exit 0 (41.07s)
+'Euler.Batch.C15.through19692' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand068: exit 0 (64.69s)
+'Euler.Batch.C15.through19750' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand069: exit 0 (51.45s)
+'Euler.Batch.C15.through19804' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand070: exit 0 (49.06s)
+'Euler.Batch.C15.through19883' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand071: exit 0 (39.39s)
+'Euler.Batch.C15.through20000' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand072: exit 0 (42.29s)
+'Euler.Batch.C15.through20078' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand073: exit 0 (41.11s)
+'Euler.Batch.C15.through20171' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand074: exit 0 (34.6s)
+'Euler.Batch.C15.through20270' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand075: exit 0 (27.64s)
+'Euler.Batch.C15.through20363' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand076: exit 0 (26.84s)
+'Euler.Batch.C15.through20420' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand077: exit 0 (26.87s)
+'Euler.Batch.C15.through20514' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand078: exit 0 (26.02s)
+'Euler.Batch.C15.through21124' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand079: exit 0 (30.73s)
+'Euler.Batch.C15.through21193' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand080: exit 0 (28.04s)
+'Euler.Batch.C15.through21259' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand081: exit 0 (26.72s)
+'Euler.Batch.C15.through21326' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand082: exit 0 (26.03s)
+'Euler.Batch.C15.through21413' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand083: exit 0 (26.42s)
+'Euler.Batch.C15.through21505' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand084: exit 0 (25.51s)
+'Euler.Batch.C15.through21569' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand085: exit 0 (25.96s)
+'Euler.Batch.C15.through21629' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand086: exit 0 (25.96s)
+'Euler.Batch.C15.through21688' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand087: exit 0 (26.88s)
+'Euler.Batch.C15.through21750' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand088: exit 0 (26.27s)
+'Euler.Batch.C15.through21847' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand089: exit 0 (27.85s)
+'Euler.Batch.C15.through21922' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand090: exit 0 (29.87s)
+'Euler.Batch.C15.through21990' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand091: exit 0 (29.83s)
+'Euler.Batch.C15.through22049' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelBand092: exit 0 (32.5s)
+'Euler.Batch.C15.through22137' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15KernelTerminal: exit 0 (8.38s)
+'Euler.Batch.C15.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+C15 replay elapsed_s=2974.89 exit=0
+replay exit=0
