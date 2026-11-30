@@ -41,9 +41,21 @@ and `stage-two.py`, staged by `scripts/stagecase.sh`, built by `scripts/runcase.
 | low-double-same.2 | TGLoSame2 | Kissat `--plain` + drat-trim | 12,097 | 26,989 | 3,314,584 | 27 + terminal | **K** |
 | low-double-cross1.2 | TGLoCross12 | Kissat `--plain` + drat-trim | 10,509 | 15,432 | 1,798,483 | 15 + terminal | **K** |
 | low-double-cross2.2 | TGLoCross22 | Kissat `--plain` + drat-trim | 8,197 | 12,870 | 1,593,195 | 13 + terminal | **K** |
-| low-double-same.0 | TGLoSame0 | CaDiCaL 2.1.3 `--lrat`, lrat-trim | 21,399 | 588,217 | 41,993,024 | (≈350) | **D** |
-| low-double-cross1.0 | TGLoCross10 | CaDiCaL 2.1.3 `--lrat`, lrat-trim | | 680,532 | 49,754,661 | (≈415) | **D** |
-| low-double-cross2.0, high-double-{same,cross1,cross2} | | CaDiCaL queue (`scripts/cad.sh`) | | | | | pending |
+| low-double-same.0 | TGLoSame0 | CaDiCaL | 21,399 | 588,217 | 41,993,024 | (≈350) | **D** |
+| low-double-cross1.0 | TGLoCross10 | CaDiCaL | 21,474 | 680,532 | 49,754,661 | (≈415) | **D** |
+| low-double-cross2.0 | TGLoCross20 | CaDiCaL | 20,608 | 417,398 | 29,185,144 | (≈245) | **D** |
+| high-double-same | TGHiSame | CaDiCaL on drat-trim core1 | 18,421 | 1,010,431 | 69,168,831 | (≈575) | **D** |
+| high-double-cross1 | TGHiCross1 | CaDiCaL on drat-trim core1 | 18,336 | 1,016,389 | 73,921,333 | (≈615) | **D** |
+| high-double-cross2 | TGHiCross2 | CaDiCaL | 19,313 | 618,267 | 43,996,351 | (≈365) | **D** |
+
+"CaDiCaL" = CaDiCaL 2.1.3 `--lrat --no-binary` + lrat-trim + renumbering (`scripts/cad.sh`),
+`lrat-check` `c VERIFIED` on the renumbered core and proof. For the two high formulas the input
+was the length-sorted drat-trim core1 (`sat/<name>/s1.cnf`). `certificates/core-subset-check.txt`
+checks, for all six, that every core row is a row of the hash-pinned corrected formula.
+`certificates/<name>/` holds the pipeline log, the gzipped core and SHA-256 of input, core and
+LRAT (the LRAT files, 0.2–0.5 GB, stay in `/var/tmp/claude-case3/cad/<name>.noanchor/`).
+Kissat `--plain` on `high-double-cross1` needed 8,039,648 core lemmas and 1.79·10⁹ resolution
+steps (drat-trim core2 pass); that route was stopped after core2.
 
 The SAT pipeline of the CaDiCaL route is `scripts/cad.sh`: `cadical -q --lrat --no-binary`,
 `lrat-trim --ascii --rup` (0.2.1-rc3, commit `4231949`), `scripts/renumber-lrat.py` (used input
@@ -59,11 +71,18 @@ anchor-order rows back does not help (`low-double-same.0` with them: 549,569 add
 
 Measured `FastRupDriver` cost on this machine: 60–260 s and about 40 MB of `.olean` per
 120,000-hint band, and serial-chain memory grows with the chain (1.5 GB at band 1 to 2.3 GB at
-band 27 for TGLoSame2). One 35–50 M-hint formula is therefore about 300–415 bands, 7–10 CPU
-hours and 11–17 GB of objects, and the final join would have to import all six (the existing
-`MinTwoAfterQ2` closure is 7.8 GB of objects for a 6.3 GB peak). A serial replay is not
-feasible here; a parallel banded replay (`../order17-lean-c15-c17/parallel-bands`) bounds
-per-band memory but not the size of the final import.
+band 27 for TGLoSame2). The six formulas total 308 M hints: about 2,570 bands, 55–110 CPU
+hours and about 100 GB of objects, and the final join would have to import all of it (the
+existing `MinTwoAfterQ2` closure is 7.8 GB of objects for a 6.3 GB peak). A serial replay is
+not feasible here; a parallel banded replay (`../order17-lean-c15-c17/parallel-bands`) bounds
+per-band memory but not the size of the final import. Closing case 3 in the kernel needs either
+much smaller certificates (a stronger, Lean-justified normalization) or a checker whose
+kernel proof does not store one term per learned clause.
+
+Import cost is already visible at the current size: when other jobs fill the 12 GB WSL memory
+cgroup with page cache, importing the `MinTwoAfterQ2` closure (mmapped objects) runs almost
+entirely in kernel page-fault time (2,360 s system vs 17 s user after 40 min), against 7.4 s
+on a quiet machine.
 
 ## Join environment
 

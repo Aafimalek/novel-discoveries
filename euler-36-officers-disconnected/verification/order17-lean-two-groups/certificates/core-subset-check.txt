@@ -1,0 +1,6 @@
+low-double-same.0 corrected f1767fefbbc0394e core 7cf6f8ac2f4f82c6 core rows 21399 all rows of corrected formula: True
+low-double-cross1.0 corrected 24300a7aa4f7e83b core aa90bb8bd986a384 core rows 21474 all rows of corrected formula: True
+low-double-cross2.0 corrected 837db8a731ee2132 core dc277c2a9c54a83d core rows 20608 all rows of corrected formula: True
+high-double-cross2 corrected 7417b7cb55b38195 core 0f2062a3039172f3 core rows 19313 all rows of corrected formula: True
+high-double-cross1 corrected b86e8f19ba632019 core f5ca5ce324cb5ed6 core rows 18336 all rows of corrected formula: True
+high-double-same corrected 492031f5cc916144 core fb5602767f816d81 core rows 18421 all rows of corrected formula: True

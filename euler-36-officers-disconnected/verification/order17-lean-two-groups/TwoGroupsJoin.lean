@@ -27,7 +27,7 @@ theorem not_twoGroupsCase {D : Design 6} (hD : Linear D) (hS : Saturated D)
       · exact Or.inr (Or.inl (noFourHigh_of_card h3))
       · exact Or.inr (Or.inr (Or.inl (noFourHigh_of_card h3)))
     · have key : ∀ p q r s t : Coord, p ≠ q → p ≠ r → p ≠ s → q ≠ r → q ≠ s → r ≠ s →
-          t ≠ p → t ≠ q → t = r ∨ t = s := by decide
+          t ≠ p → t ≠ q → t = r ∨ t = s := by decide +kernel
       rcases key x.1 y.1 k l g hxy xk xl yk yl kl gx gy with rfl | rfl
       · exact Or.inr (Or.inr (Or.inr (Or.inl (noFourHigh_of_card h3))))
       · exact Or.inr (Or.inr (Or.inr (Or.inr (noFourHigh_of_card h3))))
