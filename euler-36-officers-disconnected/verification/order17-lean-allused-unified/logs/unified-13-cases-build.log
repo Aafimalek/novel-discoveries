@@ -1,0 +1,643 @@
+EulerAllUsedFullGeometry | 0 | 4.03
+EulerAllUsedConditionalRefutations | 0 | 2.91
+ArchiveCoreBlocks | 0 | 4.07
+== c01: 22 modules
+EulerBatch.FactoredDriver | 0 | 2.82
+EulerBatch.C01Core | 0 | 35.18 | 'Euler.Batch.C01.coreUnsat' depends on axioms: [propext]
+C01RawFactored | 0 | 129.44 | 'Euler.C01RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C01RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C01Codes | 0 | 4.25
+C01CoreMembers00 | 0 | 9.34
+C01CoreMembers01 | 0 | 10.73
+C01CoreMembers02 | 0 | 6.55
+C01CoreMembers03 | 0 | 10.34
+C01CoreMembers04 | 0 | 8.63
+C01CoreMembers05 | 0 | 8.03
+C01CoreMembers06 | 0 | 7.84
+C01CoreMembers07 | 0 | 7.72
+C01CoreMembers08 | 0 | 7.31
+C01CoreMembers09 | 0 | 9.77
+C01CoreMembers10 | 0 | 8.21
+C01CoreMembers11 | 0 | 10.16
+C01CoreMembers12 | 0 | 10.81
+C01CoreMembers13 | 0 | 9.1
+C01CoreMembers14 | 0 | 4.66
+C01CoreMembers15 | 0 | 4.46
+C01Linked | 0 | 2.05 | 'LatinGap.PairEncoding.C01Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C01Linked.c01_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C01Linked.allUsed_geometry_except_c01' depends on axioms: [propext, Classical.choice, Quot.sound]
+C01ImportAudit | 0 | 2.13 | 'LatinGap.PairEncoding.C01Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C01Linked.c01_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C01Linked.allUsed_geometry_except_c01' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c01 OK
+== c02: 14 modules
+EulerBatch.C02Core | 0 | 6.17 | 'Euler.Batch.C02.coreUnsat' depends on axioms: [propext]
+C02RawFactored | 0 | 20.32 | 'Euler.C02RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C02RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C02Blocks | 0 | 18.96 | 'LatinGap.PairEncoding.C02Blocks.support' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C02Blocks.testExcess' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C02Blocks.testLex' depends on axioms: [propext, Classical.choice, Quot.sound]
+C02CoreMembers00 | 0 | 8.01
+C02CoreMembers01 | 0 | 7.75
+C02CoreMembers02 | 0 | 8.09
+C02CoreMembers03 | 0 | 7.97
+C02CoreMembers04 | 0 | 10.03
+C02CoreMembers05 | 0 | 9.18
+C02CoreMembers06 | 0 | 6.25
+C02CoreMembers07 | 0 | 4.37
+C02Linked | 0 | 2.33 | 'LatinGap.PairEncoding.C02Blocks.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C02Blocks.c02_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C02Blocks.allUsed_geometry_except_c02' depends on axioms: [propext, Classical.choice, Quot.sound]
+ImportAudit | 0 | 2.18 | 'LatinGap.PairEncoding.C02Blocks.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C02Blocks.c02_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C02Blocks.allUsed_geometry_except_c02' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c02 OK
+== c03: 22 modules
+EulerBatch.C03Core | 0 | 24.32 | 'Euler.Batch.C03.coreUnsat' depends on axioms: [propext]
+C03RawFactored | 0 | 94.5 | 'Euler.C03RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C03RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C03Codes | 0 | 2.55
+C03CoreMembers00 | 0 | 8.53
+C03CoreMembers01 | 0 | 11.54
+C03CoreMembers02 | 0 | 10.72
+C03CoreMembers03 | 0 | 8.56
+C03CoreMembers04 | 0 | 10.22
+C03CoreMembers05 | 0 | 9.17
+C03CoreMembers06 | 0 | 9.95
+C03CoreMembers07 | 0 | 8.9
+C03CoreMembers08 | 0 | 9.4
+C03CoreMembers09 | 0 | 9.74
+C03CoreMembers10 | 0 | 12.99
+C03CoreMembers11 | 0 | 13.44
+C03CoreMembers12 | 0 | 15.14
+C03CoreMembers13 | 0 | 8.92
+C03CoreMembers14 | 0 | 15.36
+C03CoreMembers15 | 0 | 18.18
+C03Linked | 0 | 7.15 | 'LatinGap.PairEncoding.C03Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C03Linked.c03_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C03Linked.allUsed_geometry_except_c03' depends on axioms: [propext, Classical.choice, Quot.sound]
+C03ImportAudit | 0 | 4.63 | 'LatinGap.PairEncoding.C03Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C03Linked.c03_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C03Linked.allUsed_geometry_except_c03' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c03 OK
+== c04: 22 modules
+EulerBatch.C04Core | 0 | 168.57 | 'Euler.Batch.C04.coreUnsat' depends on axioms: [propext]
+C04RawFactored | 0 | 489.5 | 'Euler.C04RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C04RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C04Codes | 0 | 11.02
+C04CoreMembers00 | 0 | 41.19
+C04CoreMembers01 | 0 | 38.12
+C04CoreMembers02 | 0 | 41.73
+C04CoreMembers03 | 0 | 27.88
+C04CoreMembers04 | 0 | 31.37
+C04CoreMembers05 | 0 | 22.2
+C04CoreMembers06 | 0 | 31.06
+C04CoreMembers07 | 0 | 24.17
+C04CoreMembers08 | 0 | 20.01
+C04CoreMembers09 | 0 | 25.2
+C04CoreMembers10 | 0 | 35.1
+C04CoreMembers11 | 0 | 37.67
+C04CoreMembers12 | 0 | 51.74
+C04CoreMembers13 | 0 | 28.57
+C04CoreMembers14 | 0 | 24.59
+C04CoreMembers15 | 0 | 14.44
+C04Linked | 0 | 7.52 | 'LatinGap.PairEncoding.C04Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C04Linked.c04_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C04Linked.allUsed_geometry_except_c04' depends on axioms: [propext, Classical.choice, Quot.sound]
+C04ImportAudit | 0 | 6.24 | 'LatinGap.PairEncoding.C04Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C04Linked.c04_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C04Linked.allUsed_geometry_except_c04' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c04 OK
+== c05: 38 modules
+EulerBatch.C05CoreSorted | 0 | 786.5 | 'Euler.Batch.C05.coreUnsat' depends on axioms: [propext]
+C05RawFactored | 0 | 901.33 | 'Euler.C05RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C05RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C05Codes | 0 | 6.22
+C05CoreMembers00 | 0 | 33.75
+C05CoreMembers01 | 0 | 40.62
+C05CoreMembers02 | 0 | 60.23
+C05CoreMembers03 | 0 | 49.2
+C05CoreMembers04 | 0 | 36.95
+C05CoreMembers05 | 0 | 33.3
+C05CoreMembers06 | 0 | 51.67
+C05CoreMembers07 | 0 | 42.86
+C05CoreMembers08 | 0 | 42.78
+C05CoreMembers09 | 0 | 41.61
+C05CoreMembers10 | 0 | 47.17
+C05CoreMembers11 | 0 | 48.36
+C05CoreMembers12 | 0 | 37.61
+C05CoreMembers13 | 0 | 53.75
+C05CoreMembers14 | 0 | 42.16
+C05CoreMembers15 | 0 | 34.61
+C05CoreMembers16 | 0 | 29.17
+C05CoreMembers17 | 0 | 25.59
+C05CoreMembers18 | 0 | 25.43
+C05CoreMembers19 | 0 | 31.38
+C05CoreMembers20 | 0 | 31.82
+C05CoreMembers21 | 0 | 29.22
+C05CoreMembers22 | 0 | 21.72
+C05CoreMembers23 | 0 | 16.17
+C05CoreMembers24 | 0 | 16.8
+C05CoreMembers25 | 0 | 19.01
+C05CoreMembers26 | 0 | 26.87
+C05CoreMembers27 | 0 | 20.11
+C05CoreMembers28 | 0 | 16.31
+C05CoreMembers29 | 0 | 8.54
+C05CoreMembers30 | 0 | 9.42
+C05CoreMembers31 | 0 | 23.58
+C05Linked | 0 | 4.3 | 'LatinGap.PairEncoding.C05Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C05Linked.c05_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C05Linked.allUsed_geometry_except_c05' depends on axioms: [propext, Classical.choice, Quot.sound]
+C05ImportAudit | 0 | 3.51 | 'LatinGap.PairEncoding.C05Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C05Linked.c05_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C05Linked.allUsed_geometry_except_c05' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c05 OK
+== c06: 38 modules
+== c01: 22 modules
+== c01 OK
+== c02: 14 modules
+== c02 OK
+== c03: 22 modules
+== c03 OK
+== c04: 22 modules
+== c04 OK
+== c05: 38 modules
+== c05 OK
+== c06: 38 modules
+EulerBatch.C06Core | 0 | 148.01 | 'Euler.Batch.C06.coreUnsat' depends on axioms: [propext]
+C06RawFactored | 0 | 196.67 | 'Euler.C06RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C06RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C06Codes | 0 | 6.33
+C06CoreMembers00 | 0 | 16.61
+C06CoreMembers01 | 0 | 19.12
+C06CoreMembers02 | 0 | 18.5
+C06CoreMembers03 | 0 | 21.51
+C06CoreMembers04 | 0 | 24.75
+C06CoreMembers05 | 0 | 19.66
+C06CoreMembers06 | 0 | 21.49
+C06CoreMembers07 | 0 | 42.52
+C06CoreMembers08 | 0 | 38.1
+C06CoreMembers09 | 0 | 30.7
+C06CoreMembers10 | 0 | 18.69
+C06CoreMembers11 | 0 | 21.44
+C06CoreMembers12 | 0 | 18.62
+C06CoreMembers13 | 0 | 17.01
+C06CoreMembers14 | 0 | 18.01
+C06CoreMembers15 | 0 | 21.63
+C06CoreMembers16 | 0 | 15.66
+C06CoreMembers17 | 0 | 18.29
+C06CoreMembers18 | 0 | 23.51
+C06CoreMembers19 | 0 | 23.5
+C06CoreMembers20 | 0 | 20.74
+C06CoreMembers21 | 0 | 26.51
+C06CoreMembers22 | 0 | 15.2
+C06CoreMembers23 | 0 | 13.37
+C06CoreMembers24 | 0 | 18.17
+C06CoreMembers25 | 0 | 15.72
+C06CoreMembers26 | 0 | 18.8
+C06CoreMembers27 | 0 | 16.09
+C06CoreMembers28 | 0 | 14.16
+C06CoreMembers29 | 0 | 7.04
+C06CoreMembers30 | 0 | 6.02
+C06CoreMembers31 | 0 | 14.35
+C06Linked | 0 | 3.71 | 'LatinGap.PairEncoding.C06Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C06Linked.c06_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C06Linked.allUsed_geometry_except_c06' depends on axioms: [propext, Classical.choice, Quot.sound]
+C06ImportAudit | 0 | 6.64 | 'LatinGap.PairEncoding.C06Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C06Linked.c06_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C06Linked.allUsed_geometry_except_c06' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c06 OK
+== c07: 38 modules
+EulerBatch.C07Core | 0 | 264.8 | 'Euler.Batch.C07.coreUnsat' depends on axioms: [propext]
+C07RawFactored | 0 | 125.47 | 'Euler.C07RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C07RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C07Codes | 0 | 2.9
+C07CoreMembers00 | 0 | 13.0
+C07CoreMembers01 | 0 | 6.8
+C07CoreMembers02 | 0 | 19.24
+C07CoreMembers03 | 0 | 15.13
+C07CoreMembers04 | 0 | 7.85
+C07CoreMembers05 | 0 | 7.1
+C07CoreMembers06 | 0 | 13.98
+C07CoreMembers07 | 0 | 11.47
+C07CoreMembers08 | 0 | 8.54
+C07CoreMembers09 | 0 | 12.44
+C07CoreMembers10 | 0 | 11.45
+C07CoreMembers11 | 0 | 9.0
+C07CoreMembers12 | 0 | 8.17
+C07CoreMembers13 | 0 | 9.64
+C07CoreMembers14 | 0 | 8.29
+C07CoreMembers15 | 0 | 11.43
+C07CoreMembers16 | 0 | 11.07
+C07CoreMembers17 | 0 | 7.95
+C07CoreMembers18 | 0 | 6.79
+C07CoreMembers19 | 0 | 6.94
+C07CoreMembers20 | 0 | 10.99
+C07CoreMembers21 | 0 | 10.64
+C07CoreMembers22 | 0 | 11.54
+C07CoreMembers23 | 0 | 15.06
+C07CoreMembers24 | 0 | 12.21
+C07CoreMembers25 | 0 | 12.52
+C07CoreMembers26 | 0 | 13.25
+C07CoreMembers27 | 0 | 12.69
+C07CoreMembers28 | 0 | 10.7
+C07CoreMembers29 | 0 | 14.69
+C07CoreMembers30 | 0 | 9.79
+C07CoreMembers31 | 0 | 11.44
+C07Linked | 0 | 8.87 | 'LatinGap.PairEncoding.C07Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C07Linked.c07_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C07Linked.allUsed_geometry_except_c07' depends on axioms: [propext, Classical.choice, Quot.sound]
+C07ImportAudit | 0 | 3.77 | 'LatinGap.PairEncoding.C07Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C07Linked.c07_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C07Linked.allUsed_geometry_except_c07' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c07 OK
+== c08: 39 modules
+EulerBatch.C08CoreSorted | 0 | 799.19 | 'Euler.Batch.C08.coreUnsat' depends on axioms: [propext]
+C08SignedRows | 0 | 284.39
+C08RawFactored | 0 | 146.54 | 'Euler.C08RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C08RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C08Codes | 0 | 7.83
+C08CoreMembers00 | 0 | 22.71
+C08CoreMembers01 | 0 | 34.06
+C08CoreMembers02 | 0 | 36.98
+C08CoreMembers03 | 0 | 26.31
+C08CoreMembers04 | 0 | 31.05
+C08CoreMembers05 | 0 | 23.58
+C08CoreMembers06 | 0 | 32.37
+C08CoreMembers07 | 0 | 48.51
+C08CoreMembers08 | 0 | 31.15
+C08CoreMembers09 | 0 | 31.11
+C08CoreMembers10 | 0 | 41.49
+C08CoreMembers11 | 0 | 27.08
+C08CoreMembers12 | 0 | 42.4
+C08CoreMembers13 | 0 | 22.95
+C08CoreMembers14 | 0 | 34.8
+C08CoreMembers15 | 0 | 26.53
+C08CoreMembers16 | 0 | 19.1
+C08CoreMembers17 | 0 | 16.7
+C08CoreMembers18 | 0 | 30.38
+C08CoreMembers19 | 0 | 22.42
+C08CoreMembers20 | 0 | 34.51
+C08CoreMembers21 | 0 | 26.72
+C08CoreMembers22 | 0 | 30.15
+C08CoreMembers23 | 0 | 27.37
+C08CoreMembers24 | 0 | 36.98
+C08CoreMembers25 | 0 | 24.58
+C08CoreMembers26 | 0 | 38.65
+C08CoreMembers27 | 0 | 51.69
+C08CoreMembers28 | 0 | 34.55
+C08CoreMembers29 | 0 | 16.12
+C08CoreMembers30 | 0 | 10.12
+C08CoreMembers31 | 0 | 31.85
+C08Linked | 0 | 4.44 | 'LatinGap.PairEncoding.C08Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C08Linked.c08_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C08Linked.allUsed_geometry_except_c08' depends on axioms: [propext, Classical.choice, Quot.sound]
+C08ImportAudit | 0 | 3.43 | 'LatinGap.PairEncoding.C08Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C08Linked.c08_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C08Linked.allUsed_geometry_except_c08' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c08 OK
+== c09: 39 modules
+EulerBatch.C09CoreSorted | 0 | 503.43 | 'Euler.Batch.C09.coreUnsat' depends on axioms: [propext]
+C09SignedRows | 0 | 235.24
+C09RawFactored | 0 | 98.2 | 'Euler.C09RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C09RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C09Codes | 0 | 3.2
+C09CoreMembers00 | 0 | 11.54
+C09CoreMembers01 | 0 | 23.43
+C09CoreMembers02 | 0 | 18.02
+C09CoreMembers03 | 0 | 19.81
+C09CoreMembers04 | 0 | 18.16
+C09CoreMembers05 | 0 | 11.88
+C09CoreMembers06 | 0 | 15.4
+C09CoreMembers07 | 0 | 15.49
+C09CoreMembers08 | 0 | 21.73
+C09CoreMembers09 | 0 | 20.7
+C09CoreMembers10 | 0 | 15.11
+C09CoreMembers11 | 0 | 25.66
+C09CoreMembers12 | 0 | 15.09
+C09CoreMembers13 | 0 | 13.47
+C09CoreMembers14 | 0 | 15.03
+C09CoreMembers15 | 0 | 13.95
+C09CoreMembers16 | 0 | 15.48
+C09CoreMembers17 | 0 | 17.89
+C09CoreMembers18 | 0 | 20.22
+C09CoreMembers19 | 0 | 17.43
+C09CoreMembers20 | 0 | 15.57
+C09CoreMembers21 | 0 | 19.89
+C09CoreMembers22 | 0 | 19.9
+C09CoreMembers23 | 0 | 22.84
+C09CoreMembers24 | 0 | 21.22
+C09CoreMembers25 | 0 | 39.21
+C09CoreMembers26 | 0 | 64.3
+C09CoreMembers27 | 0 | 26.12
+C09CoreMembers28 | 0 | 48.0
+C09CoreMembers29 | 0 | 33.72
+C09CoreMembers30 | 0 | 14.96
+C09CoreMembers31 | 0 | 60.87
+C09Linked | 0 | 6.77 | 'LatinGap.PairEncoding.C09Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C09Linked.c09_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C09Linked.allUsed_geometry_except_c09' depends on axioms: [propext, Classical.choice, Quot.sound]
+C09ImportAudit | 0 | 5.61 | 'LatinGap.PairEncoding.C09Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C09Linked.c09_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C09Linked.allUsed_geometry_except_c09' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c09 OK
+== c11: 39 modules
+EulerBatch.C11CoreSorted | 0 | 659.61 | 'Euler.Batch.C11.coreUnsat' depends on axioms: [propext]
+C11SignedRows | 0 | 375.58
+C11RawFactored | 0 | 252.58 | 'Euler.C11RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C11RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C11Codes | 0 | 19.62
+C11CoreMembers00 | 0 | 48.65
+C11CoreMembers01 | 0 | 60.41
+C11CoreMembers02 | 0 | 61.95
+C11CoreMembers03 | 0 | 34.86
+C11CoreMembers04 | 0 | 35.78
+C11CoreMembers05 | 0 | 25.41
+C11CoreMembers06 | 0 | 23.55
+C11CoreMembers07 | 0 | 20.68
+C11CoreMembers08 | 0 | 21.78
+C11CoreMembers09 | 0 | 20.98
+C11CoreMembers10 | 0 | 24.25
+C11CoreMembers11 | 0 | 30.13
+C11CoreMembers12 | 0 | 33.96
+C11CoreMembers13 | 0 | 24.3
+C11CoreMembers14 | 0 | 22.89
+C11CoreMembers15 | 0 | 23.85
+C11CoreMembers16 | 0 | 30.02
+C11CoreMembers17 | 0 | 28.1
+C11CoreMembers18 | 0 | 21.58
+C11CoreMembers19 | 0 | 22.35
+C11CoreMembers20 | 0 | 19.48
+C11CoreMembers21 | 0 | 17.38
+C11CoreMembers22 | 0 | 16.87
+C11CoreMembers23 | 0 | 17.22
+C11CoreMembers24 | 0 | 23.97
+C11CoreMembers25 | 0 | 40.08
+C11CoreMembers26 | 0 | 37.93
+C11CoreMembers27 | 0 | 28.51
+C11CoreMembers28 | 0 | 22.93
+C11CoreMembers29 | 0 | 13.41
+C11CoreMembers30 | 0 | 9.66
+C11CoreMembers31 | 0 | 40.04
+C11Linked | 0 | 5.1 | 'LatinGap.PairEncoding.C11Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C11Linked.c11_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C11Linked.allUsed_geometry_except_c11' depends on axioms: [propext, Classical.choice, Quot.sound]
+C11ImportAudit | 0 | 3.65 | 'LatinGap.PairEncoding.C11Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C11Linked.c11_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C11Linked.allUsed_geometry_except_c11' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c11 OK
+== c12: 71 modules
+EulerBatch.C12CoreSorted | 124 | 1801.3
+Command exited with non-zero status 124
+1533240
+
+FAILED c12 at EulerBatch.C12CoreSorted
+== c01: 22 modules
+== c01 OK
+== c02: 14 modules
+== c02 OK
+== c03: 22 modules
+== c03 OK
+== c04: 22 modules
+== c04 OK
+== c05: 38 modules
+== c05 OK
+== c06: 38 modules
+== c06 OK
+== c07: 38 modules
+== c07 OK
+== c08: 39 modules
+== c08 OK
+== c09: 39 modules
+== c09 OK
+== c11: 39 modules
+== c11 OK
+== c12: 71 modules
+== c01: 22 modules
+== c01 OK
+== c02: 14 modules
+== c02 OK
+== c03: 22 modules
+== c03 OK
+== c04: 22 modules
+== c04 OK
+== c05: 38 modules
+== c05 OK
+== c06: 38 modules
+== c06 OK
+== c07: 38 modules
+== c07 OK
+== c08: 39 modules
+== c08 OK
+== c09: 39 modules
+== c09 OK
+== c11: 39 modules
+== c11 OK
+== c12: 71 modules
+EulerBatch.C12CoreSorted | 0 | 2894.96 | 'Euler.Batch.C12.coreUnsat' depends on axioms: [propext]
+C12SignedRows | 0 | 50.46
+C12RawFactored | 0 | 133.86 | 'Euler.C12RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C12RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C12Codes | 0 | 18.38
+C12CoreMembers00 | 0 | 7.44
+C12CoreMembers01 | 0 | 9.39
+C12CoreMembers02 | 0 | 9.55
+C12CoreMembers03 | 0 | 9.73
+C12CoreMembers04 | 0 | 9.08
+C12CoreMembers05 | 0 | 13.58
+C12CoreMembers06 | 0 | 15.16
+C12CoreMembers07 | 0 | 14.26
+C12CoreMembers08 | 0 | 18.16
+C12CoreMembers09 | 0 | 14.2
+C12CoreMembers10 | 0 | 15.55
+C12CoreMembers11 | 0 | 19.44
+C12CoreMembers12 | 0 | 10.02
+C12CoreMembers13 | 0 | 11.34
+C12CoreMembers14 | 0 | 16.08
+C12CoreMembers15 | 0 | 19.57
+C12CoreMembers16 | 0 | 21.4
+C12CoreMembers17 | 0 | 11.8
+C12CoreMembers18 | 0 | 10.18
+C12CoreMembers19 | 0 | 10.89
+C12CoreMembers20 | 0 | 10.72
+C12CoreMembers21 | 0 | 11.33
+C12CoreMembers22 | 0 | 12.28
+C12CoreMembers23 | 0 | 12.57
+C12CoreMembers24 | 0 | 11.34
+C12CoreMembers25 | 0 | 10.6
+C12CoreMembers26 | 0 | 10.83
+C12CoreMembers27 | 0 | 11.43
+C12CoreMembers28 | 0 | 10.04
+C12CoreMembers29 | 0 | 11.06
+C12CoreMembers30 | 0 | 12.75
+C12CoreMembers31 | 0 | 13.42
+C12CoreMembers32 | 0 | 12.6
+C12CoreMembers33 | 0 | 13.37
+C12CoreMembers34 | 0 | 13.34
+C12CoreMembers35 | 0 | 12.66
+C12CoreMembers36 | 0 | 14.52
+C12CoreMembers37 | 0 | 14.83
+C12CoreMembers38 | 0 | 15.15
+C12CoreMembers39 | 0 | 15.15
+C12CoreMembers40 | 0 | 10.99
+C12CoreMembers41 | 0 | 12.66
+C12CoreMembers42 | 0 | 13.84
+C12CoreMembers43 | 0 | 13.96
+C12CoreMembers44 | 0 | 12.9
+C12CoreMembers45 | 0 | 13.91
+C12CoreMembers46 | 0 | 11.84
+C12CoreMembers47 | 0 | 11.17
+C12CoreMembers48 | 0 | 12.18
+C12CoreMembers49 | 0 | 14.72
+C12CoreMembers50 | 0 | 13.52
+C12CoreMembers51 | 0 | 13.16
+C12CoreMembers52 | 0 | 19.84
+C12CoreMembers53 | 0 | 13.57
+C12CoreMembers54 | 0 | 15.37
+C12CoreMembers55 | 0 | 20.85
+C12CoreMembers56 | 0 | 21.91
+C12CoreMembers57 | 0 | 24.99
+C12CoreMembers58 | 0 | 13.94
+C12CoreMembers59 | 0 | 9.82
+C12CoreMembers60 | 0 | 7.08
+C12CoreMembers61 | 0 | 11.48
+C12CoreMembers62 | 0 | 21.28
+C12CoreMembers63 | 0 | 28.47
+C12Linked | 0 | 5.49 | 'LatinGap.PairEncoding.C12Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C12Linked.c12_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C12Linked.allUsed_geometry_except_c12' depends on axioms: [propext, Classical.choice, Quot.sound]
+C12ImportAudit | 0 | 3.48 | 'LatinGap.PairEncoding.C12Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C12Linked.c12_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C12Linked.allUsed_geometry_except_c12' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c12 OK
+== c13: 71 modules
+EulerBatch.C13CoreSorted | 0 | 1891.17 | 'Euler.Batch.C13.coreUnsat' depends on axioms: [propext]
+C13SignedRows | 0 | 61.93
+C13RawFactored | 0 | 106.35 | 'Euler.C13RawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.C13RawFactored.rows_match_checked_core' depends on axioms: [propext]
+C13Codes | 0 | 23.56
+C13CoreMembers00 | 0 | 11.1
+C13CoreMembers01 | 0 | 11.84
+C13CoreMembers02 | 0 | 16.13
+C13CoreMembers03 | 0 | 13.92
+C13CoreMembers04 | 0 | 10.71
+C13CoreMembers05 | 0 | 9.94
+C13CoreMembers06 | 0 | 10.14
+C13CoreMembers07 | 0 | 10.93
+C13CoreMembers08 | 0 | 8.86
+C13CoreMembers09 | 0 | 10.65
+C13CoreMembers10 | 0 | 11.55
+C13CoreMembers11 | 0 | 10.34
+C13CoreMembers12 | 0 | 12.7
+C13CoreMembers13 | 0 | 10.96
+C13CoreMembers14 | 0 | 12.25
+C13CoreMembers15 | 0 | 9.7
+C13CoreMembers16 | 0 | 11.12
+C13CoreMembers17 | 0 | 7.85
+C13CoreMembers18 | 0 | 12.58
+C13CoreMembers19 | 0 | 11.85
+C13CoreMembers20 | 0 | 14.57
+C13CoreMembers21 | 0 | 12.93
+C13CoreMembers22 | 0 | 10.49
+C13CoreMembers23 | 0 | 11.48
+C13CoreMembers24 | 0 | 10.51
+C13CoreMembers25 | 0 | 8.3
+C13CoreMembers26 | 0 | 9.89
+C13CoreMembers27 | 0 | 8.34
+C13CoreMembers28 | 0 | 9.86
+C13CoreMembers29 | 0 | 9.6
+C13CoreMembers30 | 0 | 9.1
+C13CoreMembers31 | 0 | 10.07
+C13CoreMembers32 | 0 | 8.1
+C13CoreMembers33 | 0 | 9.87
+C13CoreMembers34 | 0 | 11.14
+C13CoreMembers35 | 0 | 8.22
+C13CoreMembers36 | 0 | 10.24
+C13CoreMembers37 | 0 | 7.36
+C13CoreMembers38 | 0 | 10.14
+C13CoreMembers39 | 0 | 9.89
+C13CoreMembers40 | 0 | 11.66
+C13CoreMembers41 | 0 | 9.9
+C13CoreMembers42 | 0 | 10.6
+C13CoreMembers43 | 0 | 9.21
+C13CoreMembers44 | 0 | 9.29
+C13CoreMembers45 | 0 | 9.57
+C13CoreMembers46 | 0 | 9.07
+C13CoreMembers47 | 0 | 11.17
+C13CoreMembers48 | 0 | 9.11
+C13CoreMembers49 | 0 | 10.62
+C13CoreMembers50 | 0 | 11.17
+C13CoreMembers51 | 0 | 11.13
+C13CoreMembers52 | 0 | 14.03
+C13CoreMembers53 | 0 | 9.29
+C13CoreMembers54 | 0 | 7.02
+C13CoreMembers55 | 0 | 7.3
+C13CoreMembers56 | 0 | 7.24
+C13CoreMembers57 | 0 | 7.16
+C13CoreMembers58 | 0 | 5.58
+C13CoreMembers59 | 0 | 3.75
+C13CoreMembers60 | 0 | 3.43
+C13CoreMembers61 | 0 | 4.86
+C13CoreMembers62 | 0 | 6.76
+C13CoreMembers63 | 0 | 12.7
+C13Linked | 0 | 3.22 | 'LatinGap.PairEncoding.C13Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C13Linked.c13_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C13Linked.allUsed_geometry_except_c13' depends on axioms: [propext, Classical.choice, Quot.sound]
+C13ImportAudit | 0 | 2.66 | 'LatinGap.PairEncoding.C13Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.C13Linked.c13_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.C13Linked.allUsed_geometry_except_c13' depends on axioms: [propext, Classical.choice, Quot.sound]
+== c13 OK
+== pilot: 20 modules
+PilotRawFactored | 1 | 0.3
+/var/tmp/claude-c17/unified2/cases/pilot/PilotRawFactored.lean:1:0: error: unknown module prefix 'FactoredCore'
+
+No directory 'FactoredCore' or file 'FactoredCore.olean' in the search path entries:
+/var/tmp/claude-c17/unified2/fixtures
+/var/tmp/claude-c17/unified2/cases/pilot
+/var/tmp/claude-c17/unified2/base
+/var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient
+/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq
+/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop
+/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries
+/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph
+/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib
+/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible
+/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+/var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/lib/lean
+Command exited with non-zero status 1
+208932
+
+FAILED pilot at PilotRawFactored
+== c01: 22 modules
+== c01 OK
+== c02: 14 modules
+== c02 OK
+== c03: 22 modules
+== c03 OK
+== c04: 22 modules
+== c04 OK
+== c05: 38 modules
+== c05 OK
+== c06: 38 modules
+== c06 OK
+== c07: 38 modules
+== c07 OK
+== c08: 39 modules
+== c08 OK
+== c09: 39 modules
+== c09 OK
+== c11: 39 modules
+== c11 OK
+== c12: 71 modules
+== c12 OK
+== c13: 71 modules
+== c13 OK
+== pilot: 21 modules
+FactoredCore | 0 | 34.54 | 'allused_core_unsat_factored' depends on axioms: [propext]
+PilotRawFactored | 0 | 74.96 | 'Euler.PilotRawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.PilotRawFactored.rows_match_checked_core' depends on axioms: [propext]
+PilotCodes | 0 | 1.44
+PilotCoreMembers00 | 0 | 5.67
+PilotCoreMembers01 | 0 | 7.07
+PilotCoreMembers02 | 0 | 6.03
+PilotCoreMembers03 | 0 | 6.35
+PilotCoreMembers04 | 0 | 7.99
+PilotCoreMembers05 | 0 | 7.69
+PilotCoreMembers06 | 0 | 9.22
+PilotCoreMembers07 | 0 | 8.94
+PilotCoreMembers08 | 0 | 6.98
+PilotCoreMembers09 | 0 | 9.25
+PilotCoreMembers10 | 0 | 8.0
+PilotCoreMembers11 | 0 | 6.47
+PilotCoreMembers12 | 0 | 6.45
+PilotCoreMembers13 | 0 | 7.86
+PilotCoreMembers14 | 0 | 7.48
+PilotCoreMembers15 | 0 | 5.06
+PilotLinked | 0 | 2.35 | 'LatinGap.PairEncoding.PilotLinked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.PilotLinked.pilot_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.PilotLinked.allUsed_geometry_except_pilot' depends on axioms: [propext,
+PilotImportAudit | 0 | 2.09 | 'LatinGap.PairEncoding.PilotLinked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.PilotLinked.pilot_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.PilotLinked.allUsed_geometry_except_pilot' depends on axioms: [propext,
+== pilot OK
+== c01: 22 modules
+== c01 OK
+== c02: 14 modules
+== c02 OK
+== c03: 22 modules
+== c03 OK
+== c04: 22 modules
+== c04 OK
+== c05: 38 modules
+== c05 OK
+== c06: 38 modules
+== c06 OK
+== c07: 38 modules
+== c07 OK
+== c08: 39 modules
+== c08 OK
+== c09: 39 modules
+== c09 OK
+== c11: 39 modules
+== c11 OK
+== c12: 71 modules
+== c12 OK
+== c13: 71 modules
+== c13 OK
+== pilot: 22 modules
+FactoredCore | 0 | 42.6 | 'allused_core_unsat_factored' depends on axioms: [propext]
+PilotRawFactored | 0 | 102.17 | 'Euler.PilotRawFactored.expected_matches_checked_core' does not depend on any axioms | 'Euler.PilotRawFactored.rows_match_checked_core' depends on axioms: [propext]
+PilotCodes | 0 | 6.38
+PilotCoreMembers00 | 0 | 8.82
+PilotCoreMembers01 | 0 | 6.88
+PilotCoreMembers02 | 0 | 7.04
+PilotCoreMembers03 | 0 | 7.69
+PilotCoreMembers04 | 0 | 8.17
+PilotCoreMembers05 | 0 | 7.52
+PilotCoreMembers06 | 0 | 8.21
+PilotCoreMembers07 | 0 | 12.48
+PilotCoreMembers08 | 0 | 9.29
+PilotCoreMembers09 | 0 | 13.37
+PilotCoreMembers10 | 0 | 10.2
+PilotCoreMembers11 | 0 | 7.89
+PilotCoreMembers12 | 0 | 7.29
+PilotCoreMembers13 | 0 | 9.4
+PilotCoreMembers14 | 0 | 5.7
+PilotCoreMembers15 | 0 | 4.97
+PilotLinked | 0 | 1.99 | 'LatinGap.PairEncoding.PilotLinked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.PilotLinked.pilot_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.PilotLinked.allUsed_geometry_except_pilot' depends on axioms: [propext,
+PilotImportAudit | 0 | 2.12 | 'LatinGap.PairEncoding.PilotLinked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound] | 'LatinGap.PairEncoding.PilotLinked.pilot_no_numbered_archive_model' depends on axioms: [propext, | 'LatinGap.PairEncoding.PilotLinked.allUsed_geometry_except_pilot' depends on axioms: [propext,
+== pilot OK
+exit=0

@@ -1,4 +1,17 @@
-# One kernel environment for the all-used size-17 family
+# The all-used size-17 family is impossible (kernel-checked, unconditional)
+
+**Theorem (K).** `LatinGap.PairEncoding.AllUsedComplete.allUsed_seventeen_impossible`:
+
+    ∀ {D : Design 6}, Linear D → Saturated D → D.card = 17 →
+      (∀ x, 2 ≤ freq D x) →
+      (∀ i j a b, i ≠ j → freq D (i,a) = 2 → freq D (j,b) = 2 → Used D (i,a) (j,b)) → False
+
+All seventeen diagram exclusions (C01–C17, with C10 = `Pilot`) are discharged in
+one Lean environment. `#print axioms` lists only `propext`, `Classical.choice`, and `Quot.sound`
+(`logs/allused-complete.log`). The separate import audit `AuditAllUsedComplete.lean` restates
+the exact type (`logs/allused-complete-audit.log`; 3.9 s, peak 4.9 GB, `-M11000`).
+
+## Earlier history: one kernel environment for C14–C17
 
 **Kernel-checked (this branch):**
 `LatinGap.PairEncoding.FinalFour.allUsed_seventeen_of_earlier`. A linear, saturated
@@ -21,7 +34,7 @@ x86-64 Linux, Mathlib `fc4f59e5`, WSL2):
 Shared modules (`FastRupDriver`, `SatGeometryTransport`, `SupportGeometryFast`,
 `C14GeometryDeps00–06`) are byte-identical objects across all build directories.
 
-## The thirteen earlier diagrams (in progress)
+## The thirteen earlier diagrams (done)
 
 C01–C09, C11–C13 and Pilot were built on the project modules
 `EulerAllUsedFullGeometry`/`EulerAllUsedConditionalRefutations`. Those clash with the
@@ -30,7 +43,18 @@ on shims that re-export `C14GeometryDeps06`, so every case shares one set of bas
 declarations. C01 already passed on this base (`c01_no_numbered_archive_model`,
 standard axioms). `AllUsedComplete.lean` then discharges `earlierThirteen` and states
 `allUsed_seventeen_impossible` with no hypotheses beyond the geometry.
-This README will record that result once the build finishes.
+All 13 now build on that base (`logs/unified-13-cases-*.{log,jsonl}`, source and object
+SHA-256 per module). Two adjustments were needed:
+
+- **Timeouts.** C12 and C13 have large single-module LRAT cores. They are CPU-bound,
+  not memory-bound, so the per-module limit was raised to 4 h. C13's core was
+  compiled in parallel (`logs/c13-core-parallel.log`, 2,173 s, `coreUnsat` uses `propext` only).
+- **Pilot's driver.** The archived `fixtures/Pilot/FactoredCore.lean` inlines a copy of
+  the `factored_rup` command, which clashes with `EulerBatch.FactoredDriver` in a
+  joint environment. The two bodies differ only in prefixing the current namespace,
+  and the Pilot call is at the root namespace. `build_unified.py` therefore replaces it with a
+  thin module that imports the shared driver and runs the identical command on the
+  same pinned `core.cnf`/`core.lrat`. The resulting declaration names and proof terms are the same.
 
 The other size-17 families, and sizes 14–16, are not covered here. See
 `../MINIMUM-18-LEAN-COVERAGE.md`.
