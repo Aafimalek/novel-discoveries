@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+9591eaa839c03b680e36839ddfe029ebc9edd060b984bfca7346295ea09a1c0a  EulerAllUsed.lean
+9591eaa839c03b680e36839ddfe029ebc9edd060b984bfca7346295ea09a1c0a  EulerAllUsedFrequencies.lean
+9591eaa839c03b680e36839ddfe029ebc9edd060b984bfca7346295ea09a1c0a  EulerAllUsedProfile.lean
+75f1b60b6345210e5c5f4b7d8eeacd83f693f107d36d2f1f27cc95203386e8ed  EulerDegreeZeroCauchy.lean
+2e3d5c0ee4926f3bdbff288c386cc8db35a5f80d8a21d5e59d1ad07bfb0a4025  EulerMinTwoCaseSplit.lean
+c37591d4e92ae5d646f79748c506d3f741fbd05e692a4b341c855c05bcf01bb5  EulerSeventeenDegrees.lean
+9591eaa839c03b680e36839ddfe029ebc9edd060b984bfca7346295ea09a1c0a  LatinGap.lean
+5fc8a45c950f0ee4b06b3bd28719a8adf6eea9a1992c62273889702f1d726cc8  MinTwoRemaining.lean
+LatinGap elapsed_s=1.73 peak_rss_kib=1893368 exit=0
+EulerAllUsed elapsed_s=1.94 peak_rss_kib=1893836 exit=0
+EulerAllUsedProfile elapsed_s=1.65 peak_rss_kib=1893512 exit=0
+EulerAllUsedFrequencies elapsed_s=1.67 peak_rss_kib=1893356 exit=0
+EulerDegreeZeroCauchy elapsed_s=4.76 peak_rss_kib=2090536 exit=0
+EulerSeventeenDegrees elapsed_s=2.81 peak_rss_kib=2087752 exit=0
+EulerMinTwoCaseSplit elapsed_s=4.36 peak_rss_kib=2138872 exit=0
+'LatinGap.Structure17.not_allUsedCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.minTwo_remaining_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+MinTwoRemaining elapsed_s=3.76 peak_rss_kib=5097404 exit=0
+STRUCTURE BRIDGE OK

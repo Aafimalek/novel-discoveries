@@ -58,3 +58,17 @@ SHA-256 per module). Two adjustments were needed:
 
 The other size-17 families, and sizes 14–16, are not covered here. See
 `../MINIMUM-18-LEAN-COVERAGE.md`.
+
+## Joined to the degree-two case split (K)
+
+`MinTwoRemaining.lean` (logs/structure-bridge.log) builds the structure modules of
+`../order17-lean-structure` on the same shared base. `LatinGap`, `EulerAllUsed`,
+`EulerAllUsedProfile` and `EulerAllUsedFrequencies` are shims re-exporting
+`C14GeometryDeps06`, because their declarations are already flattened there. The module proves
+
+- `LatinGap.Structure17.not_allUsedCase`: case 1 (`AllUsedCase`) is impossible at size 17;
+- `LatinGap.Structure17.minTwo_remaining_cases`: every linear saturated `Design 6` of
+  size 17 with minimum frequency two satisfies `TwoNeighborsCase ∨ TwoGroupsCase ∨
+  SingleOverlapCase ∨ ZeroOverlapCase`.
+
+Both audit to `propext`, `Classical.choice` and `Quot.sound`.
