@@ -1,4 +1,5 @@
 import GlobalReduction
+import LinearExtensionCount
 
 /-!
 # A ten-element width-three poset with no certified good pair
@@ -25,15 +26,21 @@ Kernel-checked here, by `decide +kernel` and the theorems of
 * `not_globalCertificateReduction_of_high`: under the same thirteen
   inequalities, `GlobalCertificateReduction` is false.
 
-The thirteen inequalities are exact linear-extension counts (`t = 637`) and
-are **not** proved in Lean; they are computed by two independent programs
-(`hypotheses.py` and the brute-force enumeration of `independent.py`), see
-`counterexample10.log`.
+The thirteen inequalities are now proved in the kernel as well, with the
+verified enumerator of `LinearExtensionCount.lean`:
+
+* `exts_length`, `t_eq`: `Ex` has exactly `637` linear extensions;
+* `high_counts`, `high`: each pair of `nofork` has `2 t < 3 c(a, b)`;
+* `not_globalCertificateReduction`: **`GlobalCertificateReduction` is false**
+  (no hypothesis);
+* `hasBalancedPair`: `Pr(0 < 3) = 321/637`, so `Ex` itself satisfies the
+  1/3–2/3 property; it refutes the reduction, not the conjecture.
 -/
 
 namespace WidthThree.BlockPropagation.Counterexample
 
 open WidthThree WidthThree.WeightedLowAnchors WidthThree.BlockPropagation
+  WidthThree.LinearExtensionCount
 
 /-- Strict downsets as bitmasks. -/
 def downMask (j : Fin 10) : Nat := [0, 0, 2, 2, 10, 14, 11, 27, 91, 255].getD j.val 0
@@ -130,10 +137,64 @@ theorem not_globalCertificateReduction_of_high
   obtain ⟨a, b, hab⟩ := hg Ex width notChain
   exact no_certifiedGoodPair high a b hab
 
+/-! ## Exact counts, kernel-checked -/
+
+/-- The labels of `Ex` in order. -/
+def univ : List Ex := List.finRange 10
+
+theorem card_ex : Fintype.card Ex = 10 := Fintype.card_fin 10
+theorem univ_len : univ.length = 10 := List.length_finRange
+theorem univ_nodup : univ.Nodup := List.nodup_finRange 10
+theorem univ_all : ∀ x : Ex, x ∈ univ := List.mem_finRange
+
+/-- Number of listed linear extensions with `a` before `b`. -/
+def cnt (a b : Ex) : Nat := ((exts 10 univ).filter fun l => decide (l.idxOf a < l.idxOf b)).length
+
+theorem exts_length : (exts 10 univ).length = 637 := by decide +kernel
+
+/-- `t = 637`. -/
+theorem t_eq : Nat.card (Ranking Ex (Fintype.card Ex)) = 637 := by
+  rw [card_ex, natCard_ranking univ card_ex univ_len univ_nodup univ_all, exts_length]
+
+theorem jcc_eq (a b : Ex) : jointComparisonCount (n := Fintype.card Ex) a b = cnt a b := by
+  rw [card_ex, jointComparisonCount_eq univ card_ex univ_len univ_nodup univ_all]
+  rfl
+
+theorem high_counts : ∀ a b : Ex, nofork.contains (key a b) = true → 2 * 637 < 3 * cnt a b := by
+  decide +kernel
+
+/-- The thirteen pairs of `nofork` have `Pr(a < b) > 2/3` (kernel-checked counts). -/
+theorem high : ∀ a b : Ex, nofork.contains (key a b) = true →
+    2 * Nat.card (Ranking Ex (Fintype.card Ex)) <
+      3 * jointComparisonCount (n := Fintype.card Ex) a b := by
+  intro a b h
+  rw [t_eq, jcc_eq]
+  exact high_counts a b h
+
+/-- **`GlobalCertificateReduction` is false.** -/
+theorem not_globalCertificateReduction : ¬ GlobalCertificateReduction :=
+  not_globalCertificateReduction_of_high high
+
+theorem cnt_0_3 : cnt 0 3 = 321 := by decide +kernel
+
+/-- `Pr(0 < 3) = 321/637 ∈ [1/3, 2/3]`: `Ex` has a balanced pair. -/
+theorem hasBalancedPair : HasBalancedPair Ex := by
+  refine ⟨0, 3, by decide, by decide, ?_, ?_⟩
+  · rw [t_eq, jcc_eq, cnt_0_3]
+    omega
+  · rw [t_eq, jcc_eq, cnt_0_3]
+    omega
+
 #print axioms width
 #print axioms notChain
 #print axioms good_split
 #print axioms no_certifiedGoodPair
 #print axioms not_globalCertificateReduction_of_high
+#print axioms exts_length
+#print axioms t_eq
+#print axioms high_counts
+#print axioms high
+#print axioms not_globalCertificateReduction
+#print axioms hasBalancedPair
 
 end WidthThree.BlockPropagation.Counterexample

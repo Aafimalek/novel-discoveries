@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh-directory build and axiom audit of GlobalReduction.lean and Counterexample10.lean.
+"""Fresh-directory build and axiom audit of the global-reduction Lean modules.
 
 Usage (one Lean process at a time, memory capped):
 
@@ -8,7 +8,8 @@ Usage (one Lean process at a time, memory capped):
 
 Prerequisites (archive, digests, toolchain pins) are taken verbatim from
 ../weighted-block-propagation/check-lean.py; only the modules up to
-CutPropagation are built, then GlobalReduction and Counterexample10 with -DwarningAsError=true.
+CutPropagation are built, then GlobalReduction, DualReduction, ForkCuts,
+LinearExtensionCount and Counterexample10 with -DwarningAsError=true.
 """
 import argparse
 from hashlib import sha256
@@ -30,9 +31,15 @@ NEEDED = ("JointBranchOrderDraft", "WeightedClipping", "WeightedAntitone", "Weig
 SOURCES = tuple(s for s in wbp.SOURCES if s[0].stem in NEEDED) + (
     (HERE / "GlobalReduction.lean",
      "0000000000000000000000000000000000000000000000000000000000000000", True),
+    (HERE / "DualReduction.lean",
+     "0000000000000000000000000000000000000000000000000000000000000000", True),
+    (HERE / "ForkCuts.lean",
+     "0000000000000000000000000000000000000000000000000000000000000000", True),
+    (HERE / "LinearExtensionCount.lean",
+     "0000000000000000000000000000000000000000000000000000000000000000", True),
     (HERE / "Counterexample10.lean",
      "0000000000000000000000000000000000000000000000000000000000000000", True),)
-NEW = {"GlobalReduction", "Counterexample10"}
+NEW = {"GlobalReduction", "DualReduction", "ForkCuts", "LinearExtensionCount", "Counterexample10"}
 THEOREMS = {
     "BlockPropagation.exists_downset_twins",
     "BlockPropagation.branch_incomparable",
@@ -62,6 +69,30 @@ THEOREMS = {
     "BlockPropagation.Counterexample.good_split",
     "BlockPropagation.Counterexample.no_certifiedGoodPair",
     "BlockPropagation.Counterexample.not_globalCertificateReduction_of_high",
+    "BlockPropagation.widthAtMostThree_dual",
+    "BlockPropagation.notChain_dual",
+    "BlockPropagation.natCard_ranking_dual",
+    "BlockPropagation.jointComparisonCount_dual",
+    "BlockPropagation.hasBalancedPair_of_dual",
+    "BlockPropagation.dualReduction_of_reduction",
+    "BlockPropagation.widthThreeConjecture_of_dualReduction",
+    "BlockPropagation.card_pooledUpper_eq",
+    "BlockPropagation.outsideGate_le_of_singleCertificate",
+    "BlockPropagation.singleCertificate_of_outsideGate_le",
+    "BlockPropagation.singleCertificate_iff_of_top",
+    "BlockPropagation.two_le_outsideGate_of_fork",
+    "LinearExtensionCount.mem_exts",
+    "LinearExtensionCount.nodup_exts",
+    "LinearExtensionCount.natCard_mem",
+    "LinearExtensionCount.toRanking_bijective",
+    "LinearExtensionCount.natCard_ranking",
+    "LinearExtensionCount.jointComparisonCount_eq",
+    "BlockPropagation.Counterexample.exts_length",
+    "BlockPropagation.Counterexample.t_eq",
+    "BlockPropagation.Counterexample.high_counts",
+    "BlockPropagation.Counterexample.high",
+    "BlockPropagation.Counterexample.not_globalCertificateReduction",
+    "BlockPropagation.Counterexample.hasBalancedPair",
 }
 
 
@@ -73,7 +104,7 @@ def main():
     parser.add_argument("--mathlib", type=Path, required=True)
     parser.add_argument("--memory", type=int, default=2450)
     parser.add_argument("--only-new", action="store_true",
-                        help="reuse an existing build directory; rebuild GlobalReduction only")
+                        help="reuse an existing build directory; rebuild the new modules only")
     args = parser.parse_args()
     if not args.lean_path:
         raise SystemExit("provide --lean-path or LEAN_PATH")

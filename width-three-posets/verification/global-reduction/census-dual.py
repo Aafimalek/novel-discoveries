@@ -134,6 +134,9 @@ def main():
         fails = []
         for P in source:
             st["classes"] += 1
+            if st["classes"] % 100000 == 0:
+                print(json.dumps({"progress_n": n, **st, "seconds": round(time.time() - t0, 1)}),
+                      file=sys.stderr, flush=True)
             if keep:
                 nxt.append(P)
             if n < nmin or is_chain(P):
