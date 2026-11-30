@@ -1,17 +1,16 @@
 # Budget seventeen: where the weighted-sum method stops
 
-**Status: budget 17 is not excluded.** Update: C1 with both slices tall is now
-excluded by weights that depend on the counterexample
-([seventeen-c1.md](seventeen-c1.md), written + two exact replays). The section
-"Why one weighting cannot cover C1" below remains correct for one fixed
-weighting only.
+**Status: budget 17 is open.** C1 is excluded by the
+[both-tall proof](seventeen-c1.md) and the
+[short-slice proof](seventeen-c1-short.md). The weighting obstruction below
+concerns one fixed weighting that handles two tall slices without coupling.
 
 ## Status table at budget seventeen
 
 | configuration | status |
 |---|---|
 | C1, both slices tall | excluded: [seventeen-c1.md](seventeen-c1.md) |
-| C1, at most one slice tall | open |
+| C1, at most one slice tall | excluded: [seventeen-c1-short.md](seventeen-c1-short.md) |
 | C2, both slices tall | excluded: [seventeen-c2.md](seventeen-c2.md) |
 | C2, at most one slice tall | open |
 | ordinary, star, present deep, short deep slice, deep + missing five, two missing fives | open |

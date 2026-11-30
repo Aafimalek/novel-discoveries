@@ -189,11 +189,9 @@ the \(\rho\)-endpoints, maximizes \(M_L\) over every slice size, and checks the 
 ingredients numerically (\(M_L\) bound on a grid, the \(\Phi\) quadratic bound for
 \(L\le1500\)). Log: `seventeen-c1.log`.
 
-## What remains at seventeen
+## Remaining configurations
 
-This note covers only C1 with both slices tall. If exactly one of \(B_{T_0}\) and
-\(B_J\) is tall, (S1) for that slice still holds, and its maximum couples to every
-member of the other traces. The same adaptive weighting is the natural next step. The
-configurations C2, ordinary, star, present-deep, short deep slice, deep plus a missing
-five, and two missing fives are treated separately or remain open (see the
-[status table](seventeen-obstruction.md)).
+The [short-slice proof](seventeen-c1-short.md) covers both situations
+in which at least one C1 slice has height at most two. Together the two
+proofs exclude C1. See the [status table](seventeen-obstruction.md) for
+the remaining configurations at seventeen.
