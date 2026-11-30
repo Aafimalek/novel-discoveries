@@ -101,3 +101,33 @@ python3 "$REPLAY/g510_memory.py"
 timeout 115 nice -n 10 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true \
   -R "$OVERLAY" -o "$OVERLAY/G510RealEdges.olean" "$OVERLAY/G510RealEdges.lean"
 ```
+
+## Clause-by-clause solver bridge
+
+The offline staging script accepts the pinned 10,529-clause DIMACS
+input and checks its vertex clauses, the four ordered clauses for
+each edge and the three symmetry-breaking clauses. It produces 32
+small coverage bands on the exact formula declarations emitted by
+`FastRupDriver.lean`. Each generated proof has one constructive
+membership argument per CNF clause. The intended Lean conclusion,
+`HN.G510.RawBridge.core_subsumed`, says every clause in the actual
+solver input belongs to the colour formula.
+
+```sh
+python3 -B stage_g510_raw_bridge.py "$INPUTS/g510-4.cnf" "$BRIDGE"
+bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" G510RawBase G510RawBand00
+```
+
+`FORMULA_BUILD` contains the checked `G510Edges`, `ColourCNF`, and
+`G510ProofCore` objects. Set `LEAN_PATH` to the pinned Mathlib build,
+as for the strict Linux replay above. Omitting the optional module
+names starts the serial aggregate build and the conditional graph
+theorem. The runner pins the exact dependency objects and checks
+memory before each Lean invocation.
+
+Independent regeneration matched the staged module hashes. Changing
+one literal in the DIMACS input was rejected before staging.
+The first strict base build flagged two unused simp arguments, which
+are corrected in this source. Strict compilation of the corrected
+bands and the conditional theorem remains pending. The stage and
+first build receipts record those distinct outcomes.
