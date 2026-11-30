@@ -21,6 +21,7 @@ std::array<Mask, n> adj{};
 std::vector<uint8_t> vLo, vHi, fLo, fHi;
 Mask T1w = 0, T2w = 0;
 bool usePathWorth = false;
+bool useSixWorth = false;
 
 static Mask closure(Mask start, Mask within) {
   Mask seen = start, frontier = start;
@@ -107,6 +108,49 @@ static bool certifiedPath(Mask s) {
   return containsMasks(forward, forward | ordered[5]) ||
          containsMasks(backward, backward | ordered[0]);
 }
+// The six-vertex census exhausts rank-two output tables on these shapes.
+// For a subdivided claw the three remaining pairs use assignment bits in
+// canonical graph-659 order (centre, two inner vertices, two far leaves, short leaf).
+static bool certifiedSix(Mask s) {
+  if (__builtin_popcount(s) != 6 || closure(s & -s, s) != s) return false;
+  std::array<Mask, 6> verticesByDegree{};
+  for (Mask todo = s; todo; todo &= todo - 1) {
+    const int v = __builtin_ctz(todo);
+    const int degree = __builtin_popcount(adj[v] & s);
+    verticesByDegree[degree] |= 1u << v;
+  }
+  const Mask inner = verticesByDegree[2];
+  if (inner == s ||
+      (__builtin_popcount(inner) == 4 && __builtin_popcount(verticesByDegree[1]) == 2))
+    return true;
+  const Mask centre = verticesByDegree[3];
+  if (__builtin_popcount(centre) != 1 || __builtin_popcount(inner) != 2 ||
+      __builtin_popcount(verticesByDegree[1]) != 3)
+    return false;
+  const Mask near = adj[__builtin_ctz(centre)] & s;
+  if ((near & inner) != inner) return false;
+  const Mask left = inner & -inner, right = inner ^ left;
+  const Mask farRight = (adj[__builtin_ctz(right)] & s) ^ centre;
+  const Mask farLeft = (adj[__builtin_ctz(left)] & s) ^ centre;
+  const std::array<Mask, 6> order{centre, left, right, farRight, farLeft, near ^ inner};
+  const auto project = [&](Mask witness) {
+    unsigned row = 0;
+    for (unsigned i = 0; i < order.size(); ++i)
+      if (witness & order[i]) row |= 1u << i;
+    return UINT64_C(1) << row;
+  };
+  const auto first = project(T1w), second = project(T2w);
+  constexpr std::array<std::array<std::uint64_t, 2>, 3> tables{{
+      {UINT64_C(18369895542419290794), UINT64_C(18446744073659022588)},
+      {UINT64_C(18369900232489893100), UINT64_C(18446738211079191210)},
+      {UINT64_C(18374399485611407608), UINT64_C(18441958634032136106)},
+  }};
+  for (const auto& [a, b] : tables)
+    if ((!(a & first) && !(b & second)) || (!(a & second) && !(b & first)))
+      return false;
+  return true;
+}
+
 static bool geFree(Mask s, int k);
 // Every forced move must leave a response r with geFree(r, k-1).
 static bool allMovesAnswered(Mask s, int k) {
@@ -139,6 +183,7 @@ static bool ge(Mask s, int k) {
   if (__builtin_popcount(s) < 2 || starCentre(s, c)) res = worth(s) >= k;
   else if (k <= 1) res = true;
   else if (k <= 3 && usePathWorth && certifiedPath(s)) res = true;
+  else if (k <= 3 && useSixWorth && certifiedSix(s)) res = true;
   else if (k == 2 && !oneFanout(s)) res = true;
   else res = allMovesAnswered(s, k);
   if (res) vLo[s] = (uint8_t)k; else vHi[s] = (uint8_t)k;
@@ -162,11 +207,13 @@ static Mask from26(unsigned long w) {
 int main(int argc, char** argv) {
   const int K = argc > 1 ? std::stoi(argv[1]) : 10;
   if (argc > 2) {
-    if (argc != 3 || std::string(argv[2]) != "path6") {
-      std::cerr << "usage: witness_check [threshold [path6]]\n";
+    const std::string mode = argv[2];
+    if (argc != 3 || (mode != "path6" && mode != "six")) {
+      std::cerr << "usage: witness_check [threshold [path6|six]]\n";
       return 2;
     }
-    usePathWorth = true;
+    usePathWorth = mode == "path6";
+    useSixWorth = mode == "six";
   }
   std::string line; int edges = 0;
   while (edges < 45 && std::getline(std::cin, line)) {

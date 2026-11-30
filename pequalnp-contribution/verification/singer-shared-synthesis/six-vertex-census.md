@@ -102,3 +102,30 @@ done
 
 The [independent receipt](six-vertex-independent.log) records all four
 verdicts, dependency hashes and runtimes.
+
+## Game transfer and bounded whole-orbit attempt
+
+The `six` mode of `witness_check` assigns local worth three to connected
+induced paths and cycles on six vertices. For the subdivided claw it
+projects the two witnesses to the three exported graph-659 table
+pairs. Worth three applies when every pair violates one of the two
+rejections in both orientations. These checks lift directly to any
+larger state with the stated restricted semantics.
+
+The transfer replay compared all 12,288 ordered pairs of six-bit
+witness masks across the three recognized graphs against the exact
+table generator. All 16,384 control pairs on unrecognized graphs
+also passed. The orbit-0 threshold-11 run hit the 60-second wall
+limit with exit 124 and gave no verdict. The global scoped bound
+remains 32 gates. Both receipts record the build inputs and hashes.
+A different next run can use the previously computed witness-free
+game as a state-by-state upper bound for this threshold search.
+
+```sh
+g++ -std=c++20 -O3 -Wall -Wextra -Werror six_vertex_tables.cpp -o "$SCRATCH/six_vertex_tables"
+g++ -std=c++20 -O3 -Wall -Wextra -Werror six-vertex-worth-control.cpp -o "$SCRATCH/six-vertex-worth-control"
+python3 -B check_six_vertex_transfer.py "$SCRATCH/six-vertex-worth-control" "$SCRATCH/six_vertex_tables"
+g++ -std=c++20 -O3 -Wall -Wextra -Werror witness_check.cpp -o "$SCRATCH/witness_check"
+python3 -B -c 'from replay import problem; p=problem(0); print(*p[0], sep="\n"); print(0, *p[2])' > "$SCRATCH/orbit0.txt"
+(ulimit -v 2500000; timeout 60 nice -n 10 "$SCRATCH/witness_check" 11 six < "$SCRATCH/orbit0.txt")
+```

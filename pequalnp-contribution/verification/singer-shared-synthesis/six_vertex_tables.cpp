@@ -6,6 +6,7 @@
 #include <map>
 #include <set>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -179,6 +180,11 @@ public:
 
     std::size_t size() const { return outputs.size(); }
 
+    void print_tables() const {
+        for (const auto& [a, b] : outputs)
+            std::cout << a << ' ' << b << '\n';
+    }
+
     // The two outputs can be exchanged because the only distinguished
     // constraints are the opposite rejections of the two witness rows.
     bool feasible(Table negative, unsigned w1, unsigned w2) const {
@@ -192,8 +198,17 @@ public:
     }
 };
 
-int main() {
+int main(int argc, char** argv) {
     ReadOnce tables;
+    if (argc == 2) {
+        const unsigned long graph = std::stoul(argv[1]);
+        if (graph >= (1u << 15))
+            throw std::runtime_error("invalid six-vertex graph");
+        GraphCircuits(static_cast<unsigned>(graph), tables).print_tables();
+        return 0;
+    }
+    if (argc != 1)
+        throw std::runtime_error("usage: six_vertex_tables [GRAPH]");
     std::map<unsigned, GraphCircuits> graphs;
     unsigned graph, first, second;
     Table negative;
