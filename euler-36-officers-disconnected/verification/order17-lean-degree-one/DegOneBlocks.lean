@@ -19,12 +19,41 @@ variable {pins : List (List ℤ)}
 private theorem inPrefix {c : List ℤ} (h : c ∈ archivedSupportPrefix) : c ∈ degOneCNF pins := by
   simp only [degOneCNF, List.mem_append, h, true_or]
 
-private theorem after {c : List ℤ} (h : c ∈ rectRows ∨ c ∈ lexRows ∨ c ∈ pins ∨
-    c ∈ archiveProjectionCountBlock ∨ c ∈ excessRows ∨ c ∈ [[1]] ∨ c ∈ degreeRows ∨
-    c ∈ leavesUsedRows ∨ c ∈ freeOrderRows ∨ c ∈ partnerOrderRows ∨ c ∈ leafPartnerRows ∨
-    c ∈ groupZeroRows) : c ∈ degOneCNF pins := by
-  simp only [degOneCNF, List.mem_append]
-  tauto
+private theorem viaProjection {c : List ℤ} (h : c ∈ archiveProjectionCountBlock) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaExcess {c : List ℤ} (h : c ∈ excessRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaAnchor {c : List ℤ} (h : c ∈ [[1]]) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaDegree {c : List ℤ} (h : c ∈ degreeRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaLeaves {c : List ℤ} (h : c ∈ leavesUsedRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaFreeOrder {c : List ℤ} (h : c ∈ freeOrderRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaPartnerOrder {c : List ℤ} (h : c ∈ partnerOrderRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaLeafPartner {c : List ℤ} (h : c ∈ leafPartnerRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaGroupZero {c : List ℤ} (h : c ∈ groupZeroRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaRect {c : List ℤ} (h : c ∈ rectRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaLex {c : List ℤ} (h : c ∈ lexRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
+private theorem viaPins {c : List ℤ} (h : c ∈ pins) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, or_true]
 
 theorem saturation {c : List ℤ} (i : ℕ) (hi : i < 1296)
     (e : archivedCandidateNumbered (wordAtOrdinal i) = c) : c ∈ degOneCNF pins :=
@@ -94,14 +123,14 @@ theorem projectionLo {c : List ℤ} (r j : ℕ) (hr : r < 17)
     c ∈ degOneCNF pins := by
   have hcnt : c ∈ numericSequentialBlock 17 19 9073 projectionCounterId false :=
     List.mem_flatMap.mpr ⟨r, List.mem_range.mpr hr, List.mem_of_getElem? e⟩
-  exact after (by simp only [archiveProjectionCountBlock, List.mem_append, hcnt]; tauto)
+  exact viaProjection (List.mem_append.mpr (.inl hcnt))
 
 theorem projectionHi {c : List ℤ} (r j : ℕ) (hr : r < 19)
     (e : (ArchiveCoreBlocks.counterRow 19 17 9396 projectionCounterId true r)[j]? = some c) :
     c ∈ degOneCNF pins := by
   have hcnt : c ∈ numericSequentialBlock 19 17 9396 projectionCounterId true :=
     List.mem_flatMap.mpr ⟨r, List.mem_range.mpr hr, List.mem_of_getElem? e⟩
-  exact after (by simp only [archiveProjectionCountBlock, List.mem_append, hcnt]; tauto)
+  exact viaProjection (List.mem_append.mpr (.inr hcnt))
 
 theorem excessLo {c : List ℤ} (g : Coord) (r j : ℕ) (hr : r < 11)
     (e : (ArchiveCoreBlocks.counterRow 11 19 (9887 + 418 * g.val) (excessId g) false r)[j]? =
@@ -110,7 +139,7 @@ theorem excessLo {c : List ℤ} (g : Coord) (r j : ℕ) (hr : r < 11)
     List.mem_flatMap.mpr ⟨r, List.mem_range.mpr hr, List.mem_of_getElem? e⟩
   have he : c ∈ excessRows := List.mem_flatMap.mpr
     ⟨g, List.mem_ofFn.mpr ⟨g, rfl⟩, List.mem_append.mpr (.inl hcnt)⟩
-  exact after (by tauto)
+  exact viaExcess he
 
 theorem excessHi {c : List ℤ} (g : Coord) (r j : ℕ) (hr : r < 19)
     (e : (ArchiveCoreBlocks.counterRow 19 11 (9887 + 418 * g.val + 209) (excessId g) true r)[j]? =
@@ -119,11 +148,11 @@ theorem excessHi {c : List ℤ} (g : Coord) (r j : ℕ) (hr : r < 19)
     List.mem_flatMap.mpr ⟨r, List.mem_range.mpr hr, List.mem_of_getElem? e⟩
   have he : c ∈ excessRows := List.mem_flatMap.mpr
     ⟨g, List.mem_ofFn.mpr ⟨g, rfl⟩, List.mem_append.mpr (.inr hcnt)⟩
-  exact after (by tauto)
+  exact viaExcess he
 
 theorem anchor {c : List ℤ} (e : [1] = c) : c ∈ degOneCNF pins := by
   subst c
-  exact after (by simp)
+  exact viaAnchor (List.mem_singleton_self _)
 
 theorem degreeRow {c : List ℤ} (g : Coord) (a : Fin 6) (p j : ℕ) (hp : p < 64)
     (e : (LatinGap.PairEncoding.degreeRow 1 g a (degreePattern p))[j]? = some c) :
@@ -132,7 +161,7 @@ theorem degreeRow {c : List ℤ} (g : Coord) (a : Fin 6) (p j : ℕ) (hp : p < 6
     (List.mem_flatMap.mpr ⟨p, List.mem_range.mpr hp, List.mem_of_getElem? e⟩))
   have hd : c ∈ degreeRows := List.mem_flatMap.mpr
     ⟨g, List.mem_ofFn.mpr ⟨g, rfl⟩, List.mem_flatMap.mpr ⟨a, List.mem_ofFn.mpr ⟨a, rfl⟩, hrow⟩⟩
-  exact after (by tauto)
+  exact viaDegree hd
 
 theorem degreeUnit {c : List ℤ} (g : Coord) (a : Fin 6)
     (e : [literal (degreeThresholdNumber g a 0) true] = c) : c ∈ degOneCNF pins := by
@@ -140,7 +169,7 @@ theorem degreeUnit {c : List ℤ} (g : Coord) (a : Fin 6)
     List.mem_append.mpr (.inr (List.mem_map.mpr ⟨0, by decide, e⟩))
   have hd : c ∈ degreeRows := List.mem_flatMap.mpr
     ⟨g, List.mem_ofFn.mpr ⟨g, rfl⟩, List.mem_flatMap.mpr ⟨a, List.mem_ofFn.mpr ⟨a, rfl⟩, hrow⟩⟩
-  exact after (by tauto)
+  exact viaDegree hd
 
 theorem leavesUsed {c : List ℤ} (i j : Coord) (h : i < j) (a b : Fin 6)
     (e : [literal (pairNumber ⟨i, j, h, a, b⟩) true, thr i a 2 true, thr j b 2 true] = c) :
@@ -152,31 +181,31 @@ theorem leavesUsed {c : List ℤ} (i j : Coord) (h : i < j) (a b : Fin 6)
     refine ⟨a, List.mem_ofFn.mpr ⟨a, rfl⟩, ?_⟩
     exact List.mem_map.mpr ⟨b, List.mem_ofFn.mpr ⟨b, rfl⟩, rfl⟩
   have hl : c ∈ leavesUsedRows := List.mem_map.mpr ⟨_, hk, e⟩
-  exact after (by tauto)
+  exact viaLeaves hl
 
 theorem freeOrder {c : List ℤ} (g : Coord) (a b : Fin 6) (d : Fin 7)
     (hab : (a, b) ∈ freeOrderPairs) (hd : d ∈ highLevels)
     (e : [thr g a d false, thr g b d true] = c) : c ∈ degOneCNF pins := by
   have hl : c ∈ freeOrderRows := List.mem_flatMap.mpr ⟨g, List.mem_ofFn.mpr ⟨g, rfl⟩,
     List.mem_flatMap.mpr ⟨(a, b), hab, List.mem_map.mpr ⟨d, hd, e⟩⟩⟩
-  exact after (by tauto)
+  exact viaFreeOrder hl
 
 theorem partnerOrder {c : List ℤ} (g h : Coord) (d : Fin 7)
     (hgh : (g, h) ∈ ([(1, 2), (2, 3)] : List (Coord × Coord))) (hd : d ∈ highLevels)
     (e : [thr g 0 d false, thr h 0 d true] = c) : c ∈ degOneCNF pins := by
   have hl : c ∈ partnerOrderRows :=
     List.mem_flatMap.mpr ⟨(g, h), hgh, List.mem_map.mpr ⟨d, hd, e⟩⟩
-  exact after (by tauto)
+  exact viaPartnerOrder hl
 
 theorem leafPartner {c : List ℤ} (g : Coord) (a : Fin 6) (hg : g ∈ partnerGroups)
     (ha : a ∈ freeLabels) (e : [thr g a 2 true] = c) : c ∈ degOneCNF pins := by
   have hl : c ∈ leafPartnerRows := List.mem_flatMap.mpr ⟨g, hg, List.mem_map.mpr ⟨a, ha, e⟩⟩
-  exact after (by tauto)
+  exact viaLeafPartner hl
 
 theorem groupZero {c : List ℤ} (g : Coord) (a : Fin 6) (hg : g ∈ partnerGroups)
     (ha : a ∈ freeLabels) (e : [thr g 0 2 true, thr 0 a 2 true] = c) : c ∈ degOneCNF pins := by
   have hl : c ∈ groupZeroRows := List.mem_flatMap.mpr ⟨g, hg, List.mem_map.mpr ⟨a, ha, e⟩⟩
-  exact after (by tauto)
+  exact viaGroupZero hl
 
 private theorem inRect {c : List ℤ} (i j : Coord) (h : i < j) (si : ℕ) (a b z : Fin 6)
     (cell : ∀ s, (opposites i j)[si]? = some s → c ∈ rectCell ⟨i, j, h, a, b⟩ s z)
@@ -188,7 +217,7 @@ private theorem inRect {c : List ℤ} (i j : Coord) (h : i < j) (si : ℕ) (a b 
     refine List.mem_flatMap.mpr ⟨a, List.mem_ofFn.mpr ⟨a, rfl⟩, ?_⟩
     refine List.mem_flatMap.mpr ⟨b, List.mem_ofFn.mpr ⟨b, rfl⟩, ?_⟩
     exact List.mem_flatMap.mpr ⟨z, List.mem_ofFn.mpr ⟨z, rfl⟩, cell s es⟩
-  exact after (by tauto)
+  exact viaRect hr
 
 theorem rectPlain {c : List ℤ} (i j : Coord) (h : i < j) (si n : ℕ) (a b z : Fin 6)
     (e : ((opposites i j)[si]?).bind (fun s => (plainDegs[n]?).map
@@ -238,10 +267,10 @@ theorem lex {c : List ℤ} (g : Coord) (a b k : Fin 6) (bits : ℕ) (d : Fin 7)
     apply List.mem_map.mpr
     refine ⟨d, ?_, e⟩
     exact List.mem_filter.mpr ⟨List.mem_ofFn.mpr ⟨d, rfl⟩, decide_eq_true hd⟩
-  exact after (by tauto)
+  exact viaLex hl
 
 theorem pin {c : List ℤ} (j : ℕ) (e : pins[j]? = some c) : c ∈ degOneCNF pins :=
-  after (by have := List.mem_of_getElem? e; tauto)
+  viaPins (List.mem_of_getElem? e)
 
 #print axioms supportBack
 #print axioms supportCarry

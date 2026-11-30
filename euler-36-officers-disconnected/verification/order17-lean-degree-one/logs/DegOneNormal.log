@@ -1,0 +1,6 @@
+'LatinGap.PairEncoding.DegreeOne.exists_sorting_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.shape_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.sorted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.leaf_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.group0_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+2108672

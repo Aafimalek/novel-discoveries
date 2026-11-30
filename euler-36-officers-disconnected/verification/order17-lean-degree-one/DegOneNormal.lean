@@ -74,7 +74,8 @@ theorem exists_sorting_perm (g : Coord) (F : Coord → ℕ) :
 theorem shape_exists {D : Design 6} (lin : Linear D) (sat : Saturated D) (size : D.card = 17)
     {x : Label 6} (hx : freq D x = 1) : ∃ E : Design 6, Shape E := by
   obtain ⟨w, hw⟩ := Structure17.exists_unique_incident_of_freq_one hx
-  have hwD : w ∈ D ∧ w x.1 = x.2 := mem_filter.mp (by rw [hw]; exact mem_singleton_self w)
+  have hmem : w ∈ incident D x := by rw [hw]; exact mem_singleton_self w
+  have hwD : w ∈ D ∧ w x.1 = x.2 := mem_filter.mp hmem
   obtain ⟨σ, h0, h12, h23⟩ := exists_sorting_perm x.1 (fun c => freq D (c, w c))
   let lab : Coord → Fin 6 ≃ Fin 6 := fun c => Equiv.swap (w (σ c)) 0
   have hl (c : Coord) : lab c (w (σ c)) = 0 := Equiv.swap_apply_left _ _
@@ -94,7 +95,7 @@ theorem shape_exists {D : Design 6} (lin : Linear D) (sat : Saturated D) (size :
     exact h23
 
 /-- The normalized and sorted degree-one shape. -/
-structure Sorted (G : Design 6) extends Shape G : Prop where
+structure Sorted (G : Design 6) : Prop extends Shape G where
   pos : ∀ y : Label 6, 1 ≤ freq G y
   sorted : ∀ (g : Coord) (a b : Fin 6), 1 ≤ a.val → a < b → freq G (g, a) ≤ freq G (g, b)
   lexed : ∀ (g : Coord) (a b : Fin 6), 1 ≤ a.val → a < b → freq G (g, a) = freq G (g, b) →

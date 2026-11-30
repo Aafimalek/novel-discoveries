@@ -10,7 +10,7 @@ row must be a row of ORIGINAL up to literal order.
 
 Every core row gets the recipe (block, parameters) of an original row with the
 same literal set; the band modules prove membership of each core row in
-`degOneCNF (pinRows …)` by `DegreeOne.Mem.*` lemmas with `rfl`/`decide` side
+`degOneCNF [[l₁], …]` by `DegreeOne.Mem.*` lemmas with `rfl`/`decide` side
 conditions, and `satLeaf`/`satRawLeaf` transport it to `Sat.Fmla`.
 """
 import argparse
@@ -50,12 +50,8 @@ def lean_list(xs): return "[" + ", ".join(map(str, xs)) + "]"
 
 
 def pins_term(spec):
-    items = []
-    for tok in filter(None, spec.split(",")):
-        neg = tok.startswith("-")
-        g, a, d = map(int, tok.lstrip("-").split("."))
-        items.append(f"({g}, {a}, {d}, {'false' if neg else 'true'})")
-    return "(pinRows [" + ", ".join(items) + "])"
+    """The case block as a Lean list of unit rows, e.g. `[[9733], [-9741]]`."""
+    return "[" + ", ".join(lean_list(r) for r in degone.parse_pins(spec)) + "]"
 
 
 def witness(name, params, j, P, row):

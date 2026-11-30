@@ -87,7 +87,7 @@ theorem install_reads (states : Fin 10 → ℕ → ℕ → Bool) (v : ℕ → Bo
   have kEq := occupies_unique (Classical.choose_spec he) ow
   change install states v i = states q r j
   unfold install
-  rw [dif_pos he, kEq]
+  rw [dite_eq_left he, kEq]
   dsimp [i, numericStateNumber]
   rw [Nat.add_sub_cancel_left]
   exact stateAtSequentialSlot_correct _ _ _ hj _
@@ -146,7 +146,7 @@ theorem excess_prefixOnes {D : Design 6} (lin : Linear D) (size : D.card = 17) (
       symm
       apply Fintype.sum_equiv (finProdFinEquiv : (Fin 6 × Fin 5) ≃ Fin 30)
       intro p
-      rw [excessId_at_prod, hdeg]
+      rw [excessId_at_prod v g p, hdeg]
       by_cases h : 2 + p.2.val ≤ freq D (g, p.1) <;> simp [excessLevel, h]
     _ = 11 := by
       rw [← Finset.univ_product_univ, Finset.sum_product]

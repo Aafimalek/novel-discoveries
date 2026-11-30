@@ -72,8 +72,14 @@ def plainDegs : List (Fin 7 × Fin 7 × Fin 7) :=
 def sharedDegs : List (Fin 7 × Fin 7 × Fin 7) :=
   [(2, 2, 5), (2, 3, 4), (2, 4, 3), (3, 2, 4), (3, 3, 3), (3, 4, 2), (4, 2, 3), (4, 3, 2)]
 
-theorem plainDegs_sum : ∀ e ∈ plainDegs, e.1.val + e.2.1.val + e.2.2.val = 8 := by decide
-theorem sharedDegs_sum : ∀ e ∈ sharedDegs, e.1.val + e.2.1.val + e.2.2.val = 9 := by decide
+theorem plainDegs_sum : ∀ e ∈ plainDegs, e.1.val + e.2.1.val + e.2.2.val = 8 := by
+  intro e he
+  simp only [plainDegs, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+theorem sharedDegs_sum : ∀ e ∈ sharedDegs, e.1.val + e.2.1.val + e.2.2.val = 9 := by
+  intro e he
+  simp only [sharedDegs, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
 
 def rectPlainClause (p : PairKey 6) (s : Opposite p.i p.j) (c : Fin 6)
     (e : Fin 7 × Fin 7 × Fin 7) : List ℤ :=
@@ -97,10 +103,10 @@ def rectCell (p : PairKey 6) (s : Opposite p.i p.j) (c : Fin 6) : List (List ℤ
     sharedDegs.flatMap fun e => singleLabels.map (rectSharedClause p s c e)
 
 def rectRows : List (List ℤ) :=
-  archivedCoordPairs.flatMap fun ⟨(i, j), h⟩ =>
-    (opposites i j).flatMap fun s =>
+  archivedCoordPairs.flatMap fun ij =>
+    (opposites ij.val.1 ij.val.2).flatMap fun s =>
       singleLabels.flatMap fun a => singleLabels.flatMap fun b =>
-        singleLabels.flatMap fun c => rectCell ⟨i, j, h, a, b⟩ s c
+        singleLabels.flatMap fun c => rectCell ⟨ij.val.1, ij.val.2, ij.prop, a, b⟩ s c
 
 def lexRows : List (List ℤ) :=
   (List.ofFn fun g : Coord => g).flatMap fun g =>
@@ -108,10 +114,6 @@ def lexRows : List (List ℤ) :=
       (List.ofFn fun k : Fin 6 => k).flatMap fun k =>
         (List.range (2 ^ k.val)).flatMap fun bits =>
           (thresholdIndices 1).map fun d => archiveMinTwoLexClause g ab.1 ab.2 k bits d
-
-/-- Case blocks: unit threshold literals `freq (g,a) ≥ d` (or its negation). -/
-def pinRows (xs : List (Coord × Fin 6 × Fin 7 × Bool)) : List (List ℤ) :=
-  xs.map fun x => [thr x.1 x.2.1 x.2.2.1 x.2.2.2]
 
 def degOneCNF (pins : List (List ℤ)) : List (List ℤ) :=
   archivedSupportPrefix ++ archiveProjectionCountBlock ++ excessRows ++ [[1]] ++ degreeRows ++
@@ -146,82 +148,84 @@ theorem rect_sum_shared {D : Design 6} (lin : Linear D) (sat : Saturated D) (p :
 section Rows
 
 variable {G : Design 6} (v : ℕ → Bool)
-  (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).pair p)
-  (hT : ∀ (g : Coord) (a : Fin 6) (d : Fin 7),
-    v (degreeThresholdNumber g a d) = decide (d.val ≤ freq G (g, a)))
-include hP hT
 
-theorem thr_true {C : List ℤ} {g : Coord} {a : Fin 6} {d : Fin 7}
+theorem thr_true (hT : ∀ (g : Coord) (a : Fin 6) (d : Fin 7),
+      v (degreeThresholdNumber g a d) = decide (d.val ≤ freq G (g, a))) {C : List ℤ} {g : Coord} {a : Fin 6} {d : Fin 7}
     (hm : thr g a d true ∈ C) (h : d.val ≤ freq G (g, a)) : NumberedHolds v C :=
   holds_literal_of_mem hm (by have := (degreeThresholdNumber_bounds g a d).1; omega)
     ((hT g a d).trans (decide_eq_true h))
 
-theorem thr_false {C : List ℤ} {g : Coord} {a : Fin 6} {d : Fin 7}
+theorem thr_false (hT : ∀ (g : Coord) (a : Fin 6) (d : Fin 7),
+      v (degreeThresholdNumber g a d) = decide (d.val ≤ freq G (g, a))) {C : List ℤ} {g : Coord} {a : Fin 6} {d : Fin 7}
     (hm : thr g a d false ∈ C) (h : ¬ d.val ≤ freq G (g, a)) : NumberedHolds v C :=
   holds_literal_of_mem hm (by have := (degreeThresholdNumber_bounds g a d).1; omega)
     ((hT g a d).trans (decide_eq_false h))
 
-theorem pair_true {C : List ℤ} {p : PairKey 6} (hm : literal (pairNumber p) true ∈ C)
+theorem pair_true (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).pair p) {C : List ℤ} {p : PairKey 6} (hm : literal (pairNumber p) true ∈ C)
     (h : Used G (p.i, p.a) (p.j, p.b)) : NumberedHolds v C :=
   holds_literal_of_mem hm (by have := (pairNumber_bounds p).1; omega)
     ((hP p).trans ((pair_encode G p).2 h))
 
-theorem pair_false {C : List ℤ} {p : PairKey 6} (hm : literal (pairNumber p) false ∈ C)
+theorem pair_false (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).pair p) {C : List ℤ} {p : PairKey 6} (hm : literal (pairNumber p) false ∈ C)
     (h : ¬ Used G (p.i, p.a) (p.j, p.b)) : NumberedHolds v C :=
   holds_literal_of_mem hm (by have := (pairNumber_bounds p).1; omega)
     ((hP p).trans (Bool.eq_false_iff.mpr (fun e => h ((pair_encode G p).1 e))))
 
-theorem orient_true {C : List ℤ} {i j : Coord} {h : i ≠ j} {a b : Fin 6}
+theorem orient_true (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).pair p) {C : List ℤ} {i j : Coord} {h : i ≠ j} {a b : Fin 6}
     (hm : literal (pairNumber (orientPair i j h a b)) true ∈ C)
     (u : Used G (i, a) (j, b)) : NumberedHolds v C :=
   holds_literal_of_mem hm (by have := (pairNumber_bounds (orientPair i j h a b)).1; omega)
     ((hP _).trans ((orientPair_used G i j h a b).2 u))
 
-theorem orient_false {C : List ℤ} {i j : Coord} {h : i ≠ j} {a b : Fin 6}
+theorem orient_false (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).pair p) {C : List ℤ} {i j : Coord} {h : i ≠ j} {a b : Fin 6}
     (hm : literal (pairNumber (orientPair i j h a b)) false ∈ C)
     (u : ¬ Used G (i, a) (j, b)) : NumberedHolds v C :=
   holds_literal_of_mem hm (by have := (pairNumber_bounds (orientPair i j h a b)).1; omega)
     ((hP _).trans (Bool.eq_false_iff.mpr (fun e => u ((orientPair_used G i j h a b).1 e))))
 
-theorem rectPlain_holds (lin : Linear G) (sat : Saturated G) (p : PairKey 6)
+theorem rectPlain_holds (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).pair p)
+    (hT : ∀ (g : Coord) (a : Fin 6) (d : Fin 7),
+      v (degreeThresholdNumber g a d) = decide (d.val ≤ freq G (g, a))) (lin : Linear G) (sat : Saturated G) (p : PairKey 6)
     (s : Opposite p.i p.j) (c : Fin 6) (e : Fin 7 × Fin 7 × Fin 7)
     (he : e.1.val + e.2.1.val + e.2.2.val = 8) :
     NumberedHolds v (rectPlainClause p s c e) := by
   by_cases h1 : Used G (p.i, p.a) (p.j, p.b)
-  · exact pair_true v hP hT (by simp [rectPlainClause]) h1
+  · exact pair_true v hP (by simp [rectPlainClause]) h1
   by_cases h2 : Used G (p.i, p.a) (s.left, c)
-  · exact orient_true v hP hT (by simp [rectPlainClause]) h2
+  · exact orient_true v hP (h := s.il) (by simp [rectPlainClause]) h2
   by_cases h3 : Used G (p.j, p.b) (s.left, c)
-  · exact orient_true v hP hT (by simp [rectPlainClause]) h3
+  · exact orient_true v hP (h := s.jl) (by simp [rectPlainClause]) h3
   have sum := rect_sum lin sat p s c h1 h2 h3
   by_cases f1 : e.1.val ≤ freq G (p.i, p.a)
-  · exact thr_true v hP hT (by simp [rectPlainClause]) f1
+  · exact thr_true v hT (g := p.i) (a := p.a) (d := e.1) (by simp [rectPlainClause]) f1
   by_cases f2 : e.2.1.val ≤ freq G (p.j, p.b)
-  · exact thr_true v hP hT (by simp [rectPlainClause]) f2
-  exact thr_true v hP hT (by simp [rectPlainClause]) (by omega)
+  · exact thr_true v hT (g := p.j) (a := p.b) (d := e.2.1) (by simp [rectPlainClause]) f2
+  exact thr_true v hT (g := s.left) (a := c) (d := e.2.2) (by simp [rectPlainClause]) (by omega)
 
-theorem rectShared_holds (lin : Linear G) (sat : Saturated G) (p : PairKey 6)
+theorem rectShared_holds (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).pair p)
+    (hT : ∀ (g : Coord) (a : Fin 6) (d : Fin 7),
+      v (degreeThresholdNumber g a d) = decide (d.val ≤ freq G (g, a))) (lin : Linear G) (sat : Saturated G) (p : PairKey 6)
     (s : Opposite p.i p.j) (c : Fin 6) (e : Fin 7 × Fin 7 × Fin 7) (t : Fin 6)
     (he : e.1.val + e.2.1.val + e.2.2.val = 9) :
     NumberedHolds v (rectSharedClause p s c e t) := by
   by_cases h1 : Used G (p.i, p.a) (p.j, p.b)
-  · exact pair_true v hP hT (by simp [rectSharedClause]) h1
+  · exact pair_true v hP (by simp [rectSharedClause]) h1
   by_cases h2 : Used G (p.i, p.a) (s.left, c)
-  · exact orient_true v hP hT (by simp [rectSharedClause]) h2
+  · exact orient_true v hP (h := s.il) (by simp [rectSharedClause]) h2
   by_cases h3 : Used G (p.j, p.b) (s.left, c)
-  · exact orient_true v hP hT (by simp [rectSharedClause]) h3
+  · exact orient_true v hP (h := s.jl) (by simp [rectSharedClause]) h3
   by_cases h4 : Used G (p.i, p.a) (s.right, t)
   swap
-  · exact orient_false v hP hT (by simp [rectSharedClause]) h4
+  · exact orient_false v hP (h := s.ir) (by simp [rectSharedClause]) h4
   by_cases h5 : Used G (p.j, p.b) (s.right, t)
   swap
-  · exact orient_false v hP hT (by simp [rectSharedClause]) h5
+  · exact orient_false v hP (h := s.jr) (by simp [rectSharedClause]) h5
   have sum := rect_sum_shared lin sat p s c t h1 h2 h3 h4 h5
   by_cases f1 : e.1.val ≤ freq G (p.i, p.a)
-  · exact thr_true v hP hT (by simp [rectSharedClause]) f1
+  · exact thr_true v hT (g := p.i) (a := p.a) (d := e.1) (by simp [rectSharedClause]) f1
   by_cases f2 : e.2.1.val ≤ freq G (p.j, p.b)
-  · exact thr_true v hP hT (by simp [rectSharedClause]) f2
-  exact thr_true v hP hT (by simp [rectSharedClause]) (by omega)
+  · exact thr_true v hT (g := p.j) (a := p.b) (d := e.2.1) (by simp [rectSharedClause]) f2
+  exact thr_true v hT (g := s.left) (a := c) (d := e.2.2) (by simp [rectSharedClause]) (by omega)
 
 end Rows
 
@@ -271,11 +275,11 @@ theorem degOneCNF_holds {G : Design 6} (hG : Sorted G) (pins : List (List ℤ)) 
       exact hG.leaf
   · obtain ⟨p, _, rfl⟩ := List.mem_map.mp h
     by_cases u : Used G (p.i, p.a) (p.j, p.b)
-    · exact pair_true v hP deg (by simp) u
+    · exact pair_true v hP (by simp) u
     by_cases f1 : 2 ≤ freq G (p.i, p.a)
-    · exact thr_true v hP deg (d := 2) (by simp [thr]) f1
+    · exact thr_true v deg (d := 2) (by simp [thr]) f1
     by_cases f2 : 2 ≤ freq G (p.j, p.b)
-    · exact thr_true v hP deg (d := 2) (by simp [thr]) f2
+    · exact thr_true v deg (d := 2) (by simp [thr]) f2
     exfalso
     have e1 : freq G (p.i, p.a) = 1 := by have := hG.pos (p.i, p.a); omega
     have e2 : freq G (p.j, p.b) = 1 := by have := hG.pos (p.j, p.b); omega
@@ -286,8 +290,8 @@ theorem degOneCNF_holds {G : Design 6} (hG : Sorted G) (pins : List (List ℤ)) 
     obtain ⟨ha, lt⟩ := mem_freeOrderPairs hab
     have mono := hG.sorted g a b ha lt
     by_cases le : d.val ≤ freq G (g, a)
-    · exact thr_true v hP deg (g := g) (a := b) (d := d) (by simp) (le.trans mono)
-    · exact thr_false v hP deg (g := g) (a := a) (d := d) (by simp) le
+    · exact thr_true v deg (g := g) (a := b) (d := d) (by simp) (le.trans mono)
+    · exact thr_false v deg (g := g) (a := a) (d := d) (by simp) le
   · obtain ⟨⟨g, h'⟩, hgh, hd⟩ := List.mem_flatMap.mp h
     obtain ⟨d, _, rfl⟩ := List.mem_map.mp hd
     have mono : freq G (g, 0) ≤ freq G (h', 0) := by
@@ -296,34 +300,36 @@ theorem degOneCNF_holds {G : Design 6} (hG : Sorted G) (pins : List (List ℤ)) 
       · exact hG.ord12
       · exact hG.ord23
     by_cases le : d.val ≤ freq G (g, 0)
-    · exact thr_true v hP deg (g := h') (a := 0) (d := d) (by simp) (le.trans mono)
-    · exact thr_false v hP deg (g := g) (a := 0) (d := d) (by simp) le
+    · exact thr_true v deg (g := h') (a := 0) (d := d) (by simp) (le.trans mono)
+    · exact thr_false v deg (g := g) (a := 0) (d := d) (by simp) le
   · obtain ⟨g, hg, hga⟩ := List.mem_flatMap.mp h
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hga
-    refine thr_true v hP deg (g := g) (a := a) (d := 2) (by simp) ?_
+    refine thr_true v deg (g := g) (a := a) (d := 2) (by simp) ?_
     by_contra lt
     have e : freq G (g, a) = 1 := by have := hG.pos (g, a); omega
     exact mem_freeLabels ha (leaf_partner hG (mem_partnerGroups hg) e)
   · obtain ⟨g, hg, hga⟩ := List.mem_flatMap.mp h
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hga
     by_cases f : 2 ≤ freq G (g, 0)
-    · exact thr_true v hP deg (g := g) (a := 0) (d := 2) (by simp) f
-    refine thr_true v hP deg (g := 0) (a := a) (d := 2) (by simp) ?_
+    · exact thr_true v deg (g := g) (a := 0) (d := 2) (by simp) f
+    refine thr_true v deg (g := 0) (a := a) (d := 2) (by simp) ?_
     by_contra lt
     have e : freq G (g, 0) = 1 := by have := hG.pos (g, 0); omega
     have e' : freq G (0, a) = 1 := by have := hG.pos (0, a); omega
     exact mem_freeLabels ha (group0_unique hG (mem_partnerGroups hg) e e')
-  · obtain ⟨⟨⟨i, j⟩, ij⟩, _, hs⟩ := List.mem_flatMap.mp h
+  · obtain ⟨ij, _, hs⟩ := List.mem_flatMap.mp h
     obtain ⟨s, _, ha⟩ := List.mem_flatMap.mp hs
     obtain ⟨a, _, hb⟩ := List.mem_flatMap.mp ha
     obtain ⟨b, _, hz⟩ := List.mem_flatMap.mp hb
     obtain ⟨z, _, hcell⟩ := List.mem_flatMap.mp hz
     rcases List.mem_append.mp hcell with hp | hs'
     · obtain ⟨e, he, rfl⟩ := List.mem_map.mp hp
-      exact rectPlain_holds v hP deg hG.lin hG.sat _ s z e (plainDegs_sum e he)
+      exact rectPlain_holds v hP deg hG.lin hG.sat ⟨ij.val.1, ij.val.2, ij.prop, a, b⟩ s z e
+        (plainDegs_sum e he)
     · obtain ⟨e, he, ht⟩ := List.mem_flatMap.mp hs'
       obtain ⟨t, _, rfl⟩ := List.mem_map.mp ht
-      exact rectShared_holds v hP deg hG.lin hG.sat _ s z e t (sharedDegs_sum e he)
+      exact rectShared_holds v hP deg hG.lin hG.sat ⟨ij.val.1, ij.val.2, ij.prop, a, b⟩ s z e t
+        (sharedDegs_sum e he)
   · obtain ⟨g, _, hg⟩ := List.mem_flatMap.mp h
     obtain ⟨⟨a, b⟩, hab, habc⟩ := List.mem_flatMap.mp hg
     obtain ⟨k, _, hk⟩ := List.mem_flatMap.mp habc
@@ -334,19 +340,51 @@ theorem degOneCNF_holds {G : Design 6} (hG : Sorted G) (pins : List (List ℤ)) 
       (hG.lexed g a b ha lt)
   · exact pinsOK c h
 
-theorem pinRows_holds {G : Design 6} (v : ℕ → Bool)
-    (deg : ∀ (g : Coord) (a : Fin 6) (d : Fin 7),
-      v (degreeThresholdNumber g a d) = decide (d.val ≤ freq G (g, a)))
-    (xs : List (Coord × Fin 6 × Fin 7 × Bool))
-    (hx : ∀ x ∈ xs, decide (x.2.2.1.val ≤ freq G (x.1, x.2.1)) = x.2.2.2) :
-    ∀ c ∈ pinRows xs, NumberedHolds v c := by
-  intro c hc
-  obtain ⟨⟨g, a, d, b⟩, hm, rfl⟩ := List.mem_map.mp hc
-  exact holds_literal_of_mem (List.mem_singleton_self _)
-    (by have := (degreeThresholdNumber_bounds g a d).1; omega) ((deg g a d).trans (hx _ hm))
+/-! ## Splitting on a literal (purely propositional) -/
 
+/-- The formulas `degOneCNF pins` share the same body. -/
+theorem mem_degOneCNF {pins : List (List ℤ)} {c : List ℤ} :
+    c ∈ degOneCNF pins ↔ c ∈ degOneCNF [] ∨ c ∈ pins := by
+  simp only [degOneCNF, List.mem_append, List.not_mem_nil, or_false]
+
+/-- A formula with no model in either branch of a literal has no model. -/
+theorem noModel_split (pins : List (List ℤ)) (l : ℤ) (hl : l ≠ 0)
+    (pos : ¬ ∃ v : ℕ → Bool, ∀ c ∈ degOneCNF (pins ++ [[l]]), NumberedHolds v c)
+    (neg : ¬ ∃ v : ℕ → Bool, ∀ c ∈ degOneCNF (pins ++ [[-l]]), NumberedHolds v c) :
+    ¬ ∃ v : ℕ → Bool, ∀ c ∈ degOneCNF pins, NumberedHolds v c := by
+  rintro ⟨v, hv⟩
+  have base (c : List ℤ) (h : c ∈ degOneCNF [] ∨ c ∈ pins) : NumberedHolds v c :=
+    hv c (mem_degOneCNF.mpr h)
+  by_cases hb : v l.natAbs = decide (0 < l)
+  · apply pos
+    refine ⟨v, fun c hc => ?_⟩
+    rcases mem_degOneCNF.mp hc with h | h
+    · exact base c (.inl h)
+    rcases List.mem_append.mp h with h | h
+    · exact base c (.inr h)
+    rw [List.mem_singleton.mp h]
+    exact ⟨l, List.mem_singleton_self _, hl, hb⟩
+  · apply neg
+    refine ⟨v, fun c hc => ?_⟩
+    rcases mem_degOneCNF.mp hc with h | h
+    · exact base c (.inl h)
+    rcases List.mem_append.mp h with h | h
+    · exact base c (.inr h)
+    rw [List.mem_singleton.mp h]
+    refine ⟨-l, List.mem_singleton_self _, by omega, ?_⟩
+    rw [Int.natAbs_neg]
+    have e : decide (0 < -l) = !decide (0 < l) := by
+      rcases lt_or_gt_of_ne hl with h | h
+      · have h1 : 0 < -l := by omega
+        have h2 : ¬ 0 < l := by omega
+        rw [decide_eq_true h1, decide_eq_false h2]; rfl
+      · have h1 : ¬ 0 < -l := by omega
+        rw [decide_eq_false h1, decide_eq_true h]; rfl
+    rw [e]
+    cases hv' : v l.natAbs <;> cases hd : decide (0 < l) <;> simp_all
+
+#print axioms noModel_split
 #print axioms rect_sum
-#print axioms pinRows_holds
 #print axioms rect_sum_shared
 #print axioms degOneCNF_holds
 

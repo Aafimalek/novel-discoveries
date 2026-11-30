@@ -1,0 +1,3 @@
+'LatinGap.PairEncoding.DegreeOne.excess_prefixOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.common_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+2103964
