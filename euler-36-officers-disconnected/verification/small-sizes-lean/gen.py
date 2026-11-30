@@ -42,7 +42,7 @@ def partner(g):
     return 1 if g == 0 else 0
 
 
-def build(size, m, sort=True, rect=True, anchor_sort=True, cand=False, max_common=2, pins=()):
+def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False):
     rows = []
     families = []
 
@@ -90,17 +90,19 @@ def build(size, m, sort=True, rect=True, anchor_sort=True, cand=False, max_commo
         add("anchorWord", [W((0, k, k, k))])
     for lit in pins:
         add("pin", [lit])
-    # 7. per-group excess counter: sum_a sum_{d=m+1..6} T(g,a,d) = size - 6m
-    K = size - 6 * m
-    n_in = 6 * (6 - m)
-    stride = n_in * (K + 1)
+    # 7. per-group counter: sum_a sum_{d=1..6} T(g,a,d) = size, i.e. sum_a freq(g,a) = |D|.
+    # S(g,k,j) (k = 1..36, j = 1..18): at least j of the first k inputs are true,
+    # input t = 6a + (d-1) being T(g,a,d).
+    K = size
+    n_in = 36
     base = 1657
 
     def S(g, k, j):
-        return base + g * stride + (k - 1) * (K + 1) + (j - 1)
+        assert 1 <= k <= 36 and 1 <= j <= 18
+        return base + 648 * g + 18 * (k - 1) + (j - 1)
 
     for g in range(4):
-        xs = [T(g, a, d) for a in N6 for d in range(m + 1, 7)]
+        xs = [T(g, a, d) for a in N6 for d in range(1, 7)]
         for k in range(1, n_in + 1):
             x = xs[k - 1]
             for j in range(1, K + 2):
@@ -121,9 +123,9 @@ def build(size, m, sort=True, rect=True, anchor_sort=True, cand=False, max_commo
                 add("count", [-s, prev, x])
                 if j >= 2:
                     add("count", [-s, prev, S(g, k - 1, j - 1)])
-        add("countTotal", [S(g, n_in, K)] if K >= 1 else [])
+        add("countTotal", [S(g, n_in, K)])
         add("countTotal", [-S(g, n_in, K + 1)])
-    nvars = base + 4 * stride - 1
+    nvars = base + 4 * 648 - 1
     # 8. rectangle cuts
     if rect:
         for (i, j) in PAIRS:
@@ -169,6 +171,11 @@ def build(size, m, sort=True, rect=True, anchor_sort=True, cand=False, max_commo
             for a in range(start, 5):
                 for d in range(m + 1, 7):
                     add("sort", [-T(g, a, d), T(g, a + 1, d)])
+        if coord_sort:
+            # coordinates 1..3 sorted by the frequency of their anchor label 0
+            for g in (1, 2):
+                for d in range(m + 1, 7):
+                    add("coordSort", [-T(g, 0, d), T(g + 1, 0, d)])
         if anchor_sort:
             for a in range(0, m - 1):
                 for d in range(m + 1, 7):
@@ -183,13 +190,14 @@ def main():
     ap.add_argument("m", type=int)
     ap.add_argument("out")
     ap.add_argument("--no-sort", action="store_true")
-    ap.add_argument("--no-rect", action="store_true")
+    ap.add_argument("--rect", action="store_true")
     ap.add_argument("--no-anchor-sort", action="store_true")
     ap.add_argument("--cand", action="store_true")
+    ap.add_argument("--coord-sort", action="store_true")
     ap.add_argument("--max-common", type=int, default=2)
     args = ap.parse_args()
-    nv, rows, fams = build(args.size, args.m, not args.no_sort, not args.no_rect,
-                           not args.no_anchor_sort, args.cand, args.max_common)
+    nv, rows, fams = build(args.size, args.m, not args.no_sort, args.rect,
+                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort)
     with open(args.out, "w", newline="\n") as f:
         f.write(f"p cnf {nv} {len(rows)}\n")
         for r in rows:
