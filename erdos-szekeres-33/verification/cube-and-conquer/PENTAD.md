@@ -110,3 +110,20 @@ The [pilot receipt](global-unit-pilot.log) pins the exact parent,
 compiler, scripts and ordered results. The next split can rank
 choices by the minimum number of additional forced variables over
 the two signs. Any such proof still needs both sibling refutations.
+
+The balanced split selects leaf `0000:18` and variable 4285 by
+maximizing the smaller propagation gain across both signs among
+the 400 measured choices. The selected leaf propagates 8,779
+variables. Its opposite signed children propagate 8,836 and 8,835.
+The independent tree checker verified both children form one
+exhaustive split of the selected leaf. [Exact input hashes and
+replay receipt](global-unit-balanced-split.log).
+
+```sh
+python3 -B select_global_unit_split.py "$TARGET" "$OUT" \
+  "$WORK/global-unit/results.txt" "$WORK/balanced"
+python3 -B verify_tree.py "$WORK/balanced/sibling-paths.txt" --variables 37365
+```
+
+Run Kissat and both proof checkers separately on the exact
+`negative.cnf` and `positive.cnf` inputs to close this leaf.
