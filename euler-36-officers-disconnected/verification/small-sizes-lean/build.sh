@@ -49,6 +49,6 @@ for spec in "$@"; do
   start=$(date +%s)
   srcdir=$(cd "$(dirname "$src")" && pwd -W)
   (cd "$srcdir" && timeout "$TIMEOUT" lean -M2450 -DwarningAsError=true --root="$srcdir" \
-     -o "$OUTW/$m.olean" -i "$OUTW/$m.ilean" "$(basename "$src")")
+     -o "$OUTW/$m.olean" -i "$OUTW/$m.ilean" "$srcdir/$(basename "$src")")
   echo "== $m ok ($(( $(date +%s) - start )) s)"
 done

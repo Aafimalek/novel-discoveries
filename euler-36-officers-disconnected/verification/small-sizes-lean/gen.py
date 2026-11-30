@@ -42,7 +42,7 @@ def partner(g):
     return 1 if g == 0 else 0
 
 
-def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False):
+def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False, match=False):
     rows = []
     families = []
 
@@ -171,6 +171,14 @@ def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_comm
             for a in range(start, 5):
                 for d in range(m + 1, 7):
                     add("sort", [-T(g, a, d), T(g, a + 1, d)])
+        if match and m == 1:
+            # refined matching bound (anchor (0,0) of frequency one with word (0,0,0,0)):
+            # 2N >= freq(i,0) + freq(j,0) + 25 for coordinates 1 <= i < j <= 3
+            for i, j in ((1, 2), (1, 3), (2, 3)):
+                for a in range(1, 7):
+                    for b in range(1, 7):
+                        if a + b > 2 * size - 25 and (a == 1 or a + b - 1 <= 2 * size - 25)                                 and (b == 1 or a + b - 1 <= 2 * size - 25):
+                            add("matching", [-T(i, 0, a), -T(j, 0, b)])
         if coord_sort:
             # coordinates 1..3 sorted by the frequency of their anchor label 0
             for g in (1, 2):
@@ -194,10 +202,11 @@ def main():
     ap.add_argument("--no-anchor-sort", action="store_true")
     ap.add_argument("--cand", action="store_true")
     ap.add_argument("--coord-sort", action="store_true")
+    ap.add_argument("--match", action="store_true")
     ap.add_argument("--max-common", type=int, default=2)
     args = ap.parse_args()
     nv, rows, fams = build(args.size, args.m, not args.no_sort, args.rect,
-                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort)
+                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort, match=args.match)
     with open(args.out, "w", newline="\n") as f:
         f.write(f"p cnf {nv} {len(rows)}\n")
         for r in rows:
