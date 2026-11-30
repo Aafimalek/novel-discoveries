@@ -1,5 +1,11 @@
 # One common pair of flip lengths and a disjoint cover by squares
 
+> **Update (2026-11-30).** The ID0/m=9 duty is now closed by a different method,
+> with an independently checked exact certificate:
+> [anchor patterns and unit separation](../anchor-separation/README.md).
+> The pair-square rounds below remain valid necessary-condition audits.
+> They are no longer needed for this duty. The bounds are still 149–161.
+
 This strengthens [the independent signed two-flip support test](../signed-two-flip/README.md) for the ID0/m=9 six-weight magnitude model. It is a necessary occupancy condition, not a feasibility certificate for the six weights. The exact optimum remains in the established range 149–161.
 
 ## Why the test is necessary
