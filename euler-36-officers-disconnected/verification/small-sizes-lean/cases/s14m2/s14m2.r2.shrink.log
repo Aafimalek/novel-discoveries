@@ -1,0 +1,16 @@
+shrink s14m2 round 2 input s14m2.r1.core.cnf fe54ec52ee64f31de24a945c42f93395665af88194594eb57ae5420662db2ce8
+s UNSATISFIABLE
+kissat exit 20 (3 s)
+c 9571 of 11301 clauses in core                            
+c 10977 of 16778 lemmas in core using 1120251 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+core 9571 of 11301 clauses; 10977 additions
+c parsed a formula with 4245 variables and 9571 clauses
+c VERIFIED
+c allocated 1024 96904 42450
+c Added clauses = 20548.  Deleted clauses = 20347.  Max live clauses = 9572
+c verification time = 1.71 secs
+lrat-check core: VERIFIED
+additions 10977 hints 1120251
+7195ec27dea85c512c0022e647ba3c6bfccae482bf0e9fc0f156d329bb44a46c  s14m2.r2.core.cnf
+365df634c694f42e7872a6702c3c7d24b592e612e92afd853c29481fe867a67d  s14m2.r2.core.lrat

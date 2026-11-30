@@ -1,0 +1,233 @@
+manifest 3d0ae6fb68c806ceb818575c471533405904c88a0f39e13a61638c7b8b7b72c7
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source 68a2fa3b44005a32a5dc0e7a80f58ff2f721255d54f7044f2d862d08e81c0925 S14M2CoreOk.lean
+source 3238f6742efd99db3481b92bff4c86a9493cafa059aaac873bb32cf53319d74f S14M2Inputs00001.lean
+source 99066329ff3bf006511adadabefa7f0f24be3f6cfdd3bfbf0ec11fbd0ef194cd S14M2Inputs01025.lean
+source 80d9c042b64927facffac189306f5a41f04cf048698b4236a063a3028ea07a3f S14M2Inputs02049.lean
+source d02e714f8bfd0150bc1160799dc62cf7976bef89a02375c5e211f4d9e08cf34b S14M2Inputs03073.lean
+source b1d36c14fb82fc36561093b66cb12667e1bcae37bd67e756bb85cac7908d5b7d S14M2Inputs04097.lean
+source 706324cd8ef02760ad2fe5d942c3d7e78d15c7910f9719afbed9a784d9da519c S14M2Inputs05121.lean
+source 66ae63af4ff403509e4b246714095e933ffd1e5a765cf1a0996cea26463f7fbc S14M2Inputs06145.lean
+source 4e7cef6bf2cd0a2b7f8092866d70eb48ca1d2dccfeab194cd2b9fe9cae94b00d S14M2Inputs07169.lean
+source 205012f9150b93064be583c64b532b3f3fcc05b50d5fb4d9c4bc63b3366f0837 S14M2Inputs08193.lean
+source b9c433cd4299a14812a85f18d00c3678210e54d4d76c654c5891714da6f5bb4b S14M2Inputs09217.lean
+source 0cea3f07c37e4f37f9a8ffd60bc4cb1a18885083967b29bc0ffc7ef00d5e34a6 S14M2KernelBand001.lean
+source f3c6d3ee2a5251f93b99e1d759a50fda41013e4869703706ee99188eb4ea9613 S14M2KernelBand002.lean
+source acb241eb7c45cee9f18e520fa5cfbb36bcb9f706c561a92ad82aca077e01b117 S14M2KernelBand003.lean
+source 40386b2a162c34b294ce8cbe3deff8cc7e0e058846b1390d74ef0488eef3fae1 S14M2KernelBand004.lean
+source 580c6d621bcd67cfd3dc792f10a70d1eb618206a9cc7f5530cc78b62cc6f7b35 S14M2KernelBand005.lean
+source f6e95270ba9a1684d570263b2145cc8739ba9375ccfe69d874b7d9f9aae1fb22 S14M2KernelBand006.lean
+source 2df53038085f6ee4c205b0302cccdf4e843b201eb010f6d6c8236b621a7edbf6 S14M2KernelBand007.lean
+source b8708022cd5134c35f9c10dd3bbe554254425a81085993e32fff7595bbc6b536 S14M2KernelBand008.lean
+source 856db33a94efe8fda29f43394917ad6e3fbf4da7f9ba1deb0fd3afdad3495091 S14M2KernelBand009.lean
+source 5a747f8c13231f90e0a241b345fd784c6f8c069bcdb80c38f1c885ef2cff7297 S14M2KernelBand010.lean
+source 98461d75ccd145be8c3db25e9179919419d8cfcf9a99d0acf041632ec3a8d41c S14M2KernelBand011.lean
+source 28d77a46fbdd3c23c077c201d6c06d15534fb31387b243c91ca46984e9112e24 S14M2KernelBand012.lean
+source 05b001bbe6baba204d21222af376a4f33a10790f74f54ccd388f90ddcdac44cb S14M2KernelBand013.lean
+source 8ba60dbb3717fff09412dbaf48b49f7904411ddde115acd0d83c98810780104f S14M2KernelBand014.lean
+source d4b601e3253968ef2af03251f65744db70a9bb2a67537ac925d26068b483f6e1 S14M2KernelBand015.lean
+source 43c2bdaec917b9c710090d76955fde1cbe7bb95e0811a0b3288756dd49ce6cd7 S14M2KernelBand016.lean
+source b8f440b3a01101f476ec4e8db7b620d6f793d4fb54fc915acf4f50af6660b8b6 S14M2KernelBand017.lean
+source b3c7a0133bb6a4ce127c13787df1cf0c1433e22cf24a5b1cc87d2c10a145b4e4 S14M2KernelBand018.lean
+source 34574d666ce5a48b6e64044cffdb98360473f0c6a66f7f83e764a52210e44c54 S14M2KernelBand019.lean
+source 1b85a566e605dbda18f1fe0bce456402aa7fd34c2f47d38ac0477a8be8890aef S14M2KernelBand020.lean
+source 6fdcd9c63a0b1c3456575e8251c4328794f1128e9dfaea31babbdecccb5ad20e S14M2KernelBand021.lean
+source 13017746a394f712c5553a66a1cf9661a3da083fa8118f242753ffc9997f112d S14M2KernelBand022.lean
+source 1d72afada238970767acf00f3177421d477a44e33eb30e6e498c3288acb21c7f S14M2KernelBand023.lean
+source 46a298997b8b5ba584ab4056027e20ac962be33c59716516a2776e83023f314c S14M2KernelBand024.lean
+source c92bf806e2c0cf4d54ef13ffcb379061d91e706d95549d4857e7c9482484cf91 S14M2KernelTerminal.lean
+source 11a289d4ab725df945ad78e46e477cfda45330795cdffd92eafe5e60360f984a S14M2Linked.lean
+source 9d8304c31f97a9918871a73f9d72dc321f6ac92c41d8a23eff01c3063e1145c7 S14M2ProofCore.lean
+source 88b291c2f97b252075ded485fd5114ae8b4eb57bd5f64eb091069f24bbe61b40 S14M2KernelBand001.seeds.lrat
+source 0f504c00762ab30e6bbdd304141bb32974cd9a744d732d8bb5ecd793a05c9f29 S14M2KernelBand001.steps.lrat
+source 975d1496a465e082f41a8ee38b48ac1e9d4c94ec552223c14814481068dc82d1 S14M2KernelBand002.seeds.lrat
+source 201cea911fda0af1ae6bd4dc4fd0a91eaf404a2febdb6abf27e8406ba2e3580c S14M2KernelBand002.steps.lrat
+source cdb0714663530d16b1b8a1bc0590f0a987aa498f084c424c513e0c4012d30086 S14M2KernelBand003.seeds.lrat
+source 72f72c57266d95754921b1a047bd0ad47ebeafc35dbde87a64633e5641a78f55 S14M2KernelBand003.steps.lrat
+source 8281bdc6c7fb0abef3437433b6ce29fa73de0f49b72f8088c594a68f0cf918a1 S14M2KernelBand004.seeds.lrat
+source 6f3b57fbc4eb914a97d9bab72b26488f95006a9be384aa4777a6ae46ed466cb8 S14M2KernelBand004.steps.lrat
+source bb7fe51fadcb59b909c8903abbd9c6d0b65a570dcb56fb7c58baad6c3b840cf3 S14M2KernelBand005.seeds.lrat
+source 216caaa5257c9aa269e32219653eb0d18a20ee4241b55dda32c43583e4fab416 S14M2KernelBand005.steps.lrat
+source 3ed56d4840155088e3ef9b0ca035063ffad87aa0e48fbcf1c8140c824afca16a S14M2KernelBand006.seeds.lrat
+source 2a12deeda992c707e4474459e86e8dc67e7bf92af8d22abb70407b36f96aeb91 S14M2KernelBand006.steps.lrat
+source 3fb4e35018f774fa8870a51f55d2d4a152e6952d121d338d52dbf2a5cfad34a4 S14M2KernelBand007.seeds.lrat
+source aa73a4a3094295231ce28ba840f3a8fd8201e779208e86bbe9b9e935f5357afb S14M2KernelBand007.steps.lrat
+source e90f4e35906a2d08b975f5d75ad27243eddf5838cfd32b7ba8f63070a12198f8 S14M2KernelBand008.seeds.lrat
+source 10d06eae5514da9ba93b28cfc7d82fcee5f988f421e43a54db3c6a0cefe482c0 S14M2KernelBand008.steps.lrat
+source 6be1f0e027d0f913f56f9347064c460aac1302183d2cfed1b8f4f6f9c573ae1d S14M2KernelBand009.seeds.lrat
+source 6ce99b4caa7b8f3b0a54653234d4ac2945e63e5c4edd65a9bce2a3ca2f166957 S14M2KernelBand009.steps.lrat
+source 416d93d4cfd5a5b43f6925a69d040780f0d12e5e9209590845f59d28bb842443 S14M2KernelBand010.seeds.lrat
+source c7ccc91744d22a2a811b9a050b1b98c76106cba1c2524df46b0a6ebe2cfee42d S14M2KernelBand010.steps.lrat
+source bc9d59da1ae2787fb54f02dd9f7113bb0b53e70d23b229193a61b8789824e524 S14M2KernelBand011.seeds.lrat
+source d318c83eb132c02073646c7b973c05097cfddf0dcf9d1db9e3415b12e2a67a80 S14M2KernelBand011.steps.lrat
+source ab5daa07832865f034f79dd102565546de883bbc1b376a7c5c38cc98f1ac09ad S14M2KernelBand012.seeds.lrat
+source 657e4a7ae3787e240c2315604ba24db455e573b2adf138fa5e0a2ff02e55bf98 S14M2KernelBand012.steps.lrat
+source a4d4afb777e6fcb3e15157083dc295736b1732980f2b308dc38a90558fa8a2ab S14M2KernelBand013.seeds.lrat
+source c5deffb4e869e5aaf9cadb59a9e831a4a7cde0644e6b85a2cf580b5a641ba008 S14M2KernelBand013.steps.lrat
+source 4e7c145f8f4c4132b52c0d74aee1836ad8a2f438a92ee76baf8c59c9dceaca76 S14M2KernelBand014.seeds.lrat
+source 70c8000202d71cdc258d43ee922f3182302a0a7b9501b6b3d13d4fba92bb2510 S14M2KernelBand014.steps.lrat
+source f6376338650e2d54fef2ef2422c700e451011fdb587d2cf3c2f45cd2e278df64 S14M2KernelBand015.seeds.lrat
+source 993c2b81615199494240e5d4732854f9ba9bcef54e125ce76b88bc4a4ad43bb9 S14M2KernelBand015.steps.lrat
+source 833857642a0542cba436c2e0036c0f4fc761de070ea2d397f05889c2115d5a47 S14M2KernelBand016.seeds.lrat
+source c3163bb1d3091fa0d7e24081f58c02c5ebaeb3ed99e16d851883f92bff6d0256 S14M2KernelBand016.steps.lrat
+source 9e936bc1753f55f80c0baed8b2e059a354291dc443d81e0b6883aca6128f50a5 S14M2KernelBand017.seeds.lrat
+source 72c199b858dc348ea597788736cf635dfd81e92e020eac72ba7c7d99b104c491 S14M2KernelBand017.steps.lrat
+source 9e23a1fa1d82d0c282188c583a38e31e0e72dc6ceb526b9c9765f31796a5b2aa S14M2KernelBand018.seeds.lrat
+source 399f7df2ec7495475270d84e57beb986eeaf5a05a59178d1a6a3bffe0f819545 S14M2KernelBand018.steps.lrat
+source cc4fd6863d30482fbee13cd49d61acd4ef87139bb1d5675661887c70d12a6edf S14M2KernelBand019.seeds.lrat
+source e6d3ba0baf6d5f3121ce7ca846059971ce3545c2526d6317a615851ea4145812 S14M2KernelBand019.steps.lrat
+source c4ff928e0aaf309cd4543ee234cfda2d2f11d151cb5917d516ca8b13279c2bc9 S14M2KernelBand020.seeds.lrat
+source 08a05e31326ba3e23df162d157494d329543a151f02995d20ce60405caebdacc S14M2KernelBand020.steps.lrat
+source a0b57c89260b81cc6902e2c8ab630463b33ce6ae47fa5aae51305277183459e4 S14M2KernelBand021.seeds.lrat
+source 6ac0f522d45c574b76af4db7e2096fb947772b2ab8024fb71662f7523aed7fca S14M2KernelBand021.steps.lrat
+source 62a7b6c124a8806c504a9f1e20eb1cd4643c4820f0c7020083d2d31e3406fd44 S14M2KernelBand022.seeds.lrat
+source 77c03e166ba7d0c250b9bffd2ffb90ddbfe990dd11a89e3db1331647dcab2fca S14M2KernelBand022.steps.lrat
+source 7988614b81c6b302a3815a99e464b57054e1c72cf4dd9303ebf893b1c4d9a0e2 S14M2KernelBand023.seeds.lrat
+source a6afc5c670b9c46669573b7aea41a98a52e648fa70e55061841746a9aa295ce6 S14M2KernelBand023.steps.lrat
+source 4aee0ad2a4d15d90df841cf1a2f06f4bd841bc5f5df1a42dbeeb367384d6838e S14M2KernelBand024.seeds.lrat
+source 17f908601ab287f6f2362e12a47d7a174f81ff55af0d33060f74e50a91f4689a S14M2KernelBand024.steps.lrat
+source 3c931163b2de437c00733e0f8a971af3b7b4ca961fdb18bed8bb757cab8f8ae9 S14M2KernelTerminal.seeds.lrat
+source 9820551875445500bcf15c3a05cdecb6e8dff54e30c64bdfa854a3dace32df9c S14M2KernelTerminal.steps.lrat
+source 7195ec27dea85c512c0022e647ba3c6bfccae482bf0e9fc0f156d329bb44a46c core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S14M2ProofCore  9d8304c31f97a9918871a73f9d72dc321f6ac92c41d8a23eff01c3063e1145c7  /var/tmp/claude-small/stage/s14m2/S14M2ProofCore.lean
+== S14M2ProofCore peak_rss_kib=1140644
+== S14M2ProofCore ok (8 s)
+== S14M2Inputs00001  3238f6742efd99db3481b92bff4c86a9493cafa059aaac873bb32cf53319d74f  /var/tmp/claude-small/stage/s14m2/S14M2Inputs00001.lean
+== S14M2Inputs00001 peak_rss_kib=1107844
+== S14M2Inputs00001 ok (9 s)
+== S14M2Inputs01025  99066329ff3bf006511adadabefa7f0f24be3f6cfdd3bfbf0ec11fbd0ef194cd  /var/tmp/claude-small/stage/s14m2/S14M2Inputs01025.lean
+== S14M2Inputs01025 peak_rss_kib=1116948
+== S14M2Inputs01025 ok (6 s)
+== S14M2Inputs02049  80d9c042b64927facffac189306f5a41f04cf048698b4236a063a3028ea07a3f  /var/tmp/claude-small/stage/s14m2/S14M2Inputs02049.lean
+== S14M2Inputs02049 peak_rss_kib=1116420
+== S14M2Inputs02049 ok (7 s)
+== S14M2Inputs03073  d02e714f8bfd0150bc1160799dc62cf7976bef89a02375c5e211f4d9e08cf34b  /var/tmp/claude-small/stage/s14m2/S14M2Inputs03073.lean
+== S14M2Inputs03073 peak_rss_kib=1117336
+== S14M2Inputs03073 ok (7 s)
+== S14M2Inputs04097  b1d36c14fb82fc36561093b66cb12667e1bcae37bd67e756bb85cac7908d5b7d  /var/tmp/claude-small/stage/s14m2/S14M2Inputs04097.lean
+== S14M2Inputs04097 peak_rss_kib=1118904
+== S14M2Inputs04097 ok (6 s)
+== S14M2Inputs05121  706324cd8ef02760ad2fe5d942c3d7e78d15c7910f9719afbed9a784d9da519c  /var/tmp/claude-small/stage/s14m2/S14M2Inputs05121.lean
+== S14M2Inputs05121 peak_rss_kib=1120860
+== S14M2Inputs05121 ok (7 s)
+== S14M2Inputs06145  66ae63af4ff403509e4b246714095e933ffd1e5a765cf1a0996cea26463f7fbc  /var/tmp/claude-small/stage/s14m2/S14M2Inputs06145.lean
+== S14M2Inputs06145 peak_rss_kib=1118376
+== S14M2Inputs06145 ok (7 s)
+== S14M2Inputs07169  4e7cef6bf2cd0a2b7f8092866d70eb48ca1d2dccfeab194cd2b9fe9cae94b00d  /var/tmp/claude-small/stage/s14m2/S14M2Inputs07169.lean
+== S14M2Inputs07169 peak_rss_kib=1114412
+== S14M2Inputs07169 ok (8 s)
+== S14M2Inputs08193  205012f9150b93064be583c64b532b3f3fcc05b50d5fb4d9c4bc63b3366f0837  /var/tmp/claude-small/stage/s14m2/S14M2Inputs08193.lean
+== S14M2Inputs08193 peak_rss_kib=1109500
+== S14M2Inputs08193 ok (10 s)
+== S14M2Inputs09217  b9c433cd4299a14812a85f18d00c3678210e54d4d76c654c5891714da6f5bb4b  /var/tmp/claude-small/stage/s14m2/S14M2Inputs09217.lean
+== S14M2Inputs09217 peak_rss_kib=1095628
+== S14M2Inputs09217 ok (10 s)
+== S14M2KernelBand001  0cea3f07c37e4f37f9a8ffd60bc4cb1a18885083967b29bc0ffc7ef00d5e34a6  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand001.lean
+'Euler.Small.S14M2.through11222' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand001 peak_rss_kib=1298596
+== S14M2KernelBand001 ok (77 s)
+== S14M2KernelBand002  f3c6d3ee2a5251f93b99e1d759a50fda41013e4869703706ee99188eb4ea9613  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand002.lean
+'Euler.Small.S14M2.through11916' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand002 peak_rss_kib=1293012
+== S14M2KernelBand002 ok (64 s)
+== S14M2KernelBand003  acb241eb7c45cee9f18e520fa5cfbb36bcb9f706c561a92ad82aca077e01b117  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand003.lean
+'Euler.Small.S14M2.through12355' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand003 peak_rss_kib=1291352
+== S14M2KernelBand003 ok (55 s)
+== S14M2KernelBand004  40386b2a162c34b294ce8cbe3deff8cc7e0e058846b1390d74ef0488eef3fae1  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand004.lean
+'Euler.Small.S14M2.through12715' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand004 peak_rss_kib=1297860
+== S14M2KernelBand004 ok (60 s)
+== S14M2KernelBand005  580c6d621bcd67cfd3dc792f10a70d1eb618206a9cc7f5530cc78b62cc6f7b35  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand005.lean
+'Euler.Small.S14M2.through13121' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand005 peak_rss_kib=1333340
+== S14M2KernelBand005 ok (52 s)
+== S14M2KernelBand006  f6e95270ba9a1684d570263b2145cc8739ba9375ccfe69d874b7d9f9aae1fb22  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand006.lean
+'Euler.Small.S14M2.through13551' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand006 peak_rss_kib=1328992
+== S14M2KernelBand006 ok (67 s)
+== S14M2KernelBand007  2df53038085f6ee4c205b0302cccdf4e843b201eb010f6d6c8236b621a7edbf6  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand007.lean
+'Euler.Small.S14M2.through13898' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand007 peak_rss_kib=1343296
+== S14M2KernelBand007 ok (87 s)
+== S14M2KernelBand008  b8708022cd5134c35f9c10dd3bbe554254425a81085993e32fff7595bbc6b536  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand008.lean
+'Euler.Small.S14M2.through14338' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand008 peak_rss_kib=1350380
+== S14M2KernelBand008 ok (64 s)
+== S14M2KernelBand009  856db33a94efe8fda29f43394917ad6e3fbf4da7f9ba1deb0fd3afdad3495091  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand009.lean
+'Euler.Small.S14M2.through14806' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand009 peak_rss_kib=1359256
+== S14M2KernelBand009 ok (59 s)
+== S14M2KernelBand010  5a747f8c13231f90e0a241b345fd784c6f8c069bcdb80c38f1c885ef2cff7297  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand010.lean
+'Euler.Small.S14M2.through15201' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand010 peak_rss_kib=1377176
+== S14M2KernelBand010 ok (49 s)
+== S14M2KernelBand011  98461d75ccd145be8c3db25e9179919419d8cfcf9a99d0acf041632ec3a8d41c  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand011.lean
+'Euler.Small.S14M2.through15536' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand011 peak_rss_kib=1386692
+== S14M2KernelBand011 ok (56 s)
+== S14M2KernelBand012  28d77a46fbdd3c23c077c201d6c06d15534fb31387b243c91ca46984e9112e24  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand012.lean
+'Euler.Small.S14M2.through15883' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand012 peak_rss_kib=1403884
+== S14M2KernelBand012 ok (53 s)
+== S14M2KernelBand013  05b001bbe6baba204d21222af376a4f33a10790f74f54ccd388f90ddcdac44cb  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand013.lean
+'Euler.Small.S14M2.through16220' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand013 peak_rss_kib=1414536
+== S14M2KernelBand013 ok (58 s)
+== S14M2KernelBand014  8ba60dbb3717fff09412dbaf48b49f7904411ddde115acd0d83c98810780104f  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand014.lean
+'Euler.Small.S14M2.through16911' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand014 peak_rss_kib=1422960
+== S14M2KernelBand014 ok (75 s)
+== S14M2KernelBand015  d4b601e3253968ef2af03251f65744db70a9bb2a67537ac925d26068b483f6e1  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand015.lean
+'Euler.Small.S14M2.through17328' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand015 peak_rss_kib=1447168
+== S14M2KernelBand015 ok (59 s)
+== S14M2KernelBand016  43c2bdaec917b9c710090d76955fde1cbe7bb95e0811a0b3288756dd49ce6cd7  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand016.lean
+'Euler.Small.S14M2.through17731' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand016 peak_rss_kib=1449608
+== S14M2KernelBand016 ok (52 s)
+== S14M2KernelBand017  b8f440b3a01101f476ec4e8db7b620d6f793d4fb54fc915acf4f50af6660b8b6  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand017.lean
+'Euler.Small.S14M2.through18077' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand017 peak_rss_kib=1461392
+== S14M2KernelBand017 ok (62 s)
+== S14M2KernelBand018  b3c7a0133bb6a4ce127c13787df1cf0c1433e22cf24a5b1cc87d2c10a145b4e4  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand018.lean
+'Euler.Small.S14M2.through18353' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand018 peak_rss_kib=1458004
+== S14M2KernelBand018 ok (59 s)
+== S14M2KernelBand019  34574d666ce5a48b6e64044cffdb98360473f0c6a66f7f83e764a52210e44c54  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand019.lean
+'Euler.Small.S14M2.through18694' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand019 peak_rss_kib=1484068
+== S14M2KernelBand019 ok (58 s)
+== S14M2KernelBand020  1b85a566e605dbda18f1fe0bce456402aa7fd34c2f47d38ac0477a8be8890aef  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand020.lean
+'Euler.Small.S14M2.through19011' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand020 peak_rss_kib=1485996
+== S14M2KernelBand020 ok (52 s)
+== S14M2KernelBand021  6fdcd9c63a0b1c3456575e8251c4328794f1128e9dfaea31babbdecccb5ad20e  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand021.lean
+'Euler.Small.S14M2.through19337' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand021 peak_rss_kib=1513824
+== S14M2KernelBand021 ok (45 s)
+== S14M2KernelBand022  13017746a394f712c5553a66a1cf9661a3da083fa8118f242753ffc9997f112d  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand022.lean
+'Euler.Small.S14M2.through19704' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand022 peak_rss_kib=1531580
+== S14M2KernelBand022 ok (42 s)
+== S14M2KernelBand023  1d72afada238970767acf00f3177421d477a44e33eb30e6e498c3288acb21c7f  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand023.lean
+'Euler.Small.S14M2.through19999' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand023 peak_rss_kib=1540128
+== S14M2KernelBand023 ok (51 s)
+== S14M2KernelBand024  46a298997b8b5ba584ab4056027e20ac962be33c59716516a2776e83023f314c  /var/tmp/claude-small/stage/s14m2/S14M2KernelBand024.lean
+'Euler.Small.S14M2.through20280' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelBand024 peak_rss_kib=1547900
+== S14M2KernelBand024 ok (44 s)
+== S14M2KernelTerminal  c92bf806e2c0cf4d54ef13ffcb379061d91e706d95549d4857e7c9482484cf91  /var/tmp/claude-small/stage/s14m2/S14M2KernelTerminal.lean
+'Euler.Small.S14M2.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2KernelTerminal peak_rss_kib=1556624
+== S14M2KernelTerminal ok (49 s)
+== S14M2CoreOk  68a2fa3b44005a32a5dc0e7a80f58ff2f721255d54f7044f2d862d08e81c0925  /var/tmp/claude-small/stage/s14m2/S14M2CoreOk.lean
+'Euler.Small.S14M2.coreOk' depends on axioms: [propext]
+== S14M2CoreOk peak_rss_kib=1942112
+== S14M2CoreOk ok (76 s)
+== S14M2Linked  11a289d4ab725df945ad78e46e477cfda45330795cdffd92eafe5e60360f984a  /var/tmp/claude-small/stage/s14m2/S14M2Linked.lean
+'LatinGap.Small.S14M2.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2Linked peak_rss_kib=2248764
+== S14M2Linked ok (6 s)

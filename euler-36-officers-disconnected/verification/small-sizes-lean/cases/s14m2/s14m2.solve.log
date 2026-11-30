@@ -1,0 +1,23 @@
+case s14m2 size 14 minimum 2 options: --cand
+date 2026-11-30T12:50:09Z
+kissat 4.0.4
+gen.py 0590bc729367f36769c82a1087d6d60624fb331b3ffc56ae81cc710ecc3cc3ba
+renumber.py 417d5588eb42e159e2a20dcae1ea8aa4db60fdf2b4ffd997f67971ca2624b79c
+drat-trim 463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef lrat-check e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14
+s14m2.cnf 4248 269295 {'wordPair': 7776, 'support': 216, 'collision': 110160, 'candidate': 1296, 'threshold': 9216, 'minimum': 48, 'anchor': 1, 'anchorWord': 2, 'count': 8324, 'countTotal': 8, 'candDeg': 132192, 'sort': 52, 'anchorSort': 4}
+s UNSATISFIABLE
+kissat exit 20 (6 s)
+c 17556 of 269295 clauses in core                            
+c 14641 of 41942 lemmas in core using 2003384 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+drat-trim (10 s)
+core 17556 of 269295 clauses; 14641 additions
+c parsed a formula with 4245 variables and 17556 clauses
+c VERIFIED
+c allocated 1024 177754 42450
+c Added clauses = 32197.  Deleted clauses = 31660.  Max live clauses = 17557
+c verification time = 0.89 secs
+lrat-check core: VERIFIED
+572453699133eab347b86285de7c4845ff38a7569a83f548158c75503f2c68e2  s14m2.cnf
+c3f30f3e453110a23438bf3bb9de05eac4cf0eb5fa423e607db7f6fcb28bacc7  s14m2.core.cnf
+6e4441ec163d9fd15f8c80250a43dc8661899dac4ea2798698aad95e6a299d70  s14m2.core.lrat
