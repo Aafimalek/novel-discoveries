@@ -8,7 +8,7 @@ done_ok () {
   local h=$(sha256sum $D/$1.lean | cut -d' ' -f1)
   grep "\"module\": \"$1\"," $D/receipts.jsonl 2>/dev/null | tail -1 | grep -q "\"exit\": 0,.*\"source_sha256\": \"$h\""
 }
-build () { done_ok $1 && return 0; bash $LB $D $1; }
+build () { done_ok $1 && return 0; bash $LB $D $1 ${MEM:-2450}; }
 kernel () {
   for m in $(python3 -c "import json;print(' '.join(u['module'] for u in json.load(open('$D/manifest.json'))['units'] if u['kind']!='driver'))"); do
     build $m || { echo "KERNEL-FAIL $m"; return 1; }
