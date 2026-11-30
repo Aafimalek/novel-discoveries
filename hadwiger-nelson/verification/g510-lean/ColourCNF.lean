@@ -60,8 +60,10 @@ theorem colourFmla_sat (n k : Nat) (E F : List (Nat × Nat)) (col : Nat → Nat)
     refine satisfies_of_mem _ _ (Literal.pos (u * k + col u)) ?_ ?_
     · exact List.mem_map.mpr ⟨col u, List.mem_range.mpr (hcol u), rfl⟩
     · intro h; exact h ((val_iff col u (col u) (hcol u)).mpr rfl)
-  · simp only [edgeClauses, List.mem_map, List.mem_range] at hc
-    obtain ⟨t, ht, rfl⟩ := hc
+  · simp only [edgeClauses] at hc
+    obtain ⟨t, htRange, hClause⟩ := List.mem_map.mp hc
+    have ht := List.mem_range.mp htRange
+    subst c
     by_cases h1 : col e.1 = t
     · refine satisfies_of_mem _ _ (Literal.neg (e.2 * k + t)) (by simp) ?_
       intro h
@@ -80,5 +82,8 @@ theorem no_colouring_of_refutation (n k : Nat) (E F : List (Nat × Nat))
     (hcol : ∀ u, col u < k) (hE : ∀ e ∈ E, col e.1 ≠ col e.2)
     (hF : ∀ f ∈ F, col f.1 = f.2) : False :=
   refute _ (colourFmla_sat n k E F col hcol hE hF)
+
+#print axioms colourFmla_sat
+#print axioms no_colouring_of_refutation
 
 end HN.ColourCNF

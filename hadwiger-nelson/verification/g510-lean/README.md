@@ -50,3 +50,5 @@ bash build-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.lrat" "$BUILD" final
 ```
 
 The geometry command can take explicit module names after `geometry`. The final phase requires a matching terminal kernel-object receipt and audits the exact CNF bridge, the four-colouring exclusion, and the plane lower bound. `strict-stage.log` records the offline stage and gate check. This stage contains sources, with build results recorded separately as they pass.
+
+The generic CNF semantics module now builds with warnings as errors in the staged Linux toolchain. The exact theorems `HN.ColourCNF.colourFmla_sat` and `HN.ColourCNF.no_colouring_of_refutation` audit to `propext` and `Quot.sound`. An initial dependent elimination in the proof of edge-clause membership failed. Taking `List.mem_map.mp` and `List.mem_range.mp` explicitly fixed the proof. See `colourcnf-strict.log` for the replay. Binding this module to the full G510 instance remains a separate step.
