@@ -86,10 +86,46 @@ reached), finished 2026-11-30. The Kissat binary hash differs from the one in
 `../replacement32` (`bcfe2d80…`). It is a separate build of the same commit, and
 it produced the same proof bytes for 15-15-16.
 
-## Scope
+## Scope and ordered-sign classes
 
-This excludes one sign pattern, 31 points of `W` in this x-sorted order, from
-every 33-point counterexample. The other 31 deletions of `W`, other
-32-point configurations, and all configurations without this pattern remain
-open. The anchored target and its quartet cubes are a separate route; see
-[`../cube-and-conquer`](../cube-and-conquer/README.md).
+The equality relation on the 32 deletions has exactly nine classes
+when signatures are listed on the retained points in increasing first
+coordinate order.
+
+| Representative | Equivalent deleted labels |
+|---:|---|
+| 0 | 0 |
+| 1 | 1–5 |
+| 6 | 6–8 |
+| 9 | 9–11 |
+| 12 | 12–15 |
+| 16 | 16–19 |
+| 20 | 20–22 |
+| 23 | 23–25 |
+| 26 | 26–31 |
+
+The exact audit calculates each 31-point signature by filtering the
+32-point list of translated determinants and independently by the
+shoelace formula on the retained points. It compares all 143,840 signs
+and verifies the complete 528-row receipt for deletion 15.
+
+For any fixed insertion slots ((i,j)), the formula builder numbers
+unknown triple and four-set variables by their sorted positions.
+Specialization only uses the signs of triples on retained positions.
+The old convex-subset traversal depends on these signs as well.
+Therefore two deletions with identical signatures give byte-identical
+DIMACS formulas for the same slots. The existing 528 checked
+refutations for deletion 15 apply directly to deletions 12, 13 and 14.
+They cover 2,112 labelled slices of one sign class.
+
+The other eight sign classes remain open as full sweeps. One slice of
+class 0 has an [archived refutation](../replacement32/README.md#restricted-slice-after-deleting-the-first-witness-point).
+The anchored target and its quartet cubes are a separate route.
+[Cube-and-conquer](../cube-and-conquer/README.md).
+
+```sh
+python3 -B audit_deletion_classes.py
+```
+
+The [audit log](deletion-sign-classes.log) pins the witness, signatures,
+sweep receipt, and formula source.
