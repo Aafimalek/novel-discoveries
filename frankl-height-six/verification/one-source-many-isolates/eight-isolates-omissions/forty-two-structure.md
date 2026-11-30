@@ -301,3 +301,35 @@ The exact data and checks are in `budget42-projection-groups.json`,
 `budget42-tail-summary.jsonl`, `refined-42-4-18.json`, and the two
 tail logs. Run `python3 -B exclude-batch-forty-two.py` to replay all
 128 closed residuals from the two batches.
+
+## One exceptional triple and fourteen or fifteen four-holes
+
+The two groups `(1,14)` and `(1,15)` are excluded by a written
+Kruskal–Katona argument under the same budget-42 assumptions. Let
+\(t=1\) and let \(a\) be 14 or 15. Write \(b,c\) for the counts
+of missing fives and sixes. The prior score bound, \(b\le a\),
+\(c\le1\), and \(\alpha\le1\) imply \(c=1\) and \(b\ge14\).
+Indeed a nonpositive score requires
+\(40-6\alpha-2-2b-4c\le0\).
+
+Let \(A\) consist of the complements of the missing fours in the
+eight-isolate set. Its lower shadow contains at least 20 triples by
+Kruskal–Katona. The first 15 fours in colex are all fours on the
+first six labels. Removing the last four leaves the same 20 triples
+in the shadow, since every triple on those six has three extensions.
+Each of the \(b\) missing fives has at least four missing immediate
+subtraces by union closure. Its complement is therefore a distinct
+triple of degree at least four in the shadow of \(A\). Counting
+incidences of a four in \(A\) with its triples gives
+\[
+  4a \ge |\partial A| + 3b \ge 20+3\cdot14=62,
+\]
+contradicting \(a\le15\).
+
+The standard shadow minimization theorem is `Finset.kruskal_katona`
+in `Mathlib/Combinatorics/SetFamily/KruskalKatona.lean` at
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The deductions above
+are a written proof. The finite colex and incidence arithmetic audit
+is in `budget42-one-exceptional.log` and can be replayed with
+`python3 -B check-budget42-one-exceptional.py`. This leaves
+`(5,21)` and `(5,22)` as the unfinished budget-42 groups.
