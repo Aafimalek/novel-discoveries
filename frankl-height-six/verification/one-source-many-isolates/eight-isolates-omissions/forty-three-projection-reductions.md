@@ -379,3 +379,22 @@ Both cases contradict (t=2,a=15). The independent finite
 [check](budget43-two-fifteen.log) replays the colex and exterior
 counts with `python3 -B audit43-two-fifteen.py`. This leaves
 20 previously unclosed budget-43 groups.
+
+The first small-exception stream obtained empty refined lists for
+((2,16),(2,17),(2,18),(3,14)), and ((3,15)).
+This exhausts the two-exception groups. The ((3,16)) refinement
+retained 24 rows. They have precisely the six upper-rank patterns
+of the [earlier capacity argument](forty-one-omissions.md#six-masks-with-three-repeated-triples).
+The extra value (d=19) changes only the number of missing triples.
+The three exceptional slices still repeat, there are seven missing
+fives and one missing six, and the chains and join constraints from
+ranks four through eight are identical. The previous avoiding
+capacities 53 for (L=4) and 68 for (L=5) are both below the new
+required (219-43=176). Thus ((3,16)) is excluded.
+
+The first projection for ((3,17)) finished, but its exact refinement
+exceeded the 15-second cap. At this checkpoint there were 14 groups
+remaining. Replay the pattern transfer with
+`python3 -B check-budget43-three-sixteen.py`, and see the
+[stream receipt](budget43-small-batch.log) for the individual
+projector commands and hashes.
