@@ -1,9 +1,9 @@
 # Budget seventeen: where the weighted-sum method stops
 
-**Status: budget 17 is open.** C1 is excluded by the
-[both-tall proof](seventeen-c1.md) and the
-[short-slice proof](seventeen-c1-short.md). The weighting obstruction below
-concerns one fixed weighting that handles two tall slices without coupling.
+**Status: budget seventeen is excluded.** See the
+[complete written proof and exact replay](seventeen-omissions.md).
+This note records the earlier fixed-weight obstruction for C1.
+The both-tall C1 proof uses coupling and adaptive weights.
 
 ## Status table at budget seventeen
 
@@ -13,7 +13,7 @@ concerns one fixed weighting that handles two tall slices without coupling.
 | C1, at most one slice tall | excluded: [seventeen-c1-short.md](seventeen-c1-short.md) |
 | C2, both slices tall | excluded: [seventeen-c2.md](seventeen-c2.md) |
 | C2, at most one slice tall | excluded: [seventeen-c2-short.md](seventeen-c2-short.md) |
-| ordinary, star, present deep, short deep slice, deep + missing five, two missing fives | open |
+| ordinary, star, present deep, short deep slice, deep + missing five, two missing fives | excluded: [complete proof](seventeen-omissions.md) |
 
 This note records why the method of
 [sixteen-omissions.md](sixteen-omissions.md) does not extend as is. The
@@ -94,11 +94,7 @@ First, \(T'\subseteq T_0\) or \(|T'\cap J|\ge3\). Second, \(T'\subseteq R\)
 or \(|T'\setminus R|\ge2\). The only low traces left are \(\varnothing\),
 \(\{t\}\), \(T_0\setminus\{t\}\), \(T_0\) and \(Q\). The two pairs-or-triples
 among them cost at most \(L/2+2\) each, against a gain of about \(8L\) from
-\(B_I\). This is a written sketch only. With the routine extensions of the
-sixteen-omission cases (ordinary, star, present deep triple, a deep triple
-with a slice of height at most two, and a deep triple with a missing five),
-it should leave C1 as the only open configuration at seventeen. None of this
-has been written out in full or replayed.
+\(B_I\). See [the both-tall C2 proof](seventeen-c2.md) for the full argument and exact replays.
 
 ## Replay
 

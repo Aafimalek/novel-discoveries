@@ -65,4 +65,4 @@ for C1. This contradicts the weak frequency inequalities.
 
 From this directory run `python3 -B replay-seventeen-c2-short.py`.
 The [receipt](seventeen-c2-short-replay.txt) pins the exact replay
-source and output. The general budget-seventeen case remains open.
+source and output. See [the complete proof](seventeen-omissions.md) for the other configurations at this budget.
