@@ -59,4 +59,4 @@ Blocks `G510Edges01` through `G510Edges04` also compiled with warnings as errors
 
 `G510Edges05` then passed the same strict build, extending the checked compilation to 1,500 edge tests. The gate paused again before `G510Edges06`. The exact source, object receipt and memory readings are in `geometry-through05.log`.
 
-The current strict compilation covers **1,750 of 2,504** listed unit tests through `G510Edges06`. `geometry-later-shards.log` records the latest receipts. The aggregate theorem audit is still pending.
+The current strict compilation covers **2,000 of 2,504** listed unit tests through `G510Edges07`. `geometry-later-shards.log` records the latest receipts. The aggregate theorem audit is still pending.
