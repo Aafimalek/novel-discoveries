@@ -75,10 +75,15 @@ def case_modules(args, tag, scope, ncore):
     lemmas = [(t, parse_ints(c)) for t, c in (x.split(":", 1) for x in args.lemma)]
     lemma_list = "[" + ",\n    ".join(f"({lean_list(c)}.map Sat.Literal.negate)"
                                       for _, c in lemmas) + "]"
+    # a lemma name ending in "!" is a case proved for plain `Valid N m`; lift it
+    lift = {"ValidS": "LatinGap.Small.validS_of_valid ",
+            "ValidC": "LatinGap.Small.validC_of_valid ", "Valid": ""}[V]
     all_valid = "trivial"
     for t, _ in reversed(lemmas):
-        all_valid = f"And.intro LatinGap.Small.{t.upper()}.valid ({all_valid})"
-    imports = "".join(f"import {t.upper()}Linked\n" for t, _ in lemmas)
+        pre = lift if t.endswith("!") else ""
+        all_valid = (f"And.intro ({pre}LatinGap.Small.{t.rstrip('!').upper()}.valid) "
+                     f"({all_valid})")
+    imports = "".join(f"import {t.rstrip('!').upper()}Linked\n" for t, _ in lemmas)
     yield f"{tag}CoreOk", f'''import {tag}ProofCore
 import {sem}
 import SmallCheck
