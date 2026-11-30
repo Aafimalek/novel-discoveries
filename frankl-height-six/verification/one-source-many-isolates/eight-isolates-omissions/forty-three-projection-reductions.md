@@ -125,5 +125,13 @@ python3 -B stage-budget43-projection.py "$WORK" --node "$NODE"
 Use pinned Node.js 26.13.1 and a fresh `WORK` directory. The
 [receipt](budget43-stage.log) gives the exact source and group-list
 hashes. The smaller list is `budget43-remaining-groups.json`.
-Repeat the exact five- and six-hole refinement with budget 43
-on any nonempty projection.
+From the same staging run, use the pinned scripts with the budget-43
+CLI enabled. The [refiner stage receipt](budget43-refiner.log) verifies
+the generated refiner against the empty control.
+
+```sh
+(ulimit -v 2500000; timeout 30 nice -n 10 "$NODE" --max-old-space-size=256 \
+   "$WORK/enumerate-budget43.cjs" 43 2,10) > "$WORK/projected-2-10.json"
+python3 -B "$WORK/refine-budget43.py" "$WORK/projected-2-10.json" \
+  "$WORK/refined-2-10.json" --budget 43
+```

@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 BUDGET = 43
 NODE_SHA = "b562e015a997c613e72e2eff6082ce5ae54bbfd8eb864f26f7cfc8a74630ae76"
 CPP_SHA = "4fb2cee236d43af1a631b3ddb17b8e0d55a76a9466a5a32d2ac2385d04b0a555"
+REFINER_SHA = "0176ff320260a159489fb0bdf4c86533a3b293f2958831478503a5345e0f3ebd"
 
 
 def stage_file(name, output, expected, edits):
@@ -77,6 +78,8 @@ def main():
     ])
     stage_file("project-five-exceptional.cpp", args.output / "project-five-exceptional-43.cpp",
                CPP_SHA, [(b"budget > 42", b"budget > 43")])
+    stage_file("refine-forty-one.py", args.output / "refine-budget43.py",
+               REFINER_SHA, [(b"choices=(41, 42)", b"choices=(41, 42, 43)")])
     supplied = subprocess.check_output([args.node, source, "43", "--list-groups"], timeout=10)
     rows = json.loads(supplied)
     groups = independent_groups()
