@@ -110,7 +110,7 @@ def oneCNF : List (List ℤ) :=
 
 theorem mem_oneCNF {c : List ℤ} (h : c ∈ familyCNF oneCodes onePins .one oneStarts)
     (fresh : anchorOrderRows.contains c = false) : c ∈ oneCNF :=
-  List.mem_filter.mpr ⟨h, by simp [fresh]⟩
+  List.mem_filter.mpr ⟨h, by simp only [fresh, Bool.not_false]⟩
 
 /-- `familyCNF_holds` with the group-1 anchor order omitted. -/
 theorem familyCNF_holds_skipAnchor {G : Design 6} (lin : Linear G) (sat : Saturated G)
@@ -448,7 +448,7 @@ theorem one_geometry_model {D : Design 6} (lin : Linear D) (sat : Saturated D)
   obtain ⟨hm, hf⟩ := List.mem_filter.mp hc
   refine all c hm fun hin => ?_
   have : anchorOrderRows.contains c = true := List.contains_iff_mem.mpr hin
-  simp [this] at hf
+  simp only [this, Bool.not_true, Bool.false_eq_true] at hf
 
 #print axioms symOneOverlap_of
 #print axioms one_shape_exists
