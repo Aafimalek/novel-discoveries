@@ -1,4 +1,4 @@
-# Size 17, degree one: Lean geometry link and kernel refutation (in progress)
+# Size 17, degree one: kernel-checked
 
 Goal: kernel-check that no linear saturated `Design 6` with 17 words has a label
 of frequency one, i.e. exclude the degree-one branch of
@@ -46,10 +46,15 @@ CaDiCaL 2.1.3 in 21 s. No case split is needed (`logs/sat/cube-exploration.md`).
 | `DegOneNormal`, `DegOneValuation` (normalization, common valuation) | K (`logs/mod-receipts.jsonl`) |
 | `DegOneCNF` v2 with `extraDegreeRows`, `degOneCNF_holds` | K (`logs/DegOneCNF.log`, receipt in `logs/v2/mod-receipts-v2.jsonl`) |
 | `DegOneBlocks` v2 (`Mem.extraDegree`) | K (`logs/DegOneBlocks.log`) |
-| `model_of_freq_one` (geometry → model of `degOneCNF []`) | K in a scratch module; final copy is generated into `DegOneMain.lean` |
 | Refutation of `degOneCNF []` (`DOne`): CaDiCaL `--lrat` → lrat-trim → renumbered core, 27,390 core rows, 59,495 lemmas, 2,002,657 hints | D (`logs/sat/DOne-*.log`) |
-| `DOneLinked.noModel` (geometry bands + kernel LRAT replay) | building |
-| `DegOneMain.no_freq_one`, join with `Structure17.minTwo_cases_after_q2` | pending |
+| `DOneLinked.noModel`: 64 geometry bands (every core row proved a row of `degOneCNF []`), `exactRawCore`, 17 kernel LRAT bands + terminal (`Euler.Families.DOne.coreUnsat`) | K (`logs/v2/DOne/`, 99 modules, receipts with source/object SHA-256) |
+| `DegOneMain`: `noModel_root`, `model_of_freq_one`, **`no_freq_one`** | K (`logs/v2/DegOneMain.log`) |
+| `SeventeenAfterDegreeOne`: `Structure17.seventeen_min_two`, **`seventeen_cases_after_degree_one`** (size 17 ⇒ `TwoGroupsCase ∨ SingleOverlapCase ∨ ZeroOverlapCase`), built with `MinTwoAfterQ2` in the shared environment | K (`logs/v2/SeventeenAfterDegreeOne.log`, 1,203 s, peak 4.6 GB, `-M11000`) |
+| `AuditDegreeOne`: both statements restated from scratch | see `logs/v2/AuditDegreeOne.log` |
+
+The join search path is `logs/v2/join-c17-lean-path.txt` (the c17 composition directories, as used by
+the case-3 join) followed by this build's `lean` and `cases/DOne/build` directories and the pinned
+Mathlib path. Every object present in both is byte-identical.
 
 Earlier formulas D111, D114, DF3 (`logs/sat/D*-*.log`) refer to the v1 formula
 without `extraDegreeRows` and are superseded.

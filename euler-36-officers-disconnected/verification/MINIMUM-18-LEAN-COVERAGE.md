@@ -18,7 +18,7 @@ Audit date 2026-11-29, updated 2026-11-30, branch `research/claude-euler-2026112
 | Size 14, 15 | 13 normalized formulas | 6 formulas **K** (LRAT replay of formula only), 7 **D**; reduction **W** (paper) | Reduction from designs to formulas; 7 refutations |
 | Size 16 | 10 cases (`order16/`) | **D**; reduction **W** | Everything |
 | Size 17, degree 0 | Cauchy/triangle-free argument | **K**: `Structure17.seventeen_no_freq_zero` ([order17-lean-structure](order17-lean-structure/README.md)) | none |
-| Size 17, degree 1 | 27 formulas (`order17-exact/degree-one`) | **D**; several numbered refutations **K**; reduction **W** | Geometry→CNF link for this family; remaining refutations |
+| Size 17, degree 1 | one Lean-justified formula `degOneCNF []` (replaces the 27 archived formulas; adds all-group degree rows) | **K**: `DegreeOne.no_freq_one`; joined: `Structure17.seventeen_cases_after_degree_one` ([order17-lean-degree-one](order17-lean-degree-one/README.md)) | none |
 | Size 17, degree facts | min freq ≥ 1; min freq ≥ 3 impossible; dichotomy freq-1 / (min 2 with a low in every group) | **K**: `seventeen_degree_dichotomy`, `seventeen_not_min_three` | none |
 | Size 17, degree 2, case split 1–5 | Exhaustive selection of the five sub-cases | **K**: `Structure17.minTwo_case_split` (each case an explicit `Prop`); normalization of each case to its archived formulas **W** | Per-case geometry→CNF links |
 | Size 17, all low pairs used | 17 diagrams C01–C17 | **K, one environment**: `AllUsedComplete.allUsed_seventeen_impossible` and `Structure17.not_allUsedCase` / `minTwo_remaining_cases` ([order17-lean-allused-unified](order17-lean-allused-unified/README.md)) | none |
