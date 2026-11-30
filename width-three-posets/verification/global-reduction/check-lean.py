@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh-directory build and axiom audit of GlobalReduction.lean.
+"""Fresh-directory build and axiom audit of GlobalReduction.lean and Counterexample10.lean.
 
 Usage (one Lean process at a time, memory capped):
 
@@ -8,7 +8,7 @@ Usage (one Lean process at a time, memory capped):
 
 Prerequisites (archive, digests, toolchain pins) are taken verbatim from
 ../weighted-block-propagation/check-lean.py; only the modules up to
-CutPropagation are built, then GlobalReduction with -DwarningAsError=true.
+CutPropagation are built, then GlobalReduction and Counterexample10 with -DwarningAsError=true.
 """
 import argparse
 from hashlib import sha256
@@ -29,8 +29,10 @@ NEEDED = ("JointBranchOrderDraft", "WeightedClipping", "WeightedAntitone", "Weig
           "WeightedBranchGap", "WeightedAnchorRanks", "GateBounds", "CutPropagation")
 SOURCES = tuple(s for s in wbp.SOURCES if s[0].stem in NEEDED) + (
     (HERE / "GlobalReduction.lean",
+     "0000000000000000000000000000000000000000000000000000000000000000", True),
+    (HERE / "Counterexample10.lean",
      "0000000000000000000000000000000000000000000000000000000000000000", True),)
-NEW = {"GlobalReduction"}
+NEW = {"GlobalReduction", "Counterexample10"}
 THEOREMS = {
     "BlockPropagation.exists_downset_twins",
     "BlockPropagation.branch_incomparable",
@@ -55,6 +57,11 @@ THEOREMS = {
     "BlockPropagation.not_cutCertificate_bottom_fork",
     "BlockPropagation.certifiedGoodPair_iff_fork",
     "BlockPropagation.no_bottom_fork_of_certifiedGoodPair",
+    "BlockPropagation.Counterexample.width",
+    "BlockPropagation.Counterexample.notChain",
+    "BlockPropagation.Counterexample.good_split",
+    "BlockPropagation.Counterexample.no_certifiedGoodPair",
+    "BlockPropagation.Counterexample.not_globalCertificateReduction_of_high",
 }
 
 

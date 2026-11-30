@@ -1,7 +1,7 @@
 # Command (Windows 11, Git Bash, Python 3.13.17), run from this directory:
-# python check-lean.py C:\Users\aafim\AppData\Local\Temp\claude\6da7da749bdb290d\bfb89688-8005-46d7-b415-ac0512e9977d\scratchpad\fresh-1796025660 --lean C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe --lean-path <LP> --mathlib C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\mathlib --memory 2450
+# python check-lean.py C:\Users\aafim\AppData\Local\Temp\claude\6da7da749bdb290d\bfb89688-8005-46d7-b415-ac0512e9977d\scratchpad\fresh-1796026589 --lean C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe --lean-path <LP> --mathlib C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\mathlib --memory 2450
 # LP = C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\LeanSearchClient\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\Qq\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\aesop\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\batteries\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\importGraph\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\mathlib\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\plausible\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\proofwidgets\.lake\build\lib\lean;C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\lib\lean
-# started 2026-11-30T08:01:00Z
+# started 2026-11-30T08:16:29Z
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 386313742f81e2d0118a25666f19bc419d9499129cec3b4d0a3fcac74398a53e  width-joint-exact-replay.tar.gz
@@ -67,47 +67,47 @@ $ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -
 $ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o AntitonePrefixDraft.olean AntitonePrefixDraft.lean (in prereqs)
 'WidthThree.JointPool.prefixCount_eq_cappedSum' depends on axioms: [propext, Quot.sound]
 'WidthThree.JointPool.prefixCount_joint' depends on axioms: [propext, Quot.sound]
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o ConditionalBinListDraft.olean ConditionalBinListDraft.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o ConditionalBinListDraft.olean ConditionalBinListDraft.lean (in fresh-1796026589)
 'WidthThree.JointPool.joint_of_prefix_step' depends on axioms: [propext, Quot.sound]
 0a1300ece85a5fe92737f813eb5e73718ca5f14c2e3c582a15dec0566a0c6b23  JointBranchOrderDraft.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o JointBranchOrderDraft.olean JointBranchOrderDraft.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o JointBranchOrderDraft.olean JointBranchOrderDraft.lean (in fresh-1796026589)
 'WidthThree.jointComparisonCount_of_branchRankSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WidthThree.jointComparisonFrequency_of_branchRankSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 9ce5b967ab0d6e68ce3311fab1765311b3c828ab65c61069bb8c233a925a7dbd  WeightedClipping.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedClipping.olean WeightedClipping.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedClipping.olean WeightedClipping.lean (in fresh-1796026589)
 'WidthThree.WeightedLowAnchors.clip_scale' depends on axioms: [propext]
 'WidthThree.WeightedLowAnchors.weighted_deficit_optimum' depends on axioms: [propext]
 'WidthThree.WeightedLowAnchors.weighted_deficit_attained' depends on axioms: [propext]
 'WidthThree.WeightedLowAnchors.weighted_anchor_budget' depends on axioms: [propext]
 'WidthThree.WeightedLowAnchors.weighted_anchor_clipping' depends on axioms: [propext, Quot.sound]
 7ec0e2047e17e8ac3396aec234282fbda1bf84018cf3d13053504d08d651f29e  WeightedAntitone.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedAntitone.olean WeightedAntitone.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedAntitone.olean WeightedAntitone.lean (in fresh-1796026589)
 'WidthThree.WeightedLowAnchors.weighted_capped_sum' depends on axioms: [propext, Quot.sound]
 'WidthThree.WeightedLowAnchors.weighted_anchor_prefix_counts' depends on axioms: [propext, Quot.sound]
 19e4885541d739c91ea667925f11a9a339b85e93d8ee3c919bf99b8036f286ae  WeightedGap.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedGap.olean WeightedGap.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedGap.olean WeightedGap.lean (in fresh-1796026589)
 'WidthThree.WeightedLowAnchors.fiberCount_le' depends on axioms: [propext, Quot.sound]
 'WidthThree.WeightedLowAnchors.weighted_gap_impossible' depends on axioms: [propext, Quot.sound]
 'WidthThree.WeightedLowAnchors.weighted_fiber_gap_impossible' depends on axioms: [propext, Quot.sound]
 43e0ce1706fd1b298fcfea9e8c5a093a2403a5c2d036a7a993d58529aa24e7d4  WeightedBranchGap.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedBranchGap.olean WeightedBranchGap.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedBranchGap.olean WeightedBranchGap.lean (in fresh-1796026589)
 'WidthThree.WeightedLowAnchors.weightedComparisonCount_of_anchor_budget' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'WidthThree.WeightedLowAnchors.weightedRankingGap_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 f9a2d644d7181b85ffd42e24bac8b10ab99e1e2b305eed2a79e9420bbf0d1662  WeightedAnchorRanks.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedAnchorRanks.olean WeightedAnchorRanks.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedAnchorRanks.olean WeightedAnchorRanks.lean (in fresh-1796026589)
 'WidthThree.WeightedLowAnchors.weightedAnchorRanks_of_downsets' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 6f23f420d40612d8b5c283d306a4a15cc759666545af29de4d4523f69f7bd6d9  GateBounds.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o GateBounds.olean GateBounds.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o GateBounds.olean GateBounds.lean (in fresh-1796026589)
 'WidthThree.BlockPropagation.branchPosition_le_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WidthThree.BlockPropagation.branchPosition_le_earlierGate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WidthThree.BlockPropagation.anchorSum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WidthThree.BlockPropagation.weightedHeads_of_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
 6bd8f89f9edd4f4cfafddd61d5b7f4d37a231c71dbcbbf9897722715c97072c3  CutPropagation.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o CutPropagation.olean CutPropagation.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o CutPropagation.olean CutPropagation.lean (in fresh-1796026589)
 'WidthThree.BlockPropagation.comparisonCount_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WidthThree.BlockPropagation.ranking_card_le_final_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WidthThree.BlockPropagation.single_certificate_false' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -116,7 +116,7 @@ $ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -
  Classical.choice,
  Quot.sound]
 12a9a54b546d56fc6463aa1386eb48d6a7ce3562ff9cb57ee6704a2b029288cb  GlobalReduction.lean
-$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o GlobalReduction.olean GlobalReduction.lean (in fresh-1796025660)
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o GlobalReduction.olean GlobalReduction.lean (in fresh-1796026589)
 'WidthThree.BlockPropagation.exists_downset_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WidthThree.BlockPropagation.branch_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WidthThree.BlockPropagation.exists_branch_top' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -156,6 +156,17 @@ $ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -
 'WidthThree.BlockPropagation.no_bottom_fork_of_certifiedGoodPair' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Clean build exit 0. All 23 global-reduction axiom audits passed (only propext, Classical.choice, Quot.sound).
+bfc87c9dc1a2a8c4ed68ae99cf7f6c99f7d0cf45152f1be9d4a3f1f8b42b9e48  Counterexample10.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o Counterexample10.olean Counterexample10.lean (in fresh-1796026589)
+'WidthThree.BlockPropagation.Counterexample.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.notChain' depends on axioms: [propext]
+'WidthThree.BlockPropagation.Counterexample.good_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.no_certifiedGoodPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.not_globalCertificateReduction_of_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Clean build exit 0. All 28 global-reduction axiom audits passed (only propext, Classical.choice, Quot.sound).
 # exit 0
-# finished 2026-11-30T08:06:22Z
+# finished 2026-11-30T08:21:19Z

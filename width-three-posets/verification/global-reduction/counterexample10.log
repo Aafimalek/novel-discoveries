@@ -1,0 +1,20 @@
+t = 637 (both methods); all c(a,b) agree
+nofork (0,2): c = 431, Pr = 431/637, 2t = 1274 < 3c = 1293
+nofork (0,4): c = 516, Pr = 516/637, 2t = 1274 < 3c = 1548
+nofork (0,5): c = 596, Pr = 596/637, 2t = 1274 < 3c = 1788
+nofork (1,0): c = 495, Pr = 495/637, 2t = 1274 < 3c = 1485
+nofork (2,6): c = 483, Pr = 69/91, 2t = 1274 < 3c = 1449
+nofork (2,7): c = 566, Pr = 566/637, 2t = 1274 < 3c = 1698
+nofork (2,8): c = 605, Pr = 605/637, 2t = 1274 < 3c = 1815
+nofork (3,2): c = 453, Pr = 453/637, 2t = 1274 < 3c = 1359
+nofork (4,5): c = 514, Pr = 514/637, 2t = 1274 < 3c = 1542
+nofork (4,6): c = 441, Pr = 9/13, 2t = 1274 < 3c = 1323
+nofork (6,7): c = 466, Pr = 466/637, 2t = 1274 < 3c = 1398
+nofork (7,8): c = 466, Pr = 466/637, 2t = 1274 < 3c = 1398
+nofork (8,9): c = 441, Pr = 9/13, 2t = 1274 < 3c = 1323
+weak (0,1): Pr = 142/637, fork directly above b
+weak (0,3): Pr = 321/637, fork directly above b
+weak (2,3): Pr = 184/637, fork directly above b
+weak (2,4): Pr = 401/637, fork directly above b
+balanced pairs: [(0, 3, '321/637'), (2, 4, '401/637'), (5, 6, '218/637'), (5, 7, '352/637')]
+OK: the hypothesis `high` of no_certifiedGoodPair holds for all 13 pairs
