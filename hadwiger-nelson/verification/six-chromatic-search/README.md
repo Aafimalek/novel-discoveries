@@ -31,7 +31,7 @@ Upstream data is not redistributed; clone it to `/var/tmp/claude-tools/cnp-sat`.
   Moser angle arccos 5/6), σ₄ = (√15+i)/4 (half of arccos 7/8); the origin has
   eccentricity 4.
 
-The kernel-checked version of this calibration is in `../g510-lean`.
+The [solver-free all-pairs calibration](../g510-lean/README.md) verifies the same 2,504 unit pairs and pinned CNF with integer coefficients. That directory also contains the proposed Lean bridge. Its end-to-end build is pending.
 
 ## 2. Six-chromatic search (five-colour tests)
 

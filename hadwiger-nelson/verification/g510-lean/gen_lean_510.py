@@ -3,21 +3,19 @@
 
   python3 gen_lean_510.py VTX EDGE OUTDIR
 
-Recomputes the exact points and the complete unit-pair list with the
-independent replay in ../six-chromatic-search, re-creates the 4-colouring CNF
+Recomputes the exact points and the complete unit-pair list with integer
+coefficients, re-creates the 4-colouring CNF
 (and checks its SHA-256 against the solver input), and writes
   G510Points.lean          : the 510 exact points as Tower [3,5,11] pairs
   G510EdgesNN.lean         : edge shards, each with a `decide +kernel` unit check
   G510Edges.lean           : the concatenated edge list and its all-unit theorem
   core.cnf                 : the CNF (byte-identical to the solver input)
 """
-import hashlib, os, sys
+import os, sys
 from fractions import Fraction as Q
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "six-chromatic-search"))
-import exact_graph as EG
 
-CNF_SHA = "402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9"
+from exact_g510 import CNF as CNF_SHA, pinned_calibration
+
 SHARD = 250
 
 
@@ -41,20 +39,8 @@ def tower(x):
 def main():
     vtx, edge, out = sys.argv[1:4]
     os.makedirs(out, exist_ok=True)
-    pts = EG.load_points(vtx)
-    edges, near, _ = EG.unit_pairs(pts)
-    listed = set()
-    for line in open(edge):
-        p = line.split()
-        if p and p[0] == "e":
-            i, j = int(p[1]) - 1, int(p[2]) - 1
-            listed.add((min(i, j), max(i, j)))
-    assert listed == set(edges) and len(edges) == 2504
-    n, k = len(pts), 4
-    seed = EG.find_clique_seed(n, edges, k)
-    assert seed == [0, 3, 4]
-    cnf = EG.cnf_text(n, edges, k, [(v, c) for c, v in enumerate(seed)])
-    assert hashlib.sha256(cnf.encode()).hexdigest() == CNF_SHA
+    pts, edges, cnf = pinned_calibration(vtx, edge)
+    n = len(pts)
     open(os.path.join(out, "core.cnf"), "w", newline="\n").write(cnf)
     hdr = "import RadicalTower\n\nnamespace HN.G510\nopen PlaneColouring\n\n"
     L = [hdr,
