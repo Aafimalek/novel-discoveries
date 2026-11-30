@@ -149,3 +149,19 @@ node replay-sixteen-budget-independent.mjs
 ```
 
 Logs: `sixteen-budget.log`.
+
+## Lean (kernel-checked pieces)
+
+[`FranklSixteenBookkeeping.lean`](../../../lean/FranklSixteenBookkeeping.lean)
+(log `logs/FranklSixteenBookkeeping.log`, clean `-DwarningAsError=true`
+build, audits `propext`, `Classical.choice`, `Quot.sound`) checks:
+
+* (H) for \(A_1\) (`chain_free_of_five_above`);
+* the antichain property of \(A_1\) from union closure (`low_traces_antichain`);
+* the LYM bound \(5|A_1|\le105+2n_3\) on seven points (`low_antichain_card`,
+  via Mathlib's LYM inequality);
+* the final inequalities of the ordinary, deep (heights two and three),
+  present-deep and star cases, and \(M_L(2,1)\le2L+3\).
+
+The closure minima, the values \(E_{\max}(d)\), and the assembly of the
+per-trace bounds into (A) are still written and computed, not kernel-checked.

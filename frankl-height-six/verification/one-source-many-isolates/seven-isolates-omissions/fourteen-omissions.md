@@ -135,3 +135,18 @@ node replay-fourteen-budget-independent.mjs
 ```
 
 Logs: `fourteen-budget.log`.
+
+## Lean (kernel-checked pieces)
+
+[`FranklLeafWeightedScore.lean`](../../../lean/FranklLeafWeightedScore.lean)
+(log `logs/FranklLeafWeightedScore.log`, clean `-DwarningAsError=true` build,
+audits `propext`, `Classical.choice`, `Quot.sound`) checks:
+
+* the leaf-weighted inequality (★) from the frequency hypotheses;
+* the height-two slice structure \(|G|\le|W|+1\),
+  \(\sum\mu\le|G|(L-|W|)+|W|\);
+* the five closed-form slice maxima;
+* the final inequalities of the twelve- and fourteen-omission notes.
+
+The closure minima, \(E_{\max}\) and the per-trace assembly are still written
+and computed.

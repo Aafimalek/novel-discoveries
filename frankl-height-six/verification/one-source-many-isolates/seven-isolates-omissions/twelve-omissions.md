@@ -160,3 +160,18 @@ checks the final inequality with fractions. The JavaScript program uses only
 the local trace lattice of each forced hole (combined by Bonferroni), a
 separate family brute force, and integer arithmetic scaled by four for every
 \(5\le L\le400\) together with the slope.
+
+## Lean (kernel-checked pieces)
+
+[`FranklLeafWeightedScore.lean`](../../../lean/FranklLeafWeightedScore.lean)
+(log `logs/FranklLeafWeightedScore.log`, clean `-DwarningAsError=true` build,
+audits `propext`, `Classical.choice`, `Quot.sound`) checks:
+
+* the leaf-weighted inequality (★) from the frequency hypotheses;
+* the height-two slice structure \(|G|\le|W|+1\),
+  \(\sum\mu\le|G|(L-|W|)+|W|\);
+* the five closed-form slice maxima;
+* the final inequalities of the twelve- and fourteen-omission notes.
+
+The closure minima, \(E_{\max}\) and the per-trace assembly are still written
+and computed.
