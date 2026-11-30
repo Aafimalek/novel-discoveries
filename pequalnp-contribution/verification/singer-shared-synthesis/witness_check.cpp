@@ -1,4 +1,4 @@
-// Independent threshold check of the witness-aware Singer game (psi1 rules).
+// Independent threshold check of the witness-aware Singer game.
 //
 // Decides valueFree(G) >= K for each orbit (default K = 10) by a direct
 // memoized AND/OR search, without the witness-free bracket used in
@@ -20,6 +20,7 @@ constexpr Mask ALL = (1u << n) - 1, POINTS = (1u << 12) - 1;
 std::array<Mask, n> adj{};
 std::vector<uint8_t> vLo, vHi, fLo, fHi;
 Mask T1w = 0, T2w = 0;
+bool usePathWorth = false;
 
 static Mask closure(Mask start, Mask within) {
   Mask seen = start, frontier = start;
@@ -74,6 +75,38 @@ static bool oneFanout(Mask s) {
   }
   return false;
 }
+
+// The exact orbit-0 path certificate applies to any induced P6 whose two
+// restricted witnesses contain the certified masks, up to swapping the
+// witnesses and reversing the path. Rejection passes to subsets by monotonicity.
+static bool certifiedPath(Mask s) {
+  if (__builtin_popcount(s) != 6) return false;
+  int endpoint = -1;
+  for (Mask todo = s; todo; todo &= todo - 1) {
+    int v = __builtin_ctz(todo);
+    int degree = __builtin_popcount(adj[v] & s);
+    if (degree == 1) endpoint = v;
+    else if (degree != 2) return false;
+  }
+  if (endpoint < 0) return false;
+
+  std::array<Mask, 6> ordered{};
+  Mask left = s, current = 1u << endpoint;
+  for (auto& vertex : ordered) {
+    if (__builtin_popcount(current) != 1) return false;
+    vertex = current;
+    left &= ~current;
+    current = adj[__builtin_ctz(current)] & left;
+  }
+  auto containsMasks = [](Mask common, Mask bigger) {
+    return ((T1w & bigger) == bigger && (T2w & common) == common) ||
+           ((T2w & bigger) == bigger && (T1w & common) == common);
+  };
+  Mask forward = ordered[0] | ordered[2];
+  Mask backward = ordered[5] | ordered[3];
+  return containsMasks(forward, forward | ordered[5]) ||
+         containsMasks(backward, backward | ordered[0]);
+}
 static bool geFree(Mask s, int k);
 // Every forced move must leave a response r with geFree(r, k-1).
 static bool allMovesAnswered(Mask s, int k) {
@@ -105,6 +138,7 @@ static bool ge(Mask s, int k) {
   bool res; int c;
   if (__builtin_popcount(s) < 2 || starCentre(s, c)) res = worth(s) >= k;
   else if (k <= 1) res = true;
+  else if (k <= 3 && usePathWorth && certifiedPath(s)) res = true;
   else if (k == 2 && !oneFanout(s)) res = true;
   else res = allMovesAnswered(s, k);
   if (res) vLo[s] = (uint8_t)k; else vHi[s] = (uint8_t)k;
@@ -127,6 +161,13 @@ static Mask from26(unsigned long w) {
 }
 int main(int argc, char** argv) {
   const int K = argc > 1 ? std::stoi(argv[1]) : 10;
+  if (argc > 2) {
+    if (argc != 3 || std::string(argv[2]) != "path6") {
+      std::cerr << "usage: witness_check [threshold [path6]]\n";
+      return 2;
+    }
+    usePathWorth = true;
+  }
   std::string line; int edges = 0;
   while (edges < 45 && std::getline(std::cin, line)) {
     unsigned long e = std::stoul(line); Mask m = from26(e);
@@ -142,4 +183,5 @@ int main(int argc, char** argv) {
     std::cout << "orbit " << orbit << (ok ? " value>=" : " value<") << K << std::endl;
   }
   std::cout << "threshold " << K << ": " << pass << " orbits reach it, " << fail << " do not\n";
+  return 0;
 }

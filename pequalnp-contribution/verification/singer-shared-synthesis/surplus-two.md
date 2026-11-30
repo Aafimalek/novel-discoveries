@@ -58,3 +58,17 @@ timeout 25 nice -n 10 lrat-check "$SCRATCH/path6.cnf" "$SCRATCH/path6.lrat"
 ```
 
 To regenerate the DRAT, use `timeout 60 nice -n 10 kissat --no-binary "$SCRATCH/path6.cnf" "$SCRATCH/path6-new.drat"`. Kissat returned exit 20. The trace contains RAT steps, so the result is an independent computational check. `surplus-two-replay.log` and `path6-independent.log` record the inputs, hashes, and exact replay results.
+
+## Transfer to the restriction game
+
+`witness_check` can give a six-vertex path state an immediate lower worth of three. The path must contain the two certified witness subsets in path order, allowing a reversal and an exchange of the witness roles. Monotonicity makes rejection pass from each actual witness to its certified subset. This transfer uses the verified six-vertex refutation with the same local assumptions. The five compiled controls check both symmetries, the original ordering, a missing witness vertex, and an extra graph edge.
+
+```sh
+g++ -std=c++20 -O0 -Wall -Wextra -Werror path-worth-control.cpp -o "$SCRATCH/path-worth-control"
+"$SCRATCH/path-worth-control"
+g++ -std=c++20 -O3 -Wall -Wextra -Werror witness_check.cpp -o "$SCRATCH/witness_check"
+python3 -c 'from replay import problem; print(*problem(0)[0], sep="\n"); print(0, *problem(0)[2])' > "$SCRATCH/orbit0.txt"
+timeout 60 nice -n 10 "$SCRATCH/witness_check" 11 path6 < "$SCRATCH/orbit0.txt"
+```
+
+The global threshold command is a search target. `path-worth-control.log` records the passed local controls.
