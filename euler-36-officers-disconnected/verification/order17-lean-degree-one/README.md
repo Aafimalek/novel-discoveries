@@ -50,7 +50,7 @@ CaDiCaL 2.1.3 in 21 s. No case split is needed (`logs/sat/cube-exploration.md`).
 | `DOneLinked.noModel`: 64 geometry bands (every core row proved a row of `degOneCNF []`), `exactRawCore`, 17 kernel LRAT bands + terminal (`Euler.Families.DOne.coreUnsat`) | K (`logs/v2/DOne/`, 99 modules, receipts with source/object SHA-256) |
 | `DegOneMain`: `noModel_root`, `model_of_freq_one`, **`no_freq_one`** | K (`logs/v2/DegOneMain.log`) |
 | `SeventeenAfterDegreeOne`: `Structure17.seventeen_min_two`, **`seventeen_cases_after_degree_one`** (size 17 ⇒ `TwoGroupsCase ∨ SingleOverlapCase ∨ ZeroOverlapCase`), built with `MinTwoAfterQ2` in the shared environment | K (`logs/v2/SeventeenAfterDegreeOne.log`, 1,203 s, peak 4.6 GB, `-M11000`) |
-| `AuditDegreeOne`: both statements restated from scratch | see `logs/v2/AuditDegreeOne.log` |
+| `AuditDegreeOne`: both statements restated from scratch (`audit_no_freq_one`, `audit_seventeen_cases`) | K (`logs/v2/AuditDegreeOne.log`, 1,825 s, peak 4.5 GB) |
 
 The join search path is `logs/v2/join-c17-lean-path.txt` (the c17 composition directories, as used by
 the case-3 join) followed by this build's `lean` and `cases/DOne/build` directories and the pinned
