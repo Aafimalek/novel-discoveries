@@ -158,8 +158,55 @@ end LatinGap.Small.{tag}
 ''' + ("" if cube else f"#print axioms LatinGap.Small.{tag}.no_design\n")
 
 
+def isopin_modules(args, tag, scope, ncore):
+    """Isolated all-frequency-3 case of minimum one (SmallIsoPin): the cube is `isoCube`,
+    the seven pinned unit clauses pass `chkPin`, and the link is `validC_of_isoPin`."""
+    N = args.size
+    assert args.m == 1 and not args.lemma
+    yield f"{tag}CoreOk", f'''import {tag}ProofCore
+import SmallIsoPin
+import SmallCheck
+
+namespace {scope}
+
+/-- The cube of case `{args.name}`: `LatinGap.Small.isoCube`. -/
+def cube : List Sat.Literal := LatinGap.Small.isoCube
+
+/-- The clause checker of case `{args.name}` (base, pinned units, cube units). -/
+def chk (c : List Sat.Literal) : Bool :=
+  (LatinGap.Small.okClauseCT {N} c || LatinGap.Small.chkPin c) || LatinGap.Small.unitOf cube c
+
+-- Every clause of the refuted core passes the checker.
+rup_core_check {scope}.core {ncore} coreOk {scope}.chk
+
+end {scope}
+
+#print axioms {scope}.coreOk
+'''
+    yield f"{tag}Linked", f'''import {tag}KernelTerminal
+import {tag}CoreOk
+
+/-! Case `{args.name}`: size {N}, minimum frequency 1, isolated anchor word, frequencies three. -/
+
+namespace LatinGap.Small.{tag}
+
+open LatinGap LatinGap.Small
+
+/-- The negated cube is valid for every normalized, coordinate-sorted design. -/
+theorem valid : ValidC {N} ({scope}.cube.map Sat.Literal.negate) :=
+  validC_of_isoPin (LatinGap.Small.valid_okClauseCT (N := {N})) _ {scope}.coreUnsat {scope}.coreOk
+
+end LatinGap.Small.{tag}
+
+#print axioms LatinGap.Small.{tag}.valid
+'''
+
+
 def link_modules(args, tag, scope, ncore):
     """The tiled clause check (imports the core definition only) and the geometry link."""
+    if args.isopin:
+        yield from isopin_modules(args, tag, scope, ncore)
+        return
     if args.cube is not None or args.lemma:
         yield from case_modules(args, tag, scope, ncore)
         return
@@ -213,6 +260,8 @@ def main():
     ap.add_argument("--hints", type=int, default=45000)
     ap.add_argument("--cache", type=int, default=1024)
     ap.add_argument("--match", action="store_true", help="minimum one with matching clauses")
+    ap.add_argument("--isopin", action="store_true",
+                    help="isolated all-frequency-3 case of minimum one (SmallIsoPin)")
     ap.add_argument("--mht", action="store_true",
                     help="minimum two, min-highs and all-coordinate thresholds (SmallAllThr)")
     ap.add_argument("--cst", action="store_true",

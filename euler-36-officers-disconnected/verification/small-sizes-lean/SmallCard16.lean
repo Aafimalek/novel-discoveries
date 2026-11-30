@@ -1,5 +1,5 @@
-import S16M1COVERLinked
-import S16M2COVERLinked
+import S16M1TCOVERLinked
+import S16M2TCOVERLinked
 import SmallCard15
 
 /-!
@@ -7,11 +7,13 @@ import SmallCard15
 
 The minimum frequency is one or two (`min_freq_one_or_two`).
 
-* Minimum one: `S16M1COVER.no_design` (coordinate-sorted normalization `SmallCoordSort`,
-  matching and t5 clauses; the cover formula refutes the base formula plus the negated
-  cubes of the cases it imports).
-* Minimum two: `S16M2COVER.no_design` (anchor-symmetry normalization `SmallAnchorSym`;
-  cases are the group-0 frequency profiles).
+* Minimum one: `S16M1TCOVER.no_design` (coordinate-sorted normalization `SmallCoordSort`,
+  matching, t5 and all-coordinate threshold clauses; the isolated all-frequency-3 cube uses
+  the pinned words of `SmallIsoPin`).
+* Minimum two: `S16M2TCOVER.no_design` (anchor symmetry `SmallAnchorSym`, min-highs
+  `SmallMinHighs`, all-coordinate thresholds `SmallAllThr`; cases are group-0 frequency
+  profiles, the profile (1,1,1,1) split by the anchor-neighbour labels).
+Each cover refutes the base formula plus the negated cubes of the cases it imports.
 -/
 
 namespace LatinGap.Small
@@ -20,8 +22,8 @@ theorem card_ne_16 : ∀ D : Design 6, Linear D → Saturated D → D.card ≠ 1
   intro D hL hS hC
   obtain ⟨m, hm, hmin, x, hx⟩ := min_freq_one_or_two hL hS (by omega)
   rcases hm with rfl | rfl
-  · exact S16M1COVER.no_design hL hS hC hmin hx
-  · exact S16M2COVER.no_design hL hS hC hmin hx
+  · exact S16M1TCOVER.no_design hL hS hC hmin hx
+  · exact S16M2TCOVER.no_design hL hS hC hmin hx
 
 /-- With `sixteen_le`: every maximal partial arrangement has at least 17 words. -/
 theorem seventeen_le : ∀ D : Design 6, Linear D → Saturated D → 17 ≤ D.card := by

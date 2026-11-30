@@ -31,6 +31,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--cube", default="")
     ap.add_argument("--lemma", action="append", default=[])
+    ap.add_argument("--pins", default="", help="unit clauses checked by chkPin (SmallIsoPin)")
     args = ap.parse_args(argv)
     g = argparse.ArgumentParser()
     for flag in ("--rect", "--cand", "--match", "--t5", "--coord-sort", "--anchor-sym",
@@ -45,6 +46,9 @@ def main():
         _, c = spec.split(":", 1)
         rows.append([-x for x in ints(c)])
         fams.append("lemma")
+    for x in ints(args.pins):
+        rows.append([x])
+        fams.append("pin")
     for x in ints(args.cube):
         rows.append([x])
         fams.append("cube")
