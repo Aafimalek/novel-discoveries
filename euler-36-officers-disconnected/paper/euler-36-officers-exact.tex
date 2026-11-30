@@ -8,7 +8,7 @@
 \author{Aafi Khan Malek\\
 \small Independent researcher\\
 \small\href{mailto:aafimalek2032@gmail.com}{\texttt{aafimalek2032@gmail.com}}}
-\date{27 November 2026}
+\date{27 November 2026; revised 30 November 2026}
 \begin{document}
 \maketitle
 
@@ -109,7 +109,9 @@ The following cases are exhaustive, in the given order:
 \end{enumerate}
 These cases contribute $29$ refutations. The mathematical
 normalizations, each specified instance, and their exact coverage appear
-in the audit. A larger minimum degree would force at least 18 words
+in the audit. For the nine formulas of case~3 and the formula of case~4,
+the refutations used here are those of the corrected formulas described
+in the correction paragraph below. A larger minimum degree would force at least 18 words
 directly from one group's degree sum.
 
 \section{Independent verification}
@@ -127,11 +129,31 @@ The upper witness was also checked in Lean 4.36.0 in
 certificates and the full encoding have not been checked in Lean.
 This note has not been peer reviewed.
 
+\paragraph{Correction (30 November 2026).}
+The shared encoder adds four degree-order clauses that force the two
+group-1 labels of the two words through the anchor label~$x$ to satisfy
+$\deg(1,0)\le\deg(1,1)$. This is justified only while the two words
+through~$x$ may still be interchanged. In the normalizations of case~4 and
+of all nine formulas of case~3, that interchange is already used to place
+the common neighbor, so these four clauses are not implied by the written
+argument. We rebuilt each of the ten formulas exactly (every archived
+SHA-256 reproduces), removed exactly these four clauses, and solved the
+corrected formulas again with Kissat. All ten are unsatisfiable. Each proof
+was verified by DRAT-trim, and the resulting LRAT was verified
+independently by \texttt{lrat-check}. The size-17 exclusion, and hence the
+theorem, is unchanged. The corrected formulas, their hashes, the proof
+hashes and the replay commands are in the
+\href{https://github.com/Aafimalek/novel-discoveries/tree/research/claude-euler-paper-20261130/euler-36-officers-disconnected/verification/order17-exact/anchor-order-check}{correction audit}.
+The issue surfaced while formally linking these cases to the geometry
+in Lean. That work also checks, in Lean, that the corresponding clauses
+are justified in the zero-overlap and two-neighbors cases.
+
 \paragraph{Contributions and AI disclosure.}
 Aafi Khan Malek selected and directed the research project and requested
 the verification and publication workflow. ChatGPT assisted with this
 extension's case analysis, computational proof, manuscript, and local
-verification. Codex was not used for this extension. The companion
+verification. Codex was not used for this extension. Claude (Anthropic)
+assisted with the 30 November correction and the accompanying Lean work. The companion
 repository retains the attribution of earlier work.
 
 \begin{thebibliography}{9}
