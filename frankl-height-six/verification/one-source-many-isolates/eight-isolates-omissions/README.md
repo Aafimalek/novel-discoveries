@@ -108,3 +108,11 @@ Run `python3 replay.py` to check the finite shadow and score claims. This
 does not check the written reductions or Kruskal–Katona in Lean. The
 next eight-isolate stratum starts at 27; the seven-isolate bound is
 unchanged.
+
+## Current lower bound
+
+The [42-omission exclusion](forty-two-structure.md#budget-42-closed)
+raises the lower bound to 43 omitted source-containing traces of
+rank at least three under the one-source, eight-isolate assumptions.
+It is a written proof supported by exact finite computations.
+Run `python3 -B check-budget42-coverage.py` to replay the closure ledger.

@@ -1,0 +1,19 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+4fb2cee236d43af1a631b3ddb17b8e0d55a76a9466a5a32d2ac2385d04b0a555  project-five-exceptional.cpp
+0176ff320260a159489fb0bdf4c86533a3b293f2958831478503a5345e0f3ebd  refine-forty-one.py
+Running budget 42, group 5,22
+bases=541 viable_visits=60718 star_visits=51456 open_masks=0 projected_rows=0
+elapsed_s=3.91 peak_rss_kib=15216 exit=0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/stream-42-5-22.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/stream-refined-42-5-22.json
+Running budget 42, group 5,21
+bases=257 viable_visits=3191902 star_visits=3147204 open_masks=0 projected_rows=0
+elapsed_s=2.34 peak_rss_kib=9008 exit=0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/stream-42-5-21.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/stream-refined-42-5-21.json

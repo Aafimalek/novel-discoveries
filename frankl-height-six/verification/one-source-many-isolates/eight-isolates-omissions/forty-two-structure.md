@@ -11,8 +11,7 @@ ranks 3–6 and \(d+a+b+c\le42\), then
 3. Some four extending each pair is present.
 
 These are written reductions with an exact finite arithmetic check.
-The general 42-omission budget remains unresolved. The reductions
-are the prerequisites for extending the [41-budget projection](forty-one-omissions.md).
+They are the prerequisites for extending the [41-budget projection](forty-one-omissions.md).
 
 Use \(S=\sum_T(b_T-\mathbf 1_{T\notin P})(2|T|-8)\le0\), where
 \(b_T\) is the exact avoiding slice size at \(T\).
@@ -192,7 +191,7 @@ recover the same chain caps and score assumptions as at 41:
 nonexceptional triples, and the same repeat graph rule.
 A projection with budget 42 is therefore a valid next
 computation. The old residual counts and exclusion do not
-carry over. The full budget-42 enumeration has not run.
+carry over. The completed group ledger is below.
 
 ## Checked focus at three exceptional triples and sixteen fours
 
@@ -204,7 +203,7 @@ three exceptional triples missing. The [earlier capacity proof](forty-one-omissi
 uses present ranks four and above only, so it applies to \(d=18\)
 as well. It bounds \(|B|\) by 53 for \(L=4\) and 68 for \(L=5\).
 Both contradict \(|B|\ge|P|\ge219-42=177\). Thus the full focus
-group is excluded. The other groups remain untested at 42.
+group is excluded. The remaining groups are addressed below.
 
 From this directory, using Node.js and CPython:
 
@@ -246,32 +245,32 @@ For every row of `(3,17)`, the three exceptional triples are missing,
 with seven missing fives and one missing six. The score calculation
 from the three-triple case at budget 41 depends on these numbers and
 the nonnegativity of the other low-rank contributions. In particular,
-with total exceptional-slice mass (M), it still gives
-(Sge8L-4-2M). The 17 missing fours determine which upper chains are
+with total exceptional-slice mass \(M\), it still gives
+\(S\ge8L-4-2M\). The 17 missing fours determine which upper chains are
 available but do not change this score inequality.
 
-If (Sle0), then (Mge4L-2). Each slice has size at most (L+1),
-so (Lle5) and all three slices repeat. The remaining positive charge
-from ranks five and higher is at most (10-2L). As in the
+If \(S\le0\), then \(M\ge4L-2\). Each slice has size at most \(L+1\),
+so \(L\le5\) and all three slices repeat. The remaining positive charge
+from ranks five and higher is at most \(10-2L\). As in the
 [three-triple argument](forty-one-omissions.md#six-masks-with-three-repeated-triples),
-the full slice has (L+1) members, ranks six and seven are empty, and
-at most (lfloor(10-2L)/2floor) members have rank five. For each
+the full slice has \(L+1\) members, ranks six and seven are empty, and
+at most \(\lfloor(10-2L)/2\rfloor\) members have rank five. For each
 four-hole mask the replay checks all the required joins and bounds
 the remaining rank-at-most-four slices. All 90 masks give
-(|B|le53) at (L=4) and (|B|le68) at (L=5).
+\(|B|\le53\) at \(L=4\) and \(|B|\le68\) at \(L=5\).
 
 The two rows of `(4,17)` have the exact four-hole mask, exceptional
 triples, missing fives and present sixes of the
 [co-leaf core at budget 41](forty-one-omissions.md#the-remaining-four-triple-core).
 The equality argument therefore gives the same leaf-frequency bound.
-Only the total source count changes, to (|mathcal P|ge177). Its
-score for the selected leaf is at least (177-11=166>0).
+Only the total source count changes, to \(|\mathcal P|\ge177\). Its
+score for the selected leaf is at least \(177-11=166>0\).
 
 This excludes both groups under the same weak ground-minimal,
 one-source, eight-isolate and height-at-most-six assumptions. The
 written deductions use the independently replayed longest upper
-chains and rank capacities in `budget42-batch-exclusions.log).
-An unrestricted budget-42 exclusion still requires the unfinished
+chains and rank capacities in `budget42-batch-exclusions.log`.
+At this checkpoint the exclusion still required the unfinished
 groups.
 
 ```sh
@@ -290,12 +289,12 @@ remaining by enumeration were `(1,14)`, `(1,15)`, `(5,21)`, and `(5,22)`.
 All 36 residuals in `(4,18)` have four missing exceptional triples,
 four missing fives, and no missing six. The same score calculation
 forces equality and fills the four exceptional slices. The replay
-checks that all triple-pair unions equal a single four-set (U), that
+checks that all triple-pair unions equal a single four-set \(U\), that
 the four missing fives are its five-extensions, and that the same
 outside join obstruction holds for every rank-at-most-four trace.
 The co-leaf argument therefore applies even with an extra missing
 four. In every row it forces a leaf-frequency score of at least
-(177-11=166>0).
+\(177-11=166>0\).
 
 The exact data and checks are in `budget42-projection-groups.json`,
 `budget42-tail-summary.jsonl`, `refined-42-4-18.json`, and the two
@@ -356,3 +355,60 @@ The method, exact input and executable hashes are in the earlier
 batch receipts. The retry group receipts are
 `budget42-retry-summary.jsonl`, `budget42-retry-5-22.log`, and
 `budget42-retry-5-21.log`.
+
+## Budget 42 closed
+
+In a weak ground-minimal height-at-most-six Frankl counterexample
+with one forcing source and exactly eight isolates, at least **43**
+source-containing isolate traces of size at least three are absent.
+This is a written proof with exact finite replays. The argument uses
+the prior one-source reduction to at least four leaves and to the
+presence of every trace of ranks seven and eight.
+
+The final group `(5,21)` covers at least five exceptional triples
+and exactly 21 missing fours. The C++ replay designates five such
+triples and brings one to the labels {0,1,2}. It reduces the union of
+their shadows under permutations stabilizing those three labels,
+then adds every completion of the four-hole mask. At a partial mask,
+adding each further four raises the sum of the largest allowed
+triple degrees by at most four. If the resulting bound is below the
+required three incidences per missing four, the entire completion
+branch is impossible. The remaining masks are streamed directly
+through the pair-star and score checks.
+
+For each mask the least feasible triple count follows by greedily
+summing degrees in decreasing order. Using that count can only
+relax the remaining budget. The repeat upper bound is the maximum
+clique in the graph of pairs that could repeat together. A pair whose
+union is a four is disallowed when some present five must extend the
+union. This is guaranteed if there are fewer than four five holes or
+fewer than four eligible five holes over the union. All scenarios
+with a nonpositive lower bound or a repeat upper bound above four
+would be emitted. The C++ program emitted zero. The original Node
+enumerator independently emitted the same empty projection, after
+moving its existing pair-star filter before allocation so the
+discarded masks no longer fill the heap. The control group `(5,22)`
+also matched the original output exactly.
+
+The group ledger independently regenerates all 45 necessary
+`(t,a)` groups, checks input hashes, and replays the 146 retained
+cases through their written deductions. It also checks the two
+one-exceptional-triple exclusions above. Every group is excluded,
+contradicting the assumption of at most 42 omissions.
+
+From this directory on Linux, with the pinned Node.js and a fresh
+scratch directory `WORK`:
+
+```sh
+g++ -std=c++20 -O3 -Wall -Wextra -Werror project-five-exceptional.cpp -o "$WORK/project-five-exceptional"
+(ulimit -v 2500000; timeout 55 nice -n 10 "$WORK/project-five-exceptional" 42 21) > "$WORK/final-cpp.json"
+python3 -B replay-budget42-star-filter.py "$WORK/early-star.cjs"
+(ulimit -v 2500000; timeout 55 nice -n 10 "$NODE" --max-old-space-size=256 "$WORK/early-star.cjs" 42 5,21) > "$WORK/final-node.json"
+cmp "$WORK/final-cpp.json" "$WORK/final-node.json"
+python3 -B refine-forty-one.py "$WORK/final-cpp.json" "$WORK/final-refined.json" --budget 42
+python3 -B check-budget42-coverage.py
+```
+
+The command and hash receipts are `budget42-final-stream.log`,
+`budget42-final-independent.log`, and `budget42-coverage.log`.
+The first unresolved eight-isolate omission count is 43.

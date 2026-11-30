@@ -1,0 +1,10 @@
+v26.13.1
+d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9  /var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node
+2aee50313bd0a19a3955561e901b263f1e6889d7dba25b5b926d4d21c51b7280  replay-budget42-star-filter.py
+b562e015a997c613e72e2eff6082ce5ae54bbfd8eb864f26f7cfc8a74630ae76  enumerate-forty.cjs (LF)
+596afea1be54941850dbaf6d06bb43647f9286a31af8f09476601943d46c709d  early-star.cjs
+{"phase":"begin","t":5,"a":21,"d":21}
+{"phase":"end","t":5,"a":21,"d":21,"found":44674,"stars":0,"exactTs":0,"scored":0,"surviving":44674}
+{"budget":42,"groups":1,"checked":50794,"unresolved":0}
+elapsed_s=13.60 peak_rss_kib=93644 exit=0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/early-star-42-5-21.json
