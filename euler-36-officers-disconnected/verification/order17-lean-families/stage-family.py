@@ -328,6 +328,7 @@ set_option maxHeartbeats 0
         weight = sum(len(p[0]) + (len(p[4]) if p[0] != p[4] else 0) for p in plan[lo:hi])
         if hi - lo <= a.max_rows and (a.max_weight is None or weight <= a.max_weight or hi - lo == 1):
             n = len(members); mod = f"{tag}GeometryBand{n:02d}"; members.append(mod)
+            ranges.append((lo, hi))
             src = (f"import FamilyTransport\nimport FamilySupportFast\nimport {cfg['module']}\n\n{pre}"
                    f"def band{n:02d} : Sat.Fmla :=\n  {balanced(lo, hi, leaf_f, jf)}\n\n"
                    f"theorem satBand{n:02d} {common} :\n    (dimacsSatValuation v).satisfies_fmla band{n:02d} :=\n"
@@ -338,8 +339,45 @@ set_option maxHeartbeats 0
         l, lp = part(lo, mid); r, rp = part(mid, hi)
         return jf(l, r), jp(lp, rp)
 
+    ranges = []
     formula, proof = part(0, len(plan))
     imports = "".join(f"import {m}\n" for m in members)
+
+    # Exact identification with the kernel replay's core formula.  `rup_core`
+    # (FastRupDriver) defines one constant `core.formula.lo.hi` for every midpoint
+    # range; one `rfl` per band and `congrArg₂ Sat.Fmla.and` along the same
+    # midpoint tree, with every intermediate type spelled out, keeps each kernel
+    # check local.  (A single `rfl` on the whole formula exhausts -M2450.)
+    root = f"Euler.Families.{tag}.core"
+    band_of = {r: i for i, r in enumerate(ranges)}
+
+    def match(lo, hi):
+        if (lo, hi) in band_of:
+            n = band_of[(lo, hi)]
+            return f"band{n:02d}", f"band{n:02d}_eq"
+        mid = (lo + hi) // 2
+        lf, lpf = match(lo, mid); rf, rpf = match(mid, hi)
+        geo = f"Sat.Fmla.and ({lf}) ({rf})"
+        return geo, f"(congrArg₂ Sat.Fmla.and ({lpf}) ({rpf}) : {geo} = coreNode% {lo} {hi})"
+
+    top, top_proof = match(0, len(plan))
+    assert top == formula
+    eqs = "".join(f"theorem band{i:02d}_eq : band{i:02d} = coreNode% {lo} {hi} := by\n  rfl\n\n"
+                  for i, (lo, hi) in enumerate(ranges))
+    (out / f"{tag}CoreMatch.lean").write_text(f"""import {tag}GeometryCore
+import {tag}ProofCore
+
+open Lean Elab Term in
+/-- The constant `{root}.formula.lo.hi` defined by `rup_core` (numeric name components). -/
+elab "coreNode% " lo:num hi:num : term =>
+  return mkConst (Name.num (Name.num (`{root} ++ `formula) lo.getNat) hi.getNat)
+
+{pre}{eqs}theorem exactRawCore : coreFormula = {root}.cnf :=
+  {top_proof}
+
+#print axioms exactRawCore
+end {ns}
+""", encoding="utf-8", newline="\n")
     (out / f"{tag}GeometryCore.lean").write_text(f"""{imports}
 {pre}def coreFormula : Sat.Fmla :=
   {formula}

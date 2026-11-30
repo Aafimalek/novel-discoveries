@@ -1,4 +1,4 @@
-import Q2GeometryCore
+import Q2CoreMatch
 import Q2KernelTerminal
 
 /-!
@@ -12,9 +12,8 @@ leaf by leaf, each leaf justified by membership in `q2CNF`.
 
 namespace LatinGap.PairEncoding.Families.Q2Linked
 open LatinGap LatinGap.PairEncoding LatinGap.PairEncoding.Families
-
-theorem exactRawCore : coreFormula = Euler.Families.Q2.core.cnf := by
-  rfl
+set_option maxRecDepth 18000
+set_option maxHeartbeats 0
 
 theorem noNumberedModel : ¬ ∃ v : Nat → Bool, ∀ c ∈ q2CNF, NumberedHolds v c := by
   apply noModel_of_core
@@ -31,7 +30,6 @@ theorem no_design_two_neighbors_one_group {D : Design 6} (lin : Linear D) (sat :
       UnusedLow D p ∧ a ≠ b ∧ Overlap D p k a ∧ Overlap D p k b) : False :=
   noNumberedModel (q2_geometry_model lin sat size min hq2)
 
-#print axioms exactRawCore
 #print axioms noNumberedModel
 #print axioms no_design_two_neighbors_one_group
 
