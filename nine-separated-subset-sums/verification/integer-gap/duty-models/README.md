@@ -110,7 +110,7 @@ Controls:
 | Duty | Word | Status | Leaves | Max depth | Certificate SHA-256 |
 | --- | --- | --- | ---: | ---: | --- |
 | C003 | `-----++++` | **closed, checked** ([log](logs/coverage-C003.log)) | 1,771 | 66 | `f89ee2943baa56c152eac03249998915c1b1cf6f40b3fe07b1685bd7a8adf458` |
-| 14 additional close | | **closed, checked in the handoff** ([replay log](logs/verify-all.log)) | | | |
+| 14 additional close | | **closed, independently replayed** ([replay log](logs/replay-all-15.log)) | | | |
 | other 34 close | | open | | | |
 | 122 `low45`, 122 `high6` | | open | | | |
 | W000-high6 ∩ `e ∈ [9,10]` | `------+++` | closed earlier by [anchor-separation](../anchor-separation/README.md) | 68,176 | 24 | `a357b14c…c30b` |
@@ -158,6 +158,26 @@ The controls cover exact shared endpoints and genuine integer and
 half-integer gaps. They also check one-node certificates outside the
 model's gap domain without granting any model coverage. An insufficient
 Farkas bound and invalid slice headers are rejected. [Control log](logs/coverage-controls.log)
+
+### Full archived close-duty replay
+
+One serial CPython 3.14.4 run independently verified all 15 archived
+close-duty certificates, with 338,359 Farkas leaves and maximum depth
+110. Every certificate completed within its 60-second wall limit.
+The ledger closes 15 branch models and 15 original duties. The other
+34 close duties and both wide branches of each orientation remain
+open, with all 122 orientations still unresolved.
+
+```sh
+timeout 930s python3 -I coverage_ledger.py WORK/duty-models.json WORK/ledger-all-15.json --manifest certs/SHA256SUMS --limit 15 --timeout 60 --checkpoint
+```
+
+The [final log](logs/replay-all-15.log) contains all 15 receipts. The
+compressed ledger `ledger-all-15.json.gz` has SHA-256
+`9c9f7c87ae1e5abb8205ea244d353157e451ecebc46f3e85ff8ffb6b69d88caf`.
+Its decompressed SHA-256 is
+`2fed20a771882d970642e162e49319ad9ab236c21b25893af4c68ac1258a9d1d`.
+The ledger records the checked model and checker digests.
 
 ### Two bounded searches
 
