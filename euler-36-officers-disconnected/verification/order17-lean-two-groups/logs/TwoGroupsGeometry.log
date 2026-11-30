@@ -1,0 +1,7 @@
+'LatinGap.PairEncoding.Families.noThreeLow_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.noFourHigh_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.two_shape_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.two_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.low_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.high_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.twoGroups_geometry_model' depends on axioms: [propext, Classical.choice, Quot.sound]
