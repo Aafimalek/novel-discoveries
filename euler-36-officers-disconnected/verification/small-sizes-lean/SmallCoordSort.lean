@@ -1,4 +1,5 @@
 import SmallCases
+import SmallT5
 
 /-!
 # Minimum frequency one: sorting coordinates 1, 2, 3 by the frequency of label 0
@@ -110,16 +111,17 @@ theorem chkCoordSort_valid {N : ℕ} (c : List Sat.Literal) (h : chkCoordSort c 
     · exact lit_neg (i := t) (by simp) hT
   · simp at h
 
-/-- The checker of the coordinate-sorted minimum-one formulas (with matching clauses). -/
+/-- The checker of the coordinate-sorted minimum-one formulas (with matching and t5 clauses). -/
 def okClauseC (N : ℕ) (c : List Sat.Literal) : Bool :=
-  okClauseM N c || chkCoordSort c
+  okClauseM N c || chkCoordSort c || chkT5 N c
 
 theorem valid_okClauseC {N : ℕ} (c : List Sat.Literal) (h : okClauseC N c = true) :
     ValidC N c := by
   simp only [okClauseC, Bool.or_eq_true] at h
-  rcases h with h | h
+  rcases h with (h | h) | h
   · exact validC_of_valid (valid_okClauseM c h)
   · exact chkCoordSort_valid c h
+  · exact validC_of_valid (fun _ H => chkT5_sound H h)
 
 theorem validC_of_cube {N : ℕ} {ok : List Sat.Literal → Bool}
     (hok : ∀ c, ok c = true → ValidC N c) (cube : List Sat.Literal) (f : Sat.Fmla)

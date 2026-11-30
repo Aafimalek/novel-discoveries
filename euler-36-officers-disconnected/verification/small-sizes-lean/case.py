@@ -33,11 +33,12 @@ def main():
     ap.add_argument("--lemma", action="append", default=[])
     args = ap.parse_args(argv)
     g = argparse.ArgumentParser()
-    for flag in ("--rect", "--cand", "--match", "--t5", "--no-sort", "--no-anchor-sort"):
+    for flag in ("--rect", "--cand", "--match", "--t5", "--coord-sort", "--no-sort",
+                 "--no-anchor-sort"):
         g.add_argument(flag, action="store_true")
     o = g.parse_args(extra)
     nv, rows, fams = gen.build(args.size, args.m, not o.no_sort, o.rect, not o.no_anchor_sort,
-                               o.cand, match=o.match, t5=o.t5)
+                               o.cand, match=o.match, t5=o.t5, coord_sort=o.coord_sort)
     for spec in args.lemma:
         _, c = spec.split(":", 1)
         rows.append([-x for x in ints(c)])

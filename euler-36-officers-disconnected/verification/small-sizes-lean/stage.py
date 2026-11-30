@@ -50,7 +50,16 @@ def case_modules(args, tag, scope, ncore):
     another case, proved valid there) or are units of this case's cube.  The link proves
     `Valid N m (cube.map negate)`; with an empty cube also `no_design`."""
     N, m = args.size, args.m
-    if args.match:
+    # names of the validity predicate and its theorems; --csort: coordinate-sorted (m = 1)
+    V, Vargs, sem = "Valid", f"{N} {m}", "SmallCases"
+    nm = {k: k for k in ("valid_of_cube", "valid_of_lemmas", "AllValid", "no_design_of_valid")}
+    if args.csort:
+        assert m == 1
+        base, hok = f"LatinGap.Small.okClauseC {N}", f"(LatinGap.Small.valid_okClauseC (N := {N}))"
+        V, Vargs, sem = "ValidC", f"{N}", "SmallCoordSort"
+        nm = {"valid_of_cube": "validC_of_cube", "valid_of_lemmas": "validC_of_lemmas",
+              "AllValid": "AllValidC", "no_design_of_valid": "no_design_of_validC"}
+    elif args.match:
         assert m == 1
         base, hok = f"LatinGap.Small.okClauseM {N}", f"(LatinGap.Small.valid_okClauseM (N := {N}))"
     else:
@@ -65,7 +74,7 @@ def case_modules(args, tag, scope, ncore):
         all_valid = f"And.intro LatinGap.Small.{t.upper()}.valid ({all_valid})"
     imports = "".join(f"import {t.upper()}Linked\n" for t, _ in lemmas)
     yield f"{tag}CoreOk", f'''import {tag}ProofCore
-import SmallCases
+import {sem}
 import SmallCheck
 
 namespace {scope}
@@ -92,7 +101,7 @@ end {scope}
 /-- No linear saturated order-6 design of size {N} has minimum frequency {m}. -/
 theorem no_design {{D : Design 6}} (hL : Linear D) (hS : Saturated D) (hC : D.card = {N})
     (hmin : ∀ x, {m} ≤ freq D x) {{x : Label 6}} (hx : freq D x = {m}) : False :=
-  no_design_of_valid valid hL hS hC hmin hx
+  {nm["no_design_of_valid"]} valid hL hS hC hmin hx
 '''
     yield f"{tag}Linked", f'''import {tag}KernelTerminal
 import {tag}CoreOk
@@ -103,12 +112,12 @@ namespace LatinGap.Small.{tag}
 
 open LatinGap LatinGap.Small
 
-theorem lemmasValid : AllValid {N} {m} {scope}.lemmas :=
+theorem lemmasValid : {nm["AllValid"]} {Vargs} {scope}.lemmas :=
   {all_valid}
 
 /-- The negated cube is valid for every normalized design. -/
-theorem valid : Valid {N} {m} ({scope}.cube.map Sat.Literal.negate) :=
-  valid_of_cube (valid_of_lemmas {hok} {scope}.lemmas lemmasValid.mem) {scope}.cube _
+theorem valid : {V} {Vargs} ({scope}.cube.map Sat.Literal.negate) :=
+  {nm["valid_of_cube"]} ({nm["valid_of_lemmas"]} {hok} {scope}.lemmas lemmasValid.mem) {scope}.cube _
     {scope}.coreUnsat {scope}.coreOk
 {final}
 end LatinGap.Small.{tag}
@@ -172,6 +181,8 @@ def main():
     ap.add_argument("--hints", type=int, default=45000)
     ap.add_argument("--cache", type=int, default=1024)
     ap.add_argument("--match", action="store_true", help="minimum one with matching clauses")
+    ap.add_argument("--csort", action="store_true",
+                    help="minimum one, matching and coordinate-sorting clauses (SmallCoordSort)")
     ap.add_argument("--cube", default=None,
                     help="DIMACS literals of the case cube (comma separated; '' for none)")
     ap.add_argument("--lemma", action="append", default=[],
