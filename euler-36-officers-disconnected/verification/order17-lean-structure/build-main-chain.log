@@ -1,0 +1,100 @@
+# date 2026-11-30T07:05:46Z
+# command: bash build.sh C:/Users/aafim/AppData/Local/Temp/claude/6da7da749bdb290d/cc602398-dd2a-4014-a8da-de03e53a5262/scratchpad/build17-1796022346
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+LEAN_PATH=C:/Users/aafim/AppData/Local/Temp/claude/6da7da749bdb290d/cc602398-dd2a-4014-a8da-de03e53a5262/scratchpad/build17-1796022346;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/mathlib/.lake/build/lib/lean;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/batteries/.lake/build/lib/lean;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/aesop/.lake/build/lib/lean;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/Qq/.lake/build/lib/lean;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/proofwidgets/.lake/build/lib/lean;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/importGraph/.lake/build/lib/lean;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/plausible/.lake/build/lib/lean;C:/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean/.lake/packages/Cli/.lake/build/lib/lean
+free-memory-kb 1038916 < 2500000; waiting 60 s
+free-memory-kb 1857468 < 2500000; waiting 60 s
+free-memory-kb 979432 < 2500000; waiting 60 s
+free-memory-kb 879052 < 2500000; waiting 60 s
+free-memory-kb 930632 < 2500000; waiting 60 s
+free-memory-kb 1080456 < 2500000; waiting 60 s
+free-memory-kb 901004 < 2500000; waiting 60 s
+free-memory-kb 1841772 < 2500000; waiting 60 s
+free-memory-kb 2737264
+== LatinGap  4401159e5e9d256baf40c0d375c40fdcecd24a7681e8725a0380159624076b5a  orthogonal-latin-square-gap/lean/LatinGap.lean
+'LatinGap.no_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.plus_two_minimum_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.six_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.classify_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.plus_two_of_full_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+== LatinGap ok (327 s)
+free-memory-kb 1832424 < 2500000; waiting 60 s
+free-memory-kb 1667452 < 2500000; waiting 60 s
+free-memory-kb 672472 < 2500000; waiting 60 s
+free-memory-kb 1992828 < 2500000; waiting 60 s
+free-memory-kb 1581700 < 2500000; waiting 60 s
+free-memory-kb 2325296 < 2500000; waiting 60 s
+free-memory-kb 2290060 < 2500000; waiting 60 s
+free-memory-kb 2074084 < 2500000; waiting 60 s
+free-memory-kb 2000280 < 2500000; waiting 60 s
+free-memory-kb 2247820 < 2500000; waiting 60 s
+free-memory-kb 2220624 < 2500000; waiting 60 s
+free-memory-kb 2161468 < 2500000; waiting 60 s
+free-memory-kb 2099380 < 2500000; waiting 60 s
+free-memory-kb 2043848 < 2500000; waiting 60 s
+free-memory-kb 1743048 < 2500000; waiting 60 s
+free-memory-kb 1146292 < 2500000; waiting 60 s
+free-memory-kb 1083256 < 2500000; waiting 60 s
+free-memory-kb 1050760 < 2500000; waiting 60 s
+free-memory-kb 318364 < 2500000; waiting 60 s
+free-memory-kb 773808 < 2500000; waiting 60 s
+free-memory-kb 814740 < 2500000; waiting 60 s
+free-memory-kb 1367452 < 2500000; waiting 60 s
+free-memory-kb 1390328 < 2500000; waiting 60 s
+free-memory-kb 1372812 < 2500000; waiting 60 s
+free-memory-kb 1464424 < 2500000; waiting 60 s
+free-memory-kb 1168508 < 2500000; waiting 60 s
+free-memory-kb 1156760 < 2500000; waiting 60 s
+free-memory-kb 743704 < 2500000; waiting 60 s
+free-memory-kb 2699876
+== EulerAllUsed  d6bd726d7df3b3626355a514c07b64862282459d87d2149a68516521546ada39  euler-36-officers-disconnected/verification/order17-lean-all-used/EulerAllUsed.lean
+'LatinGap.four_pairs_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.all_used_low_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EulerAllUsed ok (178 s)
+free-memory-kb 2176076 < 2500000; waiting 60 s
+free-memory-kb 2977488
+== EulerAllUsedProfile  daf8f065bd2c78a618c93bd6bf18a0ab9aaeaa3c04d7d114ff298110286ee1de  euler-36-officers-disconnected/verification/order17-lean-all-used/EulerAllUsedProfile.lean
+'LatinGap.minimum_two_has_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.all_used_unique_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EulerAllUsedProfile ok (33 s)
+free-memory-kb 1994216 < 2500000; waiting 60 s
+free-memory-kb 1757172 < 2500000; waiting 60 s
+free-memory-kb 3167156
+== EulerAllUsedFrequencies  2bf0f84140400170de5dbdf21c189637e4c83ffa86cb215b8121ac2ff95614b9  euler-36-officers-disconnected/verification/order17-lean-all-used/EulerAllUsedFrequencies.lean
+'LatinGap.all_used_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.all_used_four_outer_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EulerAllUsedFrequencies ok (32 s)
+free-memory-kb 1846760 < 2500000; waiting 60 s
+free-memory-kb 1888100 < 2500000; waiting 60 s
+free-memory-kb 1344060 < 2500000; waiting 60 s
+free-memory-kb 2110272 < 2500000; waiting 60 s
+free-memory-kb 1638800 < 2500000; waiting 60 s
+free-memory-kb 1669392 < 2500000; waiting 60 s
+free-memory-kb 2448192 < 2500000; waiting 60 s
+free-memory-kb 2397888 < 2500000; waiting 60 s
+free-memory-kb 2520776
+== EulerDegreeZeroCauchy  75f1b60b6345210e5c5f4b7d8eeacd83f693f107d36d2f1f27cc95203386e8ed  euler-36-officers-disconnected/verification/order17-lean-structure/EulerDegreeZeroCauchy.lean
+== EulerDegreeZeroCauchy ok (51 s)
+free-memory-kb 3486124
+== EulerSeventeenDegrees  c37591d4e92ae5d646f79748c506d3f741fbd05e692a4b341c855c05bcf01bb5  euler-36-officers-disconnected/verification/order17-lean-structure/EulerSeventeenDegrees.lean
+== EulerSeventeenDegrees ok (30 s)
+free-memory-kb 3440520
+== EulerMinTwoCaseSplit  2e3d5c0ee4926f3bdbff288c386cc8db35a5f80d8a21d5e59d1ad07bfb0a4025  euler-36-officers-disconnected/verification/order17-lean-structure/EulerMinTwoCaseSplit.lean
+== EulerMinTwoCaseSplit ok (32 s)
+free-memory-kb 3564196
+== EulerSeventeenStructure  3245c0f45adc09728387b9ae3056b1678a572a531ae85f52b852fad9ceb5c09f  euler-36-officers-disconnected/verification/order17-lean-structure/EulerSeventeenStructure.lean
+'LatinGap.Structure17.sq_le_two_card_of_freq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.seventeen_no_freq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.seventeen_not_min_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.seventeen_degree_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.seventeen_leaves_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.seventeen_leaves_same_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.seventeen_leaf_unique_in_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.mintwo_group_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.two_neighbors_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.allUsed_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.minTwo_case_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.seventeen_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EulerSeventeenStructure ok (29 s)
+free-memory-kb 2699084
+== EulerPairEncoding  227852d73744354ccbde46cbb9ac2803d1ea8ac2741717cf9d6524d68ba09929  orthogonal-latin-square-gap/lean/EulerPairEncoding.lean
