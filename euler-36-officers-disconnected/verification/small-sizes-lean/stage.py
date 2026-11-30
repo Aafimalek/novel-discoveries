@@ -30,8 +30,98 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def lean_lit(i):
+    """A DIMACS literal as a Lean `Sat.Literal` (Lean index = DIMACS index - 1)."""
+    return f"Sat.Literal.pos {i - 1}" if i > 0 else f"Sat.Literal.neg {-i - 1}"
+
+
+def lean_list(ints):
+    return "[" + ", ".join(lean_lit(i) for i in ints) + "]"
+
+
+def parse_ints(text):
+    return [int(x) for x in text.replace(",", " ").split()] if text else []
+
+
+def case_modules(args, tag, scope, ncore):
+    """Clause check and link for a case of a split (`SmallCases`).
+
+    The core clauses pass the base checker, equal a lemma clause (the negated cube of
+    another case, proved valid there) or are units of this case's cube.  The link proves
+    `Valid N m (cube.map negate)`; with an empty cube also `no_design`."""
+    N, m = args.size, args.m
+    if args.match:
+        assert m == 1
+        base, hok = f"LatinGap.Small.okClauseM {N}", f"(LatinGap.Small.valid_okClauseM (N := {N}))"
+    else:
+        base, hok = (f"LatinGap.Small.okClause {N} {m}",
+                     f"(LatinGap.Small.valid_okClause (N := {N}) (m := {m}))")
+    cube = parse_ints(args.cube)
+    lemmas = [(t, parse_ints(c)) for t, c in (x.split(":", 1) for x in args.lemma)]
+    lemma_list = "[" + ",\n    ".join(f"({lean_list(c)}.map Sat.Literal.negate)"
+                                      for _, c in lemmas) + "]"
+    all_valid = "trivial"
+    for t, _ in reversed(lemmas):
+        all_valid = f"And.intro LatinGap.Small.{t.upper()}.valid ({all_valid})"
+    imports = "".join(f"import {t.upper()}Linked\n" for t, _ in lemmas)
+    yield f"{tag}CoreOk", f'''import {tag}ProofCore
+import SmallCases
+import SmallCheck
+
+namespace {scope}
+
+/-- The cube of case `{args.name}` (its units are assumptions of the case formula). -/
+def cube : List Sat.Literal := {lean_list(cube)}
+
+/-- Valid lemma clauses: negated cubes of the cases imported by `{tag}Linked`. -/
+def lemmas : List (List Sat.Literal) :=
+  {lemma_list}
+
+/-- The clause checker of case `{args.name}`. -/
+def chk (c : List Sat.Literal) : Bool :=
+  ({base} c || lemmas.any (LatinGap.Small.clEqb c)) || LatinGap.Small.unitOf cube c
+
+-- Every clause of the refuted core passes the checker.
+rup_core_check {scope}.core {ncore} coreOk {scope}.chk
+
+end {scope}
+
+#print axioms {scope}.coreOk
+'''
+    final = "" if cube else f'''
+/-- No linear saturated order-6 design of size {N} has minimum frequency {m}. -/
+theorem no_design {{D : Design 6}} (hL : Linear D) (hS : Saturated D) (hC : D.card = {N})
+    (hmin : ∀ x, {m} ≤ freq D x) {{x : Label 6}} (hx : freq D x = {m}) : False :=
+  no_design_of_valid valid hL hS hC hmin hx
+'''
+    yield f"{tag}Linked", f'''import {tag}KernelTerminal
+import {tag}CoreOk
+{imports}
+/-! Case `{args.name}`: size {N}, minimum frequency {m}, cube `{args.cube or ""}`. -/
+
+namespace LatinGap.Small.{tag}
+
+open LatinGap LatinGap.Small
+
+theorem lemmasValid : AllValid {N} {m} {scope}.lemmas :=
+  {all_valid}
+
+/-- The negated cube is valid for every normalized design. -/
+theorem valid : Valid {N} {m} ({scope}.cube.map Sat.Literal.negate) :=
+  valid_of_cube (valid_of_lemmas {hok} {scope}.lemmas lemmasValid.mem) {scope}.cube _
+    {scope}.coreUnsat {scope}.coreOk
+{final}
+end LatinGap.Small.{tag}
+
+#print axioms LatinGap.Small.{tag}.valid
+''' + ("" if cube else f"#print axioms LatinGap.Small.{tag}.no_design\n")
+
+
 def link_modules(args, tag, scope, ncore):
     """The tiled clause check (imports the core definition only) and the geometry link."""
+    if args.cube is not None or args.lemma:
+        yield from case_modules(args, tag, scope, ncore)
+        return
     if args.match:
         assert args.m == 1
         checker, link_thm, sem = f"LatinGap.Small.okClauseM {args.size}", "no_design_of_refutation_match", "SmallMatchLink"
@@ -82,6 +172,10 @@ def main():
     ap.add_argument("--hints", type=int, default=45000)
     ap.add_argument("--cache", type=int, default=1024)
     ap.add_argument("--match", action="store_true", help="minimum one with matching clauses")
+    ap.add_argument("--cube", default=None,
+                    help="DIMACS literals of the case cube (comma separated; '' for none)")
+    ap.add_argument("--lemma", action="append", default=[],
+                    help="NAME:CUBE  the negated cube of case NAME is a lemma clause")
     ap.add_argument("--link-only", action="store_true",
                     help="(re)write only the CoreOk and Linked modules of an existing stage")
     args = ap.parse_args()
