@@ -52,6 +52,9 @@ private theorem viaRect {c : List ℤ} (h : c ∈ rectRows) : c ∈ degOneCNF pi
 private theorem viaLex {c : List ℤ} (h : c ∈ lexRows) : c ∈ degOneCNF pins := by
   simp only [degOneCNF, List.mem_append, h, true_or, or_true]
 
+private theorem viaExtra {c : List ℤ} (h : c ∈ extraDegreeRows) : c ∈ degOneCNF pins := by
+  simp only [degOneCNF, List.mem_append, h, true_or, or_true]
+
 private theorem viaPins {c : List ℤ} (h : c ∈ pins) : c ∈ degOneCNF pins := by
   simp only [degOneCNF, List.mem_append, h, or_true]
 
@@ -269,6 +272,21 @@ theorem lex {c : List ℤ} (g : Coord) (a b k : Fin 6) (bits : ℕ) (d : Fin 7)
     exact List.mem_filter.mpr ⟨List.mem_ofFn.mpr ⟨d, rfl⟩, decide_eq_true hd⟩
   exact viaLex hl
 
+theorem extraDegree {c : List ℤ} (k : Fin 8) (a : Fin 6) (t : ℕ) (ht : t < 64) (d : Fin 7)
+    (hd : 1 ≤ d.val) (e : extraRow (extraGroupPairs.get (k.cast extraGroupPairs_length.symm)) a t d = c) :
+    c ∈ degOneCNF pins := by
+  have hl : c ∈ extraDegreeRows := by
+    apply List.mem_flatMap.mpr
+    refine ⟨_, List.get_mem _ (k.cast extraGroupPairs_length.symm), ?_⟩
+    apply List.mem_flatMap.mpr
+    refine ⟨a, List.mem_ofFn.mpr ⟨a, rfl⟩, ?_⟩
+    apply List.mem_flatMap.mpr
+    refine ⟨t, List.mem_range.mpr ht, ?_⟩
+    apply List.mem_map.mpr
+    refine ⟨d, ?_, e⟩
+    exact List.mem_filter.mpr ⟨List.mem_ofFn.mpr ⟨d, rfl⟩, decide_eq_true hd⟩
+  exact viaExtra hl
+
 theorem pin {c : List ℤ} (j : ℕ) (e : pins[j]? = some c) : c ∈ degOneCNF pins :=
   viaPins (List.mem_of_getElem? e)
 
@@ -279,6 +297,7 @@ theorem pin {c : List ℤ} (j : ℕ) (e : pins[j]? = some c) : c ∈ degOneCNF p
 #print axioms rectPlain
 #print axioms rectShared
 #print axioms lex
+#print axioms extraDegree
 #print axioms pin
 
 end LatinGap.PairEncoding.DegreeOne.Mem

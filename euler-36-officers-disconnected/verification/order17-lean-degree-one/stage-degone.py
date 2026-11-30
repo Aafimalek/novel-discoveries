@@ -111,13 +111,16 @@ def witness(name, params, j, P, row):
         g, a, k, bs, d = params
         return (f"Mem.lex {imp} {c} {g} {a} {a + 1} {k} {bs} {d} (by decide) (by decide) "
                 f"(by decide) rfl")
+    if name == "extraDegree":
+        k, a_, t, d = params
+        return f"Mem.extraDegree {imp} {c} {k} {a_} {t} (by decide) {d} (by decide) rfl"
     if name == "pins":
         return f"Mem.pin {imp} {c} {j} rfl"
     raise ValueError(name)
 
 
 PREFERENCE = ["pins", "anchor", "degreeUnit", "leafPartner", "groupZeroUnique", "leavesUsed",
-              "freeOrder", "partnerOrder", "saturation", "degreeRow", "projectionLo", "projectionHi",
+              "freeOrder", "partnerOrder", "saturation", "degreeRow", "extraDegree", "projectionLo", "projectionHi",
               "excessLo", "excessHi", "rectPlain", "rectShared", "lex", "support"]
 
 

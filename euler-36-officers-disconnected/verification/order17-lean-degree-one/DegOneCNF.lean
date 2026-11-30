@@ -23,7 +23,11 @@ block in physical order:
 10. `rectRows`: the candidate-rectangle degree cuts;
 11. `lexRows`: labels `a, a+1` (`a = 1..4`) of equal frequency have
     lexicographically ordered incidence rows (`sort_normalize`);
-12. the case block `pins`.
+12. `extraDegreeRows`: the exact unary thresholds of every label, read off its
+    used neighbours in each group other than itself and its archived degree
+    partner (in a linear design a label of frequency `f` has exactly `f` used
+    neighbours in every other group);
+13. the case block `pins`.
 
 `degOneCNF_holds` proves every row from the geometry of a normalized design.
 -/
@@ -115,10 +119,32 @@ def lexRows : List (List ℤ) :=
         (List.range (2 ^ k.val)).flatMap fun bits =>
           (thresholdIndices 1).map fun d => archiveMinTwoLexClause g ab.1 ab.2 k bits d
 
+/-- Ordered group pairs `(g, h)` with `h` neither `g` nor `degreePartner g`. -/
+def extraGroupPairs : List {gh : Coord × Coord // gh.1 ≠ gh.2} :=
+  [⟨(0, 2), by decide⟩, ⟨(0, 3), by decide⟩, ⟨(1, 2), by decide⟩, ⟨(1, 3), by decide⟩,
+   ⟨(2, 1), by decide⟩, ⟨(2, 3), by decide⟩, ⟨(3, 1), by decide⟩, ⟨(3, 2), by decide⟩]
+
+theorem extraGroupPairs_length : extraGroupPairs.length = 8 := rfl
+
+/-- The six adjacency literals of `(g,a)` towards group `h` that rule out the pattern `pat`. -/
+def extraBlocking (g h : Coord) (hgh : g ≠ h) (a : Fin 6) (pat : Fin 6 → Bool) : List ℤ :=
+  List.ofFn fun b : Fin 6 => literal (pairNumber (orientPair g h hgh a b)) (!(pat b))
+
+/-- Adjacency pattern `degreePattern t` towards `h` forces `freq (g,a) ≥ d ↔ d ≤ #pattern`. -/
+def extraRow (gh : {gh : Coord × Coord // gh.1 ≠ gh.2}) (a : Fin 6) (t : ℕ) (d : Fin 7) :
+    List ℤ :=
+  extraBlocking gh.val.1 gh.val.2 gh.prop a (degreePattern t) ++
+    [thr gh.val.1 a d (decide (d.val ≤ patternCount (degreePattern t)))]
+
+def extraDegreeRows : List (List ℤ) :=
+  extraGroupPairs.flatMap fun gh =>
+    (List.ofFn fun a : Fin 6 => a).flatMap fun a =>
+      (List.range 64).flatMap fun t => (thresholdIndices 1).map fun d => extraRow gh a t d
+
 def degOneCNF (pins : List (List ℤ)) : List (List ℤ) :=
   archivedSupportPrefix ++ archiveProjectionCountBlock ++ excessRows ++ [[1]] ++ degreeRows ++
   leavesUsedRows ++ freeOrderRows ++ partnerOrderRows ++ leafPartnerRows ++ groupZeroRows ++
-  rectRows ++ lexRows ++ pins
+  rectRows ++ lexRows ++ extraDegreeRows ++ pins
 
 /-! ## Geometry of the rectangle cuts -/
 
@@ -227,6 +253,45 @@ theorem rectShared_holds (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).
   · exact thr_true v hT (g := p.j) (a := p.b) (d := e.2.1) (by simp [rectSharedClause]) f2
   exact thr_true v hT (g := s.left) (a := c) (d := e.2.2) (by simp [rectSharedClause]) (by omega)
 
+/-- In a linear design, the used neighbours of `(g,a)` in any other group number `freq (g,a)`. -/
+theorem patternCount_orient (lin : Linear G) (g h : Coord) (hgh : g ≠ h) (a : Fin 6) :
+    patternCount (fun b => (encode G).pair (orientPair g h hgh a b)) = freq G (g, a) := by
+  have he : (univ.filter fun b : Fin 6 => (encode G).pair (orientPair g h hgh a b) = true) =
+      neighbors G (g, a) h := by
+    ext b
+    rw [mem_filter, mem_neighbors hgh, orientPair_used]
+    simp only [mem_univ, true_and]
+  unfold patternCount
+  rw [he, card_neighbors lin hgh]
+
+theorem extraRow_holds (hP : ∀ p : PairKey 6, v (pairNumber p) = (encode G).pair p)
+    (hT : ∀ (g : Coord) (a : Fin 6) (d : Fin 7),
+      v (degreeThresholdNumber g a d) = decide (d.val ≤ freq G (g, a))) (lin : Linear G)
+    (gh : {gh : Coord × Coord // gh.1 ≠ gh.2}) (a : Fin 6) (t : ℕ) (d : Fin 7) :
+    NumberedHolds v (extraRow gh a t d) := by
+  obtain ⟨⟨g, h⟩, hgh⟩ := gh
+  by_cases hm : ∃ b, (encode G).pair (orientPair g h hgh a b) ≠ degreePattern t b
+  · obtain ⟨b, hb⟩ := hm
+    have he : v (pairNumber (orientPair g h hgh a b)) = !(degreePattern t b) := by
+      rw [hP]
+      revert hb
+      cases (encode G).pair (orientPair g h hgh a b) <;> cases degreePattern t b <;> simp
+    have hmem : literal (pairNumber (orientPair g h hgh a b)) (!(degreePattern t b)) ∈
+        extraRow ⟨(g, h), hgh⟩ a t d :=
+      List.mem_append.mpr (.inl (List.mem_ofFn.mpr ⟨b, rfl⟩))
+    exact holds_literal_of_mem hmem (by
+      have := (pairNumber_bounds (orientPair g h hgh a b)).1
+      omega) he
+  · push Not at hm
+    have hp : (fun b => (encode G).pair (orientPair g h hgh a b)) = degreePattern t := funext hm
+    have hc : patternCount (degreePattern t) = freq G (g, a) :=
+      hp ▸ patternCount_orient lin g h hgh a
+    have hmem : thr g a d (decide (d.val ≤ patternCount (degreePattern t))) ∈
+        extraRow ⟨(g, h), hgh⟩ a t d :=
+      List.mem_append.mpr (.inr (List.mem_singleton_self _))
+    apply holds_literal_of_mem hmem (by have := (degreeThresholdNumber_bounds g a d).1; omega)
+    rw [hT, hc]
+
 end Rows
 
 theorem mem_freeOrderPairs {a b : Fin 6} (h : (a, b) ∈ freeOrderPairs) : 1 ≤ a.val ∧ a < b := by
@@ -252,7 +317,7 @@ theorem degOneCNF_holds {G : Design 6} (hG : Sorted G) (pins : List (List ℤ)) 
   have hW (w : Word 6) : v (wordNumber w) = (encode G).select w := core (.word w)
   intro c hc
   simp only [degOneCNF, List.mem_append] at hc
-  rcases hc with ((((((((((((h | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h)
+  rcases hc with (((((((((((((h | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h)
   · exact supp c h
   · exact count c h
   · obtain ⟨g, _, hg⟩ := List.mem_flatMap.mp h
@@ -338,6 +403,11 @@ theorem degOneCNF_holds {G : Design 6} (hG : Sorted G) (pins : List (List ℤ)) 
     obtain ⟨ha, lt⟩ := mem_freeOrderPairs hab
     exact Families.lexClause_holds hG.lin v core deg g a b k bits d (hG.sorted g a b ha lt)
       (hG.lexed g a b ha lt)
+  · obtain ⟨gh, _, hgh⟩ := List.mem_flatMap.mp h
+    obtain ⟨a, _, ha⟩ := List.mem_flatMap.mp hgh
+    obtain ⟨t, _, ht⟩ := List.mem_flatMap.mp ha
+    obtain ⟨d, _, rfl⟩ := List.mem_map.mp ht
+    exact extraRow_holds v hP deg hG.lin gh a t d
   · exact pinsOK c h
 
 /-! ## Splitting on a literal (purely propositional) -/

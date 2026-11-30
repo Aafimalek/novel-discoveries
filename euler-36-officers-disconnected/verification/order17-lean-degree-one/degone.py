@@ -105,6 +105,19 @@ def lex_clause(g, a, k, bs, d):
             + [-adj(g, a, k), adj(g, b, k)])
 
 
+# ordered group pairs (g, h), h not g and not partner(g) (Lean: `extraGroupPairs`)
+EXTRA = [(0, 2), (0, 3), (1, 2), (1, 3), (2, 1), (2, 3), (3, 1), (3, 2)]
+
+
+def extra_row(k, a, t, d):
+    """`extraRow (extraGroupPairs[k]) a t d`: adjacency pattern t of (g,a) towards h
+    forces freq(g,a) >= d iff d <= popcount(t)."""
+    g, h = EXTRA[k]
+    pat = [(t >> (5 - j)) & 1 for j in range(6)]
+    return ([(-1 if z else 1) * pNum(g, h, a, j) for j, z in enumerate(pat)]
+            + [(1 if d <= sum(pat) else -1) * dNum(g, a, d)])
+
+
 def parse_pins(spec):
     out = []
     for tok in filter(None, (spec or "").split(",")):
@@ -153,6 +166,8 @@ def recipes(pins):
             for bs in range(2 ** k):
                 for d in range(1, 7):
                     R.append(("lex", (g, a, k, bs, d), 0, lex_clause(g, a, k, bs, d)))
+    for k, a, t, d in product(range(8), range(6), range(64), range(1, 7)):
+        R.append(("extraDegree", (k, a, t, d), 0, extra_row(k, a, t, d)))
     block("pins", pins)
     return R
 
