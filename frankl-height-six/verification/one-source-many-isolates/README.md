@@ -162,4 +162,7 @@ exceptional pairs and, for a triple all of whose four-extensions are missing,
 a reweighted isolate inequality. Budgets fifteen and sixteen are excluded in
 [sixteen-omissions.md](seven-isolates-omissions/sixteen-omissions.md) (written + two exact replays,
 log `sixteen-budget.log`) via an LYM antichain bound on the low avoiding
-traces. Seventeen omissions is the first unexcluded seven-isolate budget. The other numbers of forcing sources are not covered here.
+traces. Seventeen omissions is the first unexcluded seven-isolate budget;
+[seventeen-obstruction.md](seven-isolates-omissions/seventeen-obstruction.md) records a
+computed 17-omission configuration (a deep triple beside a missing complementary
+four) for which no weighted sum of the frequency inequalities suffices (written analysis). The other numbers of forcing sources are not covered here.
