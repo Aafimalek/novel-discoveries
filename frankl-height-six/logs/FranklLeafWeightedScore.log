@@ -1,0 +1,15 @@
+# Clean build of frankl-height-six/lean/FranklLeafWeightedScore.lean
+# date: 2026-11-30T08:08:49Z  free RAM before: 2838384 KB
+# Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+# Lean: Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# source sha256: 3787a932713cec9827ea97c3b582defb12d085245dfe9e2e5cd94f459a04f570
+# command (from /c/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean): lake env lean -j1 -M2450 -DwarningAsError=true -R <frankl lean dir> -o <tmp>/FranklLeafWeightedScore.olean /c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/frankl/frankl-height-six/lean/FranklLeafWeightedScore.lean
+'FranklLeafWeighted.leaf_weighted_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLeafWeighted.height_two_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLeafWeighted.slice_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLeafWeighted.budget_twelve_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLeafWeighted.budget_fourteen_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLeafWeighted.deep_height_two_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklLeafWeighted.deep_height_three_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+# exit code: 0  elapsed: 63 s
