@@ -20,9 +20,7 @@ for the original checker. It runs at most one checker at a time,
 with nice value 10, a 2,500,000-KiB address-space cap, and a
 15-second default timeout per leaf. Use `--roots 0000 0001` to
 replay a subset. Each success is saved immediately to its root's
-log. The first pushed batch includes all 29 packet-conflict leaves
-of roots 0000 and 0001.
-
-The open leaves of those two canonical roots still need
-certificates. The replay here concerns only the leaves whose
-packet rows already imply a conflict.
+log. All 74 packet-conflict leaves passed, with 14, 15, 16, 15, and 14
+independent acceptances in canonical order `0000`, `0001`, `0011`,
+`0111`, `1111`. The 40 packet-open leaves still need certificates
+before the five canonical roots can be refuted.

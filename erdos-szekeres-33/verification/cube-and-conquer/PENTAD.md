@@ -75,5 +75,7 @@ The open pilot exited 124 after 60 seconds. It produced a partial
 DRAT and did not close the leaf. The separate original LRAT checker
 accepted the packet-conflict pilot `0011:1` on its exact derived
 input. These are recorded in [the pilot logs](pentad-pilots.txt).
+A subsequent serial run accepted all 74 packet-conflict leaves
+on their exact ordered inputs. [All checker receipts](pentad-lrat/README.md).
 The [partition receipt](pentad-replay.txt) gives the exact hashes and
 independent tree and packet checks.
