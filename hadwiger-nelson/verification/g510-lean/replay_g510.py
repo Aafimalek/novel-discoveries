@@ -147,6 +147,7 @@ def main():
     parser.add_argument("--cache-size", type=int, default=1024)
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--max-bands", type=int)
+    parser.add_argument("--core-only", action="store_true", help="build only the driver and exact CNF")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--stage-only", action="store_true")
     parser.add_argument("--offline-linux-stage", action="store_true",
@@ -208,6 +209,8 @@ def main():
     bands = 0
     with journal.open("a", encoding="utf-8") as stream:
         for unit in data["units"]:
+            if args.core_only and unit["kind"] not in ("driver", "core"):
+                return
             if unit["kind"] == "band":
                 if args.max_bands is not None and bands >= args.max_bands:
                     return

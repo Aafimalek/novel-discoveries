@@ -64,6 +64,27 @@ PY
   sha256sum "$module.olean" | tee "$module.olean.sha256"
 }
 
+seal_replay_object() {
+  python3 - "$1" <<'PY'
+from hashlib import file_digest
+import json
+from pathlib import Path
+import sys
+
+module = sys.argv[1]
+receipts = [json.loads(row) for row in Path('commands.jsonl').read_text().splitlines()]
+matches = [receipt for receipt in receipts if receipt['module'] == module]
+if not matches or matches[-1]['exit'] != 0:
+    raise SystemExit(f'The kernel replay of {module} must succeed first')
+obj = Path(f'{module}.olean')
+with obj.open('rb') as stream:
+    digest = file_digest(stream, 'sha256').hexdigest()
+if digest != matches[-1]['olean_sha256']:
+    raise SystemExit(f'{module} differs from its successful build receipt')
+Path(f'{module}.olean.sha256').write_text(f'{digest}  {obj.name}\n', encoding='ascii')
+PY
+}
+
 edge_shards=(G510Edges[0-9][0-9].lean)
 edge_shards=("${edge_shards[@]%.lean}")
 case "$part" in
@@ -85,39 +106,29 @@ case "$part" in
         G510Edges) build_module "$module" "${edge_shards[@]}" ;;
         G510AuditFirstGeometry) build_module "$module" G510Edges00 ;;
         G510AuditGeometry) build_module "$module" G510Edges ;;
+        G510Formula)
+          seal_replay_object G510ProofCore
+          build_module "$module" G510Edges ColourCNF G510ProofCore
+          ;;
         *) printf 'Unknown geometry module %s\n' "$module" >&2; exit 2 ;;
       esac
     done
     ;;
   proof)
-    if [[ $# != 1 || ! $1 =~ ^[0-9]+$ ]]; then
-      printf 'Specify the maximum number of proof bands to check in this run.\n' >&2
+    if [[ $# != 1 || ! $1 =~ ^(core|[0-9]+)$ ]]; then
+      printf 'Specify core or the maximum number of proof bands to check in this run.\n' >&2
       exit 2
     fi
+    proof_limit=(--max-bands "$1")
+    if [[ $1 == core ]]; then proof_limit=(--core-only); fi
     nice -n 10 python3 "$source_dir/replay_g510.py" 510 "$stage/core.cnf" "$trace" "$stage" \
-      --lean "$lean" --hints 45000 --cache-size 1024 --timeout 240 --resume --max-bands "$1"
+      --lean "$lean" --hints 45000 --cache-size 1024 --timeout 240 --resume "${proof_limit[@]}"
     ;;
   final)
     sha256sum --status -c geometry.sha256
     check_version
-    python3 - <<'PY'
-from hashlib import file_digest
-import json
-from pathlib import Path
-
-module = 'G510KernelTerminal'
-receipts = [json.loads(row) for row in Path('commands.jsonl').read_text().splitlines()]
-matches = [receipt for receipt in receipts if receipt['module'] == module]
-if not matches or matches[-1]['exit'] != 0:
-    raise SystemExit('The kernel terminal replay must succeed first')
-obj = Path(f'{module}.olean')
-with obj.open('rb') as stream:
-    digest = file_digest(stream, 'sha256').hexdigest()
-if digest != matches[-1]['olean_sha256']:
-    raise SystemExit('Terminal object differs from its successful build receipt')
-Path(f'{module}.olean.sha256').write_text(f'{digest}  {obj.name}\n', encoding='ascii')
-PY
-    build_module G510Final G510Edges RadicalTower ColourCNF G510KernelTerminal
+    seal_replay_object G510KernelTerminal
+    build_module G510Final G510Formula RadicalTower G510KernelTerminal
     python3 - <<'PY'
 from pathlib import Path
 text = Path('G510Final.log').read_text()

@@ -1,6 +1,5 @@
-import G510Edges
+import G510Formula
 import RadicalTower
-import ColourCNF
 import G510KernelTerminal
 
 /-!
@@ -21,15 +20,6 @@ exact coordinates in Q(√3, √5, √11).
 namespace HN.G510
 open PlaneColouring HN.ColourCNF
 
-deriving instance DecidableEq for Sat.Literal
-instance : DecidableEq Sat.Clause := inferInstanceAs (DecidableEq (List Sat.Literal))
-
-def edgesNat : List (Nat × Nat) := edges.map (fun e => (e.1.val, e.2.val))
-def fixedCols : List (Nat × Nat) := [(0, 0), (3, 1), (4, 2)]
-
-theorem core_eq : HN.G510.core.cnf = colourFmla 510 4 edgesNat fixedCols := by
-  decide +kernel
-
 /-- Relabelling sending `a, b, c` to `0, 1, 2`. -/
 def relabel (a b c x : Fin 4) : Fin 4 :=
   if x = a then 0 else if x = b then 1 else if x = c then 2 else 3
@@ -37,10 +27,6 @@ def relabel (a b c x : Fin 4) : Fin 4 :=
 theorem relabel_inj : ∀ a b c : Fin 4, a ≠ b → b ≠ c → a ≠ c →
     ∀ x y : Fin 4, relabel a b c x = relabel a b c y → x = y := by
   decide
-
-theorem triangle : ((0 : Fin 510), (3 : Fin 510)) ∈ edges ∧ ((3 : Fin 510), (4 : Fin 510)) ∈ edges ∧
-    ((0 : Fin 510), (4 : Fin 510)) ∈ edges := by
-  decide +kernel
 
 theorem no_four_colouring : ¬ ∃ colour : Fin 510 → Fin 4, ∀ e ∈ edges, colour e.1 ≠ colour e.2 := by
   rintro ⟨colour, hc⟩

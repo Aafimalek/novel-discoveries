@@ -1,0 +1,67 @@
++ bash -n /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/stage-linux.sh /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/build-linux.sh
++ bash /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/stage-linux.sh /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean /var/tmp/codex-hadwiger/inputs/g510-4.cnf /var/tmp/codex-hadwiger/inputs/g510-4.lrat /var/tmp/codex-hadwiger/inputs/510.vtx /var/tmp/codex-hadwiger/inputs/510.edge /var/tmp/codex-hadwiger/formula-build
+G510: 65 build units
+510 points; 129795 unordered pairs; common denominator 96; 2555 scalar candidates; 2504 exact edges
+vertex SHA-256 66defa1743e64073776ed4c6a2e9c496abbd4628bf7d973dcc07cf834ce35b37; edge SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+ordered triangle (0, 3, 4); four-colour CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+points 510 edges 2504 shards 11 cnf sha256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9  core.cnf
+2f4abd67e96927410b82a7ca8efcdd61af28e8c7dc3e556bb94ce622b3e00d4d  manifest.json
+419f35b1f807f7d8230e4314c65c1d32f48edd388a3ae5970538d08240decd3d  geometry.sha256
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.lean /var/tmp/codex-hadwiger/formula-build/TowerArithmetic.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c TowerArithmetic.inputs.sha256 TowerArithmetic.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.olean /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.olean.sha256 /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.log /var/tmp/codex-hadwiger/formula-build/
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/ColourCNF.lean /var/tmp/codex-hadwiger/formula-build/ColourCNF.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c ColourCNF.inputs.sha256 ColourCNF.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/ColourCNF.olean /var/tmp/codex-hadwiger/pure-build/ColourCNF.olean.sha256 /var/tmp/codex-hadwiger/pure-build/ColourCNF.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/ColourCNF.log /var/tmp/codex-hadwiger/formula-build/
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/G510Points.lean /var/tmp/codex-hadwiger/formula-build/G510Points.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c G510Points.inputs.sha256 G510Points.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/G510Points.olean /var/tmp/codex-hadwiger/pure-build/G510Points.olean.sha256 /var/tmp/codex-hadwiger/pure-build/G510Points.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/G510Points.log /var/tmp/codex-hadwiger/formula-build/
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/G510Edges00.lean /var/tmp/codex-hadwiger/formula-build/G510Edges00.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c G510Edges00.inputs.sha256 G510Edges00.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/G510Edges00.olean /var/tmp/codex-hadwiger/pure-build/G510Edges00.olean.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges00.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges00.log /var/tmp/codex-hadwiger/formula-build/
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/G510Edges01.lean /var/tmp/codex-hadwiger/formula-build/G510Edges01.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c G510Edges01.inputs.sha256 G510Edges01.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/G510Edges01.olean /var/tmp/codex-hadwiger/pure-build/G510Edges01.olean.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges01.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges01.log /var/tmp/codex-hadwiger/formula-build/
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/G510Edges02.lean /var/tmp/codex-hadwiger/formula-build/G510Edges02.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c G510Edges02.inputs.sha256 G510Edges02.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/G510Edges02.olean /var/tmp/codex-hadwiger/pure-build/G510Edges02.olean.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges02.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges02.log /var/tmp/codex-hadwiger/formula-build/
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/G510Edges03.lean /var/tmp/codex-hadwiger/formula-build/G510Edges03.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c G510Edges03.inputs.sha256 G510Edges03.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/G510Edges03.olean /var/tmp/codex-hadwiger/pure-build/G510Edges03.olean.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges03.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges03.log /var/tmp/codex-hadwiger/formula-build/
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/G510Edges04.lean /var/tmp/codex-hadwiger/formula-build/G510Edges04.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c G510Edges04.inputs.sha256 G510Edges04.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/G510Edges04.olean /var/tmp/codex-hadwiger/pure-build/G510Edges04.olean.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges04.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/G510Edges04.log /var/tmp/codex-hadwiger/formula-build/
++ for m in TowerArithmetic ColourCNF G510Points G510Edges{00..04} G510AuditFirstGeometry
++ cmp /var/tmp/codex-hadwiger/pure-build/G510AuditFirstGeometry.lean /var/tmp/codex-hadwiger/formula-build/G510AuditFirstGeometry.lean
++ cd /var/tmp/codex-hadwiger/pure-build
++ sha256sum --status -c G510AuditFirstGeometry.inputs.sha256 G510AuditFirstGeometry.olean.sha256
++ cp /var/tmp/codex-hadwiger/pure-build/G510AuditFirstGeometry.olean /var/tmp/codex-hadwiger/pure-build/G510AuditFirstGeometry.olean.sha256 /var/tmp/codex-hadwiger/pure-build/G510AuditFirstGeometry.inputs.sha256 /var/tmp/codex-hadwiger/pure-build/G510AuditFirstGeometry.log /var/tmp/codex-hadwiger/formula-build/
++ cd /var/tmp/codex-hadwiger/formula-build
++ sha256sum G510Formula.lean G510Final.lean manifest.json geometry.sha256
+de8d2a745ddc31155cf2f96973a116088076c0cd5b5d544d698ad532907763c5  G510Formula.lean
+dcc16cc034d9d6fc87147b2de63bccf175139ed96f54f6c661557136215f63c4  G510Final.lean
+2f4abd67e96927410b82a7ca8efcdd61af28e8c7dc3e556bb94ce622b3e00d4d  manifest.json
+419f35b1f807f7d8230e4314c65c1d32f48edd388a3ae5970538d08240decd3d  geometry.sha256
++ sha256sum -c G510Edges00.olean.sha256 G510Edges01.olean.sha256 G510Edges02.olean.sha256 G510Edges03.olean.sha256 G510Edges04.olean.sha256
+G510Edges00.olean: OK
+G510Edges01.olean: OK
+G510Edges02.olean: OK
+G510Edges03.olean: OK
+G510Edges04.olean: OK
