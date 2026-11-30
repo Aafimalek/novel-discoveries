@@ -12,7 +12,7 @@ concerns one fixed weighting that handles two tall slices without coupling.
 | C1, both slices tall | excluded: [seventeen-c1.md](seventeen-c1.md) |
 | C1, at most one slice tall | excluded: [seventeen-c1-short.md](seventeen-c1-short.md) |
 | C2, both slices tall | excluded: [seventeen-c2.md](seventeen-c2.md) |
-| C2, at most one slice tall | open |
+| C2, at most one slice tall | excluded: [seventeen-c2-short.md](seventeen-c2-short.md) |
 | ordinary, star, present deep, short deep slice, deep + missing five, two missing fives | open |
 
 This note records why the method of

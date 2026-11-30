@@ -75,8 +75,5 @@ tail bound with its own code. Log: `seventeen-c2.log`.
 
 ## Scope
 
-Only the case where both slices are tall is covered. With at most one tall slice, more
-traces can occur in \(B\). For C1, an exploratory grid search found no fixed weighting
-of the form (constant on \(T_0\), constant on \(J\), uniform leaves) that gives a
-positive \(L\)-coefficient in the one-tall and no-tall subcases. That search is not a
-replayed claim. The one-tall and no-tall subcases of C1 and C2 are open.
+The [short-slice proof](seventeen-c2-short.md) covers the cases
+with at least one short C2 slice. Together these proofs exclude C2.
