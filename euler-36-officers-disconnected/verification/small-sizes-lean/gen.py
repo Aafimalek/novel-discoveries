@@ -42,7 +42,7 @@ def partner(g):
     return 1 if g == 0 else 0
 
 
-def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False, match=False, t5=False, isolated=False, anchor_sym=False, min_highs=False):
+def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False, match=False, t5=False, isolated=False, anchor_sym=False, min_highs=False, all_thr=False):
     rows = []
     families = []
 
@@ -81,6 +81,19 @@ def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_comm
             c = sum(pattern)
             for d in range(1, 7):
                 add("threshold", block + [T(g, a, d) if d <= c else -T(g, a, d)])
+    # 5b. the same truth tables over every other coordinate (frequency = number of
+    # neighbours in any other coordinate, by linearity)
+    if all_thr:
+        for g, a in product(range(4), N6):
+            for h in range(4):
+                if h == g or h == partner(g):
+                    continue
+                nb = [P(g, h, a, b) for b in N6]
+                for pattern in product((0, 1), repeat=6):
+                    block = [-v if bit else v for bit, v in zip(pattern, nb)]
+                    c = sum(pattern)
+                    for d in range(1, 7):
+                        add("thresholdAll", block + [T(g, a, d) if d <= c else -T(g, a, d)])
     # 6. minimum frequency m and the anchor (0,0) of frequency exactly m
     for g, a in product(range(4), N6):
         for d in range(1, m + 1):
@@ -237,11 +250,12 @@ def main():
     ap.add_argument("--t5", action="store_true")
     ap.add_argument("--anchor-sym", action="store_true")
     ap.add_argument("--min-highs", action="store_true")
+    ap.add_argument("--all-thr", action="store_true")
     ap.add_argument("--isolated", action="store_true")
     ap.add_argument("--max-common", type=int, default=2)
     args = ap.parse_args()
     nv, rows, fams = build(args.size, args.m, not args.no_sort, args.rect,
-                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort, match=args.match, t5=args.t5, isolated=args.isolated, anchor_sym=args.anchor_sym, min_highs=args.min_highs)
+                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort, match=args.match, t5=args.t5, isolated=args.isolated, anchor_sym=args.anchor_sym, min_highs=args.min_highs, all_thr=args.all_thr)
     with open(args.out, "w", newline="\n") as f:
         f.write(f"p cnf {nv} {len(rows)}\n")
         for r in rows:

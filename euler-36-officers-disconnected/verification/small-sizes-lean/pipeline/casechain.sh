@@ -12,7 +12,7 @@ h0=$(awk '$2!="d"{z=0;for(i=2;i<=NF;i++)if($i=="0"){z=i;break}; h+=NF-1-z} END{p
 h1=$(awk '$2!="d"{z=0;for(i=2;i<=NF;i++)if($i=="0"){z=i;break}; h+=NF-1-z} END{print h+0}' $NAME.r1.core.lrat 2>/dev/null || echo 999999999999)
 if [ -f $NAME.r1.core.lrat ] && [ "$h1" -lt "$h0" ]; then P=$NAME.r1; else P=$NAME; fi
 echo "$NAME using $P (hints $h0 vs r1 $h1)" >> $W/logs/casechain.log
-opts=""; [ "$MODE" = mh ] && opts="--mh"; [ "$MODE" = asym ] && opts="--asym"; [ "$MODE" = csort ] && opts="--csort"
+opts=""; [ "$MODE" = mht ] && opts="--mht"; [ "$MODE" = cst ] && opts="--cst"; [ "$MODE" = mh ] && opts="--mh"; [ "$MODE" = asym ] && opts="--asym"; [ "$MODE" = csort ] && opts="--csort"
 lem=(); for l in "$@"; do lem+=(--lemma "$l"); done
 CUBE=$(cat $W/c16/$NAME.cube 2>/dev/null || true)
 rm -rf $W/stage/$NAME

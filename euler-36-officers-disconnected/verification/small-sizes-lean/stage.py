@@ -53,7 +53,19 @@ def case_modules(args, tag, scope, ncore):
     # names of the validity predicate and its theorems; --csort: coordinate-sorted (m = 1)
     V, Vargs, sem = "Valid", f"{N} {m}", "SmallCases"
     nm = {k: k for k in ("valid_of_cube", "valid_of_lemmas", "AllValid", "no_design_of_valid")}
-    if args.mh:
+    if args.mht:
+        assert m == 2
+        base, hok = f"LatinGap.Small.okClauseMHT {N}", f"(LatinGap.Small.valid_okClauseMHT (N := {N}))"
+        V, Vargs, sem = "ValidM", f"{N}", "SmallAllThr"
+        nm = {"valid_of_cube": "validM_of_cube", "valid_of_lemmas": "validM_of_lemmas",
+              "AllValid": "AllValidM", "no_design_of_valid": "no_design_of_validM (by norm_num)"}
+    elif args.cst:
+        assert m == 1
+        base, hok = f"LatinGap.Small.okClauseCT {N}", f"(LatinGap.Small.valid_okClauseCT (N := {N}))"
+        V, Vargs, sem = "ValidC", f"{N}", "SmallAllThr"
+        nm = {"valid_of_cube": "validC_of_cube", "valid_of_lemmas": "validC_of_lemmas",
+              "AllValid": "AllValidC", "no_design_of_valid": "no_design_of_validC"}
+    elif args.mh:
         assert m == 2
         base, hok = f"LatinGap.Small.okClauseMH {N}", f"(LatinGap.Small.valid_okClauseMH (N := {N}))"
         V, Vargs, sem = "ValidM", f"{N}", "SmallMinHighs"
@@ -201,6 +213,10 @@ def main():
     ap.add_argument("--hints", type=int, default=45000)
     ap.add_argument("--cache", type=int, default=1024)
     ap.add_argument("--match", action="store_true", help="minimum one with matching clauses")
+    ap.add_argument("--mht", action="store_true",
+                    help="minimum two, min-highs and all-coordinate thresholds (SmallAllThr)")
+    ap.add_argument("--cst", action="store_true",
+                    help="minimum one, coordinate-sorted and all-coordinate thresholds (SmallAllThr)")
     ap.add_argument("--mh", action="store_true",
                     help="minimum two with anchor-symmetry and min-highs clauses (SmallMinHighs)")
     ap.add_argument("--asym", action="store_true",
