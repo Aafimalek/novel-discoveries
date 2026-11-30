@@ -1,6 +1,21 @@
 # Budget seventeen: where the weighted-sum method stops
 
-**Status: budget 17 is not excluded.** This note records why the method of
+**Status: budget 17 is not excluded.** Update: C1 with both slices tall is now
+excluded by weights that depend on the counterexample
+([seventeen-c1.md](seventeen-c1.md), written + two exact replays). The section
+"Why one weighting cannot cover C1" below remains correct for one fixed
+weighting only.
+
+## Status table at budget seventeen
+
+| configuration | status |
+|---|---|
+| C1, both slices tall | excluded: [seventeen-c1.md](seventeen-c1.md) |
+| C1, at most one slice tall | open |
+| C2, both slices tall | see [seventeen-c2.md](seventeen-c2.md) if present; otherwise open |
+| ordinary, star, present deep, short deep slice, deep + missing five, two missing fives | open |
+
+This note records why the method of
 [sixteen-omissions.md](sixteen-omissions.md) does not extend as is. The
 configuration facts below are **computed** (two independent checkers, log
 `seventeen-configs.log`). The weight analysis is **written** and has not

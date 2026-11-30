@@ -165,4 +165,7 @@ log `sixteen-budget.log`) via an LYM antichain bound on the low avoiding
 traces. Seventeen omissions is the first unexcluded seven-isolate budget;
 [seventeen-obstruction.md](seven-isolates-omissions/seventeen-obstruction.md) records a
 computed 17-omission configuration (a deep triple beside a missing complementary
-four) for which no weighted sum of the frequency inequalities suffices (written analysis). The other numbers of forcing sources are not covered here.
+four) for which no fixed weighted sum of the frequency inequalities suffices (written analysis).
+With weights depending on the counterexample, a coupling lemma and a bound for rank-three
+slices, [seventeen-c1.md](seven-isolates-omissions/seventeen-c1.md) excludes that configuration
+when both slices are tall (written + two exact replays, log `seventeen-c1.log`). The other numbers of forcing sources are not covered here.
