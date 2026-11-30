@@ -1,0 +1,100 @@
+Pinned G510 integer coefficients and 2504 ordered edges from exact-geometry.log.
+bash build-linux.sh LEAN_BIN INPUTS/g510-4.lrat PURE_BUILD geometry G510Edges01 G510Edges02 G510Edges03 G510Edges04 G510Edges05 G510Edges06 G510Edges07 G510Edges08 G510Edges09 G510Edges10 G510Edges G510AuditGeometry
+Windows FreePhysicalMemory 3186764 KB
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Windows FreePhysicalMemory 3158588 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges01.olean /var/tmp/codex-hadwiger/pure-build/G510Edges01.lean
+elapsed_s=14.59 peak_rss_kib=1348468 exit=0
+322f70c2f0d806f60dce0834001879a8d1909b805d06c1fc40c6762d259f5dd6  G510Edges01.olean
+Windows FreePhysicalMemory 2500236 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges02.olean /var/tmp/codex-hadwiger/pure-build/G510Edges02.lean
+elapsed_s=17.19 peak_rss_kib=1327844 exit=0
+7e9eb026ee1e6668fce6037748fe5337183bf44b772b351b62212ae22464c563  G510Edges02.olean
+Windows FreePhysicalMemory 2439880 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 3308060 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges03.olean /var/tmp/codex-hadwiger/pure-build/G510Edges03.lean
+elapsed_s=13.32 peak_rss_kib=1340056 exit=0
+47ba3df39d8dc26ed5c5cc50ae45b8c3b57a2fb72d9d2798f6bf8a596bdae01e  G510Edges03.olean
+Windows FreePhysicalMemory 2887808 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges04.olean /var/tmp/codex-hadwiger/pure-build/G510Edges04.lean
+elapsed_s=23.47 peak_rss_kib=1413776 exit=0
+c61d67ba6fd7c345a7674cecd252dd3935f065bc06d35f5b1ef12fd3f73a5ac0  G510Edges04.olean
+Windows FreePhysicalMemory 1291072 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2200808 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2105812 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2182216 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2492776 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 3111280 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges05.olean /var/tmp/codex-hadwiger/pure-build/G510Edges05.lean
+elapsed_s=15.67 peak_rss_kib=1516128 exit=0
+cc8d3e6d6060e827bbfc762d64f7d203c28e81e171c30bbcef1aaaf2022377a8  G510Edges05.olean
+Windows FreePhysicalMemory 2258284 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2536580 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges06.olean /var/tmp/codex-hadwiger/pure-build/G510Edges06.lean
+elapsed_s=17.71 peak_rss_kib=1503956 exit=0
+00878b91c1799cc0ec72fd9faffd44f783dccd3be866bd738ccdf70441c4e63a  G510Edges06.olean
+Windows FreePhysicalMemory 2282584 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 3564300 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges07.olean /var/tmp/codex-hadwiger/pure-build/G510Edges07.lean
+elapsed_s=19.62 peak_rss_kib=1822320 exit=0
+36cea8193d4654734373482fad6df33576712abe733667d0a65e8ad334f26e15  G510Edges07.olean
+Windows FreePhysicalMemory 1853664 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2908220 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges08.olean /var/tmp/codex-hadwiger/pure-build/G510Edges08.lean
+elapsed_s=26.59 peak_rss_kib=1913636 exit=0
+0b498d1cd91167931039624ea1213fdac3fa6d4ff8b66458359fca3f8099dc18  G510Edges08.olean
+Windows FreePhysicalMemory 2491592 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 3043876 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges09.olean /var/tmp/codex-hadwiger/pure-build/G510Edges09.lean
+elapsed_s=24.04 peak_rss_kib=1938160 exit=0
+c497587725559a8361a79179661d74d2ac8d00976b55b8d1824aeb46b9eb5a0d  G510Edges09.olean
+Windows FreePhysicalMemory 1007608 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2523156 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges10.olean /var/tmp/codex-hadwiger/pure-build/G510Edges10.lean
+elapsed_s=1.12 peak_rss_kib=542744 exit=0
+c99f39e8f0285a5bf5f18f8ba971501bcfa99000baf07ec69a8a189e50fabd5a  G510Edges10.olean
+Windows FreePhysicalMemory 2453024 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2787696 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges.olean /var/tmp/codex-hadwiger/pure-build/G510Edges.lean
+elapsed_s=2.02 peak_rss_kib=613860 exit=0
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  G510Edges.olean
+Windows FreePhysicalMemory 2420604 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1659936 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2327536 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 5753380 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510AuditGeometry.olean /var/tmp/codex-hadwiger/pure-build/G510AuditGeometry.lean
+'HN.G510.ptsList_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.edges_length' depends on axioms: [propext]
+'HN.G510.edges_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=4.09 peak_rss_kib=474936 exit=0
+8fc8c5311e344fc05cdd67db150d4006bc010c30cd4987a7f12d90ea3d055f98  G510AuditGeometry.olean
+cb706f199372a30e351e1dfe8fdf71d28647e588eb7f86c46e2b1f8514d40667  TowerArithmetic.lean
+83b18d86f71fcc87c9781ec861cf83fbcda8e5b7867420f6fb81b0751a488e1e  TowerArithmetic.olean
+c607d19fd2ce8ada1d5b8e5e6b4f3e14fd1f753a35465592bb05279bc7c68374  G510Points.lean
+43f7bbe5ac55d17a732d10a951493334b66e69e7361947dd4e2411410374928c  G510Points.olean
+5cfbd9e6a9da66d882739f592962a73119c631f71fd01b4ef2ea9ff1781ec7f7  G510Edges00.lean
+523c5918571dc7915a11ba656abcb7e685b21cbfbc02f25c9da14851485f4999  G510Edges00.olean
+b17c5c8de245888f4cff46ec19c0585845535268b8678e804e7ea9807ab78332  G510Edges01.lean
+322f70c2f0d806f60dce0834001879a8d1909b805d06c1fc40c6762d259f5dd6  G510Edges01.olean
+898fb7ed4a4f45a9f093d7bcb95614bfdd2be87ad2eccb763827781ff5e70362  G510Edges02.lean
+7e9eb026ee1e6668fce6037748fe5337183bf44b772b351b62212ae22464c563  G510Edges02.olean
+7ee6ff3f5eeaea47bada256e9b76c54ac42b3aee544b49d23d48dfc7d75ad75d  G510Edges03.lean
+47ba3df39d8dc26ed5c5cc50ae45b8c3b57a2fb72d9d2798f6bf8a596bdae01e  G510Edges03.olean
+5811a3a3e92c488944fbd2365fc9263084a7f06453cc583f58893168301e79b3  G510Edges04.lean
+c61d67ba6fd7c345a7674cecd252dd3935f065bc06d35f5b1ef12fd3f73a5ac0  G510Edges04.olean
+af0a9d5ff5855600030f6001a08f1a7c108ffceaf3df161baf5c230a2a77114f  G510Edges05.lean
+cc8d3e6d6060e827bbfc762d64f7d203c28e81e171c30bbcef1aaaf2022377a8  G510Edges05.olean
+614d903a02af8a416853e48481b3a40e8852e7551cf55f2a3e8af4ee8c21f742  G510Edges06.lean
+00878b91c1799cc0ec72fd9faffd44f783dccd3be866bd738ccdf70441c4e63a  G510Edges06.olean
+59f0ff2864e09b730173b8452648baa4190c7c3836799f4429eabfa5e64c0a4e  G510Edges07.lean
+36cea8193d4654734373482fad6df33576712abe733667d0a65e8ad334f26e15  G510Edges07.olean
+c823c7f934a41a8077f9ae77a630a34f364d4afe2f6e1ccdd9291cbd355856ee  G510Edges08.lean
+0b498d1cd91167931039624ea1213fdac3fa6d4ff8b66458359fca3f8099dc18  G510Edges08.olean
+a6a2da430a3f4f17ed79cc335fb13b0d124bfbf23ca1a2d4b1579795ef8af04c  G510Edges09.lean
+c497587725559a8361a79179661d74d2ac8d00976b55b8d1824aeb46b9eb5a0d  G510Edges09.olean
+7c2af3a7729cfb3d4cd0f8231614dd42a10376dca4cc53e8ff3c7ee387ab3fdb  G510Edges10.lean
+c99f39e8f0285a5bf5f18f8ba971501bcfa99000baf07ec69a8a189e50fabd5a  G510Edges10.olean
+651114717fa3682eaed5f5cd8db18dbea8885f59ec8ed316062b428ede0c6ee8  G510Edges.lean
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  G510Edges.olean
+54c52ca559a336341f01f966be509140ea9ca107e409974e8ba547b461651eab  G510AuditGeometry.lean
+8fc8c5311e344fc05cdd67db150d4006bc010c30cd4987a7f12d90ea3d055f98  G510AuditGeometry.olean

@@ -60,3 +60,13 @@ Blocks `G510Edges01` through `G510Edges04` also compiled with warnings as errors
 `G510Edges05` then passed the same strict build, extending the checked compilation to 1,500 edge tests. The gate paused again before `G510Edges06`. The exact source, object receipt and memory readings are in `geometry-through05.log`.
 
 The current strict compilation covers **2,000 of 2,504** listed unit tests through `G510Edges07`. `geometry-later-shards.log` records the latest receipts. The aggregate theorem audit is still pending.
+
+All eleven arithmetic shards and their aggregate have now compiled with
+warnings as errors. The audited Lean theorems have reached the exact list
+of 510 points and the ordered list of 2,504 edges. Theorem
+`HN.G510.edges_unit` proves the squared-distance identity for every
+listed edge in the rational tower. `ptsList_length` and `edges_unit`
+use `propext`, `Classical.choice`, and `Quot.sound`, and `edges_length`
+uses only `propext`. The strict commands and exact source and object
+hashes are in `geometry-aggregate-audit.log`. The Euclidean interpretation,
+exact CNF identity, and terminal LRAT replay are separate obligations.
