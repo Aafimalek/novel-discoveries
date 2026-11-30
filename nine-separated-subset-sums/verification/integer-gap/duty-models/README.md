@@ -146,8 +146,11 @@ python3 -B check_coverage_controls.py WORK/duty-models.json
 
 This bounded pass checked C003 and recorded the other 14 handoff
 certificates as awaiting replay in this invocation. To check all
-currently listed certificates, use `--limit 15 --timeout 60` and a
-fresh output path. Pass `--require-complete` to require closure of all
+currently listed certificates, use `--limit 15 --timeout 60 --checkpoint`
+and a fresh output path. Checkpoint mode atomically updates the ledger
+and prints each receipt before starting the next certificate. An
+interruption leaves the latest completed snapshot. Pass
+`--require-complete` to require closure of all
 293 models from the manifests supplied in the same run. Additional
 manifests use the same SHA-256 file format. [C003 ledger log](logs/coverage-C003.log)
 

@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
 
 
 HERE = Path(__file__).resolve().parent
@@ -141,6 +142,18 @@ def make_ledger(models, receipts):
             "summary": summary, "certificates": receipts, "branches": branches}
 
 
+def write_ledger(path, ledger, *, replace=False):
+    content = json.dumps(ledger, indent=2, sort_keys=True) + "\n"
+    if not replace:
+        with path.open("x", encoding="utf-8", newline="\n") as out:
+            out.write(content)
+        return
+    with NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=path.parent, delete=False) as out:
+        scratch = Path(out.name)
+        out.write(content)
+    scratch.replace(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("models", type=Path)
@@ -148,6 +161,8 @@ def main():
     parser.add_argument("--manifest", action="append", type=Path, default=[])
     parser.add_argument("--limit", type=int, default=1, help="maximum certificates checked in this run")
     parser.add_argument("--timeout", type=float, default=10, help="wall limit per certificate in seconds")
+    parser.add_argument("--checkpoint", action="store_true",
+                        help="atomically save coverage and print a receipt after each attempt")
     parser.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
     if args.limit < 0 or not isfinite(args.timeout) or args.timeout <= 0:
@@ -155,15 +170,22 @@ def main():
     if args.out.exists():
         parser.error("output path already exists")
     models = read_models(args.models)
-    paths = certificate_paths(args.manifest)
-    receipts = []
-    for index, (cert, digest) in enumerate(sorted(paths.items())):
-        receipt = (audit(args.models, models, cert, digest, args.timeout) if index < args.limit else
-                   {"filename": cert.name, "tree_sha256": digest, "status": "unreplayed"})
-        receipts.append(receipt)
+    paths = sorted(certificate_paths(args.manifest).items())
+    receipts = [{"filename": cert.name, "tree_sha256": digest, "status": "unreplayed"}
+                for cert, digest in paths]
     ledger = make_ledger(models, receipts)
-    with args.out.open("x", encoding="utf-8", newline="\n") as out:
-        out.write(json.dumps(ledger, indent=2, sort_keys=True) + "\n")
+    if args.checkpoint:
+        write_ledger(args.out, ledger)
+    for index, (cert, digest) in enumerate(paths[:args.limit]):
+        receipt = audit(args.models, models, cert, digest, args.timeout)
+        receipts[index] = receipt
+        if args.checkpoint:
+            ledger = make_ledger(models, receipts)
+            write_ledger(args.out, ledger, replace=True)
+            print(json.dumps(receipt, sort_keys=True), flush=True)
+    if not args.checkpoint:
+        ledger = make_ledger(models, receipts)
+        write_ledger(args.out, ledger)
     print(json.dumps(ledger["summary"], sort_keys=True))
     if any(r["status"] in {"timeout", "rejected"} for r in receipts):
         return 1
