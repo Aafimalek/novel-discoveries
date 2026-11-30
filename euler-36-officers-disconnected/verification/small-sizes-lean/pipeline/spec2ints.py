@@ -2,6 +2,7 @@ import sys
 def T(g,a,d): return 1513+36*g+6*a+(d-1)
 out=[]
 for item in sys.argv[1].split(','):
+    if item.startswith('r'): out.append(int(item[1:])); continue
     g,a,f=item.split(':'); g=int(g); a=int(a)
     if f.startswith('>='): out.append(T(g,a,int(f[2:])))
     elif f.startswith('<='):
