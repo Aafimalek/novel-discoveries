@@ -1,0 +1,5 @@
+command: python3 -B replay-eighteen-c2.py
+Python 3.13.17
+cd124ca0e7b6c10532c85d71421a12c5169a75e5e98c4838aff3a9afaaab55e1  replay-eighteen-c2.py (LF)
+Checked 13608 labeled relaxations of the C2 skeleton and its possible extra hole.
+Both tall margin at least 48 + 25L/4; short R margin at least 204 + 37L/6.
