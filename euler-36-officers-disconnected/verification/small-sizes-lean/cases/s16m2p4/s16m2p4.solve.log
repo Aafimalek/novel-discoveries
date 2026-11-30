@@ -1,0 +1,22 @@
+case s16m2p4 input 034a79ddda1b921abd514a6fa3b1742872295979e2afd49958bfd4cc9921fb43 solver kissat
+date 2026-11-30T17:52:38Z
+renumber.py 417d5588eb42e159e2a20dcae1ea8aa4db60fdf2b4ffd997f67971ca2624b79c
+drat-trim 463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef lrat-check e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14
+kissat 4.0.4
+s UNSATISFIABLE
+solver exit 20 (13 s)
+c 29136 of 270432 clauses in core                            
+c 30731 of 66500 lemmas in core using 3109537 resolution steps
+c 0 RAT lemmas in core; 1070 redundant literals in core lemmas
+drat-trim (29 s)
+core 29136 of 270432 clauses; 30731 additions
+c parsed a formula with 4247 variables and 29136 clauses
+c VERIFIED
+c allocated 1024 295002 42470
+c Added clauses = 59867.  Deleted clauses = 59725.  Max live clauses = 29137
+c verification time = 1.23 secs
+lrat-check core: VERIFIED
+additions 30731 hints 3109537
+034a79ddda1b921abd514a6fa3b1742872295979e2afd49958bfd4cc9921fb43  s16m2p4.cnf
+c55eb88d25f9e512e2e68b67e39ca962979410165751de766cc8dfabdcf4fd35  s16m2p4.core.cnf
+9617be0ff8e3c7f61ad9e30193d59aa04116d78d6eb1eb7f96c3393809fe07df  s16m2p4.core.lrat
