@@ -31,7 +31,7 @@ NEEDED = ("JointBranchOrderDraft", "WeightedClipping", "WeightedAntitone", "Weig
           "WeightedBranchGap", "WeightedAnchorRanks", "GateBounds", "CutPropagation")
 SOURCES = tuple(s for s in wbp.SOURCES if s[0].stem in NEEDED) + (
     (HERE / "GlobalReduction.lean",
-     "0000000000000000000000000000000000000000000000000000000000000000", True),
+     "12a9a54b546d56fc6463aa1386eb48d6a7ce3562ff9cb57ee6704a2b029288cb", True),
     (HERE / "DualReduction.lean",
      "16163879dc02357effb1022d67369988ef05bf3c914f7a6b7a67e4bade330a8a", True),
     (HERE / "ForkCuts.lean",
@@ -39,7 +39,7 @@ SOURCES = tuple(s for s in wbp.SOURCES if s[0].stem in NEEDED) + (
     (HERE / "LinearExtensionCount.lean",
      "b5462f4fb8767be07a6e1a22beeeb52a7de3273fbb9676fbab5429d2da805874", True),
     (HERE / "Counterexample10.lean",
-     "0000000000000000000000000000000000000000000000000000000000000000", True),)
+     "09134970a0703d06c1662c64b787ec313e7c25e419513896cf05a3d4bd2a2164", True),)
 NEW = {"GlobalReduction", "DualReduction", "ForkCuts", "LinearExtensionCount", "Counterexample10"}
 THEOREMS = {
     "BlockPropagation.exists_downset_twins",

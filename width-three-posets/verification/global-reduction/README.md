@@ -14,8 +14,8 @@ exactly 9 of the 397221 non-chain width-three posets have no such pair. Two
 independent programs compute this. For one of them,
 [`Counterexample10.lean`](Counterexample10.lean) checks the static half in the
 kernel. Every good pair either forks directly above `b`, which is never
-certifiable by a kernel-checked theorem, or has `Pr(a<b) > 2/3` by 13 exact
-counts that are computed but not proved in Lean. In the 9 posets, every good pair
+certifiable by a kernel-checked theorem, or has `Pr(a<b) > 2/3` by 13 comparison
+inequalities checked in Lean. In the 9 posets, every good pair
 with `Pr(a<b) ≤ 2/3` has a fork directly above `b`. The certificate method
 therefore needs a new argument at the bottom fork cut `{b}`. Each of the 9
 posets has a balanced pair, and each dual has a certified pair.
@@ -43,7 +43,7 @@ minimal labels. Certificates are the Lean `SingleCertificate` and
 | `GlobalCertificateReduction` holds for every width-three poset with ≤ 9 elements | Computation (`census3.py`, [log](census3-9.log); also `census.py`, [log](census-9.log)) |
 | `GlobalCertificateReduction` **fails** for exactly 9 of the 397221 non-chain width-three posets with 10 elements; in each, every good pair with `3c(b) ≤ 2t` forks directly above `b` | Computation, two independent programs (`census3.py`, [log](census3-10.log); `census-chain.py`, [log](census-chain-10.log); `independent.py`, [log](independent-nochain-10.log)) |
 | For one of them (`t = 637`): width ≤ 3, not a chain, and every good pair forks directly above `b` or lies in an explicit list of 13 pairs; if those 13 pairs have `Pr(a<b) > 2/3`, it has no certified pair and `¬ GlobalCertificateReduction` | Kernel-checked (`Counterexample.good_split`, `no_certifiedGoodPair`, `not_globalCertificateReduction_of_high`) |
-| Those 13 pairs do have `Pr(a<b) > 2/3` (exact counts, e.g. `431/637`) | Computation, two methods (`counterexample10.py`, [log](counterexample10.log)); not proved in Lean |
+| Those 13 pairs do have `Pr(a<b) > 2/3` | Kernel-checked (`Counterexample.high`) and two exact computations (`counterexample10.py`, [log](counterexample10.log)) |
 | The 9 posets all have balanced pairs, and their duals all have certified pairs | Computation (`independent.py`, [log](independent-nochain-10.log), [dual log](independent-nochain-10-dual.log)) |
 | `independent.py` and `hypotheses.py` agree on `t`, every `c(a,b)` and every certificate verdict for all 1601 non-chain posets with ≤ 7 elements (14833 good pairs) | Computation (`crosscheck.py`, [log](crosscheck-7.log)) |
 | Restricting the pair to downset twins fails, first at 6 elements | Computation (`census2.py`, [log](census2-9.log)); exact example below |
@@ -176,9 +176,11 @@ directly.
 `2t < 3c(a,b)` for those 13 pairs. [counterexample10.py](counterexample10.py)
 checks it exactly, with `t = 637` and the smallest probabilities `431/637`,
 `9/13` and `453/637`, by ideal dynamic programming and by enumerating all 637
-linear extensions ([log](counterexample10.log)). Lean does not count linear
-extensions here, so the refutation is kernel-checked only modulo these 13
-computed inequalities.
+linear extensions ([log](counterexample10.log)). The verified Lean enumerator checks `t = 637` and all 13 inequalities.
+The unconditional theorem `Counterexample.not_globalCertificateReduction`
+refutes the primal reduction. `Counterexample.hasBalancedPair` proves
+balance for this example using the exact count `321`. The strict build and
+all five target module audits are in `codex-counterexample10-audit.log`.
 
 ### Twin restriction fails at six elements
 
