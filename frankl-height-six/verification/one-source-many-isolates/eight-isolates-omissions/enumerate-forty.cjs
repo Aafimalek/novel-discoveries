@@ -78,16 +78,16 @@ function representatives(t,a){const src=bases(t,a),out=new Set();
 
 const budget = process.argv[2] === undefined ? 40 : Number(process.argv[2]);
 const group = process.argv[3];
-if (process.argv.length > 4 || (budget !== 40 && budget !== 41) ||
-    (group !== undefined && (budget !== 41 || !/^\d+,\d+$/.test(group)))) {
- throw new Error('usage: node enumerate-forty.cjs [40|41 [T,A]]');
+if (process.argv.length > 4 || ![40, 41, 42].includes(budget) ||
+    (group !== undefined && (budget === 40 || !/^\d+,\d+$/.test(group)))) {
+ throw new Error('usage: node enumerate-forty.cjs [40|41|42 [T,A]]');
 }
 const groups = tasks(budget).filter(([t,a]) => group === undefined || group === t+','+a);
 if (!groups.length) throw new Error('no groups match the requested exceptional-triple and four counts');
 const results=[];
 const pairs=rank(2);
 for(const [t,a,d] of groups){
- if (budget === 41) console.error(JSON.stringify({phase:"begin",t,a,d}));
+ if (budget >= 41) console.error(JSON.stringify({phase:"begin",t,a,d}));
  const r=enumerate(t,a,d,true);
  
  const surviving=new Set();
@@ -112,7 +112,7 @@ for(const [t,a,d] of groups){
  }
  const z={t,a,d,found:r.found.length,stars,exactTs,scored,surviving:[...surviving]};
  results.push(z);
- if (budget === 41) console.error(JSON.stringify({phase:"end",t,a,d,
+ if (budget >= 41) console.error(JSON.stringify({phase:"end",t,a,d,
    found:z.found,stars:z.stars,exactTs:z.exactTs,scored:z.scored,surviving:z.surviving.length}));
 }
 

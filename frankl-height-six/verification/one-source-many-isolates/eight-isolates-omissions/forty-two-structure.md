@@ -1,0 +1,221 @@
+# Three structural reductions at the 42-omission budget
+
+Assume a weak ground-minimal height-at-most-six Frankl counterexample
+with one forcing source, eight isolates, and \(L\ge4\) leaves. Write
+\(P\) for its source-containing isolate traces and \(B\) for the
+source-avoiding members. If \((d,a,b,c)\) count missing traces at
+ranks 3–6 and \(d+a+b+c\le42\), then
+
+1. At most one six is missing.
+2. Every present four has a present five-extension.
+3. Some four extending each pair is present.
+
+These are written reductions with an exact finite arithmetic check.
+The general 42-omission budget remains unresolved. The reductions
+are the prerequisites for extending the [41-budget projection](forty-one-omissions.md).
+
+Use \(S=\sum_T(b_T-\mathbf 1_{T\notin P})(2|T|-8)\le0\), where
+\(b_T\) is the exact avoiding slice size at \(T\).
+A present chain of length four, five or six above a trace
+gives the respective caps \(L+1,1,0\) on its avoiding slice.
+A strict comparable pair in an avoiding slice, joined with
+another avoiding member adding a trace point, gives a
+three-member avoiding chain. It is forbidden under four
+source-containing members. The avoiding full trace supplies
+at least \(8(L+1)\).
+
+## Two missing sixes
+
+Each missing six contains at least five missing fives. Those
+fives require at least ten missing fours within the six,
+since each missing five contains at least four missing fours,
+and a four lies in at most two fives of that six. Similarly,
+each missing four needs at least three missing triples and
+each triple lies in at most three fours of the six. Hence
+each missing six has at least as many internal missing triples
+as internal missing fours.
+
+Suppose the two sixes share at most four points. They require
+ten different missing fives, at least nineteen missing fours,
+and ten internal missing triples from the first six. At
+least nine of the second six's missing fours lie outside
+the first. Each has at most one triple from inside the first
+six and needs at least two other missing triples. Those
+outside triples have degree at most three into the missing
+fours of the second six. There are therefore at least six
+additional missing triples, forcing more than 42 holes.
+
+The two sixes instead share a five \(U\). Write them \(U+x,U+y\).
+They give \(b\ge9\), \(a\ge15\), and \(d\ge14\).
+For the last bound, each six has at least five missing fours
+containing its outer point and hence at least four internal
+missing triples containing that point. These four from
+one six add to the ten internal missing triples of the other.
+
+If either six had at least eleven internal missing fours,
+then it would also have at least eleven internal missing
+triples, hence \(d\ge15\). If both sixes had at least eleven
+missing fours then \(a\ge17\). If the other six instead had
+exactly ten, its missing fours are exactly the pairwise
+intersections of its five missing fives. Indeed the five
+missing fives supply twenty incidences into the ten fours,
+and each four supplies at most two. At most four of those
+fours lie entirely in \(U\): they are the intersections
+using \(U\) if it is missing. This again yields \(a\ge17\),
+so \(d+a+b+c\ge15+17+9+2=43\).
+Consequently each six contains exactly ten missing fours
+and exactly five missing fives.
+
+The common five \(U\) is missing, since otherwise every
+internal missing four of either six contains its outer
+point, requiring twenty different four holes. The four
+missing fours inside \(U\) from either side are the four
+fours containing a point \(w\in U\), which can initially
+depend on the side. In that six, all ten missing fours are
+the fours containing \(w\).
+
+If the two points \(w\) differ, there are only three shared
+four holes, giving \(a\ge17\) and therefore \(d=14\). The
+outside incidence argument then forces exactly ten internal
+missing triples in each six. These triples need degree three
+into the ten four holes, as they supply thirty incidences
+in total. So they are exactly the ten internal triples
+through that side's \(w\). For different \(w\), the
+two sets of triples meet in only three triples in \(U\),
+giving at least seventeen distinct missing triples.
+This is impossible.
+
+Thus the two sides have the same \(w\) and force at least
+41 omissions within \(U+x+y\): sixteen fours, nine fives,
+two sixes, and at least fourteen triples. Let \(z\) be the
+eighth isolate. There is at most one missing trace of rank
+at least three containing \(z\).
+
+Every trace of rank at most two has multiple four-extensions
+containing \(z\). One is present and extends through present ranks
+five to eight, since at most one of the traces containing \(z\)
+is a hole and there are multiple choices at each step before
+rank seven. This supplies a length-five chain, or length six
+if the original trace is present. Consequently all their scores
+are nonnegative.
+
+Every triple through \(z\) also has a present four-to-eight chain.
+A triple \(T\) avoiding \(z\) has this chain whenever its specific
+four-extension \(T\cup\{z\}\) is present. Only when the sole outside
+hole is a four can one triple fail this argument. Then that triple
+has a present five-to-eight chain through \(z\), so costs at most
+\(2L\), and the single extra hole is used, giving \(b=9,c=2\).
+
+Without such a rank-four outside hole,
+\(S\ge8(L+1)-2\cdot10-4\cdot3>0\) since all low scores are
+nonnegative. With the hole, \(S\ge8(L+1)-26-2L=6L-18>0\).
+This eliminates two missing sixes.
+
+## A present four with no present five-extension
+
+Let \(A\) be such a four. Its four extending fives and the
+sixteen single-replacement fours are missing as in the
+[41-budget proof](forty-one-structure.md#a-present-four-with-no-present-five-extension).
+The forced 48 triple incidences give \(d\ge20\), as only
+the four triples inside \(A\) have degree four and all
+other triples have degree at most two. Only two extra holes
+are available above \((d,a,b,c)\ge(20,16,4,0)\).
+
+If a six were missing, it would require five missing fives
+and ten missing fours within it. Thus the whole budget
+would be \((20,16,5,1)\), with the sixteen missing fours
+exactly the replacement fours. A six meeting \(A\) in \(k\)
+points contains only \(\binom{k}{3}(6-k)\) replacement fours,
+at most eight. Hence all sixes are present.
+
+Every other present four has at most one five-extension in
+common with \(A\), and at most two further missing five
+extensions. So it extends to a present five. Every triple
+not inside \(A\) has at most two of its four-extensions in
+the replacement pattern and at most two further missing
+extensions, so it has a present four distinct from \(A\).
+A trace of size at most two extends to such a noninternal
+triple. All their score contributions are nonnegative by the
+chain caps.
+
+An internal triple has the present four-member chain
+\(A\to 6\to7\to8\). At most one absent internal slice
+can repeat by the join obstruction under this chain. Its
+cost is at most \(2L\). If \(r\) internal triples are missing,
+\(48\le4r+2(22-r)\) gives \(r\ge2\); each of at most two
+present internal triples costs at most two. There are at
+most six missing fives. Hence \(S\ge8(L+1)-2L-4-12>0\).
+
+## A full missing four-star over a pair
+
+The proof at budget 41 supplies at least 36 mandatory holes,
+15 fours over the star pair \(U\) and at least 21 triples.
+The pair itself is absent, since otherwise union closure
+would force all thirty noncore triples from the star fours
+to be missing. Let \(g\) count missing fours outside the
+star. Here \(g+b+c\le6\). If \(b\ge4\) then \(g\le2\),
+so every missing five must contain \(U\) and needs an
+outside-star hole underneath it. An outside-star four can
+lie in at most one five containing \(U\), namely its union
+with \(U\) if that has rank five. Thus \(b\le g\le2\), a
+contradiction. So \(b\le3\) and \(c=0\).
+
+Outside the six core triples \(U+i\), an exceptional triple
+needs at least four extra four holes. Two such triples share
+at most one, so at most one exists with \(g\le6\). Every
+small trace other than \(U\) can extend to a nonexceptional
+triple, giving a nonnegative score, as in the 41-budget
+proof. The nonexceptional triples also have nonnegative scores.
+Every four extends to a present five because \(b\le3\).
+
+Two absent core slices with negative scores would both repeat,
+and would join to a trace of rank at most four, below a
+four-member chain starting at a present five. Thus at most
+one has negative score, with cost at most \(4L\). The one
+possible present core triple costs at most two. The one
+exceptional triple off the star costs at most \(2L\). This
+gives \(S\ge8(L+1)-4L-2-2L-6=2L>0\).
+
+## Consequence for regenerating the projection
+
+Let a triple be exceptional when all five of its four-extensions
+are missing. Even at budget 42 such a triple has a present
+five-extension: if all ten of its five-extensions were missing,
+each would require at least two missing fours besides the two
+containing the triple. Those twenty holes are distinct and
+disjoint from its five four-extensions. This already forces
+\(b\ge10,a\ge25,d\ge15\) by the triple/four incidence bound.
+
+The three reductions and the exceptional-triple observation
+recover the same chain caps and score assumptions as at 41:
+\(c\le1\), nonnegative score below rank three and on all
+nonexceptional triples, and the same repeat graph rule.
+A projection with budget 42 is therefore a valid next
+computation. The old residual counts and exclusion do not
+carry over. The full budget-42 enumeration has not run.
+
+## Checked focus at three exceptional triples and sixteen fours
+
+For the group \((t,a)=(3,16)\), the 42-budget projection yields 150
+score residuals. Enumerating the exact five- and six-hole choices
+retains 66 choices to test and leaves 18 after the exact repeat
+graph. These are six masks with \(d=16,17,18\), \(b=7,c=1\), and all
+three exceptional triples missing. The [earlier capacity proof](forty-one-omissions.md#six-masks-with-three-repeated-triples)
+uses present ranks four and above only, so it applies to \(d=18\)
+as well. It bounds \(|B|\) by 53 for \(L=4\) and 68 for \(L=5\).
+Both contradict \(|B|\ge|P|\ge219-42=177\). Thus the full focus
+group is excluded. The other groups remain untested at 42.
+
+From this directory, using Node.js and CPython:
+
+```sh
+python3 -B replay-forty-two-structure.py
+node --max-old-space-size=256 enumerate-forty.cjs 42 3,16 > projected-focus42.json
+python3 -B refine-forty-one.py projected-focus42.json refined-focus42.json --budget 42
+python3 -B exclude-forty-one.py refined-focus42.json --budget-42-focus
+```
+
+Omitting `3,16` stages the full budget-42 enumeration. The
+focus-specific exclusion command applies only to the checked group.
+The [receipt](forty-two-structure-replay.txt) pins the scripts,
+focused inputs, and exact output.

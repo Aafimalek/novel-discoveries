@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refine projected budget-41 score cases using exact five- and six-hole sets."""
+"""Refine projected score cases using exact five- and six-hole sets."""
 import argparse
 import json
 from itertools import combinations
@@ -35,7 +35,7 @@ def independent_number(exceptional, holes5, cap):
     return 0
 
 
-def refine(rows):
+def refine(rows, budget):
     input_cases = 0
     exact_cases = 0
     open_cases = []
@@ -48,7 +48,7 @@ def refine(rows):
         if (len(missing4) != row["a"] or list(exceptional) != row["exceptional"]
                 or list(eligible5) != row["possibleFives"]):
             raise ValueError("projected row disagrees with independent rank scan")
-        if row["a"] + row["b"] + row["c"] + row["d"] > 41 or row["c"] not in (0, 1):
+        if row["a"] + row["b"] + row["c"] + row["d"] > budget or row["c"] not in (0, 1):
             raise ValueError("projected row exceeds the scoped budget")
         input_cases += 1
         for holes5 in combinations(eligible5, row["b"]):
@@ -72,8 +72,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("projected", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--budget", type=int, choices=(41, 42), default=41)
     args = parser.parse_args()
-    result = refine(json.loads(args.projected.read_bytes()))
+    result = refine(json.loads(args.projected.read_bytes()), args.budget)
     with args.out.open("w", encoding="utf-8", newline="\n") as output:
         json.dump(result, output, separators=(",", ":"))
         output.write("\n")

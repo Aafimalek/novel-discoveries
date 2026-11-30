@@ -5,8 +5,8 @@ ground-minimal counterexample of height at most six, with one forcing
 source and $q$ isolated points, let $m$ count the missing
 source-containing isolate traces of cardinality at least three. Then:
 
-- If $q=7$, then $m\ge17$ by the leaf-weighted [twelve-](seven-isolates-omissions/twelve-omissions.md), [fourteen-](seven-isolates-omissions/fourteen-omissions.md) and [sixteen-omission](seven-isolates-omissions/sixteen-omissions.md) exclusions (earlier: $m\ge8$, then $m\ge9$).
-- If $q=8$, then $m\ge5$.
+- If $q=7$, then $m\ge18$ by the [seventeen-omission exclusion](seven-isolates-omissions/seventeen-omissions.md).
+- If $q=8$, then $m\ge42$ by the [41-omission exclusion](eight-isolates-omissions/forty-one-omissions.md).
 - If $q\ge9$, then $m\ge(q-8)\binom q2$.
 
 These are new necessary conditions, not exhaustive case exclusions or a
