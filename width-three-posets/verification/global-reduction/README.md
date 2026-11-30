@@ -78,7 +78,14 @@ the 9 failing posets, every good pair with `3c(b) ≤ 2t` has two minimal labels
 global reduction must either certify the cut `{b}` under a bottom fork, which needs
 information about `p = Pr(a<b)` such as the fork/diamond bound `p ≤ 5/18` and
 cannot come from static certificates, or allow the dual poset. The dual repairs
-all 9 failures. A dual version has not been formalized.
+all 9 failures. `DualReduction.lean` now checks that linear extensions correspond
+under rank reversal and that a balanced pair of the dual is balanced in the
+original after reversing its order. The checked theorem
+`widthThreeConjecture_of_dualReduction` derives the width-three conjecture
+from `DualCertificateReduction`. The latter quantifies over non-chain
+width-at-most-three posets and requires a certified good pair in the poset
+or its dual. This hypothesis remains open. The strict audit is in
+`codex-dual-reduction-audit.log`.
 
 ## Censuses
 
