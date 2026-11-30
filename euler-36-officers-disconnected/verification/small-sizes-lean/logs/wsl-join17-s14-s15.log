@@ -1,0 +1,43 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S14M1CoreOk  622ebda560e381c628b6cf1890050b21f48fd461c995533eb3adbe41ae846611  /var/tmp/claude-small/stage/s14m1/S14M1CoreOk.lean
+'Euler.Small.S14M1.coreOk' depends on axioms: [propext]
+== S14M1CoreOk peak_rss_kib=1910408
+== S14M1CoreOk ok (21 s)
+== S14M1Linked  a61990f7345a77b75fc5ea6684631036704d76369d581b4c3793a18b31730ddd  /var/tmp/claude-small/stage/s14m1/S14M1Linked.lean
+'LatinGap.Small.S14M1.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M1Linked peak_rss_kib=1946636
+== S14M1Linked ok (3 s)
+== S14M2CoreOk  68a2fa3b44005a32a5dc0e7a80f58ff2f721255d54f7044f2d862d08e81c0925  /var/tmp/claude-small/stage/s14m2/S14M2CoreOk.lean
+'Euler.Small.S14M2.coreOk' depends on axioms: [propext]
+== S14M2CoreOk peak_rss_kib=1925020
+== S14M2CoreOk ok (45 s)
+== S14M2Linked  11a289d4ab725df945ad78e46e477cfda45330795cdffd92eafe5e60360f984a  /var/tmp/claude-small/stage/s14m2/S14M2Linked.lean
+'LatinGap.Small.S14M2.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M2Linked peak_rss_kib=2226192
+== S14M2Linked ok (4 s)
+== SmallCard14  e58eff74e6c6d1cdbb14c195e56ee1a744072e2301af63d881ce6eb5c4f227e4  euler-36-officers-disconnected/verification/small-sizes-lean/SmallCard14.lean
+'LatinGap.Small.card_ne_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.fifteen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallCard14 peak_rss_kib=2292628
+== SmallCard14 ok (4 s)
+== S15M1CoreOk  380b39bce1ee361599995395b27f73a212f7c5484874a4a8d9ee4cf6e9049c17  /var/tmp/claude-small/stage/s15m1/S15M1CoreOk.lean
+'Euler.Small.S15M1.coreOk' depends on axioms: [propext]
+== S15M1CoreOk peak_rss_kib=1919948
+== S15M1CoreOk ok (25 s)
+== S15M1Linked  fbb8e75db0a75c3bfc47c6157db26031eea4b73747477f64461481b52c47af3e  /var/tmp/claude-small/stage/s15m1/S15M1Linked.lean
+'LatinGap.Small.S15M1.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S15M1Linked peak_rss_kib=1961300
+== S15M1Linked ok (4 s)
+== S15M2CoreOk  827a5d02bfd9b60c182635464fddc7ec041293f8a297b0bcd7843eb804c3b630  /var/tmp/claude-small/stage/s15m2/S15M2CoreOk.lean
+'Euler.Small.S15M2.coreOk' depends on axioms: [propext]
+== S15M2CoreOk peak_rss_kib=1957488
+== S15M2CoreOk ok (92 s)
+== S15M2Linked  62a78e60d85aacc552606e6421f7325fd4671a5636962b4e5c1fb2b66b2c9ed1  /var/tmp/claude-small/stage/s15m2/S15M2Linked.lean
+'LatinGap.Small.S15M2.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S15M2Linked peak_rss_kib=2997528
+== S15M2Linked ok (16 s)
+== SmallCard15  617ec2327ef7e346e84947caab1fc42565fbe3d24d86ad4f209353680c9f7b8b  euler-36-officers-disconnected/verification/small-sizes-lean/SmallCard15.lean
+'LatinGap.Small.card_ne_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.sixteen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallCard15 peak_rss_kib=3502084
+== SmallCard15 ok (6 s)
