@@ -15,7 +15,7 @@
 #include <string>
 #include <vector>
 using Mask = std::uint32_t;
-constexpr int n = 24;
+constexpr int n = 24, MAX_LOCAL_WORTH = 3;
 constexpr Mask ALL = (1u << n) - 1, POINTS = (1u << 12) - 1;
 std::array<Mask, n> adj{};
 std::vector<uint8_t> vLo, vHi, fLo, fHi;
@@ -152,28 +152,32 @@ static bool certifiedSix(Mask s) {
 }
 
 static bool geFree(Mask s, int k);
-// Every forced move must leave a response r with geFree(r, k-1).
+// F is monotone under inclusion. Optional extensions are dominated by the
+// unextended response, and the full leaf class dominates its forced subsets.
 static bool allMovesAnswered(Mask s, int k) {
   std::array<Mask, n> leafClass{};
-  for (int v = 0; v < n; ++v) if ((s >> v) & 1) { Mask nb = adj[v] & s;
-    if (__builtin_popcount(nb) == 1) leafClass[__builtin_ctz(nb)] |= 1u << v; }
-  auto answered = [&](Mask del, Mask ext) {
-    // responses: delete del plus any subset of ext, keep any component
-    Mask e = ext;
-    for (;;) {
-      Mask left = s & ~(del | e);
-      while (left) { Mask comp = closure(left & -left, left); if (geFree(comp, k - 1)) return true; left &= ~comp; }
-      if (e == 0) return false;
-      e = (e - 1) & ext;
-    }
-  };
-  for (int v = 0; v < n; ++v) if ((s >> v) & 1) {
-    Mask ext = 0;
-    for (int c = 0; c < n; ++c) if (((leafClass[c] >> v) & 1) && __builtin_popcount(leafClass[c]) >= 2) ext = leafClass[c] & ~(1u << v);
-    if (!answered(1u << v, ext)) return false;
+  for (Mask todo = s; todo; todo &= todo - 1) {
+    const int v = __builtin_ctz(todo);
+    const Mask neighbours = adj[v] & s;
+    if (__builtin_popcount(neighbours) == 1)
+      leafClass[__builtin_ctz(neighbours)] |= 1u << v;
   }
-  for (int c = 0; c < n; ++c) { Mask L = leafClass[c]; if (__builtin_popcount(L) < 2) continue;
-    for (Mask del = L; del; del = (del - 1) & L) if (__builtin_popcount(del) >= 2 && !answered(del, L & ~del)) return false; }
+  const auto answered = [&](Mask deletion) {
+    Mask left = s & ~deletion;
+    while (left) {
+      const Mask comp = closure(left & -left, left);
+      if (geFree(comp, k - 1)) return true;
+      left &= ~comp;
+    }
+    return false;
+  };
+  Mask singles = s;
+  for (Mask leaves : leafClass)
+    if (__builtin_popcount(leaves) >= 2) singles &= ~leaves;
+  for (Mask todo = singles; todo; todo &= todo - 1)
+    if (!answered(todo & -todo)) return false;
+  for (Mask leaves : leafClass)
+    if (__builtin_popcount(leaves) >= 2 && !answered(leaves)) return false;
   return true;
 }
 static bool ge(Mask s, int k) {
@@ -182,14 +186,17 @@ static bool ge(Mask s, int k) {
   bool res; int c;
   if (__builtin_popcount(s) < 2 || starCentre(s, c)) res = worth(s) >= k;
   else if (k <= 1) res = true;
-  else if (k <= 3 && usePathWorth && certifiedPath(s)) res = true;
-  else if (k <= 3 && useSixWorth && certifiedSix(s)) res = true;
+  else if (k <= MAX_LOCAL_WORTH && usePathWorth && certifiedPath(s)) res = true;
+  else if (k <= MAX_LOCAL_WORTH && useSixWorth && certifiedSix(s)) res = true;
   else if (k == 2 && !oneFanout(s)) res = true;
   else res = allMovesAnswered(s, k);
   if (res) vLo[s] = (uint8_t)k; else vHi[s] = (uint8_t)k;
   return res;
 }
 static bool geFree(Mask s, int k) {
+  // Above all local worths, a winning adversarial deletion of s restricts
+  // to one on every connected induced subgraph meeting the deletion.
+  if (k > MAX_LOCAL_WORTH) return ge(s, k);
   if (k <= fLo[s]) return true;
   if (k >= fHi[s]) return false;
   bool res = ge(s, k);

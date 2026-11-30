@@ -129,3 +129,7 @@ g++ -std=c++20 -O3 -Wall -Wextra -Werror witness_check.cpp -o "$SCRATCH/witness_
 python3 -B -c 'from replay import problem; p=problem(0); print(*p[0], sep="\n"); print(0, *p[2])' > "$SCRATCH/orbit0.txt"
 (ulimit -v 2500000; timeout 60 nice -n 10 "$SCRATCH/witness_check" 11 six < "$SCRATCH/orbit0.txt")
 ```
+
+The [exact compressed recurrence](threshold-moves.md) resolves the
+orbit-0 threshold-11 run in 0.90 seconds. Orbit 0 stays at game value
+10 with the six-vertex worths.
