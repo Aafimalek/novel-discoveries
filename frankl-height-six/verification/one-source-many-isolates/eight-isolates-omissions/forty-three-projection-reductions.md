@@ -157,3 +157,70 @@ Applying both bounds to the necessary group list excludes
 groups. Exactly 36 coarse groups remain. The updated
 [receipt](budget43-extra-incidence.log) records both derivations'
 group checks and the reduced list hash.
+
+## First bounded replay and the two-exception, fourteen-four group
+
+The bounded replay produced empty exact refinements in ((3,12)),
+((3,13)), ((5,15)), and ((5,16)). The ((2,14)) and
+((2,15)) enumeration attempts reached the wall limit. The
+former is excluded below by a written argument with an
+independent finite arithmetic check.
+
+Take (t=2) and (a=14). A nonpositive score requires
+(b+2cge12). With (c=0), (bge12), and the colex
+bound (3b+sigma(14)le56) gives (b=12). Write (A)
+for the complements of the fourteen missing fours.
+Equality forces (|partial A|=20). Suppose (A) uses
+at least seven labels. Some used label lies in (r)
+members with (1le rle8) by the degree sum 56.
+The shadow has two disjoint parts. Its part avoiding that
+label includes the lower shadow of the (14-r) other fours.
+Its part containing the label has the size of the lower
+shadow of the (r) underlying triples. The two colex bounds
+sum to at least 23 for every such (r). So (A) uses at
+most six labels. Each shadow triple can then have degree
+at most three, contradicting a missing five.
+
+With (c=1), the earlier bound (3b+25le56) gives
+(b=10). Fix the missing six and call fours and fives
+external if they contain at least one of the two points
+outside it. There are five or six internal missing fives,
+each requiring four internal four incidences. If there
+are six, at most two external fours remain, which cannot
+supply the twelve required external incidences from four
+external fives. If there are five, at most four external
+fours remain to supply at least fifteen incidences from
+five external fives. A five with both outside points has
+no internal four and therefore requires four external
+incidences. There can be at most one such missing five,
+since all five external missing fives permit at most sixteen
+incidences. An external missing four with both outside
+points would now have at most one incidence, giving at
+most (3cdot4+1=13) total. Every external missing four
+therefore has exactly one outside point. A five with both
+outside points has only two four-subsets of that kind, so
+it cannot be missing. Each remaining kind of external four
+can extend to at most three external fives with one outside
+point, giving at most twelve incidences. This contradicts
+the required fifteen.
+
+Thus the budget-43 projection has 31 open groups after these
+five exclusions, including ((2,15)). The replay receipts
+give pinned inputs. To test the arithmetic of the written
+exclusion, run `python3 -B audit43-two-fourteen.py`.
+
+From this directory, after the budget-43 stage, repeat the group
+projection and the exact finite refinement as follows.
+
+```sh
+for group in 2,14 2,15 3,12 3,13 5,15 5,16; do
+  out="$WORK/projected-${group/,/-}.json"
+  if (ulimit -v 2500000; timeout 14 nice -n 10 \
+       "$NODE" --max-old-space-size=256 "$WORK/enumerate-budget43.cjs" 43 "$group") > "$out"; then
+    python3 -B "$WORK/refine-budget43.py" "$out" "${out/projected/refined}" --budget 43
+  fi
+done
+```
+
+[Projection receipt](budget43-first-replay.log).
+[Written-case arithmetic receipt](budget43-two-fourteen.log).
