@@ -1,0 +1,3 @@
+'LatinGap.PairEncoding.Families.Transport.satLeaf' depends on axioms: [propext, Quot.sound]
+'LatinGap.PairEncoding.Families.Transport.satRawLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.Transport.satAnd' depends on axioms: [propext]

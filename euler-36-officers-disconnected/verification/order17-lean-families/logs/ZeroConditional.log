@@ -1,0 +1,3 @@
+'LatinGap.PairEncoding.Families.ZeroConditional.no_design_zero_overlap_of_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -22,11 +22,11 @@ Audit date 2026-11-29, updated 2026-11-30, branch `research/claude-euler-2026112
 | Size 17, degree facts | min freq ≥ 1; min freq ≥ 3 impossible; dichotomy freq-1 / (min 2 with a low in every group) | **K**: `seventeen_degree_dichotomy`, `seventeen_not_min_three` | none |
 | Size 17, degree 2, case split 1–5 | Exhaustive selection of the five sub-cases | **K**: `Structure17.minTwo_case_split` (each case an explicit `Prop`); normalization of each case to its archived formulas **W** | Per-case geometry→CNF links |
 | Size 17, all low pairs used | 17 diagrams C01–C17 | **K, one environment**: `AllUsedComplete.allUsed_seventeen_impossible` and `Structure17.not_allUsedCase` / `minTwo_remaining_cases` ([order17-lean-allused-unified](order17-lean-allused-unified/README.md)) | none |
-| Size 17, two neighbours in one group | 1 formula (q2) | Geometry→core model **K** (`Q2GeometryCore`, branch `research/claude-euler-families-20261130`); kernel refutation running; **D** | Kernel refutation + `Q2Linked` |
-| Size 17, two groups, high profile | 3 formulas | **D**; reduction **W** | same |
+| Size 17, two neighbours in one group | 1 formula (q2) | **K**: `Families.Q2Linked.no_design_two_neighbors_one_group` ([order17-lean-families](order17-lean-families/README.md); geometry→CNF, 13,843-row core, kernel LRAT replay, `exactRawCore`) | Join to `minTwo_remaining_cases` in one environment |
+| Size 17, two groups, high profile | 3 formulas | **D**; reduction **W**. Their README orders the two words through x like the single-overlap case, so the same anchor-order rows must be re-checked before linking | Anchor-order check, geometry link, refutation |
 | Size 17, two groups, low profile | 6 formulas | **D**; reduction **W** | same |
 | Size 17, single overlap | 1 formula | `one_geometry_model` **K** (families branch). **Correction:** the archived `one` CNF contains four anchor-order rows not justified by the written argument; the corrected 74,806-row CNF is **D** (drat-trim + lrat-check) | Kernel refutation (the LRAT is 1.38 GB; needs a smaller certificate) |
-| Size 17, zero overlap | 1 formula | `zero_geometry_model`, `no_design_zero_overlap_of_refutation` **K** (families branch); **D** | Kernel refutation |
+| Size 17, zero overlap | 1 formula | `zero_geometry_model`, `no_design_zero_overlap_of_refutation` **K**; **D** | Kernel refutation: the archived proof has 9,218 RAT lemmas and the replay driver accepts pure RUP only, so a `--plain` RUP proof of the core is needed |
 
 **2026-11-30 status.** The all-used family is closed unconditionally in Lean and joined to the case split, so at size 17 with minimum frequency two only cases 2–5 remain. A Lean agent works on sizes 14–16 (branch `research/claude-euler-small-20261130`).
 

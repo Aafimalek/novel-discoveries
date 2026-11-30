@@ -1,0 +1,7 @@
+c parsed a formula with 10646 variables and 74806 clauses
+c WARNING: Verification incomplete. Last line checked = 0
+c NOT VERIFIED
+c allocated 1024 757410 106460
+c Added clauses = 74806.  Deleted clauses = 0.  Max live clauses = 74806
+c verification time = 0.35 secs
+lrat-check exit 1

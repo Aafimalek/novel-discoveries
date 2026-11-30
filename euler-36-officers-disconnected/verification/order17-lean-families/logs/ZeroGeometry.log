@@ -1,0 +1,3 @@
+'LatinGap.PairEncoding.Families.zero_shape_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.zero_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.zero_geometry_model' depends on axioms: [propext, Classical.choice, Quot.sound]
