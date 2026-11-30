@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Stage the Lean kernel replay and the geometry link of one size-N formula.
 
-usage: stage.py NAME SIZE M CORE.cnf CORE.lrat OUTDIR [--hints H] [--cache C]
+usage: stage.py NAME SIZE M CORE.cnf CORE.lrat OUTDIR [--hints H] [--cache C] [--match]
+       stage.py NAME SIZE M - - OUTDIR --link-only [--match]
 
 Writes into OUTDIR (a new directory):
   FastRupDriver.lean            the banded RUP driver (copied from order17-lean-c15-c17)
@@ -9,7 +10,8 @@ Writes into OUTDIR (a new directory):
   <T>InputsNNNNN.lean           input-clause theorems, C clauses per module
   <T>KernelBandNNN.lean         RUP replay bands of at most H hints
   <T>KernelTerminal.lean        the band deriving the empty clause (`coreUnsat`)
-  <T>Linked.lean                checker run (`decide +kernel`) and the exclusion theorem
+  <T>CoreOk.lean                tiled kernel check of every core clause (SmallCheck)
+  <T>Linked.lean                the exclusion theorem
   build-order.txt, manifest.json
 The modules are compiled one at a time by build.sh, in build-order.txt order.
 """
@@ -28,6 +30,47 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def link_modules(args, tag, scope, ncore):
+    """The tiled clause check (imports the core definition only) and the geometry link."""
+    if args.match:
+        assert args.m == 1
+        checker, link_thm, sem = f"LatinGap.Small.okClauseM {args.size}", "no_design_of_refutation_match", "SmallMatchLink"
+    else:
+        checker, link_thm, sem = f"LatinGap.Small.okClause {args.size} {args.m}", "no_design_of_refutation", "SmallSemantics"
+    core_ok = f"{tag}CoreOk"
+    yield core_ok, f'''import {tag}ProofCore
+import {sem}
+import SmallCheck
+
+namespace {scope}
+
+-- Every clause of the refuted core passes the semantic clause checker.
+rup_core_check {scope}.core {ncore} coreOk ({checker})
+
+end {scope}
+
+#print axioms {scope}.coreOk
+'''
+    yield f"{tag}Linked", f'''import {tag}KernelTerminal
+import {core_ok}
+
+/-! Geometry link for case `{args.name}`: size {args.size}, minimum frequency {args.m}. -/
+
+namespace LatinGap.Small.{tag}
+
+open LatinGap
+
+/-- No linear saturated order-6 design of size {args.size} has minimum frequency {args.m}. -/
+theorem no_design {{D : Design 6}} (hL : Linear D) (hS : Saturated D) (hC : D.card = {args.size})
+    (hmin : ∀ x, {args.m} ≤ freq D x) {{x : Label 6}} (hx : freq D x = {args.m}) : False :=
+  {link_thm} _ {scope}.coreUnsat {scope}.coreOk hL hS hC hmin hx
+
+end LatinGap.Small.{tag}
+
+#print axioms LatinGap.Small.{tag}.no_design
+'''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
@@ -38,8 +81,26 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--hints", type=int, default=45000)
     ap.add_argument("--cache", type=int, default=1024)
+    ap.add_argument("--match", action="store_true", help="minimum one with matching clauses")
+    ap.add_argument("--link-only", action="store_true",
+                    help="(re)write only the CoreOk and Linked modules of an existing stage")
     args = ap.parse_args()
     out = args.out
+    if args.link_only:
+        tag = args.name.upper()
+        ncore = int((out / "core.cnf").read_bytes().splitlines()[0].split()[3])
+        for module, text in link_modules(args, tag, f"Euler.Small.{tag}", ncore):
+            (out / f"{module}.lean").write_text(text, encoding="utf-8", newline="\n")
+        order = (out / "build-order.txt").read_text(encoding="utf-8").split()
+        if f"{tag}CoreOk" not in order:
+            order.insert(order.index(f"{tag}Linked"), f"{tag}CoreOk")
+        (out / "build-order.txt").write_text("\n".join(order) + "\n", encoding="utf-8", newline="\n")
+        manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+        manifest["modules"] = order
+        (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8",
+                                           newline="\n")
+        print("wrote link modules", ncore)
+        return
     out.mkdir(parents=True)
     tag = args.name.upper()
     scope = f"Euler.Small.{tag}"
@@ -115,30 +176,8 @@ def main():
             finish(True)
     assert done, "proof does not derive the empty clause"
 
-    link = f"{tag}Linked"
-    lean(link, f'''import {tag}KernelTerminal
-import SmallSemantics
-
-/-! Geometry link for case `{args.name}`: size {args.size}, minimum frequency {args.m}. -/
-
-namespace LatinGap.Small.{tag}
-
-open LatinGap
-
-/-- Every clause of the refuted core passes the semantic clause checker. -/
-theorem coreOk : ({scope}.core.cnf).all (okClause {args.size} {args.m}) = true := by
-  decide +kernel
-
-/-- No linear saturated order-6 design of size {args.size} has minimum frequency {args.m}. -/
-theorem no_design {{D : Design 6}} (hL : Linear D) (hS : Saturated D) (hC : D.card = {args.size})
-    (hmin : ∀ x, {args.m} ≤ freq D x) {{x : Label 6}} (hx : freq D x = {args.m}) : False :=
-  no_design_of_refutation _ {scope}.coreUnsat coreOk hL hS hC hmin hx
-
-end LatinGap.Small.{tag}
-
-#print axioms LatinGap.Small.{tag}.coreOk
-#print axioms LatinGap.Small.{tag}.no_design
-''')
+    for module, text in link_modules(args, tag, scope, len(initial)):
+        lean(module, text)
     (out / "build-order.txt").write_text("\n".join(order) + "\n", encoding="utf-8", newline="\n")
     manifest = {"name": args.name, "size": args.size, "minimum": args.m,
                 "core_sha256": sha(out / "core.cnf"), "lrat_sha256": sha(args.lrat),

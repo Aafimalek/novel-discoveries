@@ -1,0 +1,68 @@
+manifest 75b75720f3bb9446e0f2535510a9d43715b39741d6f3d4fa45804e82cded1fd6
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source 0fb6c53947f9f16266c93e1b4f9142f917963f4f6ae55b675c52ebdc264d7284 S14M1Inputs00001.lean
+source 2e0d69f0c300c5a0ac00d3a5b0d6667ad6183ec011e92239fb1fd6c7225b5a07 S14M1Inputs01025.lean
+source 63493061f108ea9eb1c4de5782fcc52cb17062192f601e6f524338799e7a1754 S14M1Inputs02049.lean
+source 182c3e830d64e28c0df54143c9b14c2cc7f81bcd6f4000caf7c37c7073fe24a3 S14M1Inputs03073.lean
+source 1145747c1d46d4014342cc688ba7824a1d38d293a8505dca7a34a5888f730e9d S14M1Inputs04097.lean
+source d58cee5f10c2fa67f21a8e46017cdd201eeac29c021930acf3cba3bff0d72465 S14M1KernelBand001.lean
+source da558a02cee516dc20d55211bec4842af2abfe3a7e6dc5024f48109b6fa1c82e S14M1KernelBand002.lean
+source 671cb2cef6f25c03a312552ab211265d82675c7b6116d20a0e44db9fa79c5d35 S14M1KernelBand003.lean
+source e9092510f84b841ce969ca6d34db8c4cde30a78c5b8cd15dff7896858c089df6 S14M1KernelBand004.lean
+source 194c5e78639f360fecbb0bc1b2c850b64137484e01393f1720b76682909ae049 S14M1KernelTerminal.lean
+source 755a10e9d3ddc11937ae20f7aa957959da08cca8f6b74093a40703b980f72281 S14M1Linked.lean
+source 227a603849fa42f3fcbca0a957168879fe14f8203e6b4e8400b98243389513eb S14M1ProofCore.lean
+source 565778e60791574653cc53d8851e2c9f04a2b197f7753ee25b4c34d441ac938f S14M1KernelBand001.seeds.lrat
+source 9294eabd6c168d891c591be75ee6f78da1ff87112d6ecb35112e32d052675909 S14M1KernelBand001.steps.lrat
+source 95097d03d4049d22383604f01a829cc2df125408729cb7f7bf7a9f4180fc63fd S14M1KernelBand002.seeds.lrat
+source f3351b832aba5e1913562a616203ba9977c2546a20214b7932d84cf0059d8529 S14M1KernelBand002.steps.lrat
+source 5f96fda93d2646aaf40a159042610dfdd0fd7c75e3f5e1c66a9474ec8cc69344 S14M1KernelBand003.seeds.lrat
+source f55f12308d7052470254a471e642c8dfaa10d954ac3d2163407f3ece282e7123 S14M1KernelBand003.steps.lrat
+source 83af0e8579fdd1e93069e75ef1a34bb629e344c9560518fb28530de5a38ac637 S14M1KernelBand004.seeds.lrat
+source c5d1c06a3c8564c89e097e72218ce1e400176aa9f032d66e5c7af042aebeb690 S14M1KernelBand004.steps.lrat
+source 31f29a12d1c0521d50b55c4e34f4c7fbd7b88d4dc5ad12b8ea1feccfb68e83f4 S14M1KernelTerminal.seeds.lrat
+source e369a9f9a1eef85ddef5f8f325cf3b89d720aff2f412b1103d6db1f72d27d510 S14M1KernelTerminal.steps.lrat
+source 142e5c4a90e2f76a1365c006424d1d0a295bf458b7a3a62fb39785c11511ffef core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S14M1ProofCore  227a603849fa42f3fcbca0a957168879fe14f8203e6b4e8400b98243389513eb  /var/tmp/claude-small/stage/s14m1/S14M1ProofCore.lean
+== S14M1ProofCore peak_rss_kib=1098264
+== S14M1ProofCore ok (9 s)
+== S14M1Inputs00001  0fb6c53947f9f16266c93e1b4f9142f917963f4f6ae55b675c52ebdc264d7284  /var/tmp/claude-small/stage/s14m1/S14M1Inputs00001.lean
+== S14M1Inputs00001 peak_rss_kib=1100128
+== S14M1Inputs00001 ok (10 s)
+== S14M1Inputs01025  2e0d69f0c300c5a0ac00d3a5b0d6667ad6183ec011e92239fb1fd6c7225b5a07  /var/tmp/claude-small/stage/s14m1/S14M1Inputs01025.lean
+== S14M1Inputs01025 peak_rss_kib=1101140
+== S14M1Inputs01025 ok (7 s)
+== S14M1Inputs02049  63493061f108ea9eb1c4de5782fcc52cb17062192f601e6f524338799e7a1754  /var/tmp/claude-small/stage/s14m1/S14M1Inputs02049.lean
+== S14M1Inputs02049 peak_rss_kib=1098368
+== S14M1Inputs02049 ok (14 s)
+== S14M1Inputs03073  182c3e830d64e28c0df54143c9b14c2cc7f81bcd6f4000caf7c37c7073fe24a3  /var/tmp/claude-small/stage/s14m1/S14M1Inputs03073.lean
+== S14M1Inputs03073 peak_rss_kib=1108152
+== S14M1Inputs03073 ok (7 s)
+== S14M1Inputs04097  1145747c1d46d4014342cc688ba7824a1d38d293a8505dca7a34a5888f730e9d  /var/tmp/claude-small/stage/s14m1/S14M1Inputs04097.lean
+== S14M1Inputs04097 peak_rss_kib=1108944
+== S14M1Inputs04097 ok (9 s)
+== S14M1KernelBand001  d58cee5f10c2fa67f21a8e46017cdd201eeac29c021930acf3cba3bff0d72465  /var/tmp/claude-small/stage/s14m1/S14M1KernelBand001.lean
+'Euler.Small.S14M1.through5420' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M1KernelBand001 peak_rss_kib=1252044
+== S14M1KernelBand001 ok (70 s)
+== S14M1KernelBand002  da558a02cee516dc20d55211bec4842af2abfe3a7e6dc5024f48109b6fa1c82e  /var/tmp/claude-small/stage/s14m1/S14M1KernelBand002.lean
+'Euler.Small.S14M1.through5775' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M1KernelBand002 peak_rss_kib=1254048
+== S14M1KernelBand002 ok (92 s)
+== S14M1KernelBand003  671cb2cef6f25c03a312552ab211265d82675c7b6116d20a0e44db9fa79c5d35  /var/tmp/claude-small/stage/s14m1/S14M1KernelBand003.lean
+'Euler.Small.S14M1.through6111' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M1KernelBand003 peak_rss_kib=1294312
+== S14M1KernelBand003 ok (69 s)
+== S14M1KernelBand004  e9092510f84b841ce969ca6d34db8c4cde30a78c5b8cd15dff7896858c089df6  /var/tmp/claude-small/stage/s14m1/S14M1KernelBand004.lean
+'Euler.Small.S14M1.through6481' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M1KernelBand004 peak_rss_kib=1288980
+== S14M1KernelBand004 ok (84 s)
+== S14M1KernelTerminal  194c5e78639f360fecbb0bc1b2c850b64137484e01393f1720b76682909ae049  /var/tmp/claude-small/stage/s14m1/S14M1KernelTerminal.lean
+'Euler.Small.S14M1.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S14M1KernelTerminal peak_rss_kib=1233520
+== S14M1KernelTerminal ok (44 s)
+== S14M1Linked  755a10e9d3ddc11937ae20f7aa957959da08cca8f6b74093a40703b980f72281  /var/tmp/claude-small/stage/s14m1/S14M1Linked.lean
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+== S14M1Linked peak_rss_kib=2510508
