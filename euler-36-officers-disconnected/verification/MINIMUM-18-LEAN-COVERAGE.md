@@ -5,7 +5,7 @@ Target theorem (not yet proved in Lean):
     ∀ D : Design 6, Linear D → Saturated D → 18 ≤ D.card
     together with  ∃ D, Linear D ∧ Saturated D ∧ D.card = 18.
 
-Audit date 2026-11-29, branch `research/claude-euler-20261129`. Evidence labels:
+Audit date 2026-11-29, updated 2026-11-30, branch `research/claude-euler-20261129`. Evidence labels:
 **K** = kernel-checked Lean theorem with axiom audit `propext, Classical.choice, Quot.sound`;
 **K(sep)** = kernel-checked, but each case is in its own build, not yet composed into one environment;
 **D** = independently checked SAT certificate (DRAT-trim/lrat-check) for a generated CNF;
@@ -21,19 +21,21 @@ Audit date 2026-11-29, branch `research/claude-euler-20261129`. Evidence labels:
 | Size 17, degree 1 | 27 formulas (`order17-exact/degree-one`) | **D**; several numbered refutations **K**; reduction **W** | Geometry→CNF link for this family; remaining refutations |
 | Size 17, degree facts | min freq ≥ 1; min freq ≥ 3 impossible; dichotomy freq-1 / (min 2 with a low in every group) | **K**: `seventeen_degree_dichotomy`, `seventeen_not_min_three` | none |
 | Size 17, degree 2, case split 1–5 | Exhaustive selection of the five sub-cases | **K**: `Structure17.minTwo_case_split` (each case an explicit `Prop`); normalization of each case to its archived formulas **W** | Per-case geometry→CNF links |
-| Size 17, all low pairs used | 17 diagrams C01–C17 | Each diagram: `CnnLinked.allUsed_geometry_except_cnn` **K(sep)**. C17 was closed in this branch. Geometry→CNF reduction **K** (`order17-lean-allused-full-geometry`) | One composed theorem. See below. |
-| Size 17, two neighbours in one group | 1 formula | **D**; reduction **W** | Geometry link + refutation |
+| Size 17, all low pairs used | 17 diagrams C01–C17 | **K, one environment**: `AllUsedComplete.allUsed_seventeen_impossible` and `Structure17.not_allUsedCase` / `minTwo_remaining_cases` ([order17-lean-allused-unified](order17-lean-allused-unified/README.md)) | none |
+| Size 17, two neighbours in one group | 1 formula (q2) | Geometry→core model **K** (`Q2GeometryCore`, branch `research/claude-euler-families-20261130`); kernel refutation running; **D** | Kernel refutation + `Q2Linked` |
 | Size 17, two groups, high profile | 3 formulas | **D**; reduction **W** | same |
 | Size 17, two groups, low profile | 6 formulas | **D**; reduction **W** | same |
-| Size 17, single overlap | 1 formula | **D**; reduction **W** | same |
-| Size 17, zero overlap | 1 formula | **D**; reduction **W** | same |
+| Size 17, single overlap | 1 formula | `one_geometry_model` **K** (families branch). **Correction:** the archived `one` CNF contains four anchor-order rows not justified by the written argument; the corrected 74,806-row CNF is **D** (drat-trim + lrat-check) | Kernel refutation (the LRAT is 1.38 GB; needs a smaller certificate) |
+| Size 17, zero overlap | 1 formula | `zero_geometry_model`, `no_design_zero_overlap_of_refutation` **K** (families branch); **D** | Kernel refutation |
+
+**2026-11-30 status.** The all-used family is closed unconditionally in Lean and joined to the case split, so at size 17 with minimum frequency two only cases 2–5 remain. A Lean agent works on sizes 14–16 (branch `research/claude-euler-small-20261130`).
 
 So, relative to the full minimum, the formal part is the witness, the bound 14, and the all-used
 size-17 family case by case, plus (2026-11-30) the size-17 structural split: degree zero,
 the degree facts and the exhaustive case split 1–5. The all-used family is the only family with a
 geometry-to-CNF link in Lean.
 
-## Composing the all-used family (next runnable step)
+## Composing the all-used family (done 2026-11-30; history below)
 
 `order17-lean-c15-c17-geometry-link/ArchiveClosure.lean` proves
 `AllUsedArchiveClosure.impossible` from the C14 link plus explicit
