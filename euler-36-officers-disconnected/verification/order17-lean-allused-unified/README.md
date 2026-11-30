@@ -72,3 +72,18 @@ The other size-17 families, and sizes 14–16, are not covered here. See
   SingleOverlapCase ∨ ZeroOverlapCase`.
 
 Both audit to `propext`, `Classical.choice` and `Quot.sound`.
+
+## Case 2 (two neighbours in one group) joined (K)
+
+`MinTwoAfterQ2.lean` (logs/q2-join.log) imports `MinTwoRemaining` and the families
+branch's `Q2Linked`. The 84 q2 objects (`logs/q2-reused-objects.txt`) were built on
+Windows from the same sources. Each was verified byte for byte against its build receipt
+in `../order17-lean-families/logs/**/receipts.jsonl` before reuse; `FastRupDriver` and
+`C14GeometryDeps*` are identical to the Linux objects already on the path. It proves
+
+- `LatinGap.Structure17.not_twoNeighborsCase`: case 2 is impossible at size 17;
+- `LatinGap.Structure17.minTwo_cases_after_q2`: every linear saturated `Design 6`
+  of size 17 with minimum frequency two satisfies
+  `TwoGroupsCase ∨ SingleOverlapCase ∨ ZeroOverlapCase`.
+
+Both audit to `propext`, `Classical.choice` and `Quot.sound`.

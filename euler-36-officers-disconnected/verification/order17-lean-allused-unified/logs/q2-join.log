@@ -1,0 +1,6 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+35145810fe2843cf7c09514fa553f4899e2f55033728150356d563a9d1de5ef0  MinTwoAfterQ2.lean
+76
+'LatinGap.Structure17.not_twoNeighborsCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.minTwo_cases_after_q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MinTwoAfterQ2 elapsed_s=7.39 peak_rss_kib=6305848 exit=0
