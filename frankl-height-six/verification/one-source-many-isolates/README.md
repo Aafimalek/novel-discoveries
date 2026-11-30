@@ -168,4 +168,6 @@ computed 17-omission configuration (a deep triple beside a missing complementary
 four) for which no fixed weighted sum of the frequency inequalities suffices (written analysis).
 With weights depending on the counterexample, a coupling lemma and a bound for rank-three
 slices, [seventeen-c1.md](seven-isolates-omissions/seventeen-c1.md) excludes that configuration
-when both slices are tall (written + two exact replays, log `seventeen-c1.log`). The other numbers of forcing sources are not covered here.
+when both slices are tall (written + two exact replays, log `seventeen-c1.log`);
+[seventeen-c2.md](seven-isolates-omissions/seventeen-c2.md) does the same for C2 with one fixed
+weighting (log `seventeen-c2.log`). The other numbers of forcing sources are not covered here.

@@ -12,7 +12,8 @@ weighting only.
 |---|---|
 | C1, both slices tall | excluded: [seventeen-c1.md](seventeen-c1.md) |
 | C1, at most one slice tall | open |
-| C2, both slices tall | see [seventeen-c2.md](seventeen-c2.md) if present; otherwise open |
+| C2, both slices tall | excluded: [seventeen-c2.md](seventeen-c2.md) |
+| C2, at most one slice tall | open |
 | ordinary, star, present deep, short deep slice, deep + missing five, two missing fives | open |
 
 This note records why the method of

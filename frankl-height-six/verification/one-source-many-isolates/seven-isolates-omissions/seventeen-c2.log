@@ -1,0 +1,17 @@
+Python 3.13.17
+v26.13.1
+b1c09ff34013176495391972467f5e464fbee9691c0f7fd9a9701e2335da6697 *replay-seventeen-c2.py
+d7c16c422f85fd4e3ed62cc77c7ccb00cdfb109e57bb087c29235b5b50df6bcd *replay-seventeen-c2-independent.mjs
+
+== python replay-seventeen-c2.py 60
+union-closed C2 instances: 324
+exact range 5..60: min weighted sum 628/5 (~125.600) at L=5, sides=(1, 1, 1, 1), R-triple=25
+tail: weakest coefficient 25/4 (~6.2500), constant 82 (~82.000)
+C2 BUDGET-SEVENTEEN CHECK PASSED
+== exit 0
+
+== node replay-seventeen-c2-independent.mjs 30
+instances 324; L=5..30; min weighted sum 125.6000 at L=5
+tail: weakest coefficient 6.25 with constant 82 (positive constant: holds for all L)
+INDEPENDENT C2 CHECK PASSED
+== exit 0

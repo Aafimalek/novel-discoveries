@@ -1,0 +1,23 @@
+(P) t=8, a=0: 0 repeat sets (packing bound forbids 8)
+t=5 a=2 extra<=1: 110 admissible configurations; min (3*r5+u4, r5, u4) = (8, 2, 2); need >= 1
+   minimiser: [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 4], [4, 5, 6]] fours: [[0, 1, 2, 3], [0, 1, 2, 4]]
+t=6 a=2 extra<=0: 16 admissible configurations; min (3*r5+u4, r5, u4) = (14, 4, 2); need >= 6
+   minimiser: [[0, 1, 2], [0, 1, 3], [0, 4, 5], [0, 4, 6], [1, 2, 3], [4, 5, 6]] fours: [[0, 1, 2, 3], [0, 4, 5, 6]]
+t=7 a=1 extra<=0: 24 admissible configurations; min (3*r5+u4, r5, u4) = (37, 12, 1); need >= 10
+   minimiser: [[0, 1, 2], [0, 1, 3], [0, 2, 3], [0, 4, 5], [1, 2, 3], [1, 4, 6], [2, 5, 6]] fours: [[0, 1, 2, 3]]
+exceptional pair, o=3, a=0: 900 configurations; min g = 6; need >= 4
+ALL BUDGET-EIGHT FINITE CHECKS PASSED
+
+== independent
+t=8 a=0 families: 0
+t=5 a=2 extra<=1: 17220 labelled configurations, min gain 8, need 1
+t=6 a=2 extra<=0: 1120 labelled configurations, min gain 14, need 6
+t=7 a=1 extra<=0: 840 labelled configurations, min gain 37, need 10
+exceptional o=3: 900 configurations, min gain 6, need 4
+INDEPENDENT CHECK PASSED
+
+Python 3.13.17
+v26.13.1
+6aba6e0a075746ad7da53aefff3574746a24289cea8d5729e5b586a267da3de1 *replay-eight-budget.py
+6830efbad5c3adc048c1ec3d4453ac9185a73ebf3699d0a79f568836dae73571 *replay-eight-budget-independent.mjs
+c8f0ca7ad311687e2ff230ea86a9bd8ce626ed5a9526250a923660a03a87adce *eight-omissions.md
