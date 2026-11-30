@@ -178,7 +178,8 @@ five extra omissions. Hence there is one such (R): either
 (J)-triple (Q) (C2). Selecting three missing subtriples
 gives the corresponding budget-seventeen pattern, with at most
 one further triple or four omission. The [C2 extension](eighteen-c2.md)
-is excluded separately. The C1 extension remains open.
+is excluded separately, and the [budget-eighteen proof](eighteen-omissions.md)
+closes the C1 extension.
 
 Run `python3 -B replay-eighteen-reductions.py` for the exact finite
 counts and score checks. [Replay receipt](eighteen-reductions.log).

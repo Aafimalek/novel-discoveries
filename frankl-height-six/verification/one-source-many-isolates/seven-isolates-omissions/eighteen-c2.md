@@ -93,7 +93,8 @@ This checks the slice-support facts on a superset of the relevant
 patterns. Run `python3 -B replay-eighteen-c2.py`.
 [Replay receipt](eighteen-c2.log).
 
-The surviving budget-eighteen class has (R=J), with a tall
+The remaining class after this reduction has (R=J), with a tall
 (T_0)-slice, all fives present, and one extra triple or four
 omission beyond the C1 skeleton. The budget-seventeen exclusions
-cover the C1 skeleton with no extra omission.
+cover the C1 skeleton with no extra omission. The
+[budget-eighteen proof](eighteen-omissions.md) closes the extension.

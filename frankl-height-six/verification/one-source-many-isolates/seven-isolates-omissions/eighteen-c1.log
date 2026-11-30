@@ -1,0 +1,5 @@
+command: python3 -B replay-eighteen-c1.py
+Python 3.13.17
+725a1b11f7a87c2eb92c844850507c3b1defabcb642b3935c2bd981d889d6a0d  replay-eighteen-c1.py (LF)
+Checked 12 repeated-triple mixed-four obstructions and all five repeat counts.
+Both-tall adjusted margin: min 785/3 for L=5..11, and at least 146/15 starting at L=12.
