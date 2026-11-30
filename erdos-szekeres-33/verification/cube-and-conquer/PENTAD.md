@@ -77,5 +77,9 @@ accepted the packet-conflict pilot `0011:1` on its exact derived
 input. These are recorded in [the pilot logs](pentad-pilots.txt).
 A subsequent serial run accepted all 74 packet-conflict leaves
 on their exact ordered inputs. [All checker receipts](pentad-lrat/README.md).
+
+A different open pilot used the all-positive five-label packet in
+canonical root `1111:23`, and switched Kissat to `--sat` with seed 13.
+It exited 124 after 50 seconds. [Input, partial trace hash and solver log](pentad-positive-pilot.txt).
 The [partition receipt](pentad-replay.txt) gives the exact hashes and
 independent tree and packet checks.
