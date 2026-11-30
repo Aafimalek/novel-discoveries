@@ -1,0 +1,62 @@
+manifest 34b42ecf6b08155c247ef01aab3b4a036dd1f7b9e6f4c8af34b095562ac61b56
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source aafa4fba7bfb21ede6381ded69bfa7d6a10d11c6ba81a07531c630f483cff4ce S15M1Inputs00001.lean
+source f604f12561dd02d488df67bc085458d28f263150f3ba38bb1931d20fc01f0061 S15M1Inputs01025.lean
+source 2de8791361e735aa0c05cd0c9c7be16a76455a29a49edbee66415e369c2a100c S15M1Inputs02049.lean
+source efd22fc569781fdf6da676d6b6ce76851aa725279e11d8ed83d238627468588a S15M1Inputs03073.lean
+source 91d11f2de99e883503da30c6126b208e05895419fca2cd1595611d9b05f9e47e S15M1Inputs04097.lean
+source fbc60d389401c36a24944c695be3f810da26c480337408f3869e65ecf88e792c S15M1Inputs05121.lean
+source 40794765d9f2b3fdb62eda0e2b181498044989c86368d61e18daa76993af5fcc S15M1Inputs06145.lean
+source a6ad4aaf30d85580d1ca14737e66fb8b7a67ff861c63f6ea34b635c91880d060 S15M1KernelBand001.lean
+source 777baa0bc8b7af8a7b69e702478a17c1e6f1b2ef41d520fe74f36f9283fb55cd S15M1KernelBand002.lean
+source f1bf5084660fbdb61ca61aa4f9731755aa1629c72a6d6908340eb890f29c50b4 S15M1KernelBand003.lean
+source 705a894f85766630d302aed03c0bf63a22883e0c045f760d27c875dcd6238f2a S15M1KernelBand004.lean
+source dc31fc198c720fb876f87526658fdeb5c57261766cbb31ab24a77201eeb0401a S15M1KernelBand005.lean
+source 9ee683b938814f1f3118d42c6189701694490c3a25af6111d53fe32a9a1d8754 S15M1KernelTerminal.lean
+source 116e75919f0d4edf4ff9370ab53630bc69bea6d425c4330ebcef5ab0fb5a06a4 S15M1Linked.lean
+source c5e21ac150391f1de804669976ef8730bbfd9fc0173d4abda5dc954844cd216b S15M1ProofCore.lean
+source 3b2b5bbe2315ce42529e2ceb382840ac09b5fe5384d159e74bd43fd8de86f2fa S15M1KernelBand001.seeds.lrat
+source c5f09b52581472ee10fd61d5b095a9606e0904cde98fd140b3bef12db0546b40 S15M1KernelBand001.steps.lrat
+source 4a86b03c57c838b2454d5f3da95e7ad4ca7328e1dd7bc4a4fe5560e72e59c5e4 S15M1KernelBand002.seeds.lrat
+source 1f84a548baf7630bbfb1cf3fb985db169f938354b046e3927b53bdcf762f5888 S15M1KernelBand002.steps.lrat
+source e2951e2816b0825e4de98dceef09b3f7396fec66198b992975ea30c31fcd26f1 S15M1KernelBand003.seeds.lrat
+source 62f5c663c5bced165fc37c3cf8458f7c62f8063c7a44db0556961357c23cf111 S15M1KernelBand003.steps.lrat
+source ed572fd34b48d5a79171e9f61a5ef21eef43444710a786b762546cce0fc8ecf7 S15M1KernelBand004.seeds.lrat
+source 5bbed1a61c49b004a1f98823420170a284b3f227be3665299d199b55dff96cef S15M1KernelBand004.steps.lrat
+source d8d2d5f558650a6274ec87a3740d4dd401483ccdda7aafb910775e7450e07e31 S15M1KernelBand005.seeds.lrat
+source 4dc791d2c17a4c478a5ce4cc96c53f9e0ebaa8bd6ed6ff82890fd2d7e796594e S15M1KernelBand005.steps.lrat
+source 2ff0188e570861c648837a5d87425d7df6efbc97544728ff086065ad442a2c7c S15M1KernelTerminal.seeds.lrat
+source 4feb9132b93cc0957f888a2a1d3161ac104b736d857c6f3ec1e8e9d9a450b8b6 S15M1KernelTerminal.steps.lrat
+source 0df6d75f5516d0cd75c973f84ecc25d6f03b48c8a07f00a7482b05c3512841a6 core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S15M1ProofCore  c5e21ac150391f1de804669976ef8730bbfd9fc0173d4abda5dc954844cd216b  /var/tmp/claude-small/stage/s15m1/S15M1ProofCore.lean
+== S15M1ProofCore peak_rss_kib=1115632
+== S15M1ProofCore ok (9 s)
+== S15M1Inputs00001  aafa4fba7bfb21ede6381ded69bfa7d6a10d11c6ba81a07531c630f483cff4ce  /var/tmp/claude-small/stage/s15m1/S15M1Inputs00001.lean
+== S15M1Inputs00001 peak_rss_kib=1111928
+== S15M1Inputs00001 ok (13 s)
+== S15M1Inputs01025  f604f12561dd02d488df67bc085458d28f263150f3ba38bb1931d20fc01f0061  /var/tmp/claude-small/stage/s15m1/S15M1Inputs01025.lean
+== S15M1Inputs01025 peak_rss_kib=1117632
+== S15M1Inputs01025 ok (11 s)
+== S15M1Inputs02049  2de8791361e735aa0c05cd0c9c7be16a76455a29a49edbee66415e369c2a100c  /var/tmp/claude-small/stage/s15m1/S15M1Inputs02049.lean
+== S15M1Inputs02049 peak_rss_kib=1108496
+== S15M1Inputs02049 ok (9 s)
+== S15M1Inputs03073  efd22fc569781fdf6da676d6b6ce76851aa725279e11d8ed83d238627468588a  /var/tmp/claude-small/stage/s15m1/S15M1Inputs03073.lean
+== S15M1Inputs03073 peak_rss_kib=1115420
+== S15M1Inputs03073 ok (8 s)
+== S15M1Inputs04097  91d11f2de99e883503da30c6126b208e05895419fca2cd1595611d9b05f9e47e  /var/tmp/claude-small/stage/s15m1/S15M1Inputs04097.lean
+== S15M1Inputs04097 peak_rss_kib=1116884
+== S15M1Inputs04097 ok (7 s)
+== S15M1Inputs05121  fbc60d389401c36a24944c695be3f810da26c480337408f3869e65ecf88e792c  /var/tmp/claude-small/stage/s15m1/S15M1Inputs05121.lean
+== S15M1Inputs05121 peak_rss_kib=1106796
+== S15M1Inputs05121 ok (10 s)
+== S15M1Inputs06145  40794765d9f2b3fdb62eda0e2b181498044989c86368d61e18daa76993af5fcc  /var/tmp/claude-small/stage/s15m1/S15M1Inputs06145.lean
+== S15M1Inputs06145 peak_rss_kib=1090448
+== S15M1Inputs06145 ok (6 s)
+== S15M1KernelBand001  a6ad4aaf30d85580d1ca14737e66fb8b7a67ff861c63f6ea34b635c91880d060  /var/tmp/claude-small/stage/s15m1/S15M1KernelBand001.lean
+'Euler.Small.S15M1.through7371' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S15M1KernelBand001 peak_rss_kib=1317632
+== S15M1KernelBand001 ok (108 s)
+== S15M1KernelBand002  777baa0bc8b7af8a7b69e702478a17c1e6f1b2ef41d520fe74f36f9283fb55cd  /var/tmp/claude-small/stage/s15m1/S15M1KernelBand002.lean
+'Euler.Small.S15M1.through7767' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S15M1KernelBand002 peak_rss_kib=1282828

@@ -42,7 +42,7 @@ def partner(g):
     return 1 if g == 0 else 0
 
 
-def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False, match=False):
+def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False, match=False, t5=False, isolated=False):
     rows = []
     families = []
 
@@ -179,6 +179,18 @@ def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_comm
                     for b in range(1, 7):
                         if a + b > 2 * size - 25 and (a == 1 or a + b - 1 <= 2 * size - 25)                                 and (b == 1 or a + b - 1 <= 2 * size - 25):
                             add("matching", [-T(i, 0, a), -T(j, 0, b)])
+        if t5 and m == 1 and 1 <= size - 14 <= 6:
+            # perfect unused matching between the nonzero labels of i, j forces every nonzero
+            # label of k to frequency >= 3, so f(k,0) <= size - 15
+            from itertools import permutations
+            for k in (1, 2, 3):
+                i, j = [g for g in (1, 2, 3) if g != k]
+                for pi in permutations(range(1, 6)):
+                    add("t5", [-T(k, 0, size - 14)] + [P(i, j, a, pi[a - 1]) for a in range(1, 6)])
+        if isolated and m == 1:
+            # EXPERIMENT ONLY (no Lean proof): no word with four frequency-one labels
+            for u in product(N6, repeat=4):
+                add("isolated", [-W(u)] + [T(g, u[g], 2) for g in range(4)])
         if coord_sort:
             # coordinates 1..3 sorted by the frequency of their anchor label 0
             for g in (1, 2):
@@ -203,10 +215,12 @@ def main():
     ap.add_argument("--cand", action="store_true")
     ap.add_argument("--coord-sort", action="store_true")
     ap.add_argument("--match", action="store_true")
+    ap.add_argument("--t5", action="store_true")
+    ap.add_argument("--isolated", action="store_true")
     ap.add_argument("--max-common", type=int, default=2)
     args = ap.parse_args()
     nv, rows, fams = build(args.size, args.m, not args.no_sort, args.rect,
-                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort, match=args.match)
+                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort, match=args.match, t5=args.t5, isolated=args.isolated)
     with open(args.out, "w", newline="\n") as f:
         f.write(f"p cnf {nv} {len(rows)}\n")
         for r in rows:
