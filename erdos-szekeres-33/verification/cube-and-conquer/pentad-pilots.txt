@@ -1,0 +1,162 @@
+Pentad open pilot 0011:2
+Command after cd OUT/pilot-open:
+  (ulimit -v 2500000; timeout 60 nice -n 10 KISSAT --unsat --factor=false leaf.cnf leaf.drat)
+Exit 124. No open leaf closed.
+
+8cd23830329cdb8b0f6f875aff4829935079c9abfd45906d159e5e6800a0d5ee  leaf.cnf
+7af922816deb724feba81b32159ce48c47b6ce51be3a6289747008ab35e04bfa  /var/tmp/claude-tools/kissat/build/kissat
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  /var/tmp/claude-tools/drat-trim/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
+cd373982aaadf98a8a25cd26e58be5f9877be369951fb3041504b116f6baf835  leaf.drat
+
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c
+c Version 4.0.4 8af8e56f174b778aef3aa45af9f739b2a5f492c2
+c gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 -W -Wall -O3 -DNDEBUG
+c Sun Nov 29 17:42:45 UTC 2026 Linux Aafi-Datumquest 6.18.58.1-microsoft-standard-WSL2 x86_64
+c
+c ---- [ proving ] -----------------------------------------------------------
+c
+c opened and writing proof to DRAT file:
+c
+c   leaf.drat
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   leaf.cnf
+c
+c parsed 'p cnf 37365 474154' header
+c closing input after reading 8630242 bytes (8 MB)
+c finished parsing after 0.30 seconds
+c
+c ---- [ options ] -----------------------------------------------------------
+c
+c --factor=false                   (different from default 'true')
+c --stable=0                       (different from default '1')
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1  binary           remaining
+c        MB reductions conflicts size  tier2     irredundant
+c         level restarts redundant glue  trail           variables
+c
+c *  0.30 28 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 61339 401766 28578 76%
+c (  0.64 37 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 61339 401766 28578 76%
+c .  0.72 37 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 86544 375174 28578 76%
+c )  1.22 35 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 86680 375174 28578 76%
+c {  1.49 38 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 86680 375174 28578 76%
+c -  5.06 39 71 0 1 259 20 1000 721 2.7 25 9 6 14 46% 86682 375174 28578 76%
+c -  7.66 39 71 0 2 410 18 2001 1257 2.6 25 10 6 15 47% 86684 375174 28578 76%
+c u 10.16 39 74 0 2 546 19 2700 1826 2.6 26 10 6 15 49% 86684 375174 28578 76%
+c v 10.39 39 74 0 2 546 19 2700 1804 2.6 26 10 6 15 49% 86684 375174 28578 76%
+c w 10.51 39 74 0 2 546 19 2700 1804 2.6 26 10 6 15 49% 86684 375174 28578 76%
+c x 10.63 40 74 0 2 546 19 2700 1804 2.6 26 10 6 15 49% 86684 372016 28578 76%
+c t 10.72 40 74 0 2 546 19 2700 1804 2.6 26 10 6 15 49% 86151 372016 28578 76%
+c - 12.37 40 76 0 3 648 18 3415 1960 2.6 27 10 7 17 49% 86151 372016 28578 76%
+c - 15.92 41 74 0 4 861 16 5147 2893 2.7 28 10 7 16 49% 86152 372016 28578 76%
+c - 20.14 41 72 0 5 1047 15 7148 3884 2.8 29 10 7 16 50% 86154 372016 28578 76%
+c u 24.23 40 71 0 5 1098 13 8311 4865 3.0 31 10 7 16 50% 86176 372016 28578 76%
+c v 24.92 40 71 0 5 1098 13 8311 4812 3.0 31 10 7 16 50% 86176 372016 28578 76%
+c w 25.34 41 71 0 5 1098 13 8311 4812 3.0 31 10 7 16 50% 86176 372016 28578 76%
+c x 25.73 41 71 0 5 1098 13 8311 4812 3.0 31 10 7 16 50% 86176 366880 28578 76%
+c t 27.83 41 71 0 5 1098 13 8311 4812 3.0 31 10 7 16 50% 85741 366880 28578 76%
+c
+c seconds  switched    rate       size/glue  tier1     binary           remaining
+c        MB reductions  conflicts       size   tier2       irredundant
+c         level  restarts    redundant     glue    trail           variables
+c
+c - 30.70 41 71 0 6 1175 13 9385 4477 2.9 30 10 6 16 50% 85741 366880 28578 76%
+c o 32.27 41 72 0 6 1240 13 10032 5117 2.9 30 10 6 16 50% 85742 366880 28578 76%
+c - 35.98 41 71 0 7 1362 12 11835 5453 2.9 31 10 6 16 50% 85744 366880 28578 76%
+c s 41.16 41 72 0 7 1533 12 13495 7108 2.9 31 11 6 16 51% 85762 366547 28578 76%
+c e 42.14 44 72 0 7 1533 12 13495 7108 2.9 31 11 6 16 51% 68188 373351 23072 62%
+c 2 42.15 44 72 0 7 1533 12 13495 7108 2.9 31 11 6 16 51% 68185 373351 23072 62%
+c s 42.68 45 72 0 7 1533 12 13495 7108 2.9 31 11 6 16 51% 68185 373277 23072 62%
+c ^ 42.72 45 72 0 7 1533 12 13495 7108 2.9 31 11 6 16 51% 68185 373277 23072 62%
+c - 44.86 46 72 0 8 1635 12 14482 4432 2.9 31 11 6 16 51% 68187 373277 23072 62%
+c u 50.63 46 72 0 8 1866 12 17012 6544 2.9 31 11 6 16 51% 68193 373277 23072 62%
+c v 51.13 46 72 0 8 1866 12 17012 6477 2.9 31 11 6 16 51% 68193 373277 23072 62%
+c w 51.33 46 72 0 8 1866 12 17012 6477 2.9 31 11 6 16 51% 68193 373277 23072 62%
+c x 51.59 46 72 0 8 1866 12 17012 6477 2.9 31 11 6 16 51% 68193 364709 23072 62%
+c t 51.69 46 72 0 8 1866 12 17012 6477 2.9 31 11 6 16 51% 67202 364709 23072 62%
+c - 52.32 46 72 0 9 1873 12 17311 5378 2.9 31 11 6 17 51% 67202 364709 23072 62%
+c - 58.05 46 70 0 10 2084 11 20311 6639 3.0 32 11 6 16 51% 67208 364709 23072 62%
+c o 58.15 46 70 0 10 2086 11 20374 6702 3.0 32 11 6 16 51% 67208 364709 23072 62%
+c caught signal 15 (SIGTERM)
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c          48.30   80.92 %  search
+c          48.30   80.92 %  focused
+c           9.90   16.59 %  simplify
+c           8.33   13.96 %  probe
+c           4.67    7.82 %  vivify
+c           2.08    3.48 %  eliminate
+c           2.06    3.45 %  sweep
+c           1.02    1.72 %  subsume
+c           0.87    1.46 %  congruence
+c           0.60    1.01 %  lucky
+c           0.58    0.98 %  preprocess
+c           0.46    0.77 %  substitute
+c           0.30    0.50 %  parse
+c           0.18    0.31 %  reduce
+c           0.17    0.28 %  transitive
+c           0.11    0.18 %  backbone
+c =============================================
+c          59.69  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c chronological:                           19                0 %  conflicts
+c conflicts:                            21260              356.13 per second
+c decisions:                           242746               11.42 per conflict
+c eliminated:                            5506               15 %  variables
+c propagations:                      77823232          1303630    per second
+c reductions:                              10             2126    interval
+c reordered:                                2            10630    interval
+c restarts:                              2146               10    interval
+c strengthened:                            15                0 %  checks
+c subsumed:                               392                0 %  checks
+c switched:                                 0                0    interval
+c vivified:                             18295               35 %  checks
+c
+c ---- [ proof ] -------------------------------------------------------------
+c
+c proof_added:                         148421               46 %  per line
+c proof_bytes:                        5242880                5 MB
+c proof_deleted:                       174281               54 %  per line
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 6    used 1977 clauses  9.28% accumulated 52.68% tier1
+c focused glue 7    used 1563 clauses  7.34% accumulated 60.01%
+c focused glue 8-14 used 5617 clauses 26.37% accumulated 86.38%
+c focused glue 15   used  396 clauses  1.86% accumulated 88.24%
+c focused glue 16   used  377 clauses  1.77% accumulated 90.01% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:         47828992 bytes         46 MB
+c process-time:                             1m              59.69 seconds
+c raising signal 15 (SIGTERM)
+
+Pentad packet pilot 0011:1
+Command after cd OUT/pilot-rup:
+  (ulimit -v 2500000; timeout 15 nice -n 10 LRAT_CHECK leaf.cnf leaf.lrat)
+Exit 0.
+
+2b53cf52c0021a74b9124f0c9fe604f768f832a1a04b76f067310b11066fbf54  leaf.cnf
+b2097c34d048b898325978413d83f30c0d0da7d971b4024ad5ce3b651a237ac5  leaf.lrat
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
+c parsed a formula with 37365 variables and 474154 clauses
+c VERIFIED
+c allocated 1024 3200539 373650
+c Added clauses = 474155.  Deleted clauses = 0.  Max live clauses = 474155
+c verification time = 1.71 secs

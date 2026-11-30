@@ -71,5 +71,9 @@ and `compose_lrat.py` with that root as the parent and replay the
 resulting root LRAT. Repeat separately for all five roots before
 using the final Lean reflection reduction.
 
-The [receipt](pentad-replay.txt) gives exact hashes, commands, and the
-lightweight verification output.
+The open pilot exited 124 after 60 seconds. It produced a partial
+DRAT and did not close the leaf. The separate original LRAT checker
+accepted the packet-conflict pilot `0011:1` on its exact derived
+input. These are recorded in [the pilot logs](pentad-pilots.txt).
+The [partition receipt](pentad-replay.txt) gives the exact hashes and
+independent tree and packet checks.
