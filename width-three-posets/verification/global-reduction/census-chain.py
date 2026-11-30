@@ -61,7 +61,7 @@ def main():
                 st["with_chain_pair"] += 1
                 if fewest is None or len(pairs) < fewest[0]:
                     fewest = (len(pairs), list(P), t, [list(p) for p in pairs])
-            elif len(fails) < 20:
+            elif len(fails) < 1000:
                 fails.append({"down": list(P), "t": t})
         print(json.dumps({"n": n, **st, "fewest_chain_pairs": fewest,
                           "without_chain_pair": fails,
