@@ -1,0 +1,45 @@
+Lean SHA-256 f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532
+["C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe", "--version"]
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Source closure SHA-256 d0404d49bf2831a5cdbf4aa7c7ced46e9d99a377f710ee9b2342ec5c768219fc
+package mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+package plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+package LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+package importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+package proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+package aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+package Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+package batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+package Cli 50810f72af7618bee62fe9800dc26e806c188703
+TargetReduction.olean SHA-256 f1365ae10c893b405ea9ced490bdeaabe4210cffd8a051dbaef8ea1ae23bbd0b
+QuartetReduction.lean SHA-256 b5cd922082c47e2292a4255f3c49baf477c35a56722c098d0e5b3ffce850aa5e
+["C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe", "-j1", "-M2450", "-DwarningAsError=true", "--root=C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos\\erdos-szekeres-33\\verification\\anchor-benchmark\\lean-external-input\\packet-split", "-o", "C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos-objects\\quartet-reflection-replay\\QuartetReduction.olean", "C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos\\erdos-szekeres-33\\verification\\anchor-benchmark\\lean-external-input\\packet-split\\QuartetReduction.lean"]
+'ES33.ExternalInput.quartetAllowed_of_satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.parent_unsat_of_quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.checkQuartetPacket_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.parsed_quartet_unsat_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.es33_of_parsed_target32_quartet_lrats' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuartetReduction.olean SHA-256 5859d8f5f5afdb991cc1408131a97c57f357e9296d6b2aa493c224e9d50aa431
+OrientationRank.lean SHA-256 a6c5560b583219fa8b7b2c72ae74057013a12884ee4f23ad7453aaca7408c116
+["C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe", "-j1", "-M2450", "-DwarningAsError=true", "--root=C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos\\erdos-szekeres-33\\verification\\lean-generic-orientation-id-formula", "-o", "C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos-objects\\quartet-reflection-replay\\OrientationRank.olean", "C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos\\erdos-szekeres-33\\verification\\lean-generic-orientation-id-formula\\OrientationRank.lean"]
+'_private.OrientationRank.0.ES33.EndpointConcrete.OrientationRank.signTable_blocks' depends on axioms: [propext,
+ Quot.sound]
+'_private.OrientationRank.0.ES33.EndpointConcrete.OrientationRank.between_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ES33.EndpointConcrete.OrientationRank.production_sign_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.EndpointConcrete.OrientationRank.rank32_sanity' depends on axioms: [propext]
+OrientationRank.olean SHA-256 c95f3826aa4153482329deab762b4349b4668e776e21bed5d195b75b682c6cec
+QuartetReflection.lean SHA-256 34decf8110d2ba4cfcae57d8dfd08991bf9590bfb04a36887808e30c96f6c70a
+["C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe", "-j1", "-M2450", "-DwarningAsError=true", "--root=C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos\\erdos-szekeres-33\\verification\\anchor-benchmark\\lean-external-input\\packet-split", "-o", "C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos-objects\\quartet-reflection-replay\\QuartetReflection.olean", "C:\\Users\\aafim\\Downloads\\Novel-discoveries\\nd-worktrees\\erdos\\erdos-szekeres-33\\verification\\anchor-benchmark\\lean-external-input\\packet-split\\QuartetReflection.lean"]
+'ES33.ExternalInput.quartetCanonical_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.compile_model' depends on axioms: [propext, Quot.sound]
+'ES33.ExternalInput.model_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.witness_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.witness_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.reflected_quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES33.ExternalInput.es33_of_parsed_target32_canonical_quartet_lrats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QuartetReflection.olean SHA-256 f35b57b830ccda8c9e58635b4f0cc465266d5853b38c546f5a94a51076c81c88
+all three modules checked; axiom audits are standard

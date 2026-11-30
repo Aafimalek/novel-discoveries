@@ -83,3 +83,55 @@ uses only `propext`, `Classical.choice` and `Quot.sound`. The eight
 allowed-cube LRAT premises remain open. [The clean build and runtime log](lean-replay.log)
 also records acceptance of the exact parent packet and the independently
 replayed forbidden-cube `0010` LRAT by the Lean executable checker.
+
+## Reflection: five cubes suffice
+
+[`QuartetReflection.lean`](QuartetReflection.lean) proves
+`ES33.ExternalInput.es33_of_parsed_target32_canonical_quartet_lrats`. It has the
+same conclusion and hypotheses as `es33_of_parsed_target32_quartet_lrats`,
+except that `checkParsedQuartetProof` certificates are required only for
+the five reflection-canonical cubes `0000`, `0001`, `0011`, `0111`, and `1111`.
+These are the allowed cubes whose first bit implies the last;
+`quartetCanonical_exact` lists them by `decide`. The cubes `1000`, `1100`, and
+`1110` need no certificate.
+
+Here is the argument, all of it inside Lean. A counterexample gives an actual real 32-point residual
+witness `r` (`es33_counterexample_gives_real_witness`). `witness_model` builds an explicit
+model of the exact compiled target from `chainVal (orientations r)`. This model is
+`lookup` over the production dictionary. `model_sign` reads its values at DIMACS variables 245, 255,
+420, and 3585 through the checked rank formula `production_sign_id` (with
+`rank (0,10,21) = 245`, `rank (0,10,31) = 255`, `rank (0,21,31) = 420`, and
+`rank (10,21,31) = 3585` by `decide`). So the model satisfies the exact
+parsed parent together with the four units of the witness's own orientation bits.
+The quartet is fixed by `i ↦ 31 - i`. By `orientations_reflected`, the
+mirrored and relabelled witness `reflected r` is again a `RealWitness`
+(`reflected_witness`), and its quartet bits are the reversed string
+(`reflected_quartet`). Each allowed cube is canonical or reverses to a
+canonical cube (`quartet_reverse_canonical`, by `decide`).
+
+The theorem still needs the five LRAT premises, and none is available. It
+reduces the open SAT work from eight cubes to five; it closes none.
+
+Replay used Windows Lean 4.36.0 at `611c117b`, with the Mathlib packages pinned by
+`lean/lake-manifest.json` and the strict bridge objects (`TargetReduction.olean`
+SHA-256 `f1365ae10c893b405ea9ced490bdeaabe4210cffd8a051dbaef8ea1ae23bbd0b`).
+The script rebuilds `QuartetReduction` from this directory (object byte-identical to
+the earlier `5859d8f5…`), `OrientationRank` from
+[`../../../lean-generic-orientation-id-formula`](../../../lean-generic-orientation-id-formula),
+and the new module. It uses one worker, `-M2450`, and warnings as errors, and it
+rejects any non-standard axiom:
+
+```sh
+python3 replay_reflection.py --lean "$LEAN" --objects "$BRIDGE_OBJECTS" \
+  --mathlib-packages "$MATHLIB_PACKAGES" --out "$FRESH_DIR"
+```
+
+| File | SHA-256 |
+|---|---|
+| `QuartetReflection.lean` | `34decf8110d2ba4cfcae57d8dfd08991bf9590bfb04a36887808e30c96f6c70a` |
+| `QuartetReflection.olean` (not committed) | `f35b57b830ccda8c9e58635b4f0cc465266d5853b38c546f5a94a51076c81c88` |
+| `OrientationRank.olean` (not committed) | `c95f3826aa4153482329deab762b4349b4668e776e21bed5d195b75b682c6cec` |
+
+[The replay log](reflection-replay.log) records the full output, 108 s wall
+time on the shared machine. Every printed axiom list is a subset of
+`propext`, `Classical.choice`, and `Quot.sound`.

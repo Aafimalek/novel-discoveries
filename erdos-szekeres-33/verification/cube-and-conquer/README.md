@@ -11,6 +11,11 @@ leaves eight cubes on variables `245, 255, 420, 3585` open:
 
 **Status: 0 of 8 surviving cubes closed.** Nothing here proves or refutes the
 33-point case. The material below is tooling plus measured hardness.
+Since the [Lean reflection theorem](../anchor-benchmark/lean-external-input/packet-split/README.md#reflection-five-cubes-suffice),
+only the five cubes `0000, 0001, 0011, 0111, 1111` need certificates. The mirror
+cubes `1000, 1100, 1110` follow from them. `decode_vars.py` names DIMACS variables
+by regenerating the upstream dictionary; for example, 245, 255, 420, and 3585 are
+`v(0,10,21)`, `v(0,10,31)`, `v(0,21,31)`, and `v(10,21,31)`.
 
 ## Exhaustiveness without new Lean trust
 
