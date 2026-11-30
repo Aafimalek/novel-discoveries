@@ -98,3 +98,14 @@ free-memory-kb 3564196
 == EulerSeventeenStructure ok (29 s)
 free-memory-kb 2699084
 == EulerPairEncoding  227852d73744354ccbde46cbb9ac2803d1ea8ac2741717cf9d6524d68ba09929  orthogonal-latin-square-gap/lean/EulerPairEncoding.lean
+'LatinGap.PairEncoding.satisfies_iff_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.exists_seventeen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EulerPairEncoding ok (29 s)
+free-memory-kb 2485844 < 2500000; waiting 60 s
+free-memory-kb 2599508
+== EulerStructurePairKey  24455d595e5dd036586ea7d31ee190e537ab7251c893748fbd88e399cdb066b6  euler-36-officers-disconnected/verification/order17-lean-structure/EulerStructurePairKey.lean
+'LatinGap.Structure17.not_twoCommonInOneGroup_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.not_commonInTwoGroups_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.no_common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== EulerStructurePairKey ok (29 s)
+exit=0

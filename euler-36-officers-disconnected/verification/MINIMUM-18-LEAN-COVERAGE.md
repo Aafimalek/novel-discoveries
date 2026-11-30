@@ -17,9 +17,10 @@ Audit date 2026-11-29, branch `research/claude-euler-20261129`. Evidence labels:
 | Sizes ≤ 13 | `LatinGap.six_lower_bound : 14 ≤ D.card` | **K** | none |
 | Size 14, 15 | 13 normalized formulas | 6 formulas **K** (LRAT replay of formula only), 7 **D**; reduction **W** (paper) | Reduction from designs to formulas; 7 refutations |
 | Size 16 | 10 cases (`order16/`) | **D**; reduction **W** | Everything |
-| Size 17, degree 0 | Cauchy/triangle-free argument | **W** | Formalize (elementary, short) |
+| Size 17, degree 0 | Cauchy/triangle-free argument | **K**: `Structure17.seventeen_no_freq_zero` ([order17-lean-structure](order17-lean-structure/README.md)) | none |
 | Size 17, degree 1 | 27 formulas (`order17-exact/degree-one`) | **D**; several numbered refutations **K**; reduction **W** | Geometry→CNF link for this family; remaining refutations |
-| Size 17, degree 2, case split 1–5 | Exhaustive selection of the five sub-cases | **W** | Formalize the split (frequency counting) |
+| Size 17, degree facts | min freq ≥ 1; min freq ≥ 3 impossible; dichotomy freq-1 / (min 2 with a low in every group) | **K**: `seventeen_degree_dichotomy`, `seventeen_not_min_three` | none |
+| Size 17, degree 2, case split 1–5 | Exhaustive selection of the five sub-cases | **K**: `Structure17.minTwo_case_split` (each case an explicit `Prop`); normalization of each case to its archived formulas **W** | Per-case geometry→CNF links |
 | Size 17, all low pairs used | 17 diagrams C01–C17 | Each diagram: `CnnLinked.allUsed_geometry_except_cnn` **K(sep)**. C17 was closed in this branch. Geometry→CNF reduction **K** (`order17-lean-allused-full-geometry`) | One composed theorem. See below. |
 | Size 17, two neighbours in one group | 1 formula | **D**; reduction **W** | Geometry link + refutation |
 | Size 17, two groups, high profile | 3 formulas | **D**; reduction **W** | same |
@@ -28,7 +29,8 @@ Audit date 2026-11-29, branch `research/claude-euler-20261129`. Evidence labels:
 | Size 17, zero overlap | 1 formula | **D**; reduction **W** | same |
 
 So, relative to the full minimum, the formal part is the witness, the bound 14, and the all-used
-size-17 family case by case. The all-used family is the only family with a
+size-17 family case by case, plus (2026-11-30) the size-17 structural split: degree zero,
+the degree facts and the exhaustive case split 1–5. The all-used family is the only family with a
 geometry-to-CNF link in Lean.
 
 ## Composing the all-used family (next runnable step)
