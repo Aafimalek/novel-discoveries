@@ -277,3 +277,27 @@ groups.
 ```sh
 python3 -B exclude-batch-forty-two.py
 ```
+
+## Additional projection groups and the larger co-leaf class
+
+A second bounded batch finished 16 new groups, with empty refined lists
+in 15. Group `(4,18)` had 131 projected cases, 169 refined choices,
+and 36 residuals. Tests in `(5,21)` and `(5,22)` hit their individual
+wall limits. Alongside the focused `(3,16)` run and the first batch, the
+combined projection covered **41 of the 45** listed groups. The four
+remaining by enumeration were `(1,14)`, `(1,15)`, `(5,21)`, and `(5,22)`.
+
+All 36 residuals in `(4,18)` have four missing exceptional triples,
+four missing fives, and no missing six. The same score calculation
+forces equality and fills the four exceptional slices. The replay
+checks that all triple-pair unions equal a single four-set (U), that
+the four missing fives are its five-extensions, and that the same
+outside join obstruction holds for every rank-at-most-four trace.
+The co-leaf argument therefore applies even with an extra missing
+four. In every row it forces a leaf-frequency score of at least
+(177-11=166>0).
+
+The exact data and checks are in `budget42-projection-groups.json`,
+`budget42-tail-summary.jsonl`, `refined-42-4-18.json`, and the two
+tail logs. Run `python3 -B exclude-batch-forty-two.py` to replay all
+128 closed residuals from the two batches.

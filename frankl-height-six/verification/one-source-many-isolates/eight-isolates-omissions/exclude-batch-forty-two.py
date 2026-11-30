@@ -74,29 +74,41 @@ def three_triple_cases():
     print("All 90 three-triple residuals give avoiding capacities 53 (L=4) and 68 (L=5).")
 
 
+def verify_four_core(row, holes5, hole6, alpha, margin):
+    assert tuple(row[k] for k in ("t", "b", "c", "e")) == (4, 4, 0, 4)
+    assert (alpha, margin) == (4, 0)
+    known = known_traces(row, holes5, hole6)
+    heights = independent_heights(known)
+    compare_reference(known, heights)
+    exceptional = set(row["exceptional"])
+    core, = {a | b for a, b in combinations(exceptional, 2)}
+    assert core.bit_count() == 4 and core not in known and heights[core] == 3
+    assert exceptional == {q for q in range(256) if q.bit_count() == 3 and q & core == q}
+    assert set(holes5) == {q for q in range(256) if q.bit_count() == 5 and q & core == core}
+    assert all(heights[t] >= 4 for t in exceptional)
+    for q in range(256):
+        if q.bit_count() <= 4 and q & core != q:
+            assert all((q | t).bit_count() > 4 or heights[q | t] >= 4 for t in exceptional)
+    assert sum(q.bit_count() <= 2 and q & core == q for q in range(256)) == 11
+
+
 def four_triple_cases():
     cases = load("refined-42-4-17.json")
     assert len(cases) == 2 and {row["d"] for row, *_ in cases} == {20, 21}
     baseline, = [case for case in load("refined-forty-one.json") if case[0]["t"] == 4]
     for row, holes5, hole6, alpha, margin in cases:
-        assert tuple(row[k] for k in ("t", "a", "b", "c", "e")) == (4, 17, 4, 0, 4)
-        assert (alpha, margin) == (4, 0)
+        assert row["a"] == 17
         assert (row["raw"], row["exceptional"], holes5, hole6) == (
             baseline[0]["raw"], baseline[0]["exceptional"], baseline[1], baseline[2])
-        known = known_traces(row, holes5, hole6)
-        heights = independent_heights(known)
-        compare_reference(known, heights)
-        exceptional = set(row["exceptional"])
-        core, = {a | b for a, b in combinations(exceptional, 2)}
-        assert core.bit_count() == 4 and core not in known and heights[core] == 3
-        assert exceptional == {q for q in range(256) if q.bit_count() == 3 and q & core == q}
-        assert set(holes5) == {q for q in range(256) if q.bit_count() == 5 and q & core == core}
-        assert all(heights[t] >= 4 for t in exceptional)
-        for q in range(256):
-            if q.bit_count() <= 4 and q & core != q:
-                assert all((q | t).bit_count() > 4 or heights[q | t] >= 4 for t in exceptional)
-        assert sum(q.bit_count() <= 2 and q & core == q for q in range(256)) == 11
-    print("Both four-triple residuals share the old co-leaf core, with leaf score at least 177 - 11.")
+        verify_four_core(row, holes5, hole6, alpha, margin)
+    print("Both (4,17) residuals share the old co-leaf core, with leaf score at least 177 - 11.")
+
+    cases = load("refined-42-4-18.json")
+    assert len(cases) == 36 and len({row["raw"] for row, *_ in cases}) == 36
+    for row, holes5, hole6, alpha, margin in cases:
+        assert (row["a"], row["d"]) == (18, 20)
+        verify_four_core(row, holes5, hole6, alpha, margin)
+    print("All 36 (4,18) residuals meet the co-leaf core test and give the same positive score.")
 
 
 if __name__ == "__main__":
