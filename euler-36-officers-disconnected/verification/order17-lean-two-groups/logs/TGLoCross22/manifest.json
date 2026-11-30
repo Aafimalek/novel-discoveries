@@ -1,0 +1,207 @@
+{
+  "case": "TGLoCross22",
+  "core_sha256": "71d6c712aa8266682a6b9c79bc9c358b745c675c68508295421d2e4f9f653853",
+  "trace_sha256": "3d548a6f7b4efaed823a58a404fb70a764aed22225dbf0669c7c819e351fd6b2",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "TGLoCross22ProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "TGLoCross22Inputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "TGLoCross22Inputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "TGLoCross22Inputs04097",
+      "kind": "input",
+      "last_id": 6144
+    },
+    {
+      "module": "TGLoCross22Inputs06145",
+      "kind": "input",
+      "last_id": 8192
+    },
+    {
+      "module": "TGLoCross22Inputs08193",
+      "kind": "input",
+      "last_id": 8197
+    },
+    {
+      "module": "TGLoCross22KernelBand001",
+      "kind": "band",
+      "last_id": 12431,
+      "additions": 1756,
+      "hints": 119992,
+      "audit": "Euler.Families.TGLoCross22.through12431"
+    },
+    {
+      "module": "TGLoCross22KernelBand002",
+      "kind": "band",
+      "last_id": 13716,
+      "additions": 2834,
+      "hints": 119930,
+      "audit": "Euler.Families.TGLoCross22.through13716"
+    },
+    {
+      "module": "TGLoCross22KernelBand003",
+      "kind": "band",
+      "last_id": 14831,
+      "additions": 3816,
+      "hints": 119965,
+      "audit": "Euler.Families.TGLoCross22.through14831"
+    },
+    {
+      "module": "TGLoCross22KernelBand004",
+      "kind": "band",
+      "last_id": 15733,
+      "additions": 4614,
+      "hints": 119983,
+      "audit": "Euler.Families.TGLoCross22.through15733"
+    },
+    {
+      "module": "TGLoCross22KernelBand005",
+      "kind": "band",
+      "last_id": 16895,
+      "additions": 5656,
+      "hints": 119958,
+      "audit": "Euler.Families.TGLoCross22.through16895"
+    },
+    {
+      "module": "TGLoCross22KernelBand006",
+      "kind": "band",
+      "last_id": 18093,
+      "additions": 6650,
+      "hints": 119950,
+      "audit": "Euler.Families.TGLoCross22.through18093"
+    },
+    {
+      "module": "TGLoCross22KernelBand007",
+      "kind": "band",
+      "last_id": 19099,
+      "additions": 7558,
+      "hints": 119942,
+      "audit": "Euler.Families.TGLoCross22.through19099"
+    },
+    {
+      "module": "TGLoCross22KernelBand008",
+      "kind": "band",
+      "last_id": 20148,
+      "additions": 8512,
+      "hints": 119811,
+      "audit": "Euler.Families.TGLoCross22.through20148"
+    },
+    {
+      "module": "TGLoCross22KernelBand009",
+      "kind": "band",
+      "last_id": 21095,
+      "additions": 9378,
+      "hints": 119985,
+      "audit": "Euler.Families.TGLoCross22.through21095"
+    },
+    {
+      "module": "TGLoCross22KernelBand010",
+      "kind": "band",
+      "last_id": 22053,
+      "additions": 10251,
+      "hints": 119768,
+      "audit": "Euler.Families.TGLoCross22.through22053"
+    },
+    {
+      "module": "TGLoCross22KernelBand011",
+      "kind": "band",
+      "last_id": 22923,
+      "additions": 11052,
+      "hints": 119562,
+      "audit": "Euler.Families.TGLoCross22.through22923"
+    },
+    {
+      "module": "TGLoCross22KernelBand012",
+      "kind": "band",
+      "last_id": 23812,
+      "additions": 11841,
+      "hints": 119811,
+      "audit": "Euler.Families.TGLoCross22.through23812"
+    },
+    {
+      "module": "TGLoCross22KernelBand013",
+      "kind": "band",
+      "last_id": 24689,
+      "additions": 12606,
+      "hints": 119778,
+      "audit": "Euler.Families.TGLoCross22.through24689"
+    },
+    {
+      "module": "TGLoCross22KernelTerminal",
+      "kind": "band",
+      "last_id": 25237,
+      "additions": 12870,
+      "hints": 34760,
+      "audit": "Euler.Families.TGLoCross22.coreUnsat"
+    }
+  ],
+  "sources": {
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "TGLoCross22Inputs00001.lean": "f00abddd68d9d5cd8fdcac9dbd20c457841646b9f24700e64232e16129d85228",
+    "TGLoCross22Inputs02049.lean": "09a0775a1c2fe3c29f431521f8b83109f07e836debb71fa8811998a941e899e5",
+    "TGLoCross22Inputs04097.lean": "a8475fa945fd6386ea5ca9a81df068e99c801069c6959fe0ca355a710057fc1c",
+    "TGLoCross22Inputs06145.lean": "7dfb419d24849dd18cbe31efd7b38eb34e3b13df09be47b69d10ed305421f0c1",
+    "TGLoCross22Inputs08193.lean": "48490958e3f562af33b79553105c42872f6d8914b2a2f77439491151315231df",
+    "TGLoCross22KernelBand001.lean": "5770164aea6d7469d8407dda9afe1e56346ced4432bb11c75c882a4f5c374d64",
+    "TGLoCross22KernelBand001.seeds.lrat": "29ee0af858255cf1429fd468e43079242f6bd5fbaf73858fffe908f25b3c82f6",
+    "TGLoCross22KernelBand001.steps.lrat": "2e1d1a274e1b7a1cc1608edd0ff7fe92c392f9260628968509229b5a20f62eb3",
+    "TGLoCross22KernelBand002.lean": "b96e05e4a1220f287f03e28e50fcfaf657c5af85ae1513b0705f85839979348c",
+    "TGLoCross22KernelBand002.seeds.lrat": "e4ecfc1c75806e7015e811de53efc4f41f80b2dcac9b5e3d5edaaeac743ed583",
+    "TGLoCross22KernelBand002.steps.lrat": "ecd3ad78a1756e729aa15d457961207ddd627ecd205760ebd0d2d633fb1843ca",
+    "TGLoCross22KernelBand003.lean": "22a45e2481d1b177bfd5b239a47a17e30e34582c8168a7d8e0911b50dd1af02c",
+    "TGLoCross22KernelBand003.seeds.lrat": "c0966b1a888630b619aad3574d9dab27f45b4fb81557b1d550c5412c3a3182f5",
+    "TGLoCross22KernelBand003.steps.lrat": "e003325126c516f184c2a70d67067977629ffe7c2de59b25630230f9617f7728",
+    "TGLoCross22KernelBand004.lean": "815baffcf22dedee9a0432003864a4a3f6958eafd017ccc6a0eaa4882d5f2ded",
+    "TGLoCross22KernelBand004.seeds.lrat": "421eecd05208daabfda2145a846d609774ce481600792355fd3f0fa8083cb998",
+    "TGLoCross22KernelBand004.steps.lrat": "10ffe1f87238d0060ed4a68caee2d99a478d358099e4d408d270f161509947c8",
+    "TGLoCross22KernelBand005.lean": "bbca97146903d73480094e7b63f28ec7bb95862d0c0d6139c4a6434d91f967b8",
+    "TGLoCross22KernelBand005.seeds.lrat": "2270cabfdbd6e4181d18d29d214488a2e46247e2c74fecc47cfafd91334b878f",
+    "TGLoCross22KernelBand005.steps.lrat": "26fe05cb5377899548b4da9f7ed9439deb957a76cb46d734d5a818372d2bf22e",
+    "TGLoCross22KernelBand006.lean": "89ab5c5ff00e879e11ee66f3f1135ca268205c49d38476e8c7b2d7f3bd343360",
+    "TGLoCross22KernelBand006.seeds.lrat": "0c1582887aa9689d0dc59be05fefe9d1aabad7989af16ce511feab6bca2c1bd9",
+    "TGLoCross22KernelBand006.steps.lrat": "a5275688f55252976d51a77b2a159406ee5959b7135ce5b386dba26846084a0c",
+    "TGLoCross22KernelBand007.lean": "8b91e1f8e7755a4611680613dc49730aea6ca8c42a5c91ea07e2d2454b2c9245",
+    "TGLoCross22KernelBand007.seeds.lrat": "279e0a3c5d7c0bc9f2eb4ef3b77e65e7e0acdfa9944069101f4ff4abb0cee285",
+    "TGLoCross22KernelBand007.steps.lrat": "2f2cfe21a6c3d41bf67f5452bda7fa69162828d9c7fb85cd2500698941e55521",
+    "TGLoCross22KernelBand008.lean": "c03733d0be4850cc39b2c333425dd13aff2e9a08a4b68542401dfb3bbc9331bc",
+    "TGLoCross22KernelBand008.seeds.lrat": "b203e35ab865abf810385de982ba8dc1e594ccf3700c5f55af7b9a75b491869e",
+    "TGLoCross22KernelBand008.steps.lrat": "5a2ca0a86eed9fe278c605e1eb3b6eda134b52c3c43a96de2b8dfbf9d8147697",
+    "TGLoCross22KernelBand009.lean": "6434837d62ecf928d36ce47d1e85b91bf33734263b7c7b994661a8cef87363a3",
+    "TGLoCross22KernelBand009.seeds.lrat": "55bc8ad04e7757027c1f2fcaa39fd7502a323a850065b3ce691a37cbe2afcff2",
+    "TGLoCross22KernelBand009.steps.lrat": "e52dde8c461a6eee32de9ba50a534375a44843734494609c9a324fdb547755cb",
+    "TGLoCross22KernelBand010.lean": "5aaa2c5c15b6ab3ac43d8963288acf92611d2aa1cd4ac5ac84d131235a49e34c",
+    "TGLoCross22KernelBand010.seeds.lrat": "658e27dfcde263c9ad098342dec51c7cbe6114db96c734f3c1a1c0321eafa177",
+    "TGLoCross22KernelBand010.steps.lrat": "d53d9866933b2f08a6a1ed7b82aa89eb3097139636dab48f5d7943c25226b04a",
+    "TGLoCross22KernelBand011.lean": "62c4ceace6872cce075b44071e21ff4bfe587f646d724e9643f14eb69b79c9b9",
+    "TGLoCross22KernelBand011.seeds.lrat": "3d0f13764bc24a953fc49e7791ab52e29d9b7439992945f5076b71ce68d687b7",
+    "TGLoCross22KernelBand011.steps.lrat": "030411e02104c5670a4e48e261e8a5275acfd506c46e6c2c0f7b6cf25dee1872",
+    "TGLoCross22KernelBand012.lean": "af2c4d2b2086aac026acec15b6e581d5b49c8c0b8694a98e716a1a2fbc1cae38",
+    "TGLoCross22KernelBand012.seeds.lrat": "c8e1577762dfae3668404178de03ec05dbe60fdc9a254c2eacee6651f80c9a08",
+    "TGLoCross22KernelBand012.steps.lrat": "5854a5a577b964f7b09031df87a747bf6ea23ce8fdbcf999e11b2b008bb17132",
+    "TGLoCross22KernelBand013.lean": "ce0173e2ae8f347a1736c58b8a3b1ed11616070a1ec9303bc1fa6ccf61a50ff9",
+    "TGLoCross22KernelBand013.seeds.lrat": "62d27667491a4a2441bea5b943b795200d77358dc626424dddc97bd5dabaeb18",
+    "TGLoCross22KernelBand013.steps.lrat": "5ceaf4ccdc7f42efde12221644d097cbdd0bb51a53ad8c136abffe51b34ec97a",
+    "TGLoCross22KernelTerminal.lean": "e40b4bcd2cc10596de665157e503d6a80afd7e3098e82db6f4d5d49dd0006fc9",
+    "TGLoCross22KernelTerminal.seeds.lrat": "89629674ca3145b0b62db25e865a79b50713c20b2a4a42951a488bc9fbebc6eb",
+    "TGLoCross22KernelTerminal.steps.lrat": "7e69e6104c02ac3305530b0490b7559159a6e0b2ed427e89f6f85a5fe4e73abf",
+    "TGLoCross22ProofCore.lean": "263e408682ff227fd1986263d49b95cba9ca7b62a888a45018687a563ac38c5c",
+    "core.cnf": "71d6c712aa8266682a6b9c79bc9c358b745c675c68508295421d2e4f9f653853"
+  }
+}
