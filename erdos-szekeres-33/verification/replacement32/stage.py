@@ -85,8 +85,7 @@ def stage(witness, removed, insertions, dest):
     visit((), 0)
     with dest.open("w", encoding="ascii", newline="\n") as out:
         print(f"p cnf {variable} {len(clauses)}", file=out)
-        for row in clauses:
-            print(*row, 0, file=out)
+        out.writelines(" ".join(map(str, (*row, 0))) + "\n" for row in clauses)
     print(f"Removed original point {removed}; insert at final sorted positions {insertions}")
     print(f"{sign_count} new orientation variables, {variable-sign_count} new four-set bits")
     print(f"{local_count} local clauses, {fixed_counts[5]} old convex pentagons, "

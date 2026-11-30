@@ -74,7 +74,7 @@ and `$TOOLS/drat-trim/lrat-check`. It is resumable and appends one JSON row per 
 |---|---|
 | `sweep.sh` | `02797fa71ec37abe2c6b6e392769893962ac86576b34dea8d06442d0d4685e73` |
 | `summarize.py` | `fa7b9c6d3bc7e1e996ea4193f73711cc3b2c266838f929b80604e25ddeec4f4d` |
-| `../replacement32/stage.py` | `3109f44456ce185bf2365b450b231ea9c8abc34bf059d66013132c99525c4741` |
+| `../replacement32/stage.py` (deletion-15 sweep source) | `3109f44456ce185bf2365b450b231ea9c8abc34bf059d66013132c99525c4741` |
 | `../extension32/signotope_cnf.py` | `9a2e67cd014b069455e7dfd41f53b9b6ef829c1016b3723b1306bd0144fb43cc` |
 | `../extension32/extension32.py` | `dadcd106ba164f7637e6c86229d63ae9e74ae7d9a68cfd1bf390e73de730699f` |
 | Kissat 4.0.4 at `8af8e56f`, this build | `7af922816deb724feba81b32159ce48c47b6ce51be3a6289747008ab35e04bfa` |
@@ -129,3 +129,7 @@ python3 -B audit_deletion_classes.py
 
 The [audit log](deletion-sign-classes.log) pins the witness, signatures,
 sweep receipt, and formula source.
+
+A [fresh bytewise control](../replacement32/README.md#bytewise-transport-control-for-deletion-12)
+regenerated the deletion-12 and deletion-15 inputs for slots
+`(15,16)` and replayed the archived certificate with both checkers.
