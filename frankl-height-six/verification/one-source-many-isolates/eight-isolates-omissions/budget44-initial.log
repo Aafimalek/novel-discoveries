@@ -1,0 +1,6 @@
+command: python3 -B check-budget44-initial.py
+Python 3.13.17
+All 15 blocked-four patterns have total core repeat weight at most two.
+Pair-star margin at least 4. Three missing sixes need at least 45 holes.
+For exactly two missing sixes, zero or one outside four-hole gives a positive score.
+7168feca840c7eba033195c07e078a64b51849f735873d79cd217ae09a4327c3  check-budget44-initial.py
