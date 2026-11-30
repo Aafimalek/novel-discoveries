@@ -27,16 +27,16 @@ theorem twoGroupsFormulas_unsat :
     ∀ F ∈ twoGroupsFormulas, ¬ ∃ v : ℕ → Bool, ∀ c ∈ F, NumberedHolds v c := by
   intro F hF
   simp only [twoGroupsFormulas, List.mem_cons, List.not_mem_nil, or_false] at hF
-  rcases hF with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact TGHiSameLinked.noNumberedModel
-  · exact TGHiCross1Linked.noNumberedModel
-  · exact TGHiCross2Linked.noNumberedModel
-  · exact TGLoSame0Linked.noNumberedModel
-  · exact TGLoCross10Linked.noNumberedModel
-  · exact TGLoCross20Linked.noNumberedModel
-  · exact TGLoSame2Linked.noNumberedModel
-  · exact TGLoCross12Linked.noNumberedModel
-  · exact TGLoCross22Linked.noNumberedModel
+  rcases hF with e | e | e | e | e | e | e | e | e
+  · rw [e]; exact TGHiSameLinked.noNumberedModel
+  · rw [e]; exact TGHiCross1Linked.noNumberedModel
+  · rw [e]; exact TGHiCross2Linked.noNumberedModel
+  · rw [e]; exact TGLoSame0Linked.noNumberedModel
+  · rw [e]; exact TGLoCross10Linked.noNumberedModel
+  · rw [e]; exact TGLoCross20Linked.noNumberedModel
+  · rw [e]; exact TGLoSame2Linked.noNumberedModel
+  · rw [e]; exact TGLoCross12Linked.noNumberedModel
+  · rw [e]; exact TGLoCross22Linked.noNumberedModel
 
 /-- **No size-17 design in the two-groups branch.**  A linear saturated design of
 order six with 17 words and minimum label frequency two, in which no unused pair

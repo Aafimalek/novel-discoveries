@@ -1,33 +1,32 @@
 #!/bin/bash
-# join.sh -- build TwoGroupsClosed and TwoGroupsJoin on the MinTwoAfterQ2 environment.
+# join.sh [MODULE:MEM:GATE ...] -- build join modules on the MinTwoAfterQ2 environment, in order.
+# Default: TwoGroupsClosed:6000:4000 TwoGroupsJoin:11000:7500 (lean -M MEM; wait for GATE MiB free).
 # The import closure is resolved by import-path.py: the case-3 objects first, then the
 # environment of MinTwoAfterQ2 (q2 objects, structure, compose, serial C17 route as used by
 # AllUsedComplete, see ../order17-lean-allused-unified/README.md).  Copies of a module in
-# several directories must be byte-identical (NOTE lines are reported in closure.txt).
+# several directories must be byte-identical (NOTE lines are reported in closure-*.txt).
 set -u
 R=/var/tmp/claude-case3; J=$R/join; C=/var/tmp/claude-c17; B=/var/tmp/codex-euler-lean-v436
 V=/mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/euler-families/euler-36-officers-disconnected/verification
 LEAN=$B/verified/lean-4.36.0-linux/bin/lean
+SPECS=${*:-TwoGroupsClosed:6000:4000 TwoGroupsJoin:11000:7500}
 mkdir -p $J; cd $J
-exec > $J/join.log 2>&1
-"$LEAN" --version
-for m in TwoGroupsClosed TwoGroupsJoin; do cp $V/order17-lean-two-groups/$m.lean $J/; done
-sha256sum TwoGroupsClosed.lean TwoGroupsJoin.lean
-[ -s TwoGroupsClosed.lean ] && [ -s TwoGroupsJoin.lean ] || { echo EMPTY-SOURCE; exit 3; }
-closure () {
-  python3 $R/import-path.py $J/$1.lean $J $R/tg $R/build $R/objs $C/q2 $C/structure $C/compose \
-    $C/geometry-serial-link $B/c17-negative $C --src $V/order17-lean-families > $J/closure-$1.txt
-}
+exec >> $J/join.log 2>&1
+echo "== $(date -u +%FT%TZ) $SPECS"; "$LEAN" --version
+for s in $SPECS; do m=${s%%:*}; cp $V/order17-lean-two-groups/$m.lean $J/; [ -s $J/$m.lean ] || { echo "EMPTY-SOURCE $m"; exit 3; }; done
 build () {
-  closure $1 || { echo "CLOSURE-FAIL $1"; grep "^MISSING" $J/closure-$1.txt; exit 1; }
-  grep "^NOTE" $J/closure-$1.txt
-  export LEAN_PATH="$(tail -1 $J/closure-$1.txt):$J:$(cat $B/native-lean-path)"
-  while [ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -lt $(($2 + 500)) ]; do sleep 30; done
-  /usr/bin/time -f "$1 elapsed_s=%e peak_rss_kib=%M" timeout 14400 nice -n 10 "$LEAN" -j1 -M$2 \
-    -DwarningAsError=true -R $J -o $J/$1.olean $J/$1.lean; ec=$?
-  echo "$1 exit=$ec"; [ $ec -eq 0 ] || exit $ec
-  sha256sum $J/$1.lean $J/$1.olean
+  local m=$1 mem=$2 gate=$3
+  python3 $R/import-path.py $J/$m.lean $J $R/tg $R/build $R/objs $C/q2 $C/structure $C/compose \
+    $C/geometry-serial-link $B/c17-negative $C --src $V/order17-lean-families > $J/closure-$m.txt \
+    || { echo "CLOSURE-FAIL $m"; grep "^MISSING" $J/closure-$m.txt; exit 1; }
+  grep "^NOTE\|^modules" $J/closure-$m.txt
+  export LEAN_PATH="$(tail -1 $J/closure-$m.txt):$J:$(cat $B/native-lean-path)"
+  while [ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -lt $gate ]; do sleep 30; done
+  sha256sum $J/$m.lean
+  /usr/bin/time -f "$m elapsed_s=%e peak_rss_kib=%M" timeout 14400 nice -n 10 "$LEAN" -j1 -M$mem \
+    -DwarningAsError=true -R $J -o $J/$m.olean $J/$m.lean; local ec=$?
+  echo "$m exit=$ec"; [ $ec -eq 0 ] || exit $ec
+  sha256sum $J/$m.lean $J/$m.olean
 }
-build TwoGroupsClosed 6000
-build TwoGroupsJoin 11000
+for s in $SPECS; do IFS=: read m mem gate <<< "$s"; build $m $mem $gate; done
 echo JOIN-OK

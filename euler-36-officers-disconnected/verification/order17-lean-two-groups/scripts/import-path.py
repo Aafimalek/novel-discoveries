@@ -29,6 +29,8 @@ for r in roots:
 def imports(text):
     return re.findall(r"^import\s+(\S+)", text, re.M)
 
+import functools
+@functools.lru_cache(maxsize=None)
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -55,6 +57,36 @@ while todo:
         todo.extend(imports(s.read_text()))
     else:
         print("NO-SOURCE", m)
+
+def resolve(path, m):
+    """Lean's SearchPath.findWithExt: the first entry holding the root package dir or file."""
+    root = m.split(".")[0]
+    for d in path:
+        if os.path.isdir(os.path.join(d, root)) or os.path.exists(os.path.join(d, root + ".olean")):
+            return Path(d) / (m.replace(".", "/") + ".olean")
+    return None
+
+# Reorder until every needed module resolves, Lean's way, to the selected object.
+for _ in range(10 * len(order) + 10):
+    bad = None
+    for m, v in need.items():
+        if v and resolve(order, m) != v[0]:
+            bad = (m, v); break
+    if not bad:
+        break
+    m, (p, h) = bad
+    want = str(p)[: -len(m.replace(".", "/") + ".olean") - 1]
+    got = resolve(order, m)
+    got_dir = str(got)[: -len(m.replace(".", "/") + ".olean") - 1] if got else None
+    if got and got.exists() and sha(got) == h:
+        need[m] = (got, h); continue          # an identical copy earlier on the path: fine
+    order.remove(want)
+    order.insert(order.index(got_dir) if got_dir in order else 0, want)
+else:
+    print("UNRESOLVABLE path order"); missing = True
+for m, v in need.items():
+    if v and (resolve(order, m) is None or not resolve(order, m).exists() or sha(resolve(order, m)) != v[1]):
+        print("RESOLVE-MISMATCH", m); missing = True
 for m, v in sorted(need.items()):
     if v:
         print(m, v[1], v[0])
