@@ -83,3 +83,22 @@ The [replay log](six-vertex-census.log) pins source, input and output
 hashes. An initial replay hit the wall cap after the compiled enumerator
 had completed. The second shared-runner replay passed after caching
 dense graph relabellings by isomorphism class.
+
+### Independent representative checks
+
+The separate projected-row engine from the original surplus-two
+experiment corroborates rank at least three for the path and cycle,
+each with two empty witness rows. It gives at least three for the
+actual claw example and exactly two for that graph with empty witnesses.
+The first reference run timed out before finishing the path. Filtering
+the root candidates by the positive rows and expanding the memoization
+cache made all four cases finish under their individual 30-second caps.
+
+```sh
+for case in path cycle claw-with-witnesses claw-without-witnesses; do
+  (ulimit -v 2500000; timeout 30 nice -n 10 python3 -B check_six_vertex_controls.py "$case")
+done
+```
+
+The [independent receipt](six-vertex-independent.log) records all four
+verdicts, dependency hashes and runtimes.
