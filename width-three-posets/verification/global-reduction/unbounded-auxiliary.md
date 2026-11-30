@@ -100,3 +100,52 @@ multinomial coefficients. The other exposes eligible chain heads
 using a memoized state recursion. It also groups complete
 linear extensions directly for small upper-bound cases.
 The [receipt](unbounded-auxiliary.log) records the source hash and exact counts.
+
+## Connected examples and pooling component orders
+
+The obstruction also holds in connected posets. Adjoin a universal
+bottom and a universal top, each in its own ordinal layer. This
+preserves the width, adds the same predecessor to every middle
+label, and leaves each middle branch unchanged because the top is
+above both labels. All incomparable pairs are still in the middle
+layer. Every full linear extension consists of the bottom, a
+middle extension, and the top. Thus every middle fibre has the
+same two counts with the same auxiliary set in the middle, even
+if the auxiliary set additionally contains either new vertex.
+Reversing the middle chains and exchanging the new vertices gives
+self-duality. Connectivity follows from the universal bottom.
+
+Pooling extensions by their orders *within* the parallel
+components gives a different sufficient condition. Suppose a
+width-at-most-three poset has an ordinal layer consisting of
+parallel components, including a nonempty poset `A` of size `m`
+and a chain `B` of length `ell`. Every label in the earlier
+ordinal factor lies below the layer, and every label in the
+later factor lies above it. Take `a` minimal in `A` and
+`b` the head of `B`. Its branch is `B`, and the strict
+predecessor sets of `a` and `b` are both the earlier factor.
+Within a fibre that fixes the component orders and the orders
+in the earlier and later factors, the shuffle of the component
+orders is uniform. Its projection onto `A,B` is also a uniform
+shuffle because the other components have a fixed number of
+insertions for each such projection.
+
+If `a` has internal rank `r` in its component's order, then
+`a<b` happens exactly when the first `r` positions of that
+two-component shuffle all come from `A`. Thus
+
+```text
+Pr(a<b | component orders) = C(m,r) / C(m+ell,r) ≤ m/(m+ell).
+```
+
+When `m ≤ 2 ell`, this yields `3 c(a,b) ≤ 2 t` in every
+component-order fibre. The chain-branch theorem then supplies
+a certified good pair for the whole poset. The argument uses
+every component's internal order and pools their relative
+interleavings. It applies to the obstruction family and allows
+`A` to have width two.
+
+The exact [replay](parallel-band.log) enumerates full linear
+extensions of connected examples, a fork and a diamond against
+a chain, a three-component layer, and a control outside the
+size threshold. Run `python3 -B check-parallel-band.py`.

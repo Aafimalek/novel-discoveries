@@ -1,0 +1,10 @@
+command: python3 -B check-parallel-band.py
+Python 3.13.17
+4bee91ad47ecdb28788b1e8375ff17f43cf34e878d4055c4bc5d90e87399170a  check-parallel-band.py (LF)
+8b748e377a74f40a75711eea3c3481d85ad62ebe7ca1bf58aeccef77ab14d936  independent.py (LF)
+connected primal: 1,680 full extensions; six head-pair fibres each have margin -1
+connected dual: 1,680 full extensions; six head-pair fibres each have margin -1
+fork vs chain: 2 internal-order fibres; largest Pr(a<b) = 3/5
+diamond vs chain: 2 internal-order fibres; largest Pr(a<b) = 2/3
+three components: 1 internal-order fibres; largest Pr(a<b) = 2/3
+outside size threshold: 1 internal-order fibres; largest Pr(a<b) = 3/4
