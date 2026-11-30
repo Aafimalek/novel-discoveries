@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Command (clean directory containing only RootMerge.lean): lean -j1 -M2450 -DwarningAsError=true -o RootMerge.olean RootMerge.lean
+Exit 0, no warnings, wall time 7.5 s
+sha256 bbd66f99c20921846ce91435b7fb4f8a59e9a49de11f1a6f4c46df1ff95ffbb6 *RootMerge.lean
+grep for sorry/axiom/native_decide/admit: none
+'SingerCircuit.Fm.or_char' depends on axioms: [propext]
+'SingerCircuit.Fm.star_root_split' depends on axioms: [propext]
+'SingerCircuit.Fm.witness_compatible' depends on axioms: [propext]
+'SingerCircuit.potential_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerCircuit.Fm.eval_mono' depends on axioms: [propext]
+'SingerCircuit.Fm.one_fanout_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerCircuit.Fm.and_rejects_off' depends on axioms: [propext]
