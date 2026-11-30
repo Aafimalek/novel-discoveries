@@ -1,0 +1,32 @@
+command: python3 -B check-budget43-closure.py
+Python 3.13.17
+41fa18991b927e464da71e7e5a07d85f5e024ea749ee5ba010e0244485cc956f  check-budget43-closure.py
+43c49746bc4d9812c29ec2de7c1af8c2daad906c364334b8d95cb1e963a8434b  exclude-budget43-final-groups.py
+49 coarse groups: 13 preliminary cuts, 2 written exclusions, 28 empty refinements, 6 nonempty refinements.
+3032045775e8df4ecbe482a19eaa2103dc7fedfdd375e64ac370c064540a946f  check-budget43-two-sixes.py
+checked 91 possible pairs of missing repeated triples
+source trace lower bound 176, avoiding capacity at most 21
+capacity histogram [(8, 12), (10, 4), (17, 72), (21, 3)]
+47facd3ae882a904b8aec47b710fa64b03a19bd2e5794f8ada45621f85b53d51  check-budget43-projection-reductions.py
+replacement family: 16 holes, maximum overlap 6; score margin at L=4 at least 4
+pair star: at most two off-star exceptions; minimum score margin 6
+Support >=7 shadow lower bounds [(1, 23), (2, 24), (3, 25), (4, 24), (5, 24), (6, 25), (7, 24), (8, 23)]
+No count tuple for a=14, b=10, and a missing six.
+Fourteen-four and fifteen-four shadow splits: [23, 24, 25, 24, 24, 25, 24, 23]; [23, 25, 25, 25, 26, 25, 25, 25]
+Only external incidence profile: (10, 5, 5, 0, 5, 0).
+Every triple would require seven single-external four holes in the equality case.
+2497630a4a2db14824a6c2d34480de507404b4c2598ba81843de89cd9e2d6394  audit43-two-fifteen.py
+53dcf89b685e5199c3ce1b3b4ab8119fe891a43bab98fb6957e440ee9493ba95  refined-focus42.json (LF)
+51c9a8b2c1329f090ee085666825cd9219064df629b892b7ffcfa2c3d60b0946  refined-43-3-16.json (LF)
+All six upper-rank patterns match; the only extension is d=19 in each.
+f829461fc984735d3000db7677fdd3420fca5bf7f1ae871146d37acc56a96b94  refined-43-3-17.json (LF)
+All 360 rows excluded; capacities {4: Counter({53: 336, 57: 24}), 5: Counter({68: 360})}.
+9178125ac1ad8107749851af2483cd71f94f792bc92a26e3cb75628f1204e5d6  refined-43-3-18.json (LF)
+Group (3, 18): {'finite-capacity': 180}; peak capacities {(8, 0, 4): 48, (7, 1, 4): 53, (7, 1, 5): 68}.
+1a22afd5046f15ab6bacccbbb0a2c72ee637fdc9bc203c9b6c9c9875adb33a68  refined-43-4-17.json (LF)
+Group (4, 17): {'co-leaf': 3}; peak capacities {}.
+a1e9b8310eae13ffbd143d6aea250eeecd6b274db80754d70988bd142401cd62  refined-43-4-18.json (LF)
+Group (4, 18): {'co-leaf': 89, 'finite-capacity': 9, 'positive-score': 9}; peak capacities {(7, 0, 4): 48}.
+663cba5c36179d4635a2533f13eeace7efb0958c4dd88ce5ec5c146d2562884b  refined-43-5-19.json (LF)
+12 equality cases: every permitted repeat set forces avoiding capacity at most 48.
+Budget 43: all 49 groups and 686 retained rows excluded.

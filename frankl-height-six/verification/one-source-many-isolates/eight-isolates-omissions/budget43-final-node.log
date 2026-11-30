@@ -1,0 +1,55 @@
+d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9  /var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node
+7cd5edc8aa319a9658cc443fc6c8a9a5afc3538e119da1a43ca449a592b40193  /var/tmp/codex-frankl/budget43-cached-stage/enumerate-budget43.cjs
+3c55480e1ece76ede741f6b3b939d39749a0ad3b44a6c0de84e4c2dde086d23b  /var/tmp/codex-frankl/budget43-cached-stage/refine-budget43.py
+Group 3,18: Node projection at cap 30
+{"phase":"begin","t":3,"a":18,"d":18}
+{"phase":"end","t":3,"a":18,"d":18,"found":19152,"stars":0,"exactTs":450,"scored":12324,"surviving":6378}
+{"budget":43,"groups":1,"checked":6648,"unresolved":4644}
+elapsed_s=20.08 peak_rss_kib=87704 exit=0
+Node exit 0
+projected_cases: 4644
+feasible_five_six_choices: 6336
+open_cases: 180
+Refinement exit 0
+ebaafd497837d990d3a1d3d1846e43c3a8ab09d5f46e18135a461e168e38b29a  /var/tmp/codex-frankl/budget43-final-node/projected-3-18.json
+9178125ac1ad8107749851af2483cd71f94f792bc92a26e3cb75628f1204e5d6  /var/tmp/codex-frankl/budget43-final-node/refined-3-18.json
+9178125ac1ad8107749851af2483cd71f94f792bc92a26e3cb75628f1204e5d6  /var/tmp/codex-frankl/budget43-small-cached-batch/refined-3-18.json
+Matched the independent C++ refinement byte for byte: 3,18
+Group 4,17: Node projection at cap 30
+{"phase":"begin","t":4,"a":17,"d":22}
+{"phase":"end","t":4,"a":17,"d":22,"found":14010,"stars":780,"exactTs":0,"scored":13064,"surviving":166}
+{"budget":43,"groups":1,"checked":1002,"unresolved":219}
+elapsed_s=5.98 peak_rss_kib=71300 exit=0
+Node exit 0
+projected_cases: 219
+feasible_five_six_choices: 3
+open_cases: 3
+Refinement exit 0
+62cd56561ab312fe060a3349f520216f3a0bcac85250deb2bd3306460ef457c2  /var/tmp/codex-frankl/budget43-final-node/projected-4-17.json
+1a22afd5046f15ab6bacccbbb0a2c72ee637fdc9bc203c9b6c9c9875adb33a68  /var/tmp/codex-frankl/budget43-final-node/refined-4-17.json
+1a22afd5046f15ab6bacccbbb0a2c72ee637fdc9bc203c9b6c9c9875adb33a68  /var/tmp/codex-frankl/budget43-small-cached-batch/refined-4-17.json
+Matched the independent C++ refinement byte for byte: 4,17
+Group 4,18: Node projection at cap 30
+{"phase":"begin","t":4,"a":18,"d":21}
+{"phase":"end","t":4,"a":18,"d":21,"found":111466,"stars":9880,"exactTs":43,"scored":67882,"surviving":33661}
+{"budget":43,"groups":1,"checked":73412,"unresolved":2516}
+Node exit 0
+elapsed_s=23.33 peak_rss_kib=110724 exit=0
+projected_cases: 2516
+feasible_five_six_choices: 469
+open_cases: 107
+Refinement exit 0
+54ecdbc1204e1178dd4034e8605864d99dffdf8e141bee67b0ee604de599df74  /var/tmp/codex-frankl/budget43-final-node/projected-4-18.json
+a1e9b8310eae13ffbd143d6aea250eeecd6b274db80754d70988bd142401cd62  /var/tmp/codex-frankl/budget43-final-node/refined-4-18.json
+a1e9b8310eae13ffbd143d6aea250eeecd6b274db80754d70988bd142401cd62  /var/tmp/codex-frankl/budget43-small-cached-batch/refined-4-18.json
+Matched the independent C++ refinement byte for byte: 4,18
+Group 3,17: Node projection at cap 30
+{"phase":"begin","t":3,"a":17,"d":19}
+Command exited with non-zero status 124
+elapsed_s=30.30 peak_rss_kib=148732 exit=124
+Node exit 124
+Group 3,16: Node projection at cap 5
+{"phase":"begin","t":3,"a":16,"d":20}
+Command exited with non-zero status 124
+elapsed_s=5.13 peak_rss_kib=114120 exit=124
+Node exit 124
