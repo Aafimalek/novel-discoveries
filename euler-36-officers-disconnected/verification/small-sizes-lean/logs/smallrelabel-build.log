@@ -1,0 +1,5 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+free-memory-kb 4198196
+== SmallRelabel  23e040e2cb620529bf08829da49dd7ca3203ac5ab51897f1c179e3ccd9b248e2  euler-36-officers-disconnected/verification/small-sizes-lean/SmallRelabel.lean
+'LatinGap.Small.exists_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallRelabel ok (22 s)
