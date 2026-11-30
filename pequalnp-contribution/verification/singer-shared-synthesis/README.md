@@ -14,6 +14,13 @@ minimax on a sample. The Boolean core is kernel-checked in
 `RootMerge.lean`. The circuit-to-game transfer is written mathematics. The
 56-gate target remains open.
 
+The [surplus-two restriction test](surplus-two.md) gives an exact local
+improvement. One six-vertex induced path in orbit 0 requires augmented
+surplus three under the restricted pair and witness-rejection semantics.
+The previous game assigns it value two. An independently checked direct
+gate-synthesis refutation corroborates the template enumeration. The
+global 32-gate bound is unchanged.
+
 The [fanout deletion argument](peeling-proof.md) raises the scoped
 bound to 31 gates. Independent exact breadth-first and depth-limited
 replays both find minimum depth nine for the induced pair-graph

@@ -1,0 +1,19 @@
+Python: Python 3.14.4
+
+Input source hashes
+bb1d616ac80c28818f30c6a44d326de3afd2d0d1cebc440b2409e9455161549c  replay.py
+bfd9ec7b5050b25756d62af5ee77a037d2275226c53af7d3d42fee67abff33f6  surplus_two.py
+0d093ad8ce5d37b177388bfbf74bc74efdea40068a635da366ab5dd82b6735e1  surplus_two_cnf.py
+685b17453b075a9a984b74bcc6c714a7bc8fda53fd6f28ff3a336f273d371d22  ../singer-witness-orbits/witness-orbits.json
+
+Bounded template scout, orbit 0, first induced path of each length rooted at 1
+2 [1, 14] 1 CacheInfo(hits=2, misses=3, maxsize=4096, currsize=3)
+3 [1, 14, 2] 1 CacheInfo(hits=16, misses=7, maxsize=4096, currsize=7)
+4 [1, 14, 2, 15] 2 CacheInfo(hits=9452, misses=416, maxsize=4096, currsize=416)
+5 [1, 14, 2, 15, 3] 2 CacheInfo(hits=90456, misses=2455, maxsize=4096, currsize=2455)
+6 [1, 14, 2, 15, 3, 16] 3 CacheInfo(hits=5235323, misses=113549, maxsize=4096, currsize=4096)
+The seven-vertex follow-on returned no verdict before the combined 25s wall limit.
+
+python3 surplus_two_cnf.py 0 6 SCRATCH/orbit000-path6-g6.cnf 1 14 2 15 3 16
+bdbe699b52f1dc638eab0bf63ca25a2a03ccd44c0fa83fa3183fc91d88703644  /var/tmp/codex-singer/orbit000-path6-g6.cnf
+b04ba9d8466f4eed1e8219b1b88c33933944dfa2aeb5c74c171978af237ebe12  orbit000-path6-g6.drat.xz

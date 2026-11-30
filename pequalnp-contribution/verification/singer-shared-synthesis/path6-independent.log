@@ -1,0 +1,40 @@
++ ulimit -v 2500000
++ sha256sum /var/tmp/codex-hadwiger/tools/kissat-8af8e56f174b778aef3aa45af9f739b2a5f492c2/build/kissat /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985/drat-trim /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985/lrat-check orbit000-path6-g6.cnf
+4c37e8fee09a25a52b6c2065a63bda54dc66b28f090a63bcd2c34e966aeb665f  /var/tmp/codex-hadwiger/tools/kissat-8af8e56f174b778aef3aa45af9f739b2a5f492c2/build/kissat
+66a1a9328207f502970bf42d57de1002751f1e4ad9dbcec9464b937d3999f536  /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985/lrat-check
+bdbe699b52f1dc638eab0bf63ca25a2a03ccd44c0fa83fa3183fc91d88703644  orbit000-path6-g6.cnf
++ status=0
++ /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M exit=%x' timeout 60 nice -n 10 /var/tmp/codex-hadwiger/tools/kissat-8af8e56f174b778aef3aa45af9f739b2a5f492c2/build/kissat --no-binary orbit000-path6-g6.cnf orbit000-path6-g6.drat
+s UNSATISFIABLE
+Command exited with non-zero status 20
+elapsed_s=3.60 peak_rss_kib=8824 exit=20
++ status=20
++ test 20 -eq 20
++ sha256sum orbit000-path6-g6.drat
+0005be0a0cf783ed55a596b9ffc93efd3b86238fd6d5678d1169676aa9dc25c8  orbit000-path6-g6.drat
++ timeout 45 nice -n 10 /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985/drat-trim orbit000-path6-g6.cnf orbit000-path6-g6.drat -L orbit000-path6-g6.lrat
+
+c parsing input formula with 756 variables and 8119 clauses
+
+c finished parsing
+
+c detected empty clause; start verification via backward checking
+
+c 3353 of 8119 clauses in core
+
+c 45976 of 71286 lemmas in core using 1586497 resolution steps
+
+c 920 RAT lemmas in core; 0 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 3.881 seconds
++ sha256sum orbit000-path6-g6.lrat
+c3e81b3ca7428f75b56fa5edaada2a5e19ab7b8592f3906cd71424cef29f212c  orbit000-path6-g6.lrat
++ timeout 25 nice -n 10 /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985/lrat-check orbit000-path6-g6.cnf orbit000-path6-g6.lrat
+c parsed a formula with 756 variables and 8119 clauses
+c VERIFIED
+c allocated 1024 54802 7560
+c Added clauses = 54095.  Deleted clauses = 53916.  Max live clauses = 8119
+c verification time = 0.65 secs
