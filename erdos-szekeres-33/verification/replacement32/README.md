@@ -85,3 +85,35 @@ timeout 40 nice -n 10 "$KISSAT" --unsat "$OUT/instance.cnf" "$OUT/rebuilt.drat"
 The [replay record](replay-output.txt) includes stage, hull, solver,
 and checker output. The next slot in this restricted search can
 be staged with `python3 stage.py ../extension32/points.csv 15 14 16 "$OUT/next.cnf"`.
+
+## Restricted slice after deleting the first witness point
+
+Delete zero-based witness point 0. Consider 33 points in general
+position with distinct first coordinates, sorted by that coordinate.
+If their final positions 2 through 32 have the same triple
+orientations as the retained 31-point witness in order, they contain
+a convex heptagon. This covers insertions at final positions 0 and 1
+and allows the retained coordinates to vary.
+
+The written reduction produces a 10,416-variable, 157,472-clause
+formula with SHA-256
+`b95a52b5197b7b178611d086f4e9d41ad288f1a580fa5b10d3fdedb5f2427196`.
+The independent integer hull checker counted 40,528 convex
+pentagons, 29,642 convex hexagons and zero convex heptagons in the
+retained witness. DRAT-trim accepted the archived trace, and the
+separate LRAT checker accepted the converted certificate on the
+exact same DIMACS. The other 527 slices for this deletion and the
+unrestricted target remain open.
+
+```sh
+python3 -B stage.py ../extension32/points.csv 0 0 1 "$OUT/leaf.cnf"
+g++ -std=c++17 -O2 ../extension32/witness_hull_check.cpp -o "$OUT/hull"
+"$OUT/hull" ../extension32/points.csv 0
+gzip -dc replace0-0-1.drat.gz > "$OUT/leaf.drat"
+"$DRAT_TRIM" "$OUT/leaf.cnf" "$OUT/leaf.drat" -L "$OUT/leaf.lrat"
+"$LRAT_CHECK" "$OUT/leaf.cnf" "$OUT/leaf.lrat"
+```
+
+The [replay receipt](replay-delete0-0-1.log) pins the tools, source,
+input and certificate hashes. Change the three indices to
+`0 0 2` to stage the next slice.
