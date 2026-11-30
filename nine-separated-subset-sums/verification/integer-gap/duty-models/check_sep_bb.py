@@ -8,7 +8,9 @@ rows from duty-models.json (SHA-256 pinned), then walks the tree and checks
     'neg' (c.x <= -1);
   * each leaf lists rows valid on its path (duty rows or separation rows of
     that path) with multipliers y > 0, sum y_i a_i = 0 and sum y_i b_i < 0.
-Anything else (e.g. an unresolved point) fails.
+Anything else (e.g. an unresolved point) fails.  An optional header 'slice':
+[lo, hi] adds the rows lo <= x8-x7 (<= hi); the certificate then covers only
+that slice, and coverage of a branch by slices is checked separately.
 Usage: check_sep_bb.py duty-models.json TREE.json.gz [EXPECTED_TREE_SHA256]
 """
 import gzip, json, sys
@@ -35,8 +37,9 @@ def main(models_path, tree_path, expected=None):
     if expected and sha256(tb).hexdigest() != expected:
         raise SystemExit('tree hash mismatch')
     doc = json.loads(gzip.decompress(tb), object_pairs_hook=strict_pairs)
-    if set(doc) != {'models_sha256', 'duty', 'tree'} or doc['models_sha256'] != MODELS_SHA:
+    if set(doc) - {'slice'} != {'models_sha256', 'duty', 'tree'} or doc['models_sha256'] != MODELS_SHA:
         raise SystemExit('bad tree header')
+    sl = doc.get('slice')
     models = json.loads(mb)
     match = [d for d in models['duties'] if d['id'] == doc['duty']]
     if len(match) != 1:
@@ -46,6 +49,14 @@ def main(models_path, tree_path, expected=None):
         if len(r) != 9:
             raise SystemExit('bad row width')
         base.append(([Fraction(a) for a in r], Fraction(b)))
+    if sl is not None:
+        # optional e-slice lo <= x8 - x7 <= hi (hi None = unbounded); appended after the duty rows
+        lo, hi = sl
+        if not isinstance(lo, int) or not (hi is None or (isinstance(hi, int) and hi > lo)):
+            raise SystemExit('bad slice')
+        base.append(([Fraction(a) for a in [0] * 6 + [1, -1, 0]], Fraction(-lo)))
+        if hi is not None:
+            base.append(([Fraction(a) for a in [0] * 6 + [-1, 1, 0]], Fraction(hi)))
     stats = {'sep_nodes': 0, 'leaves': 0, 'max_depth': 0}
 
     def row_of(key, path):
@@ -96,7 +107,7 @@ def main(models_path, tree_path, expected=None):
         stats['max_depth'] = max(stats['max_depth'], depth + 1)
         stack.append((node['pos'], path | {(tuple(c), 1)}, depth + 1))
         stack.append((node['neg'], path | {(tuple(c), -1)}, depth + 1))
-    print(json.dumps({'verified': True, 'duty': doc['duty'], 'word': match[0]['word'], **stats,
+    print(json.dumps({'verified': True, 'duty': doc['duty'], 'slice': sl, 'word': match[0]['word'], **stats,
                       'tree_sha256': sha256(tb).hexdigest()}))
 
 

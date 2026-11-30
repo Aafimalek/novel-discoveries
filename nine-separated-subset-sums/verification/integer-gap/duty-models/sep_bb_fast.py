@@ -64,6 +64,13 @@ def solve_support(rows, J):
     return out if exactlp.check(rows, 9, out) else None
 
 
+def slice_rows(lo, hi):
+    out = [([0] * 6 + [1, -1, 0], -lo)]
+    if hi is not None:
+        out.append(([0] * 6 + [-1, 1, 0], hi))
+    return out
+
+
 class LP:
     def __init__(self, rows):
         h = highspy.Highs()
@@ -173,6 +180,7 @@ def main():
     p.add_argument('out', type=Path)
     p.add_argument('--limit', type=int, default=2 * 10 ** 6)
     p.add_argument('--strong', type=int, default=1)
+    p.add_argument('--slice', nargs=2, help='restrict to LO <= x8-x7 <= HI (integers; HI may be inf)')
     a = p.parse_args()
     low_priority()
     sys.setrecursionlimit(100000)
@@ -180,6 +188,11 @@ def main():
     assert sha256(blob).hexdigest() == MODELS_SHA, 'duty-models.json hash mismatch'
     d = next(d for d in json.loads(blob)['duties'] if d['id'] == a.duty)
     rows = [([int(t) for t in r], int(b)) for r, b in d['rows']]
+    sl = None
+    if a.slice:
+        lo, hi = int(a.slice[0]), (None if a.slice[1] == 'inf' else int(a.slice[1]))
+        sl = [lo, hi]
+        rows = rows + slice_rows(lo, hi)
     S = Search(rows, a.limit, a.strong)
     t0 = time.time()
     status = 'closed'
@@ -189,10 +202,13 @@ def main():
         status, tree = 'limit', None
     except LookupError:
         status, tree = 'point', None
-    rec = {'duty': a.duty, 'word': d['word'], 'status': status, 'nodes': S.nodes, 'leaves': S.leaves,
+    rec = {'duty': a.duty, 'slice': sl, 'word': d['word'], 'status': status, 'nodes': S.nodes, 'leaves': S.leaves,
            'lps': S.lps, 'max_depth': S.maxd, 'strong': a.strong, 'fallbacks': S.fallbacks, 'max_support': max(S.hint_sizes, default=0), 'seconds': round(time.time() - t0, 1)}
     if status == 'closed':
-        out = gzip.compress(json.dumps({'models_sha256': MODELS_SHA, 'duty': a.duty, 'tree': tree},
+        hdr = {'models_sha256': MODELS_SHA, 'duty': a.duty, 'tree': tree}
+        if sl:
+            hdr['slice'] = sl
+        out = gzip.compress(json.dumps(hdr,
                                        separators=(',', ':')).encode(), mtime=0)
         a.out.write_bytes(out)
         rec['sha256'] = sha256(out).hexdigest()

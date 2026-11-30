@@ -1,0 +1,9 @@
+Lead independent replay of commit 08f90bd (Windows CPython, clean git archive, source SHA-256 0579f386...3881):
+python -I check_anchor_bb.py source-id000-m9.json anchor-separation-tree.json.gz a357b14c...c30b
+{"verified": true, "anchor_nodes": 1068, "sep_nodes": 891, "leaves": 68176, "max_sep_depth": 24}
+
+real	1m51.493s
+user	0m0.060s
+sys	0m0.186s
+
+[exited with code 0]
