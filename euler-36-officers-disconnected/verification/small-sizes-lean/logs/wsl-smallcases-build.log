@@ -1,0 +1,7 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallCases  7e65176fdd4ec34e0c9e4907ad8e80771c2e838d3dc1d57ab340b48cea7701e7  euler-36-officers-disconnected/verification/small-sizes-lean/SmallCases.lean
+'LatinGap.Small.valid_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.valid_of_lemmas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.no_design_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallCases peak_rss_kib=1844500
+== SmallCases ok (7 s)
