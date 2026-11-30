@@ -15,8 +15,8 @@ Audit date 2026-11-29, updated 2026-11-30, branch `research/claude-euler-2026112
 |---|---|---|---|
 | Upper witness | `EulerOfficers.exists_maximal_eighteen` | **K** | none |
 | Sizes ≤ 13 | `LatinGap.six_lower_bound : 14 ≤ D.card` | **K** | none |
-| Size 14, 15 | 13 normalized formulas | 6 formulas **K** (LRAT replay of formula only), 7 **D**; reduction **W** (paper) | Reduction from designs to formulas; 7 refutations |
-| Size 16 | 10 cases (`order16/`) | **D**; reduction **W** | Everything |
+| Size 14, 15 | new canonical formulas, every row proved from the geometry | **K, one environment**: `LatinGap.Small.card_ne_14`, `fifteen_le`, `card_ne_15`, `sixteen_le` ([small-sizes-lean](small-sizes-lean/README.md)); also rebuilt on the flattened size-17 base | none |
+| Size 16 | m=1: 7 cubes + cover; m=2: 8 profile cubes + cover (`small-sizes-lean`) | Normalizations and all clause families **K**; cases (4) and (3,1) of m=2 **K(sep)**; every other cube and both covers **D** (lrat-check) | Kernel replay of the other cases (about 120M RUP hints in total) **cannot be composed** within 11 GB: band objects cost about 370 bytes per hint and imports are read in full. Needs proofs about 15× smaller |
 | Size 17, degree 0 | Cauchy/triangle-free argument | **K**: `Structure17.seventeen_no_freq_zero` ([order17-lean-structure](order17-lean-structure/README.md)) | none |
 | Size 17, degree 1 | 27 formulas (`order17-exact/degree-one`) | **D**; several numbered refutations **K**; reduction **W** | Geometry→CNF link for this family; remaining refutations |
 | Size 17, degree facts | min freq ≥ 1; min freq ≥ 3 impossible; dichotomy freq-1 / (min 2 with a low in every group) | **K**: `seventeen_degree_dichotomy`, `seventeen_not_min_three` | none |
@@ -28,7 +28,7 @@ Audit date 2026-11-29, updated 2026-11-30, branch `research/claude-euler-2026112
 | Size 17, single overlap | 1 formula | `one_geometry_model` **K** (families branch). **Correction:** the archived `one` CNF contains four anchor-order rows not justified by the written argument; the corrected 74,806-row CNF is **D** (drat-trim + lrat-check) | Kernel refutation (the LRAT is 1.38 GB; needs a smaller certificate) |
 | Size 17, zero overlap | 1 formula | `zero_geometry_model`, `no_design_zero_overlap_of_refutation` **K** (families branch); **D** | Kernel refutation |
 
-**2026-11-30 status.** The all-used family is closed unconditionally in Lean and joined to the case split, so at size 17 with minimum frequency two only cases 2–5 remain. A Lean agent works on sizes 14–16 (branch `research/claude-euler-small-20261130`).
+**2026-11-30 status.** The all-used family is closed unconditionally in Lean and joined to the case split, so at size 17 with minimum frequency two only cases 2–5 remain. Sizes 14 and 15 are closed in Lean (`sixteen_le`, branch `research/claude-euler-small-20261130`); size 16 is open (see the row above).
 
 So, relative to the full minimum, the formal part is the witness, the bound 14, and the all-used
 size-17 family case by case, plus (2026-11-30) the size-17 structural split: degree zero,
