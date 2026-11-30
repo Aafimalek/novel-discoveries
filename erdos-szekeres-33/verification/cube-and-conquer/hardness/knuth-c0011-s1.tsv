@@ -1,0 +1,5 @@
+base /var/tmp/claude-es/cnc/c0011.cnf sha256 537785df9877a38713be6f0771307b5b8314b6ce69db54daead03cad73e54102 step 10 seconds 60 seed 1
+level 1	open 1024	pick 411	number of cubes 1024, including 0 refuted leaves	prod 1024	kissat 124	60.1 s
+level 2	open 1024	pick 516	number of cubes 1024, including 0 refuted leaves	prod 1048576	kissat 124	60.0 s
+level 3	open 1024	pick 724	number of cubes 1024, including 0 refuted leaves	prod 1073741824	kissat 124	60.1 s
+level 4	open 1024	pick 519	number of cubes 1024, including 0 refuted leaves	prod 1099511627776	kissat 124	60.1 s
