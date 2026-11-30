@@ -86,7 +86,7 @@ theorem lexClause_holds {G : Design 6} (lin : Linear G) (v : ℕ → Bool)
     · have hm : literal (degreeThresholdNumber g b ⟨d.val + 1, by omega⟩) true ∈
           archiveMinTwoLexClause g a b k bits d := by
         unfold archiveMinTwoLexClause
-        rw [dif_pos h2.1]
+        rw [dite_eq_left h2.1]
         simp
       exact holds_literal_of_mem hm
         (by have := (degreeThresholdNumber_bounds g b ⟨d.val + 1, by omega⟩).1; omega)
@@ -187,8 +187,7 @@ variable {codes : List ℕ} {pins : List (List ℤ)} {case : OverlapCase} {start
 
 private theorem inSupportPrefix {c : List ℤ} (h : c ∈ archivedSupportPrefix) :
     c ∈ familyCNF codes pins case starts := by
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, h, true_or]
 
 theorem support {c : List ℤ} (p j : ℕ)
     (e : (archiveSupportBlock (ArchiveCoreBlocks.pairAt p))[j]? = some c) :
@@ -214,20 +213,17 @@ theorem saturation {c : List ℤ} (i : ℕ) (hi : i < 1296)
 theorem anchors {c : List ℤ} (j : ℕ) (e : archiveAllUsedAnchorUnits[j]? = some c) :
     c ∈ familyCNF codes pins case starts := by
   have h := List.mem_of_getElem? e
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, h, true_or, or_true]
 
 theorem pins_mem {c : List ℤ} (j : ℕ) (e : pins[j]? = some c) :
     c ∈ familyCNF codes pins case starts := by
   have h := List.mem_of_getElem? e
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, h, true_or, or_true]
 
 theorem degreeOrder {c : List ℤ} (j : ℕ) (e : (archiveAllUsedDegreeOrder codes)[j]? = some c) :
     c ∈ familyCNF codes pins case starts := by
   have h := List.mem_of_getElem? e
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, h, true_or, or_true]
 
 theorem degreeRow {c : List ℤ} (g : Coord) (a : Fin 6) (p j : ℕ) (hp : p < 64)
     (e : (LatinGap.PairEncoding.degreeRow 2 g a (degreePattern p))[j]? = some c) :
@@ -236,8 +232,7 @@ theorem degreeRow {c : List ℤ} (g : Coord) (a : Fin 6) (p j : ℕ) (hp : p < 6
     (List.mem_flatMap.mpr ⟨p,List.mem_range.mpr hp,List.mem_of_getElem? e⟩))
   have hd : c ∈ archiveAllUsedDegreeBlock := List.mem_flatMap.mpr
     ⟨g,List.mem_ofFn.mpr ⟨g,rfl⟩, List.mem_flatMap.mpr ⟨a,List.mem_ofFn.mpr ⟨a,rfl⟩,hrow⟩⟩
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, hd, true_or, or_true]
 
 theorem degreeUnit {c : List ℤ} (g : Coord) (a : Fin 6) (j : ℕ)
     (e : ((((List.ofFn (fun d : Fin 7 => d)).filter fun d => decide (d.val < 2)).map fun d =>
@@ -246,8 +241,7 @@ theorem degreeUnit {c : List ℤ} (g : Coord) (a : Fin 6) (j : ℕ)
   have hrow : c ∈ degreeBlock 2 g a := List.mem_append.mpr (.inr (List.mem_of_getElem? e))
   have hd : c ∈ archiveAllUsedDegreeBlock := List.mem_flatMap.mpr
     ⟨g,List.mem_ofFn.mpr ⟨g,rfl⟩, List.mem_flatMap.mpr ⟨a,List.mem_ofFn.mpr ⟨a,rfl⟩,hrow⟩⟩
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, hd, true_or, or_true]
 
 theorem excessHi {c : List ℤ} (g : Coord) (r j : ℕ) (hr : r < 19)
     (e : (ArchiveCoreBlocks.counterRow 19 5 (9982+190*g.val) (degreeExcessCounterId g) true r)[j]?
@@ -257,8 +251,7 @@ theorem excessHi {c : List ℤ} (g : Coord) (r j : ℕ) (hr : r < 19)
     List.mem_flatMap.mpr ⟨r,List.mem_range.mpr hr,List.mem_of_getElem? e⟩
   have he : c ∈ ((List.ofFn fun g : Coord => g).flatMap archiveDegreeExcessCountBlock) :=
     List.mem_flatMap.mpr ⟨g,List.mem_ofFn.mpr ⟨g,rfl⟩,List.mem_append.mpr (.inr hcnt)⟩
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, he, true_or, or_true]
 
 theorem excessLo {c : List ℤ} (g : Coord) (r j : ℕ) (hr : r < 5)
     (e : (ArchiveCoreBlocks.counterRow 5 19 (9887+190*g.val) (degreeExcessCounterId g) false r)[j]?
@@ -268,8 +261,7 @@ theorem excessLo {c : List ℤ} (g : Coord) (r j : ℕ) (hr : r < 5)
     List.mem_flatMap.mpr ⟨r,List.mem_range.mpr hr,List.mem_of_getElem? e⟩
   have he : c ∈ ((List.ofFn fun g : Coord => g).flatMap archiveDegreeExcessCountBlock) :=
     List.mem_flatMap.mpr ⟨g,List.mem_ofFn.mpr ⟨g,rfl⟩,List.mem_append.mpr (.inl hcnt)⟩
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, he, true_or, or_true]
 
 theorem projectionLo {c : List ℤ} (r j : ℕ) (hr : r < 17)
     (e : (ArchiveCoreBlocks.counterRow 17 19 9073 projectionCounterId false r)[j]? = some c) :
@@ -277,8 +269,7 @@ theorem projectionLo {c : List ℤ} (r j : ℕ) (hr : r < 17)
   have hcnt : c ∈ numericSequentialBlock 17 19 9073 projectionCounterId false :=
     List.mem_flatMap.mpr ⟨r,List.mem_range.mpr hr,List.mem_of_getElem? e⟩
   have hp : c ∈ archiveProjectionCountBlock := List.mem_append.mpr (.inl hcnt)
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, hp, true_or, or_true]
 
 theorem projectionHi {c : List ℤ} (r j : ℕ) (hr : r < 19)
     (e : (ArchiveCoreBlocks.counterRow 19 17 9396 projectionCounterId true r)[j]? = some c) :
@@ -286,8 +277,7 @@ theorem projectionHi {c : List ℤ} (r j : ℕ) (hr : r < 19)
   have hcnt : c ∈ numericSequentialBlock 19 17 9396 projectionCounterId true :=
     List.mem_flatMap.mpr ⟨r,List.mem_range.mpr hr,List.mem_of_getElem? e⟩
   have hp : c ∈ archiveProjectionCountBlock := List.mem_append.mpr (.inr hcnt)
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, hp, true_or, or_true]
 
 theorem rectangle {c : List ℤ} (i j : Coord) (h : i < j) (si : ℕ) (a b z t : Fin 6)
     (e : ((opposites i j)[si]?).map
@@ -304,8 +294,7 @@ theorem rectangle {c : List ℤ} (i j : Coord) (h : i < j) (si : ℕ) (a b z t :
       refine List.mem_flatMap.mpr ⟨b, List.mem_ofFn.mpr ⟨b, rfl⟩, ?_⟩
       refine List.mem_flatMap.mpr ⟨z, List.mem_ofFn.mpr ⟨z, rfl⟩, ?_⟩
       exact List.mem_map.mpr ⟨t, List.mem_ofFn.mpr ⟨t, rfl⟩, e⟩
-    simp only [familyCNF, List.mem_append]
-    tauto
+    simp only [familyCNF, List.mem_append, hr, true_or, or_true]
 
 theorem overlap {c : List ℤ} (i j : Coord) (h : i < j) (si xi : ℕ) (a b : Fin 6)
     (e : ((opposites i j)[si]?).bind
@@ -326,8 +315,7 @@ theorem overlap {c : List ℤ} (i j : Coord) (h : i < j) (si xi : ℕ) (a b : Fi
         refine List.mem_flatMap.mpr ⟨a, List.mem_ofFn.mpr ⟨a, rfl⟩, ?_⟩
         refine List.mem_flatMap.mpr ⟨b, List.mem_ofFn.mpr ⟨b, rfl⟩, ?_⟩
         exact List.mem_map.mpr ⟨xs, List.mem_of_getElem? hx, e⟩
-      simp only [familyCNF, List.mem_append]
-      tauto
+      simp only [familyCNF, List.mem_append, hr, true_or, or_true]
 
 theorem lex {c : List ℤ} (g : Coord) (a b k : Fin 6) (bits : ℕ) (d : Fin 7)
     (ab : (a, b) ∈ familyLexPairs starts g) (hb : bits < 2 ^ k.val)
@@ -345,8 +333,7 @@ theorem lex {c : List ℤ} (g : Coord) (a b k : Fin 6) (bits : ℕ) (d : Fin 7)
     apply List.mem_map.mpr
     refine ⟨d, ?_, e⟩
     exact List.mem_filter.mpr ⟨List.mem_ofFn.mpr ⟨d, rfl⟩, decide_eq_true hd⟩
-  simp only [familyCNF, List.mem_append]
-  tauto
+  simp only [familyCNF, List.mem_append, hl, or_true]
 
 end Blocks
 
