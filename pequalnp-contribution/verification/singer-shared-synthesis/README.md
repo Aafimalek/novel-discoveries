@@ -66,3 +66,9 @@ Run from this directory:
     timeout 60s cadical orbit-000.cnf orbit-000.drat
 
 If the bounded run produces an UNSAT trace, check it independently with drat-trim. A satisfiable result requires replay of the decoded pair of outputs directly on all rows.
+
+The [six-vertex census](six-vertex-census.md) gives augmented surplus
+at least three on every induced six-vertex path and six-cycle using
+their pair graphs alone. In orbit 0 the witness test also gives this
+rank bound on 480 subdivided-claw restrictions. The full 5,994-case
+replay is a local result, with the global transfer still to be run.

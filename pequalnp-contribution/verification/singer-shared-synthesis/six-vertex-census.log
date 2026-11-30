@@ -1,0 +1,23 @@
+Python 3.14.4
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+543496d889ad483dbc01840190fc9ed473d617617286dfda19d6e904d1e37771  six_vertex_tables.cpp
+c1c89d1bc412abe91c96b1892934a88ebdef4af3e26d01437fdd168922d0641b  replay_six_vertex.py
+bb1d616ac80c28818f30c6a44d326de3afd2d0d1cebc440b2409e9455161549c  replay.py
+685b17453b075a9a984b74bcc6c714a7bc8fda53fd6f28ff3a336f273d371d22  ../singer-witness-orbits/witness-orbits.json
+Orbit 0, witnesses (39, 71).
+2bb9c7a383a505f79d78c4de467c67ba7e267d30a7663850273a98b9d6b01f1f  six-vertex-input.txt
+f7287a37ab5d9efe1b717140a37c2783359e6a52f772642b8bcc379e2ca226f5  six-vertex-output.txt
+graph 61: 198 restrictions, 23 unordered output-table pairs
+graph 121: 297 restrictions, 19 unordered output-table pairs
+graph 122: 1782 restrictions, 4 unordered output-table pairs
+graph 659: 1782 restrictions, 3 unordered output-table pairs
+graph 692: 1782 restrictions, 0 unordered output-table pairs
+graph 1880: 153 restrictions, 0 unordered output-table pairs
+connected: 5994
+old path rule: 42
+witness exclusions: 2415
+all-profile exclusions: 2415
+extra profile exclusions: 0
+new above old minimax: 2380
+new above old minimax and path rule: 2338
+Examples beyond the old minimax and path rule: [(659, (1, 2, 4, 14, 15, 18)), (692, (1, 3, 4, 14, 15, 16)), (1880, (2, 3, 4, 14, 15, 16))]
