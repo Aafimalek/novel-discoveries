@@ -1,0 +1,26 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== LatinGap  4401159e5e9d256baf40c0d375c40fdcecd24a7681e8725a0380159624076b5a  orthogonal-latin-square-gap/lean/LatinGap.lean
+'LatinGap.no_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.plus_two_minimum_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.six_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.classify_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.plus_two_of_full_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+== LatinGap peak_rss_kib=2058584
+== LatinGap ok (149 s)
+== SmallRelabel  23e040e2cb620529bf08829da49dd7ca3203ac5ab51897f1c179e3ccd9b248e2  euler-36-officers-disconnected/verification/small-sizes-lean/SmallRelabel.lean
+'LatinGap.Small.exists_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallRelabel peak_rss_kib=1940140
+== SmallRelabel ok (20 s)
+== SmallSemantics  787aad94eaea439f715a82270698f02bea39d939f9ae283a6ef6d7f3affaa9ee  euler-36-officers-disconnected/verification/small-sizes-lean/SmallSemantics.lean
+'LatinGap.Small.no_design_of_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallSemantics peak_rss_kib=2148024
+== SmallSemantics ok (62 s)
+== SmallMinFreq  35f0eda4673b40e2e2454594dce3455fb74e9ba073b0d4e1d17a6599333a89c8  euler-36-officers-disconnected/verification/small-sizes-lean/SmallMinFreq.lean
+'LatinGap.Small.min_freq_one_or_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallMinFreq peak_rss_kib=1882324
+== SmallMinFreq ok (11 s)
+== SmallMatching  ece159ee6130b1340b0445de459b746fd7e1b8752dde8b14224a056566ab6834  euler-36-officers-disconnected/verification/small-sizes-lean/SmallMatching.lean
+'LatinGap.Small.matching_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.anchor_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallMatching peak_rss_kib=1953752
+== SmallMatching ok (87 s)
