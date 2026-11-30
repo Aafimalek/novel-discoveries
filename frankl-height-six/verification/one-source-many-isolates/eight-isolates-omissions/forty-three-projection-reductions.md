@@ -278,3 +278,21 @@ python3 -B exclude-budget43-five-nineteen.py
 The receipts pin the
 [streamed runs](budget43-stream-replay.log), [independent Node run](budget43-519-independent.log),
 and [slice-capacity check](budget43-519-exclusion.log).
+
+The serial streaming retry also produced empty projected and refined
+lists for ((5,22)) through ((5,26)). All five C++ processes
+exited zero under a 30-second limit, and the independent Python
+rank scan and five/six refinement accepted every emitted list.
+This exhausts all coarse groups with at least five exceptional
+triples. There were 21 groups with two, three, or four exceptional
+triples left at this checkpoint.
+
+From the pinned stage, replay each of (a=22,ldots,26):
+
+```sh
+(ulimit -v 2500000; timeout 30 nice -n 10 "$WORK/project" 43 "$a") > "$WORK/projected-5-$a.json"
+python3 -B "$WORK/refine-budget43.py" "$WORK/projected-5-$a.json" \
+  "$WORK/refined-5-$a.json" --budget 43
+```
+
+[Streaming-tail receipt](budget43-stream-tail.log).
