@@ -1,0 +1,8 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallAnchorSym  b6980ab9db5f8e5bdded2ec6b62fbcd057410df060880fa4b873b6f561671c62  euler-36-officers-disconnected/verification/small-sizes-lean/SmallAnchorSym.lean
+'LatinGap.Small.exists_anchorSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.valid_okClauseS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.validS_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.no_design_of_validS' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallAnchorSym peak_rss_kib=1843608
+== SmallAnchorSym ok (20 s)
