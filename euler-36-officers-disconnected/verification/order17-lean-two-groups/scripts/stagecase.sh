@@ -9,8 +9,12 @@ grep -q PIPELINE-DONE $S/pipeline.log
 grep -q "c VERIFIED" $S/pipeline.log
 cs=$(sha256sum $S/sorted.cnf | cut -d' ' -f1); ts=$(sha256sum $S/sorted.lrat | cut -d' ' -f1)
 add=$(grep -a "LRAT additions" $S/pipeline.log | awk '{print $3}')
+if [ "${GEO_ONLY:-0}" = 1 ]; then
+  rm -f $D/${T}Geometry*.lean $D/${T}Geometry*.olean
+else
 rm -rf $D
 python3 $V/order17-lean-families/replay-family.py $T --core-sha $cs --trace-sha $ts --additions $add \
   $S/sorted.cnf $S/sorted.lrat $D --lean $LEAN --hints 120000 --cache-size 2048 --stage-only
-python3 $V/order17-lean-two-groups/stage-two.py $C $R/cnf/$C.noanchor.cnf $S/sorted.cnf $D --max-rows 1024 --max-weight 4000
+fi
+python3 $V/order17-lean-two-groups/stage-two.py $C $R/cnf/$C.noanchor.cnf $S/sorted.cnf $D --max-rows 512 --max-weight 4000
 ls $D | wc -l

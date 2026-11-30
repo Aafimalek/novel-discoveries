@@ -6,3 +6,5 @@ L2="high-double-cross1.noanchor high-double-cross2.noanchor low-double-cross2.0.
 ( for n in $L1; do bash /var/tmp/claude-case3/core.sh $n; done ) &
 ( for n in $L2; do bash /var/tmp/claude-case3/core.sh $n; done ) &
 wait; echo ALL-DONE > /var/tmp/claude-case3/sat/ALL-DONE
+# relaunch used for the six slower formulas (default Kissat first pass):
+# FIRST_PASS_OPTS="" bash core.sh NAME   for high-double-{same,cross1,cross2}, low-double-{same,cross1,cross2}.0

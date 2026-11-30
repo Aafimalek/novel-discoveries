@@ -2,7 +2,12 @@
 # runcase.sh TAG -- build every unit of one staged case; kernel chain and geometry bands interleave
 set -u
 T=$1; R=/var/tmp/claude-case3; D=$R/tg/$T; LB=$R/lb.sh
-done_ok () { grep -q "\"module\": \"$1\", \"exit\": 0" $D/receipts.jsonl 2>/dev/null && [ -s $D/$1.olean ]; }
+# a unit is done when its last receipt has exit 0 for the current source hash and its object exists
+done_ok () {
+  [ -s $D/$1.olean ] || return 1
+  local h=$(sha256sum $D/$1.lean | cut -d' ' -f1)
+  grep "\"module\": \"$1\"," $D/receipts.jsonl 2>/dev/null | tail -1 | grep -q "\"exit\": 0,.*\"source_sha256\": \"$h\""
+}
 build () { done_ok $1 && return 0; bash $LB $D $1; }
 kernel () {
   for m in $(python3 -c "import json;print(' '.join(u['module'] for u in json.load(open('$D/manifest.json'))['units'] if u['kind']!='driver'))"); do
