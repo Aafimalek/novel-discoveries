@@ -405,3 +405,8 @@ python3 -B find-gap-certificates.py WORK/gap-certificates.json
 cmp gap-certificates.json WORK/gap-certificates.json
 python3 -B check-gap-certificates.py WORK/gap-certificates.json
 ```
+
+The [disjoint-chain auxiliary obstruction](unbounded-auxiliary.md)
+shows that the number of required auxiliary labels is unbounded
+over width-three posets, even with a choice of primal or dual.
+It gives an exact minimum for the two-chain analogue.

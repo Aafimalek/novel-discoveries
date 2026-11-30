@@ -1,0 +1,17 @@
+command: python3 -B check-unbounded-auxiliary.py
+Python 3.13.17
+6267708b356acba9910d9abfec8a2d7f97a578dacb873a5fbf0f22514acfae92  check-unbounded-auxiliary.py (LF)
+three chains n=3, k=0: 1 extreme fibres, maximum margin -1
+three chains n=5, k=1: 14 extreme fibres, maximum margin -3
+three chains n=7, k=2: 191 extreme fibres, maximum margin -5
+three chains n=9, k=3: 2626 extreme fibres, maximum margin -7
+two chains n=2: exact auxiliary minimum 0, 2 fibres, least margin 0
+two chains n=3: exact auxiliary minimum 1, 3 fibres, least margin 2
+two chains n=4: exact auxiliary minimum 1, 10 fibres, least margin 0
+two chains n=5: exact auxiliary minimum 2, 15 fibres, least margin 7
+two chains n=6: exact auxiliary minimum 2, 56 fibres, least margin 0
+two chains n=7: exact auxiliary minimum 3, 84 fibres, least margin 9
+two chains n=8: exact auxiliary minimum 3, 330 fibres, least margin 0
+three chains n=2: deleting all B followers gives 3 fibres, least margin 0
+three chains n=3: deleting all B followers gives 10 fibres, least margin 0
+three chains n=4: deleting all B followers gives 35 fibres, least margin 0
