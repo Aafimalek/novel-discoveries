@@ -5,27 +5,26 @@ import FamilyTransport
 
 namespace LatinGap.PairEncoding.Families.SupportFast
 open LatinGap LatinGap.PairEncoding LatinGap.PairEncoding.Families
-open ArchiveCoreBlocks (pairAt)
 
 variable {codes : List ℕ} {pins : List (List ℤ)} {case : OverlapCase} {starts : Coord → ℕ}
 
 private theorem fromBlock (p : Nat) {row : List Int}
-    (h : row ∈ archiveSupportBlock (pairAt p)) : row ∈ familyCNF codes pins case starts := by
+    (h : row ∈ archiveSupportBlock (ArchiveCoreBlocks.pairAt p)) : row ∈ familyCNF codes pins case starts := by
   obtain ⟨i, hi⟩ := List.mem_iff_getElem?.mp h
   exact Blocks.support p i hi
 
 private theorem fromCounter (p : Nat) {row : List Int}
-    (h : row ∈ numericSequentialBlock 35 1 (supportCounterBase (pairAt p))
-      (supportWordInputId (pairAt p)) true) : row ∈ familyCNF codes pins case starts :=
+    (h : row ∈ numericSequentialBlock 35 1 (supportCounterBase (ArchiveCoreBlocks.pairAt p))
+      (supportWordInputId (ArchiveCoreBlocks.pairAt p)) true) : row ∈ familyCNF codes pins case starts :=
   fromBlock p (List.mem_cons_of_mem _ (List.mem_append.mpr (.inr h)))
 
 theorem backward (p : Nat) {row : List Int}
-    (eq : supportBackNumberedClause (pairAt p) = row) : row ∈ familyCNF codes pins case starts := by
+    (eq : supportBackNumberedClause (ArchiveCoreBlocks.pairAt p) = row) : row ∈ familyCNF codes pins case starts := by
   subst row
   exact fromBlock p (.head _)
 
 theorem forward (p i : Nat) {row : List Int} (hi : i < 36)
-    (eq : supportForwardNumberedClause (pairAt p) i = row) :
+    (eq : supportForwardNumberedClause (ArchiveCoreBlocks.pairAt p) i = row) :
     row ∈ familyCNF codes pins case starts := by
   subst row
   apply fromBlock p
@@ -33,10 +32,10 @@ theorem forward (p i : Nat) {row : List Int} (hi : i < 36)
     (List.mem_map_of_mem (List.mem_range.mpr hi))))
 
 private def state (p r : Nat) (positive : Bool) : Int :=
-  literal (numericStateNumber (supportCounterBase (pairAt p)) 1 r 0) positive
+  literal (numericStateNumber (supportCounterBase (ArchiveCoreBlocks.pairAt p)) 1 r 0) positive
 
 theorem start (p r : Nat) {row : List Int} (hr : r < 35)
-    (eq : [literal (supportWordInputId (pairAt p) r) false, state p r true] = row) :
+    (eq : [literal (supportWordInputId (ArchiveCoreBlocks.pairAt p) r) false, state p r true] = row) :
     row ∈ familyCNF codes pins case starts := by
   subst row
   apply fromCounter p
@@ -53,7 +52,7 @@ theorem carry (p r : Nat) {row : List Int} (hr : r + 1 < 35)
   exact .head _
 
 theorem stop (p r : Nat) {row : List Int} (hr : r < 35)
-    (eq : [literal (supportWordInputId (pairAt p) (r + 1)) false, state p r false] = row) :
+    (eq : [literal (supportWordInputId (ArchiveCoreBlocks.pairAt p) (r + 1)) false, state p r false] = row) :
     row ∈ familyCNF codes pins case starts := by
   subst row
   apply fromCounter p

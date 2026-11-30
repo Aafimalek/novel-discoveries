@@ -293,7 +293,7 @@ theorem one_shape_exists {D : Design 6} (lin : Linear D) (sat : Saturated D) (si
     have h := rename_freq σ lab D 0 a
     rw [lab0, l0a, hσ0, fx] at h
     exact h
-  have y2 : freq E (1, 2) = 2 := by
+  have fy2E : freq E (1, 2) = 2 := by
     have h := rename_freq σ lab D 1 b
     rw [lab1, l1b, hσ1, fy] at h
     exact h
@@ -330,7 +330,7 @@ theorem one_shape_exists {D : Design 6} (lin : Linear D) (sat : Saturated D) (si
          notY 3 4 (by rw [lab3, l3y1]; decide) (by rw [lab3, l3y2]; decide) f hf⟩
   exact ⟨E, renameDesign_linear lin σ lab, renameDesign_saturated sat σ lab,
     (renameDesign_card σ lab D).trans size, rename_min min σ lab, symOneOverlap_rename hov σ lab,
-    x2, y2, xy, w0, w1, w2, w3, rect⟩
+    x2, fy2E, xy, w0, w1, w2, w3, rect⟩
 
 theorem one_sorted {E : Design 6} (hE : OneShape E) :
     ∃ G : Design 6, OneShape G ∧
