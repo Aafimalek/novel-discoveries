@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Faster producer for the same certificate format as sep_bb.py.
+
+Identical hypotheses and tree format (checked by check_sep_bb.py).  The LP is
+kept in one warm-started HiGHS instance (highspy): DFS adds a separation row on
+the way down and deletes it on the way up.  Optional strong branching: among
+the K smallest violated |c.x|, pick the c whose weaker child has the largest
+elastic infeasibility.  Exact Farkas multipliers on the LP dual support are
+computed in Fractions (../anchor-separation/exactlp.py) as before.
+Usage: sep_bb_fast.py duty-models.json DUTY OUT.json.gz [--limit N] [--strong K]
+"""
+import argparse, ctypes, gzip, json, itertools, sys, time
+from hashlib import sha256
+from pathlib import Path
+import numpy as np
+from fractions import Fraction as F
+import highspy
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'anchor-separation'))
+import exactlp  # noqa: E402
+
+MODELS_SHA = 'c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c'
+SEPS = [v for v in itertools.product((-1, 0, 1), repeat=9) if any(v) and next(x for x in v if x) > 0]
+INF = highspy.kHighsInf
+
+
+def low_priority():
+    try:
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+    except Exception:
+        pass
+
+
+def solve_support(rows, J):
+    """Exact y >= 0 on support J with sum y_i a_i = 0, sum y_i b_i = -1, if the
+    integer system determines it uniquely (fraction-free Bareiss elimination)."""
+    if not J or len(J) > 10:
+        return None
+    m = len(J)
+    M = [[int(rows[j][0][r]) for j in J] + [0] for r in range(9)] + [[int(rows[j][1]) for j in J] + [-1]]
+    prev = 1
+    r = 0
+    piv = []
+    for c in range(m):
+        k = next((i for i in range(r, 10) if M[i][c] != 0), None)
+        if k is None:
+            return None
+        M[r], M[k] = M[k], M[r]
+        for i in range(10):
+            if i != r:
+                M[i] = [(M[r][c] * M[i][t] - M[i][c] * M[r][t]) // prev if i > r else M[i][t] for t in range(m + 1)] if i > r else M[i]
+        prev = M[r][c]
+        piv.append(c)
+        r += 1
+    if any(M[i][m] != 0 for i in range(r, 10)):
+        return None
+    # back substitution on the upper-triangular m x m block
+    y = [F(0)] * m
+    for i in range(m - 1, -1, -1):
+        acc = F(M[i][m]) - sum(F(M[i][t]) * y[t] for t in range(i + 1, m))
+        y[i] = acc / M[i][i]
+    if any(v < 0 for v in y):
+        return None
+    out = {J[c]: y[c] for c in range(m) if y[c]}
+    return out if exactlp.check(rows, 9, out) else None
+
+
+class LP:
+    def __init__(self, rows):
+        h = highspy.Highs()
+        h.setOptionValue('output_flag', False)
+        h.setOptionValue('threads', 1)
+        for _ in range(9):
+            h.addVar(-INF, INF)
+        h.addVar(-1.0, INF)
+        h.changeColCost(9, 1.0)
+        self.h = h
+        self.n = 0
+        for a, b in rows:
+            self.push(a, b)
+
+    def push(self, a, b):
+        idx = np.array([j for j in range(9) if a[j]] + [9], dtype=np.int32)
+        val = np.array([float(a[j]) for j in range(9) if a[j]] + [-1.0])
+        self.h.addRow(-INF, float(b), len(idx), idx, val)
+        self.n += 1
+
+    def pop(self):
+        self.n -= 1
+        self.h.deleteRows(1, np.array([self.n], dtype=np.int32))
+
+    def solve(self):
+        self.h.run()
+        st = self.h.getModelStatus()
+        assert st == highspy.HighsModelStatus.kOptimal, st
+        sol = self.h.getSolution()
+        return self.h.getInfo().objective_function_value, np.array(sol.col_value[:9]), np.array(sol.row_dual)
+
+
+class Search:
+    def __init__(self, rows, limit, strong):
+        self.src = rows
+        self.lp = LP(rows)
+        self.limit = limit
+        self.strong = strong
+        self.nodes = self.leaves = self.maxd = self.lps = 0
+        self.C = np.array(SEPS, float)
+        self.point = None
+        self.hint_sizes = []
+        self.fallbacks = 0
+
+    def farkas(self, srows, duals):
+        rows = self.src + srows
+        hint = [i for i, v in enumerate(duals) if abs(v) > 1e-9]
+        self.hint_sizes.append(len(hint))
+        y = solve_support(rows, hint)
+        if y is not None:
+            return y
+        self.fallbacks += 1
+        y = exactlp.farkas(rows, 9, hint)
+        if y is None:
+            raise RuntimeError('no exact Farkas certificate at an infeasible node')
+        return y
+
+    def child_value(self, c, sg):
+        self.lp.push([-sg * a for a in c], -1)
+        self.lps += 1
+        t, _, _ = self.lp.solve()
+        self.lp.pop()
+        return t
+
+    def node(self, srows, skeys, depth):
+        self.nodes += 1
+        self.maxd = max(self.maxd, depth)
+        if self.nodes > self.limit:
+            raise TimeoutError
+        self.lps += 1
+        t, x, duals = self.lp.solve()
+        if t > 1e-7:
+            y = self.farkas(srows, duals)
+            self.leaves += 1
+            keys = [['src', i] for i in range(len(self.src))] + skeys
+            return {'farkas': [[keys[i], str(v)] for i, v in sorted(y.items())]}
+        v = np.abs(self.C @ x)
+        used = {tuple(k[1]) for k in skeys}
+        low = np.nonzero(v < 1 - 1e-9)[0]
+        low = low[np.argsort(v[low], kind='stable')]
+        cand = [int(i) for i in low if SEPS[int(i)] not in used]
+        if not cand:
+            self.point = [repr(float(q)) for q in x]
+            raise LookupError
+        ci = cand[0]
+        if self.strong > 1 and len(cand) > 1:
+            best = None
+            for i in cand[:self.strong]:
+                sc = min(self.child_value(SEPS[i], 1), self.child_value(SEPS[i], -1))
+                if best is None or sc > best[0] + 1e-12:
+                    best = (sc, i)
+            ci = best[1]
+        c = SEPS[ci]
+        out = {'sep': list(c)}
+        for name, sg in (('pos', 1), ('neg', -1)):
+            row = ([-sg * a for a in c], -1)
+            self.lp.push(*row)
+            out[name] = self.node(srows + [row], skeys + [['sep', list(c), sg]], depth + 1)
+            self.lp.pop()
+        return out
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('models', type=Path)
+    p.add_argument('duty')
+    p.add_argument('out', type=Path)
+    p.add_argument('--limit', type=int, default=2 * 10 ** 6)
+    p.add_argument('--strong', type=int, default=1)
+    a = p.parse_args()
+    low_priority()
+    sys.setrecursionlimit(100000)
+    blob = a.models.read_bytes()
+    assert sha256(blob).hexdigest() == MODELS_SHA, 'duty-models.json hash mismatch'
+    d = next(d for d in json.loads(blob)['duties'] if d['id'] == a.duty)
+    rows = [([int(t) for t in r], int(b)) for r, b in d['rows']]
+    S = Search(rows, a.limit, a.strong)
+    t0 = time.time()
+    status = 'closed'
+    try:
+        tree = S.node([], [], 0)
+    except TimeoutError:
+        status, tree = 'limit', None
+    except LookupError:
+        status, tree = 'point', None
+    rec = {'duty': a.duty, 'word': d['word'], 'status': status, 'nodes': S.nodes, 'leaves': S.leaves,
+           'lps': S.lps, 'max_depth': S.maxd, 'strong': a.strong, 'fallbacks': S.fallbacks, 'max_support': max(S.hint_sizes, default=0), 'seconds': round(time.time() - t0, 1)}
+    if status == 'closed':
+        out = gzip.compress(json.dumps({'models_sha256': MODELS_SHA, 'duty': a.duty, 'tree': tree},
+                                       separators=(',', ':')).encode(), mtime=0)
+        a.out.write_bytes(out)
+        rec['sha256'] = sha256(out).hexdigest()
+        rec['bytes'] = len(out)
+    elif status == 'point':
+        rec['point'] = S.point
+    print(json.dumps(rec), flush=True)
+
+
+if __name__ == '__main__':
+    main()
