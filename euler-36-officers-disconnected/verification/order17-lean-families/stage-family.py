@@ -290,7 +290,7 @@ def main():
             raise SystemExit(f"core row {n + 1} is not an original row: {row}")
         plan.append((list(row), rec[0], list(rec[1]), rec[2], list(rec[3])))
     out = a.out.resolve(); out.mkdir(parents=True, exist_ok=True)
-    (out / "plan.json").write_text(json.dumps(plan) + "\n")
+    (out / "plan.json").write_text(json.dumps(plan) + "\n", newline="\n")
     from collections import Counter
     print(f"{a.case}: {len(plan)} core rows; " + str(dict(Counter(p[1] for p in plan))))
 
@@ -309,7 +309,13 @@ set_option maxHeartbeats 0
     def leaf_f(i): return f"Sat.Fmla.one ({sat_clause(plan[i][0])})"
     def leaf_p(i):
         raw, name, params, j, ordered = plan[i]
-        mem = f"({witness(name, params, j, names)} : {lean_list(ordered)} ∈ {model})"
+        # Name the ordered row explicitly (as the C15-C17 generator does); a
+        # type ascription alone leaves `satRawLeaf` leaves failing to elaborate.
+        w = witness(name, params, j, names)
+        marker = f"(starts := {names[3]})"
+        key = "row" if w.startswith("SupportFast.") else "c"
+        assert w.count(marker) == 1
+        mem = "(" + w.replace(marker, f"{marker} ({key} := {lean_list(ordered)})") + ")"
         if raw == ordered:
             return f"satLeaf modeled {mem}"
         return f"satRawLeaf (raw := {lean_list(raw)}) modeled {mem} rfl"
@@ -319,7 +325,7 @@ set_option maxHeartbeats 0
     def part(lo, hi):
         if hi - lo <= a.max_rows:
             n = len(members); mod = f"{tag}GeometryBand{n:02d}"; members.append(mod)
-            src = (f"import FamilyTransport\nimport {cfg['module']}\n\n{pre}"
+            src = (f"import FamilyTransport\nimport FamilySupportFast\nimport {cfg['module']}\n\n{pre}"
                    f"def band{n:02d} : Sat.Fmla :=\n  {balanced(lo, hi, leaf_f, jf)}\n\n"
                    f"theorem satBand{n:02d} {common} :\n    (dimacsSatValuation v).satisfies_fmla band{n:02d} :=\n"
                    f"  {balanced(lo, hi, leaf_p, jp)}\n\nend {ns}\n")
@@ -349,7 +355,7 @@ theorem noModel_of_core (refuted : coreFormula.proof Sat.Clause.nil) :
 end {ns}
 """, encoding="utf-8", newline="\n")
     order = [f"{m}" for m in members] + [f"{tag}GeometryCore"]
-    (out / "geometry-build-order.txt").write_text("".join(f"{m}\n" for m in order))
+    (out / "geometry-build-order.txt").write_text("".join(f"{m}\n" for m in order), newline="\n")
     print(f"{a.case}: {len(members)} band modules")
 
 
