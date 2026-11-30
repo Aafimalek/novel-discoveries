@@ -21,15 +21,18 @@ Audit date 2026-11-29, branch `research/claude-euler-20261129`. Evidence labels:
 | Size 17, degree 1 | 27 formulas (`order17-exact/degree-one`) | **D**; several numbered refutations **K**; reduction **W** | Geometry→CNF link for this family; remaining refutations |
 | Size 17, degree 2, case split 1–5 | Exhaustive selection of the five sub-cases | **W** | Formalize the split (frequency counting) |
 | Size 17, all low pairs used | 17 diagrams C01–C17 | Each diagram: `CnnLinked.allUsed_geometry_except_cnn` **K(sep)**. C17 was closed in this branch. Geometry→CNF reduction **K** (`order17-lean-allused-full-geometry`) | One composed theorem. See below. |
-| Size 17, two neighbours in one group | 1 formula | **D**; reduction **W** | Geometry link + refutation |
+| Size 17, two neighbours in one group | 1 formula | **K**: `Q2Linked.no_design_two_neighbors_one_group` (`order17-lean-families`) | none |
 | Size 17, two groups, high profile | 3 formulas | **D**; reduction **W** | same |
 | Size 17, two groups, low profile | 6 formulas | **D**; reduction **W** | same |
-| Size 17, single overlap | 1 formula | **D**; reduction **W** | same |
-| Size 17, zero overlap | 1 formula | **D**; reduction **W** | same |
+| Size 17, single overlap | 1 formula | geometry→CNF **K** (`one_geometry_model`) for the archived CNF minus 4 unjustified anchor-order rows; that corrected CNF **D** | kernel refutation (157 M resolution steps) |
+| Size 17, zero overlap | 1 formula | geometry→CNF **K** (`zero_geometry_model`); conditional exclusion **K**; CNF **D** | kernel refutation (166 M resolution steps) |
 
-So, relative to the full minimum, the formal part is the witness, the bound 14, and the all-used
-size-17 family case by case. The all-used family is the only family with a
-geometry-to-CNF link in Lean.
+So, relative to the full minimum, the formal part is the witness, the bound 14, the all-used
+size-17 family case by case, and (branch `research/claude-euler-families-20261130`) the
+two-neighbours-in-one-group family completely, plus geometry-to-CNF links for the
+zero- and single-overlap families. The archived single-overlap formula
+uses a group-1 degree-order symmetry break that its normalization does not justify; see
+`order17-lean-families/README.md`. The double-overlap (two-groups) formulas need the same check.
 
 ## Composing the all-used family (next runnable step)
 
