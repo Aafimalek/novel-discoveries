@@ -42,7 +42,7 @@ def partner(g):
     return 1 if g == 0 else 0
 
 
-def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False, match=False, t5=False, isolated=False):
+def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_common=2, pins=(), coord_sort=False, match=False, t5=False, isolated=False, anchor_sym=False):
     rows = []
     families = []
 
@@ -191,6 +191,17 @@ def build(size, m, sort=True, rect=False, anchor_sort=True, cand=False, max_comm
             # EXPERIMENT ONLY (no Lean proof): no word with four frequency-one labels
             for u in product(N6, repeat=4):
                 add("isolated", [-W(u)] + [T(g, u[g], 2) for g in range(4)])
+        if anchor_sym and m == 2:
+            # symmetry of the two anchor words under coordinate permutations of 1..3 and the
+            # joint swap of labels 0,1 there: f(1,0) is minimal among f(g,a), g in 1..3,
+            # a in 0..1, and f(2,0) <= f(3,0)
+            for g in (1, 2, 3):
+                for a in (0, 1):
+                    if (g, a) != (1, 0):
+                        for d in range(m + 1, 7):
+                            add("anchorSym", [-T(1, 0, d), T(g, a, d)])
+            for d in range(m + 1, 7):
+                add("anchorSym", [-T(2, 0, d), T(3, 0, d)])
         if coord_sort:
             # coordinates 1..3 sorted by the frequency of their anchor label 0
             for g in (1, 2):
@@ -216,11 +227,12 @@ def main():
     ap.add_argument("--coord-sort", action="store_true")
     ap.add_argument("--match", action="store_true")
     ap.add_argument("--t5", action="store_true")
+    ap.add_argument("--anchor-sym", action="store_true")
     ap.add_argument("--isolated", action="store_true")
     ap.add_argument("--max-common", type=int, default=2)
     args = ap.parse_args()
     nv, rows, fams = build(args.size, args.m, not args.no_sort, args.rect,
-                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort, match=args.match, t5=args.t5, isolated=args.isolated)
+                           not args.no_anchor_sort, args.cand, args.max_common, coord_sort=args.coord_sort, match=args.match, t5=args.t5, isolated=args.isolated, anchor_sym=args.anchor_sym)
     with open(args.out, "w", newline="\n") as f:
         f.write(f"p cnf {nv} {len(rows)}\n")
         for r in rows:
