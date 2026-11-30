@@ -5,7 +5,7 @@
 #   MODULE           a module of this directory (source MODULE.lean here)
 #   MODULE=SOURCE    a module compiled from an explicit source file
 #   LatinGap         is taken from orthogonal-latin-square-gap/lean
-# Each module: lean -M2450 -DwarningAsError=true; source SHA-256 printed first.
+# Each module: lean -M${LEAN_MEM:-2450} -DwarningAsError=true; source SHA-256 printed first.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../../.." && pwd)
@@ -27,7 +27,7 @@ for spec in "$@"; do
   echo "== $m  $(sha256sum "$src" | cut -d' ' -f1)  ${src#$ROOT/}"
   start=$(date +%s)
   srcdir=$(cd "$(dirname "$src")" && pwd)
-  (cd "$srcdir" && /usr/bin/time -f "== $m peak_rss_kib=%M" timeout "$TIMEOUT" nice -n 5 "$LEAN" -M2450 \
+  (cd "$srcdir" && /usr/bin/time -f "== $m peak_rss_kib=%M" timeout "$TIMEOUT" nice -n 5 "$LEAN" -M"${LEAN_MEM:-2450}" \
      -DwarningAsError=true --root="$srcdir" -o "$OUT/$m.olean" -i "$OUT/$m.ilean" "$srcdir/$(basename "$src")")
   echo "== $m ok ($(( $(date +%s) - start )) s)"
 done
