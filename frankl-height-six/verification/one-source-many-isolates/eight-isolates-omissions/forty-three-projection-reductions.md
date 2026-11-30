@@ -224,3 +224,57 @@ done
 
 [Projection receipt](budget43-first-replay.log).
 [Written-case arithmetic receipt](budget43-two-fourteen.log).
+
+## Streaming replay for at least five exceptional triples
+
+The bounded C++ projection and exact refinement completed with
+empty lists in ((5,17),(5,18),(5,20),(5,21)). Groups ((5,22))
+and ((5,23)) reached their 11-second wall limits. For ((5,19)),
+the C++ and Node projections each produced four scenarios.
+Refining either projection gives the same 12 residuals byte for
+byte, after 14 exact choices. The common file is
+`refined-43-5-19.json`.
+
+Each residual has (a=19,d=18,b=6,c=0), exactly five exceptional
+triples, and at most three repeated missing exceptional triples.
+The general score bound is (Sge 2L-8). A counterexample must
+therefore have (L=4) and achieve equality. Exactly three
+exceptional triples must be missing with full avoiding slices
+of size five, since a fourth repeat is forbidden and a short
+slice would give a strict improvement. All avoiding members
+of ranks five through seven have positive score and are absent.
+The full avoiding slice consists of exactly five members.
+
+For each allowed repeat set, a possible avoiding trace (Q)
+of rank at most four must satisfy two necessary conditions for
+every repeat (T) with (Q
+otsubseteq T): (Qcup T) has
+rank at most four, and there is no source-containing chain of
+length four above (Qcup T). The union of an avoiding member
+from (Q) with the upper member of a comparable pair at (T)
+would otherwise give an unavailable avoiding rank or a
+three-member avoiding chain below that source chain. The
+replay independently determines the repeat sets and computes
+the chain heights in two ways. For all 12 cases the sum of the
+permitted slice capacities is at most 48, including the five
+full-trace members. The required avoiding count is at least
+(219-43=176). This excludes ((5,19)).
+
+The budget-43 projection now has 26 remaining groups. For the
+streamed groups after the pinned stage:
+
+```sh
+g++ -std=c++20 -O3 -Wall -Wextra -Werror "$WORK/project-five-exceptional-43.cpp" -o "$WORK/project"
+(ulimit -v 2500000; timeout 11 nice -n 10 "$WORK/project" 43 19) > "$WORK/projected-5-19.json"
+python3 -B "$WORK/refine-budget43.py" "$WORK/projected-5-19.json" "$WORK/refined-5-19.json" --budget 43
+(ulimit -v 2500000; timeout 22 nice -n 10 "$NODE" --max-old-space-size=256 \
+  "$WORK/enumerate-budget43.cjs" 43 5,19) > "$WORK/independent-5-19.json"
+python3 -B "$WORK/refine-budget43.py" "$WORK/independent-5-19.json" \
+  "$WORK/independent-refined-5-19.json" --budget 43
+cmp "$WORK/refined-5-19.json" "$WORK/independent-refined-5-19.json"
+python3 -B exclude-budget43-five-nineteen.py
+```
+
+The receipts pin the
+[streamed runs](budget43-stream-replay.log), [independent Node run](budget43-519-independent.log),
+and [slice-capacity check](budget43-519-exclusion.log).

@@ -1,0 +1,11 @@
+d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9  /var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node
+7cd5edc8aa319a9658cc443fc6c8a9a5afc3538e119da1a43ca449a592b40193  /var/tmp/codex-frankl/budget43-extra/enumerate-budget43.cjs
+ef931f5253742f5dd0a151f1a62b539f7b686c6f71bb4b062b14c1cd516e0f39  /var/tmp/codex-frankl/budget43-extra/refine-budget43.py
+{"phase":"begin","t":5,"a":19,"d":24}
+{"phase":"end","t":5,"a":19,"d":24,"found":245367,"stars":245051,"exactTs":0,"scored":0,"surviving":316}
+{"budget":43,"groups":1,"checked":1197,"unresolved":4}
+projected_cases: 4
+feasible_five_six_choices: 14
+open_cases: 12
+3afccc5a3ab1ec01d148aac6a4283465cca3837999aef8d8ca44030582a80cb1  /var/tmp/codex-frankl/budget43-stream/independent-5-19.json
+663cba5c36179d4635a2533f13eeace7efb0958c4dd88ce5ec5c146d2562884b  /var/tmp/codex-frankl/budget43-stream/independent-refined-5-19.json

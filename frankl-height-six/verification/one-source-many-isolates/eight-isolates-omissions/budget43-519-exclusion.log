@@ -1,0 +1,4 @@
+command: python3 -B exclude-budget43-five-nineteen.py
+a429431f96924342956afeb0f7516539c5945856446cd9e2639c51be12d968e2  exclude-budget43-five-nineteen.py
+663cba5c36179d4635a2533f13eeace7efb0958c4dd88ce5ec5c146d2562884b  refined-43-5-19.json (LF)
+12 equality cases: every permitted repeat set forces avoiding capacity at most 48.
