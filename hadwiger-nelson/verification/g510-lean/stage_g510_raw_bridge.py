@@ -128,7 +128,7 @@ def stage(core, target, bound):
             shard, index = divmod(edge, 250)
             u, v = pairs[edge]
             return f"edgeLeaf {u} {v} {t} (edges{shard:02d}_at {index} {u} {v} rfl) (by decide)"
-        u, t = FIXED[edge - EDGES]
+        u, t = FIXED[i - (VERTICES + COLORS * EDGES)]
         return f"fixedLeaf {u} {t} (by decide)"
 
     def tree(lo, hi, condition, make_leaf):

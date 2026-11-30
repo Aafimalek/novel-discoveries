@@ -1,0 +1,13 @@
+command: python3 -u g510_memory.py
+command: timeout 150 nice -n 10 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true -R "$BRIDGE" -o G510RawBase.olean G510RawBase.lean
+Lean 4.36.0 commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  /var/tmp/codex-hadwiger/formula-build/G510Edges.olean
+da625cec4d020e0ea315c6fea08e2406748ed5f7e4d83b94797fd6abfdf7e31c  /var/tmp/codex-hadwiger/formula-build/ColourCNF.olean
+d6517fb64ee3836dfb615663f1bc1605c4cfb31d0dbb6544c22e395a1973c72c  /var/tmp/codex-hadwiger/formula-build/G510ProofCore.olean
+4a233f276e31c6164f64322c2e1004af9dec486e208dbcf0f4c0a2f8920580be  G510RawBase.lean
+Windows FreePhysicalMemory 2502148 KB
+'HN.G510.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.RawBridge.edgeLeaf' depends on axioms: [propext, Quot.sound]
+elapsed_s=14.00 peak_rss_kib=1096836 exit=0
+4a233f276e31c6164f64322c2e1004af9dec486e208dbcf0f4c0a2f8920580be  G510RawBase.lean
+6740c8b73b59c8bb7ec2f3c081bf10be24339bcb8e49fd2fb9952c106d0534a2  G510RawBase.olean

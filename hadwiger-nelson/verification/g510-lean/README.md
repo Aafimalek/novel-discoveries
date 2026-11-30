@@ -131,3 +131,29 @@ The first strict base build flagged two unused simp arguments, which
 are corrected in this source. Strict compilation of the corrected
 bands and the conditional theorem remains pending. The stage and
 first build receipts record those distinct outcomes.
+
+The corrected `G510RawBase` compiled with warnings as errors in
+14.00 seconds after the Windows memory gate opened at 2,502,148 KB.
+Lean audited `HN.G510.triangle` to `propext`,
+`Classical.choice`, and `Quot.sound`, and the generic edge-clause
+membership theorem to `propext` and `Quot.sound`.
+The [base receipt](raw-bridge-base-checked.log) pins the source,
+object, imported objects, and command.
+
+An independent parser checks every staged Lean leaf against the
+ordered solver clauses. It also reads the geometry shard sources
+for exact lookup indices and verifies their full edge set against
+the pinned upstream edge file. It rejected the old final band
+because its second fixed-colour clause repeated the first. The
+patched generator emits all three separately. The parser verified
+all 10,529 rows in 32 balanced bands after the patch.
+
+```sh
+python3 -B stage_g510_raw_bridge.py "$INPUTS/g510-4.cnf" "$BRIDGE"
+python3 -B audit_g510_raw_bridge.py "$INPUTS/g510-4.cnf" "$INPUTS/510.edge" \
+  "$FORMULA_BUILD" "$BRIDGE"
+```
+
+The [input audit receipt](raw-bridge-input-audit.log) pins all
+eleven lookup shard sources and the exact regenerated stage.
+The Lean clause-band and terminal refutation audits remain pending.
