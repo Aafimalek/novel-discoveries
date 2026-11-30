@@ -47,6 +47,7 @@ static void print_list(const std::vector<int>& items) {
 struct Projection {
     int budget;
     int count_fours;
+    int designated_count;
     int triple_cap;
     const std::vector<int> triples = sets_at_rank(3);
     const std::vector<int> fours = sets_at_rank(4);
@@ -59,14 +60,16 @@ struct Projection {
     std::array<int, 56> degree{};
     std::array<int, 56> five_degree{};
     std::array<int, 6> histogram{};
+    std::array<int, 6> five_histogram{};
     std::vector<int> extra;
     std::set<Mask> output_masks;
     uint64_t viable_visits = 0;
     uint64_t stars_removed = 0;
     uint64_t rows = 0;
 
-    Projection(int total, int fours_count)
-        : budget(total), count_fours(fours_count), triple_cap(total - fours_count) {
+    Projection(int total, int fours_count, int exceptional_count, int max_triples)
+        : budget(total), count_fours(fours_count), designated_count(exceptional_count),
+          triple_cap(max_triples) {
         for (int i = 0; i < 70; ++i) {
             int n = 0;
             for (int j = 0; j < 56; ++j) {
@@ -99,7 +102,7 @@ struct Projection {
 
     std::set<Mask> base_representatives() const {
         std::set<Mask> bases;
-        collect_bases(1, 4, shadow[0], bases);
+        collect_bases(1, designated_count - 1, shadow[0], bases);
         std::vector<std::array<int, 70>> maps;
         std::array<int, 3> inner{0, 1, 2};
         do {
@@ -142,8 +145,11 @@ struct Projection {
             degree[j] += difference;
             ++histogram[degree[j]];
         }
-        for (int j : five_extensions[index])
+        for (int j : five_extensions[index]) {
+            --five_histogram[five_degree[j]];
             five_degree[j] += difference;
+            ++five_histogram[five_degree[j]];
+        }
     }
 
     int minimum_missing_triples() const {
@@ -193,6 +199,8 @@ struct Projection {
         }
         const int minimum = minimum_missing_triples();
         const int exceptional_count = histogram[5];
+        if (designated_count < 5 && designated_count != exceptional_count)
+            return;
         std::vector<int> exceptional;
         std::vector<int> possible_fives;
         for (int i = 0; i < 56; ++i) {
@@ -205,31 +213,63 @@ struct Projection {
         const int alpha_large = max_repeat(exceptional, possible_fives, true);
         bool recorded = false;
         for (int c = 0; c <= 1; ++c) {
-            const int d = std::max(minimum, 10 * c);
-            const int max_b = std::min(static_cast<int>(possible_fives.size()), budget - count_fours - d - c);
-            for (int b = 5 * c; b <= max_b; ++b) {
-                const int alpha = b < 4 ? alpha_small : alpha_large;
-                const int margin = 40 - 6 * alpha - 2 * exceptional_count - 2 * b - 4 * c;
-                if (alpha <= 4 && margin > 0)
-                    continue;
-                if (!recorded) {
-                    if (!output_masks.insert(mask).second)
-                        return;
-                    recorded = true;
+            if (c && count_fours < 10)
+                continue;
+            const int min_d = std::max(minimum, 10 * c);
+            const int max_d = designated_count == 5 ? min_d : triple_cap;
+            for (int d = min_d; d <= max_d; ++d) {
+                int max_b = std::min(static_cast<int>(possible_fives.size()), budget - count_fours - d - c);
+                if (designated_count < 5)
+                    max_b = std::min(max_b, count_fours);
+                for (int b = 5 * c; b <= max_b; ++b) {
+                    const int alpha_graph = b < 4 ? alpha_small : alpha_large;
+                    const int min_e = designated_count == 5 ? exceptional_count : 0;
+                    const int max_e = designated_count == 5 ? exceptional_count : std::min(exceptional_count, d);
+                    for (int e = min_e; e <= max_e; ++e) {
+                        const int alpha = std::min(alpha_graph, e);
+                        const int margin = 40 - 6 * alpha - 2 * exceptional_count - 2 * b - 4 * c;
+                        if (alpha <= 4 && margin > 0)
+                            continue;
+                        if (!recorded) {
+                            if (!output_masks.insert(mask).second)
+                                return;
+                            recorded = true;
+                        }
+                        std::cout << (rows++ ? ",\n" : "\n") << "{\"t\":" << designated_count
+                                  << ",\"a\":" << count_fours << ",\"d\":" << d << ",\"b\":" << b
+                                  << ",\"c\":" << c;
+                        if (designated_count < 5)
+                            std::cout << ",\"e\":" << e;
+                        std::cout << ",\"alpha\":" << alpha << ",\"raw\":\"" << decimal(mask)
+                                  << "\",\"exceptional\":";
+                        print_list(exceptional);
+                        std::cout << ",\"possibleFives\":";
+                        print_list(possible_fives);
+                        std::cout << ",\"margin\":" << margin << '}';
+                    }
                 }
-                std::cout << (rows++ ? ",\n" : "\n")
-                          << "{\"t\":5,\"a\":" << count_fours << ",\"d\":" << d << ",\"b\":" << b
-                          << ",\"c\":" << c << ",\"alpha\":" << alpha << ",\"raw\":\"" << decimal(mask)
-                          << "\",\"exceptional\":";
-                print_list(exceptional);
-                std::cout << ",\"possibleFives\":";
-                print_list(possible_fives);
-                std::cout << ",\"margin\":" << margin << '}';
             }
         }
     }
 
+    bool enough_five_incidences(int left) const {
+        // Even if every designated triple repeats, a nonpositive score
+        // needs b >= 20 - 4*t - 2*c. If c=1, closure also requires b >= 5.
+        const int minimum_b = std::min(20 - 4 * designated_count, std::max(5, 18 - 4 * designated_count));
+        int needed = minimum_b;
+        int cost = 0;
+        for (int degree = 5; degree >= 0 && needed > 0; --degree) {
+            const int taken = std::min(needed, five_histogram[degree]);
+            cost += taken * std::max(0, 4 - degree);
+            needed -= taken;
+        }
+        // One more four can increase only four of the five-degrees.
+        return cost <= 4 * left;
+    }
+
     void visit(int start, int left, Mask mask) {
+        if (designated_count < 5 && (histogram[5] > designated_count || !enough_five_incidences(left)))
+            return;
         int sum = 0;
         int remaining = triple_cap;
         for (int value = 5; value > 0 && remaining > 0; --value) {
@@ -258,6 +298,8 @@ struct Projection {
             extra.clear();
             degree.fill(0);
             five_degree.fill(0);
+            five_histogram.fill(0);
+            five_histogram[0] = 56;
             histogram.fill(0);
             histogram[0] = 56;
             for (int i = 0; i < 70; ++i) {
@@ -276,13 +318,17 @@ struct Projection {
 };
 
 int main(int argc, char** argv) {
-    if (argc != 3) {
-        std::cerr << "usage: project-five-exceptional BUDGET MISSING_FOURS\n";
+    if (argc != 3 && argc != 5) {
+        std::cerr << "usage: project-five-exceptional BUDGET MISSING_FOURS [EXCEPTIONAL_COUNT MAX_TRIPLES]\n";
         return 2;
     }
     const int budget = std::stoi(argv[1]);
     const int fours = std::stoi(argv[2]);
-    if (budget < 40 || budget > 42 || fours < 15 || fours + (3 * fours + 4) / 5 > budget)
+    const int exceptional = argc == 3 ? 5 : std::stoi(argv[3]);
+    const int max_triples = argc == 3 ? budget - fours : std::stoi(argv[4]);
+    if (budget < 40 || budget > 42 || exceptional < 2 || exceptional > 5 ||
+        fours < 1 || (exceptional == 5 && fours < 15) ||
+        max_triples < (3 * fours + 4) / 5 || max_triples > budget - fours)
         return 2;
-    Projection(budget, fours).run();
+    Projection(budget, fours, exceptional, max_triples).run();
 }

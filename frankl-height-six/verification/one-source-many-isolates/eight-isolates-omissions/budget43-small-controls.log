@@ -1,0 +1,33 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+7cd5edc8aa319a9658cc443fc6c8a9a5afc3538e119da1a43ca449a592b40193  enumerate-budget43.cjs
+d5d67adaa4fdbec6433f5116df23fead491c581ee56bf84eef2ffca88e4e0e66  project-five-exceptional-43.cpp
+ef931f5253742f5dd0a151f1a62b539f7b686c6f71bb4b062b14c1cd516e0f39  refine-budget43.py
+cf38cb6d65fbcfb8d4be5a9dce75277a6ee56239b3186cd9f7e248c649210e89  budget43-projection-groups.json
+49 necessary groups; t=1 groups [14, 15, 16, 17]
+One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {14: (20, 14), 15: (20, 14), 16: (23, 14)}
+Extra group exclusions by degree: [(1, 17), (2, 19), (2, 20), (3, 22), (4, 23), (4, 24)]
+Group exclusions by shadow or missing-six bounds: [(1, 14), (1, 15), (1, 16), (2, 10), (2, 11), (2, 12), (2, 13)]
+36 groups remain after the incidence filters
+d8b561c67a5c652062abd3a75fa71703cb77e907dd97268c66089e1671286d96  budget43-remaining-groups.json
+b2b8d7675ea4ad07dc02edfdbdba73db592363c49139af54c1250d3ed06f171c  project-five-exceptional.cpp
+8baa537c42370207a60e06caf3665d39074027521b2f790784729e8aede57d0e  stage-budget43-projection.py
+Small-exception control, budget 42, group 3,16 at d <= 19
+bases=19 viable_visits=60 star_visits=0 open_masks=60 projected_rows=150
+elapsed_s=0.10 peak_rss_kib=8160 exit=0
+projected_cases: 150
+feasible_five_six_choices: 66
+open_cases: 18
+all exact rows and intermediate counts match refined-focus42.json
+fb7c91455048c8e5936faa01e45cb31c45317f3f1ecef87cfaa1d0d604351723  /var/tmp/codex-frankl/budget43-small-controls/42-3-16.projected.json
+53dcf89b685e5199c3ce1b3b4ab8119fe891a43bab98fb6957e440ee9493ba95  /var/tmp/codex-frankl/budget43-small-controls/42-3-16.refined.json
+Small-exception control, budget 42, group 4,18 at d <= 20
+bases=74 viable_visits=32919 star_visits=0 open_masks=86 projected_rows=131
+elapsed_s=0.64 peak_rss_kib=8072 exit=0
+projected_cases: 131
+feasible_five_six_choices: 169
+open_cases: 36
+all exact rows and intermediate counts match refined-42-4-18.json
+9bed992d8eaf462fcdd6b370e2c3b16429a4086e0395cebf554b0da57c2ab4df  /var/tmp/codex-frankl/budget43-small-controls/42-4-18.projected.json
+f32575d901aa329d5a4309714b8762eb86765f40b725d7ae3f92792661d66a11  /var/tmp/codex-frankl/budget43-small-controls/42-4-18.refined.json
+bases=28 viable_visits=245374 star_visits=245058 open_masks=2 projected_rows=4
+Legacy high-exception projector matches byte for byte.

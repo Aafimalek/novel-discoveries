@@ -10,7 +10,7 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 BUDGET = 43
 NODE_SHA = "b562e015a997c613e72e2eff6082ce5ae54bbfd8eb864f26f7cfc8a74630ae76"
-CPP_SHA = "4fb2cee236d43af1a631b3ddb17b8e0d55a76a9466a5a32d2ac2385d04b0a555"
+CPP_SHA = "b2b8d7675ea4ad07dc02edfdbdba73db592363c49139af54c1250d3ed06f171c"
 REFINER_SHA = "0176ff320260a159489fb0bdf4c86533a3b293f2958831478503a5345e0f3ebd"
 
 

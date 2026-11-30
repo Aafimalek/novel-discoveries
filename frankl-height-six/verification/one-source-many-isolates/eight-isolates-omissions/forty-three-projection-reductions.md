@@ -296,3 +296,36 @@ python3 -B "$WORK/refine-budget43.py" "$WORK/projected-5-$a.json" \
 ```
 
 [Streaming-tail receipt](budget43-stream-tail.log).
+
+## Streaming projection for two, three, or four exceptional triples
+
+The C++ projection accepts an exact exception count and an upper bound
+on missing triples as two optional arguments. For such a group,
+its base is the union of the full four-shadows of the designated
+triples. The search enumerates every completion up to the label
+stabilizer, retaining every feasible missing count (d) and
+exceptional-missing count (e) for the Python refinement.
+
+At a partial mask the exception count can only increase, so exceeding
+the exact target prunes the branch. A nonpositive relaxed score
+requires (bge20-4t-2c), and a missing six also requires (bge5).
+The program takes the weaker minimum from the two values of (c).
+Among the current five-degrees, it computes the minimum aggregate
+deficit to bring that many fives to degree four. Each remaining
+four can add only four incidences, so exceeding that total allowance
+is also a safe prune. The prior triple-degree bound is unchanged.
+
+The exact Python refinements of two controls matched the archived
+Node results byte for byte, including all 18 and 36 residuals,
+respectively. The legacy five-exception output also matched the
+budget-43 ((5,19)) projection byte for byte.
+
+```sh
+python3 -B stage-budget43-projection.py "$WORK" --node "$NODE"
+g++ -std=c++20 -O3 -Wall -Wextra -Werror "$WORK/project-five-exceptional-43.cpp" -o "$WORK/project"
+(ulimit -v 2500000; timeout 28 nice -n 10 "$WORK/project" 42 16 3 19) > "$WORK/control.json"
+python3 -B "$WORK/refine-budget43.py" "$WORK/control.json" "$WORK/control-refined.json" --budget 42
+cmp "$WORK/control-refined.json" refined-focus42.json
+```
+
+[Exact controls and source hashes](budget43-small-controls.log).
