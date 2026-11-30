@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# final16.sh CASE... : after both covers are built, compose SmallCard16 (card_ne_16,
+# seventeen_le) in olean/, then rebuild every size-16 link module and SmallCard16 on the
+# flattened size-17 base (olean17, join17.sh). CASE lists all size-16 stages.
+set -uo pipefail
+H=/mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/euler-small/euler-36-officers-disconnected/verification/small-sizes-lean
+W=/var/tmp/claude-small
+for T in S16M1COVER S16M2COVER; do
+  until [ -f $W/olean/${T}Linked.olean ]; do sleep 120; done
+done
+cd $H
+LEAN_MEM=11000 bash build-wsl.sh $W/olean SmallCard16 > $W/logs/card16-build.log 2>&1
+echo "card16 exit $?" >> $W/logs/final16.log
+LEAN_MEM=11000 bash $W/join17.sh SmallMinHighs "$@" SmallCard16 > $W/logs/join17-s16.log 2>&1
+echo "join17-s16 exit $?" >> $W/logs/final16.log
