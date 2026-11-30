@@ -51,6 +51,12 @@ step (`1161 285 53 0 0` over the 284-variable control), which is how this was fo
 | `compose_lrat.py` | single parent LRAT as described above |
 | `probe.sh`, `deepen.sh` | bounded diagnostic probes; no proofs kept |
 
+### Five-label packet split
+
+[The pentad replay](PENTAD.md) checks five shallow exhaustive trees.
+There are 74 packet-RUP leaves and 40 open leaves across the five
+canonical roots.
+
 ### Control
 
 [`control-5-8.log`](control-5-8.log): the anchored pentagon control
