@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+386313742f81e2d0118a25666f19bc419d9499129cec3b4d0a3fcac74398a53e  width-joint-exact-replay.tar.gz
+b5462f4fb8767be07a6e1a22beeeb52a7de3273fbb9676fbab5429d2da805874  LinearExtensionCount.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o LinearExtensionCount.olean LinearExtensionCount.lean (in lean-first)
+'WidthThree.LinearExtensionCount.mem_exts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.LinearExtensionCount.nodup_exts' depends on axioms: [propext, Quot.sound]
+'WidthThree.LinearExtensionCount.natCard_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.LinearExtensionCount.toRanking_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.LinearExtensionCount.natCard_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.LinearExtensionCount.jointComparisonCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+babc09db2cc54137048ccc2b48ce50c6b755ad69bc06c85a7d5060eee8bb56bd  LinearExtensionCount.olean
