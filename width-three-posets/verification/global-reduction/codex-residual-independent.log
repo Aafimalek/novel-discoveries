@@ -1,0 +1,6 @@
+timeout 120 nice -n 10 python3 check-census11-residual.py
+261635780f2212b00cfa887cf1c29923fb34b5e7e1a0939a32fa730c6cdadb2f  codex-census-11-residual.txt
+8b748e377a74f40a75711eea3c3481d85ad62ebe7ca1bf58aeccef77ab14d936  independent.py
+0835a04ef7534fa5aa49dcef89ddb83672312266d3026df73204ded9fb7c66ab  census-dual.py
+6415b37bdfc839cd9bd707d0a6820b710f96000e75b3dc811504487f7d2fdc15  hypotheses.py
+Independent enumeration: 655 certified and 199 uncertified among 854 residual class rows.

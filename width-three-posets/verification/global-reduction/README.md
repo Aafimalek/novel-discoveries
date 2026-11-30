@@ -179,11 +179,14 @@ It leaves the unrestricted `DualCertificateReduction` open.
 The full inputs and results are described in `codex-census-11.log`. The
 854 residual rows are retained in `codex-census-11-residual.txt`, and
 `codex-census-11-failures.json` records the 199 labeled pairs of a poset
-and its dual. Replay them independently with:
+and its dual. A second checker also independently enumerated the linear
+extensions of every one of the 854 residual classes and reproduced their
+primal verdicts. Replay the two checks with:
 
 ```sh
 python3 census-dual.py 11 11 --classes codex-census-11-residual.txt
 python3 crosscheck-dual.py 1 codex-census-11.log
+python3 check-census11-residual.py
 ```
 
 All posets of width at most three with at most nine elements, up to isomorphism,
