@@ -222,18 +222,18 @@ set_option maxHeartbeats 0
         mid = (lo + hi) // 2
         lf, lpf = match(lo, mid); rf, rpf = match(mid, hi)
         geo = f"Sat.Fmla.and ({lf}) ({rf})"
-        return geo, f"(congrArg₂ Sat.Fmla.and ({lpf}) ({rpf}) : {geo} = coreNode% {lo} {hi})"
+        return geo, f"(congrArg₂ Sat.Fmla.and ({lpf}) ({rpf}) : {geo} = {tag}CoreNode% {lo} {hi})"
 
     top, top_proof = match(0, len(plan))
     assert top == formula
-    eqs = "".join(f"theorem band{i:02d}_eq : band{i:02d} = coreNode% {lo} {hi} := by\n  rfl\n\n"
+    eqs = "".join(f"theorem band{i:02d}_eq : band{i:02d} = {tag}CoreNode% {lo} {hi} := by\n  rfl\n\n"
                   for i, (lo, hi) in enumerate(ranges))
     (out / f"{tag}CoreMatch.lean").write_text(f"""import {tag}GeometryCore
 import {tag}ProofCore
 
 open Lean Elab Term in
 /-- The constant `{root}.formula.lo.hi` defined by `rup_core` (numeric name components). -/
-elab "coreNode% " lo:num hi:num : term =>
+elab "{tag}CoreNode% " lo:num hi:num : term =>
   return mkConst (Name.num (Name.num (`{root} ++ `formula) lo.getNat) hi.getNat)
 
 {pre}{eqs}theorem exactRawCore : coreFormula = {root}.cnf :=
