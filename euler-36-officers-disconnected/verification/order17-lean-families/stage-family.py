@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage Lean proofs that a size-17 family design satisfies every row of a solver core.
 
-usage: stage-family.py CASE ORIGINAL.cnf CORE.cnf OUTDIR [--max-rows N]
+usage: stage-family.py CASE ORIGINAL.cnf CORE.cnf OUTDIR [--max-rows N] [--max-weight W]
 
 CASE is `zero` or `q2`.  ORIGINAL is the exact `min2_f17.py CASE` DIMACS file
 (hash-pinned).  CORE is the formula given to the kernel replay (`rup_core`):
@@ -263,6 +263,8 @@ def main():
     ap.add_argument("core", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--max-rows", type=int, default=512)
+    ap.add_argument("--max-weight", type=int, default=None,
+                    help="also split a band at its midpoint while its literal count exceeds W")
     ap.add_argument("--terminal-module", default=None)
     a = ap.parse_args()
     cfg = CASES[a.case]
@@ -323,7 +325,8 @@ set_option maxHeartbeats 0
     jp = lambda l, r: f"satAnd ({l}) ({r})"
 
     def part(lo, hi):
-        if hi - lo <= a.max_rows:
+        weight = sum(len(p[0]) + (len(p[4]) if p[0] != p[4] else 0) for p in plan[lo:hi])
+        if hi - lo <= a.max_rows and (a.max_weight is None or weight <= a.max_weight or hi - lo == 1):
             n = len(members); mod = f"{tag}GeometryBand{n:02d}"; members.append(mod)
             src = (f"import FamilyTransport\nimport FamilySupportFast\nimport {cfg['module']}\n\n{pre}"
                    f"def band{n:02d} : Sat.Fmla :=\n  {balanced(lo, hi, leaf_f, jf)}\n\n"

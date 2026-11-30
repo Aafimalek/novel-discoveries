@@ -1,0 +1,33 @@
+c parsing input formula with 10646 variables and 74806 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c RUP check failed
+c failed at proof line 4401474 (modulo deletion errors)
+
+s NOT VERIFIED
+c verification time: 564.901 seconds
+Command exited with non-zero status 1
+	Command being timed: "nice -n 15 /var/tmp/claude-tools/drat-trim/drat-trim one.noanchor.v2.cnf one.noanchor.v2.drat -U -L one.noanchor.v2.lrat -t 40000"
+	User time (seconds): 552.16
+	System time (seconds): 12.55
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:25.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 572644
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 147228
+	Voluntary context switches: 2
+	Involuntary context switches: 1653
+	Swaps: 0
+	File system inputs: 1194272
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+drat-trim exit 1
