@@ -42,9 +42,19 @@ THEOREMS = {
     "BlockPropagation.exists_balanced_of_width_three",
     "BlockPropagation.singleCertificate_of_chain_branch",
     "BlockPropagation.exists_balanced_of_chain_branch",
+    "BlockPropagation.false_of_four_antichain",
+    "BlockPropagation.branch_chain_or_branch_chain",
+    "BlockPropagation.twin_balanced_or_low",
     "BlockPropagation.hasBalancedPair_of_certifiedGoodPair",
     "BlockPropagation.widthThreeConjecture_of_reduction",
     "BlockPropagation.reductionOrBalanced_iff",
+    "BlockPropagation.finset_maxima_of_width_three",
+    "BlockPropagation.singleCertificate_of_least_outside",
+    "BlockPropagation.certificates_of_fork_certificates",
+    "BlockPropagation.exists_balanced_of_fork_certificates",
+    "BlockPropagation.not_cutCertificate_bottom_fork",
+    "BlockPropagation.certifiedGoodPair_iff_fork",
+    "BlockPropagation.no_bottom_fork_of_certifiedGoodPair",
 }
 
 

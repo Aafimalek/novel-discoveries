@@ -19,6 +19,18 @@ every proper branch ideal containing `b`.  This file proves:
   `3 c b ≤ 2 t`.
 * `singleCertificate_of_chain_branch`: when the branch is a chain every proper
   ideal has a single-head certificate (`exists_balanced_of_chain_branch`).
+* `branch_chain_or_branch_chain`, `twin_balanced_or_low`: for any
+  `a, b` in width three one of the two branches is a chain; for downset twins
+  either some label is balanced or one orientation is low and the other has a
+  chain branch.
+* `singleCertificate_of_least_outside`, `certificates_of_fork_certificates`,
+  `exists_balanced_of_fork_certificates`, `certifiedGoodPair_iff_fork`: in
+  width three a cut whose complement has a least label always has a single
+  certificate, so only *fork cuts* (complement with two minimal labels) need
+  the hypothesis.
+* `not_cutCertificate_bottom_fork`, `no_bottom_fork_of_certifiedGoodPair`: the
+  fork cut `{b}` never has a certificate, so a certified pair has at most one
+  minimal label in `branch \ {b}`.
 * `GlobalCertificateReduction`: the global statement; it implies the width-three
   1/3–2/3 statement (`widthThreeConjecture_of_reduction`).  Its version with a
   "some pair is balanced" escape clause is *equivalent* to that statement
@@ -141,6 +153,97 @@ theorem branch_maxima_of_width_three [Finite P] (width : WidthAtMostThree P)
       Finset.card_insert_of_notMem (by simp [n23]), Finset.card_singleton]
   have := width _ anti
   omega
+
+/-- Four pairwise incomparable labels contradict width three. -/
+theorem false_of_four_antichain (width : WidthAtMostThree P) {p q r s : P}
+    (hpq : ¬ p ≤ q ∧ ¬ q ≤ p) (hpr : ¬ p ≤ r ∧ ¬ r ≤ p) (hps : ¬ p ≤ s ∧ ¬ s ≤ p)
+    (hqr : ¬ q ≤ r ∧ ¬ r ≤ q) (hqs : ¬ q ≤ s ∧ ¬ s ≤ q) (hrs : ¬ r ≤ s ∧ ¬ s ≤ r) :
+    False := by
+  classical
+  have npq : p ≠ q := by rintro rfl; exact hpq.1 le_rfl
+  have npr : p ≠ r := by rintro rfl; exact hpr.1 le_rfl
+  have nps : p ≠ s := by rintro rfl; exact hps.1 le_rfl
+  have nqr : q ≠ r := by rintro rfl; exact hqr.1 le_rfl
+  have nqs : q ≠ s := by rintro rfl; exact hqs.1 le_rfl
+  have nrs : r ≠ s := by rintro rfl; exact hrs.1 le_rfl
+  have anti : IsAntichain (· ≤ ·) (({p, q, r, s} : Finset P) : Set P) := by
+    intro x hx y hy hxy
+    show ¬ x ≤ y
+    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
+      Set.mem_singleton_iff] at hx hy
+    rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;>
+      first
+      | exact (hxy rfl).elim
+      | exact hpq.1 | exact hpq.2 | exact hpr.1 | exact hpr.2 | exact hps.1 | exact hps.2
+      | exact hqr.1 | exact hqr.2 | exact hqs.1 | exact hqs.2 | exact hrs.1 | exact hrs.2
+  have card : ({p, q, r, s} : Finset P).card = 4 := by
+    rw [Finset.card_insert_of_notMem (by simp [npq, npr, nps]),
+      Finset.card_insert_of_notMem (by simp [nqr, nqs]),
+      Finset.card_insert_of_notMem (by simp [nrs]), Finset.card_singleton]
+  have := width _ anti
+  omega
+
+/-- **No double fork.** For any `a, b` in width three, the branch of `(a, b)`
+or the branch of `(b, a)` is a chain. (Incomparability is not needed.) -/
+theorem branch_chain_or_branch_chain (width : WidthAtMostThree P) (a b : P) :
+    (∀ z w, Branch a b z → Branch a b w → z ≤ w ∨ w ≤ z) ∨
+      (∀ z w, Branch b a z → Branch b a w → z ≤ w ∨ w ≤ z) := by
+  refine or_iff_not_imp_left.mpr fun h₁ => ?_
+  intro z' w' hz' hw'
+  by_contra h₂
+  apply h₁
+  intro z w hz hw
+  by_contra h₃
+  rw [not_or] at h₂ h₃
+  have above (x y : P) (hx : Branch a b x) (hy : Branch a b y) (hxy : ¬ x ≤ y) : b < x := by
+    refine lt_of_le_of_ne hx.1 ?_
+    rintro rfl
+    exact hxy hy.1
+  have above' (x y : P) (hx : Branch b a x) (hy : Branch b a y) (hxy : ¬ x ≤ y) : a < x := by
+    refine lt_of_le_of_ne hx.1 ?_
+    rintro rfl
+    exact hxy hy.1
+  have cross (x y : P) (hbx : b < x) (hx : Branch a b x) (hay : a < y) (hy : Branch b a y) :
+      ¬ x ≤ y ∧ ¬ y ≤ x :=
+    ⟨fun h => hy.2 (hbx.trans_le h), fun h => hx.2 (hay.trans_le h)⟩
+  have bz := above z w hz hw h₃.1
+  have bw := above w z hw hz h₃.2
+  have az := above' z' w' hz' hw' h₂.1
+  have aw := above' w' z' hw' hz' h₂.2
+  exact false_of_four_antichain width h₃ (cross z z' bz hz az hz') (cross z w' bz hz aw hw')
+    (cross w z' bw hw az hz') (cross w w' bw hw aw hw') h₂
+
+/-- **Two maxima for any set of branch labels** in width three: a nonempty
+finite set of branch labels is dominated by two of its members. -/
+theorem finset_maxima_of_width_three [Finite P] (width : WidthAtMostThree P) {a b : P}
+    (hba : ¬ b ≤ a) {D : Finset P} (sub : ∀ z ∈ D, Branch a b z) {w : P} (hw : w ∈ D) :
+    ∃ u v, u ∈ D ∧ v ∈ D ∧ ∀ z ∈ D, z ≤ u ∨ z ≤ v := by
+  classical
+  have top : ∀ z ∈ D, ∃ m ∈ D, z ≤ m ∧ ∀ y ∈ D, ¬ m < y := by
+    intro z hz
+    obtain ⟨m, hm, mmax⟩ :=
+      (wellFounded_gt (α := P)).has_min {y | y ∈ D ∧ z ≤ y} ⟨z, hz, le_rfl⟩
+    exact ⟨m, hm.1, hm.2, fun y hy hmy => mmax y ⟨hy, hm.2.trans hmy.le⟩ hmy⟩
+  obtain ⟨u, hu, -, umax⟩ := top w hw
+  by_cases all : ∀ z ∈ D, z ≤ u
+  · exact ⟨u, u, hu, hu, fun z hz => Or.inl (all z hz)⟩
+  push Not at all
+  obtain ⟨z, hz, hzu⟩ := all
+  obtain ⟨v, hv, zv, vmax⟩ := top z hz
+  refine ⟨u, v, hu, hv, fun y hy => ?_⟩
+  by_contra hc
+  push Not at hc
+  obtain ⟨m, hm, ym, mmax⟩ := top y hy
+  have tops (p q : P) (hq : q ∈ D) (pmax : ∀ y ∈ D, ¬ p < y) (hpq : p ≠ q) : ¬ p ≤ q :=
+    fun h => pmax q hq (lt_of_le_of_ne h hpq)
+  have nuv : u ≠ v := fun e => hzu (e ▸ zv)
+  have num : u ≠ m := fun e => hc.1 (e ▸ ym)
+  have nvm : v ≠ m := fun e => hc.2 (e ▸ ym)
+  exact false_of_four_antichain width (branch_incomparable hba (sub u hu))
+    (branch_incomparable hba (sub v hv)) (branch_incomparable hba (sub m hm))
+    ⟨tops u v hv umax nuv, tops v u hu vmax nuv.symm⟩
+    ⟨tops u m hm umax num, tops m u hu mmax num.symm⟩
+    ⟨tops v m hm vmax nvm, tops m v hv mmax nvm.symm⟩
 
 end Order
 
@@ -272,6 +375,160 @@ theorem exists_balanced_of_chain_branch {a b : P}
     · exact absurd h (mmax z hz)
     · exact Or.inl le_rfl
 
+omit [DecidableEq P] in
+/-- **Downset twins in width three.** For twins `a, b`, either some label is
+balanced with `a` or `b`, or one orientation is low (`3 c < t`) while the
+opposite orientation has a chain branch. Only the low orientation can need
+cut certificates. -/
+theorem twin_balanced_or_low (width : WidthAtMostThree P) {a b : P}
+    (hab : ¬ a ≤ b) (hba : ¬ b ≤ a) (twins : ∀ z, z < a ↔ z < b) :
+    (∃ x y : P, ¬ x ≤ y ∧ ¬ y ≤ x ∧
+        Nat.card (Ranking P n) ≤ 3 * jointComparisonCount (n := n) x y ∧
+        3 * jointComparisonCount (n := n) x y ≤ 2 * Nat.card (Ranking P n)) ∨
+      (3 * jointComparisonCount (n := n) a b < Nat.card (Ranking P n) ∧
+        ∀ z w, Branch b a z → Branch b a w → z ≤ w ∨ w ≤ z) ∨
+      (3 * jointComparisonCount (n := n) b a < Nat.card (Ranking P n) ∧
+        ∀ z w, Branch a b z → Branch a b w → z ≤ w ∨ w ≤ z) := by
+  classical
+  have sum := comparisonCount_add_le (n := n) a b
+  rcases branch_chain_or_branch_chain width a b with chain | chain
+  · by_cases weak : 3 * jointComparisonCount (n := n) a b ≤ 2 * Nat.card (Ranking P n)
+    · obtain ⟨z, hz, lo, hi⟩ := exists_balanced_of_chain_branch hba (fun h => hab h.le)
+        (fun z hz => (twins z).mp hz) weak chain
+      exact Or.inl ⟨a, z, (branch_incomparable hba hz).1, (branch_incomparable hba hz).2, lo, hi⟩
+    · exact Or.inr (Or.inr ⟨by omega, chain⟩)
+  · by_cases weak : 3 * jointComparisonCount (n := n) b a ≤ 2 * Nat.card (Ranking P n)
+    · obtain ⟨z, hz, lo, hi⟩ := exists_balanced_of_chain_branch hab (fun h => hba h.le)
+        (fun z hz => (twins z).mpr hz) weak chain
+      exact Or.inl ⟨b, z, (branch_incomparable hab hz).1, (branch_incomparable hab hz).2, lo, hi⟩
+    · exact Or.inr (Or.inl ⟨by omega, chain⟩)
+
+/-- **A least label outside the cut gives a single-head certificate** (width
+three). If the branch labels outside the ideal `D` have a least element `x`, the
+gate of `x` is `insert x D`, and two maxima of `D` have credit `≥ |D| + 1`. -/
+theorem singleCertificate_of_least_outside (width : WidthAtMostThree P) {a b : P}
+    (hba : ¬ b ≤ a) {D : Finset P} (ideal : BranchIdeal a b D) (bD : b ∈ D) {x : P}
+    (hx : Branch a b x) (xD : x ∉ D) (least : ∀ z, Branch a b z → z ∉ D → x ≤ z) :
+    SingleCertificate a b D := by
+  classical
+  obtain ⟨u, v, hu, hv, cover⟩ := finset_maxima_of_width_three width hba ideal.sub bD
+  have upperSub : pooledUpper a b x ⊆ insert x D := by
+    intro z hz
+    rw [mem_pooledUpper'] at hz
+    rw [Finset.mem_insert]
+    by_cases zD : z ∈ D
+    · exact Or.inr zD
+    · left
+      rcases lt_or_eq_of_le (least z hz.1 zD) with h | h
+      · exact absurd h hz.2
+      · exact h.symm
+  have lowerSup : D ⊆ pooledLower a b u ∪ pooledLower a b v := by
+    intro z hz
+    rw [Finset.mem_union, mem_pooledLower', mem_pooledLower']
+    rcases cover z hz with h | h
+    · exact Or.inl ⟨ideal.sub z hz, h⟩
+    · exact Or.inr ⟨ideal.sub z hz, h⟩
+  have uPos : 0 < (pooledLower a b u).card :=
+    Finset.card_pos.mpr ⟨u, mem_pooledLower'.mpr ⟨ideal.sub u hu, le_rfl⟩⟩
+  have vPos : 0 < (pooledLower a b v).card :=
+    Finset.card_pos.mpr ⟨v, mem_pooledLower'.mpr ⟨ideal.sub v hv, le_rfl⟩⟩
+  have h₁ := Finset.card_le_card upperSub
+  have h₂ := Finset.card_insert_le x D
+  have h₃ := Finset.card_le_card lowerSup
+  have h₄ : 1 ≤ min (pooledLower a b u).card (pooledLower a b v).card :=
+    le_min_iff.mpr ⟨uPos, vPos⟩
+  refine ⟨x, u, v, hx, xD, hu, hv, ?_⟩
+  unfold unionSize
+  omega
+
+/-- **Fork cuts are the only cuts that need a hypothesis** (width three). If
+every proper ideal whose complement in the branch has two distinct minimal
+labels has a certificate, every proper ideal containing `b` has one. -/
+theorem certificates_of_fork_certificates (width : WidthAtMostThree P) {a b : P}
+    (hba : ¬ b ≤ a)
+    (forks : ∀ D : Finset P, BranchIdeal a b D → b ∈ D → ∀ x y : P,
+      Branch a b x → Branch a b y → x ∉ D → y ∉ D → x ≠ y →
+      (∀ z, Branch a b z → z ∉ D → ¬ z < x) → (∀ z, Branch a b z → z ∉ D → ¬ z < y) →
+      CutCertificate a b D) :
+    ∀ D : Finset P, BranchIdeal a b D → b ∈ D →
+      (∃ z, Branch a b z ∧ z ∉ D) → CutCertificate a b D := by
+  intro D ideal bD proper
+  obtain ⟨x, ⟨hx, xD⟩, xmin⟩ :=
+    (wellFounded_lt (α := P)).has_min {w | Branch a b w ∧ w ∉ D} proper
+  by_cases least : ∀ z, Branch a b z → z ∉ D → x ≤ z
+  · exact Or.inl (singleCertificate_of_least_outside width hba ideal bD hx xD least)
+  push Not at least
+  obtain ⟨z, hz, zD, xz⟩ := least
+  obtain ⟨y, ⟨hy, yD, yz⟩, ymin⟩ :=
+    (wellFounded_lt (α := P)).has_min {w | Branch a b w ∧ w ∉ D ∧ w ≤ z} ⟨z, hz, zD, le_rfl⟩
+  refine forks D ideal bD x y hx hy xD yD (fun e => xz (by rw [e]; exact yz))
+    (fun w hw wD hwx => xmin w ⟨hw, wD⟩ hwx)
+    (fun w hw wD hwy => ymin w ⟨hw, wD, hwy.le.trans yz⟩ hwy)
+
+/-- **Balanced label from fork-cut certificates** (width three). -/
+theorem exists_balanced_of_fork_certificates (width : WidthAtMostThree P) {a b : P}
+    (hba : ¬ b ≤ a) (hab : ¬ a < b) (hd : ∀ z, z < a → z < b)
+    (weak : 3 * jointComparisonCount (n := n) a b ≤ 2 * Nat.card (Ranking P n))
+    (forks : ∀ D : Finset P, BranchIdeal a b D → b ∈ D → ∀ x y : P,
+      Branch a b x → Branch a b y → x ∉ D → y ∉ D → x ≠ y →
+      (∀ z, Branch a b z → z ∉ D → ¬ z < x) → (∀ z, Branch a b z → z ∉ D → ¬ z < y) →
+      CutCertificate a b D) :
+    ∃ z, ¬ a ≤ z ∧ ¬ z ≤ a ∧
+      Nat.card (Ranking P n) ≤ 3 * jointComparisonCount (n := n) a z ∧
+      3 * jointComparisonCount (n := n) a z ≤ 2 * Nat.card (Ranking P n) :=
+  exists_balanced_of_width_three width hba hab hd weak
+    (certificates_of_fork_certificates width hba forks)
+
+/-- **The bottom fork is never certified.** If two distinct labels are minimal
+among the branch labels other than `b`, the cut `{b}` has no cut certificate:
+every head has a gate of at least three labels, while the only anchor `b` has
+credit two and deficit zero. -/
+theorem not_cutCertificate_bottom_fork {a b x y : P} (hab : ¬ a < b)
+    (hx : Branch a b x) (hy : Branch a b y) (xb : x ≠ b) (yb : y ≠ b) (xy : x ≠ y)
+    (xmin : ∀ z, Branch a b z → z ≠ b → ¬ z < x)
+    (ymin : ∀ z, Branch a b z → z ≠ b → ¬ z < y) :
+    ¬ CutCertificate a b {b} := by
+  classical
+  have lowerB : pooledLower a b b = {b} := by
+    ext z
+    rw [mem_pooledLower', Finset.mem_singleton]
+    exact ⟨fun h => le_antisymm h.2 h.1.1, fun h => by rw [h]; exact ⟨⟨le_rfl, hab⟩, le_rfl⟩⟩
+  have gate : ∀ w, Branch a b w → w ≠ b → 3 ≤ (pooledUpper a b w).card := by
+    intro w hw wb
+    have bw : b < w := lt_of_le_of_ne hw.1 (Ne.symm wb)
+    obtain ⟨o, ho, ob, ow, wo⟩ : ∃ o, Branch a b o ∧ o ≠ b ∧ o ≠ w ∧ ¬ w < o := by
+      by_cases wx : w = x
+      · exact ⟨y, hy, yb, fun e => xy (wx.symm.trans e.symm), ymin w hw wb⟩
+      · exact ⟨x, hx, xb, Ne.symm wx, xmin w hw wb⟩
+    have sub : ({b, w, o} : Finset P) ⊆ pooledUpper a b w := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rw [mem_pooledUpper']
+      rcases hz with h | h | h
+      · rw [h]
+        exact ⟨⟨le_rfl, hab⟩, fun h' => lt_asymm h' bw⟩
+      · rw [h]
+        exact ⟨hw, lt_irrefl _⟩
+      · rw [h]
+        exact ⟨ho, wo⟩
+    have card : ({b, w, o} : Finset P).card = 3 := by
+      rw [Finset.card_insert_of_notMem (by simp [Ne.symm wb, Ne.symm ob]),
+        Finset.card_insert_of_notMem (by simp [Ne.symm ow]), Finset.card_singleton]
+    have := Finset.card_le_card sub
+    omega
+  rintro (⟨w, u, v, hw, wD, hu, hv, le⟩ | ⟨_, _, u, v, _, _, -, -, -, -, -, hu, hv, -, pos, -⟩)
+  · rw [Finset.mem_singleton] at wD hu hv
+    rw [hu, hv] at le
+    have := gate w hw wD
+    unfold unionSize at le
+    rw [Finset.union_self, lowerB, Finset.card_singleton, min_self] at le
+    omega
+  · rw [Finset.mem_singleton] at hu hv
+    rw [hu, hv] at pos
+    unfold deficit unionSize at pos
+    rw [Finset.union_self, Nat.sub_self] at pos
+    omega
+
 end
 
 /-! ## The global statements -/
@@ -340,6 +597,49 @@ theorem reductionOrBalanced_iff : GlobalReductionOrBalanced ↔ WidthThreeConjec
   · intro h P _ _ _ width nc
     exact Or.inl (h P width nc)
 
+/-- The hypotheses of `CertifiedGoodPair` with certificates required only at
+fork cuts: proper ideals whose complement in the branch has two distinct
+minimal labels. -/
+def ForkCertifiedGoodPair (P : Type*) [PartialOrder P] [Fintype P] [DecidableEq P]
+    (a b : P) : Prop :=
+  ¬ b ≤ a ∧ ¬ a < b ∧ (∀ z, z < a → z < b) ∧
+    3 * jointComparisonCount (n := Fintype.card P) a b ≤
+      2 * Nat.card (Ranking P (Fintype.card P)) ∧
+    ∀ D : Finset P, BranchIdeal a b D → b ∈ D → ∀ x y : P,
+      Branch a b x → Branch a b y → x ∉ D → y ∉ D → x ≠ y →
+      (∀ z, Branch a b z → z ∉ D → ¬ z < x) → (∀ z, Branch a b z → z ∉ D → ¬ z < y) →
+      CutCertificate a b D
+
+/-- In width three, certificates at fork cuts are equivalent to certificates
+at every proper cut. -/
+theorem certifiedGoodPair_iff_fork {P : Type*} [PartialOrder P] [Fintype P]
+    [DecidableEq P] (width : WidthAtMostThree P) (a b : P) :
+    CertifiedGoodPair P a b ↔ ForkCertifiedGoodPair P a b := by
+  constructor
+  · rintro ⟨hba, hab, hd, weak, certificates⟩
+    exact ⟨hba, hab, hd, weak, fun D ideal bD x _ hx _ xD _ _ _ _ =>
+      certificates D ideal bD ⟨x, hx, xD⟩⟩
+  · rintro ⟨hba, hab, hd, weak, forks⟩
+    exact ⟨hba, hab, hd, weak, certificates_of_fork_certificates width hba forks⟩
+
+/-- **A certified good pair has no fork directly above `b`**: the branch labels
+other than `b` have at most one minimal element. -/
+theorem no_bottom_fork_of_certifiedGoodPair {P : Type*} [PartialOrder P] [Fintype P]
+    [DecidableEq P] {a b : P} (h : CertifiedGoodPair P a b) {x y : P}
+    (hx : Branch a b x) (hy : Branch a b y) (xb : x ≠ b) (yb : y ≠ b)
+    (xmin : ∀ z, Branch a b z → z ≠ b → ¬ z < x)
+    (ymin : ∀ z, Branch a b z → z ≠ b → ¬ z < y) : x = y := by
+  classical
+  obtain ⟨-, hab, -, -, certificates⟩ := h
+  by_contra xy
+  refine not_cutCertificate_bottom_fork hab hx hy xb yb xy xmin ymin
+    (certificates {b} ⟨fun z hz => ?_, fun z w hz hw hzw => ?_⟩ (Finset.mem_singleton_self b)
+      ⟨x, hx, by simpa using xb⟩)
+  · rw [Finset.mem_singleton.mp hz]
+    exact ⟨le_rfl, hab⟩
+  · rw [Finset.mem_singleton] at hw ⊢
+    exact le_antisymm (hzw.trans hw.le) hz.1
+
 #print axioms exists_downset_twins
 #print axioms branch_incomparable
 #print axioms exists_branch_top
@@ -350,8 +650,18 @@ theorem reductionOrBalanced_iff : GlobalReductionOrBalanced ↔ WidthThreeConjec
 #print axioms exists_balanced_of_width_three
 #print axioms singleCertificate_of_chain_branch
 #print axioms exists_balanced_of_chain_branch
+#print axioms false_of_four_antichain
+#print axioms branch_chain_or_branch_chain
+#print axioms twin_balanced_or_low
 #print axioms hasBalancedPair_of_certifiedGoodPair
 #print axioms widthThreeConjecture_of_reduction
 #print axioms reductionOrBalanced_iff
+#print axioms finset_maxima_of_width_three
+#print axioms singleCertificate_of_least_outside
+#print axioms certificates_of_fork_certificates
+#print axioms exists_balanced_of_fork_certificates
+#print axioms not_cutCertificate_bottom_fork
+#print axioms certifiedGoodPair_iff_fork
+#print axioms no_bottom_fork_of_certifiedGoodPair
 
 end WidthThree.BlockPropagation
