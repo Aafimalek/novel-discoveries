@@ -76,6 +76,9 @@ def build(name):
     if name.startswith("ball510-"):
         E0, _ = ring.unit_edges(g510)
         return ball(edge_directions(g510, E0), int(name.split("-")[1]))
+    if name.startswith("g510-minus-"):      # delete one vertex (4-colour calibration)
+        v = int(name.split("-")[2])
+        return g510[:v] + g510[v + 1:]
     if name == "g510+g510":
         return minkowski(g510, g510)
     if name.startswith("rot510-"):          # union of rotations w3s^b w4s^c g510, |b|,|c| <= B

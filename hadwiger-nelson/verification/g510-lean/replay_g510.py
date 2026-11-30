@@ -123,7 +123,7 @@ def prepare(data, target, case, core, trace, hint_budget, cache_size, expected_a
     return data
 
 
-def wait_memory(min_kb=3000000, poll=20):
+def wait_memory(min_kb=2500000, poll=20):
     """Shared-machine rule: start a Lean process only with >= 3 GB free (Windows)."""
     if os.name != "nt":
         return

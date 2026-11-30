@@ -1,0 +1,4 @@
+graph g510+hex: 2378 points, 15605 exact unit edges, 0 near-misses rejected, sha 4e9136f68738e5d0 (9.9s)
+wrote witness colouring /var/tmp/claude-hn/w-g510hex-5b.json.gz
+after 30 samples: 0 candidate forced-equal, 14165 candidate forced-different (of 1730993 pairs within 2.50)
+equal: decided 0, forced 0, left 0
