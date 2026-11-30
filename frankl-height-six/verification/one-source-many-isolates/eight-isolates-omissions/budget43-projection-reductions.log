@@ -1,0 +1,5 @@
+command: python3 -B check-budget43-projection-reductions.py
+Python 3.13.17
+47facd3ae882a904b8aec47b710fa64b03a19bd2e5794f8ada45621f85b53d51  check-budget43-projection-reductions.py
+replacement family: 16 holes, maximum overlap 6; score margin at L=4 at least 4
+pair star: at most two off-star exceptions; minimum score margin 6

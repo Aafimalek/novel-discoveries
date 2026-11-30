@@ -120,3 +120,6 @@ Run `python3 -B check-budget42-coverage.py` to replay the closure ledger.
 For the next budget, the [two-six reduction](forty-three-two-sixes.md)
 shows that at most one six can be missing at 43 omissions. Its
 remaining rank-capacity check is `python3 -B check-budget43-two-sixes.py`.
+
+The [remaining four-extension reductions](forty-three-projection-reductions.md)
+carry the budget-42 chain assumptions to budget 43.

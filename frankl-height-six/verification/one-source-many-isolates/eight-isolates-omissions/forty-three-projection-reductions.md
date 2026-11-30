@@ -1,0 +1,99 @@
+# Four-extension reductions at the 43-omission budget
+
+Assume a weak ground-minimal height-at-most-six Frankl counterexample
+with one forcing source, exactly eight isolates, and at most 43
+missing source-containing isolate traces of rank at least three.
+Every present four has a present five-extension, and every pair
+has a present four-extension. These are written reductions with
+an exact replay of the finite counts.
+
+Use the notation and the height and score deductions at
+[budget 42](forty-two-structure.md). The separate
+[two-six argument](forty-three-two-sixes.md) gives (cle1).
+
+## A present four with no present five-extension
+
+If a present four (A) had no present five-extension, every
+single-replacement four and every five containing (A) would
+be missing. There are sixteen such fours and four such fives.
+The fours provide 48 required incidences into missing triples.
+The four internal triples have degree four, and the rest have
+degree at most two, so (dge20). Only three holes are available
+beyond these mandatory counts.
+
+If a six were missing, it would require at least five missing
+fives and ten missing fours inside it. There are at most eight
+replacement fours in any six. Besides the mandatory counts,
+this would require another five, two more fours and the six
+itself. Thus (c=0) in this case.
+
+Any other four has at most one five-extension in common with (A).
+If at most two more fives are missing, every other present
+four extends to a present five. If three more fives are missing,
+all four holes are precisely the sixteen replacements of (A).
+A second present four without a present five-extension would
+force its own sixteen replacements, and that replacement
+family differs from (A)'s. The replay checks this distinctness
+for all four-sets up to relabeling.
+
+An outside triple has at most two replacement fours above it.
+If at most two more fours are missing, it has a present
+four-extension distinct from (A). If three more fours are
+missing, at most one outside triple can lack a present
+four-extension. Two such triples would each need all three
+additional four holes, whereas two distinct triples share at
+most one four. There are only the four mandatory missing fives
+in this case, at most one containing that outside triple. It
+therefore has a present five-to-eight chain. Every trace of rank
+at most two can extend to a noninternal triple other than this
+possible exception, so its score is nonnegative.
+
+The four internal triples have a present four-member chain
+starting from (A), using ranks six, seven and eight. By the
+same three-member avoiding chain obstruction as at budget 42,
+at most one missing internal slice has a negative score, at
+cost at most (2L). At least one internal triple is missing
+because otherwise (dle23) and total incidence is at most 46.
+The at most three present internal triples each cost at most
+two. The possible outside exceptional triple costs at most
+(2L). Using (ble7) and (c=0) gives
+(Sge8(L+1)-4L-6-14=4L-12>0).
+
+## A full missing four-star over a pair
+
+Suppose every four over a pair (U) is missing. As at budget 42,
+there are at least 36 mandatory holes, and (U) is missing.
+Writing (g) for the number of outside-star four holes, we
+have (g+b+cle7). If (bge4), then (gle3). Every missing
+five would have to contain (U) to have four missing immediate
+subtraces. Each also needs an outside-star four, and each such
+four can support at most one five containing (U). This would
+give (ble gle3), so (ble3) and (c=0).
+
+Every noncore exceptional triple needs at least four
+outside-star holes. Two of those triples need at least seven,
+and three need at least nine since their pairwise shadows
+overlap in at most one. There are therefore at most two
+noncore exceptions. The old score deductions below rank three
+apply since each smaller trace other than (U) extends to at
+least five off-star triples. Every four has a present
+five-extension because (ble3). As at budget 42, at most one
+missing core slice contributes negatively at cost at most
+(4L), and the one possible present core triple costs at most
+two.
+
+If zero or one noncore exceptional triple exists then
+(Sge8(L+1)-4L-2-2L-6=2L>0).
+If two exist, (g=7) and (b=c=0). Their total cost is at most
+(4L), giving (Sge8(L+1)-4L-2-4L=6>0).
+
+Finally any exceptional triple has a present five-extension
+at budget 43. The earlier incidence argument for an exceptional
+triple all of whose five-extensions are absent forces at
+least (10+25+15=50) holes. The starting chain caps for the
+budget-42 projection therefore carry over to budget 43.
+The budget-43 projection still needs to be run.
+
+Run `python3 -B check-budget43-projection-reductions.py` for the
+finite replacement, shadow, and score counts. The
+[receipt](budget43-projection-reductions.log) pins the replay.
