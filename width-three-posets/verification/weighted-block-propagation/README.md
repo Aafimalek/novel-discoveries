@@ -315,7 +315,13 @@ the shared-memory limit at the time.
    cover the branch, which at most two labels dominate. They do not show that
    an arbitrary width-three poset has a good pair whose branch satisfies the
    scalar or certificate hypothesis. The 1/3–2/3 conjecture for width three
-   remains open here.
+   remains open here. See [global-reduction](../global-reduction/README.md).
+   In width three, `half` weakens to `3c(b) ≤ 2t` and the maxima hypothesis is
+   automatic (kernel-checked). The certificate hypothesis holds for some pair in
+   every poset with at most 9 elements, but in 9 posets with
+   10 elements no good pair with `3c(b) ≤ 2t` satisfies it (computed). In each such
+   pair the failure is a fork directly above `b`, where these certificates
+   provably cannot exist.
 3. Certificates use only the single and weighted pair tests. Cuts that need
    richer pooling, such as more than two heads or other anchor weightings, are
    outside these theorems.
