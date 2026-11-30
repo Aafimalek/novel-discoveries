@@ -1,0 +1,22 @@
+kissat: error: invalid long option '--witness' (try '-h')
++ ulimit -v 2500000
++ cd /var/tmp/codex-hadwiger/inputs
++ status=0
++ timeout 65 nice -n 10 /var/tmp/codex-hadwiger/tools/kissat-8af8e56f174b778aef3aa45af9f739b2a5f492c2/build/kissat g510-5.cnf
++ status=10
++ echo 'five-colour solver exit=10'
+five-colour solver exit=10
++ test 10 -eq 10
++ timeout 20 python3 /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/colour_five.py 510.vtx 510.edge --model /var/tmp/codex-hadwiger/g510-5-model-success.log --write /var/tmp/codex-hadwiger/g510-colours5.json
+510 points; 129795 unordered pairs; common denominator 96; 2555 scalar candidates; 2504 exact edges
+vertex SHA-256 66defa1743e64073776ed4c6a2e9c496abbd4628bf7d973dcc07cf834ce35b37; edge SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+ordered triangle (0, 3, 4); four-colour CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+independently checked all 2504 unit pairs; class sizes [113, 107, 109, 95, 86]
++ timeout 20 python3 /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/colour_five.py 510.vtx 510.edge --colours /var/tmp/codex-hadwiger/g510-colours5.json
+510 points; 129795 unordered pairs; common denominator 96; 2555 scalar candidates; 2504 exact edges
+vertex SHA-256 66defa1743e64073776ed4c6a2e9c496abbd4628bf7d973dcc07cf834ce35b37; edge SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+ordered triangle (0, 3, 4); four-colour CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+independently checked all 2504 unit pairs; class sizes [113, 107, 109, 95, 86]
++ sha256sum /var/tmp/codex-hadwiger/g510-colours5.json /var/tmp/codex-hadwiger/g510-5-model-success.log
+82db584b3f68ffe0a4b84be3bc0717c95f91f439f2b07465c8ea939d08d79184  /var/tmp/codex-hadwiger/g510-colours5.json
+46b7b4790a4a25bb8079456115b045cc7d5ee9fc10a01ebcf4f1af3e0e8f8ff1  /var/tmp/codex-hadwiger/g510-5-model-success.log

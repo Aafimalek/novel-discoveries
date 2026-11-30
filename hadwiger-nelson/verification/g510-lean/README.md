@@ -1,6 +1,6 @@
 # G510 calibration and Lean replay
 
-For the pinned Heule input, all **129,795** unordered point pairs were tested and exactly **2,504** are at unit distance. The 510 vertices are pairwise distinct. This is a solver-free computation, also used to generate the Lean data. The resulting ordered four-colour DIMACS file matches the existing refutation input byte for byte. The end-to-end Lean build is pending.
+The pinned Heule graph has chromatic number **five** by exact independent replay. All **129,795** unordered point pairs were tested and exactly **2,504** are at unit distance. The 510 vertices are pairwise distinct. The supplied five-colouring passes a solver-free check on every pair. The ordered four-colour DIMACS file matches the archived refutation input byte for byte. Two independent checkers accepted the refutation. The end-to-end Lean build is pending.
 
 The coordinates are in the eight-element rational basis given by the products of distinct radicals from $\sqrt{3},\sqrt{5},\sqrt{11}$. These products are linearly independent because the three prime square classes are independent in the rational square-class group. Use integer coefficients over the common denominator 96. For each pair, first test the rational coefficient of the squared distance. Only 2,555 pairs pass. Test all seven remaining coefficients on these pairs by the exact product rule for the basis. The legacy traversal specifies only the order of the resulting exact edge set in the CNF.
 
@@ -15,6 +15,23 @@ curl --fail --location "$upstream/edge/510.edge" -o "$INPUTS/510.edge"
 python3 exact_g510.py "$INPUTS/510.vtx" "$INPUTS/510.edge" --cnf "$INPUTS/g510-4.cnf"
 python3 gen_lean_510.py "$INPUTS/510.vtx" "$INPUTS/510.edge" "$STAGE"
 cmp "$INPUTS/g510-4.cnf" "$STAGE/core.cnf"
+python3 colour_five.py "$INPUTS/510.vtx" "$INPUTS/510.edge" --colours g510-colours5.json
 ```
 
 `exact-geometry.log` records both input SHA-256 hashes and the hashes of the generated Lean files and DIMACS formula. The previous independent checks of the compressed four-colour refutation are recorded in [calibration.log](../six-chromatic-search/calibration-510/calibration.log).
+
+## Recheck the colouring bounds
+
+The five-colour witness gives class sizes 113, 107, 109, 95, and 86. The four-colour formula uses one Boolean variable per vertex and colour, requires a colour at every vertex, and forbids equal colours across each of the 2,504 edges. Fixing triangle $(0,3,4)$ to three distinct colours preserves colourability by permuting the colour names. Choosing any true colour per vertex gives a proper colouring from a satisfying assignment.
+
+```sh
+python3 colour_five.py "$INPUTS/510.vtx" "$INPUTS/510.edge" --cnf "$INPUTS/g510-5.cnf"
+timeout 65 nice -n 10 kissat "$INPUTS/g510-5.cnf" > "$INPUTS/g510-5-model.log"
+# Kissat exit 10 supplies a satisfying assignment.
+python3 colour_five.py "$INPUTS/510.vtx" "$INPUTS/510.edge" --model "$INPUTS/g510-5-model.log"
+xz -dc ../six-chromatic-search/calibration-510/g510-4.drat.xz > "$INPUTS/g510-4.drat"
+drat-trim "$INPUTS/g510-4.cnf" "$INPUTS/g510-4.drat" -L "$INPUTS/g510-4.lrat"
+lrat-check "$INPUTS/g510-4.cnf" "$INPUTS/g510-4.lrat"
+```
+
+Use Kissat 4.0.4 revision `8af8e56f174b778aef3aa45af9f739b2a5f492c2` and `drat-trim` / `lrat-check` at `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`. The LRAT matches its original SHA-256 `183e86129ff6f2d90fb772b7afadd0d1341f95f1a482867129509b2af6cf20b1`. The replay logs record commands, hashes, and the independent checker verdicts. No geometric six-chromatic witness follows from this calibration.
