@@ -17,6 +17,9 @@ every argument of this form from above. Hence, on the orbit-0 graph, the method
 invariant than one charged unit of surplus per forced fanout. Candidates are charging the fanout degree d − 1 when
 d ≥ 3, AND/OR-type-specific accounting, or a non-graph-minor potential.
 
+The witness-dependent invariant in [witness-merge-proof.md](witness-merge-proof.md)
+gets past this cap. It reaches game value 10, or 32 gates, on all 318 orbits.
+
 `minimax_peel.cpp` solves value(G) = 0 for a star, else min over forced S of 1 + max over prover
 responses, with memoisation over all 2^24 vertex subsets.
 

@@ -4,6 +4,16 @@ This uses the normalized flag (point 0, line 0) and the exact gate basis of Norm
 
 ## Written gate bound
 
+The [witness-aware game](witness-merge-proof.md) raises the scoped bound to
+**32 gates** for every one of the 318 witness orbits. It keeps the fanout
+potential and adds two witness rules. An incompatible terminal star costs
+one unit, and so does a non-star with no witness-compatible one-fanout
+decomposition. Three programs compute the exact game value 10 on all 318
+orbits: a fast exact solver, an independent threshold checker, and a direct
+minimax on a sample. The Boolean core is kernel-checked in
+`RootMerge.lean`. The circuit-to-game transfer is written mathematics. The
+56-gate target remains open.
+
 The [fanout deletion argument](peeling-proof.md) raises the scoped
 bound to 31 gates. Independent exact breadth-first and depth-limited
 replays both find minimum depth nine for the induced pair-graph
