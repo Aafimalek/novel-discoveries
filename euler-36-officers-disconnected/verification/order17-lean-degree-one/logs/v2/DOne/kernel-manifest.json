@@ -1,0 +1,294 @@
+{
+  "case": "DOne",
+  "core_sha256": "5bb68f6799d93060c3f9306847675bdae40bfb9efc59a5204e71daa614b2c7e7",
+  "trace_sha256": "470ca18a8488fc64cf363865d801a7faa80673bf923a573d92dba40549895c6b",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "DOneProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "DOneInputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "DOneInputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "DOneInputs04097",
+      "kind": "input",
+      "last_id": 6144
+    },
+    {
+      "module": "DOneInputs06145",
+      "kind": "input",
+      "last_id": 8192
+    },
+    {
+      "module": "DOneInputs08193",
+      "kind": "input",
+      "last_id": 10240
+    },
+    {
+      "module": "DOneInputs10241",
+      "kind": "input",
+      "last_id": 12288
+    },
+    {
+      "module": "DOneInputs12289",
+      "kind": "input",
+      "last_id": 14336
+    },
+    {
+      "module": "DOneInputs14337",
+      "kind": "input",
+      "last_id": 16384
+    },
+    {
+      "module": "DOneInputs16385",
+      "kind": "input",
+      "last_id": 18432
+    },
+    {
+      "module": "DOneInputs18433",
+      "kind": "input",
+      "last_id": 20480
+    },
+    {
+      "module": "DOneInputs20481",
+      "kind": "input",
+      "last_id": 22528
+    },
+    {
+      "module": "DOneInputs22529",
+      "kind": "input",
+      "last_id": 24576
+    },
+    {
+      "module": "DOneInputs24577",
+      "kind": "input",
+      "last_id": 26624
+    },
+    {
+      "module": "DOneInputs26625",
+      "kind": "input",
+      "last_id": 27390
+    },
+    {
+      "module": "DOneKernelBand001",
+      "kind": "band",
+      "last_id": 216691,
+      "additions": 6683,
+      "hints": 119638,
+      "audit": "Euler.Families.DOne.through216691"
+    },
+    {
+      "module": "DOneKernelBand002",
+      "kind": "band",
+      "last_id": 229404,
+      "additions": 19396,
+      "hints": 119918,
+      "audit": "Euler.Families.DOne.through229404"
+    },
+    {
+      "module": "DOneKernelBand003",
+      "kind": "band",
+      "last_id": 230568,
+      "additions": 20560,
+      "hints": 119480,
+      "audit": "Euler.Families.DOne.through230568"
+    },
+    {
+      "module": "DOneKernelBand004",
+      "kind": "band",
+      "last_id": 231941,
+      "additions": 21933,
+      "hints": 119970,
+      "audit": "Euler.Families.DOne.through231941"
+    },
+    {
+      "module": "DOneKernelBand005",
+      "kind": "band",
+      "last_id": 233409,
+      "additions": 23401,
+      "hints": 119893,
+      "audit": "Euler.Families.DOne.through233409"
+    },
+    {
+      "module": "DOneKernelBand006",
+      "kind": "band",
+      "last_id": 236022,
+      "additions": 26014,
+      "hints": 119994,
+      "audit": "Euler.Families.DOne.through236022"
+    },
+    {
+      "module": "DOneKernelBand007",
+      "kind": "band",
+      "last_id": 239506,
+      "additions": 29498,
+      "hints": 119983,
+      "audit": "Euler.Families.DOne.through239506"
+    },
+    {
+      "module": "DOneKernelBand008",
+      "kind": "band",
+      "last_id": 242663,
+      "additions": 32655,
+      "hints": 119946,
+      "audit": "Euler.Families.DOne.through242663"
+    },
+    {
+      "module": "DOneKernelBand009",
+      "kind": "band",
+      "last_id": 245214,
+      "additions": 35206,
+      "hints": 119968,
+      "audit": "Euler.Families.DOne.through245214"
+    },
+    {
+      "module": "DOneKernelBand010",
+      "kind": "band",
+      "last_id": 246967,
+      "additions": 36959,
+      "hints": 119998,
+      "audit": "Euler.Families.DOne.through246967"
+    },
+    {
+      "module": "DOneKernelBand011",
+      "kind": "band",
+      "last_id": 250520,
+      "additions": 40512,
+      "hints": 119923,
+      "audit": "Euler.Families.DOne.through250520"
+    },
+    {
+      "module": "DOneKernelBand012",
+      "kind": "band",
+      "last_id": 256333,
+      "additions": 46325,
+      "hints": 119993,
+      "audit": "Euler.Families.DOne.through256333"
+    },
+    {
+      "module": "DOneKernelBand013",
+      "kind": "band",
+      "last_id": 258741,
+      "additions": 48733,
+      "hints": 119991,
+      "audit": "Euler.Families.DOne.through258741"
+    },
+    {
+      "module": "DOneKernelBand014",
+      "kind": "band",
+      "last_id": 261400,
+      "additions": 51392,
+      "hints": 119997,
+      "audit": "Euler.Families.DOne.through261400"
+    },
+    {
+      "module": "DOneKernelBand015",
+      "kind": "band",
+      "last_id": 264126,
+      "additions": 54118,
+      "hints": 119987,
+      "audit": "Euler.Families.DOne.through264126"
+    },
+    {
+      "module": "DOneKernelBand016",
+      "kind": "band",
+      "last_id": 267234,
+      "additions": 57226,
+      "hints": 119970,
+      "audit": "Euler.Families.DOne.through267234"
+    },
+    {
+      "module": "DOneKernelTerminal",
+      "kind": "band",
+      "last_id": 269503,
+      "additions": 59495,
+      "hints": 84008,
+      "audit": "Euler.Families.DOne.coreUnsat"
+    }
+  ],
+  "sources": {
+    "DOneInputs00001.lean": "d0f18321b1c0c1c5411f085d2259e30846d3e3382fb5e29b5ec9826fbbe64593",
+    "DOneInputs02049.lean": "c3d3af9730f4173369564b184641e1355195a59e9f8fc3b00241f520d3faa9c0",
+    "DOneInputs04097.lean": "89792dbefa241f19a9d7854a929e994bfd4a574616638ad8b39e291775737722",
+    "DOneInputs06145.lean": "8d13ad9d3233b7d1908fabb968487b2374993253c5561be53f01176a3a48f10d",
+    "DOneInputs08193.lean": "0a09c443c079ad77ef6a9cdeb733f61cb2070d0ec784b899e6e807ff6abd9470",
+    "DOneInputs10241.lean": "86d6e912ab1237c188045eb33b3070fd093ebb29e40ed5cf9d880e54e8751ace",
+    "DOneInputs12289.lean": "ecf23409765f5168a15b4dcad1b5bb2a549d185bdf1e05e6d8d6559e6dbeb75f",
+    "DOneInputs14337.lean": "51a2aff584df523431f4bbbdbe0eebb285b116c03c69557ad32d6057f7787dcc",
+    "DOneInputs16385.lean": "5427e0950d229c74b1dddebeff26fa56e5c118a3881f4429da6dbcb342b10d4c",
+    "DOneInputs18433.lean": "ed3a61057d89a1a96a6e0e4d2893024e9347d06f1d4ca2c58887acfb2ed81a6a",
+    "DOneInputs20481.lean": "dc1828e296ad4640d9109ec7da111fcb6076ac5e276cdb571017c9d62bdd2686",
+    "DOneInputs22529.lean": "c2f7abf714b6f0a9d0d14e7982c9f61d7b83b1aba66c880ed0dacf483fcee52e",
+    "DOneInputs24577.lean": "9ca796a7824637d4100d3df1274aa51cce9b656e12180ba95e527ab382ed7405",
+    "DOneInputs26625.lean": "29bbfb476bdb06ba8f42088049c4bf221a216f84a5b8d5316908a8134779e67e",
+    "DOneKernelBand001.lean": "0488fe699bc851beec6f834bfedeaf25086e96532e9d28180f5339f3b43b2e2a",
+    "DOneKernelBand001.seeds.lrat": "0f24b6d62587d8ed77fe94921175c30f783760131da11c15534b9b95a2c4f1de",
+    "DOneKernelBand001.steps.lrat": "d7d9dfe73435c1c7dc873e19950d398501694accf13bd51ee852359c4ed95f07",
+    "DOneKernelBand002.lean": "319fe21e1491fcb27c54d18dd3f7946f9b12ade2773cfec2cc20dbec26e14e02",
+    "DOneKernelBand002.seeds.lrat": "40dc1b79441d1026b36ecd7d38e2ffaa8ee491a9e26e994112730dae634272da",
+    "DOneKernelBand002.steps.lrat": "10bc1c96325282ba74cfdf3bc90cf5933ac9d6c128db75d0f83a05116b18906e",
+    "DOneKernelBand003.lean": "d43f9f2967fe4a3e84f1964a02a8e9349ae88450c3e0f70d770e84acc6336bfc",
+    "DOneKernelBand003.seeds.lrat": "fd0e66c2e46b962f3b3c9a21a7563e95ec62e9a26ae5ea94b22be02f2cfed206",
+    "DOneKernelBand003.steps.lrat": "fdfc5da9aeefebe13a483828e2575dd690e18af0c6aee5356099640ea385be30",
+    "DOneKernelBand004.lean": "f741cb7423332b6b74550c29b7fa2537d2fc58085214007c36638071a410c0c9",
+    "DOneKernelBand004.seeds.lrat": "e3b9d68e607f12981f2a484b0ab4bed7b8030b7348abea9235ffcefd011027aa",
+    "DOneKernelBand004.steps.lrat": "9d6eaa5f0e776d4012bc22e7c784ed4af3a9874d6eb44ff8ac135a73b8c8f5eb",
+    "DOneKernelBand005.lean": "34549ca39c547d0e92ea365db858eb50234b7f674516cec41d6eed2332a428ba",
+    "DOneKernelBand005.seeds.lrat": "c599cd0c12438a57d96c603c114c22db5887dfc8bc139556d7d12c93f80c44c2",
+    "DOneKernelBand005.steps.lrat": "b08c68a2f88f3b04482c074ddf08d8e63050390991978e8a8db691aeab4c528f",
+    "DOneKernelBand006.lean": "a95d6b61c143844e38feba6694490fabcbf74c50888fea97e3eb3df7491392a7",
+    "DOneKernelBand006.seeds.lrat": "08b12ce9fda771c64a0c928aea0c02e7ad19185133762c471c7786b915471c4d",
+    "DOneKernelBand006.steps.lrat": "e01c2daa9ae07dfebee3ec0b7b8fe9d8dfc62d81eab4e9dd8da020b89cf86829",
+    "DOneKernelBand007.lean": "3c61d7e23c69c4e2ca83745b751f4d8da90a103d42116e7b88f415a220e55a71",
+    "DOneKernelBand007.seeds.lrat": "2c6076b9eb5b73476f3d96882d62495fb64105505ae9f8cdddc5d66b4ecd1432",
+    "DOneKernelBand007.steps.lrat": "556753dcc0af54855d790fe2bfe318d7bb255562d7bde4b8f1c1e81ff4352fa8",
+    "DOneKernelBand008.lean": "efc55599fe09f2eb1d6ab0ab0e2f015510e9166e106951a867e41c86bd16c832",
+    "DOneKernelBand008.seeds.lrat": "2b91a5e8ae1e11c2c43ce3b553a8d469504c18a278e3733e2f2b0fa304dda550",
+    "DOneKernelBand008.steps.lrat": "f9c84529402236aebe9520cfdae45ff7976cb8e63e5d2bea0f87cf3bdf886754",
+    "DOneKernelBand009.lean": "f4e3db077f26af921b8d5dcf98c10693a960c818d80566f3490120e3fcc6c673",
+    "DOneKernelBand009.seeds.lrat": "8ff876770592c552c5746ba8f8fd910d1c629bc9c1fd63ce206e427426f1ce8a",
+    "DOneKernelBand009.steps.lrat": "a8348ee3ce6734df9987da4b42127876d2eaf2d6c264bc52c1134bec63406d41",
+    "DOneKernelBand010.lean": "16ba405cba18b2a702e65a0573555b92e6de1d905bfcf174d7d4fa28de2062a4",
+    "DOneKernelBand010.seeds.lrat": "31beebf67b60f0cafd7d8612a5cce890ad76203666c5382f034514e4194ba830",
+    "DOneKernelBand010.steps.lrat": "6581217ed97c77bcda2dfaf7ea878f352aa62eb043774d8afdd6e3a61c20191c",
+    "DOneKernelBand011.lean": "ff238d3967fc5a8e3980ed9e1898c04328c02e9f7f4832a1aca62cb97ee32b4b",
+    "DOneKernelBand011.seeds.lrat": "f3667f98027229a2a7c283ab9d231ac488ec725595bd9b1c4a6ba16b91808aa8",
+    "DOneKernelBand011.steps.lrat": "8a875f5b431926199952650f2a62ff58ab9307fd86961879cbc279f211e7455b",
+    "DOneKernelBand012.lean": "62b1dd33e4e302879041c2fe82b3a577038ab02af3ea1c62177bba5edbffb482",
+    "DOneKernelBand012.seeds.lrat": "ad6b1af6ae10c2a2f7645476c36d79f5a109f85fb34f2c80b2c1f1e3d0ae258f",
+    "DOneKernelBand012.steps.lrat": "0ce52058ba1953b10a12e667c1fab1b65de8b08b1efe7fec98d3f13ed24defb8",
+    "DOneKernelBand013.lean": "646e49c3e1c1deaad95e4c9557ff7b179b793914599ab268e96c9d5721c86080",
+    "DOneKernelBand013.seeds.lrat": "be88ff876b02b6090c9cf492b044df82f25d5521ea22dd083f58c53d9fc562f3",
+    "DOneKernelBand013.steps.lrat": "837c66a33997c6eaf7aedfbfda89d44102d0804ab96941112d24c444d588e7a6",
+    "DOneKernelBand014.lean": "f66bdae01adcfb5da1d3d8b1b264368069f2fd60e208d73ad069cf4d854ca5c1",
+    "DOneKernelBand014.seeds.lrat": "65424c9d6a035053d5594de0f3cd03803b0234be5d13eff913175f7ad85745ae",
+    "DOneKernelBand014.steps.lrat": "bf5e9c3a08952ea0d755f66bfca9c07b44a3f6a75bad9e17e61a47421bc8a411",
+    "DOneKernelBand015.lean": "651ee61777c8744c9144e45bb4f59c43494eb75122c6e3b3df2e7b9fc3d3d936",
+    "DOneKernelBand015.seeds.lrat": "9ea7197215c1bc541e0bbdbf70bca8cf0828bcb1079a53f6d46e98492fe0e9b6",
+    "DOneKernelBand015.steps.lrat": "5444f849123bf370a6584f93064fc15b31ae25b9cf0648eadb834b9aebc522b6",
+    "DOneKernelBand016.lean": "2ccfa5f11dc26ce4031e1ea38aa35675b76fb52a9e909172e7005a52c0de2da6",
+    "DOneKernelBand016.seeds.lrat": "26e6d580a658b946cc1b89abc19d6d081b99546f8ffd1a172b1a364b41a1f039",
+    "DOneKernelBand016.steps.lrat": "550fcf8e86e7689830c608c33729e354dd1b009ab7ca6fde02473b3bb4072288",
+    "DOneKernelTerminal.lean": "1dad2b93e161909f4349b948f2c1006da6ae6fcea4369cc3665ede9480baddab",
+    "DOneKernelTerminal.seeds.lrat": "493b0cde913ade49789ccd6605a03d62cbe917c1667837176778fb76e1b2e36b",
+    "DOneKernelTerminal.steps.lrat": "a57fb91a32327c55fb5cef5c778f31d1e186e229b40fd7736393b5970742be89",
+    "DOneProofCore.lean": "3da1236e3f0a8fc28f025c5c5edb3062a250aa493bb75238d53cadbcb3be14b7",
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "core.cnf": "5bb68f6799d93060c3f9306847675bdae40bfb9efc59a5204e71daa614b2c7e7"
+  }
+}
