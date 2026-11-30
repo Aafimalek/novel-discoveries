@@ -1,0 +1,51 @@
+Heavy imported geometry path
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/strict-build -o /var/tmp/codex-hadwiger/strict-build/AlgebraicWitness.olean /var/tmp/codex-hadwiger/strict-build/AlgebraicWitness.lean
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+elapsed_s=15.34 peak_rss_kib=2627316 exit=0
+
+Initial rational-only path
+Windows FreePhysicalMemory 2774904 KB
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Windows FreePhysicalMemory 2722056 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.olean /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.lean
+/var/tmp/codex-hadwiger/pure-build/TowerArithmetic.lean:13:9: error: code generator does not support recursor `List.rec` yet, consider using 'match ... with' and/or structural recursion
+/var/tmp/codex-hadwiger/pure-build/TowerArithmetic.lean:50:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Tower.decEq', which is 'noncomputable'
+Command exited with non-zero status 1
+elapsed_s=0.76 peak_rss_kib=475560 exit=1
+
+Checked rational-only path and audit
+G510: 65 build units
+510 points; 129795 unordered pairs; common denominator 96; 2555 scalar candidates; 2504 exact edges
+vertex SHA-256 66defa1743e64073776ed4c6a2e9c496abbd4628bf7d973dcc07cf834ce35b37; edge SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+ordered triangle (0, 3, 4); four-colour CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+points 510 edges 2504 shards 11 cnf sha256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9  core.cnf
+2f4abd67e96927410b82a7ca8efcdd61af28e8c7dc3e556bb94ce622b3e00d4d  manifest.json
+108cab0fbca4c2d9af0285df367186efbf016fdcc72ffcf1f28caf17b78d8e0c  geometry.sha256
+Windows FreePhysicalMemory 2610300 KB
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Windows FreePhysicalMemory 2653360 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.olean /var/tmp/codex-hadwiger/pure-build/TowerArithmetic.lean
+elapsed_s=0.63 peak_rss_kib=487552 exit=0
+83b18d86f71fcc87c9781ec861cf83fbcda8e5b7867420f6fb81b0751a488e1e  TowerArithmetic.olean
+Windows FreePhysicalMemory 2644568 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Points.olean /var/tmp/codex-hadwiger/pure-build/G510Points.lean
+elapsed_s=9.61 peak_rss_kib=618332 exit=0
+43f7bbe5ac55d17a732d10a951493334b66e69e7361947dd4e2411410374928c  G510Points.olean
+Windows FreePhysicalMemory 2565068 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges00.olean /var/tmp/codex-hadwiger/pure-build/G510Edges00.lean
+elapsed_s=20.02 peak_rss_kib=1444764 exit=0
+523c5918571dc7915a11ba656abcb7e685b21cbfbc02f25c9da14851485f4999  G510Edges00.olean
+Windows FreePhysicalMemory 2989296 KB
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Windows FreePhysicalMemory 3921824 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510AuditFirstGeometry.olean /var/tmp/codex-hadwiger/pure-build/G510AuditFirstGeometry.lean
+'HN.G510.ptsList_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.edges00_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=0.58 peak_rss_kib=474068 exit=0
+583938b1be092258ab30ae26386d24de138827e42d20be1b24f891dee51225a4  G510AuditFirstGeometry.olean
+cb706f199372a30e351e1dfe8fdf71d28647e588eb7f86c46e2b1f8514d40667  TowerArithmetic.lean
+c607d19fd2ce8ada1d5b8e5e6b4f3e14fd1f753a35465592bb05279bc7c68374  G510Points.lean
+5cfbd9e6a9da66d882739f592962a73119c631f71fd01b4ef2ea9ff1781ec7f7  G510Edges00.lean
+0f6e4d0b19d43da782403fbcd31730af1267a6351c8f965d2d31699bc1ebf7e4  G510AuditFirstGeometry.lean

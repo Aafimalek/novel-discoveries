@@ -12,9 +12,9 @@ python3 "$source_dir/replay_g510.py" 510 "$2" "$3" "$stage" --lean "$1" \
   --hints 45000 --cache-size 1024 --stage-only --offline-linux-stage
 python3 "$source_dir/gen_lean_510.py" "$4" "$5" "$stage"
 cmp -- "$2" "$stage/core.cnf"
-cp -- "$source_dir/../../lean/"{AlgebraicWitness,ExactEdges,RadicalTower}.lean "$stage/"
-cp -- "$source_dir/"{ColourCNF,G510Final}.lean "$stage/"
+cp -- "$source_dir/../../lean/"{AlgebraicWitness,ExactEdges,TowerArithmetic,RadicalTower}.lean "$stage/"
+cp -- "$source_dir/"{ColourCNF,G510Final,G510AuditFirstGeometry,G510AuditGeometry}.lean "$stage/"
 cd -- "$stage"
-sha256sum AlgebraicWitness.lean ExactEdges.lean RadicalTower.lean ColourCNF.lean \
-  G510Points.lean G510Edges*.lean G510Final.lean > geometry.sha256
+sha256sum AlgebraicWitness.lean ExactEdges.lean TowerArithmetic.lean RadicalTower.lean ColourCNF.lean \
+  G510Points.lean G510Edges*.lean G510Audit*.lean G510Final.lean > geometry.sha256
 sha256sum core.cnf manifest.json geometry.sha256

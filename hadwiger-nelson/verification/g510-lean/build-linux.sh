@@ -72,16 +72,19 @@ case "$part" in
     check_version
     modules=("$@")
     if [[ ${#modules[@]} == 0 ]]; then
-      modules=(AlgebraicWitness ExactEdges RadicalTower ColourCNF G510Points "${edge_shards[@]}" G510Edges)
+      modules=(TowerArithmetic ColourCNF G510Points "${edge_shards[@]}" G510Edges G510AuditGeometry
+               AlgebraicWitness ExactEdges RadicalTower)
     fi
     for module in "${modules[@]}"; do
       case "$module" in
-        AlgebraicWitness|ColourCNF) build_module "$module" ;;
+        TowerArithmetic|AlgebraicWitness|ColourCNF) build_module "$module" ;;
         ExactEdges) build_module "$module" AlgebraicWitness ;;
-        RadicalTower) build_module "$module" ExactEdges ;;
-        G510Points) build_module "$module" RadicalTower ;;
+        RadicalTower) build_module "$module" TowerArithmetic ExactEdges ;;
+        G510Points) build_module "$module" TowerArithmetic ;;
         G510Edges[0-9][0-9]) build_module "$module" G510Points ;;
         G510Edges) build_module "$module" "${edge_shards[@]}" ;;
+        G510AuditFirstGeometry) build_module "$module" G510Edges00 ;;
+        G510AuditGeometry) build_module "$module" G510Edges ;;
         *) printf 'Unknown geometry module %s\n' "$module" >&2; exit 2 ;;
       esac
     done
@@ -114,7 +117,7 @@ if digest != matches[-1]['olean_sha256']:
     raise SystemExit('Terminal object differs from its successful build receipt')
 Path(f'{module}.olean.sha256').write_text(f'{digest}  {obj.name}\n', encoding='ascii')
 PY
-    build_module G510Final G510Edges ColourCNF G510KernelTerminal
+    build_module G510Final G510Edges RadicalTower ColourCNF G510KernelTerminal
     python3 - <<'PY'
 from pathlib import Path
 text = Path('G510Final.log').read_text()

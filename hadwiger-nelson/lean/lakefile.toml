@@ -19,6 +19,9 @@ name = "ExactEdges"
 name = "ModFive"
 
 [[lean_lib]]
+name = "TowerArithmetic"
+
+[[lean_lib]]
 name = "RadicalTower"
 
 [[lean_lib]]

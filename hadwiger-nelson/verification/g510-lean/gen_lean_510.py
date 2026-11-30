@@ -42,9 +42,9 @@ def main():
     pts, edges, cnf = pinned_calibration(vtx, edge)
     n = len(pts)
     open(os.path.join(out, "core.cnf"), "w", newline="\n").write(cnf)
-    hdr = "import RadicalTower\n\nnamespace HN.G510\nopen PlaneColouring\n\n"
+    hdr = "import TowerArithmetic\n\nnamespace HN.G510\nopen PlaneColouring\n\n"
     L = [hdr,
-         "def t11 (a b : ℚ) : Tower [11] := (a, b)\n",
+         "def t11 (a b : Rat) : Tower [11] := (a, b)\n",
          "def t511 (a b : Tower [11]) : Tower [5,11] := (a, b)\n",
          "def t3511 (a b : Tower [5,11]) : Tower [3,5,11] := (a, b)\n\n",
          "/-- The 510 exact points, in the upstream vertex order. -/\n",
