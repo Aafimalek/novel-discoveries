@@ -2,6 +2,11 @@
 
 The pinned Heule graph has chromatic number **five** by exact independent replay. All **129,795** unordered point pairs were tested and exactly **2,504** are at unit distance. The 510 vertices are pairwise distinct. The supplied five-colouring passes a solver-free check on every pair. The ordered four-colour DIMACS file matches the archived refutation input byte for byte. Two independent checkers accepted the refutation. The end-to-end Lean build is pending.
 
+The [verification note](verification-note.md) states the finite result, gives
+the argument linking the data to the chromatic conclusion, and lists the
+remaining kernel obligations. A fresh standard-library Python replay
+checked every positive LRAT hint through the empty clause. [Replay receipt](preprint-offline-replay.log)
+
 The coordinates are in the eight-element rational basis given by the products of distinct radicals from $\sqrt{3},\sqrt{5},\sqrt{11}$. These products are linearly independent because the three prime square classes are independent in the rational square-class group. Use integer coefficients over the common denominator 96. For each pair, first test the rational coefficient of the squared distance. Only 2,555 pairs pass. Test all seven remaining coefficients on these pairs by the exact product rule for the basis. The legacy traversal specifies only the order of the resulting exact edge set in the CNF.
 
 ## Reproduce

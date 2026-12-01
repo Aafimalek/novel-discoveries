@@ -1,0 +1,55 @@
+Python 3.14.4
+Staging and independent checks only.
++ bash stage-linux.sh /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean /var/tmp/codex-hadwiger/inputs/g510-4.cnf /var/tmp/codex-hadwiger/inputs/g510-4.lrat /var/tmp/codex-hadwiger/inputs/510.vtx /var/tmp/codex-hadwiger/inputs/510.edge /var/tmp/codex-hadwiger/preprint-replay.1SSBrC/formula
+G510: 65 build units
+510 points; 129795 unordered pairs; common denominator 96; 2555 scalar candidates; 2504 exact edges
+vertex SHA-256 66defa1743e64073776ed4c6a2e9c496abbd4628bf7d973dcc07cf834ce35b37; edge SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+ordered triangle (0, 3, 4); four-colour CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+points 510 edges 2504 shards 11 cnf sha256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9  core.cnf
+2f4abd67e96927410b82a7ca8efcdd61af28e8c7dc3e556bb94ce622b3e00d4d  manifest.json
+419f35b1f807f7d8230e4314c65c1d32f48edd388a3ae5970538d08240decd3d  geometry.sha256
++ python3 -B stage_g510_raw_bridge.py /var/tmp/codex-hadwiger/inputs/g510-4.cnf /var/tmp/codex-hadwiger/preprint-replay.1SSBrC/bridge
+G510 ordered input 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9. All 10529 rows staged in 32 proof bands.
++ python3 -B audit_g510_raw_bridge.py /var/tmp/codex-hadwiger/inputs/g510-4.cnf /var/tmp/codex-hadwiger/inputs/510.edge /var/tmp/codex-hadwiger/preprint-replay.1SSBrC/formula /var/tmp/codex-hadwiger/preprint-replay.1SSBrC/bridge
+5cfbd9e6a9da66d882739f592962a73119c631f71fd01b4ef2ea9ff1781ec7f7  G510Edges00.lean
+b17c5c8de245888f4cff46ec19c0585845535268b8678e804e7ea9807ab78332  G510Edges01.lean
+898fb7ed4a4f45a9f093d7bcb95614bfdd2be87ad2eccb763827781ff5e70362  G510Edges02.lean
+7ee6ff3f5eeaea47bada256e9b76c54ac42b3aee544b49d23d48dfc7d75ad75d  G510Edges03.lean
+5811a3a3e92c488944fbd2365fc9263084a7f06453cc583f58893168301e79b3  G510Edges04.lean
+af0a9d5ff5855600030f6001a08f1a7c108ffceaf3df161baf5c230a2a77114f  G510Edges05.lean
+614d903a02af8a416853e48481b3a40e8852e7551cf55f2a3e8af4ee8c21f742  G510Edges06.lean
+59f0ff2864e09b730173b8452648baa4190c7c3836799f4429eabfa5e64c0a4e  G510Edges07.lean
+c823c7f934a41a8077f9ae77a630a34f364d4afe2f6e1ccdd9291cbd355856ee  G510Edges08.lean
+a6a2da430a3f4f17ed79cc335fb13b0d124bfbf23ca1a2d4b1579795ef8af04c  G510Edges09.lean
+7c2af3a7729cfb3d4cd0f8231614dd42a10376dca4cc53e8ff3c7ee387ab3fdb  G510Edges10.lean
+The three fixed vertices form a triangle. All 24 proper triangle colourings admit the fixed labels.
+Solver CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+Edge-set input SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+32 balanced bands cover all 10529 ordered clauses
+Rows checked: 510 vertex, 10016 edge, 3 fixed colours.
++ cmp /var/tmp/codex-hadwiger/preprint-replay.1SSBrC/formula/manifest.json /var/tmp/codex-hadwiger/formula-build/manifest.json
++ cmp /var/tmp/codex-hadwiger/preprint-replay.1SSBrC/bridge/source.sha256 /var/tmp/codex-hadwiger/raw-bridge-direct-name/source.sha256
++ printf 'Fresh manifests exactly match the staged live replay.\n'
+Fresh manifests exactly match the staged live replay.
++ python3 -B colour_five.py /var/tmp/codex-hadwiger/inputs/510.vtx /var/tmp/codex-hadwiger/inputs/510.edge --colours g510-colours5.json
+510 points; 129795 unordered pairs; common denominator 96; 2555 scalar candidates; 2504 exact edges
+vertex SHA-256 66defa1743e64073776ed4c6a2e9c496abbd4628bf7d973dcc07cf834ce35b37; edge SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+ordered triangle (0, 3, 4); four-colour CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+independently checked all 2504 unit pairs; class sizes [113, 107, 109, 95, 86]
++ sha256sum check_g510_rup.py /var/tmp/codex-hadwiger/preprint-replay.1SSBrC/bridge/source.sha256 g510-colours5.json
+a0aa0f8a2d0a164a72a8fa352ec76fc68b82ffb6702dcc6f7d7ffbc985794af3  check_g510_rup.py
+ebcdf5414f3f15e3b270894b2b11c3b37b07d6f33fb2c3fa5eb95bd612335173  /var/tmp/codex-hadwiger/preprint-replay.1SSBrC/bridge/source.sha256
+82db584b3f68ffe0a4b84be3bc0717c95f91f439f2b07465c8ea939d08d79184  g510-colours5.json
++ /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M exit=%x' timeout 35 nice -n 10 python3 -B check_g510_rup.py /var/tmp/codex-hadwiger/inputs/g510-4.cnf /var/tmp/codex-hadwiger/inputs/g510-4.lrat
+402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9  g510-4.cnf
+183e86129ff6f2d90fb772b7afadd0d1341f95f1a482867129509b2af6cf20b1  g510-4.lrat
+Checked 41633 RUP additions, 2302997 hints, and empty clause 80607.
+elapsed_s=3.18 peak_rss_kib=24068 exit=0
++ set +x
+Negative controls use live input clauses {1:(1,), 2:(-1,), 3:(1,2)}.
+Rejected [b'4 0 3 2 0']: addition 4: hint 3 has more than one non-falsified literal
+Rejected [b'4 0 1 0']: addition 4: no conflicting hint
+Rejected [b'4 0 1 2 1 0']: addition 4: conflicting hint 2 precedes other hints
+Rejected [b'3 d 2 0', b'4 0 1 2 0']: nonpositive, nonlive, or missing hint at 4
+Exact offline rechecks passed. No Lean process started.
