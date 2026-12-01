@@ -1,0 +1,10 @@
+high-double-same: 68706 clauses
+high-double-cross1: 68706 clauses
+high-double-cross2: 68706 clauses
+low-double-same.0: 67368 clauses
+low-double-cross1.0: 67368 clauses
+low-double-cross2.0: 67368 clauses
+one: 74806 clauses
+zero: 62824 clauses
+elapsed_s=16.52 peak_rss_kib=1925228
+exit=0

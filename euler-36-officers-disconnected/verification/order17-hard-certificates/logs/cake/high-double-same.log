@@ -1,0 +1,16 @@
+=== high-double-same 2026-12-01T06:28:01Z
+c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54  /var/tmp/claude-tools/cake_lpr/cake_lpr
+d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7  /var/tmp/claude-tools/cake_lpr/cake_lpr.S
+2fe144c4946ca0463cb8a7005b57377a7aa12af30ac2442e7ba0f0a4f805b204  /var/tmp/claude-hard/dimacs/high-double-same.cnf
+fb5602767f816d81b953e20cedf3b61e05382803e4746d81c630e00a70a64322  /var/tmp/claude-case3/cad/high-double-same.noanchor/core.cnf
+4708969da55fbb47f905e1063b96ea8cae326c40799db0ae238e6fb102062235  /var/tmp/claude-case3/cad/high-double-same.noanchor/core.lrat
+full=68706 core=18421 mapped=18421 injective=yes verbatim=11503
+remap-lrat K=18421 N=68706 lines=1565882 additions=1010431 deletions=555451
+remap elapsed_s=19.58
+f2c6084ba618fd2c50776b7d7dfea8c8c62b1612a7ea1cbcaeb563e313bbe6ca  /var/tmp/claude-hard/proofs/high-double-same.lrat
+proof_bytes=552238477
+cake_lpr elapsed_s=90.55 peak_rss_kib=5123236
+cake_lpr exit=0
+s VERIFIED UNSAT
+RESULT high-double-same VERIFIED
+=== done 2026-12-01T06:30:09Z

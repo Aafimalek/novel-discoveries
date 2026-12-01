@@ -1,0 +1,16 @@
+=== one 2026-12-01T06:13:41Z
+c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54  /var/tmp/claude-tools/cake_lpr/cake_lpr
+d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7  /var/tmp/claude-tools/cake_lpr/cake_lpr.S
+64d28a8a15f4b6aab5d85e9c003bed14659127ad522b9f8155b5987cc9ac1b60  /var/tmp/claude-hard/dimacs/one.cnf
+b58594d91728de1e213e1dcbeff5e24f67b9c832dda9c1ca380f53bfcad4317b  /var/tmp/claude-one/sorted.cnf
+b698d37fab4265eb105c6dbf05eba2d799b27d7fcb94a239e5e4f56ce26852f1  /var/tmp/claude-one/sorted.cadical.lrat
+full=74806 core=22739 mapped=22739 injective=yes verbatim=22739
+remap-lrat K=22739 N=74806 lines=4343263 additions=3654019 deletions=689244
+remap elapsed_s=86.80
+603fbc5ce5ec812502b809478b3be6227aa85f1f1966b759ef74fb5732cc30a7  /var/tmp/claude-hard/proofs/one.lrat
+proof_bytes=2550540241
+cake_lpr elapsed_s=712.45 peak_rss_kib=5126072
+cake_lpr exit=0
+s VERIFIED UNSAT
+RESULT one VERIFIED
+=== done 2026-12-01T06:27:56Z

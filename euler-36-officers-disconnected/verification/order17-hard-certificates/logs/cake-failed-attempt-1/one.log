@@ -1,0 +1,7 @@
+=== one 2026-12-01T06:11:37Z
+c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54  /var/tmp/claude-tools/cake_lpr/cake_lpr
+d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7  /var/tmp/claude-tools/cake_lpr/cake_lpr.S
+64d28a8a15f4b6aab5d85e9c003bed14659127ad522b9f8155b5987cc9ac1b60  /var/tmp/claude-hard/dimacs/one.cnf
+b58594d91728de1e213e1dcbeff5e24f67b9c832dda9c1ca380f53bfcad4317b  /var/tmp/claude-one/sorted.cnf
+b698d37fab4265eb105c6dbf05eba2d799b27d7fcb94a239e5e4f56ce26852f1  /var/tmp/claude-one/sorted.cadical.lrat
+full=74806 core=22739 mapped=22739 verbatim=22739

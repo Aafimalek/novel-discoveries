@@ -1,0 +1,11 @@
+=== zero 2026-12-01T06:31:45Z
+c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54  /var/tmp/claude-tools/cake_lpr/cake_lpr
+d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7  /var/tmp/claude-tools/cake_lpr/cake_lpr.S
+13b12a92c17b98960b714e6d8ec91396dc01b58f8eaaf10b675f0163709f86fc  /var/tmp/claude-hard/dimacs/zero.cnf
+a7ef4ba5a2db96993b6e49dbd15d274454ee2dd0508dc65569d97ee46e05bbc6  /var/tmp/claude-zero-cad/zero.lrat
+proof_bytes=2239530334
+cake_lpr elapsed_s=308.41 peak_rss_kib=5126528
+cake_lpr exit=0
+s VERIFIED UNSAT
+RESULT zero VERIFIED
+=== done 2026-12-01T06:37:22Z
