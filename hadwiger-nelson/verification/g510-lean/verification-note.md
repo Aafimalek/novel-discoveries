@@ -43,10 +43,13 @@ python3 -B colour_five.py "$INPUTS/510.vtx" "$INPUTS/510.edge" --colours g510-co
 For the strict Lean continuation, use Lean 4.36.0 and pinned Mathlib as in the [replay instructions](README.md#strict-linux-lean-replay-on-the-windows-host). The conditional graph theorem depends only on the base module and can run first. On the shared host, complete each command serially, with the memory guard active.
 
 ```sh
+bash replay_raw_final.sh --plan "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" "$OVERLAY"
 bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" G510GraphBridge
-bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE"
+bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" G510RawBand{02..06}
 bash build-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.lrat" "$FORMULA_BUILD" proof 1
+bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE"
 bash build-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.lrat" "$FORMULA_BUILD" proof 52
+bash replay_raw_final.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" "$OVERLAY"
 ```
 
-The commands above cover the raw path and the terminal LRAT proof. The terminal graph-and-plane composition and its axiom audit are separate release checks.
+The plan is read-only and needs no Lean invocation. It checks the staged sources and compiled receipts, then reports the remaining modules. The checkpoint reports four of 35 raw bridge receipts and two of 65 LRAT build receipts. The final action requires all of them. It stages and builds the metric and terminal sources in the separate overlay, then checks seven named axiom audits. `G510PlaneBridge.lean` and `G510RawFinal.lean` preserve the exact staged draft sources. Both builds remain pending. `G510FiveColour` is the separate upper-witness check described in the main replay instructions. [Offline preflight receipt](raw-final-preflight.log)

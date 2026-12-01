@@ -225,3 +225,14 @@ the audit found exactly one permutation that puts those three colours
 in the required order. Removing one triangle edge was rejected.
 This is a computation supporting the conditional graph bridge. Its
 strict Lean replay is waiting for the host memory gate.
+
+## Raw terminal composition
+
+The [verification note](verification-note.md#reproduction) gives the
+serial commands from the next graph-bridge check to the final plane
+theorem. `replay_raw_final.sh --plan` checks the existing raw bridge and
+LRAT receipts without launching Lean. The final runner requires both
+complete replays and builds the real metric and terminal composition in
+a separate overlay. Its Lean and terminal axiom audits are pending.
+The [preflight receipt](raw-final-preflight.log) records the current
+prefix, the staged source hashes and the rejected mixed-tool input.
