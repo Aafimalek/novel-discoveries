@@ -1,0 +1,10 @@
+Python 3.14.4
+HiGHS 1.13.0 NumPy 2.4.3
+8c999cbd8ee30430d310f27d3770c92795368f7c7b8f8593b14ecfacb7dda850  sep_bb_fast.py
+1cc8dc39490174041f6da4b318364543c07f8855c7d5ac992a1d9fb660f66edd  check_sep_bb.py
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+Producer: timeout 55 nice -n 10 python3 -B sep_bb_fast.py MODELS W039-low45 CERT --seconds 35 --strong 1 --checkpoint CHECKPOINT
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 13080, "leaves": 6529, "lps": 13080, "max_depth": 95, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 9, "fallbacks": 0, "max_support": 10, "seconds": 35.0, "stop_reason": "time_limit", "checkpoint_sha256": "c5e4ba48f49071bbac9a6c2aa2c6c1d8bd641220808917a767867a493446a39d"}
+c5e4ba48f49071bbac9a6c2aa2c6c1d8bd641220808917a767867a493446a39d  /var/tmp/codex-nine/W039-low45-state-one/partial.json.gz
+Checker: python3 -I check_sep_bb.py MODELS ARCHIVE c5e4ba48f49071bbac9a6c2aa2c6c1d8bd641220808917a767867a493446a39d --checkpoint
+{"verified_checkpoint": true, "open_nodes": 23, "duty": "W039-low45", "slice": null, "word": "-+----+++", "sep_nodes": 6551, "leaves": 6529, "max_depth": 95, "tree_sha256": "c5e4ba48f49071bbac9a6c2aa2c6c1d8bd641220808917a767867a493446a39d"}

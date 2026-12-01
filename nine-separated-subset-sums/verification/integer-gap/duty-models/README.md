@@ -441,3 +441,23 @@ python3 -I tamper_sep.py duty-models.json certs/C003.json.gz
 # regenerate a certificate (scipy==1.17.0, numpy==2.4.3):
 python3 sep_bb.py duty-models.json C003 C003.json.gz
 ```
+
+### First low45 checkpoint for orientation 039
+
+The resumable producer ran against the complete `W039-low45`
+branch model with a 35-second work cap. It reached 6,529 exact
+Farkas leaves. The independent checker replayed them all and found
+23 open nodes. The branch remains open, as does the other wide
+branch `W039-high6`. The 149–161 bounds are unchanged.
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-pt1.json.gz \
+  c5e4ba48f49071bbac9a6c2aa2c6c1d8bd641220808917a767867a493446a39d --checkpoint
+(ulimit -v 2500000; timeout 60 nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-certificate.json.gz" \
+  --seconds 35 --strong 1 --resume checkpoints/W039-low45-pt1.json.gz \
+  --checkpoint "$WORK/W039-low45-pt2.json.gz")
+```
+
+The [replay receipt](logs/W039-low45-pt1.log) pins the model,
+programs, tools, and partial archive.
