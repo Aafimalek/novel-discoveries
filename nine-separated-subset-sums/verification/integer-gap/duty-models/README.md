@@ -747,3 +747,24 @@ git show 849f1ef75c644d1eb82866bf5a424e9ab9a8d05e:nine-separated-subset-sums/ver
   "$WORK/duty-models.json" "$WORK/wide-support-arithmetic-controls/mixed.json.gz" \
   "$WORK/support-reference-sep_bb_fast.py")
 ```
+
+
+### Ninth W039-low45 checkpoint
+
+The integer-support producer ran from mixed wide pt8 for 27
+seconds and expanded 34,831 nodes. It added 17,420 Farkas
+leaves and exited normally at 50.27 seconds within the
+60-second guard. The separate exact replay took 15.36 seconds,
+verified **112,147 leaves**, and counted **9 open nodes**.
+W039-low45 and its orientation remain open. The bounds remain
+149–161. [Pinned receipt](logs/W039-low45-wide-pt9.log)
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-pt9.json.gz \
+  e736dc9f134d880315f3ee0256349c9ef8a1c60401cae2594ec7baa532e70f09 --checkpoint
+(ulimit -v 2500000; timeout 60s nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-wide-pt10-certificate.json.gz" \
+  --wide-fold --seconds 25 --strong 1 --limit 45000 \
+  --resume checkpoints/W039-low45-wide-pt9.json.gz \
+  --checkpoint "$WORK/W039-low45-wide-pt10.json.gz")
+```
