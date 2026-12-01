@@ -1,0 +1,45 @@
+# Pair-block closure in the one-isolate case
+
+[Preprint PDF](one-isolate-block-closure.pdf) · [LaTeX source](one-isolate-block-closure.tex) · [Markdown text](one-isolate-block-closure.md)
+
+Let a nonempty finite union-closed family of nonempty sets have inclusion-chain height at most six and no point occurring in strictly more than half the members. Minimize the cardinality of its ground among all families over the same ambient type satisfying those hypotheses. If the proper-forcing graph has exactly one isolated point and at least one edge, then it has at least fourteen sources. The graph has an edge from a point to each distinct point that occurs in every member containing it.
+
+## Kernel-checked statement
+
+The historical Lean source, exact axiom output, and full local import closure are pinned to Git commit `e2ee55d790778fe261480552c915b08ca0701bab`. The toolchain is Lean v4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9` and Mathlib v4.36.0 at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The Lake dependency lock is supplied by the repository's Lean project. [Lean theorem](../lean/FranklExcludeThirteenStars.lean) · [Axiom transcript](../logs/FranklExcludeThirteenStars.log) · [Source SHA-256](one-isolate-lean-source-sha256.txt) · [Lake lock](../../orthogonal-latin-square-gap/lean/lake-manifest.json)
+
+```lean
+theorem one_isolate_nonzero_sources_ge_fourteen {G : Finset (Finset α)}
+    (hG : NoStrictMajority G) (hmin : WeakMinimalGround G)
+    (hI : (isolated G).card = 1) (hk : 0 < (sources G).card) :
+    14 ≤ (sources G).card
+```
+
+The declaration is in namespace `FranklForcingFiber` with `{α : Type*} [DecidableEq α]`. The historical final audit reports exactly `propext`, `Classical.choice`, and `Quot.sound`. For this manuscript revision, the static audit reproduced the byte identity of the 37 source modules and verified the archived transcript. The fresh strict Lean build is pending.
+
+## Replays
+
+Run the archive and two independent exact arithmetic checks from the repository root with Python 3.10 or later. The arithmetic programs cover the numeric inequalities and graph component bounds in the written proof. The structural implications are proved in the Lean modules.
+
+```sh
+python3 -B frankl-height-six/paper/replay-one-isolate.py
+python3 -B frankl-height-six/paper/check-block-arithmetic.py
+python3 -B frankl-height-six/paper/check-block-arithmetic-independent.py
+```
+
+For a clean serial rebuild, start from the repository root and use the pinned Lake environment with Mathlib's compiled dependencies available. Choose a fresh scratch directory. The script checks both toolchain revisions, stages the hashed Lean sources, compiles one module at a time with `-j1 -M2450 -DwarningAsError=true`, then checks the two final axiom lines. The historical project notes record an unused-argument lint in `FranklFewIsolates`. The strict replay's exit status and output determine whether the pinned sources pass today's strict configuration.
+
+```sh
+repo=$(pwd)
+cd "$repo/orthogonal-latin-square-gap/lean"
+lake env python3 -B "$repo/frankl-height-six/paper/replay-one-isolate.py" \
+  --build-dir /var/tmp/codex-frankl/one-isolate-clean \
+  --mathlib "$PWD/.lake/packages/mathlib"
+```
+
+To typeset the manuscript, use Tectonic 0.17.0+20260731 with `default_bundle_v33.tar`, bundle cache ID `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c`. Source and output hashes and the recorded build are listed here. The PDF build is separate from the theorem replay. [Artifact SHA-256](SHA256SUMS) · [Revision replay log](preprint-replay.log)
+
+```sh
+cd frankl-height-six/paper
+SOURCE_DATE_EPOCH=1796083200 tectonic one-isolate-block-closure.tex
+```

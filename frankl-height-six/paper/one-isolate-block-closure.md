@@ -2,7 +2,15 @@
 
 Aafi Khan Malek · Independent researcher · Ahmedabad, India · aafimalek2032@gmail.com
 
-**Scope.** Consider a ground-minimal weak counterexample at height at most six, with exactly one isolated point and at least one forcing edge, in the terminology of [the project](https://github.com/Aafimalek/novel-discoveries/blob/research/parallel-foundations/frankl-height-six/further-reductions.md). The argument below gives at least **14 forcing stars**. The lower bound of fourteen is checked end to end in Lean. No case with a different number of isolated points is covered.
+1 December 2026
+
+**Abstract.** We prove that a ground-minimal union-closed family of height at most six with no strict majority, exactly one isolate, and a nonempty forcing graph has at least fourteen forcing-star centers. The proof uses a pair design on the centers and bounds subfamilies avoiding two leaves by the connected components of an associated graph. A Lean formalization proves the same bound.
+
+**Theorem.** Let $G$ be a nonempty finite union-closed family of nonempty finite sets over a fixed ambient type with decidable equality. Suppose $G$ contains no strict inclusion chain of seven members and every point belongs to at most half the members. Suppose also that the ground of $G$, the union of its members, has minimum cardinality among all families over the same ambient type satisfying these conditions. On the ground, draw $p\to q$ for distinct points if every member containing $p$ also contains $q$. If this forcing graph has exactly one isolated vertex and at least one edge, it has at least fourteen vertices of positive outdegree. Under the minimality hypothesis, these vertices are the centers of the nontrivial outward stars.
+
+The ordinary union-closed sets conjecture asks for an element occurring in at least half of the family. The frequency hypothesis here includes equality, and the theorem bounds the size of the stated minimum-ground one-isolate case.
+
+Height here counts members in a strict chain of the empty-set-free family. Tian proves the strict-majority theorem through height four. A November preprint claims it through empty-set-free height five, expressed as height six when a bottom element is included. The theorem here concerns families with up to six nonempty members in a chain, subject to the forcing-graph hypotheses. [Tian, arXiv:2608.25147v1](https://arxiv.org/abs/2608.25147v1) · [aiXiv:261129.000002](https://aixiv.science/abs/aixiv.261129.000002)
 
 ## Reduction to a design and a fiber bound
 
@@ -19,7 +27,7 @@ $$
  \tag{1}
 $$
 
-where $\mathcal{F}_{pq}$ is the family avoiding the two leaves. For the upper bound, compress each surviving star to one coordinate, retaining the isolate if present; the compressed family is union-closed of height at most three. Its support is of size at most $k+1-|B_{pq}|$. For the lower bound, the full ground and all one-point avoidance maxima except those for the two prescribed leaves supply $n-1=2k$ distinct both-containing members. A further $k$ are the distinct complements of a center and $z$. These are noncanonical by the checked source–isolate witness lemma. Finally each block disjoint from $\{p,q\}$ gives its own both-containing maximum, omitting at least four points and hence distinct from those earlier members. The one-point maxima omit at most two points by the star structure. Each leaf has frequency at most half, so there are at least as many neither-containing as both-containing members.
+where $\mathcal{F}_{pq}$ is the family avoiding the two leaves. For the upper bound, compress each surviving star to one coordinate, retaining the isolate if present. The compressed family is union-closed of height at most three, with support of size at most $k+1-|B_{pq}|$. It cannot shatter three coordinates because taking cumulative unions of witnesses for the empty trace and the three singleton traces would give a strict chain of four members. The Sauer–Shelah lemma gives the stated bound $H$. For the lower bound, the full ground and all one-point avoidance maxima except those for the two prescribed leaves supply $n-1=2k$ distinct both-containing members. A further $k$ are the distinct complements of a center and $z$. These are noncanonical by the checked source–isolate witness lemma. Finally each block disjoint from $\{p,q\}$ gives its own both-containing maximum, omitting at least four points and hence distinct from those earlier members. The one-point maxima omit at most two points by the star structure. Each leaf has frequency at most half, so there are at least as many neither-containing as both-containing members.
 
 ## Two elementary bounds
 
@@ -75,6 +83,13 @@ For eight outsiders, eleven edges force at most four components. For nine outsid
 
 ## Reproducibility
 
-The checked structural hypotheses and transcript are in the project's Lean directory. The formal lower bound of fourteen is `one_isolate_nonzero_sources_ge_fourteen` in `FranklExcludeThirteenStars.lean`. The companion script checks the numeric steps and the graph component edge bounds in the proof. It is not a replacement for either the structural proof or Lean.
+The exact Lean declaration is `FranklForcingFiber.one_isolate_nonzero_sources_ge_fourteen`, at commit `e2ee55d790778fe261480552c915b08ca0701bab`. Its archived `#print axioms` output lists only `propext`, `Classical.choice`, and `Quot.sound`. The replay guide pins the entire local Lean import closure, Lean and Mathlib versions, and the axiom transcript. It also gives commands for two independent arithmetic checks of the written argument. [Lean source](https://github.com/Aafimalek/novel-discoveries/blob/e2ee55d790778fe261480552c915b08ca0701bab/frankl-height-six/lean/FranklExcludeThirteenStars.lean) · [Archived axiom audit](https://github.com/Aafimalek/novel-discoveries/blob/e2ee55d790778fe261480552c915b08ca0701bab/frankl-height-six/logs/FranklExcludeThirteenStars.log) · [Replay guide](README.md)
 
-ChatGPT assisted in proof development, drafting, and independent checking. No Codex coding agent was used.
+ChatGPT assisted in proof development, drafting, and independent checking. Codex assisted with reproducibility and manuscript preparation for this revision.
+
+## References
+
+- N. Sauer, “On the density of families of sets,” *Journal of Combinatorial Theory, Series A* 13(1), 145–147 (1972). [DOI](https://doi.org/10.1016/0097-3165(72)90019-2)
+- S. Shelah, “A combinatorial problem; stability and order for models and theories in infinitary languages,” *Pacific Journal of Mathematics* 41(1), 247–261 (1972). [DOI](https://doi.org/10.2140/pjm.1972.41.247)
+- C. Tian, “Frankl's conjecture at height four and the structure of height-five counterexamples,” preprint (2026). [arXiv:2608.25147v1](https://arxiv.org/abs/2608.25147v1)
+- Gemini 4 Neon and Astra 6.2, “Frankl's union-closed sets conjecture for all finite lattices of height at most six,” preprint (2026). [aiXiv:261129.000002](https://aixiv.science/abs/aixiv.261129.000002)
