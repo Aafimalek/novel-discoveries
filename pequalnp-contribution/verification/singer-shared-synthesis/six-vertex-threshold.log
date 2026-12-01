@@ -1,0 +1,11 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+4d7ec703d7e1340d0f7a0abcc1dde785d3d06b304a3c2050c41312c49e48b44a  witness_check.cpp
+52e7a47018fed9dfe97bbb4babc645a8e964e11739bf9a42f1459e979b2d64be  six_vertex_tables.cpp
+bb1d616ac80c28818f30c6a44d326de3afd2d0d1cebc440b2409e9455161549c  replay.py
+685b17453b075a9a984b74bcc6c714a7bc8fda53fd6f28ff3a336f273d371d22  ../singer-witness-orbits/witness-orbits.json
+7b80d9ce8bddf695c683ddc3f90cf2c806fbfe29f552758864ead5961b0d6a9d  /var/tmp/codex-singer/six-vertex/witness_check
+a6c25611319054d7b88d512bb37a58b39375275350bf6b55107bcc1960a1eb63  /var/tmp/codex-singer/six-vertex/orbit0.txt
+timeout 60 nice -n 10 SCRATCH/witness_check 11 six < SCRATCH/orbit0.txt
+Command exited with non-zero status 124
+elapsed=60.06s rss=69460KiB exit=124

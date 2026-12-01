@@ -1,0 +1,17 @@
+Python 3.14.4
+77c02c4f8d76fdd39f974e42dbdd9d6bf0a9e2c873825a1445f663e49f84aa4a  check_six_vertex_controls.py
+bfd9ec7b5050b25756d62af5ee77a037d2275226c53af7d3d42fee67abff33f6  surplus_two.py
+bb1d616ac80c28818f30c6a44d326de3afd2d0d1cebc440b2409e9455161549c  replay.py
+685b17453b075a9a984b74bcc6c714a7bc8fda53fd6f28ff3a336f273d371d22  ../singer-witness-orbits/witness-orbits.json
+timeout 30 nice -n 10 python3 -B check_six_vertex_controls.py path
+path: truncated surplus 3; CacheInfo(hits=1612344, misses=52083, maxsize=20000, currsize=20000)
+timeout 30 nice -n 10 python3 -B check_six_vertex_controls.py cycle
+elapsed=20.19s peak=0KiB rss=57436KiB exit=0
+cycle: truncated surplus 3; CacheInfo(hits=1611771, misses=51996, maxsize=20000, currsize=20000)
+elapsed=13.48s peak=0KiB rss=57292KiB exit=0
+timeout 30 nice -n 10 python3 -B check_six_vertex_controls.py claw-with-witnesses
+claw-with-witnesses: truncated surplus 3; CacheInfo(hits=1600428, misses=52562, maxsize=20000, currsize=20000)
+elapsed=17.27s peak=0KiB rss=57476KiB exit=0
+timeout 30 nice -n 10 python3 -B check_six_vertex_controls.py claw-without-witnesses
+claw-without-witnesses: truncated surplus 2; CacheInfo(hits=425990, misses=13957, maxsize=20000, currsize=13957)
+elapsed=6.11s peak=0KiB rss=39392KiB exit=0

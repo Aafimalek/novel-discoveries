@@ -1,0 +1,11 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+build ok
+7aee47470a6631dff38304a0a8aaee5fe730f10f8fe751f90d5702d80ab8a6ca  minimax_peel.cpp
+3f3d8908a2ab29be6776c420cbad3c15a84ea4156acce1e5443a1e872de37c71  singer-edges-orbit0.txt
+d9130aa0314e34ac79bda149b892d428d373fbc142651e0ebe6710d585d74245  /var/tmp/minimax
+fixed-rule game value 9 => conjunction >= 32 gates, shared list >= 31
+  73.67 s, 36544 KiB
+prover-choice game value 9 => conjunction >= 32 gates, shared list >= 31
+  72.97 s, 36640 KiB
+free-restriction game value 9 => conjunction >= 32 gates, shared list >= 31
+  132.47 s, 36492 KiB

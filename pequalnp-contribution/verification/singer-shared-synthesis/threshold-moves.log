@@ -1,0 +1,16 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+0395688e967dcca22cde047c2767c2dfae256c0e952486d380e459f59b66e837  witness_check.cpp
+23381aa7a34962b12fe6070a64631574ab290654b53e31e4fd1767a3f1790b75  threshold-move-control.cpp
+29bef1fd50f98b090570e48fbd4450c401471dddaebf400e0991f3d74140ba1f  check_threshold_moves.py
+bb1d616ac80c28818f30c6a44d326de3afd2d0d1cebc440b2409e9455161549c  replay.py
+a6c25611319054d7b88d512bb37a58b39375275350bf6b55107bcc1960a1eb63  /var/tmp/codex-singer/threshold-next/orbit0.txt
+52749a2a1a01d20725e8ec4f37fe5cfea65fa70b3efa65aa862bfaf2dca509c1  /var/tmp/codex-singer/threshold-next/witness_check
+timeout 35 nice -n 10 python3 -B check_threshold_moves.py "$scratch/threshold-move-control"
+1051 profiles, 24329 connected states, 10 reaching threshold four.
+Independent enumeration agrees with all compressed Singer game values.
+timeout 30 nice -n 10 "$scratch/witness_check" 11 six < "$scratch/orbit0.txt"
+orbit 0 value<11
+threshold 11: 0 orbits reach it, 1 do not
+Threshold replay exit 0
+elapsed_s=0.90 peak_rss_kib=69400 exit=0

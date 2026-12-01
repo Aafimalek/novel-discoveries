@@ -4,6 +4,23 @@ This uses the normalized flag (point 0, line 0) and the exact gate basis of Norm
 
 ## Written gate bound
 
+The [witness-aware game](witness-merge-proof.md) raises the scoped bound to
+**32 gates** for every one of the 318 witness orbits. It keeps the fanout
+potential and adds two witness rules. An incompatible terminal star costs
+one unit, and so does a non-star with no witness-compatible one-fanout
+decomposition. Three programs compute the exact game value 10 on all 318
+orbits: a fast exact solver, an independent threshold checker, and a direct
+minimax on a sample. The Boolean core is kernel-checked in
+`RootMerge.lean`. The circuit-to-game transfer is written mathematics. The
+56-gate target remains open.
+
+The [surplus-two restriction test](surplus-two.md) gives an exact local
+improvement. One six-vertex induced path in orbit 0 requires augmented
+surplus three under the restricted pair and witness-rejection semantics.
+The previous game assigns it value two. An independently checked direct
+gate-synthesis refutation corroborates the template enumeration. The
+global 32-gate bound is unchanged.
+
 The [fanout deletion argument](peeling-proof.md) raises the scoped
 bound to 31 gates. Independent exact breadth-first and depth-limited
 replays both find minimum depth nine for the induced pair-graph
@@ -49,3 +66,9 @@ Run from this directory:
     timeout 60s cadical orbit-000.cnf orbit-000.drat
 
 If the bounded run produces an UNSAT trace, check it independently with drat-trim. A satisfiable result requires replay of the decoded pair of outputs directly on all rows.
+
+The [six-vertex census](six-vertex-census.md) gives augmented surplus
+at least three on every induced six-vertex path and six-cycle using
+their pair graphs alone. In orbit 0 the witness test also gives this
+rank bound on 480 subdivided-claw restrictions. The full 5,994-case
+replay is a local result, with the global transfer still to be run.
