@@ -31,6 +31,8 @@ The checked theorem `HN.G510.real_edges_unit` proves the real squared-distance i
 
 The checked conditional theorem `HN.G510.no_four_colouring_of_coreUnsat` combines containment of the raw solver clauses with a refutation of those clauses to rule out every four-colouring of the finite graph. Its strict audit reports `propext`, `Classical.choice`, and `Quot.sound`. To instantiate it, the remaining coverage bands and their aggregate must entail every raw clause, and the LRAT replay must derive the empty clause. The final composition then restricts a hypothetical plane colouring using the real metric identities. The staged upper-witness Lean check is also pending. [Schedule and history](README.md)
 
+The strict LRAT replay has checked all eleven input shards and the first proof band. The theorem `HN.G510.through14304` covers 813 additions using 44,984 hints from the pinned trace. Its axiom audit reports only the standard three axioms. [First LRAT band receipt](kernel-through14304.log)
+
 ## Reproduction
 
 Follow the [input preparation](README.md#reproduce) and [LRAT conversion](README.md#recheck-the-colouring-bounds) to obtain both pinned proof inputs. With Python 3.14.4, the independent refutation replay needs no solver and no Lean binary.
