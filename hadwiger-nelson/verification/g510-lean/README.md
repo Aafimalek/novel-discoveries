@@ -204,3 +204,10 @@ rows 330–658 of the ordered DIMACS, including the first
 `propext` and `Quot.sound`. Together the first two bands
 cover 658 rows. The [receipt](raw-bridge-band01-checked.log)
 pins the checked base and mixed vertex/edge proof.
+
+The final band also passed strict Lean checks on ordered rows
+10200–10529, including all three fixed-colour clauses.
+Its audit reports propext, Classical.choice, and Quot.sound.
+The [receipt](raw-bridge-band31-checked.log) binds the corrected
+source and compiled object. Coverage of the middle bands and
+the aggregate theorem remains pending.
