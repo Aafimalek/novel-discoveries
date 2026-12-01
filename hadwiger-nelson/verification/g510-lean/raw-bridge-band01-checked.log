@@ -1,0 +1,9 @@
+command: bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" G510RawBand01
+Lean 4.36.0 commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+7c473fd9703a548edb1f495499d8119d968ce47e2bf4393e1e366567b5016dcc  G510RawBase.lean
+6be87c59a9560b21361cca1df6c6af551170825276c663cf8bd85501627cdc0a  G510RawBase.olean
+02b4210f5869513f821850b022b6b61227aa22271203116e7e50783872d5f6ce  G510RawBand01.lean
+91cdeb5008a035270008a1bb81a89e3b9768c82e83f262b53ce70e3571d0182e  G510RawBand01.olean
+Windows FreePhysicalMemory 3346168 KB
+'HN.G510.RawBridge.bridge01' depends on axioms: [propext, Quot.sound]
+elapsed_s=5.21 peak_rss_kib=1117420 exit=0

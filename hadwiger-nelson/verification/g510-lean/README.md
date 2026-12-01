@@ -197,3 +197,10 @@ Its axiom audit reports only `propext` and `Quot.sound`.
 The [strict receipt](raw-bridge-band00-checked.log) pins the
 verified objects and dependencies. The next band covers mixed
 vertex and edge clauses and is waiting at the shared memory gate.
+
+The strict build of `G510RawBand01` also passed. It covers
+rows 330–658 of the ordered DIMACS, including the first
+148 edge clauses. The theorem's axiom audit is
+`propext` and `Quot.sound`. Together the first two bands
+cover 658 rows. The [receipt](raw-bridge-band01-checked.log)
+pins the checked base and mixed vertex/edge proof.
