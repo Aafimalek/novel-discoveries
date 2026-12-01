@@ -35,9 +35,52 @@ vary the hint count by about ±20% (logs/sat: default, `--seed=1..6`, `--unsat`,
 The `.2` formulas were already kernel-refuted unstrengthened; they are redone strengthened
 so that the final environment does not import the larger old replays.
 
+Certificates used for the kernel replay: the default runs for case 3, `--unsat --seed=3` for
+case 4 (65,125 → 63,282 additions, **1,769,833** hints) and `--unsat --seed=1` for case 5
+(132,276 additions, **4,883,466** hints). Total replayed: **7,540,932** hints, against about
+1.07B before.
+
 ## Lean (kernel-checked, **K**)
+
+Lean 4.36.0 Linux (`611c117b`), `-DwarningAsError=true`, every `#print axioms` exactly
+`propext, Classical.choice, Quot.sound`; receipts (source and object SHA-256) in `logs/`.
 
 | Module | Content |
 |---|---|
 | `ExtraRows` | `extraDegreeRows`, `extraDegreeRows_holds` (every row holds for a linear design's numbered valuation), `withExtra F = F ++ extraDegreeRows`, `withExtra_holds`, `extraDegree_mem` |
-| `StrengthenGeometry` | `zeroX_geometry_model`, `oneX_geometry_model`, `lowX_model`, `highX_model`, `twoGroupsX_geometry_model`: the geometry theorems of cases 3–5 with `withExtra` in the conclusion |
+| `StrengthenGeometry` | `zeroX_geometry_model`, `oneX_geometry_model`, `lowX_model`, `highX_model`, `twoGroupsX_geometry_model`: the geometry theorems of cases 3–5 with `withExtra` in the conclusion (same hypotheses as `zero_geometry_model`, `one_geometry_model`, `twoGroups_geometry_model`) |
+| `X<Tag>Linked` (11) | `noNumberedModel : ¬ ∃ v, ∀ c ∈ withExtra F, NumberedHolds v c` for the nine two-groups formulas, `oneCNF`, `zeroCNF` |
+| `StrengthenClosed` | `twoGroupsX_unsat`; **`no_design_two_groups`**, **`no_design_single_overlap`**, **`no_design_zero_overlap`**: cases 3, 4, 5 are empty, no hypothesis left (5.6 s, peak 4.8 GB) |
+| `SeventeenClosed` | bridges from the case predicates of `EulerMinTwoCaseSplit` to the `PairKey` form; `not_twoGroupsCase`, `not_singleOverlapCase`, `not_zeroOverlapCase`; **`Strengthen17.card_ne_17`** |
+| `MinimumEighteen` | **`Strengthen17.eighteen_le : ∀ D : Design 6, Linear D → Saturated D → 18 ≤ D.card`** |
+
+Per-formula kernel chains (`tools/runx.sh`; evidence in `logs/x/<Tag>/`: receipts, logs,
+`sources.sha256`, the gzipped core, certificate hashes, `receipt-check.txt` = every module's
+last receipt is exit 0 for the current source hash):
+
+| Tag | Formula | Hints | Modules | Kernel bands | Geometry bands | CPU s | Peak GB | Objects GB |
+|---|---|---|---|---|---|---|---|---|
+| XHiSame | `withExtra (highCNF .same)` | 107,778 | 25 | terminal only | 16 | 343 | 2.09 | 0.11 |
+| XHiCross1 | `withExtra (highCNF .cross1)` | 149,557 | 26 | 1 + terminal | 16 | 327 | 2.10 | 0.13 |
+| XHiCross2 | `withExtra (highCNF .cross2)` | 171,452 | 26 | 1 + terminal | 16 | 404 | 2.12 | 0.15 |
+| XLoSame0 | `withExtra (lowCNF .same .zero)` | 59,132 | 24 | terminal only | 16 | 403 | 2.08 | 0.09 |
+| XLoCross10 | `withExtra (lowCNF .cross1 .zero)` | 140,422 | 26 | 1 + terminal | 16 | 416 | 2.12 | 0.14 |
+| XLoCross20 | `withExtra (lowCNF .cross2 .zero)` | 100,514 | 25 | terminal only | 16 | 409 | 2.11 | 0.12 |
+| XLoSame2 | `withExtra (lowCNF .same .two)` | 55,795 | 24 | terminal only | 16 | 429 | 2.07 | 0.08 |
+| XLoCross12 | `withExtra (lowCNF .cross1 .two)` | 43,158 | 24 | terminal only | 16 | 451 | 2.08 | 0.07 |
+| XLoCross22 | `withExtra (lowCNF .cross2 .two)` | 59,825 | 24 | terminal only | 16 | 318 | 2.05 | 0.08 |
+| XOne | `withExtra oneCNF` | 1,769,833 | 94 | 14 + terminal | 64 | 2,259 | 2.56 | 0.86 |
+| XZero | `withExtra zeroCNF` | 4,883,466 | 121 | 40 + terminal | 64 | 4,884 | 4.07 | 1.95 |
+
+## Pipeline
+
+1. `tools/strengthen.py IN OUT`: append the 18,432 rows to the hash-pinned corrected formula.
+2. `tools/cadrefute.sh TAG IN`: CaDiCaL → lrat-trim → `mkcore.py` → lrat-check.
+3. `tools/runx.sh CASE TAG SATCASE ORIG [XCNF]`: `../order17-lean-families/replay-family.py`
+   (FastRupDriver bands, 120,000 hints each) and `stage-x.py` (recipes of every original row
+   recomputed and compared with the pinned file, then every extra row; each core row gets a
+   Lean membership witness in `withExtra F`; `<Tag>CoreNode%` per tag), then builds both chains,
+   `<Tag>CoreMatch` (`exactRawCore`) and `<Tag>Linked`. `include_str` paths are absolute.
+4. `tools/join.sh MODULE:MEM:GATE ...`: closing modules on the joined environment; the
+   closure and search path come from `../order17-lean-two-groups/scripts/import-path.py`
+   (`logs/join/closure-*.txt`).
