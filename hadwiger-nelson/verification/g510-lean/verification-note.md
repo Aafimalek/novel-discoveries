@@ -33,6 +33,8 @@ The checked theorem `HN.G510.no_four_colouring_via_raw` instantiates the coverag
 
 The strict LRAT replay checked all eleven input shards and all 52 bands of the pinned trace. The terminal theorem `HN.G510.coreUnsat` certifies the empty clause at ID 80,607 after 41,633 additions. Its axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. [Complete kernel refutation](kernel-through80607.log)
 
+The five-colouring witness passed the independent exact edge check. The strict Lean witness module reached the 150-second timeout before producing an audit. A replay with its edge blocks in separate modules is a possible continuation. [Strict witness attempt](five-colour-strict-attempt.log)
+
 ## Reproduction
 
 Follow the [input preparation](README.md#reproduce) and [LRAT conversion](README.md#recheck-the-colouring-bounds) to obtain both pinned proof inputs. With Python 3.14.4, the independent refutation replay needs no solver and no Lean binary.

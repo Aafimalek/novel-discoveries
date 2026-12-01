@@ -1,0 +1,10 @@
+Strict G510 five-colouring build from the pinned independently validated witness.
+Lean 4.36.0 @611c117b; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  /var/tmp/codex-hadwiger/formula-build/G510Edges.olean
+82db584b3f68ffe0a4b84be3bc0717c95f91f439f2b07465c8ea939d08d79184  /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/g510-colours5.json
+56e4d4e923e762acdabac80123532c6bf099a24ae6fc886ff169d04ce5565c4c  G510FiveColour.lean
+Windows FreePhysicalMemory 7720392 KB
+timeout 150 nice -n 10 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true -R "$OUT" -o G510FiveColour.olean G510FiveColour.lean
+Command exited with non-zero status 124
+elapsed_s=150.03 peak_rss_kib=2510324 exit=124
