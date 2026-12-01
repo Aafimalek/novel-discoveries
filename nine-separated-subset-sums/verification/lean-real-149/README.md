@@ -160,3 +160,21 @@ the FourPoint splits. All 28 `PairPackedThirdTest` modules and
 `PairPackedShard112Split` then passed. This strict prefix covers 96 of
 10,464 modules. The terminal 149 audit remains pending.
 [PairPackedThirdTest receipt](clean149-claude-pairpackedthird.log)
+
+`Cube` then exceeded the cap while loading imports. Under Lean 4.36 on
+Linux, `import Mathlib.Tactic` alone exceeds 2450 MiB. Every other
+Mathlib import of the closure loads together in about 1.8 GB. The new
+`stage-lean436-narrow-imports.py` replaces the umbrella in five modules
+with `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring` and
+`Mathlib.Tactic.NormNum`. `GapBlock` previously received `FloorRing ℝ`
+only through the umbrella, so it now imports `Mathlib.Data.Real.Archimedean`.
+The narrower environment made one `change` in `Cube` a no-op, and that
+line is removed. Theorem statements keep their bytes. The lint step
+also replaces the deprecated `if_true` and `if_false` in `ProjectionLift`.
+It omits an unused section instance from one private lemma in `FinsetSlab`.
+Run the narrowing script after the two compatibility steps. A fresh
+extraction staged this way reproduces the replay manifest byte for byte.
+This strict prefix covers 107 of 10,464 modules. A `sorryAx` line in the
+receipt belongs to the rejected first `GapBlock` attempt. The verified
+module uses only the three standard axioms. The terminal 149 audit
+remains pending. [Import narrowing receipt](clean149-claude-import-narrowing.log)

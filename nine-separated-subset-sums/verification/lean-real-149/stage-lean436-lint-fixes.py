@@ -13,6 +13,15 @@ REPAIRS = {
         ('simp [fourPointLookupPenalty, Array.getElem?_eq_none (Nat.le_refl T.size)]',
          'simp [fourPointLookupPenalty]'),
     ),
+    'FinsetSlab.lean': (
+        ('private theorem slabScore_mono', 'omit [DecidableEq ι] in\nprivate theorem slabScore_mono'),
+    ),
+    'ProjectionLift.lean': (
+        ("if_false, if_true, add_zero] at h h'", "ite_false, ite_true, add_zero] at h h'"),
+        ('Bool.false_eq_true, if_false, add_zero]', 'Bool.false_eq_true, ite_false, add_zero]'),
+        ('if_false, if_true, add_zero]\n', 'ite_false, ite_true, add_zero]\n'),
+        ('simp only [liftScore, if_true]', 'simp only [liftScore, ite_true]'),
+    ),
     'SubsetMask.lean': (
         ('decide_eq_true_eq, rep k, rep (k-a)', 'decide_eq_true_eq, rep (k-a)'),
         ('by simp [Nat.testBit_land, hm, hn]\n    simpa [h] using hz',
