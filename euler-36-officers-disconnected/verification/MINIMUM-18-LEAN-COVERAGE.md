@@ -45,7 +45,7 @@ SHA-256 equals that of Lean's rendering of the exact clause list in the hypothes
 
 **2026-11-30 status.** The all-used family is closed unconditionally in Lean and joined to the case split, so at size 17 with minimum frequency two only cases 2–5 remain. Sizes 14, 15 and 16 are closed in Lean: `LatinGap.Small.seventeen_le` (branch `research/claude-euler-small-20261130`), built on the same flattened base as the size-17 work, so only size 17 remains.
 
-**2026-12-01 status.** Cases 3–5 are closed with the "empty hexagon" split of trust: Lean proves
+**2026-12-01 status (superseded the same day by the kernel-only proof at the top).** Cases 3–5 were closed with the "empty hexagon" split of trust: Lean proves
 everything down to eight "these clause lists have no model" statements (`HardRefutations`), and
 `cake_lpr` checks LRAT refutations of exactly those lists (hash identity with Lean's own DIMACS
 rendering). `minTwo_seventeen_impossible_of_hard` is kernel-checked with standard axioms only, so
