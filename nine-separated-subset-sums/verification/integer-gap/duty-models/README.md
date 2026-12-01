@@ -375,6 +375,22 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" "$WORK/C039-exact-seed-256.j
 Use `--resume checkpoints/C039-exact-seed-256.json.gz` in the bounded
 C039 producer command above to continue from the archived frontier.
 
+
+The first seeded C039 resume expanded 9,296 nodes in its
+35-second search window and added 4,638 exact Farkas leaves.
+The independent checker verified all 4,894 leaves and counted
+21 open nodes. C039 remains open. The [receipt](logs/C039-seeded-pt1.log)
+pins the input checkpoint, tools, source, and output hash.
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/C039-seeded-pt1.json.gz \
+  589ab11186cbbbf00017a4f30d9787aa27b12ec600e02c9c7764d8c6fa7040a6 --checkpoint
+```
+
+For the next guarded search, pass
+`--resume checkpoints/C039-seeded-pt1.json.gz` and a fresh output
+checkpoint to the command above.
+
 ## Replay
 
 ```sh
