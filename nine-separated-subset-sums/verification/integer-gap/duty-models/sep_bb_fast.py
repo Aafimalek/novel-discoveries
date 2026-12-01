@@ -9,14 +9,18 @@ elastic infeasibility.  Exact Farkas multipliers on the LP dual support are
 computed in Fractions (../anchor-separation/exactlp.py) as before. With
 --project-close the LP and support solve use seven coordinates, and the
 certificate is lifted back to the original rows.
+Use --checkpoint to retain exact leaves on a bounded run and --resume to
+verify and continue a prior frontier. --seconds is a cooperative wall limit.
 Usage: sep_bb_fast.py duty-models.json DUTY OUT.json.gz [--limit N] [--strong K]
 """
-import argparse, ctypes, gzip, json, itertools, sys, time
+import argparse, ctypes, gzip, json, itertools, math, os, sys, time
 from hashlib import sha256
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 import numpy as np
 from fractions import Fraction as F
 import highspy
+from check_sep_bb import CHECKPOINT_VERSION, verify
 from close_fold import forms as close_forms, inequality as fold_inequality, supported as supports_fold
 from close_projection import CloseProjection, expand, project_row
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'anchor-separation'))
@@ -122,6 +126,7 @@ class Search:
         self.nodes = self.leaves = self.maxd = self.lps = 0
         self.rule = 'fold' if close_fold else 'sep'
         self.forms = list(close_forms()) if close_fold else SEPS
+        self.indices = {c: i for i, c in enumerate(self.forms)}
         self.negative = [fold_inequality(c, -1) if close_fold else (c, -1) for c in self.forms]
         self.C = np.array([a for a, _ in self.negative], float)
         self.threshold = np.array([-rhs for _, rhs in self.negative], float)
@@ -157,18 +162,22 @@ class Search:
         self.lp.pop()
         return t
 
-    def node(self, srows, skeys, depth):
+    def expand_node(self, node, srows, skeys, depth):
+        if self.nodes >= self.limit:
+            raise TimeoutError('node_limit')
+        if time.monotonic() >= self.deadline:
+            raise TimeoutError('time_limit')
         self.nodes += 1
         self.maxd = max(self.maxd, depth)
-        if self.nodes > self.limit:
-            raise TimeoutError
         self.lps += 1
         t, x, duals = self.lp.solve()
         if t > 1e-7:
             y = self.farkas(srows, duals)
             self.leaves += 1
             keys = [['src', i] for i in range(len(self.src))] + skeys
-            return {'farkas': [[keys[i], str(v)] for i, v in sorted(y.items())]}
+            node.clear()
+            node['farkas'] = [[keys[i], str(v)] for i, v in sorted(y.items())]
+            return
         v = np.abs(self.C @ x) / self.threshold
         used = {tuple(k[1]) for k in skeys}
         low = np.nonzero(v < 1 - 1e-9)[0]
@@ -185,15 +194,56 @@ class Search:
                 if best is None or sc > best[0] + 1e-12:
                     best = (sc, i)
             ci = best[1]
-        c = self.forms[ci]
-        out = {self.rule: list(c)}
-        for name, sg in (('pos', 1), ('neg', -1)):
-            row = self.row(ci, sg)
-            self.lp.push(*row)
-            out[name] = self.node(srows + [row], skeys + [[self.rule, list(c), sg]], depth + 1)
-            self.lp.pop()
-        return out
+        node.clear()
+        node.update({self.rule: list(self.forms[ci]), 'pos': {'open': True}, 'neg': {'open': True}})
+        self.pending.update((id(node['pos']), id(node['neg'])))
 
+    def node(self, node, srows, skeys, depth):
+        if id(node) not in self.pending:
+            return
+        if 'open' in node:
+            self.expand_node(node, srows, skeys, depth)
+        if 'farkas' not in node:
+            c = node[self.rule]
+            ci = self.indices[tuple(c)]
+            for name, sign in (('pos', 1), ('neg', -1)):
+                child = node[name]
+                if id(child) not in self.pending:
+                    continue
+                row = self.row(ci, sign)
+                self.lp.push(*row)
+                try:
+                    self.node(child, srows + [row], skeys + [[self.rule, c, sign]], depth + 1)
+                finally:
+                    self.lp.pop()
+        self.pending.remove(id(node))
+
+    def run(self, tree, seconds):
+        # Descendants come after parents. The reverse scan marks exactly the
+        # open leaves and paths to them in a previously validated tree.
+        descendants = [tree]
+        for node in descendants:
+            if 'pos' in node:
+                descendants.extend((node['pos'], node['neg']))
+        self.pending = set()
+        for node in reversed(descendants):
+            if 'open' in node or ('pos' in node and (
+                    id(node['pos']) in self.pending or id(node['neg']) in self.pending)):
+                self.pending.add(id(node))
+        self.deadline = time.monotonic() + seconds if seconds is not None else math.inf
+        self.node(tree, [], [], 0)
+
+
+def write_tree(path, document):
+    out = gzip.compress(json.dumps(document, separators=(',', ':')).encode(), mtime=0)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        scratch = Path(stream.name)
+    try:
+        scratch.write_bytes(out)
+        os.link(scratch, path)  # publish all bytes together and refuse an existing file
+    finally:
+        scratch.unlink()
+    return out
 
 def main():
     p = argparse.ArgumentParser()
@@ -206,7 +256,16 @@ def main():
     p.add_argument('--project-close', action='store_true',
                    help='substitute the two close equalities in the LP and lift certificates')
     p.add_argument('--slice', nargs=2, help='restrict to LO <= x8-x7 <= HI (integers; HI may be inf)')
+    p.add_argument('--checkpoint', type=Path, help='save a new partial tree at a bounded stop')
+    p.add_argument('--resume', type=Path, help='verify and reuse an earlier checkpoint')
+    p.add_argument('--seconds', type=float, help='stop expanding nodes after this many seconds')
     a = p.parse_args()
+    if a.seconds is not None and (not math.isfinite(a.seconds) or a.seconds <= 0):
+        p.error('--seconds must be positive and finite')
+    if a.checkpoint and a.checkpoint.resolve() == a.out.resolve():
+        p.error('--checkpoint must differ from the certificate path')
+    if a.checkpoint and a.checkpoint.exists():
+        p.error('checkpoint path already exists')
     if a.limit <= 0 or a.strong <= 0:
         p.error('--limit and --strong must be positive')
     if a.out.exists():
@@ -229,29 +288,46 @@ def main():
             p.error('slice endpoints are reversed')
         sl = [lo, hi]
         rows = rows + slice_rows(lo, hi)
-    S = Search(rows, a.limit, a.strong, a.close_fold, a.project_close)
-    t0 = time.time()
+    rule = 'fold' if a.close_fold else 'sep'
+    tree = {'open': True}
+    prior = None
+    if a.resume:
+        prior_doc, prior = verify(a.models, a.resume, checkpoint=True)
+        if (prior_doc['duty'], prior_doc.get('slice'), prior_doc['search_rule']) != (a.duty, sl, rule):
+            p.error('checkpoint duty, slice or separation rule does not match this run')
+        tree = prior_doc['tree']
+    search = Search(rows, a.limit, a.strong, a.close_fold, a.project_close)
+    t0 = time.monotonic()
     status = 'closed'
+    stop_reason = None
     try:
-        tree = S.node([], [], 0)
-    except TimeoutError:
-        status, tree = 'limit', None
+        search.run(tree, a.seconds)
+    except TimeoutError as exc:
+        status, stop_reason = 'limit', str(exc)
     except LookupError:
-        status, tree = 'point', None
-    rec = {'duty': a.duty, 'slice': sl, 'word': d['word'], 'status': status, 'nodes': S.nodes, 'leaves': S.leaves,
-           'lps': S.lps, 'max_depth': S.maxd, 'strong': a.strong, 'rule': S.rule, 'candidate_forms': len(S.forms),
-           'lp_dimension': S.lp.dimension, 'fallbacks': S.fallbacks, 'max_support': max(S.hint_sizes, default=0), 'seconds': round(time.time() - t0, 1)}
+        status = 'point'
+    rec = {'duty': a.duty, 'slice': sl, 'word': d['word'], 'status': status, 'nodes': search.nodes,
+           'leaves': search.leaves, 'lps': search.lps, 'max_depth': search.maxd, 'strong': a.strong,
+           'rule': rule, 'candidate_forms': len(search.forms), 'lp_dimension': search.lp.dimension,
+           'fallbacks': search.fallbacks, 'max_support': max(search.hint_sizes, default=0),
+           'seconds': round(time.monotonic() - t0, 1)}
+    if prior:
+        rec['prior_tree_sha256'] = prior['tree_sha256']
+        rec['prior_checked_leaves'] = prior['leaves']
+    if stop_reason:
+        rec['stop_reason'] = stop_reason
+    hdr = {'models_sha256': MODELS_SHA, 'duty': a.duty, 'tree': tree}
+    if sl is not None:
+        hdr['slice'] = sl
     if status == 'closed':
-        hdr = {'models_sha256': MODELS_SHA, 'duty': a.duty, 'tree': tree}
-        if sl:
-            hdr['slice'] = sl
-        out = gzip.compress(json.dumps(hdr,
-                                       separators=(',', ':')).encode(), mtime=0)
-        a.out.write_bytes(out)
+        out = write_tree(a.out, hdr)
         rec['sha256'] = sha256(out).hexdigest()
         rec['bytes'] = len(out)
-    elif status == 'point':
-        rec['point'] = S.point
+    elif a.checkpoint:
+        out = write_tree(a.checkpoint, {**hdr, 'checkpoint_version': CHECKPOINT_VERSION, 'search_rule': rule})
+        rec['checkpoint_sha256'] = sha256(out).hexdigest()
+    if status == 'point':
+        rec['point'] = search.point
     print(json.dumps(rec), flush=True)
 
 

@@ -305,6 +305,48 @@ Replay with the pinned HiGHS and NumPy versions and a fresh output path.
 )
 ```
 
+## Resume a bounded exact tree
+
+Give the producer `--checkpoint FILE` and a cooperative `--seconds`
+or `--limit` budget to save the exact leaves already completed. The
+checkpoint records each branch with both signed children. Every
+pending child has an explicit open marker. The checkpoint checker
+reconstructs every row from the pinned duty and branch path and
+rechecks the Farkas sums. Its receipt says `verified_checkpoint` and
+reports the open-node count. The ordinary certificate checker and
+the coverage ledger reject checkpoint headers.
+
+Resume with `--resume OLD` and a fresh `--checkpoint NEW`. The
+producer verifies the old file, checks its duty, slice, and
+separation rule, and expands only nodes on its open frontier. The
+earlier file remains available after a later bounded run. The
+cooperative wall limit stops between LP nodes. Keep an external wall
+guard with time for checker setup, one LP node, and file output.
+
+```sh
+(
+  ulimit -v 2500000
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+  timeout 60s nice -n 10 python3 -B sep_bb_fast.py "$WORK/duty-models.json" C039 \
+    "$WORK/C039.json.gz" --project-close --close-fold --seconds 35 \
+    --checkpoint "$WORK/C039-part-1.json.gz"
+)
+python3 -I check_sep_bb.py "$WORK/duty-models.json" "$WORK/C039-part-1.json.gz" --checkpoint
+```
+
+When there are open nodes, repeat the producer command with
+`--resume "$WORK/C039-part-1.json.gz"` and a new checkpoint filename.
+Once the producer writes the ordinary `C039.json.gz`, run
+`check_sep_bb.py` on it with its reported SHA-256.
+
+The [exact controls](logs/sep-checkpoints-controls.log) preserve
+all 31 leaves from one 64-node run and verify 60 leaves after the
+second run. They reject a mismatched resume rule, a damaged Farkas
+support, an invalid open marker, and a missing sibling. They also
+reopen one archived C003 leaf, expand just that node, and check the
+full 1,771-leaf ordinary certificate. Replay with
+`python3 -B check_sep_checkpoints.py "$WORK/duty-models.json" "$WORK/resume-controls"`.
+
 ## Replay
 
 ```sh

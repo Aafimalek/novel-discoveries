@@ -13,9 +13,11 @@ disjunction from close_fold.py. Anything else (e.g. an unresolved point)
 fails. An optional header 'slice':
 [lo, hi] adds the rows lo <= x8-x7 (<= hi); the certificate then covers only
 that slice, and coverage of a branch by slices is checked separately.
-Usage: check_sep_bb.py duty-models.json TREE.json.gz [EXPECTED_TREE_SHA256]
+With --checkpoint, verify only the existing Farkas leaves and the open frontier.
+This mode never reports a complete exclusion or grants ledger coverage.
+Usage: check_sep_bb.py duty-models.json TREE.json.gz [EXPECTED_TREE_SHA256] [--checkpoint]
 """
-import gzip, json, sys
+import argparse, gzip, json, sys
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
@@ -23,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from close_fold import inequality as fold_inequality, supported as supports_fold, valid_form
 
+CHECKPOINT_VERSION = 1
 MODELS_SHA = 'c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c'
 
 
@@ -35,7 +38,7 @@ def strict_pairs(pairs):
     return out
 
 
-def main(models_path, tree_path, expected=None):
+def verify(models_path, tree_path, expected=None, *, checkpoint=False):
     mb = open(models_path, 'rb').read()
     if sha256(mb).hexdigest() != MODELS_SHA:
         raise SystemExit('models hash mismatch')
@@ -43,14 +46,23 @@ def main(models_path, tree_path, expected=None):
     if expected and sha256(tb).hexdigest() != expected:
         raise SystemExit('tree hash mismatch')
     doc = json.loads(gzip.decompress(tb), object_pairs_hook=strict_pairs)
-    if set(doc) - {'slice'} != {'models_sha256', 'duty', 'tree'} or doc['models_sha256'] != MODELS_SHA:
-        raise SystemExit('bad tree header')
+    header = {'models_sha256', 'duty', 'tree'}
+    if checkpoint:
+        header |= {'checkpoint_version', 'search_rule'}
+    if type(doc) is not dict or set(doc) - {'slice'} != header or doc['models_sha256'] != MODELS_SHA:
+        raise ValueError('bad tree header')
+    if checkpoint and (type(doc['checkpoint_version']) is not int or
+                       doc['checkpoint_version'] != CHECKPOINT_VERSION or
+                       doc['search_rule'] not in ('sep', 'fold')):
+        raise ValueError('bad checkpoint metadata')
     sl = doc.get('slice')
     models = json.loads(mb)
     match = [d for d in models['duties'] if d['id'] == doc['duty']]
     if len(match) != 1:
         raise SystemExit('unknown duty')
     can_fold = supports_fold(match[0])
+    if checkpoint and doc['search_rule'] == 'fold' and not can_fold:
+        raise ValueError('folded checkpoint requires both close equalities')
     base = []
     for r, b in match[0]['rows']:
         if len(r) != 9:
@@ -67,6 +79,7 @@ def main(models_path, tree_path, expected=None):
         if hi is not None:
             base.append(([Fraction(a) for a in [0] * 6 + [-1, 1, 0]], Fraction(hi)))
     stats = {'sep_nodes': 0, 'leaves': 0, 'max_depth': 0}
+    frontier = 0
 
     def row_of(key, path):
         if key[0] == 'src' and len(key) == 2:
@@ -88,6 +101,11 @@ def main(models_path, tree_path, expected=None):
     stack = [(doc['tree'], frozenset(), 0)]
     while stack:
         node, path, depth = stack.pop()
+        if type(node) is not dict:
+            raise ValueError('bad node type')
+        if checkpoint and set(node) == {'open'} and node['open'] is True:
+            frontier += 1
+            continue
         if 'farkas' in node:
             if set(node) != {'farkas'}:
                 raise ValueError('leaf keys')
@@ -113,6 +131,8 @@ def main(models_path, tree_path, expected=None):
         rule = 'fold' if 'fold' in node else 'sep'
         if set(node) != {rule, 'pos', 'neg'}:
             raise ValueError('unknown node (an unresolved point is not a certificate)')
+        if checkpoint and rule != doc['search_rule']:
+            raise ValueError('checkpoint split disagrees with its search rule')
         c = node[rule]
         if rule == 'fold':
             if not can_fold or not valid_form(c):
@@ -126,9 +146,21 @@ def main(models_path, tree_path, expected=None):
         stats['max_depth'] = max(stats['max_depth'], depth + 1)
         stack.append((node['pos'], path | {(rule, tuple(c), 1)}, depth + 1))
         stack.append((node['neg'], path | {(rule, tuple(c), -1)}, depth + 1))
-    print(json.dumps({'verified': True, 'duty': doc['duty'], 'slice': sl, 'word': match[0]['word'], **stats,
-                      'tree_sha256': sha256(tb).hexdigest()}))
+    verdict = {'verified_checkpoint': True, 'open_nodes': frontier} if checkpoint else {'verified': True}
+    return doc, {**verdict, 'duty': doc['duty'], 'slice': sl, 'word': match[0]['word'],
+                 **stats, 'tree_sha256': sha256(tb).hexdigest()}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('models')
+    p.add_argument('tree')
+    p.add_argument('expected_digest', nargs='?')
+    p.add_argument('--checkpoint', action='store_true')
+    a = p.parse_args()
+    _, result = verify(a.models, a.tree, a.expected_digest, checkpoint=a.checkpoint)
+    print(json.dumps(result))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    main()

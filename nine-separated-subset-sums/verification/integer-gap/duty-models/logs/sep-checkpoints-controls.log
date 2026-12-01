@@ -1,0 +1,20 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+8c999cbd8ee30430d310f27d3770c92795368f7c7b8f8593b14ecfacb7dda850  sep_bb_fast.py
+1cc8dc39490174041f6da4b318364543c07f8855c7d5ac992a1d9fb660f66edd  check_sep_bb.py
+aa8c4d23bc8995e2b69357bb75ca6e2b7da7803085744329cd6383c57dbfcf03  check_sep_checkpoints.py
+f89ee2943baa56c152eac03249998915c1b1cf6f40b3fe07b1685bd7a8adf458  certs/C003.json.gz
+Command: timeout 25s nice -n 10 python3 -B check_sep_checkpoints.py "$WORK/duty-models.json" "$WORK/resume-controls-final"
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "limit", "nodes": 64, "leaves": 31, "lps": 64, "max_depth": 11, "strong": 1, "rule": "fold", "candidate_forms": 2551, "lp_dimension": 7, "fallbacks": 0, "max_support": 8, "seconds": 0.2, "stop_reason": "node_limit", "checkpoint_sha256": "f21540d0cc78cbb09e90edc151142487429ecad8403629451da946eca3d0e016"}
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "limit", "nodes": 64, "leaves": 29, "lps": 64, "max_depth": 12, "strong": 1, "rule": "fold", "candidate_forms": 2551, "lp_dimension": 7, "fallbacks": 0, "max_support": 8, "seconds": 0.1, "prior_tree_sha256": "f21540d0cc78cbb09e90edc151142487429ecad8403629451da946eca3d0e016", "prior_checked_leaves": 31, "stop_reason": "node_limit", "checkpoint_sha256": "bbc6308e5d9cc6cee3d948ffeb3b8d1c16f28d98047350fa96f866c39108ece7"}
+resume preserved 31 exact leaves and reached 60 exact leaves
+rejected: bad tree header
+rejected: does not match
+rejected: unknown node
+rejected: unknown node
+rejected: is not a Farkas contradiction
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "limit", "nodes": 0, "leaves": 0, "lps": 0, "max_depth": 0, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 9, "fallbacks": 0, "max_support": 0, "seconds": 0.0, "stop_reason": "time_limit", "checkpoint_sha256": "5d47eb1e8cdea9552b759b38d41408a4c546bcaf19597ddea6c2da37fedd6ad1"}
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "closed", "nodes": 1, "leaves": 1, "lps": 1, "max_depth": 19, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 7, "fallbacks": 0, "max_support": 8, "seconds": 0.0, "prior_tree_sha256": "2ea1266474cfc3664e4581e26a56dc2327805d542a25bfc724f1a8f4ecafbaff", "prior_checked_leaves": 1770, "sha256": "1fe37d0ee26eee4320ce71715f4797241dbbc621aff1aff8154537d638e09f84", "bytes": 33496}
+ordinary checker reaccepted the full 1771-leaf certificate
+elapsed_s=11.63 peak_rss_kib=56332 exit=0
