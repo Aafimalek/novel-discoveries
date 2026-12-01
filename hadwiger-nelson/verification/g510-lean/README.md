@@ -167,3 +167,24 @@ and returns that constant directly. The offline input audit again
 accepted all 10,529 rows. The next fresh strict run is gated on
 host memory. The [receipt](raw-bridge-direct-name-stage.log) records
 the rejected build and the restaged source hashes.
+
+## G510 five-colour witness for Lean
+
+The witness table and eleven exact edge-block checks can now be staged
+from the pinned five-colour assignment. The verifier independently
+checked 510 colour entries and all 2,504 staged geometry edges, with
+class sizes 113, 107, 109, 95, and 86. A monochromatic-edge control was
+rejected. Two generated Lean sources matched byte for byte.
+
+```sh
+python3 -B stage_g510_five_colours.py g510-colours5.json "$FORMULA_BUILD" "$OVERLAY/G510FiveColour.lean"
+python3 -B g510_memory.py
+LEAN_PATH="$FORMULA_BUILD:$LEAN_PATH" timeout 150 nice -n 10 "$LEAN_BIN" \
+  -j1 -M2450 -DwarningAsError=true -R "$OVERLAY" -o "$OVERLAY/G510FiveColour.olean" \
+  "$OVERLAY/G510FiveColour.lean"
+```
+
+Run this after the higher-priority clause-bridge replay reaches a
+checkpoint. The [receipt](five-colour-lean-stage.log) pins the assignment,
+all geometry shard sources and the generated module. Its Lean build
+and axiom audit are still pending.
