@@ -1,0 +1,43 @@
+sha256sum --strict -c SOURCE_PARTS.sha256
+source-parts/source-000.part: OK
+source-parts/source-001.part: OK
+source-parts/source-002.part: OK
+source-parts/source-003.part: OK
+source-parts/source-004.part: OK
+cat source-parts/source-*.part > lean-real-149-source.tar.gz
+sha256sum --strict -c SOURCE_ARCHIVE.sha256
+lean-real-149-source.tar.gz: OK
+Frozen archive SHA-256:
+b8568fd129b38a382fe7da6fda19f9f8e399df93fe7ab6f46172e31ed7b5136f  lean-real-149-source.tar.gz
+mkdir source-strict
+tar -xzf lean-real-149-source.tar.gz -C source-strict
+Initial strict-launcher failure transcript:
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=0
+[1/10440] NineSeparatedSubsetSums/SignedMoment.lean
+[2/10440] bsetSums/Adaptive142Third138.lean
+no such file or directory (error code: 2)
+  file: bsetSums/Adaptive142Third138.lean
+Flattened stdin consumption fixed by redirecting host census and Lean invocations to /dev/null.
+sha256sum --strict --quiet -c SHA256SUMS
+python3 source-closure.py AuditLowMemoryRealAssembly147.lean | cmp - BUILD_ORDER.txt
+Exact closure: 10440 entries.
+Pinned Mathlib commit: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+2de8b54499c4e07477dfe0139c5805203daf6cca1f25e05d472a4ed75163eb5a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh
+MATHLIB_LEAN_PATH="$(cat /var/tmp/codex-euler-lean-v436/native-lean-path)" RESUME=0 bash /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh /var/tmp/codex-nine/lean149-clean-20261201/source-strict /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+lean-real-149-source.tar.gz: OK
+Fresh extraction: 0 project .olean files.
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+b929f07999e94a7c57a20ee750059006a62b3a28508ebd64cbce29d59500e9d3  SHA256SUMS
+a1d99e20829e256d480575ef7c39837a0d32271d200b4ffe287a6090c4d6077c  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=0
+Completed kernel module SignedMoment.lean, generated .ok marker:
+1f9f6a1d3d7c1211d2f35ac64d43f217218622a4ab358775237398cd27065bbc  NineSeparatedSubsetSums/SignedMoment.lean
+a49cb2a8f05bb0e4318afd36eb8f0667fa336bafc60d9fabaf190bd06df18484  NineSeparatedSubsetSums/SignedMoment.olean
+ee48f88c2c4f512a11f7b5a19931f041c117bd7c63a287d5a45d6f2890d43f83  replay-logs/SignedMoment.lean.log
+'NineSeparatedSubsetSums.spread_length' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.signedSums_length' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.spread_sum_sq' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.signedSums_sum_sq' depends on axioms: [propext, Quot.sound]

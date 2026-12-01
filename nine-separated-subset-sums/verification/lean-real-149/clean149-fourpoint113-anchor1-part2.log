@@ -1,0 +1,17 @@
+RESUME=1 MATHLIB_LEAN_PATH="$MATHLIB_OBJECTS" bash replay-clean-guarded.sh "$STAGE" "$LEAN_BIN"
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+b733508bfb4bced202ff4c0113cd029ed49bfdc1a930c720e700aa92d8cbbd40  SHA256SUMS
+78b6d1e1f3cde5f21f7b32917844fbe8fd9530f2b25f864c366db4633254d68d  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=1
+[1/10455] NineSeparatedSubsetSums/SignedMoment.lean
+[38/10455] NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+[39/10455] NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+[40/10455] NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+replay-clean.sh: line 42: 576187 Aborted                    timeout --kill-after=10 "$TIMEOUT_SEC" "$LEAN" -j1 -M"$MEMORY_MB" -R "$PWD" -o "$partial" "$source" > "replay-logs/${source##*/}.log" 2>&1
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+bc0a0e08540cdb4bb71fa220d2ede189f286dbc38e727e16609a814f75068e18  NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+bade1fd027857f4ca0e75a039bf1fe7572ad6f485db7eab32143b30c90b7829c  NineSeparatedSubsetSums/FourPoint113Anchor1Part2.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part2' depends on axioms: [propext]

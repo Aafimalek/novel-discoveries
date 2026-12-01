@@ -56,4 +56,80 @@ replayer checks SHA-256 and the exact source import order, compiles
 the modules serially, and writes the final theorem and its axioms to
 `replay-logs/final-audit.log`. This is a long rebuild; the frozen
 source closure contains 10,440 Lean files including the final audit.
-No Codex was used.
+The earlier kernel-checking record was produced without Codex.
+
+### Strict replay on a shared Windows host
+
+In WSL, pass the fresh extracted tree and the pinned Lean binary to
+`replay-clean-guarded.sh` from this directory. It uses the unchanged
+frozen replayer with one Lean worker, a 2450 MiB Lean limit, and warnings
+treated as errors. Each check waits for at least 2,500,000 KB of free
+Windows memory before starting its per-module timeout.
+
+```sh
+MATHLIB_LEAN_PATH=/absolute/path/to/pinned/objects \
+  bash replay-clean-guarded.sh /absolute/path/to/extracted/source /absolute/path/to/lean
+```
+
+The [strict replay checkpoint](clean149-start.log) records the fully
+verified archive and import inventory, a strict check of `SignedMoment`
+from an empty extracted tree, and the restart after fixing a launcher
+input-stream issue. The full clean rebuild and new terminal axiom audit
+are pending. Only set `RESUME=1` on an interrupted run of the same frozen
+release in the same guarded build directory.
+
+The first strict run of the unmodified archive passed `SignedMoment`
+and stopped at `PairPackingDual` because Lean 4.36 deprecates `if_neg`.
+In another empty extraction, after checking the original manifest, run
+`python3 -B stage-lean436-ite-compat.py /absolute/path/to/extracted/source`
+before the guarded replay. This compatibility step replaces eight uses
+of core conditional lemma aliases in five files. The terminal theorem,
+its audit, and the 10,440-entry build order retain their original bytes.
+The [compatibility receipt](clean149-ite-compat.log) pins this derivative
+manifest. The strict replay of the derivative remains pending.
+
+After the alias update, the strict run passed its first three modules.
+`SubsetMask` then flagged two unused simp arguments and an unnecessary
+`simpa`. The pinned `stage-lean436-lint-fixes.py` step applies the
+compiler's proof-local repairs after `stage-lean436-ite-compat.py`.
+The repaired `SubsetMask` and all prerequisites for the first packed
+four-point table passed in the same strict replay. The first packed
+anchor part also passed, for a strict prefix of 16 modules. The second
+anchor part hit Lean's 2450 MiB interpreter limit. See the [prefix
+receipt](clean149-strict-prefix.log). The final clean audit is pending.
+
+To replay the high-memory `FourPoint113Anchor0Part1` under the same cap,
+run `python3 -B stage-split-fourpoint113.py "$STAGE"` after the two
+compatibility steps and before Lean reaches that module. It partitions
+the finite indices 117–233 into five kernel checks and proves the
+original statement by reindexing. All five chunks and the original
+statement passed with strict settings. The [split replay receipt](clean149-fourpoint113-split.log)
+pins the derivative manifest and the six checked objects. This gives
+22 checked modules of the 10,445-entry derivative. The remainder and
+terminal 149 audit are pending.
+
+The next strict replay passed `FourPoint113Anchor0Part2` and reached the
+interpreter limit in `FourPoint113Anchor0Part3`. The same generator now
+accepts `--part 3`. All five chunks and the unchanged aggregate
+statement passed at the same memory cap. The aggregate axiom audit
+lists `propext` and `Quot.sound`. The strict prefix now covers 29 of
+10,450 modules. To continue that prefix, set `RESUME=1` and call the
+guarded replay on the same stage. [Replay receipt](clean149-fourpoint113-part3-prefix.log)
+
+After removing one redundant simp argument in `FourPointBudget`, that
+theorem and `FourPoint113Budget0` passed the strict replay. Apply
+`stage-lean436-lint-fixes.py` before rebuilding those modules. The
+guarded build has reached a prefix of 31 modules. [Budget receipt](clean149-fourpoint-budget.log)
+
+`FourPoint113Anchor1Part0` also passed in the guarded build. The next
+part hit the interpreter limit, then passed in five smaller checks and
+an unchanged aggregate theorem. On a fresh stage, run
+`python3 -B stage-split-fourpoint113.py "$STAGE" --anchor 1 --part 1`
+before the build reaches it. The aggregate uses only `propext` and
+`Quot.sound`. This checkpoint covers 38 of 10,455 modules.
+[Anchor 1 receipt](clean149-fourpoint113-anchor1.log)
+
+The resumed build also checked the unchanged `FourPoint113Anchor1Part2`.
+This brings the strict prefix to 39 modules. The next original part,
+`FourPoint113Anchor1Part3`, exceeded the interpreter cap. The final 149
+audit remains pending. [Part 2 receipt](clean149-fourpoint113-anchor1-part2.log)

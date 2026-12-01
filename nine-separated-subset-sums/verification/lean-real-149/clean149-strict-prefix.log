@@ -1,0 +1,67 @@
+python3 -B stage-lean436-ite-compat.py "$STAGE"
+python3 -B stage-lean436-lint-fixes.py "$STAGE"
+RESUME=1 MATHLIB_LEAN_PATH="$MATHLIB_OBJECTS" bash replay-clean-guarded.sh "$STAGE" "$LEAN_BIN"
+c2b8cdd860d00821dd627707b4b0c65b094bcb178a380ddcaa8eec659d24355a  NineSeparatedSubsetSums/SubsetMask.lean
+b3b5ddf7e5751a69c2d11e17d9ab4078303558a63a26e806fd3fc95f185538ab  SHA256SUMS
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+b3b5ddf7e5751a69c2d11e17d9ab4078303558a63a26e806fd3fc95f185538ab  SHA256SUMS
+a1d99e20829e256d480575ef7c39837a0d32271d200b4ffe287a6090c4d6077c  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=1
+[1/10440] NineSeparatedSubsetSums/SignedMoment.lean
+[2/10440] NineSeparatedSubsetSums/PairPackingDual.lean
+[3/10440] NineSeparatedSubsetSums/FourPointPrinciple.lean
+[4/10440] NineSeparatedSubsetSums/SubsetMask.lean
+[5/10440] NineSeparatedSubsetSums/DifferenceMask.lean
+[6/10440] NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+[7/10440] NineSeparatedSubsetSums/PackingMoment.lean
+[8/10440] NineSeparatedSubsetSums/IntegerMomentBridge.lean
+[9/10440] NineSeparatedSubsetSums/SearchPruning.lean
+[10/10440] NineSeparatedSubsetSums/IntegerSearchSound.lean
+[11/10440] NineSeparatedSubsetSums/IntegerSearchInput.lean
+[12/10440] NineSeparatedSubsetSums/PairPackingWeights.lean
+[13/10440] NineSeparatedSubsetSums/FourPointActual.lean
+[14/10440] NineSeparatedSubsetSums/FourPointSymmetry.lean
+[15/10440] NineSeparatedSubsetSums/FourPoint113Tables.lean
+[16/10440] NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+[17/10440] NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+replay-clean.sh: line 42: 208033 Aborted                    timeout --kill-after=10 "$TIMEOUT_SEC" "$LEAN" -j1 -M"$MEMORY_MB" -R "$PWD" -o "$partial" "$source" > "replay-logs/${source##*/}.log" 2>&1
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+1f9f6a1d3d7c1211d2f35ac64d43f217218622a4ab358775237398cd27065bbc  NineSeparatedSubsetSums/SignedMoment.lean
+a49cb2a8f05bb0e4318afd36eb8f0667fa336bafc60d9fabaf190bd06df18484  NineSeparatedSubsetSums/SignedMoment.olean
+67012128987595573f4c38acfa3b624e553e3ce8e664a06bee8a7de5cef69416  NineSeparatedSubsetSums/PairPackingDual.lean
+0b038a042c5f787cb189eab06872739454ca22b6d854e89c3360989fecf5c8d5  NineSeparatedSubsetSums/PairPackingDual.olean
+f706672c1975769423d6368ed48152a3d965f54dff17f96133070c03a2539d24  NineSeparatedSubsetSums/FourPointPrinciple.lean
+de38dc2d7478de7b52427194ffbb240cfd15bfb0f0f195c9a1040b98f4c15d64  NineSeparatedSubsetSums/FourPointPrinciple.olean
+c2b8cdd860d00821dd627707b4b0c65b094bcb178a380ddcaa8eec659d24355a  NineSeparatedSubsetSums/SubsetMask.lean
+87dcff55225c2c98ea362d00697b98b24d337299d997bfdf4d186b17d21086c3  NineSeparatedSubsetSums/SubsetMask.olean
+323c4a506285db03aaff4b82631804a7908148cc4382a8c211e7bca6e51df9c2  NineSeparatedSubsetSums/DifferenceMask.lean
+e5b63a11b1ada88e4027b97b932725b0c23d5a9f25619026dd9e1987efb1cfd6  NineSeparatedSubsetSums/DifferenceMask.olean
+78a9f8e7c8cd87e4f4cf7c1293077774e8f7661811ebe32922a12e6b3d17df1b  NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+df4c0895ad693552eaa1c1cdbd16e3fe5ebb580b4db4b9ebdc1173ea34004c99  NineSeparatedSubsetSums/ConstructDifferenceMask.olean
+fa6dae68abeba19b51ca803a994577fe7013ce17eb92373b8addaa571fa19a83  NineSeparatedSubsetSums/PackingMoment.lean
+eff5d4440653e1199ac2351c8924316601466f767fe2f2fe6fff1a7d5c3b134f  NineSeparatedSubsetSums/PackingMoment.olean
+51223761c9512768e5eb534bcee1a9c387f216d6edc7990ace59f13374377485  NineSeparatedSubsetSums/IntegerMomentBridge.lean
+780be6fa42d11ec9598282eb464dca6c078ce43ece0465bd8936e024c263e418  NineSeparatedSubsetSums/IntegerMomentBridge.olean
+88f6dbdfe5856562e1310c7e43408b7a79aa2d652c70019a9da85e839aef565f  NineSeparatedSubsetSums/SearchPruning.lean
+97a0052577fb332302aa9c6af3342959fca23a30ed636ee01c11ff248b4c32d0  NineSeparatedSubsetSums/SearchPruning.olean
+a38863ff0e93b8ce64ce2014ad431d1ed9766a62564b868cd099b8a05b0cd12e  NineSeparatedSubsetSums/IntegerSearchSound.lean
+e9e3a9e73dc77b4106b9937a50c1de37a3f5e7118173d38e9a3635ac00eb455f  NineSeparatedSubsetSums/IntegerSearchSound.olean
+fc7d19b90f2538498ae2af0f8a9793ff33e05887931f3decf90f590d1f01d411  NineSeparatedSubsetSums/IntegerSearchInput.lean
+1b1eb750458714f64be7b2e13b80963ad3927b8f652b860850c9330a3b5b83ff  NineSeparatedSubsetSums/IntegerSearchInput.olean
+75adcb33f6bc0d4996e171ed69825657faa2fcd537a7021d3957fef9b5a2942d  NineSeparatedSubsetSums/PairPackingWeights.lean
+f5841885294e532369ad777ed2154cf60297192492191992dc04c5989d0d9c22  NineSeparatedSubsetSums/PairPackingWeights.olean
+e01083a186b9d7c2ed818782fc0f255664418488050251dbeb8a6e0dc99350a3  NineSeparatedSubsetSums/FourPointActual.lean
+03289302be09caefc7e0c43d7c961c245a9d0e9b3bf811087bf43482c8a8bcfc  NineSeparatedSubsetSums/FourPointActual.olean
+807d0f9acf082a9f92b0d5b7766bb305dbe72bb08a17546b183c2ec4d68f5ba1  NineSeparatedSubsetSums/FourPointSymmetry.lean
+c0a46cb385ce5c43c4981890a30c7e21021de2759e6bf2b3f9e4aadf07febf58  NineSeparatedSubsetSums/FourPointSymmetry.olean
+79f4d1f797c90d4ec9f24eb486d17105bfa31715ca4500cf08df230290ebb9dc  NineSeparatedSubsetSums/FourPoint113Tables.lean
+efa6fcbde9f3006a18bb4cb3c557915c67f60298b0e6e5d65c846fdf192cb159  NineSeparatedSubsetSums/FourPoint113Tables.olean
+b0613a8c1f2a7787cdf828f053954fd4033e3749dc26985e2e6fe59785f69409  NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+c8cb5c2c3f6f0a2e15534e273a3e20d40138cbeddefe51568f36b793a76a74cf  NineSeparatedSubsetSums/FourPoint113Anchor0Part0.olean
+'NineSeparatedSubsetSums.maskRep_shift' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.addSubsetMask_represents' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.addSubsetMask_collision_iff' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.computeSubsetMask_correct' depends on axioms: [propext, Quot.sound]
