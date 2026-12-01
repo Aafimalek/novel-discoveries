@@ -1,6 +1,6 @@
 import TowerArithmetic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Ring
+import G510RealRoots
+import Mathlib.Tactic.Ring.Basic
 import Mathlib.Tactic.LinearCombination
 
 namespace PlaneColouring
@@ -9,7 +9,7 @@ namespace Tower
 
 noncomputable def eval : (ts : List ℚ) → Tower ts → ℝ
   | [], a => Rat.cast (K := ℝ) a
-  | r :: ts, (a,b) => eval ts a + eval ts b * Real.sqrt (r : ℝ)
+  | r :: ts, (a,b) => eval ts a + eval ts b * lightweightSqrt (r : ℝ)
 
 @[simp] theorem eval_zero (ts : List ℚ) : eval ts (zero ts) = 0 := by
   induction ts with
@@ -60,7 +60,7 @@ noncomputable def eval : (ts : List ℚ) → Tower ts → ℝ
     have n₁ : 0 ≤ (r : ℝ) := Rat.cast_nonneg.mpr (nn r (by simp))
     have n₂ : ∀ r ∈ ts, 0 ≤ r := fun r h => nn r (List.mem_cons_of_mem _ h)
     simp only [eval,mul,eval_add,eval_scale,ih n₂]
-    linear_combination -(eval ts b * eval ts d)*Real.sq_sqrt n₁
+    linear_combination -(eval ts b * eval ts d)*sq_lightweightSqrt n₁
 
 end Tower
 

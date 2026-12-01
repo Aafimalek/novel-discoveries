@@ -81,7 +81,8 @@ PY
 
 if (( plan )); then
   if (( proof_status != 0 && proof_status != 3 )); then exit "$proof_status"; fi
-  sha256sum "$here/G510PlaneBridge.lean" "$here/G510RawFinal.lean"
+  sha256sum "$here/G510RealRoots.lean" "$here/RealTowerSoundness.lean" \
+    "$here/G510RealEdges.lean" "$here/G510PlaneBridge.lean" "$here/G510RawFinal.lean"
   exit 0
 fi
 if (( ${#pending[@]} || proof_status )); then
@@ -94,7 +95,7 @@ mkdir -p "$overlay"
 cd "$overlay"
 exec 9>g510-raw-final.lock
 flock -n 9
-for module in RealTowerSoundness G510RealEdges G510PlaneBridge G510RawFinal; do
+for module in G510RealRoots RealTowerSoundness G510RealEdges G510PlaneBridge G510RawFinal; do
   if [[ -f $module.lean ]]; then
     cmp "$here/$module.lean" "$module.lean"
   else
@@ -111,13 +112,14 @@ python3 -B - <<'PY'
 from pathlib import Path
 import re
 
-wanted = {"PlaneColouring.real_sq_dist_of_towerUnitTest", "HN.G510.real_edges_unit",
+wanted = {"PlaneColouring.exists_real_mul_self", "PlaneColouring.sq_lightweightSqrt",
+          "PlaneColouring.real_sq_dist_of_towerUnitTest", "HN.G510.real_edges_unit",
           "HN.G510.no_four_colour_plane_of_graph", "HN.G510.RawBridge.core_subsumed",
           "HN.G510.coreUnsat", "HN.G510.no_four_colouring_via_raw",
           "HN.G510.unit_distance_plane_requires_five"}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 pattern = r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
-for module in ("RealTowerSoundness", "G510RealEdges", "G510PlaneBridge", "G510RawFinal"):
+for module in ("G510RealRoots", "RealTowerSoundness", "G510RealEdges", "G510PlaneBridge", "G510RawFinal"):
     for theorem, axioms in re.findall(pattern, Path(f"{module}.log").read_text()):
         extra = set(axioms.replace(" ", "").split(",")) - allowed - {""}
         if extra:
@@ -125,5 +127,5 @@ for module in ("RealTowerSoundness", "G510RealEdges", "G510PlaneBridge", "G510Ra
         wanted.discard(theorem)
 if wanted:
     raise SystemExit(f"Missing theorem audits: {sorted(wanted)}")
-print("All seven geometry and composition axiom audits passed.")
+print("All nine geometry and composition axiom audits passed.")
 PY

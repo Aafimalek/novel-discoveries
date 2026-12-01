@@ -25,11 +25,11 @@ A refutation checker starts with those ordered clauses. To verify an addition, i
 
 These exact checks give chromatic number five for this finite graph. The example is Heule’s. The separate 2026 result ruling out a five-colouring of the unrestricted plane gives the stronger plane lower bound of six. The contribution here is reproducible certificate verification for a finite benchmark. [Heule’s graph archive](https://github.com/marijnheule/CNP-SAT/tree/bb414955a6ef5f49f7df2b245b1e778aa67c068a) · [OpenAI’s plane result](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026)
 
-## Lean evidence and remaining work
+## Lean evidence
 
 The checked theorem `HN.G510.real_edges_unit` proves the real squared-distance identity for all 2,504 listed edges. Its axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. The generic theorem `HN.ColourCNF.colourFmla_sat` has also passed a strict build. The concrete solver-input bridge has now checked all 32 bands and their aggregate, covering every one of the 10,529 ordered clauses. The aggregate `HN.G510.RawBridge.core_subsumed` uses only the standard three axioms. [Real metric audit](real-edges-audit.log) · [Lean CNF semantics audit](colourcnf-strict.log) · [Complete solver-input receipt](raw-bridge-complete.log)
 
-The checked theorem `HN.G510.no_four_colouring_via_raw` instantiates the coverage and refutation premises, ruling out every four-colouring of the exact finite graph. The checked `HN.G510.no_four_colour_plane_of_graph` transfers such a finite obstruction to the real plane. Both audits report `propext`, `Classical.choice`, and `Quot.sound`. The single-module plane conclusion hit the Lean interpreter memory limit when importing the two proof stacks together. [Finite theorem and composition attempts](finite-lower-strict.log)
+The checked theorem `HN.G510.no_four_colouring_via_raw` instantiates the coverage and refutation premises, ruling out every four-colouring of the exact finite graph. The checked `HN.G510.no_four_colour_plane_of_graph` transfers such a finite obstruction to the real plane. Both audits report `propext`, `Classical.choice`, and `Quot.sound`. Lean checks the combined theorem `HN.G510.unit_distance_plane_requires_five`. It rules out a colouring `ℝ × ℝ → Fin 4` that assigns different colours to every pair with squared distance one. The lighter proof constructs roots using the least-upper-bound property of the reals, then certifies edges by exact tower arithmetic. The final theorem uses only the same three axioms. [Strict plane theorem receipt](g510-light-plane.log)
 
 The strict LRAT replay checked all eleven input shards and all 52 bands of the pinned trace. The terminal theorem `HN.G510.coreUnsat` certifies the empty clause at ID 80,607 after 41,633 additions. Its axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. [Complete kernel refutation](kernel-through80607.log)
 
@@ -56,7 +56,7 @@ bash build-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.lrat" "$FORMULA_BUILD" proof 52
 bash replay_raw_final.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" "$OVERLAY"
 ```
 
-The plan is read-only. It verifies the staged sources and compiled receipts. Both the 35 coverage receipts and the 65 LRAT receipts now pass. The metric transfer builds in the separate overlay. The combined plane theorem in `G510RawFinal.lean` remains blocked at the current memory limit. [Complete kernel refutation](kernel-through80607.log)
+The plan is read-only. It verifies the staged sources and compiled receipts. Both the 35 coverage receipts and the 65 LRAT receipts now pass. The metric transfer builds in the separate overlay. The combined plane theorem in `G510RawFinal.lean` passed with the strict flags and a peak resident set of 2,383,856 KiB. A second fresh run hit the interpreter cap during the final import. [Strict plane theorem receipt](g510-light-plane.log)
 
 To reproduce the finite result, build `G510FiniteLower` with the formula and coverage objects on `LEAN_PATH`. Generate and build `G510FiveColourPacked` in a fresh build directory, then put both theorem objects on `LEAN_PATH` for `G510ChromaticFive`. Run the host memory guard before each Lean call and use the `-j1 -M2450 -DwarningAsError=true` flags recorded in the receipt.
 

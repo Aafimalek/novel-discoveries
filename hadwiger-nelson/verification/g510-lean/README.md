@@ -1,10 +1,10 @@
 # G510 calibration and Lean replay
 
-The pinned Heule graph has chromatic number **five** by exact independent replay. All **129,795** unordered point pairs were tested and exactly **2,504** are at unit distance. The 510 vertices are pairwise distinct. The supplied five-colouring passes a solver-free check on every pair. The ordered four-colour DIMACS file matches the archived refutation input byte for byte. Two independent checkers accepted the refutation. The end-to-end Lean build is pending.
+The pinned Heule graph has chromatic number **five** by exact independent replay. All **129,795** unordered point pairs were tested and exactly **2,504** are at unit distance. The 510 vertices are pairwise distinct. The supplied five-colouring passes a solver-free check on every pair. The ordered four-colour DIMACS file matches the archived refutation input byte for byte. Two independent checkers accepted the refutation. Lean checks both the finite chromatic number and the transfer of the four-colour obstruction to the real plane. [Plane theorem receipt](g510-light-plane.log)
 
 The [verification note](verification-note.md) states the finite result, gives
 the argument linking the data to the chromatic conclusion, and lists the
-remaining kernel obligations. A fresh standard-library Python replay
+kernel-checked plane conclusion. A fresh standard-library Python replay
 checked every positive LRAT hint through the empty clause. [Replay receipt](preprint-offline-replay.log)
 
 The coordinates are in the eight-element rational basis given by the products of distinct radicals from $\sqrt{3},\sqrt{5},\sqrt{11}$. These products are linearly independent because the three prime square classes are independent in the rational square-class group. Use integer coefficients over the common denominator 96. For each pair, first test the rational coefficient of the squared distance. Only 2,555 pairs pass. Test all seven remaining coefficients on these pairs by the exact product rule for the basis. The legacy traversal specifies only the order of the resulting exact edge set in the CNF.
@@ -233,6 +233,6 @@ serial commands from the next graph-bridge check to the final plane
 theorem. `replay_raw_final.sh --plan` checks the existing raw bridge and
 LRAT receipts without launching Lean. The final runner requires both
 complete replays and builds the real metric and terminal composition in
-a separate overlay. Its Lean and terminal axiom audits are pending.
+a separate overlay. The strict composition and all printed axiom audits passed on the recorded run.
 The [preflight receipt](raw-final-preflight.log) records the current
 prefix, the staged source hashes and the rejected mixed-tool input.
