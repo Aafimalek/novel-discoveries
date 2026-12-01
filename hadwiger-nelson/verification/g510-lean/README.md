@@ -157,3 +157,13 @@ python3 -B audit_g510_raw_bridge.py "$INPUTS/g510-4.cnf" "$INPUTS/510.edge" \
 The [input audit receipt](raw-bridge-input-audit.log) pins all
 eleven lookup shard sources and the exact regenerated stage.
 The Lean clause-band and terminal refutation audits remain pending.
+
+The first strict run of `G510RawBand00` stopped at name elaboration.
+Lean interpreted the synthesized numeric-suffix internal declaration
+reference as a hygienic identifier and could not resolve it.
+The new stage builds the exact `Name.num` chain in a term elaborator,
+checks that the declaration exists in the imported environment,
+and returns that constant directly. The offline input audit again
+accepted all 10,529 rows. The next fresh strict run is gated on
+host memory. The [receipt](raw-bridge-direct-name-stage.log) records
+the rejected build and the restaged source hashes.

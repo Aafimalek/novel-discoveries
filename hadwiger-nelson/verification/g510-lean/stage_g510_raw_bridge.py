@@ -35,9 +35,12 @@ namespace HN.G510.RawBridge
 
 open Sat HN.ColourCNF
 
-open Lean in
-macro "g510_raw " lo:num hi:num : term =>
-  pure (mkIdent (Name.num (Name.num `HN.G510.core.formula lo.getNat) hi.getNat))
+open Lean Elab Term in
+elab "g510_raw " lo:num hi:num : term => do
+  let name := Name.num (Name.num `HN.G510.core.formula lo.getNat) hi.getNat
+  unless (← getEnv).contains name do
+    throwError "missing generated core formula declaration {name}"
+  pure (mkConst name)
 
 def expected : Fmla := colourFmla 510 4 edgesNat fixedCols
 

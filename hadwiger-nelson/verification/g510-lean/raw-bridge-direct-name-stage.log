@@ -1,0 +1,30 @@
+Strict replay of G510RawBand00, previous generated lookup.
+Lean 4.36.0 commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Command: timeout 150 nice -n 10 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true -R "$BRIDGE" -o G510RawBand00.olean G510RawBand00.lean
+Windows FreePhysicalMemory 2052152 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1985752 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1452456 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 3310860 KB
+G510RawBand00.lean:7:38: error(lean.unknownIdentifier): Unknown identifier `HN.G510.core.formula✝⁻³²⁹⁻⁰`
+'HN.G510.RawBridge.bridge00' depends on axioms: [propext, sorryAx]
+Command exited with non-zero status 1
+elapsed_s=2.94 peak_rss_kib=1098584 exit=1
+Restage: python3 -B stage_g510_raw_bridge.py "$INPUTS/g510-4.cnf" "$NEWBRIDGE"
+Offline audit: python3 -B audit_g510_raw_bridge.py "$INPUTS/g510-4.cnf" "$INPUTS/510.edge" "$FORMULA_BUILD" "$NEWBRIDGE"
+5cfbd9e6a9da66d882739f592962a73119c631f71fd01b4ef2ea9ff1781ec7f7  G510Edges00.lean
+b17c5c8de245888f4cff46ec19c0585845535268b8678e804e7ea9807ab78332  G510Edges01.lean
+898fb7ed4a4f45a9f093d7bcb95614bfdd2be87ad2eccb763827781ff5e70362  G510Edges02.lean
+7ee6ff3f5eeaea47bada256e9b76c54ac42b3aee544b49d23d48dfc7d75ad75d  G510Edges03.lean
+5811a3a3e92c488944fbd2365fc9263084a7f06453cc583f58893168301e79b3  G510Edges04.lean
+af0a9d5ff5855600030f6001a08f1a7c108ffceaf3df161baf5c230a2a77114f  G510Edges05.lean
+614d903a02af8a416853e48481b3a40e8852e7551cf55f2a3e8af4ee8c21f742  G510Edges06.lean
+59f0ff2864e09b730173b8452648baa4190c7c3836799f4429eabfa5e64c0a4e  G510Edges07.lean
+c823c7f934a41a8077f9ae77a630a34f364d4afe2f6e1ccdd9291cbd355856ee  G510Edges08.lean
+a6a2da430a3f4f17ed79cc335fb13b0d124bfbf23ca1a2d4b1579795ef8af04c  G510Edges09.lean
+7c2af3a7729cfb3d4cd0f8231614dd42a10376dca4cc53e8ff3c7ee387ab3fdb  G510Edges10.lean
+32 balanced bands cover all 10529 ordered clauses
+Rows checked: 510 vertex, 10016 edge, 3 fixed colours.
+7c473fd9703a548edb1f495499d8119d968ce47e2bf4393e1e366567b5016dcc  /var/tmp/codex-hadwiger/raw-bridge-direct-name/G510RawBase.lean
+082540b6a72f6e46eb0e907bea728cc00b40cfcf32f988964eeb35396ef22a50  /var/tmp/codex-hadwiger/raw-bridge-direct-name/G510RawBand00.lean
+G510RawBase.lean: OK
+G510RawBand00.lean: OK
