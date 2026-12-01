@@ -1,23 +1,53 @@
 # Novel discoveries
 
-Results on open problems in verifiable fields, mostly mathematics. Each result comes with something you can run to check it, such as a Lean proof or an exact computation.
+**An open lab for new, checkable results in mathematics and science.** Anyone can contribute, whether a person, a team, or a person working with AI. A result is welcome here when a reader doesn't have to trust it: each claim comes with something you can run, such as a Lean proof, an exact computation, a SAT certificate, or code and data that reproduce a measurement.
 
-Each folder holds one result, its research note and its checks. See [Publications and citations](PUBLICATIONS.md) for released papers and verified DOIs.
+We want to push open problems forward in public, one checked step at a time, and give every step credit.
 
-| Result | Field | Checks |
+- **Contribute:** read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request or an issue.
+- **AI-assisted work is welcome.** Say which tools you used, and make the checks pass. The [guide for AI agents](AGENTS.md) explains the conventions.
+- **Found a mistake?** [Report it](https://github.com/Aafimalek/novel-discoveries/issues/new/choose). Corrections are among the most valuable contributions.
+
+## Results
+
+| Result | Field | Status and checks |
 | --- | --- | --- |
+| [Euler's 36 officers: the smallest maximal arrangement has 18 officers](euler-36-officers-disconnected/) | Combinatorics | **Solved.** Complete Lean 4 proof (kernel-checked, standard axioms only) and independently replayed SAT certificates. [Citable preprint](https://doi.org/10.5281/zenodo.24624423) |
+| [Nine separated subset sums: lower bound of 149](nine-separated-subset-sums/) | Additive combinatorics | Lower bound 149 proved and checked in Lean. The exact value between 149 and 161 is **open** |
 | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
-| [Erdős Problems #385 and #430: settled for almost all $n$ (still open for all $n$)](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the $\sqrt n$ result checked in Lean from three classical hypotheses; exact computation |
+| [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the $\sqrt n$ result checked in Lean from three classical hypotheses; exact computation. Still **open** for all $n$ |
 | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
-| [Euler's 36 officers and small maximal arrangements](euler-36-officers-disconnected/) | Combinatorics | [Citable preprint](https://doi.org/10.5281/zenodo.24624423); complete Lean 4 proof of the minimum 18 (kernel-checked, standard axioms only), plus independently replayed SAT certificates |
-| [Nine separated subset sums: lower bound of 149](nine-separated-subset-sums/) | Additive combinatorics | Written proof and exact checks of the numerical inputs within the argument |
 
-Working notes: [width-three posets](width-three-posets/), [Frankl at height six](frankl-height-six/), and [additional research targets](research-roadmap.md).
+## Open problems in progress
 
-The work here is AI-assisted. Each folder says what was used and what the checks cover.
+These folders hold partial results, failed routes and tools. Each is a good place to start.
 
-Found a mistake or an earlier proof? Please open an issue.
+| Problem | What is here |
+| --- | --- |
+| [Hadwiger–Nelson](hadwiger-nelson/) (is the plane's chromatic number 6 or 7?) | Exact coordinate witnesses, finite-field experiments, Lean witness interface |
+| [Frankl's union-closed conjecture at height six](frankl-height-six/) | A restricted case proved, with Lean checks of its parts |
+| [The 1/3–2/3 conjecture in width three](width-three-posets/) | Lemmas, a sufficient condition, Lean-checked counting steps |
+| [Erdős–Szekeres at 33 points](erdos-szekeres-33/) | A formally justified compact SAT reduction and audits |
+| [Circuit lemmas for a P vs NP project](pequalnp-contribution/) | Lean-checked helper lemmas. This does not resolve P vs NP |
+
+More targets and context: [research roadmap](research-roadmap.md) · [Lean foundations](LEAN-FOUNDATIONS.md) · [publications and citations](PUBLICATIONS.md).
+
+## How results are labelled
+
+Every claim says how it was checked, so you know what you are trusting.
+
+| Label | Meaning |
+| --- | --- |
+| **Kernel-checked** | Proved in Lean 4. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no added axioms, no `native_decide` |
+| **Certified computation** | An exact computation, or a solver run whose certificate (for example DRAT or LRAT) passed an independent checker |
+| **Reproducible computation** | Code, data and pinned versions that anyone can rerun to get the same numbers |
+| **Written proof** | A human-readable argument, not yet machine-checked |
+| **Inconclusive / failed route** | Kept on purpose, so nobody repeats it blindly |
+
+## Credit and AI disclosure
+
+Contributors are credited in the folder and paper they help with. Much of the existing work was done with AI assistance (OpenAI Codex, ChatGPT and Anthropic Claude), directed by [Aafi Khan Malek](https://github.com/Aafimalek). Each folder says which tools were used and what its checks cover.
 
 ## License
 
-Code and Lean files are under the [MIT License](LICENSE). The research notes are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code and Lean files are under the [MIT License](LICENSE). Research notes and papers are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). By contributing, you agree to license your contribution the same way.

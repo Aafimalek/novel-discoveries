@@ -1,0 +1,22 @@
+name: Suggest an open problem
+description: An open question in mathematics or science where checkable progress is possible.
+labels: ["problem-suggestion"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Precise statement and current status
+      description: The best known bounds or results, with references.
+    validations:
+      required: true
+  - type: textarea
+    id: first-step
+    attributes:
+      label: A checkable first step
+      description: What partial result could be proved in Lean, certified by computation, or reproduced by experiment?
