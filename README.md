@@ -8,11 +8,23 @@ We want to push open problems forward in public, one checked step at a time, and
 - **AI-assisted work is welcome.** Say which tools you used, and make the checks pass. The [guide for AI agents](AGENTS.md) explains the conventions.
 - **Found a mistake?** [Report it](https://github.com/Aafimalek/novel-discoveries/issues/new/choose). Corrections are among the most valuable contributions.
 
+## Citable preprints
+
+Author preprints on Zenodo, not peer-reviewed journal publications. See [publications and citations](PUBLICATIONS.md) for manuscripts and version history.
+
+| Paper | Version | Zenodo DOI |
+| --- | --- | --- |
+| The minimum size of a maximal partial arrangement of Euler's 36 officers | v2 | [10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) |
+| A proof of Fink's conjecture on recursive divisors | v1 | [10.5281/zenodo.24724144](https://doi.org/10.5281/zenodo.24724144) |
+| A lower bound of 149 for nine separated subset sums | v1 | [10.5281/zenodo.24724220](https://doi.org/10.5281/zenodo.24724220) |
+| A gap above the n²/3 bound for maximal orthogonal partial Latin squares | v1 | [10.5281/zenodo.24724193](https://doi.org/10.5281/zenodo.24724193) |
+| Pair-block closure in the one-isolate case | v1 | [10.5281/zenodo.24724203](https://doi.org/10.5281/zenodo.24724203) |
+
 ## Results
 
 | Result | Field | Status and checks |
 | --- | --- | --- |
-| [Euler's 36 officers: the smallest maximal arrangement has 18 officers](euler-36-officers-disconnected/) | Combinatorics | **Solved.** Complete Lean 4 proof (kernel-checked, standard axioms only) and independently replayed SAT certificates. [Citable preprint](https://doi.org/10.5281/zenodo.24624423) |
+| [Euler's 36 officers: the smallest maximal arrangement has 18 officers](euler-36-officers-disconnected/) | Combinatorics | **Solved.** Complete Lean 4 proof (kernel-checked, standard axioms only) and independently replayed SAT certificates. [Citable preprint (v2)](https://doi.org/10.5281/zenodo.24724081) |
 | [Nine separated subset sums: lower bound of 149](nine-separated-subset-sums/) | Additive combinatorics | Lower bound 149 proved and checked in Lean. The exact value between 149 and 161 is **open** |
 | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the $\sqrt n$ result checked in Lean from three classical hypotheses; exact computation. Still **open** for all $n$ |
