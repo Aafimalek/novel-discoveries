@@ -1,0 +1,111 @@
+Previous strict graph build failure:
+G510GraphBridge.lean:22:3: error: unknown tactic
+The proof now defines the same colour map directly, with no extra tactic import.
+bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" G510GraphBridge
+bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" G510RawBand{02..06}
+Lean 4.36.0 commit 611c117b, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Compiler flags: -j1 -M2450 -DwarningAsError=true
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  /var/tmp/codex-hadwiger/formula-build/G510Edges.olean
+da625cec4d020e0ea315c6fea08e2406748ed5f7e4d83b94797fd6abfdf7e31c  /var/tmp/codex-hadwiger/formula-build/ColourCNF.olean
+d6517fb64ee3836dfb615663f1bc1605c4cfb31d0dbb6544c22e395a1973c72c  /var/tmp/codex-hadwiger/formula-build/G510ProofCore.olean
+G510RawBase.lean: OK
+G510RawBand00.lean: OK
+G510RawBand01.lean: OK
+G510RawBand02.lean: OK
+G510RawBand03.lean: OK
+G510RawBand04.lean: OK
+G510RawBand05.lean: OK
+G510RawBand06.lean: OK
+G510RawBand07.lean: OK
+G510RawBand08.lean: OK
+G510RawBand09.lean: OK
+G510RawBand10.lean: OK
+G510RawBand11.lean: OK
+G510RawBand12.lean: OK
+G510RawBand13.lean: OK
+G510RawBand14.lean: OK
+G510RawBand15.lean: OK
+G510RawBand16.lean: OK
+G510RawBand17.lean: OK
+G510RawBand18.lean: OK
+G510RawBand19.lean: OK
+G510RawBand20.lean: OK
+G510RawBand21.lean: OK
+G510RawBand22.lean: OK
+G510RawBand23.lean: OK
+G510RawBand24.lean: OK
+G510RawBand25.lean: OK
+G510RawBand26.lean: OK
+G510RawBand27.lean: OK
+G510RawBand28.lean: OK
+G510RawBand29.lean: OK
+G510RawBand30.lean: OK
+G510RawBand31.lean: OK
+G510RawBridge.lean: OK
+Windows FreePhysicalMemory 6591028 KB
+'HN.G510.no_four_colouring_of_coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.01 peak_rss_kib=1027616 exit=0
+6a8311006fbe34b6ad64604eea2c7b54eb66e294821fc6a799746947f871f78f  G510GraphBridge.lean
+486bda87d341b1456882f2589d95701bb08b4a7f40bc770ba5fa1d6aae773dd7  G510GraphBridge.olean
+G510RawBase.lean: OK
+G510RawBand00.lean: OK
+G510RawBand01.lean: OK
+G510RawBand02.lean: OK
+G510RawBand03.lean: OK
+G510RawBand04.lean: OK
+G510RawBand05.lean: OK
+G510RawBand06.lean: OK
+G510RawBand07.lean: OK
+G510RawBand08.lean: OK
+G510RawBand09.lean: OK
+G510RawBand10.lean: OK
+G510RawBand11.lean: OK
+G510RawBand12.lean: OK
+G510RawBand13.lean: OK
+G510RawBand14.lean: OK
+G510RawBand15.lean: OK
+G510RawBand16.lean: OK
+G510RawBand17.lean: OK
+G510RawBand18.lean: OK
+G510RawBand19.lean: OK
+G510RawBand20.lean: OK
+G510RawBand21.lean: OK
+G510RawBand22.lean: OK
+G510RawBand23.lean: OK
+G510RawBand24.lean: OK
+G510RawBand25.lean: OK
+G510RawBand26.lean: OK
+G510RawBand27.lean: OK
+G510RawBand28.lean: OK
+G510RawBand29.lean: OK
+G510RawBand30.lean: OK
+G510RawBand31.lean: OK
+G510RawBridge.lean: OK
+Windows FreePhysicalMemory 6519700 KB
+'HN.G510.RawBridge.bridge02' depends on axioms: [propext, Quot.sound]
+elapsed_s=4.58 peak_rss_kib=1046980 exit=0
+d37539003a93af81e6500cf145f77b3e9ca6c8d31bec6a4ca3083ea3791c5f2f  G510RawBand02.lean
+cfbe214a223c01a5d2266eaa56220c05c858c224f8c93c9784bfcd807db6b558  G510RawBand02.olean
+Windows FreePhysicalMemory 6495520 KB
+'HN.G510.RawBridge.bridge03' depends on axioms: [propext, Quot.sound]
+elapsed_s=8.33 peak_rss_kib=1054532 exit=0
+94d540536efc0b0f8972454f19d5f5124439ac3340f3dbde91f234034518503e  G510RawBand03.lean
+8c7f5b8b776e4dcb8921357a16fdc26eb979aa578426b9ea0c7f0f25b6d4bb9d  G510RawBand03.olean
+Windows FreePhysicalMemory 6497784 KB
+'HN.G510.RawBridge.bridge04' depends on axioms: [propext, Quot.sound]
+elapsed_s=7.16 peak_rss_kib=1049028 exit=0
+057d5d5835a3e617050dcb44185d0072e80b6673e4682f7b8f37a87c79530250  G510RawBand04.lean
+a6552475744479c6bd5ff94958e0c760e61aebbe158f59d297e2bc4c7e2b07cf  G510RawBand04.olean
+Windows FreePhysicalMemory 6461124 KB
+'HN.G510.RawBridge.bridge05' depends on axioms: [propext, Quot.sound]
+elapsed_s=4.49 peak_rss_kib=1045584 exit=0
+27bdefa6e959210458f107f9b29fd22a21026527063858b698b830965d8c60a1  G510RawBand05.lean
+d089750e7881f8896b89c83f2bc26c81e15a36c0e41f7df5eebadadd9ccd0a44  G510RawBand05.olean
+Windows FreePhysicalMemory 6449700 KB
+'HN.G510.RawBridge.bridge06' depends on axioms: [propext, Quot.sound]
+elapsed_s=8.59 peak_rss_kib=1056196 exit=0
+9f7422d0adcd3315c8df50bd5f72062f8c26f7d031533ff74877c0382eae4a07  G510RawBand06.lean
+c175c6d557db993b4eabbb847125bab5169e3a7a65435cccfe6ef42058d7f62a  G510RawBand06.olean
+Windows FreePhysicalMemory 6374740 KB
+G510: 65 build units

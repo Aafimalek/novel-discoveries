@@ -19,10 +19,7 @@ theorem no_four_colouring_of_coreUnsat
   have hbc := hc _ t2
   have hac := hc _ t3
   simp only at hab hbc hac
-  set a := colour 0
-  set b := colour 3
-  set c := colour 4
-  let col : Fin 510 → Fin 4 := fun i => relabel a b c (colour i)
+  let col : Fin 510 → Fin 4 := fun i => relabel (colour 0) (colour 3) (colour 4) (colour i)
   let colN : Nat → Nat := fun u => if h : u < 510 then (col ⟨u, h⟩).val else 0
   have hN : ∀ i : Fin 510, colN i.val = (col i).val := fun i => by simp [colN, i.isLt]
   have hcol : ∀ u, colN u < 4 := fun u => by
@@ -32,7 +29,7 @@ theorem no_four_colouring_of_coreUnsat
     obtain ⟨e', he', rfl⟩ := List.mem_map.mp he
     simp only [hN]
     intro heq
-    exact hc e' he' (relabel_inj a b c hab hbc hac _ _ (Fin.ext heq))
+    exact hc e' he' (relabel_inj (colour 0) (colour 3) (colour 4) hab hbc hac _ _ (Fin.ext heq))
   have hF : ∀ f ∈ fixedCols, colN f.1 = f.2 := by
     intro f hf
     simp only [fixedCols, List.mem_cons, List.not_mem_nil, or_false] at hf
