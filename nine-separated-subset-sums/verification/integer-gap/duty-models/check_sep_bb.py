@@ -20,7 +20,9 @@ Usage: check_sep_bb.py duty-models.json TREE.json.gz [EXPECTED_TREE_SHA256] [--c
 """
 import argparse, gzip, json, sys
 from fractions import Fraction
+from functools import lru_cache
 from hashlib import sha256
+from math import lcm
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -39,6 +41,14 @@ def strict_pairs(pairs):
             raise ValueError('duplicate key ' + k)
         out[k] = v
     return out
+
+
+def integer_row(coeffs, rhs):
+    """Return sparse integer coefficients and RHS with a common denominator."""
+    scale = lcm(rhs.denominator, *(q.denominator for q in coeffs))
+    terms = tuple((i, q.numerator * (scale // q.denominator))
+                  for i, q in enumerate(coeffs) if q)
+    return terms, rhs.numerator * (scale // rhs.denominator), scale
 
 
 def verify(models_path, tree_path, expected=None, *, checkpoint=False):
@@ -73,7 +83,7 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
     for r, b in match[0]['rows']:
         if len(r) != 9:
             raise SystemExit('bad row width')
-        base.append(([Fraction(a) for a in r], Fraction(b)))
+        base.append(integer_row([Fraction(a) for a in r], Fraction(b)))
     if 'slice' in doc:
         # optional e-slice lo <= x8 - x7 <= hi (hi None = unbounded); appended after the duty rows
         if type(sl) is not list or len(sl) != 2:
@@ -81,11 +91,21 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
         lo, hi = sl
         if type(lo) is not int or not (hi is None or (type(hi) is int and hi >= lo)):
             raise SystemExit('bad slice')
-        base.append(([Fraction(a) for a in [0] * 6 + [1, -1, 0]], Fraction(-lo)))
+        base.append(integer_row([0] * 6 + [1, -1, 0], -lo))
         if hi is not None:
-            base.append(([Fraction(a) for a in [0] * 6 + [-1, 1, 0]], Fraction(hi)))
+            base.append(integer_row([0] * 6 + [-1, 1, 0], hi))
     stats = {'sep_nodes': 0, 'leaves': 0, 'max_depth': 0}
     frontier = 0
+
+    @lru_cache(maxsize=32768)
+    def separation_row(kind, c, sg):
+        if kind == 'fold':
+            co, rhs = fold_inequality(c, sg)
+        elif kind == 'wide_fold':
+            co, rhs = wide_inequality(c, sg)
+        else:
+            co, rhs = [-sg * a for a in c], -1
+        return integer_row(co, rhs)
 
     def row_of(key, path):
         if key[0] == 'src' and len(key) == 2:
@@ -98,13 +118,7 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
                 raise ValueError('bad separation row')
             if (key[0], c, sg) not in path:
                 raise ValueError('separation row not on path')
-            if key[0] == 'fold':
-                co, rhs = fold_inequality(c, sg)
-                return [Fraction(a) for a in co], Fraction(rhs)
-            if key[0] == 'wide_fold':
-                co, rhs = wide_inequality(c, sg)
-                return [Fraction(a) for a in co], Fraction(rhs)
-            return [Fraction(-sg * a) for a in c], Fraction(-1)
+            return separation_row(key[0], c, sg)
         raise ValueError('bad row key')
 
     stack = [(doc['tree'], frozenset(), 0)]
@@ -118,8 +132,7 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
         if 'farkas' in node:
             if set(node) != {'farkas'}:
                 raise ValueError('leaf keys')
-            tot = [Fraction(0)] * 9
-            rhs = Fraction(0)
+            terms = []
             seen = set()
             for key, y in node['farkas']:
                 kk = json.dumps(key)
@@ -129,11 +142,17 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
                 y = Fraction(y)
                 if y <= 0:
                     raise ValueError('nonpositive multiplier')
-                co, b = row_of(key, path)
-                for j in range(9):
-                    tot[j] += y * co[j]
-                rhs += y * b
-            if any(tot) or not rhs < 0:
+                co, b, scale = row_of(key, path)
+                terms.append((co, b, y.numerator, y.denominator * scale))
+            denominator = lcm(*(scale for _, _, _, scale in terms))
+            tot = [0] * 9
+            rhs = 0
+            for co, b, numerator, scale in terms:
+                weight = numerator * (denominator // scale)
+                for j, value in co:
+                    tot[j] += weight * value
+                rhs += weight * b
+            if any(tot) or rhs >= 0:
                 raise ValueError('leaf is not a Farkas contradiction')
             stats['leaves'] += 1
             continue

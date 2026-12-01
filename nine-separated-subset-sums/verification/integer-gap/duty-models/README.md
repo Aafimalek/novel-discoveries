@@ -633,3 +633,40 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-
   --resume checkpoints/W039-low45-wide-pt6.json.gz \
   --checkpoint "$WORK/W039-low45-wide-pt7.json.gz")
 ```
+
+
+### Exact integer replay
+
+For a certificate row written as the integer vector and right-hand
+side \(R_i\) divided by a positive integer \(d_i\), and a Farkas
+multiplier \(p_i/q_i>0\), the row's contribution is
+\(p_i R_i/(q_i d_i)\). Multiplying the sum by the common positive
+denominator \(\operatorname{lcm}_i(q_i d_i)\) preserves both a zero
+coefficient sum and a strictly negative right-hand side. The
+checker forms this integer sum after the existing source and
+path checks. The producer still searches with HiGHS.
+
+On the pinned mixed wide pt6 tree, the original rational and new
+integer checkers gave byte-identical receipts for all 58,526
+leaves and 17 open nodes. Under the same serial guard and Python
+3.14.4, the wall times were 24.05 and 12.06 seconds, respectively.
+The comparison also replays a genuine folded path with equivalent
+positively rescaled multipliers, then challenges both checkers
+with a wrong branch sign, an invalid source key, a changed
+multiplier, and a zero multiplier.
+[Pinned comparison](logs/integer-support-controls.log)
+
+```sh
+# Run from this directory. WORK is scratch with the pinned duty-models.json.
+mkdir -p "$WORK/reference"
+git show bb26f81247930b67a02834ff2930f31900ce722f:nine-separated-subset-sums/verification/integer-gap/duty-models/check_sep_bb.py > "$WORK/reference/check_sep_bb.py"
+cp close_fold.py wide_fold.py "$WORK/reference/"
+for checker in "$WORK/reference/check_sep_bb.py" check_sep_bb.py; do
+  (ulimit -v 2500000; timeout 60s nice -n 10 python3 -I "$checker" \
+    "$WORK/duty-models.json" checkpoints/W039-low45-wide-pt6.json.gz \
+    30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601 --checkpoint)
+done
+(ulimit -v 2500000; timeout 30s nice -n 10 python3 -B check_integer_support.py \
+  "$WORK/duty-models.json" checkpoints/W039-low45-wide-pt6.json.gz \
+  "$WORK/reference/check_sep_bb.py" "$WORK/integer-controls")
+```

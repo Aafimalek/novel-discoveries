@@ -1,0 +1,23 @@
+Python 3.14.4
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601  checkpoints/W039-low45-wide-pt6.json.gz
+a1488c44d279a0d228a497d7d7a4b243cc48709fa159bcdcef2640d69698a330  /var/tmp/codex-nine/denominator-check-verified/reference/check_sep_bb.py
+e21e95c72a72c35c741a4c5a4a830b1dd603148dc9040eff762d8a817ce0f37a  check_sep_bb.py
+916bef619910161370c9c6b1bffb9c356158b0c1793e9b2086e7eaa5defd238f  close_fold.py
+52490f8c52279ce86fc11d629c21482219bfa35b79d9670c017fe506b07e9c96  wide_fold.py
+73ffd14f2bc3f63058c5e71bbc27bc640903f7aae71fb854acf2632e75e5fe15  check_integer_support.py
+Command (rational): timeout 60 nice -n 10 python3 -I /var/tmp/codex-nine/denominator-check-verified/reference/check_sep_bb.py WORK/duty-models.json checkpoints/W039-low45-wide-pt6.json.gz 30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601 --checkpoint
+wall_s=24.05 user_s=18.56 peak_rss_kib=234596 exit=0
+{"verified_checkpoint": true, "open_nodes": 17, "duty": "W039-low45", "slice": null, "word": "-+----+++", "sep_nodes": 58542, "leaves": 58526, "max_depth": 110, "tree_sha256": "30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601"}
+Command (integer): timeout 60 nice -n 10 python3 -I check_sep_bb.py WORK/duty-models.json checkpoints/W039-low45-wide-pt6.json.gz 30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601 --checkpoint
+wall_s=12.06 user_s=7.26 peak_rss_kib=234648 exit=0
+{"verified_checkpoint": true, "open_nodes": 17, "duty": "W039-low45", "slice": null, "word": "-+----+++", "sep_nodes": 58542, "leaves": 58526, "max_depth": 110, "tree_sha256": "30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601"}
+Full mixed pt6 receipts match byte for byte.
+Command: timeout 30s nice -n 10 python3 -B check_integer_support.py WORK/duty-models.json CHECKPOINT REF_CHECKER WORK/controls
+Exact control cleared rational row denominator 231.
+original: both checkers accept.
+rescaled: both checkers accept.
+wrong-sign: both checkers reject (not on path).
+wrong-key: both checkers reject (bad source index).
+wrong-multiplier: both checkers reject (not a Farkas contradiction).
+zero-multiplier: both checkers reject (nonpositive multiplier).
