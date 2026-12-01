@@ -140,3 +140,16 @@ control handled 45,354 projected rows in 2.32 seconds.
 
 [Original bounded projection and refinement](budget44-second.log).
 [Independent integer-mask refinement control](budget44-indexed-control.log).
+
+All thirteen projections with at least five exceptional triples
+completed. Eleven exact refinements had empty residual lists.
+The two nonempty groups are ((5,19)) with 14 rows and ((5,20))
+with 120 rows. Together with the six small-exception residual
+groups, these are the only unresolved groups at this checkpoint.
+
+```sh
+(ulimit -v 2500000; timeout 26 nice -n 10 "$WORK/project" 44 20) > "$WORK/projected-5-20.json"
+python3 -B "$WORK/refine-budget44.py" "$WORK/projected-5-20.json" "$WORK/refined-5-20.json" --budget 44
+```
+
+[All high-exception projections and refinements](budget44-high.log).

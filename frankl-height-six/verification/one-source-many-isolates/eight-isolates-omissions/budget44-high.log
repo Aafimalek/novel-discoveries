@@ -1,0 +1,120 @@
+e2a50d9e0e24c35630f44c0e7a25cd38886a7f9e7d0b73503879bc9e45c9c900  /var/tmp/codex-frankl/budget44-prepared/project
+e5b19cd08534e8143bd2b36b883b17dfd1ccc9297d001701d9500d60051ee7c1  /var/tmp/codex-frankl/budget44-indexed-stage/project-five-exceptional-44.cpp
+9d3ef68ae23b11214986e36a4b53a2764cbbb1a6a61ecf0847371a5e36fdbaa0  /var/tmp/codex-frankl/budget44-indexed-stage/refine-budget44.py
+Group 5,15: timeout 26 nice -n 10 project 44 15
+bases=1 viable_visits=1 star_visits=1 open_masks=0 projected_rows=0
+elapsed_s=0.04 peak_rss_kib=8096 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-15.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-15.json
+Group 5,16: timeout 26 nice -n 10 project 44 16
+bases=1 viable_visits=55 star_visits=55 open_masks=0 projected_rows=0
+elapsed_s=0.02 peak_rss_kib=8036 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-16.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-16.json
+Group 5,17: timeout 26 nice -n 10 project 44 17
+bases=1 viable_visits=1485 star_visits=1485 open_masks=0 projected_rows=0
+elapsed_s=0.01 peak_rss_kib=8080 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-17.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-17.json
+Group 5,18: timeout 26 nice -n 10 project 44 18
+bases=7 viable_visits=24706 star_visits=24700 open_masks=0 projected_rows=0
+elapsed_s=0.02 peak_rss_kib=8276 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-18.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-18.json
+Group 5,19: timeout 26 nice -n 10 project 44 19
+bases=28 viable_visits=273400 star_visits=273078 open_masks=2 projected_rows=8
+elapsed_s=0.07 peak_rss_kib=7944 exit=0
+Projection exit 0
+projected_cases: 8
+feasible_five_six_choices: 16
+open_cases: 14
+86e401360aae1d0bad23c4bf3c6c1e9dfda7b2403142c9be10b7c7917128f2e0  /var/tmp/codex-frankl/budget44-high/projected-5-19.json
+b913b5d7356bd0a4fa9fb81eabd079be34752b2b2cdf2106d8216a87502836e6  /var/tmp/codex-frankl/budget44-high/refined-5-19.json
+Group 5,20: timeout 26 nice -n 10 project 44 20
+bases=92 viable_visits=2237137 star_visits=2229186 open_masks=10 projected_rows=16
+elapsed_s=0.50 peak_rss_kib=7944 exit=0
+Projection exit 0
+projected_cases: 16
+feasible_five_six_choices: 650
+open_cases: 120
+4cbbd7bc1164096d6241a17dcda73a15d3261343c54d0a96a29943a33f2b1daa  /var/tmp/codex-frankl/budget44-high/projected-5-20.json
+ba046dc6a61b581fc30515462313ac903ca1db0aa4084a08d62132e6080ceeb8  /var/tmp/codex-frankl/budget44-high/refined-5-20.json
+Group 5,21: timeout 26 nice -n 10 project 44 21
+bases=257 viable_visits=12510536 star_visits=12400392 open_masks=0 projected_rows=0
+elapsed_s=2.40 peak_rss_kib=9116 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-21.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-21.json
+Group 5,26: timeout 26 nice -n 10 project 44 26
+bases=956 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=2.71 peak_rss_kib=25680 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-26.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-26.json
+Group 5,27: timeout 26 nice -n 10 project 44 27
+bases=956 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=1.83 peak_rss_kib=25660 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-27.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-27.json
+Group 5,25: timeout 26 nice -n 10 project 44 25
+bases=956 viable_visits=42 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=5.55 peak_rss_kib=25752 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-25.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-25.json
+Group 5,22: timeout 26 nice -n 10 project 44 22
+bases=541 viable_visits=27836088 star_visits=27214683 open_masks=1 projected_rows=1
+elapsed_s=10.25 peak_rss_kib=15276 exit=0
+Projection exit 0
+projected_cases: 1
+feasible_five_six_choices: 715
+open_cases: 0
+a88087f5bdca34a509d2501f47b5a3a13e1447eead3cb0f10743921498364733  /var/tmp/codex-frankl/budget44-high/projected-5-22.json
+7b9639370e2da27baa77898ca91063711d8c6cf2a11c9c32419e6cb1cccbbc88  /var/tmp/codex-frankl/budget44-high/refined-5-22.json
+Group 5,23: timeout 26 nice -n 10 project 44 23
+bases=826 viable_visits=2965805 star_visits=2693022 open_masks=0 projected_rows=0
+elapsed_s=16.17 peak_rss_kib=22012 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-23.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-23.json
+Group 5,24: timeout 26 nice -n 10 project 44 24
+bases=936 viable_visits=15219 star_visits=5235 open_masks=0 projected_rows=0
+elapsed_s=10.12 peak_rss_kib=25216 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget44-high/projected-5-24.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-high/refined-5-24.json
