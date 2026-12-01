@@ -21,7 +21,7 @@ def check_witness(colours, pairs):
             raise ValueError(f"monochromatic geometry edge {(u, v)}")
 
 
-def stage(colours_path, geometry, output):
+def stage(colours_path, geometry, output, *, packed=False):
     data = colours_path.read_bytes()
     if sha256(data).hexdigest() != COLOURS_SHA:
         raise ValueError("five-colour data does not match the pinned witness")
@@ -30,6 +30,26 @@ def stage(colours_path, geometry, output):
     check_witness(colours, pairs)
     chunks = [colours[start:start + 30] for start in range(0, len(colours), 30)]
     literals = ",\n  ".join(", ".join(map(str, chunk)) for chunk in chunks)
+    lookup = f"""def fiveColourTable : Array (Fin 5) := #[
+  {literals}
+]
+
+def fiveColour (v : Fin 510) : Fin 5 := fiveColourTable[v.val]?.getD 0
+
+theorem fiveColourTable_size : fiveColourTable.size = 510 := by decide +kernel
+"""
+    size_audit = "#print axioms fiveColourTable_size\n"
+    if packed:
+        word = sum(colour << (3 * i) for i, colour in enumerate(colours))
+        if [(word // 8**i) % 8 for i in range(510)] != colours:
+            raise ValueError("packed word does not reproduce the pinned witness")
+        lookup = f"""def fiveColourWord : Nat := {word}
+
+def fiveColour (v : Fin 510) : Fin 5 :=
+  let c := (fiveColourWord >>> (3 * v.val)) % 8
+  ⟨c % 5, Nat.mod_lt _ (by decide)⟩
+"""
+        size_audit = ""
     statement = "(fun e => decide (fiveColour e.1 ≠ fiveColour e.2)) = true"
     local_proofs = "\n".join(
         f"private theorem colour{shard:02d} : edges{shard:02d}.all {statement} := by\n"
@@ -43,14 +63,7 @@ namespace HN.G510
 set_option maxRecDepth 20000
 set_option maxHeartbeats 0
 
-def fiveColourTable : Array (Fin 5) := #[
-  {literals}
-]
-
-def fiveColour (v : Fin 510) : Fin 5 := fiveColourTable[v.val]?.getD 0
-
-theorem fiveColourTable_size : fiveColourTable.size = 510 := by decide +kernel
-
+{lookup}
 {local_proofs}
 
 theorem fiveColour_is_proper : ∀ e ∈ edges, fiveColour e.1 ≠ fiveColour e.2 := by
@@ -59,8 +72,7 @@ theorem fiveColour_is_proper : ∀ e ∈ edges, fiveColour e.1 ≠ fiveColour e.
     simp only [edges, List.all_append, {simp_rows}, Bool.and_self]
   exact of_decide_eq_true (List.all_eq_true.mp h e he)
 
-#print axioms fiveColourTable_size
-#print axioms fiveColour_is_proper
+{size_audit}#print axioms fiveColour_is_proper
 
 end HN.G510
 """
@@ -77,5 +89,6 @@ if __name__ == "__main__":
     parser.add_argument("colours", type=Path)
     parser.add_argument("geometry", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--packed", action="store_true")
     args = parser.parse_args()
-    stage(args.colours, args.geometry, args.output)
+    stage(args.colours, args.geometry, args.output, packed=args.packed)

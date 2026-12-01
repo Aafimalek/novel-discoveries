@@ -2,7 +2,7 @@
 
 ## Abstract
 
-We reproduce the chromatic number of the 510-vertex unit-distance example archived by Marijn Heule. Exact arithmetic in a three-radical field recovers 2,504 unit pairs. A five-colouring is checked directly. A four-colour refutation is replayed by checking 41,633 reverse-unit-propagation steps against the exact ordered encoding of the edge set. We also describe the Lean verification of the real metric identities and report the checked prefix of the solver bridge.
+We verify the chromatic number of the 510-vertex unit-distance example archived by Marijn Heule. Exact arithmetic in a three-radical field recovers 2,504 unit pairs. Lean checks a packed five-colouring witness and verifies a four-colour refutation by replaying 41,633 reverse-unit-propagation steps against the exact ordered encoding. Lean also verifies the real metric identity for every listed edge.
 
 ## Exact finite graph
 
@@ -33,7 +33,7 @@ The checked theorem `HN.G510.no_four_colouring_via_raw` instantiates the coverag
 
 The strict LRAT replay checked all eleven input shards and all 52 bands of the pinned trace. The terminal theorem `HN.G510.coreUnsat` certifies the empty clause at ID 80,607 after 41,633 additions. Its axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. [Complete kernel refutation](kernel-through80607.log)
 
-The five-colouring witness passed the independent exact edge check. The strict Lean witness module reached the 150-second timeout before producing an audit. A replay with its edge blocks in separate modules is a possible continuation. [Strict witness attempt](five-colour-strict-attempt.log)
+The strict array-based witness reached the 150-second timeout. A base-eight encoding stores the same colours in a natural number. The packed generator checks that all 510 digits reproduce the input, and the kernel checks all edge constraints with this lookup. `HN.G510.chromatic_five_witness` combines the five-colouring witness and the finite no-four-colouring theorem. It depends only on `propext`, `Classical.choice` and `Quot.sound`. [Packed witness and finite composition receipt](chromatic-five-strict.log)
 
 ## Reproduction
 
@@ -56,4 +56,11 @@ bash build-linux.sh "$LEAN_BIN" "$INPUTS/g510-4.lrat" "$FORMULA_BUILD" proof 52
 bash replay_raw_final.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" "$OVERLAY"
 ```
 
-The plan is read-only and needs no Lean invocation. It checks the staged sources and compiled receipts, then reports the remaining modules. The checkpoint reports four of 35 raw bridge receipts and two of 65 LRAT build receipts. The final action requires all of them. It stages and builds the metric and terminal sources in the separate overlay, then checks seven named axiom audits. `G510PlaneBridge.lean` and `G510RawFinal.lean` preserve the exact staged draft sources. Both builds remain pending. `G510FiveColour` is the separate upper-witness check described in the main replay instructions. [Offline preflight receipt](raw-final-preflight.log)
+The plan is read-only. It verifies the staged sources and compiled receipts. Both the 35 coverage receipts and the 65 LRAT receipts now pass. The metric transfer builds in the separate overlay. The combined plane theorem in `G510RawFinal.lean` remains blocked at the current memory limit. [Complete kernel refutation](kernel-through80607.log)
+
+To reproduce the finite result, build `G510FiniteLower` with the formula and coverage objects on `LEAN_PATH`. Generate and build `G510FiveColourPacked` in a fresh build directory, then put both theorem objects on `LEAN_PATH` for `G510ChromaticFive`. Run the host memory guard before each Lean call and use the `-j1 -M2450 -DwarningAsError=true` flags recorded in the receipt.
+
+```sh
+python3 -B stage_g510_five_colours.py g510-colours5.json "$FORMULA_BUILD" \
+  "$WITNESS_BUILD/G510FiveColourPacked.lean" --packed
+```
