@@ -13,6 +13,18 @@ REPAIRS = {
         ('simp [fourPointLookupPenalty, Array.getElem?_eq_none (Nat.le_refl T.size)]',
          'simp [fourPointLookupPenalty]'),
     ),
+    'CriticalLiftedStep.lean': (
+        ('(hi : i < bound) (hj : j < bound)\n    (h : v i ≤ v j) : i ≤ j',
+         '(hi : i < bound) (_hj : j < bound)\n    (h : v i ≤ v j) : i ≤ j'),
+        ('cases b <;> cases c\n  · have he : v j - v i = x := by simp [hi, hj, liftScore] <;> ring\n',
+         'cases b <;> cases c\n  · have he : v j - v i = x := by simp [hi, hj, liftScore]\n'),
+        ('have he : v j - v i = x + M := by simp [hi, hj, liftScore] <;> ring\n',
+         'have he : v j - v i = x + M := by simp [hi, hj, liftScore]; ring\n'),
+        ('have he : v i - v j = M - x := by simp [hi, hj, liftScore] <;> ring\n',
+         'have he : v i - v j = M - x := by simp [hi, hj, liftScore]\n'),
+        ('have he : v j - v i = x := by simp [hi, hj, liftScore] <;> ring\n',
+         'have he : v j - v i = x := by simp [hi, hj, liftScore]\n'),
+    ),
     'FinsetSlab.lean': (
         ('private theorem slabScore_mono', 'omit [DecidableEq ι] in\nprivate theorem slabScore_mono'),
     ),
@@ -40,7 +52,7 @@ def main(stage):
         path = stage / relative
         raw = path.read_bytes()
         text = raw.decode('utf-8')
-        if all(text.count(new) == 1 and text.count(old) == 0 for old, new in replacements):
+        if all(new in text and (old in new or text.count(old) == 0) for old, new in replacements):
             continue
         row = f'{sha256(raw).hexdigest()}  {relative}'
         if rows.count(row) != 1 or path.with_suffix('.olean').exists():

@@ -178,3 +178,30 @@ This strict prefix covers 107 of 10,464 modules. A `sorryAx` line in the
 receipt belongs to the rejected first `GapBlock` attempt. The verified
 module uses only the three standard axioms. The terminal 149 audit
 remains pending. [Import narrowing receipt](clean149-claude-import-narrowing.log)
+
+`FractionReflect` and `Profile158` also lost a declaration that the
+umbrella had supplied. The narrowing step now gives the four unbuilt
+narrowed modules `Mathlib.Data.Real.Archimedean`. It imports
+`Mathlib.Tactic.IntervalCases` into `Profile158` and
+`Mathlib.Tactic.Tauto` into `RoundedNoCollision`. The lint step removes
+no-op `<;> ring` calls and one unused binder in `CriticalLiftedStep`. On a
+fresh extraction, run `stage-lean436-ite-compat.py`, then
+`stage-lean436-narrow-imports.py`, then `stage-lean436-lint-fixes.py`,
+then the splits. The strict serial replay passed 114 modules this way.
+`Profile158` then exceeded the frozen replayer's default per-module
+timeout of 300 s while CPU-bound.
+
+**Relaxed limits from module 115 on.** On 2026-12-01 the user relaxed
+the memory cap and the timeout for the rest of this rebuild. Lean, Mathlib,
+the theorem statements, the staged inputs and the accepted axioms stay
+pinned. `replay-parallel.py` checks each module as `replay-clean.sh`
+does, with `-j1` and warnings as errors. It produces the same object,
+log and `.ok` receipt. A module starts only after every project module
+it imports has a receipt. Up to four modules run at once. Each starts at
+`-M2450` and a 3600 s timeout. A module that exceeds the memory limit is
+retried once at `-M6000`. One that times out is retried once with 14400 s.
+The running `-M` values total at most 10,000 MiB. A process starts only
+when WSL MemAvailable exceeds its `-M` plus 1 GiB.
+`parallel-ledger.tsv` records the `-M`, timeout, time, peak RSS and
+hashes of every module checked after this change. Modules 1–114 passed
+in the strict serial replay at `-M2450` with the 300 s timeout.

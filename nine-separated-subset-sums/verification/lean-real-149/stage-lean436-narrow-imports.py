@@ -18,6 +18,8 @@ import sys
 
 UMBRELLA = 'import Mathlib.Tactic\n'
 NARROW = 'import Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\n'
+# Real floors need `FloorRing ℝ`, which the umbrella supplied.
+NARROW_REAL = NARROW + 'import Mathlib.Data.Real.Archimedean\n'
 # source: (pinned SHA-256 of the input, ((old, new), ...)); each old occurs once.
 REPAIRS = {
     'Cube.lean': ('acc2f5c9145e42802cd5d65ec14e6e7dfed32582cbb2a1b85814264469f65376', (
@@ -25,21 +27,31 @@ REPAIRS = {
         ('    ext p\n    change p ∈ A₀ ∪ A₁ ↔ p ∈ A\n', '    ext p\n'),
     )),
     'FractionReflect.lean': ('9fc65c0e512c06f08fbcd161752643f9a653a89b49a1a28ea11d8359c8be82b0', (
-        (UMBRELLA, NARROW),
+        (UMBRELLA, NARROW_REAL),
     )),
     'CriticalLiftedStep.lean': ('1df4a599f1395f5caec7320b029cf907dbbf55639744de9a11e9c38001aa7d34', (
-        (UMBRELLA, NARROW),
+        (UMBRELLA, NARROW_REAL),
     )),
     'FloorErrors.lean': ('39a42b22a11f7e800b88821c2726c660fda3d3f5aa72a440a6a19739307b1c1b', (
-        (UMBRELLA, NARROW),
+        (UMBRELLA, NARROW_REAL),
     )),
     'RealReduction.lean': ('1624ff216426625a85dafd8840f8613c0ae66bcaa45d2fb88d513d7e3c9174d6', (
-        (UMBRELLA, NARROW),
+        (UMBRELLA, NARROW_REAL),
     )),
     # `FloorRing ℝ` previously arrived through Weighted -> Cube -> Mathlib.Tactic.
     'GapBlock.lean': ('5664fe0623f80a52c1f35fbd4d4d6a8c652446be39d637e9d57df23ff0eaa600', (
         ('import Mathlib.Algebra.Order.Floor.Ring\n',
          'import Mathlib.Algebra.Order.Floor.Ring\nimport Mathlib.Data.Real.Archimedean\n'),
+    )),
+    # `interval_cases` previously arrived through Cube -> Mathlib.Tactic.
+    'Profile158.lean': ('bb653af84465fcf1405aa7fe8c81060f947df7e5ad728a760eb1ca0d606514f2', (
+        ('import NineSeparatedSubsetSums.Cube\n',
+         'import NineSeparatedSubsetSums.Cube\nimport Mathlib.Tactic.IntervalCases\n'),
+    )),
+    # `tauto` previously arrived through the umbrella imported upstream.
+    'RoundedNoCollision.lean': ('ba94fa6031bf6cd01df1a374f439d334d66d0181edb44373ab8662aaa4f77b12', (
+        ('import Mathlib.Data.Finset.SDiff\n',
+         'import Mathlib.Data.Finset.SDiff\nimport Mathlib.Tactic.Tauto\n'),
     )),
 }
 
