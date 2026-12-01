@@ -1,6 +1,7 @@
 """Independently compare staged G510 Lean proof leaves with the exact DIMACS."""
 import argparse
 from hashlib import sha256
+from itertools import combinations, permutations
 from pathlib import Path
 import re
 
@@ -95,6 +96,21 @@ def geometry_pairs(directory):
     return all_pairs
 
 
+def audit_fixed_triangle(clauses, pairs):
+    fixed = [divmod(literal - 1, K) for literal, _ in clauses[-3:]]
+    if fixed != [(0, 0), (3, 1), (4, 2)]:
+        raise ValueError(f"unexpected symmetry-breaking assignments: {fixed}")
+    vertices, target = zip(*fixed)
+    if any(edge not in pairs for edge in combinations(vertices, 2)):
+        raise ValueError("the fixed vertices do not form a triangle")
+    relabelings = list(permutations(range(K)))
+    for colours in permutations(range(K), len(vertices)):
+        admissible = [p for p in relabelings if tuple(p[c] for c in colours) == target]
+        if len(admissible) != 1:
+            raise ValueError(f"no unique colour permutation for {colours}")
+    print("The three fixed vertices form a triangle. All 24 proper triangle colourings admit the fixed labels.")
+
+
 def verify(cnf, edges, geometry, staged):
     clauses, upstream_pairs = solve_inputs(cnf, edges)
     pairs = geometry_pairs(geometry)
@@ -157,6 +173,7 @@ def verify(cnf, edges, geometry, staged):
     expr.done()
     if checked != set(range(ROWS)) or reached != bands.keys():
         raise ValueError("proof layout did not cover the full ordered core")
+    audit_fixed_triangle(clauses, set(pairs))
     print(f"Solver CNF SHA-256 {CNF_SHA}")
     print(f"Edge-set input SHA-256 {EDGE_SHA}")
     print(f"{len(bands)} balanced bands cover all {ROWS} ordered clauses")

@@ -211,3 +211,12 @@ Its audit reports propext, Classical.choice, and Quot.sound.
 The [receipt](raw-bridge-band31-checked.log) binds the corrected
 source and compiled object. Coverage of the middle bands and
 the aggregate theorem remains pending.
+
+The [independent symmetry audit](raw-bridge-symmetry-audit.log) also
+checked that the three fixed DIMACS rows set colours 0, 1, and 2 on
+vertices 0, 3, and 4 respectively. Those vertices form a triangle in
+the pinned edge set. For each of its 24 proper four-colour assignments,
+the audit found exactly one permutation that puts those three colours
+in the required order. Removing one triangle edge was rejected.
+This is a computation supporting the conditional graph bridge. Its
+strict Lean replay is waiting for the host memory gate.
