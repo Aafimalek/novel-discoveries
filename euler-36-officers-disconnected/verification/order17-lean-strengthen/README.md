@@ -52,7 +52,7 @@ Lean 4.36.0 Linux (`611c117b`), `-DwarningAsError=true`, every `#print axioms` e
 | `X<Tag>Linked` (11) | `noNumberedModel : ¬ ∃ v, ∀ c ∈ withExtra F, NumberedHolds v c` for the nine two-groups formulas, `oneCNF`, `zeroCNF` |
 | `StrengthenClosed` | `twoGroupsX_unsat`; **`no_design_two_groups`**, **`no_design_single_overlap`**, **`no_design_zero_overlap`**: cases 3, 4, 5 are empty, no hypothesis left (5.6 s, peak 4.8 GB) |
 | `SeventeenClosed` | bridges from the case predicates of `EulerMinTwoCaseSplit` to the `PairKey` form; `not_twoGroupsCase`, `not_singleOverlapCase`, `not_zeroOverlapCase`; **`Strengthen17.card_ne_17 : ∀ D : Design 6, Linear D → Saturated D → D.card ≠ 17`**, joined with `Structure17.seventeen_cases_after_degree_one` (degree-one branch, cases 1 and 2). Built at `-M11000`: 2,703 s, peak RSS 6.9 GB, closure 1,447 modules / 12.6 GB of objects without Mathlib (`logs/join/`) |
-| `MinimumEighteen` | **`Strengthen17.eighteen_le : ∀ D : Design 6, Linear D → Saturated D → 18 ≤ D.card`** |
+| `MinimumEighteen` | **`Strengthen17.eighteen_le : ∀ D : Design 6, Linear D → Saturated D → 18 ≤ D.card`**, from `card_ne_17` and `LatinGap.Small.seventeen_le` (small branch, objects `olean17/` on the same flattened base). Built 2026-12-01 at `-M11000`: 484 s, peak RSS 10.2 GB, closure 2,280 modules (`logs/join/closure-MinimumEighteen.txt`, SHA-256 `1c1bf413…43cf3`); `#print axioms eighteen_le`: `propext, Classical.choice, Quot.sound`. Source SHA-256 `586afcae…c31460b99`, object `18e1409d2f66f3217c1f7712c395b4bf2e8e42c939f3e1375e070fcd58060a1f` (`logs/join/join-log.txt`) |
 
 Per-formula kernel chains (`tools/runx.sh`; evidence in `logs/x/<Tag>/`: receipts, logs,
 `sources.sha256`, the gzipped core, certificate hashes, `receipt-check.txt` = every module's
@@ -84,3 +84,10 @@ last receipt is exit 0 for the current source hash):
 4. `tools/join.sh MODULE:MEM:GATE ...`: closing modules on the joined environment; the
    closure and search path come from `../order17-lean-two-groups/scripts/import-path.py`
    (`logs/join/closure-*.txt`).
+
+   **Readahead.** The WSL disk had `read_ahead_kb = 8192`. With a closure larger than RAM
+   (about 22 GB of mapped objects, 12 GB RAM), every page miss read megabytes: a first
+   `MinimumEighteen` run spent 98.6% of its CPU time in the kernel (12,618 s system, 177 s
+   user, 565 GB read) and was stopped after 3.7 h. With
+   `echo 64 > /sys/block/sdd/queue/read_ahead_kb` (as root; not persistent) the same build
+   finished in 484 s.
