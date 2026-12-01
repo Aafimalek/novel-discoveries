@@ -1,0 +1,21 @@
+# sha256 of the Lean-rendered DIMACS (DumpHardCNF.lean)
+68faaf2b05e45badc73babbc0ca34f3b06ec9a1541478cb0a3cac158b821257c  high-double-cross1.cnf
+a9beb73af847ec696ebfc48ee3b05c4f912eb3ac62690e6d30679063c1a03778  high-double-cross2.cnf
+2fe144c4946ca0463cb8a7005b57377a7aa12af30ac2442e7ba0f0a4f805b204  high-double-same.cnf
+24300a7aa4f7e83b0e7a8c05ab14234911172150c9f629fabd7225b88e833139  low-double-cross1.0.cnf
+837db8a731ee2132f7aacf264fe2b133bc19d3365c39682d43420607ea6a8796  low-double-cross2.0.cnf
+f1767fefbbc0394e254a1c5e846d2efa4ebc0f606f51d9b3a6d0a5ca8a54b708  low-double-same.0.cnf
+64d28a8a15f4b6aab5d85e9c003bed14659127ad522b9f8155b5987cc9ac1b60  one.cnf
+13b12a92c17b98960b714e6d8ec91396dc01b58f8eaaf10b675f0163709f86fc  zero.cnf
+
+# comparison with the generator files /var/tmp/claude-case3/cnf/<name>.noanchor.cnf
+high-double-same hdr p cnf 10678 68706 identical False same-order False same-multiset True same-set-of-sets True
+high-double-cross1 hdr p cnf 10678 68706 identical False same-order False same-multiset True same-set-of-sets True
+high-double-cross2 hdr p cnf 10678 68706 identical False same-order False same-multiset True same-set-of-sets True
+low-double-same.0 hdr p cnf 10646 67368 identical True same-order True same-multiset True same-set-of-sets True
+low-double-cross1.0 hdr p cnf 10646 67368 identical True same-order True same-multiset True same-set-of-sets True
+low-double-cross2.0 hdr p cnf 10646 67368 identical True same-order True same-multiset True same-set-of-sets True
+
+# pinned: one.noanchor.v2.cnf and zero.cnf
+64d28a8a15f4b6aab5d85e9c003bed14659127ad522b9f8155b5987cc9ac1b60  /var/tmp/claude-families/one.noanchor.v2.cnf
+13b12a92c17b98960b714e6d8ec91396dc01b58f8eaaf10b675f0163709f86fc  /var/tmp/claude-zero-cad/zero.cnf
