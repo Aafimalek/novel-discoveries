@@ -1,4 +1,4 @@
-"""Stage the pinned projections for 43 or 44 omissions with at most one missing six."""
+"""Stage the pinned projections for 43 through 45 omissions with at most one missing six."""
 from argparse import ArgumentParser
 from hashlib import sha256
 from itertools import combinations, product
@@ -45,8 +45,9 @@ def independent_groups(*, budget=BUDGET, exact_exception_cap=False, shadow_and_s
                 40 - 6 * min(t, d) - 2 * t - 2 * b - 4 * c <= 0
                 for b in range(min(a, a_bound, budget - a - d) + 1) for c in range(2)
                 if a + b + c + d <= budget
-                and (c == 0 or (a >= 10 and d >= 10 and b >= 5
-                                and (not shadow_and_six_caps or 3 * b + 25 <= 4 * a)))
+                and (c == 0 or (a >= 10 and d >= 10 and b >= 5 and (
+                    not shadow_and_six_caps or (3 * b + 25 <= 4 * a and 4 * b + 30 <= 5 * a)
+                )))
             ):
                 bounds[t, a] = d
     return bounds
@@ -71,7 +72,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--node", type=Path, required=True)
-    parser.add_argument("--budget", type=int, choices=(43, 44), default=BUDGET)
+    parser.add_argument("--budget", type=int, choices=(43, 44, 45), default=BUDGET)
     args = parser.parse_args()
     budget = args.budget
     args.output.mkdir()

@@ -1,0 +1,23 @@
+Replay from /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/frankl/frankl-height-six/verification/one-source-many-isolates/eight-isolates-omissions
+Expected pinned Node and tool versions
+/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node: OK
+v26.13.1
+Python 3.14.4
+4cd419bcbc52c32fd0f467e9f60b411fb5253ed6473e75e1529ba713243ba065  stage-budget43-projection.py
+python3 -B check-budget45-one-six.py
+Only (a,b,c,d)=(17,14,1,13) survives the previous one-exception cuts.
+The one-six exterior incidence system permits at most 13 missing fives.
+64af01eaa0a2966a26ad21e522a85c6b93ffbe97a4b187471fb3faa75786f3c8  check-budget45-one-six.py
+python3 -B stage-budget43-projection.py /var/tmp/codex-frankl/budget45-projection-stage --node /var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node --budget 45
+760708682024ecd0a2b2fd2c6328489a4f726b42e4d9bbc509f84d8627db73e6  enumerate-budget45.cjs
+a56a311d296fc23688c9300fb94d819af6fcd73a837e1e981d99db221c7823c5  project-five-exceptional-45.cpp
+a423693551c4cd6fb185487c3b1b0113747b8842551ba85c8055eb13ac35bde4  refine-budget45.py
+28a40600edc0d25a1cf4f29e6873a49ce88e83708135ccabe8fd9216888a9fa4  budget45-projection-groups.json
+55 necessary groups; t=1 groups [14, 15, 16, 17, 18]
+One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {14: (20, 14), 15: (20, 14), 16: (23, 14)}
+Extra group exclusions by degree: [(1, 18), (2, 20), (2, 21), (3, 23), (4, 25)]
+Group exclusions by shadow or missing-six bounds: [(1, 14), (1, 15), (1, 16), (1, 17), (2, 10), (2, 11), (2, 12), (2, 13)]
+42 groups remain after the incidence filters
+a5d77b0d7c82d5230feedeb6dbf11f72cbf519d09530ffb3b371a5adc0d56658  budget45-remaining-groups.json
+Budget 43 staged group files match the committed files byte for byte.
+Budget 44 staged group files match the committed files byte for byte.
