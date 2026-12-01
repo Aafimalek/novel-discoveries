@@ -1,7 +1,15 @@
 # Publications and citations
 
-| Paper | Status | Citation and artifacts |
+The author of the preprints below is Aafi Khan Malek ([ORCID 0009-0008-3211-5028](https://orcid.org/0009-0008-3211-5028)). All five versions listed were published on Zenodo on 1 December 2026.
+
+| Paper | Version and DOI | Manuscript and scope |
 | --- | --- | --- |
-| Aafi Khan Malek (2026), *The minimum size of a maximal partial arrangement of Euler's 36 officers* | Public author preprint, version 1 | [Zenodo DOI 10.5281/zenodo.24624423](https://doi.org/10.5281/zenodo.24624423) · [BibTeX](euler-36-officers-disconnected/CITATION.bib) · [Proof and reproducibility materials](https://github.com/Aafimalek/novel-discoveries/tree/research/euler-order16/euler-36-officers-disconnected) · Revised manuscript with the complete Lean proof: [euler-36-officers-exact.pdf](euler-36-officers-disconnected/paper/euler-36-officers-exact.pdf) (not yet a Zenodo version) |
+| *The minimum size of a maximal partial arrangement of Euler's 36 officers* | v2 · [10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) | [PDF](euler-36-officers-disconnected/paper/euler-36-officers-exact.pdf) · The exact minimum is 18; full Lean kernel proof. |
+| *A proof of Fink's conjecture on recursive divisors* | v1 · [10.5281/zenodo.24724144](https://doi.org/10.5281/zenodo.24724144) | [PDF](fink-conjecture-on-recursive-divisors/paper/fink-conjecture.pdf) · Proof of Fink’s Conjecture 1; Lean-checked power-series proof. |
+| *A lower bound of 149 for nine separated subset sums* | v1 · [10.5281/zenodo.24724220](https://doi.org/10.5281/zenodo.24724220) | [PDF](nine-separated-subset-sums/paper/nine-separated-subset-sums.pdf) · Lean-checked lower bound; exact real optimum still open. |
+| *A gap above the n²/3 bound for maximal orthogonal partial Latin squares* | v1 · [10.5281/zenodo.24724193](https://doi.org/10.5281/zenodo.24724193) | [PDF](orthogonal-latin-square-gap/paper/orthogonal-latin-square-gap.pdf) · General gap and classification with companion Lean source. |
+| *Pair-block closure in the one-isolate case* | v1 · [10.5281/zenodo.24724203](https://doi.org/10.5281/zenodo.24724203) | [PDF](frankl-height-six/paper/one-isolate-block-closure.pdf) · Lean-checked partial result for Frankl at height six. |
+
+Euler’s earlier [v1](https://doi.org/10.5281/zenodo.24624423) remains citable. The [all-versions DOI](https://doi.org/10.5281/zenodo.24624422) identifies the work across versions; use the v2 DOI to cite the manuscript with the full Lean proof.
 
 An author preprint is not a peer-reviewed journal publication. This index lists verified publication identifiers only; submission IDs and working drafts are not DOIs.
