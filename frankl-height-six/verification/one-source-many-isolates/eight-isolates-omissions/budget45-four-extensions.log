@@ -1,0 +1,6 @@
+command: python3 -B check-budget45-four-extensions.py
+Python 3.13.17
+120 tight off-star triple profiles; every pair union has rank four.
+30 possible five-hole star profiles retain a five above every four.
+36 tight two-triple profiles over a blocked present four; all unions differ from it.
+7c82b560ca023b36912e0edac880d48756762f2a78d7b6bb8b342def46abac48  check-budget45-four-extensions.py
