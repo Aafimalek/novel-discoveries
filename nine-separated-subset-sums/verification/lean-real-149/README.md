@@ -147,3 +147,16 @@ now replaces it with `push Not`, the replacement that Lean's deprecation
 message names. The repaired module passed.
 This strict prefix covers 49 of 10,460 modules. The terminal 149 audit
 remains pending. [Fresh replay receipt](clean149-claude-anchor1-part3.log)
+
+The resumed run then hit the interpreter cap in
+`PairPackedThirdTest112_10`. `stage-split-pairpackedthird.py` adds the
+module `PairPackedFourthSplit`. It proves that a third-weight shard is
+false when every branch over the fourth weight is false. Its axioms are
+`propext` and `Quot.sound`. The 12 branches of shard (112, 10) are checked
+in three `decide +kernel` chunks, and the original statement follows from
+them. On a fresh stage, run
+`python3 -B stage-split-pairpackedthird.py "$STAGE" --a 112 --t 10` after
+the FourPoint splits. All 28 `PairPackedThirdTest` modules and
+`PairPackedShard112Split` then passed. This strict prefix covers 96 of
+10,464 modules. The terminal 149 audit remains pending.
+[PairPackedThirdTest receipt](clean149-claude-pairpackedthird.log)
