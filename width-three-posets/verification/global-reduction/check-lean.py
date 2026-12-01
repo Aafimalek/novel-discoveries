@@ -19,6 +19,7 @@ from pathlib import Path
 import re
 import subprocess
 import tarfile
+import time
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location(
@@ -30,15 +31,15 @@ NEEDED = ("JointBranchOrderDraft", "WeightedClipping", "WeightedAntitone", "Weig
           "WeightedBranchGap", "WeightedAnchorRanks", "GateBounds", "CutPropagation")
 SOURCES = tuple(s for s in wbp.SOURCES if s[0].stem in NEEDED) + (
     (HERE / "GlobalReduction.lean",
-     "0000000000000000000000000000000000000000000000000000000000000000", True),
+     "12a9a54b546d56fc6463aa1386eb48d6a7ce3562ff9cb57ee6704a2b029288cb", True),
     (HERE / "DualReduction.lean",
-     "0000000000000000000000000000000000000000000000000000000000000000", True),
+     "16163879dc02357effb1022d67369988ef05bf3c914f7a6b7a67e4bade330a8a", True),
     (HERE / "ForkCuts.lean",
-     "0000000000000000000000000000000000000000000000000000000000000000", True),
+     "3bfb5fc40f26d9782fe938a113a6a2ccfa71623a1509e4ab2c2692af63ce4989", True),
     (HERE / "LinearExtensionCount.lean",
-     "0000000000000000000000000000000000000000000000000000000000000000", True),
+     "b5462f4fb8767be07a6e1a22beeeb52a7de3273fbb9676fbab5429d2da805874", True),
     (HERE / "Counterexample10.lean",
-     "0000000000000000000000000000000000000000000000000000000000000000", True),)
+     "b7a72d15024a9a3265552f2e4e54ae39269803d8a3334680a355ac7bd9fcd90f", True),)
 NEW = {"GlobalReduction", "DualReduction", "ForkCuts", "LinearExtensionCount", "Counterexample10"}
 THEOREMS = {
     "BlockPropagation.exists_downset_twins",
@@ -81,6 +82,10 @@ THEOREMS = {
     "BlockPropagation.singleCertificate_of_outsideGate_le",
     "BlockPropagation.singleCertificate_iff_of_top",
     "BlockPropagation.two_le_outsideGate_of_fork",
+    "BlockPropagation.card_earlierGate_eq",
+    "BlockPropagation.outside_of_weightedCertificate",
+    "BlockPropagation.weightedCertificate_of_top",
+    "BlockPropagation.cutCertificate_iff_of_top",
     "LinearExtensionCount.mem_exts",
     "LinearExtensionCount.nodup_exts",
     "LinearExtensionCount.natCard_mem",
@@ -89,6 +94,8 @@ THEOREMS = {
     "LinearExtensionCount.jointComparisonCount_eq",
     "BlockPropagation.Counterexample.exts_length",
     "BlockPropagation.Counterexample.t_eq",
+    "BlockPropagation.Counterexample.listed_counts",
+    "BlockPropagation.Counterexample.jcc_eq",
     "BlockPropagation.Counterexample.high_counts",
     "BlockPropagation.Counterexample.high",
     "BlockPropagation.Counterexample.not_globalCertificateReduction",
@@ -105,13 +112,30 @@ def main():
     parser.add_argument("--memory", type=int, default=2450)
     parser.add_argument("--only-new", action="store_true",
                         help="reuse an existing build directory; rebuild the new modules only")
+    parser.add_argument("--min-windows-free-kb", type=int,
+                        help="wait before each Lean process for this amount of free host RAM")
     args = parser.parse_args()
+    if args.min_windows_free_kb is not None and (os.name != "nt" or args.min_windows_free_kb < 1):
+        parser.error("--min-windows-free-kb requires Windows and a positive threshold")
+
+    def memory_gate():
+        if args.min_windows_free_kb is None:
+            return
+        command = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                   "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory"]
+        while True:
+            free = int(subprocess.check_output(command, text=True).strip())
+            if free >= args.min_windows_free_kb:
+                return
+            print(f"Free host RAM {free} KB; waiting for {args.min_windows_free_kb} KB", flush=True)
+            time.sleep(60)
     if not args.lean_path:
         raise SystemExit("provide --lean-path or LEAN_PATH")
     rev = subprocess.check_output(["git", "-c", f"safe.directory={args.mathlib.resolve().as_posix()}",
                                    "-C", str(args.mathlib), "rev-parse", "HEAD"], text=True).strip()
     if rev != wbp.MATHLIB:
         raise ValueError(f"Mathlib checkout at {rev}")
+    memory_gate()
     version = subprocess.check_output([args.lean, "--version"], text=True)
     if f"commit {wbp.COMMIT}," not in version:
         raise ValueError(version)
@@ -135,6 +159,7 @@ def main():
             command.append("-DwarningAsError=true")
         command += ["-o", f"{module}.olean", f"{module}.lean"]
         print("$ " + " ".join(command), f"(in {directory.name})", flush=True)
+        memory_gate()
         result = subprocess.run(command, cwd=directory, env=env, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         print(result.stdout, end="", flush=True)
@@ -151,7 +176,7 @@ def main():
             continue
         source = path.read_bytes().replace(b"\r\n", b"\n")
         actual = sha256(source).hexdigest()
-        if path.stem not in NEW and actual != digest:
+        if digest != "0" * 64 and actual != digest:
             raise ValueError(f"unexpected SHA-256 {actual} for {path}")
         (build / path.name).write_bytes(source)
         print(f"{actual}  {path.name}", flush=True)

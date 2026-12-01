@@ -160,6 +160,12 @@ theorem jcc_eq (a b : Ex) : jointComparisonCount (n := Fintype.card Ex) a b = cn
   rw [card_ex, jointComparisonCount_eq univ card_ex univ_len univ_nodup univ_all]
   rfl
 
+/-- The comparison counts in the same order as the pairs in `nofork`. -/
+theorem listed_counts :
+    nofork.map (fun pair => cnt pair.1 pair.2) =
+      [431, 516, 596, 495, 483, 566, 605, 453, 514, 441, 466, 466, 441] := by
+  decide +kernel
+
 theorem high_counts : ∀ a b : Ex, nofork.contains (key a b) = true → 2 * 637 < 3 * cnt a b := by
   decide +kernel
 
@@ -192,6 +198,8 @@ theorem hasBalancedPair : HasBalancedPair Ex := by
 #print axioms not_globalCertificateReduction_of_high
 #print axioms exts_length
 #print axioms t_eq
+#print axioms listed_counts
+#print axioms jcc_eq
 #print axioms high_counts
 #print axioms high
 #print axioms not_globalCertificateReduction

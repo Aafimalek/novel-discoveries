@@ -1,0 +1,16 @@
+Python 3.13.17
+Commands run from width-three-posets/verification/global-reduction
+python -B find-gap-certificates.py gap-certificates.json
+n=10: {"0": 4, "1": 2, "2": 3}
+n=11: {"0": 65, "1": 97, "2": 35, "3": 2}
+python -B check-gap-certificates.py gap-certificates.json
+10301fb41ca9e02eb527f12ce1747297df4a3d7b02e28281b137412c1a0877cf  gap-certificates.json
+06c8371b3ec8bfb8331c4104f546111e0405814860b7940e9ffa8d2602612d90  codex-census-10-failures.json (LF)
+n=10: independently verified 9 certificates {"0": 4, "1": 2, "2": 3}
+4634ee14ecac966e264a06adb6c534de380485132ec7f335f899799315c44aba  codex-census-11-failures.json (LF)
+n=11: independently verified 199 certificates {"0": 65, "1": 97, "2": 35, "3": 2}
+Replay source SHA-256 (LF)
+fecf83e1929b41e6126f0102b127d1c72a29319831f8591fa7a60e89975edae0 find-gap-certificates.py
+d0c53e39daa47f41f0db0c061ca452c92f14a526ac87a08ade6899514e15358b check-gap-certificates.py
+8b748e377a74f40a75711eea3c3481d85ad62ebe7ca1bf58aeccef77ab14d936 independent.py
+77e7330d88f3d4705f6a194c43bf03e86735222033ea2c2bf5f6e4ab5d56806e posets.py

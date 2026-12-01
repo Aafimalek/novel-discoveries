@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+386313742f81e2d0118a25666f19bc419d9499129cec3b4d0a3fcac74398a53e  width-joint-exact-replay.tar.gz
+lake env python check-lean.py FRESH_BUILD --lean PINNED_LEAN --mathlib PINNED_MATHLIB --memory 2450 --min-windows-free-kb 2500000
+Archived prerequisites compiled separately. This evidence covers the strict DualReduction module.
+16163879dc02357effb1022d67369988ef05bf3c914f7a6b7a67e4bade330a8a  DualReduction.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o DualReduction.olean DualReduction.lean (in lean-first)
+'WidthThree.BlockPropagation.widthAtMostThree_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.notChain_dual' depends on axioms: [Quot.sound]
+'WidthThree.BlockPropagation.natCard_ranking_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.jointComparisonCount_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.hasBalancedPair_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.dualReduction_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.widthThreeConjecture_of_dualReduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+fa2dfc18e30866ea8c396da0448e0478057d9ccf34ad4993e4e298b82fd4d7fd  DualReduction.olean

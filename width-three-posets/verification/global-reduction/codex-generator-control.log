@@ -1,0 +1,27 @@
+C++ canonical forms compared as sets with posets.generate(7) for every level
+g++ -std=c++20 -O2 -Wall -Wextra -Werror generate-width-three.cpp -o generate-width-three
+./generate-width-three 1 7 > generated-7.txt
+python3 census-dual.py 7 --classes generated-7.txt --dump width-small-failures.json
+level 1 classes 1
+level 2 classes 2
+level 3 classes 5
+level 4 classes 15
+level 5 classes 55
+level 6 classes 245
+level 7 classes 1285
+{1: 1, 2: 2, 3: 5, 4: 15, 5: 55, 6: 245, 7: 1285}
+{"n": 1, "classes": 1, "posets": 0, "chain_witness": 0, "fork_witness": 0, "primal_fail": 0, "dual_of_fail_certified": 0, "both_fail": 0, "seconds": 0.0}
+{"n": 2, "classes": 2, "posets": 1, "chain_witness": 1, "fork_witness": 0, "primal_fail": 0, "dual_of_fail_certified": 0, "both_fail": 0, "seconds": 0.0}
+{"n": 3, "classes": 5, "posets": 4, "chain_witness": 4, "fork_witness": 0, "primal_fail": 0, "dual_of_fail_certified": 0, "both_fail": 0, "seconds": 0.0}
+{"n": 4, "classes": 15, "posets": 14, "chain_witness": 14, "fork_witness": 0, "primal_fail": 0, "dual_of_fail_certified": 0, "both_fail": 0, "seconds": 0.0}
+{"n": 5, "classes": 55, "posets": 54, "chain_witness": 54, "fork_witness": 0, "primal_fail": 0, "dual_of_fail_certified": 0, "both_fail": 0, "seconds": 0.0}
+{"n": 6, "classes": 245, "posets": 244, "chain_witness": 244, "fork_witness": 0, "primal_fail": 0, "dual_of_fail_certified": 0, "both_fail": 0, "seconds": 0.1}
+{"n": 7, "classes": 1285, "posets": 1284, "chain_witness": 1284, "fork_witness": 0, "primal_fail": 0, "dual_of_fail_certified": 0, "both_fail": 0, "seconds": 0.7}
+Exact new and e455794 ideal DP matrices compared for every posets.generate(7) class and its transpose
+1 2
+2 6
+3 16
+4 46
+5 156
+6 646
+7 3216

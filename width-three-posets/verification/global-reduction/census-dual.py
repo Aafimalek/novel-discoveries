@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Census of the dual-closed global statement: P or its dual has a certified good pair.
 
-`DualCertificateReduction` (GlobalReduction.lean) asks, for every width<=3
+`DualCertificateReduction` (DualReduction.lean) asks, for every width<=3
 poset P that is not a chain, for a CertifiedGoodPair in P or in the order dual
 of P.  This script decides, for every isomorphism class with at most NMAX
 elements, whether P has a certified good pair ("primal verdict"), with early
@@ -26,7 +26,10 @@ stored as tuples.  Linear-extension counts are exact integers.
 Usage: python census-dual.py NMAX [NMIN] [--dump FILE]
   --dump FILE  write the primal failures and their duals (JSON) to FILE
 """
+import argparse
 import json
+from itertools import groupby
+from pathlib import Path
 import sys
 import time
 
@@ -115,31 +118,49 @@ def stream_level(prev, n):
             yield C
 
 
-def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    nmax = int(args[0])
-    nmin = int(args[1]) if len(args) > 1 else 1
-    dump = sys.argv[sys.argv.index("--dump") + 1] if "--dump" in sys.argv else None
-    if dump:
-        args = [a for a in args if a != dump]
-    t0 = time.time()
+def python_levels(nmax, nmin):
     level = [canonical((0,))]
-    dumped = []
     for n in range(1, nmax + 1):
-        keep = n < nmax
-        source = level if n == 1 else stream_level(level, n)
-        nxt = []
+        source = iter(level) if n == 1 else stream_level(level, n)
+        if n < nmax:
+            level = list(source)
+            source = iter(level)
+        if n >= nmin:
+            yield n, source
+
+
+def input_rows(lines):
+    for number, line in enumerate(lines, 1):
+        n, *down = map(int, line.split())
+        if len(down) != n or not 1 <= n <= 11 or any(not 0 <= d < 1 << n for d in down):
+            raise ValueError(f"invalid downset row at line {number}")
+        yield tuple(down)
+
+
+def input_levels(lines, nmax, nmin):
+    next_n = nmin
+    for n, source in groupby(input_rows(lines), key=len):
+        if n != next_n or n > nmax:
+            raise ValueError(f"expected level {next_n}, received {n}")
+        yield n, source
+        next_n += 1
+    if next_n <= nmax:
+        raise ValueError(f"class stream stopped before level {next_n}")
+
+
+def run(levels):
+    t0 = time.monotonic()
+    dumped = []
+    for n, source in levels:
         st = {"classes": 0, "posets": 0, "chain_witness": 0, "fork_witness": 0,
               "primal_fail": 0, "dual_of_fail_certified": 0, "both_fail": 0}
         fails = []
         for P in source:
             st["classes"] += 1
             if st["classes"] % 100000 == 0:
-                print(json.dumps({"progress_n": n, **st, "seconds": round(time.time() - t0, 1)}),
+                print(json.dumps({"progress_n": n, **st, "seconds": round(time.monotonic() - t0, 1)}),
                       file=sys.stderr, flush=True)
-            if keep:
-                nxt.append(P)
-            if n < nmin or is_chain(P):
+            if is_chain(P):
                 continue
             st["posets"] += 1
             w, t, N = certified_pair(P)
@@ -156,15 +177,31 @@ def main():
             else:
                 st["dual_of_fail_certified"] += 1
             fails.append(rec)
-        if n >= nmin:
-            print(json.dumps({"n": n, **st, "seconds": round(time.time() - t0, 1)}), flush=True)
-            for r in fails:
-                print(json.dumps(r), flush=True)
-            dumped += fails
-        if keep:
-            level = nxt
-    if dump:
-        json.dump(dumped, open(dump, "w"))
+        print(json.dumps({"n": n, **st, "seconds": round(time.monotonic() - t0, 1)}), flush=True)
+        for row in fails:
+            print(json.dumps(row), flush=True)
+        dumped.extend(fails)
+    return dumped
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("nmax", type=int)
+    parser.add_argument("nmin", type=int, nargs="?", default=1)
+    parser.add_argument("--dump", type=Path)
+    parser.add_argument("--classes", help="certify a class stream from generate-width-three; use - for stdin")
+    args = parser.parse_args()
+    if not 1 <= args.nmin <= args.nmax <= 11:
+        parser.error("expected 1 <= NMIN <= NMAX <= 11")
+    if args.classes == "-":
+        dumped = run(input_levels(sys.stdin, args.nmax, args.nmin))
+    elif args.classes is not None:
+        with Path(args.classes).open() as source:
+            dumped = run(input_levels(source, args.nmax, args.nmin))
+    else:
+        dumped = run(python_levels(args.nmax, args.nmin))
+    if args.dump:
+        args.dump.write_text(json.dumps(dumped) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

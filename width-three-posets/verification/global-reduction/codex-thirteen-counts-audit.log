@@ -1,0 +1,26 @@
+Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Fresh target uses the checked dependencies pinned in codex-counterexample10-audit.log.
+b7a72d15024a9a3265552f2e4e54ae39269803d8a3334680a355ac7bd9fcd90f Counterexample10.lean
+['C:\\Users\\aafim\\.elan\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe', '-j1', '-M2450', '-DwarningAsError=true', '-o', 'Counterexample10.olean', 'Counterexample10.lean']
+'WidthThree.BlockPropagation.Counterexample.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.notChain' depends on axioms: [propext]
+'WidthThree.BlockPropagation.Counterexample.good_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.no_certifiedGoodPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.not_globalCertificateReduction_of_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.exts_length' depends on axioms: [propext]
+'WidthThree.BlockPropagation.Counterexample.t_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.listed_counts' depends on axioms: [propext]
+'WidthThree.BlockPropagation.Counterexample.jcc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.high_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.not_globalCertificateReduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.Counterexample.hasBalancedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+dd30ebb0b6e7ba4df88fc4b5384f856fb10601f0df94c3d6d11c615d9200dc33  Counterexample10.olean
+Two optional mapped-ranking wrappers failed to elaborate. The final proof checks the exact vector and the pointwise equality with the actual ranking counts.

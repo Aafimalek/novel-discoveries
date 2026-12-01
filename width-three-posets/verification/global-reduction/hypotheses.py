@@ -28,29 +28,29 @@ def extension_counts(down):
     """Return (t, N) with N[a][b] = #linear extensions with a before b."""
     n = len(down)
     full = (1 << n) - 1
-    ids = sorted(ideals(down), key=popcount)
-    f = {0: 1}
+    # Every transition adds one bit, so ordinary mask order is topological.
+    ids = sorted(ideals(down))
+    successors = {
+        I: [(v, I | (1 << v)) for v in bits(full ^ I) if not down[v] & ~I]
+        for I in ids
+    }
+    f = dict.fromkeys(ids, 0)
+    f[0] = 1
     for I in ids:
-        if I == 0:
-            continue
-        f[I] = sum(f[I ^ (1 << v)] for v in bits(I)
-                   if not any((down[w] >> v) & 1 for w in bits(I)))
+        for _, J in successors[I]:
+            f[J] += f[I]
     g = {full: 1}
-    for I in reversed(ids):
-        if I == full:
-            continue
-        g[I] = sum(g[I | (1 << v)] for v in bits(full & ~I) if down[v] & ~I == 0)
+    for I in reversed(ids[:-1]):
+        g[I] = sum(g[J] for _, J in successors[I])
     N = [[0] * n for _ in range(n)]
     for I in ids:
-        if I == full:
-            continue
-        for v in bits(full & ~I):
-            if down[v] & ~I == 0:
-                contrib = f[I] * g[I | (1 << v)]
-                for w in bits(full & ~I & ~(1 << v)):
-                    N[v][w] += contrib
-    t = g[0]
-    return t, N
+        for v, J in successors[I]:
+            # Each extension with v before w contributes at the unique edge
+            # that first inserts v, while w is still outside the ideal.
+            contrib = f[I] * g[J]
+            for w in bits(full ^ J):
+                N[v][w] += contrib
+    return g[0], N
 
 
 def has_balanced(t, N, down):

@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+386313742f81e2d0118a25666f19bc419d9499129cec3b4d0a3fcac74398a53e  width-joint-exact-replay.tar.gz
+3bfb5fc40f26d9782fe938a113a6a2ccfa71623a1509e4ab2c2692af63ce4989  ForkCuts.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o ForkCuts.olean ForkCuts.lean (in lean-first)
+'WidthThree.BlockPropagation.card_pooledUpper_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.outsideGate_le_of_singleCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.singleCertificate_of_outsideGate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.singleCertificate_iff_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.two_le_outsideGate_of_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.card_earlierGate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.outside_of_weightedCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.weightedCertificate_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.cutCertificate_iff_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+e2e72f81e1dd381c8a60aec68dcd3f56c5de08295c2a511411d5fe6340e11a33  ForkCuts.olean
