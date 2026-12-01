@@ -214,3 +214,17 @@ after `stage-lean436-lint-fixes.py`. Several generated shards stopped at
 about 2.5 GB with a stuck kernel reduction. `CachedThird117Part4` passes
 at `-M6000`. The replayer therefore retries any failure that peaked at 90%
 of its `-M` at `-M6000`.
+
+**Parallel checkpoint.** By 17:07 on 2026-12-01, 5,126 of the 10,464
+modules carried receipts. Modules 1–114 passed in the strict serial
+replay. Of the 4,998 ledger rows after that point, 4,968 modules passed
+at `-M2450` and 30 needed `-M6000`, all with a 3600 s timeout. The ledger
+lists every module with its `-M`, time and hashes. `Profile158` took
+734 s at `-M2450`. Further strict-lint repairs, all in
+`stage-lean436-lint-fixes.py`, cover two cached-shard reindexing proofs,
+one unused simp argument in `CachedSearchTree` and two no-op tactics in
+`RealReduction`. The axiom audit covers every `#print axioms` result in
+the verified logs. It finds only `propext`, `Classical.choice` and
+`Quot.sound`. The terminal 149 audit remains pending.
+[Parallel receipt](clean149-claude-parallel.log),
+[ledger](clean149-claude-parallel-ledger.tsv)
