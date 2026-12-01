@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xurl}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\PrE}{\Pr}
+\newcommand{\repo}{https://github.com/Aafimalek/novel-discoveries/tree/research/parallel-foundations/width-three-posets}
+\title{Balanced pairs in two-arm poset branches:\ finite cutoffs and weighted rank pooling}
+\author{Aafi Khan Malek\\[-2pt]
+\small Independent researcher, Ahmedabad, India\\[-2pt]
+\small \href{mailto:aafimalek2032@gmail.com}{aafimalek2032@gmail.com}}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give two sufficient conditions for a balanced pair among marked points of
+a finite partially ordered set. For a branch with arms of lengths two and
+three, the conditions give the probability thresholds $7/30$ and, with an
+extra comparison, $1/4$. For two arms of arbitrary finite lengths below a
+common chain prefix of length $h$, cross comparisons at offsets $d,e$
+suffice when $de\le(h-1)(d+e)$. The common ingredient is monotonicity of
+linear-extension cutoff counts for each fixed branch order. In the first
+case we use exact finite inequalities and exhibit a sharp obstruction
+for the counting relaxation. In the second we transfer weighted rank
+inequalities to extension counts. Lean~4 checks the two sufficient
+conditions. Neither solves the full width-three case of the
+$1/3$--$2/3$ conjecture.
+\end{abstract}
+
+\noindent\textbf{Keywords:} partially ordered sets, balanced pairs, linear
+extensions, $1/3$--$2/3$ conjecture, Lean \\
+\textbf{MSC 2020:} 06A07, 05A20
+
+\section{The two-by-three branch}
+For a finite poset $P$, let $e(P)$ be its number of linear extensions.
+Write $u\prec_L v$ when $u$ precedes $v$ in an extension $L$, and write
+$\PrE(u\prec v)$ for the probability under the uniform choice of $L$.
+A pair of distinct elements is balanced if that probability belongs to
+$[1/3,2/3]$. The $1/3$--$2/3$ conjecture asks for a balanced pair in every
+finite non-chain. Brightwell, Felsner and Trotter established a general
+bound below $1/3$ \cite{bft}; a recent preprint by Aires, Chan, Pak and
+Panova improves that bound by a positive amount \cite{acpp}.
+Linial's width-two case and Sah's quantitative strengthening concern
+the best comparison anywhere in the poset \cite{linial,sah}.
+Both results locate a balanced comparison in a specified subset of an
+otherwise unrestricted ambient poset. Section~\ref{sec:weighted} treats
+arbitrary arm lengths under different local order assumptions. It does not
+subsume the finite theorem below: its common prefix must have length at
+least two.
+
+\begin{theorem}\label{thm:main}
+Let $a,b,x,X,y,Y,Z$ be distinct elements of $P$, and suppose that
+$b\not\le_P a$ and every strict predecessor of $a$ is a strict
+predecessor of $b$. Suppose further that
+\[
+S=\{z\in P:b\le_P z,\ a\not<_P z\}
+  =\{b,x,X,y,Y,Z\},\qquad
+b<_P x<_P X,\quad b<_P y<_P Y<_P Z.
+\]
+Set $p=\PrE(a\prec b)$. There is a balanced pair among these seven
+elements if $p\le7/30$, or if $x<_P Z$ and $p\le1/4$.
+Other cross-arm comparisons are allowed.
+\end{theorem}
+
+\section{From extensions to cutoff mixtures}
+There are ten ways to interleave $(x,X)$ and $(y,Y,Z)$ after $b$.
+Use $\sigma$ for such an induced order of $S$ and, for $0\le j\le6$,
+let $q_{\sigma,j}$ count extensions with induced order $\sigma$ in
+which exactly $j$ members of $S$ precede $a$.
+
+\begin{lemma}\label{lem:monotone}
+For every $\sigma$, $q_{\sigma,j+1}\le q_{\sigma,j}$ for $0\le j<6$.
+\end{lemma}
+\begin{proof}
+For an extension counted at $j+1$, exchange $a$ with the last preceding
+member $u$ of $S$. Moving $a$ earlier is legal: each of its strict
+predecessors precedes $b$ in the poset and thus precedes $u$.
+Moving $u$ later is legal as well. If a strict successor $z$ of $u$
+occurred between $u$ and $a$, then $b\le_P z$. Moreover $a\not<_P z$,
+since $z$ preceded $a$ in the extension. Thus $z\in S$, contrary to
+the choice of $u$. The exchange preserves $\sigma$ and decreases the
+cut by one. The first member of $S$ after $a$ in the resulting extension
+is $u$, so the exchange can be reversed. This gives the injection.
+\end{proof}
+
+Write $q_{\sigma,7}=0$ and $w_{\sigma,k}=q_{\sigma,k}-q_{\sigma,k+1}$
+for $0\le k\le6$. Thus the histogram is a nonnegative integer mixture
+of 70 components. Component $(\sigma,k)$ consists of one occurrence
+of each cut $j=0,\dots,k$ and has mass $k+1$.
+Let $C_{\sigma,k}(u,v)$ count its cuts with $u\prec v$. For $u,v\in S$
+this is either $0$ or $k+1$, according to $\sigma$. For $v\in S$ of
+zero-based rank $r_\sigma(v)$,
+\[
+ C_{\sigma,k}(a,v)=\min\{k+1,r_\sigma(v)+1\},
+ \qquad C_{\sigma,k}(v,a)=k+1-C_{\sigma,k}(a,v).
+\]
+The extension count for a comparison is therefore
+$C(u,v)=\sum_{\sigma,k}w_{\sigma,k}C_{\sigma,k}(u,v)$ and the total
+mass is $N=\sum_{\sigma,k}w_{\sigma,k}(k+1)=e(P)$.
+If $x<_P Z$, all weights on orders with $Z$ before $x$ vanish.
+
+\section{Eliminating strict-majority orders}
+Assume no pair among the seven is balanced. Direct each pair in the
+direction whose extension fraction is strictly greater than $2/3$.
+A directed triangle is impossible: by the union bound, its three
+events would have a common extension, whereas no linear order can
+realize a directed cycle. A tournament with no directed triangle is
+transitive, since $u$ before $v$ and $v$ before $w$ force $u$ before
+$w$. The resulting total order begins with $b$: it precedes the five
+arm elements in every extension, and $\PrE(b\prec a)=1-p>2/3$
+under either hypothesis. There are 60 possible such orders, obtained
+from the ten interleavings and the six placements of $a$ after $b$.
+
+For a nonnegative list of comparison coefficients $c=(c_{uv})$,
+let $\Phi_c(C)=\sum c_{uv}C(u,v)$, $B=c_{ba}$, and
+$T=\sum_{uv\ne ba}c_{uv}$. Table~\ref{tab:cert} lists 25 coefficient
+vectors. The exact checks in the supplement show:
+\begin{enumerate}
+\item For each listed row and each of the 70 components,
+\[
+ 30\Phi_c(C_{\sigma,k})\le (23B+20T)(k+1),\qquad T>0.
+\]
+\item Every possible majority order directs all the comparisons with
+positive coefficient in at least one row forward. If $a$ is not
+immediately after $b$, one may choose a row with $B=0$.
+\end{enumerate}
+For the $7/30$ bound, sum the first inequality over the mixture and
+choose a row as in item 2. Its $ba$ term contributes at least
+$23BN/30$ and its other terms strictly more than $20TN/30$.
+This contradicts the summed inequality.
+
+For the restricted $1/4$ bound, the same rows with $B=0$ dispose
+of the 50 later placements. With $a$ immediately after $b$, use
+one of the following coefficient vectors, according to which arm
+begins first in the majority order:
+\[
+ c_X=12\,ba+6\,ax+2\,xy+xY,\qquad
+ c_Y=12\,ba+6\,ay+2\,yx+yX.
+\]
+Here a symbol such as $xy$ denotes the comparison $x\prec y$.
+Each active component satisfies $\Phi_c\le15(k+1)$; for $c_X$ the
+check uses only orders with $x$ before $Z$, and for $c_Y$ it uses
+all orders. In either case $C(b,a)\ge 3N/4$ and the other three
+comparisons are strong. Hence $\Phi_c>12(3N/4)+9(2N/3)=15N$,
+a contradiction. This proves Theorem~\ref{thm:main}.
+
+\section{An explicit width-three family}
+Let $m\ge 6$. Start with $a$ isolated and with the two arms
+$b<x<X$ and $b<y<Y<Z$. Put two chains $U=(u_1,\ldots,u_m)$
+and $V=(v_1,\ldots,v_{m+1})$ above all of $a,X,Y$; impose only
+the transitive consequences of these relations. The elements of
+$U$ and $V$ are incomparable with $Z$. We have three covering chains
+$(b,x,X,U)$, $(y,Y,Z)$ and $(a,V)$ and the three-element antichain
+$\{a,x,y\}$, so the width is exactly three. The exclusive upset of
+$b$ relative to $a$ is the specified branch, and the predecessor
+hypothesis holds because $a$ is minimal.
+
+\begin{proposition}
+Set $k=2m+1$ and $C=\binom{k}{m}$. There are $(36k+70)C$ linear
+extensions of this poset, of which $(6k+10)C$ have $a$ before $b$
+and $(18k+28)C$ have $x$ before $y$.
+\end{proposition}
+\begin{proof}
+Let $D=\{b,x,X,y,Y\}$. The six possible orders of $D$ arise from
+shuffling the two arms of length two after $b$. Cut each extension
+just after the completion of $D\cup\{a\}$; the two exterior chains
+have not yet started. If $Z$ is still absent, insert $a$ in any of
+six slots in an order of $D$. This yields 36 prefixes, of which six
+have $a$ before $b$ and 18 have $x$ before $y$. Each has $(k+1)C$
+completions: independently shuffle the exterior chains and place $Z$
+in one of $k+1$ slots.
+
+If $Z$ is present in the prefix, first suppose it precedes the last
+element of $D$. Across the six orders of $D$ it can be placed in
+four slots after $Y$ but before the last element: one in $bx yY X$,
+one in $by xY X$, and two in $byY xX$. Only the first of these
+orders has $x$ before $y$. For each resulting
+word insert $a$ into any of seven slots, exactly one of which is
+before $b$. This gives 28 prefixes, of which four have $a$ before
+$b$ and seven have $x$ before $y$. Otherwise $Z$ follows all of $D$
+and precedes $a$ (which must finish the prefix). This gives six
+additional prefixes, of which none has $a$ before $b$ and three
+have $x$ before $y$. Each prefix containing $Z$ has $C$ completions.
+Adding the contributions proves all three counts.
+\end{proof}
+
+Thus $\PrE(a\prec b)=(6k+10)/(36k+70)<1/6$, so
+Theorem~\ref{thm:main} gives a balanced comparison within the branch
+and $a$. The exact counts also identify $x,y$ as one such pair.
+The ambient posets have disjoint three-element antichains
+$\{a,x,y\}$ and $\{Z,u_1,v_1\}$, and $Z$ has at least $2m+1$
+incomparable partners. The cover graph contains the cycle
+$b,x,X,u_1,Y,y,b$. Thus neither Fathi's no-disjoint-antichains
+hypothesis nor the width-three incomparability bound stated in
+that preprint \cite{fathi} applies to this family. This is a
+comparison of hypotheses, not a claim that the family lacks other
+balanced comparisons. A separate exact counting program audits
+the displayed formulas on finite instances.
+
+\section{A sharp obstruction in the counting model}
+The relaxation alone cannot raise $7/30$ even to $1/4$ without
+the extra relation. In the order $bxXyYZ$ put weight $5s$ on each
+cut $0$ through $3$, and additional weight $t$ on cuts $0,1$.
+In the order $byYZxX$ put weight $2s$ on each cut $0$ through $4$.
+For $0<t<9s$ the majority order is $baxXyYZ$, with every forward
+comparison strictly above $2/3$; the total mass is $30s+2t$ and
+$p=(7s+t)/(30s+2t)$. With $s=2,t=1$ this gives $15/62$ and
+no balanced comparison. The probabilities can approach $7/30$
+from above. For each forward pair the excess of three times its count
+over twice the mass is linear in $s,t$. The audit checks it is
+nonnegative at $t=0$ and $t=9s$, with at least one strict endpoint;
+this proves strict positivity throughout the indicated open interval.
+These are histograms, not a construction of a poset.
+
+\section{Asymmetric diagonal gates}\label{sec:weighted}
+We now use the same fixed-order cutoff principle for branches with no
+bound on their arm lengths. The conclusion in this setting is a balanced
+comparison with the distinguished element $a$.
+
+\subsection{Statement}
+Let \(a,b\) be
+incomparable in a finite poset. Every strict predecessor of \(a\)
+is strictly below \(b\). Assume that the probability \(\PrE(a\prec b)\)
+is at most \(1/2\). The exclusive branch
+\[
+ S=\{z:\ b\le z,\ a\not\le z\}
+\]
+consists of a common \(b\)-first chain prefix of length \(h\ge2\),
+below two internally ordered arms \(X=(x_0,\ldots)\) and
+\(Y=(y_0,\ldots)\). The two rails partition the remaining branch
+points; either may be empty. For nonnegative integers \(d,e\),
+assume \(x_i<y_{i+d}\) and \(y_j<x_{j+e}\) whenever the indicated
+endpoints exist. Additional cross relations are allowed.
+
+\begin{theorem}\label{thm:weighted}
+If \(de\le(h-1)(d+e)\), some \(z\in S\) makes the comparison
+\(a\prec z\) balanced. This suffices for arbitrary finite rail lengths.
+\end{theorem}
+The \href{https://github.com/Aafimalek/novel-discoveries/tree/b6e15ab63380419495d7fe9813427c704283e869/width-three-posets/verification/diagonal-gated-two-arm-branches/lean-asymmetric-weighted-class}{Lean endpoint}
+is \texttt{WidthThree.Diagonal.Labels.balanced\_of\_diagonal\_product}.
+The independent typed audit states
+\(N\le3C(a<z)\le2N\) for ranking count \(N\).
+The strict replay on Lean 4.36.0 uses only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The exact gate and good-pair hypotheses are essential to the stated
+scope; general width three is not claimed.
+
+\subsection{Weighted count transfer}
+Fix one induced branch order and let \(c_k\) count ambient rankings
+with exactly \(k\) branch points before \(a\) in that order. As in the finite case, we retain the ambient extension counts for each order rather than averaging induced orders uniformly.
+The \href{https://github.com/Aafimalek/novel-discoveries/commit/2c65834be82b6d2f1dc072a26c8f4c7994bcb946}{fixed-order swap lemma}
+makes \(c_k\) nonincreasing. Append zero beyond the last cut
+and put \(w_t=c_{t-1}-c_t\ge0\). For a branch point of one-based
+rank \(r\), the count for \(a\) before that point in the fixed order is
+\[
+ F(r)=\sum_{k<r}c_k=\sum_{t\ge1}w_t\min(r,t).
+\]
+Suppose every induced order satisfies
+\(p r_x+q r_y\le(p+q)(r_u+r_v)\), for fixed nonnegative
+integer weights \(p,q\). For each threshold \(t\),
+\[
+ p\min(r_x,t)+q\min(r_y,t)
+ \le(p+q)\min(r_u+r_v,t)
+ \le(p+q)(\min(r_u,t)+\min(r_v,t)).
+\]
+The first inequality follows by bounding the left side both by
+\(p r_x+q r_y\) and by \((p+q)t\). Summing with coefficients \(w_t\)
+and then across induced orders gives the corresponding ambient count
+inequality. This does not require independent cuts or equal weighting
+of distinct induced orders.
+
+\subsection{Application to the two first high comparisons}
+The \href{https://github.com/Aafimalek/novel-discoveries/tree/5b1476e2b00d787dc6ae630fefd4b8510d0e50e3/width-three-posets/verification/diagonal-gated-two-arm-branches/lean-complete-rank-only-class}{checked
+unweighted assembly} handles the prefix, final cuts, and the cases
+with no high comparison or with high comparisons in just one rail.
+For the remaining case, assume no balanced comparison and take the
+first high points \(x_i,y_j\), where high means probability strictly
+above \(2/3\) and low means strictly below \(1/3\). Put
+\[
+ B=h+i+j+1,\quad \delta=i-j,\quad
+ M=\max\{\min(i,j),|\delta|\}.
+\]
+The fixed two low anchors \(u,v\) selected in the
+\href{https://github.com/Aafimalek/novel-discoveries/tree/1ec4dfe997e57556815c849c30fb2cc4c384428e/width-three-posets/verification/diagonal-gated-two-arm-branches/lean-all-fixed-anchors}{checked
+anchor argument} have \(r_u+r_v\ge B+(h-1)+M\) in every induced order.
+The earlier head has rank at most \(B\). If \(x_i\) is later its
+rank is at most \(B+d+\delta\); if \(y_j\) is later the bound is
+\(B+e-\delta\). These gate bounds remain valid at finite ends:
+if a gate endpoint is absent the opposing rail ends before that
+index. Weight the first high ranks by \(e,d\), respectively. Their
+weighted excess over \((d+e)B\) is at most
+\(de+e\delta\) or \(de-d\delta\), in either case at most
+\((d+e)((h-1)+M)\). Weighted pooling therefore contradicts
+the two high comparisons and the two low anchor comparisons
+when \(d+e>0\). If both offsets vanish and there are two heads,
+the gates at index zero would force opposite strict orders.
+This completes the change to the existing finite case assembly.
+
+
+When $h=4$, offsets $(4,12)$ satisfy the product criterion but not the
+earlier sufficient condition $\max(d,e)\le2h-2$. More generally, if one
+offset is at most $h-1$, the criterion does not put an upper bound on
+the other. This compares two sufficient conditions, not the scope of
+the other results on balanced pairs cited above.
+
+\section{Reproducibility}
+The \href{\repo/verification/two-by-three-balanced}{Lean package}
+proves \texttt{WidthThree.balanced\_of\_twoByThreeShape}. It checks
+the actual extension counts, their antitone histogram, the exact
+cutoff decomposition, the strict-majority order classification,
+and the finite inequalities. The replay used Lean 4.36.0 and the
+pinned Mathlib in the package. The theorem audit lists only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+An independent short Python audit accompanies the finite result. The weighted result has its own linked typed audit and strict replay. The original notes remain available in the repository.
+This work does not settle the full width-three or unrestricted conjecture.
+
+\paragraph{Research and verification.}
+Aafi Khan Malek directed the project. ChatGPT assisted with
+proof development, drafting, formalization, and independent checking.
+Codex was not used in the two-by-three result. The weighted rank-pooling note, argument, and Lean development used AI assistance. ChatGPT combined and edited the two notes for this manuscript.
+
+\section*{Statements and Declarations}
+\paragraph{Funding and competing interests.}
+No funding was received for this work. The author declares no competing
+interests.
+\paragraph{Data and code availability.}
+The \href{\repo/paper}{editable manuscript and independent audit scripts}
+and the \href{\repo/verification/two-by-three-balanced}{Lean sources and
+replay instructions} are publicly available. No external datasets were used.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r l r @{\hspace{1em}} r l r}
+\toprule
+Row & Coefficients & $23B+20T$ & Row & Coefficients & $23B+20T$\\ \midrule
+1 & $2\,\mathit{Xa}+3\,\mathit{Za}$ & 100 & 14 & $2\,\mathit{Ya}+\,\mathit{xa}$ & 60\\
+2 & $\,\mathit{Xa}+\,\mathit{Ya}$ & 40 & 15 & $2\,\mathit{aX}+6\,\mathit{ay}+15\,\mathit{xa}$ & 460\\
+3 & $30\,\mathit{ax}+60\,\mathit{ba}+5\,\mathit{xY}+3\,\mathit{xZ}+10\,\mathit{xy}$ & 2340 & 16 & $\,\mathit{Xa}$ & 20\\
+4 & $4\,\mathit{ay}+6\,\mathit{xa}+\,\mathit{yX}$ & 220 & 17 & $2\,\mathit{Xa}+\,\mathit{ya}$ & 60\\
+5 & $\,\mathit{xy}+7\,\mathit{ya}$ & 160 & 18 & $7\,\mathit{Xa}+\,\mathit{yX}$ & 160\\
+6 & $2\,\mathit{ay}+4\,\mathit{ba}+\,\mathit{yx}$ & 152 & 19 & $7\,\mathit{Za}+\,\mathit{xy}$ & 160\\
+7 & $20\,\mathit{ax}+5\,\mathit{xY}+3\,\mathit{xZ}+30\,\mathit{ya}$ & 1160 & 20 & $7\,\mathit{Xa}+\,\mathit{yx}$ & 160\\
+8 & $7\,\mathit{xa}+\,\mathit{yx}$ & 160 & 21 & $7\,\mathit{Za}+\,\mathit{xY}$ & 160\\
+9 & $6\,\mathit{ay}+12\,\mathit{ba}+\,\mathit{yX}+2\,\mathit{yx}$ & 456 & 22 & $3\,\mathit{YX}+5\,\mathit{Yx}+20\,\mathit{aY}+30\,\mathit{ya}$ & 1160\\
+10 & $\,\mathit{Ya}$ & 20 & 23 & $7\,\mathit{Za}+\,\mathit{xZ}$ & 160\\
+11 & $7\,\mathit{Ya}+\,\mathit{xy}$ & 160 & 24 & $\,\mathit{Za}$ & 20\\
+12 & $7\,\mathit{Ya}+\,\mathit{xY}$ & 160 & 25 & $3\,\mathit{Za}+\,\mathit{xa}$ & 80\\
+13 & $4\,\mathit{Yx}+10\,\mathit{aY}+15\,\mathit{ya}$ & 580 &  &  & \\
+\bottomrule
+\end{tabular}
+\caption{Integer certificate rows. The independent audit enumerates the 70 components and 60 orders, checks all row inequalities and budgets, and checks coverage.}
+\label{tab:cert}
+\end{table}
+
+
+\begin{thebibliography}{9}
+\bibitem{acpp} Max Aires, Swee Hong Chan, Igor Pak and Greta Panova.
+Breaking the infinite barrier in the $1/3$--$2/3$ conjecture.
+\href{https://arxiv.org/abs/2609.30888v2}{arXiv:2609.30888v2} (2026), preprint.
+\bibitem{bft} Graham R. Brightwell, Stefan Felsner and William T. Trotter.
+Balancing pairs and the cross product conjecture.
+\emph{Order} 12 (1995), 327--349.
+\href{https://trotter.math.gatech.edu/papers/97.pdf}{Author's copy}.
+\bibitem{fathi} Kevin Fathi.
+Gold certificates and balanced pairs: selection, conditional inequalities,
+and the one-third--two-thirds conjecture.
+\href{https://aixiv.online/abs/2611.00391}{aiXiv:2611.00391} (2026), preprint.
+\bibitem{linial} Nathan Linial.
+The information-theoretic bound is good for merging.
+\emph{SIAM Journal on Computing} 13 (1984), 795--801.
+\href{https://doi.org/10.1137/0213049}{doi:10.1137/0213049}.
+
+\bibitem{sah} Ashwin Sah.
+Improving the $1/3$--$2/3$ conjecture for width two posets.
+\emph{Combinatorica} 41 (2021), 99--126.
+\href{https://doi.org/10.1007/s00493-020-4091-3}{doi:10.1007/s00493-020-4091-3}.
+\end{thebibliography}
+\end{document}

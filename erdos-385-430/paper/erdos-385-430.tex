@@ -24,7 +24,7 @@ Aafi Khan Malek\\
 Independent researcher\\
 \href{mailto:aafimalek2032@gmail.com}{\texttt{aafimalek2032@gmail.com}}\par
 \smallskip
-26 November 2026
+26 November 2026; revised 1 December 2026
 \end{center}
 
 \begin{abstract}
@@ -37,8 +37,9 @@ result, the elementary reductions, and a variance bound for reduced residues
 in intervals are formally verified in Lean~4. Using the Vinogradov--Korobov
 zero-free region, we then show that $F(n)=n+(1-o(1))\sqrt n$ for almost all
 $n$, which is the strongest form of the question for almost all $n$, since
-$F(n)<n+\sqrt n$ always. This deduction is also checked in Lean, with three
-classical analytic inputs, not yet in mathlib, taken as hypotheses. We compute $F(n)$ exactly for all $n<5\times10^{11}$ and
+$F(n)<n+\sqrt n$ always. The original Lean route takes three explicit analytic inputs as
+hypotheses. A later checked route takes one eventual fixed-strip
+nonvanishing hypothesis for $\zeta$; it does not prove that hypothesis. We compute $F(n)$ exactly for all $n<5\times10^{11}$ and
 support a heuristic prediction for the minimum of $(F(n)-n)/\sqrt n$.
 \end{abstract}
 
@@ -69,10 +70,24 @@ problem's forum \cite{bloom} found no further bad $n$ up to $10^{11}$
 (L.~Jack) and $1.0011\times10^{12}$ (user Aleksanndr\_NFA). Tao \cite{tao}
 explained why question (i) appears to need a breakthrough on the parity
 problem that at least excludes Siegel zeros, and remarked that an almost-all
-version should be within reach. Gafni and Tao \cite{gafnitao} proved a related
-almost-all statement for another question of Erd\H{o}s: almost every prime gap
-$(p_k,p_{k+1})$ contains an $m$ with $p(m)\ge p_{k+1}-p_k$. It does not imply the
-results below, which concern all $n$ rather than prime gaps.
+version should be within reach. Theorem 1.1 and Remark 1.1 of Gafni and Tao
+\cite{gafnitao} already imply an almost-all form of question (i), with
+$O(X/\log^2 X)$ exceptions below $X$. Indeed, if $n\ge7$ is bad, then
+$q=n-1$ is prime by Proposition~\ref{prop:red}. Let $p$ be the prime
+immediately before $q$. If the gap has a witness $p<m<q$ with
+$p(m)>q-p$, then $m$ is composite and
+$m+p(m)>m+q-p\ge q+1=n$, a contradiction. Their strict roughness bound
+includes the twin-prime gaps; summing their bound for dyadic ranges of
+the left endpoint gives the stated estimate. This argument does not give
+our growing threshold or the square-root margin.
+
+Tong \cite{tong}, Theorem 1.1, proves a related overlapping backward
+square-root estimate with shrinking margin $1-(\log n)^{-\kappa}$ for
+fixed $\kappa>0$, outside $O_{\kappa,A}(X(\log X)^{-A})$ exceptions for
+any fixed $A>0$, and obtains forward results for Problem \#463.
+The fixed-margin statement here is not a claim of a stronger analytic
+bound. The Lean reductions, exact finite computations, and the scope
+of the formal square-root result are described separately below.
 
 \paragraph{Results.} Question (i) and question (ii) for every large $n$ remain
 open. We give almost-all results, ending with the strongest possible one.
@@ -85,7 +100,7 @@ Statement & Holds for & Status \\
 \midrule
 $F(n)>n+T$, any fixed $T$ & almost all $n$ & Lean (Theorem~\ref{thm:lean}) \\
 $F(n)>n+T(X)$ for $n<X$, any $T(X)=o(\log X)$ & almost all $n<X$ & Lean (Theorem~\ref{thm:lean}) \\
-$F(n)\ge n+(1-\varepsilon)\sqrt n$, any fixed $\varepsilon>0$ & almost all $n$ & Lean, from three classical inputs (Theorem~\ref{thm:sqrt}) \\
+$F(n)\ge n+(1-\varepsilon)\sqrt n$, any fixed $\varepsilon>0$ & almost all $n$ & Lean, conditional on analytic inputs (Theorem~\ref{thm:sqrt}) \\
 $F(n)>n$ & all large $n$ & open; parity barrier \\
 \bottomrule
 \end{tabular}
@@ -399,6 +414,25 @@ proof uses its own parameters and proves density zero, not the rate in the
 previous remark.
 \end{remark}
 
+\paragraph{Later Lean route: one explicit hypothesis.}
+A separate
+\href{https://github.com/Aafimalek/erdos-385-almost-all/blob/18b3970887bd34ff6eecb142c39e40544cf51792/research/strong-pnt/SqrtFixedStrip.lean}{pinned Lean development}
+proves the same density-zero conclusion from the single input
+\[
+ \exists T\in\mathbb R\ \forall z\in\mathbb C,\qquad
+ |\operatorname{Im} z|\ge T \quad\text{and}\quad
+ \operatorname{Re} z\ge 63/64
+ \quad\Longrightarrow\quad \zeta(z)\ne0 .
+\]
+The theorem is \texttt{Erdos385.erdos\_385.variants.}\allowbreak
+\texttt{lb\_almost\_all\_of\_fixed\_strip}. The hypothesis is needed
+only at sufficiently large heights. This fixed-width strip is an
+alternative formal input, not an assertion supplied by the classical
+Vinogradov--Korobov strip, whose width decreases with height.
+Neither this formal reduction nor the analytic almost-all theorem
+proves the pointwise conjectures. An axiom audit using the standard
+Lean axioms does not remove a theorem's explicit hypotheses.
+
 \section{A heuristic for the worst case, and the data}
 
 Theorem~\ref{thm:sqrt} concerns almost all $n$. Here we estimate the worst $n$
@@ -493,10 +527,10 @@ The Lean kernel checks Proposition~\ref{prop:red}, Lemma~\ref{lem:var} and
 Theorem~\ref{thm:lean} independently of how they were produced. It also checks
 the deduction of Theorem~\ref{thm:sqrt} from the three analytic inputs listed in
 Remark~\ref{rem:leansqrt}. Those inputs are classical theorems, but they are
-hypotheses of the formal proof and are not themselves machine-checked. The author takes full
+hypotheses of the formal proof and are not themselves machine-checked. ChatGPT assisted with the later Lean route and this literature and verification-status update. The author takes full
 responsibility for the content.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 \bibitem{bloom} T.~F. Bloom, \emph{Erd\H{o}s Problems \#385 and \#430}, with
 forum threads, \url{https://www.erdosproblems.com/385},
 \url{https://www.erdosproblems.com/430}.
@@ -530,5 +564,7 @@ Zeta-Function}, 2nd ed., revised by D.~R.~Heath-Brown, Oxford, 1986.
 \bibitem{tao} T.~Tao, \emph{Erd\H{o}s problem \#385, the parity problem, and
 Siegel zeroes}, blog post and comments, 19 August 2024,
 \url{https://terrytao.wordpress.com/2024/08/19/erdos-problem-385-the-parity-problem-and-siegel-zeroes/}.
+\bibitem{tong} M.~Tong, \emph{Erd\H{o}s problems \#385 and \#463 for
+almost all integers}, preprint (2026), \href{https://hexagonmath.org/2611.01517v1}{hexagon:2611.01517v1}.
 \end{thebibliography}
 \end{document}

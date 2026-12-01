@@ -1,4 +1,10 @@
-# A balanced pair for a two-by-three branch in a poset
+# Balanced pairs in two-arm poset branches
+
+[Combined manuscript (PDF)](two-arm-balanced-pairs.pdf) · [LaTeX](two-arm-balanced-pairs.tex)
+
+The manuscript combines the Lean-checked two-by-three branch thresholds with the asymmetric weighted diagonal-gate theorem for arbitrary finite arm lengths. Neither result settles the general width-three conjecture. Compile `two-arm-balanced-pairs.tex` twice with pdfLaTeX.
+
+## Original finite note and audit
 
 [Aafi Khan Malek's working note (PDF)](two-by-three-branch.pdf) states
 and proves the restricted 2×3 branch theorem, with the exact integer
