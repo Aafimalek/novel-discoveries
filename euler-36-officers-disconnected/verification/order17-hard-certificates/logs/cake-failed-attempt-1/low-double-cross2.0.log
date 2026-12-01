@@ -1,0 +1,15 @@
+=== low-double-cross2.0 2026-12-01T06:11:37Z
+c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54  /var/tmp/claude-tools/cake_lpr/cake_lpr
+d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7  /var/tmp/claude-tools/cake_lpr/cake_lpr.S
+837db8a731ee2132f7aacf264fe2b133bc19d3365c39682d43420607ea6a8796  /var/tmp/claude-hard/dimacs/low-double-cross2.0.cnf
+dc277c2a9c54a83dd1ae8dbb73c6ca0d15c9c3be0cb850ecf016484d21999281  /var/tmp/claude-case3/cad/low-double-cross2.0.noanchor/core.cnf
+87e0d755c392f90d5711d0439964b652c3dfe7ba278646dba44a8c73fb52ee98  /var/tmp/claude-case3/cad/low-double-cross2.0.noanchor/core.lrat
+full=67368 core=20608 mapped=20608 verbatim=20608
+remap-lrat K=20608 N=67368 lines=655230 additions=417398 deletions=237832
+remap elapsed_s=3.38
+704ad77f6d72dc9caa89cb4eb1991795d432fb12fa8140b7acb889d1d7825a4c  /var/tmp/claude-hard/proofs/low-double-cross2.0.lrat
+proof_bytes=228065896
+c Checking failed at line: 10452. Reason: clause index unavailable: 552
+cake_lpr elapsed_s=0.31 peak_rss_kib=206076
+cake_lpr exit=0
+=== done 2026-12-01T06:11:43Z

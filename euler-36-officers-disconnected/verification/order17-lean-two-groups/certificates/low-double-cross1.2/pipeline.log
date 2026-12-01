@@ -1,0 +1,44 @@
+2026-11-30T13:18:47Z
+2b51fdccfb7da7c1913d8a38c81cfe009cb266538e706082ffc46aac50d3f80f  orig.cnf
+p cnf 10646 67356
+s UNSATISFIABLE
+Command exited with non-zero status 20
+kissat full elapsed_s=6.96 peak_rss_kib=9476
+kissat exit=20
+-rw-r--r-- 1 aafim aafim 2069997 Nov 30 13:18 orig.drat
+drat-trim core1 elapsed_s=7.01 peak_rss_kib=70104
+c 12556 of 67356 clauses in core                            
+c 18279 of 28220 lemmas in core using 7539553 resolution steps
+c 0 RAT lemmas in core; 10732 redundant literals in core lemmas
+s VERIFIED
+p cnf 10646 12556
+s UNSATISFIABLE
+Command exited with non-zero status 20
+kissat s1 elapsed_s=2.61 peak_rss_kib=8216
+kissat exit=20
+-rw-r--r-- 1 aafim aafim 1615615 Nov 30 13:19 s1.drat
+drat-trim core2 elapsed_s=3.11 peak_rss_kib=67288
+c 10509 of 12556 clauses in core                            
+c 18010 of 25885 lemmas in core using 2091366 resolution steps
+c 0 RAT lemmas in core; 7471 redundant literals in core lemmas
+s VERIFIED
+p cnf 10646 10509
+831007eff3ce15612f335d10ecd2682059840ce7b995adf5154b222b4c7db168  sorted.cnf
+s UNSATISFIABLE
+Command exited with non-zero status 20
+kissat sorted elapsed_s=2.45 peak_rss_kib=8160
+kissat exit=20
+-rw-r--r-- 1 aafim aafim 1112420 Nov 30 13:19 sorted.drat
+drat-trim lrat elapsed_s=4.11 peak_rss_kib=66648
+c 9162 of 10509 clauses in core                            
+c 15432 of 21350 lemmas in core using 1798483 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+s VERIFIED
+lrat-check elapsed_s=1.76
+c VERIFIED
+750481b21f3dd6e97706ed8d15f6f9dffbd1a14bc996c18bbdd0fb2e3f2eec24  sorted.drat
+d1b75081c8565f40171532224420a3492cdb77c8024c9b16de2eb1bb05c41984  sorted.lrat
+LRAT additions 15432 hints 1798483 negative hints 0
+-rw-r--r-- 1 aafim aafim 10742241 Nov 30 13:19 sorted.lrat
+2026-11-30T13:19:17Z
+PIPELINE-DONE

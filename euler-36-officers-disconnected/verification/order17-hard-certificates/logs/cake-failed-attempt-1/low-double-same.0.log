@@ -1,0 +1,15 @@
+=== low-double-same.0 2026-12-01T06:11:43Z
+c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54  /var/tmp/claude-tools/cake_lpr/cake_lpr
+d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7  /var/tmp/claude-tools/cake_lpr/cake_lpr.S
+f1767fefbbc0394e254a1c5e846d2efa4ebc0f606f51d9b3a6d0a5ca8a54b708  /var/tmp/claude-hard/dimacs/low-double-same.0.cnf
+7cf6f8ac2f4f82c62007a8d1d603a675c9b3861fb03d28810e0a921ddf6e5916  /var/tmp/claude-case3/cad/low-double-same.0.noanchor/core.cnf
+d9ce8207a62da7a53b63f9f1a9527bda8081b57be0af4790e78a6b3c7cfee3f9  /var/tmp/claude-case3/cad/low-double-same.0.noanchor/core.lrat
+full=67368 core=21399 mapped=21399 verbatim=21399
+remap-lrat K=21399 N=67368 lines=916717 additions=588217 deletions=328500
+remap elapsed_s=6.07
+634c87a838eb7f3ecd967d0f6204b138d3e0ef5c250bdca96cba73b5e2b6edb4  /var/tmp/claude-hard/proofs/low-double-same.0.lrat
+proof_bytes=332319449
+s VERIFIED UNSAT
+cake_lpr elapsed_s=59.18 peak_rss_kib=5123252
+cake_lpr exit=0
+=== done 2026-12-01T06:12:53Z

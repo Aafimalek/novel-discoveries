@@ -1,0 +1,8 @@
+=== cake_lpr 2026-12-01T06:06:44Z
+c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54  /var/tmp/claude-tools/cake_lpr/cake_lpr
+d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7  /var/tmp/claude-tools/cake_lpr/cake_lpr.S
+13b12a92c17b98960b714e6d8ec91396dc01b58f8eaaf10b675f0163709f86fc  zero.cnf
+s VERIFIED UNSAT
+cake_lpr elapsed_s=119.21 peak_rss_kib=4202628
+cake_lpr exit=0
+=== done 2026-12-01T06:08:43Z

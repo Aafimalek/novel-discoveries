@@ -1,0 +1,16 @@
+=== high-double-cross2 2026-12-01T06:17:38Z
+c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54  /var/tmp/claude-tools/cake_lpr/cake_lpr
+d20ceae0d8fe973a03a1ba8db623b2594161721ab9091305ae60cd581dcc78f7  /var/tmp/claude-tools/cake_lpr/cake_lpr.S
+a9beb73af847ec696ebfc48ee3b05c4f912eb3ac62690e6d30679063c1a03778  /var/tmp/claude-hard/dimacs/high-double-cross2.cnf
+0f2062a3039172f3fed3f45a5bab3a140568849f646937f9220083f7a671be2f  /var/tmp/claude-case3/cad/high-double-cross2.noanchor/core.cnf
+50ba61cc7ae7d80fcd4e96327ed2757dc011be067855a3487302c9f68221a5dd  /var/tmp/claude-case3/cad/high-double-cross2.noanchor/core.lrat
+full=68706 core=19313 mapped=19313 injective=yes verbatim=19313
+remap-lrat K=19313 N=68706 lines=959305 additions=618267 deletions=341038
+remap elapsed_s=9.92
+7dc0ec20764a5a60b96246fb39833305e26f394eff97031a5ad04862e692074b  /var/tmp/claude-hard/proofs/high-double-cross2.lrat
+proof_bytes=347290565
+cake_lpr elapsed_s=133.76 peak_rss_kib=5122876
+cake_lpr exit=0
+s VERIFIED UNSAT
+RESULT high-double-cross2 VERIFIED
+=== done 2026-12-01T06:20:09Z

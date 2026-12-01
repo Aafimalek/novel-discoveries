@@ -1,0 +1,29 @@
+== 2026-12-01T06:37:56Z HardRefutations:4000:4500 MinTwoHardConditional:11000:7500
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+modules 200 dirs 6
+bf8d6c91ed19c5897fa0f6b4f45e3ece9b675e1012d5c704e0eff3eec02a21cd  /var/tmp/claude-hard/build/HardRefutations.lean
+'LatinGap.PairEncoding.Families.HardRefutations.refutedHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.no_design_single_overlap_of_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LatinGap.PairEncoding.Families.no_design_zero_overlap_of_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HardRefutations elapsed_s=3.15 peak_rss_kib=3846504
+HardRefutations exit=0
+bf8d6c91ed19c5897fa0f6b4f45e3ece9b675e1012d5c704e0eff3eec02a21cd  /var/tmp/claude-hard/build/HardRefutations.lean
+5b63fcedbc810464e3cdd267858879ad9786a44813846789c35bbbf05590a3bf  /var/tmp/claude-hard/build/HardRefutations.olean
+NOTE differing copy C17Linked /var/tmp/claude-c17/geometry/C17Linked.olean
+modules 1086 dirs 35
+8bf06d355be59f2c1f800c3f32c7bb3048f94323e8e5c0940f4df8915677ca5a  /var/tmp/claude-hard/build/MinTwoHardConditional.lean
+'LatinGap.Structure17.not_singleOverlapCase_of_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.not_zeroOverlapCase_of_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Structure17.minTwo_cases_three_four_five_impossible_of_hard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LatinGap.Structure17.minTwo_seventeen_impossible_of_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+MinTwoHardConditional elapsed_s=1170.52 peak_rss_kib=4748056
+MinTwoHardConditional exit=0
+8bf06d355be59f2c1f800c3f32c7bb3048f94323e8e5c0940f4df8915677ca5a  /var/tmp/claude-hard/build/MinTwoHardConditional.lean
+c9dcf0e2b1ebe0a53658c60474bd82fc8d98ab0df4b7ab19f50b05b518211d69  /var/tmp/claude-hard/build/MinTwoHardConditional.olean
+HARDJOIN-OK
