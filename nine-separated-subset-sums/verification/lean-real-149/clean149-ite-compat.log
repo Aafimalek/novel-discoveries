@@ -1,0 +1,17 @@
+Strict frozen replay failure from run-fresh.log:
+NineSeparatedSubsetSums/PairPackingDual.lean:31:30: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Fresh derivative commands:
+tar -xzf lean-real-149-source.tar.gz -C source-ite-compat
+python3 -B stage-lean436-ite-compat.py source-ite-compat
+(cd source-ite-compat; sha256sum --strict --quiet -c SHA256SUMS; python3 source-closure.py AuditLowMemoryRealAssembly147.lean | cmp - BUILD_ORDER.txt)
+lean-real-149-source.tar.gz: OK
+Fresh extraction: 0 project .olean files.
+faf942ba04e922787e4c6a75b712d8c9d63ec7123ce68500483fe1cefa5e33e5  /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-ite-compat.py
+207fd2a8dd02b2c23ac7f22c60720f7ca0c4625cb30aa555cde0d9515e165857  NineSeparatedSubsetSums/CriticalOffsets.lean (1 deprecated names replaced)
+2ef818b8e3d584d8a8fc8eefc18791d964c50d13dc24afc866ae6b44a507c3b8  NineSeparatedSubsetSums/FinalTwoSearch.lean (1 deprecated names replaced)
+a38863ff0e93b8ce64ce2014ad431d1ed9766a62564b868cd099b8a05b0cd12e  NineSeparatedSubsetSums/IntegerSearchSound.lean (1 deprecated names replaced)
+6227cee381a43e11316dfebfe8f2428bb9e25608522ba6f3ab8153a5147ff79c  NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean (4 deprecated names replaced)
+67012128987595573f4c38acfa3b624e553e3ce8e664a06bee8a7de5cef69416  NineSeparatedSubsetSums/PairPackingDual.lean (1 deprecated names replaced)
+7b108a78bfe47c0937c25655e6376cddd8b3e710b732300deec91846999c9f4e  SHA256SUMS
+Patched manifest and unchanged 10440-entry import closure verified.
+Theorem, audit, and build order match the frozen archive byte for byte.

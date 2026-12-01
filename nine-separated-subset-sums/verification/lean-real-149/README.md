@@ -77,3 +77,13 @@ from an empty extracted tree, and the restart after fixing a launcher
 input-stream issue. The full clean rebuild and new terminal axiom audit
 are pending. Only set `RESUME=1` on an interrupted run of the same frozen
 release in the same guarded build directory.
+
+The first strict run of the unmodified archive passed `SignedMoment`
+and stopped at `PairPackingDual` because Lean 4.36 deprecates `if_neg`.
+In another empty extraction, after checking the original manifest, run
+`python3 -B stage-lean436-ite-compat.py /absolute/path/to/extracted/source`
+before the guarded replay. This compatibility step replaces eight uses
+of core conditional lemma aliases in five files. The terminal theorem,
+its audit, and the 10,440-entry build order retain their original bytes.
+The [compatibility receipt](clean149-ite-compat.log) pins this derivative
+manifest. The strict replay of the derivative remains pending.
