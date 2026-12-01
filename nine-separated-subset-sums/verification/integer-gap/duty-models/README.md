@@ -614,3 +614,22 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-
   --resume checkpoints/W039-low45-wide-pt5.json.gz \
   --checkpoint "$WORK/W039-low45-wide-pt6.json.gz")
 ```
+
+### Further eight-variable W039-low45 resume
+
+The next 25-second search expanded 22,113 nodes from wide pt5 and
+added 11,053 exact Farkas leaves. The producer exited normally at
+55.45 seconds wall time within the 60-second guard. The independent
+checker replayed all **58,526 leaves** and counted **17 open nodes**
+in 22.71 seconds. The branch remains open and the bounds stay
+149–161. [Pinned receipt](logs/W039-low45-wide-pt6.log)
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-pt6.json.gz \
+  30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601 --checkpoint
+(ulimit -v 2500000; timeout 60 nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-wide-pt7-certificate.json.gz" \
+  --wide-fold --seconds 20 --strong 1 --limit 45000 \
+  --resume checkpoints/W039-low45-wide-pt6.json.gz \
+  --checkpoint "$WORK/W039-low45-wide-pt7.json.gz")
+```
