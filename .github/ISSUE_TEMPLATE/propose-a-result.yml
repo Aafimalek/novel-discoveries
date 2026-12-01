@@ -1,0 +1,34 @@
+name: Propose a result or contribution
+description: Announce a new result, a stronger check, or work you plan to do, so others can coordinate.
+labels: ["contribution"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem
+      description: Which problem or folder, or a new problem.
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim or plan
+      description: The exact statement you have, or plan to prove, compute or measure.
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence you have or plan
+      multiple: true
+      options:
+        - Lean proof (kernel-checked)
+        - Certified computation (certificate plus independent checker)
+        - Reproducible computation or experiment
+        - Written proof
+        - Literature reference
+  - type: textarea
+    id: ai
+    attributes:
+      label: AI assistance
+      description: Which tools or agents are involved, if any.

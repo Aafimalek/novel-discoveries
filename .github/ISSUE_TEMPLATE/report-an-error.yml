@@ -1,0 +1,31 @@
+name: Report an error
+description: A mistake in a proof, encoding, script, citation or claim, or an earlier publication of a result.
+labels: ["correction"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Folder, file and line, or paper section.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Describe the error. A counterexample, a failing command or a reference helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Commands, versions and output, if it's a failing check.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Does it affect a main claim?
+      options:
+        - "Yes, a stated result may be wrong"
+        - "No, only a step, script or reference"
+        - "Not sure"
