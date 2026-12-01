@@ -1,0 +1,25 @@
+Python 3.14.4
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+f249bc384dc363ae1a316624fb3f231c8487d3efb4503f6928801e3102a35d72  seed_fold_checkpoint.py
+1cc8dc39490174041f6da4b318364543c07f8855c7d5ac992a1d9fb660f66edd  check_sep_bb.py
+640fdbe5bcfd6ab9caf818b9bd11faf06c110e8f49fe51e33b69ffa871b33e6a  close_projection.py
+916bef619910161370c9c6b1bffb9c356158b0c1793e9b2086e7eaa5defd238f  close_fold.py
+Command: timeout 12s nice -n 10 python3 -B seed_fold_checkpoint.py WORK/duty-models.json DUTY WORK/DUTY-exact-seed.json.gz
+{"duty": "C039", "closed": false, "forced_signs": 128, "one_row": 19, "two_rows": 109, "sha256": "9a6fdef497b206f11c76b06b94ab2c52fc2c3bec793a511246fe596494651e37"}
+elapsed_s=0.53 peak_rss_kib=26316 exit=0
+{"verified_checkpoint": true, "open_nodes": 1, "duty": "C039", "slice": null, "word": "-+----+++", "sep_nodes": 128, "leaves": 128, "max_depth": 128, "tree_sha256": "9a6fdef497b206f11c76b06b94ab2c52fc2c3bec793a511246fe596494651e37"}
+Command: timeout 12s nice -n 10 python3 -B seed_fold_checkpoint.py WORK/duty-models.json DUTY WORK/DUTY-exact-seed.json.gz
+{"duty": "C003", "closed": false, "forced_signs": 128, "one_row": 19, "two_rows": 109, "sha256": "609900d8f2aae36c59f893de78bddbf4762c514762a72af24def68c3457a441a"}
+elapsed_s=0.53 peak_rss_kib=26376 exit=0
+{"verified_checkpoint": true, "open_nodes": 1, "duty": "C003", "slice": null, "word": "-----++++", "sep_nodes": 128, "leaves": 128, "max_depth": 128, "tree_sha256": "609900d8f2aae36c59f893de78bddbf4762c514762a72af24def68c3457a441a"}
+
+Python 3.14.4
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+f249bc384dc363ae1a316624fb3f231c8487d3efb4503f6928801e3102a35d72  seed_fold_checkpoint.py
+1cc8dc39490174041f6da4b318364543c07f8855c7d5ac992a1d9fb660f66edd  check_sep_bb.py
+640fdbe5bcfd6ab9caf818b9bd11faf06c110e8f49fe51e33b69ffa871b33e6a  close_projection.py
+916bef619910161370c9c6b1bffb9c356158b0c1793e9b2086e7eaa5defd238f  close_fold.py
+Command: timeout 12s nice -n 10 python3 -B seed_fold_checkpoint.py WORK/duty-models.json DUTY WORK/DUTY-exact-seed-256.json.gz --limit 256
+{"duty": "C039", "closed": false, "forced_signs": 256, "one_row": 19, "two_rows": 237, "sha256": "949fbef3a1de5690a4cb85e883ff6553131df3fd93b232e1271d4f9a3d39fe56"}
+elapsed_s=0.84 peak_rss_kib=27192 exit=0
+{"verified_checkpoint": true, "open_nodes": 1, "duty": "C039", "slice": null, "word": "-+----+++", "sep_nodes": 256, "leaves": 256, "max_depth": 256, "tree_sha256": "949fbef3a1de5690a4cb85e883ff6553131df3fd93b232e1271d4f9a3d39fe56"}

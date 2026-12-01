@@ -347,6 +347,34 @@ reopen one archived C003 leaf, expand just that node, and check the
 full 1,771-leaf ordinary certificate. Replay with
 `python3 -B check_sep_checkpoints.py "$WORK/duty-models.json" "$WORK/resume-controls"`.
 
+### Exact search prefix for C039
+
+The prefix search uses at most two pinned source or established path
+rows at a time. After the close projection, suppose their sum is
+`d·u·z ≤ B` with `d > 0` and primitive direction `u`. For a folded
+side requiring `g·u·z ≥ T`, the sum plus `d/g` times the side row
+is a Farkas contradiction exactly when `gB < dT`. Retain the other
+side and try the newly available row on the remaining frontier.
+The ordinary lift adds the necessary signed terminal-equality rows.
+Every exclusion is checked against the original nine-coordinate
+duty and the exact path.
+
+For C039, this produced 256 verified Farkas leaves in under one
+second, leaving one open continuation. Nineteen exclusions used one
+row and 237 used two, before adding the tested side and the equality
+corrections. The [receipt](logs/exact-fold-seed.log) also records
+independent checks of the 128-split C039 and C003 controls.
+
+```sh
+python3 -B seed_fold_checkpoint.py "$WORK/duty-models.json" C039 \
+  "$WORK/C039-exact-seed-256.json.gz" --limit 256
+python3 -I check_sep_bb.py "$WORK/duty-models.json" "$WORK/C039-exact-seed-256.json.gz" \
+  949fbef3a1de5690a4cb85e883ff6553131df3fd93b232e1271d4f9a3d39fe56 --checkpoint
+```
+
+Use `--resume checkpoints/C039-exact-seed-256.json.gz` in the bounded
+C039 producer command above to continue from the archived frontier.
+
 ## Replay
 
 ```sh
