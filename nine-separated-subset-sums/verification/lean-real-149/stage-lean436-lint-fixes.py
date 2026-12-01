@@ -25,6 +25,17 @@ REPAIRS = {
         ('have he : v j - v i = x := by simp [hi, hj, liftScore] <;> ring\n',
          'have he : v j - v i = x := by simp [hi, hj, liftScore]\n'),
     ),
+    # `dsimp [o]` closes the `+0` goal and leaves one goal otherwise.
+    'FourPoint117CachedShard.lean': (
+        ('have e : o.val+0=t := by dsimp [o] <;> omega', 'have e : o.val+0=t := by dsimp [o]'),
+        *((f'have e : o.val+{n}=t := by dsimp [o] <;> omega', f'have e : o.val+{n}=t := by dsimp [o]; omega')
+          for n in (2, 4, 6, 8, 10)),
+    ),
+    'FourPoint118CachedShard.lean': (
+        ('have e : o.val+0=t := by dsimp [o] <;> omega', 'have e : o.val+0=t := by dsimp [o]'),
+        *((f'have e : o.val+{n}=t := by dsimp [o] <;> omega', f'have e : o.val+{n}=t := by dsimp [o]; omega')
+          for n in (2, 4, 6, 8)),
+    ),
     'FinsetSlab.lean': (
         ('private theorem slabScore_mono', 'omit [DecidableEq ι] in\nprivate theorem slabScore_mono'),
     ),

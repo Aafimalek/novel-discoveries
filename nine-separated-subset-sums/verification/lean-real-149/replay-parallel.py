@@ -117,6 +117,15 @@ def main(stage, lean):
                 failed[src] = proc.returncode
                 log(f'FAIL [{index[src]}] {src} M={m} timeout={tmo} exit={proc.returncode} {metrics}')
                 print(text[-3000:], flush=True)
+        retry = stage.parent / 'retry-failed'
+        if retry.exists():
+            # A staged repair changed failed sources: verify the manifest and retry them.
+            subprocess.run(['sha256sum', '--strict', '--quiet', '-c', 'SHA256SUMS'], check=True)
+            retry.unlink()
+            log(f'retrying {len(failed)} failed modules after a staged repair')
+            for src in failed:
+                attempts.pop(src, None)
+            failed.clear()
         blocked = set(failed)
         reserved = sum(r[1] for r in running.values())
         for src in sources:
