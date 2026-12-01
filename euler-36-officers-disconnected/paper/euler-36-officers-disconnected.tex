@@ -30,6 +30,15 @@ to make a partial arrangement maximal. We prove that the minimum is
 Any smaller maximal arrangement must therefore be connected. We also exclude all maximal arrangements of 14 or 15 officers, so the unrestricted minimum lies between 16 and 18. These results use independently checked SAT certificates.
 \end{abstract}
 
+\noindent\textbf{Status note (1 December 2026).} This note is kept as originally written. The unrestricted minimum it leaves open was later shown to be $18$. The complete
+statement that the minimum is $18$ has since been kernel-checked in
+Lean~4.36.0 in one environment, as \texttt{euler\_officers\_minimum},
+with only the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. See \path{euler-36-officers-exact.pdf} and
+\path{verification/order17-lean-strengthen} in the
+\href{https://github.com/Aafimalek/novel-discoveries/tree/main/euler-36-officers-disconnected}{repository}.
+
+
 \section{Problem and result}
 
 There are six ranks and six regiments, one officer of each rank

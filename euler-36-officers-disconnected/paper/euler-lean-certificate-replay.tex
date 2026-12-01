@@ -24,6 +24,15 @@ C16 has a complete core refutation. We describe how to preserve the derivations
 across separately checked modules and state the remaining proof obligations.
 \end{abstract}
 
+\noindent\textbf{Status note (1 December 2026).} This note is kept as originally written. The complete
+statement that the minimum is $18$ has since been kernel-checked in
+Lean~4.36.0 in one environment, as \texttt{euler\_officers\_minimum},
+with only the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. See \path{euler-36-officers-exact.pdf} and
+\path{verification/order17-lean-strengthen} in the
+\href{https://github.com/Aafimalek/novel-discoveries/tree/main/euler-36-officers-disconnected}{repository}.
+
+
 \section{Normalized designs}
 
 A partial arrangement is represented by a set $D\subseteq[6]^4$ of words
