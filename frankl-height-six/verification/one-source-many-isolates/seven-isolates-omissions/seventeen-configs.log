@@ -1,0 +1,17 @@
+Python 3.13.17
+v26.13.1
+8cb66e817ca82d781a1b2263730b147ab11cfedb2987f2647e59f0fa1ffe9f80 *check-seventeen-configs.py
+d824ef6595ac1e634bdf46c8d761caf3a604c4de64e7af796eebd6b78ff82c28 *check-seventeen-configs.mjs
+91e40177a823d1a13eecd3f97e503d1dd73dc20a783d7e0e200336a4f0e545c1 *seventeen-obstruction.md
+
+== python check-seventeen-configs.py
+C1: omissions 17, P union-closed True, h of tall pair [3, 3], ranks of missing rank-3/4 traces with h<=3: [3, 4, 4, 4, 4, 4]
+C2: omissions 17, P union-closed True, h of tall pair [3, 3], ranks of missing rank-3/4 traces with h<=3: [3, 4, 4, 4, 4, 4]
+SEVENTEEN CONFIGURATION CHECK PASSED
+== exit 0
+
+== node check-seventeen-configs.mjs
+C1: omissions 17, closure rule true, h of tall pair 3,3
+C2: omissions 17, closure rule true, h of tall pair 3,3
+INDEPENDENT SEVENTEEN CONFIGURATION CHECK PASSED
+== exit 0

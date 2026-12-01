@@ -1,0 +1,33 @@
+Environment: CPython 3.13.17 and Node.js 26.13.1.
+Scope: one forcing source, eight isolates, weak ground-minimal height at most six, budget at most 42.
+Source SHA-256 (LF):
+b3c61bf5869c3e8c332cbefbeb994e85fea58672aaa52f2c0122c6b5c5f6307e replay-forty-two-structure.py
+ec1e72c2f856449f734b3662ada4e0c4642c67ec7619e695b6eade42a143245b enumerate-forty.cjs
+0176ff320260a159489fb0bdf4c86533a3b293f2958831478503a5345e0f3ebd refine-forty-one.py
+ba50ac69eff51ac18cb24beec67419b1bb52a1722666c186e9b570994c86ec89 exclude-forty-one.py
+
+Commands and observed output from this directory:
+python3 -B replay-forty-two-structure.py
+Two-six overlap counts and every single outside-point rank 3-6 hole checked
+Replacement-four maximum 8, star overlap, and 25-hole exceptional shadow checked
+All exact score margins strictly positive at L=4 and increasing
+
+node --max-old-space-size=256 enumerate-forty.cjs 42 3,16 > projected-focus42.json
+The subprocess was capped at 15 seconds.
+{"phase":"begin","t":3,"a":16,"d":19}
+{"phase":"end","t":3,"a":16,"d":19,"found":69938,"stars":0,"exactTs":66,"scored":69812,"surviving":60}
+{"budget":42,"groups":1,"checked":150,"unresolved":150}
+Projected SHA-256 e1ce1fd9ec18c337f6e6b855711acab6a245e31545e633112799ed1bbb639d77
+python3 -B refine-forty-one.py projected-focus42.json refined-focus42.json --budget 42
+projected_cases: 150
+feasible_five_six_choices: 66
+open_cases: 18
+Refined SHA-256 53dcf89b685e5199c3ce1b3b4ab8119fe891a43bab98fb6957e440ee9493ba95
+python3 -B exclude-forty-one.py refined-focus42.json --budget-42-focus
+Verified six masks for d=[16, 17, 18] against 177 source traces. Avoiding capacities [(4, 53), (5, 68)].
+
+Budget 41 regression: 84 projected in (3,16), 48 exact choices, 12 repeat residuals.
+Budget 41 full archived exclusion also passed:
+  python3 -B exclude-forty-one.py refined-forty-one.json
+Verified six masks for d=[16, 17] against 178 source traces. Avoiding capacities [(4, 53), (5, 68)].
+Verified one four-triple core with all five-extensions missing and the outside join obstruction.

@@ -1,0 +1,44 @@
+command: python3 -B check-budget44-closure.py
+Python 3.14.4
+035e90c0e74e8d4a56c8d0d6d5d6076114937fdc932c6caa4fcfa80ed2a43c38  check-budget44-closure.py
+c755aea005dfb2a93283ee374d76dd75814d19f2ef387c1a36aba82dffb8d9ec  exclude-budget44-residuals.py
+53 coarse groups: 14 preliminary cuts, 2 written exclusions, 28 empty refinements, and 9 nonempty refinements.
+All 15 blocked-four patterns have total core repeat weight at most two.
+Pair-star margin at least 4. Three missing sixes need at least 45 holes.
+For exactly two missing sixes, zero or one outside four-hole gives a positive score.
+7168feca840c7eba033195c07e078a64b51849f735873d79cd217ae09a4327c3  check-budget44-initial.py
+source trace lower bound 175
+independent looser capacity at most 132
+profiles by (exterior fours, extra upper-hole rank): [((2, 0), 385), ((2, 4), 1729), ((2, 5), 4277), ((3, 0), 3003)]
+profiles passing the pair-join test: [((2, 0), 191), ((2, 4), 513), ((2, 5), 1293), ((3, 0), 891)]
+(exterior fours, missing fives, leaves) (2, 9, 4): 648 compatible profiles, capacity at most 25
+(exterior fours, missing fives, leaves) (2, 10, 4): 1293 compatible profiles, capacity at most 92
+(exterior fours, missing fives, leaves) (2, 10, 5): 12 compatible profiles, capacity at most 63
+(exterior fours, missing fives, leaves) (3, 9, 4): 891 compatible profiles, capacity at most 22
+65ec52ab0517de6ebbb9544456badd62feab35f5d2aa5d5b3005fa838d71c26e  check-budget44-two-sixes.py
+Replacement overlap 6; internal six capacities 8 fours and 2 fives.
+The forced 48 incidences require 20 missing triples; a missing six exceeds the slack.
+At most one exceptional outside triple; both L=4 score margins are positive and increasing.
+9302ad6013e7c20cd74534b73acab79597d20204e71f31aa3f25fe32d34f0ea5  check-budget44-present-four.py
+Support >=7 shadow lower bounds [(1, 23), (2, 24), (3, 25), (4, 24), (5, 24), (6, 25), (7, 24), (8, 23)]
+No count tuple for a=14, b=10, and a missing six.
+Fourteen-four and fifteen-four shadow splits: [23, 24, 25, 24, 24, 25, 24, 23]; [23, 25, 25, 25, 26, 25, 25, 25]
+Only external incidence profile: (10, 5, 5, 0, 5, 0).
+Every triple would require seven single-external four holes in the equality case.
+2497630a4a2db14824a6c2d34480de507404b4c2598ba81843de89cd9e2d6394  audit43-two-fifteen.py
+53dcf89b685e5199c3ce1b3b4ab8119fe891a43bab98fb6957e440ee9493ba95  refined-focus42.json (LF)
+51c9a8b2c1329f090ee085666825cd9219064df629b892b7ffcfa2c3d60b0946  refined-43-3-16.json (LF)
+All six upper-rank patterns match; the only extension is d=19 in each.
+51c9a8b2c1329f090ee085666825cd9219064df629b892b7ffcfa2c3d60b0946  refined-43-3-16.json (LF)
+b6a485398ed02b3fb8a60ee60b55ac73a2480ff85166e64d227f14c5bf190019  refined-44-3-16.json (LF)
+11 empty groups; all 30 remaining rows share six already excluded upper patterns.
+refined-44-3-17.json 92b94b5e679b71d2d5abe2dd4100d9cc78e628e296162ccf029d33f16a2d6445: 702 excluded, 0 co-leaf, capacity at most 68.
+refined-44-3-18.json 98e45a08774b46ac67fa0702ac86fd3da51d0cbe1c7ca80077bb8f415544fd89: 3258 excluded, 0 co-leaf, capacity at most 104.
+refined-44-3-19.json ba5a4df3929c08e1e2134aeeea44eb5e7a078fac508010f441a1b92318362770: 255 excluded, 0 co-leaf, capacity at most 68.
+refined-44-4-17.json 82f4ec4cf0b451ca3a162030955d1a50d1a3be21adf4bb0a1251dd383b040516: 4 excluded, 4 co-leaf, capacity at most 0.
+refined-44-4-18.json f3d77e5341aba64cd91907c4da947484d3e9d205a60067150e5b062634d264bb: 199 excluded, 142 co-leaf, capacity at most 104.
+refined-44-4-19.json 4cc617c70e6496016923afd50d017b0744f6e5b0cba73998fd9322e6b5d736c3: 954 excluded, 630 co-leaf, capacity at most 48.
+refined-44-5-19.json b913b5d7356bd0a4fa9fb81eabd079be34752b2b2cdf2106d8216a87502836e6: 14 excluded, 0 co-leaf, capacity at most 70.
+refined-44-5-20.json ba046dc6a61b581fc30515462313ac903ca1db0aa4084a08d62132e6080ceeb8: 120 excluded, 0 co-leaf, capacity at most 48.
+All 5506 new rows excluded. Largest finite capacity 104.
+Budget 44: all 53 groups and 5536 retained rows excluded.

@@ -1,0 +1,44 @@
+Frankl one-isolate preprint revision, 2026-12-01
+Python 3.13.17
+
+> python -X utf8 -B replay-one-isolate.py
+Verified 37 local Lean modules byte-for-byte at e2ee55d790778fe261480552c915b08ca0701bab.
+Archived Lean transcript SHA-256: 59b6d43237179f2199d44faf427899fe79db84e64d532df4bf6150c5de596911
+'FranklForcingFiber.one_isolate_excludes_thirteen_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.one_isolate_nonzero_sources_ge_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+> python -X utf8 -B check-block-arithmetic.py
+Verified all finite bounds for k=9,…,13 using exact integer and rational arithmetic.
+
+> python -X utf8 -B check-block-arithmetic-independent.py
+Initial maximum block sizes: [3, 3, 4, 5, 5]
+Incidence k=9, size=3: W>=5
+Incidence k=10, size=3: W>=8
+Incidence k=11, size=4: W>=5
+Incidence k=12, size=5: W>=2
+All-pair contradiction for each k=9,10,11,12,13
+Large-block k=12, size=4: W>=18, upper=10
+Large-block k=13, size=5: W>=24, upper=7
+Large-block k=13, size=4: W>=19, upper=17
+Triples k=11: t>=16, edges>=11>6
+Triples k=12: t>=17, edges>=10>7
+Triples k=13: t>=18, edges>=10>9
+All independently enumerated paper arithmetic checks passed.
+
+Lean evidence in this log is the archived kernel audit and static source comparison.
+
+> tectonic --version
+Tectonic 0.17.0+20260731
+Default TeX bundle cache ID: 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c
+
+> SOURCE_DATE_EPOCH=1796083200 tectonic -C -o FRESH_OUTPUT one-isolate-block-closure.tex
+Exit 0 in two separate output directories. The Windows Fontconfig diagnostic was nonfatal.
+Both PDFs had SHA-256 eb98d06f2e4d822871ca877ec41961e5e781d6a39f887ea7b80cfb3ce7cc136d.
+
+> pdfinfo FRESH_OUTPUT/one-isolate-block-closure.pdf
+Four pages, 612 x 792 points, PDF version 1.5.
+
+> pdftoppm -r 92 -png FRESH_OUTPUT/one-isolate-block-closure.pdf FRESH_OUTPUT/page
+All four rendered pages were visually checked.
+
+Fresh strict Lean build pending.

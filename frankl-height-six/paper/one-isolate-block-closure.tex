@@ -1,73 +1,57 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-  11pt,
-]{article}
+\documentclass[11pt]{article}
 \usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
 \usepackage[margin=0.9in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{-\maxdimen}
 \urlstyle{same}
 \hypersetup{
   pdftitle={Pair-block closure in the one-isolate case},
   pdfauthor={Aafi Khan Malek},
   hidelinks,
-  pdfcreator={LaTeX via pandoc}}
+  pdfcreator={LaTeX}}
 
 \title{Pair-block closure in the one-isolate case}
 \author{Aafi Khan Malek\\[-2pt]\small Independent researcher, Ahmedabad, India\\[-2pt]\small\href{mailto:aafimalek2032@gmail.com}{aafimalek2032@gmail.com}}
-\date{27 November 2026}
+\date{1 December 2026}
 
 \begin{document}
 \maketitle
 
-\textbf{Scope.} Consider a ground-minimal weak counterexample at height
-at most six, with exactly one isolated point and at least one forcing
-edge, in the terminology of
-\href{https://github.com/Aafimalek/novel-discoveries/blob/research/parallel-foundations/frankl-height-six/further-reductions.md}{the
-project}. The argument below gives at least \textbf{14 forcing stars}.
-The lower bound of fourteen is checked end to end in Lean. No case with
-a different number of isolated points is covered.
+\begin{abstract}
+We prove that a ground-minimal union-closed family of height at most six
+with no strict majority, exactly one isolate, and a nonempty forcing
+graph has at least fourteen forcing-star centers. The proof uses a pair
+design on the centers and bounds subfamilies avoiding two leaves by the
+connected components of an associated graph. A Lean formalization proves
+the same bound.
+\end{abstract}
+
+\textbf{Theorem.} Let \(G\) be a nonempty finite union-closed family of
+nonempty finite sets over a fixed ambient type with decidable equality.
+Suppose \(G\) contains no strict inclusion chain of seven members and
+every point belongs to at most half the members. Suppose also that the
+ground of \(G\), the union of its members, has minimum cardinality among
+all families over the same ambient type satisfying these conditions.
+On the ground, draw \(p\to q\) for distinct points if every member
+containing \(p\) also contains \(q\). If this forcing graph has exactly
+one isolated vertex and at least one edge, it has at least fourteen
+vertices of positive outdegree. Under the minimality hypothesis, these
+vertices are the centers of the nontrivial outward stars.
+
+The ordinary union-closed sets conjecture asks for an element occurring
+in at least half of the family. The frequency hypothesis here includes
+equality, and the theorem bounds the size of the stated minimum-ground
+one-isolate case.
+
+Height here counts members in a strict chain of the empty-set-free
+family. Tian proves the strict-majority theorem through height four
+\cite{tian}. A November preprint claims it through empty-set-free height
+five, expressed as height six when a bottom element is included
+\cite{aixiv26}. The theorem here concerns families with up to six
+nonempty members in a chain, subject to the forcing-graph hypotheses.
 
 \subsection{Reduction to a design and a fiber
 bound}\label{reduction-to-a-design-and-a-fiber-bound}
@@ -102,9 +86,13 @@ Let \(W(p,q)\) count blocks containing neither \(p\) nor \(q\), and put
 
 where \(\mathcal{F}_{pq}\) is the family avoiding the two leaves. For
 the upper bound, compress each surviving star to one coordinate,
-retaining the isolate if present; the compressed family is union-closed
-of height at most three. Its support is of size at most
-\(k+1-|B_{pq}|\). For the lower bound, the full ground and all one-point
+retaining the isolate if present. The compressed family is union-closed
+of height at most three, with support of size at most
+\(k+1-|B_{pq}|\). It cannot shatter three coordinates because taking
+cumulative unions of witnesses for the empty trace and the three
+singleton traces would give a strict chain of four members. The
+Sauer--Shelah lemma \cite{sauer,shelah} gives the stated bound \(H\).
+For the lower bound, the full ground and all one-point
 avoidance maxima except those for the two prescribed leaves supply
 \(n-1=2k\) distinct both-containing members. A further \(k\) are the
 distinct complements of a center and \(z\). These are noncanonical by
@@ -245,18 +233,49 @@ thirteen.
 
 \subsection{Reproducibility}\label{reproducibility}
 
-The checked structural hypotheses and transcript are in the project's
-Lean directory. The formal lower bound of fourteen is:
+The Lean theorem is in namespace \texttt{FranklForcingFiber}:
 
-\noindent
 \texttt{one\_isolate\_nonzero\_sources\_ge\_fourteen}
 
-It is proved in
-\texttt{FranklExcludeThirteenStars.lean}. The companion script checks
-the numeric steps and the graph component edge bounds in the proof. It
-is not a replacement for either the structural proof or Lean.
+The declaration is pinned at commit
+\texttt{e2ee55d790778fe261480552c915b08ca0701bab}.
+Its archived \texttt{\#print axioms} output lists only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The replay guide pins the entire local Lean import closure, Lean and
+Mathlib versions, and the axiom transcript. It also gives commands for
+two independent arithmetic checks of the written argument.
+
+\href{https://github.com/Aafimalek/novel-discoveries/blob/e2ee55d790778fe261480552c915b08ca0701bab/frankl-height-six/lean/FranklExcludeThirteenStars.lean}{Lean source}
+\(\cdot\)
+\href{https://github.com/Aafimalek/novel-discoveries/blob/e2ee55d790778fe261480552c915b08ca0701bab/frankl-height-six/logs/FranklExcludeThirteenStars.log}{Archived axiom audit}
+\(\cdot\)
+\href{https://github.com/Aafimalek/novel-discoveries/tree/research/codex-frankl-20261130/frankl-height-six/paper}{Replay guide}.
 
 ChatGPT assisted in proof development, drafting, and independent
-checking. No Codex coding agent was used.
+checking. Codex assisted with reproducibility and manuscript
+preparation for this revision.
+
+\begin{thebibliography}{9}
+\bibitem{sauer}
+N.~Sauer, On the density of families of sets,
+\emph{Journal of Combinatorial Theory, Series A} 13(1), 145--147 (1972).
+\href{https://doi.org/10.1016/0097-3165(72)90019-2}{DOI}.
+
+\bibitem{shelah}
+S.~Shelah, A combinatorial problem; stability and order for models and
+theories in infinitary languages, \emph{Pacific Journal of Mathematics}
+41(1), 247--261 (1972).
+\href{https://doi.org/10.2140/pjm.1972.41.247}{DOI}.
+
+\bibitem{tian}
+C.~Tian, Frankl's conjecture at height four and the structure of
+height-five counterexamples, preprint (2026).
+\href{https://arxiv.org/abs/2608.25147v1}{arXiv:2608.25147v1}.
+
+\bibitem{aixiv26}
+Gemini 4 Neon and Astra 6.2, Frankl's union-closed sets conjecture
+for all finite lattices of height at most six, preprint (2026).
+\href{https://aixiv.science/abs/aixiv.261129.000002}{aiXiv:261129.000002}.
+\end{thebibliography}
 
 \end{document}

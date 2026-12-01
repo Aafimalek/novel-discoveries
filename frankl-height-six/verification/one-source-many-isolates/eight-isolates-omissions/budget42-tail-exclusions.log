@@ -1,0 +1,11 @@
+python3 -B exclude-batch-forty-two.py
+Python 3.13.17
+18838de16606c7ae6d45df9f84ef091b844a3bad49116212d6a16208fe04f561  exclude-batch-forty-two.py
+ba50ac69eff51ac18cb24beec67419b1bb52a1722666c186e9b570994c86ec89  exclude-forty-one.py
+ab99682e9926bbde38b7b8643fd9bf007c7a731a331e8df9434e8ee51dd85c8a  refined-42-3-17.json
+8b5b5d022057425b02fbb4a52432d4ac2b8f60fd5b27020831a0c2050ba5882d  refined-42-4-17.json
+f32575d901aa329d5a4309714b8762eb86765f40b725d7ae3f92792661d66a11  refined-42-4-18.json
+46628aca9e617b5d6bbe66e87d8dc395b66070e264edd42c52e4024caa9cfd16  refined-forty-one.json
+All 90 three-triple residuals give avoiding capacities 53 (L=4) and 68 (L=5).
+Both (4,17) residuals share the old co-leaf core, with leaf score at least 177 - 11.
+All 36 (4,18) residuals meet the co-leaf core test and give the same positive score.

@@ -1,0 +1,4 @@
+python3 -B check-one-six-exterior-shadow.py
+Minimum exterior four-shadow sizes for zero through five triples: [0, 2, 4, 6, 8, 9]
+Minimum total missing fours with one missing six: [10, 12, 14, 16, 18, 19]
+10a215fa46b5b7b66765207487b9bc418bd80d9b66cf62a74904f7d74877b139  check-one-six-exterior-shadow.py

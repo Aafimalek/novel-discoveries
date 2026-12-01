@@ -1,0 +1,6 @@
+command: python3 -B check-budget43-two-sixes.py
+Python 3.13.17
+3032045775e8df4ecbe482a19eaa2103dc7fedfdd375e64ac370c064540a946f  check-budget43-two-sixes.py
+checked 91 possible pairs of missing repeated triples
+source trace lower bound 176, avoiding capacity at most 21
+capacity histogram [(8, 12), (10, 4), (17, 72), (21, 3)]

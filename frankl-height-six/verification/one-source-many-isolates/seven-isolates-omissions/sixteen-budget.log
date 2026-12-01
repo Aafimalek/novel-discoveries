@@ -1,0 +1,40 @@
+Python 3.13.17
+v26.13.1
+ac1018485ed0af2e383a9269810e27b3a0886128bc352ef7495a2a54c7c4d758 *replay-sixteen-budget.py
+1b6121599aaf67ad70c32698e331b10e77ebdaf8db067679e2ff9127698a8e9d *replay-sixteen-budget-independent.mjs
+3a84d924720e145698a59074e3cc7881f5ec42690be694cbaadb25b18c8080f6 *replay-fourteen-budget.py
+5d3663196b46a4c7a6ebb81d62c3233e698ddd6d3a0d9b01c53c543c5b6b7af4 *sixteen-omissions.md
+
+== python replay-sixteen-budget.py
+== closure minima
+  present deep triple: 16
+  deep triple and a missing five: 17 (99 = more than 18)
+  deep triple and a further missing four: 15
+  two deep triples: at least 19
+  star (all 15 triples through one point): 15
+  star and a missing four or five: 16
+  star and a missing five: 99 (99 = more than 17)
+== E_max(d) = 0:0 1:0 2:0 3:0 4:0 5:1 6:1 7:1 8:1 9:2 10:2 11:2 12:3 13:3 14:4 15:6 16:6 17:6
+== final inequalities
+  (N) 2388 tuples; min at L=5 = 82/5 at (m,a,f,d,E,r)=(16, 0, 0, 16, 6, 0)
+  (D2) 58 tuples; min at L=5 = 114/5 at (a,d,E,r)=(4, 12, 3, 0)
+  (D3) weakest weighted bound 58 + 25/8 L
+  (P) bound 71/5 + (3/4 + r/4) L
+  (X) star, centre not repeated: positive; centre repeated: 63 + 2L
+ALL BUDGET-SIXTEEN CHECKS PASSED
+== exit 0
+
+== node replay-sixteen-budget-independent.mjs
+deep triple 13, present deep triple 16
+deep triple and a missing five: >= 17
+deep triple and a further four: >= 15
+two deep triples: > 16
+star: 15; star and a missing five: >= 20
+E_max(0..16) = 0,0,0,0,0,1,1,1,1,2,2,2,3,3,4,6,6
+(N) 2388 tuples positive, min 16.4 at L=5
+(D2) positive
+(D3) positive
+(P) positive
+(X) positive
+INDEPENDENT BUDGET-SIXTEEN CHECK PASSED
+== exit 0

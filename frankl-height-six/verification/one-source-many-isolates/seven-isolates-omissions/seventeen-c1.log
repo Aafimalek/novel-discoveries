@@ -1,0 +1,75 @@
+Python 3.13.17
+v26.13.1
+70de6814cb69cf295bde5057841ffc56ff58cf5031f1c85e8133105ea776ad1c *replay-seventeen-c1.py
+01db3dc4d3f506334a1d90f12e251b1eb109a00c03376e5182681bb7e0f4bd33 *replay-seventeen-c1-independent.mjs
+db3ca93eed5afd528c19eafef9cf1395e389efc76da01a10c8ab08b6bc63d4ad *seventeen-c1.md
+
+== python replay-seventeen-c1.py 120
+== tall-slice maxima Gamma*(n, n-2) (exhaustive) vs written bound Phi(n)
+  n=0: Gamma*=2  Phi=6.000  ok
+  n=1: Gamma*=4  Phi=10.125  ok
+  n=2: Gamma*=8  Phi=17.000  ok
+  n=3: Gamma*=12  Phi=28.375  ok
+  n=4: Gamma*=12  Phi=118.667  ok
+  n=5: Gamma*=14  Phi=124.250  ok
+  n=6: Gamma*=16  Phi=159.100  ok
+== projection lemma Gamma_0(p,c) <= Gamma*(c,c-2) + p*psi(c)  (theta = c, e = 0)
+  p=0 c=0: 0 <= 2 ok
+  p=1 c=0: 2 <= 4 ok
+  p=2 c=0: 4 <= 6 ok
+  p=3 c=0: 6 <= 8 ok
+  p=4 c=0: 8 <= 10 ok
+  p=5 c=0: 10 <= 12 ok
+  p=6 c=0: 12 <= 14 ok
+  p=0 c=1: 1 <= 4 ok
+  p=1 c=1: 5 <= 8 ok
+  p=2 c=1: 9 <= 12 ok
+  p=3 c=1: 13 <= 16 ok
+  p=4 c=1: 17 <= 20 ok
+  p=5 c=1: 21 <= 24 ok
+  p=0 c=2: 2 <= 8 ok
+  p=1 c=2: 6 <= 12 ok
+  p=2 c=2: 10 <= 16 ok
+  p=3 c=2: 14 <= 20 ok
+  p=4 c=2: 18 <= 24 ok
+  p=0 c=3: 4 <= 12 ok
+  p=1 c=3: 8 <= 17 ok
+  p=2 c=3: 13 <= 22 ok
+  p=3 c=3: 18 <= 27 ok
+  p=0 c=4: 6 <= 12 ok
+  p=1 c=4: 10 <= 18 ok
+  p=2 c=4: 16 <= 24 ok
+  p=0 c=5: 8 <= 14 ok
+  p=1 c=5: 13 <= 21 ok
+== final inequality: 29232 tuples, 5 <= L <= 120; min margin 1825/6 (= 304.1667) at (L,c,e,rho) = (6, 6, 0, Fraction(0, 1))
+== tail L > LMAX: margin >= coef*L + const - 324*beta/L, coef/const concave in a, checked at a = 7/3, 17/3
+  a=7/3: coef=799/90 (~8.8778), const=574/3 (~191.333), value at L=121: 1252.16 ok
+  a=17/3: coef=302/45 (~6.7111), const=506/3 (~168.667), value at L=121: 967.32 ok
+C1 BUDGET-SEVENTEEN CHECK PASSED
+== exit 0
+
+== node replay-seventeen-c1-independent.mjs 80
+raw Gamma*(0,-2) = 2  Phi=6.00
+raw Gamma*(1,-1) = 4  Phi=10.13
+raw Gamma*(2,0) = 8  Phi=17.00
+raw Gamma*(3,1) = 12  Phi=28.38
+raw Gamma*(4,2) = 12  Phi=118.67
+projection p=0 c=0: 0 <= 2
+projection p=1 c=0: 2 <= 4
+projection p=2 c=0: 4 <= 6
+projection p=3 c=0: 6 <= 8
+projection p=4 c=0: 8 <= 10
+projection p=0 c=1: 1 <= 4
+projection p=1 c=1: 5 <= 8
+projection p=2 c=1: 9 <= 12
+projection p=3 c=1: 13 <= 16
+projection p=0 c=2: 2 <= 8
+projection p=1 c=2: 6 <= 12
+projection p=2 c=2: 10 <= 16
+projection p=0 c=3: 4 <= 12
+projection p=1 c=3: 8 <= 17
+tail a=2.3333: coef 8.8778, const 191.333, bound at L=81: 890.43
+tail a=5.6667: coef 6.7111, const 168.667, bound at L=81: 692.27
+final inequality: L=5..80, all (c,e,p,q); min margin 304.1667 at (L,c,e,p,q)=(6,6,0,0,0)
+INDEPENDENT C1 CHECK PASSED
+== exit 0

@@ -1,0 +1,50 @@
+d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9  /var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node
+7cd5edc8aa319a9658cc443fc6c8a9a5afc3538e119da1a43ca449a592b40193  /var/tmp/codex-frankl/budget43-extra/enumerate-budget43.cjs
+ef931f5253742f5dd0a151f1a62b539f7b686c6f71bb4b062b14c1cd516e0f39  /var/tmp/codex-frankl/budget43-extra/refine-budget43.py
+d8b561c67a5c652062abd3a75fa71703cb77e907dd97268c66089e1671286d96  /var/tmp/codex-frankl/budget43-extra/budget43-remaining-groups.json
+Group 2,14: timeout 14 nice -n 10 node --max-old-space-size=256 enumerate-budget43.cjs 43 2,14
+{"phase":"begin","t":2,"a":14,"d":18}
+Projection exit 124
+Group 2,15: timeout 14 nice -n 10 node --max-old-space-size=256 enumerate-budget43.cjs 43 2,15
+{"phase":"begin","t":2,"a":15,"d":17}
+Projection exit 124
+Group 3,12: timeout 14 nice -n 10 node --max-old-space-size=256 enumerate-budget43.cjs 43 3,12
+{"phase":"begin","t":3,"a":12,"d":24}
+{"phase":"end","t":3,"a":12,"d":24,"found":1,"stars":0,"exactTs":0,"scored":1,"surviving":0}
+{"budget":43,"groups":1,"checked":0,"unresolved":0}
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-first-replay/projected-3-12.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-first-replay/refined-3-12.json
+Group 3,13: timeout 14 nice -n 10 node --max-old-space-size=256 enumerate-budget43.cjs 43 3,13
+{"phase":"begin","t":3,"a":13,"d":23}
+{"phase":"end","t":3,"a":13,"d":23,"found":61,"stars":0,"exactTs":0,"scored":61,"surviving":0}
+{"budget":43,"groups":1,"checked":0,"unresolved":0}
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-first-replay/projected-3-13.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-first-replay/refined-3-13.json
+Group 5,15: timeout 14 nice -n 10 node --max-old-space-size=256 enumerate-budget43.cjs 43 5,15
+{"phase":"begin","t":5,"a":15,"d":28}
+{"phase":"end","t":5,"a":15,"d":28,"found":1,"stars":1,"exactTs":0,"scored":0,"surviving":0}
+{"budget":43,"groups":1,"checked":0,"unresolved":0}
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-first-replay/projected-5-15.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-first-replay/refined-5-15.json
+Group 5,16: timeout 14 nice -n 10 node --max-old-space-size=256 enumerate-budget43.cjs 43 5,16
+{"phase":"begin","t":5,"a":16,"d":27}
+{"phase":"end","t":5,"a":16,"d":27,"found":55,"stars":55,"exactTs":0,"scored":0,"surviving":0}
+{"budget":43,"groups":1,"checked":0,"unresolved":0}
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-first-replay/projected-5-16.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-first-replay/refined-5-16.json

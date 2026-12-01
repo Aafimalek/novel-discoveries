@@ -1,0 +1,10 @@
+a70ba39686fa1f3babdfe4a2d258c26cd62ca77068b339a4dfdc8695cd978ca3  stage-budget43-projection.py
+d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9  /var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node
+7cd5edc8aa319a9658cc443fc6c8a9a5afc3538e119da1a43ca449a592b40193  enumerate-budget43.cjs
+aeecdc8a663a0b75bedeeecfeec4f4e97da873ce31368e82841418a30fafeaf0  project-five-exceptional-43.cpp
+cf38cb6d65fbcfb8d4be5a9dce75277a6ee56239b3186cd9f7e248c649210e89  budget43-projection-groups.json
+49 necessary groups; t=1 groups [14, 15, 16, 17]
+One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {14: (20, 14), 15: (20, 14), 16: (23, 14)}
+Extra group exclusions by degree: [(1, 17), (2, 19), (2, 20), (3, 22), (4, 23), (4, 24)]
+40 groups remain after both filters
+8ab101e33c237db45eb33948c7df26de047d300b9fc7bcad6cfea79c0d2c804f  budget43-remaining-groups.json

@@ -1,0 +1,5 @@
+command: python3 -B check-budget42-one-exceptional.py
+01346a3b508c1e7a0f3e7b50be0b0834c801b4cc804e8334e64ffcd11942e25f  check-budget42-one-exceptional.py
+1568cee8a07ed29e42e1642124b13c6b9e2cc58f89ab06fca20d7c540aa81d7e  budget42-projection-groups.json
+t=1 a=14: colex shadow=20, valid (alpha,b,c)=[(1, 14, 1)], incidence upper=56, lower at least 62
+t=1 a=15: colex shadow=20, valid (alpha,b,c)=[(1, 14, 1), (1, 15, 1)], incidence upper=60, lower at least 62

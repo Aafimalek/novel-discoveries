@@ -1,0 +1,6 @@
+command: python3 -B replay-eighteen-reductions.py
+Python 3.13.17
+412d7d256eeec9c42368a1354dc4b73d9d44d5e0f11bba0e1ed8f19385409bcf  replay-eighteen-reductions.py (LF)
+All 595 pairs of deep triples are excluded at budget 18.
+Checked missing fives, star overlaps, outside-pair extensions and the 13 permitted fours.
+All claimed score margins have strictly positive constant and nonnegative slope.

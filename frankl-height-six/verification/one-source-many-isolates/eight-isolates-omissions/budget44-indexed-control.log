@@ -1,0 +1,92 @@
+ac1f7c37a93cf25eee59528b38de31713964d93fded1c817041f04e9adfff01d  enumerate-budget44.cjs
+e5b19cd08534e8143bd2b36b883b17dfd1ccc9297d001701d9500d60051ee7c1  project-five-exceptional-44.cpp
+9d3ef68ae23b11214986e36a4b53a2764cbbb1a6a61ecf0847371a5e36fdbaa0  refine-budget44.py
+0191626803f7bb8ea3b95160ec79c1c4f0d24a0e41a30847bff7bda2d3597da0  budget44-projection-groups.json
+53 necessary groups; t=1 groups [14, 15, 16, 17, 18]
+One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {14: (20, 14), 15: (20, 14), 16: (23, 14)}
+Extra group exclusions by degree: [(1, 17), (1, 18), (2, 20), (3, 22), (3, 23), (4, 24), (4, 25)]
+Group exclusions by shadow or missing-six bounds: [(1, 14), (1, 15), (1, 16), (2, 10), (2, 11), (2, 12), (2, 13)]
+39 groups remain after the incidence filters
+ffd668a7743ba72e3f61fb710eff53d6be60c7e856381366e4773e0a6fd2c3c3  budget44-remaining-groups.json
+9af2dc1a6c976e0f3b8924f3802e374ab5dce9faedcf35b23d496295ef5931ea  refine-forty-one.py
+3696068249164e637fbd18c3db47243c1cce31b7e4342a20464f559db420de12  stage-budget43-projection.py
+Replay budget 44 group 3-18 with integer masks
+projected_cases: 45354
+feasible_five_six_choices: 23496
+open_cases: 3258
+elapsed_s=2.32 peak_rss_kib=56676 exit=0
+98e45a08774b46ac67fa0702ac86fd3da51d0cbe1c7ca80077bb8f415544fd89  /var/tmp/codex-frankl/budget44-indexed-control/refined-3-18.json
+Replay budget 44 group 3-19 with integer masks
+projected_cases: 1956
+feasible_five_six_choices: 4551
+open_cases: 255
+elapsed_s=0.51 peak_rss_kib=20536 exit=0
+ba5a4df3929c08e1e2134aeeea44eb5e7a078fac508010f441a1b92318362770  /var/tmp/codex-frankl/budget44-indexed-control/refined-3-19.json
+Replay budget 44 group 3-20 with integer masks
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.12 peak_rss_kib=15964 exit=0
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-indexed-control/refined-3-20.json
+Replay budget 44 group 3-21 with integer masks
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.13 peak_rss_kib=15932 exit=0
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-indexed-control/refined-3-21.json
+Replay budget 44 group 4-17 with integer masks
+projected_cases: 292
+feasible_five_six_choices: 4
+open_cases: 4
+elapsed_s=0.13 peak_rss_kib=16136 exit=0
+82f4ec4cf0b451ca3a162030955d1a50d1a3be21adf4bb0a1251dd383b040516  /var/tmp/codex-frankl/budget44-indexed-control/refined-4-17.json
+Replay budget 44 group 4-18 with integer masks
+projected_cases: 6014
+feasible_five_six_choices: 808
+open_cases: 199
+elapsed_s=0.33 peak_rss_kib=21272 exit=0
+f3d77e5341aba64cd91907c4da947484d3e9d205a60067150e5b062634d264bb  /var/tmp/codex-frankl/budget44-indexed-control/refined-4-18.json
+Replay budget 44 group 4-19 with integer masks
+projected_cases: 10455
+feasible_five_six_choices: 9137
+open_cases: 954
+elapsed_s=0.57 peak_rss_kib=26768 exit=0
+4cc617c70e6496016923afd50d017b0744f6e5b0cba73998fd9322e6b5d736c3  /var/tmp/codex-frankl/budget44-indexed-control/refined-4-19.json
+Replay budget 44 group 4-20 with integer masks
+projected_cases: 456
+feasible_five_six_choices: 17922
+open_cases: 0
+elapsed_s=0.29 peak_rss_kib=17020 exit=0
+07777b45a849ee4a263c7a078af9a44c96c6df937af228f245a7296b80f1b883  /var/tmp/codex-frankl/budget44-indexed-control/refined-4-20.json
+Replay budget 44 group 4-21 with integer masks
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.16 peak_rss_kib=15972 exit=0
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-indexed-control/refined-4-21.json
+Replay budget 44 group 4-22 with integer masks
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.16 peak_rss_kib=15956 exit=0
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-indexed-control/refined-4-22.json
+Replay budget 44 group 4-23 with integer masks
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.15 peak_rss_kib=16020 exit=0
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget44-indexed-control/refined-4-23.json
+Replay budget 44 group 3-17 with integer masks
+projected_cases: 10692
+feasible_five_six_choices: 2790
+open_cases: 702
+elapsed_s=0.45 peak_rss_kib=25528 exit=0
+92b94b5e679b71d2d5abe2dd4100d9cc78e628e296162ccf029d33f16a2d6445  /var/tmp/codex-frankl/budget44-indexed-control/refined-3-17.json
+All 12 budget-44 exact refinements match the preceding implementation byte for byte.
+projected_cases: 150
+feasible_five_six_choices: 66
+open_cases: 18
+projected_cases: 131
+feasible_five_six_choices: 169
+open_cases: 36
+Both archived budget-42 fixtures match.

@@ -5,8 +5,8 @@ ground-minimal counterexample of height at most six, with one forcing
 source and $q$ isolated points, let $m$ count the missing
 source-containing isolate traces of cardinality at least three. Then:
 
-- If $q=7$, then $m\ge8$ by the [seven-omission exclusion](seven-isolates-omissions/seven-omissions.md) below.
-- If $q=8$, then $m\ge5$.
+- If $q=7$, then $m\ge18$ by the [seventeen-omission exclusion](seven-isolates-omissions/seventeen-omissions.md).
+- If $q=8$, then $m\ge42$ by the [41-omission exclusion](eight-isolates-omissions/forty-one-omissions.md).
 - If $q\ge9$, then $m\ge(q-8)\binom q2$.
 
 These are new necessary conditions, not exhaustive case exclusions or a
@@ -150,5 +150,24 @@ $\binom q2$, giving the stated numerical lower bound.
 Run `python3 replay.py` for the original small chain, graph and arithmetic
 checks. The [seven-omission exclusion](seven-isolates-omissions/seven-omissions.md)
 has its own exact replay and supporting Lean lemmas on comparable
-avoiding slices. Eight omissions is the first unexcluded seven-isolate
-budget. The other numbers of forcing sources are not covered here.
+avoiding slices. Budget eight is excluded in [eight-omissions.md](seven-isolates-omissions/eight-omissions.md) (written + exhaustive finite check).
+Budgets nine through twelve are excluded in [twelve-omissions.md](seven-isolates-omissions/twelve-omissions.md)
+(written proof + two independent exact replays, log `twelve-budget.log`) by
+adding the leaf frequency inequalities with weight $1/L$:
+$\sum_X(|X\cap I|-3-\mu(X)/L)\le0$, where $\mu(X)$ counts the leaves
+missing from $X$. Budgets thirteen and fourteen are excluded in
+[fourteen-omissions.md](seven-isolates-omissions/fourteen-omissions.md) (written + two exact
+replays, log `fourteen-budget.log`), using the exact maximum number of
+exceptional pairs and, for a triple all of whose four-extensions are missing,
+a reweighted isolate inequality. Budgets fifteen and sixteen are excluded in
+[sixteen-omissions.md](seven-isolates-omissions/sixteen-omissions.md) (written + two exact replays,
+log `sixteen-budget.log`) via an LYM antichain bound on the low avoiding
+traces. Seventeen omissions is the first unexcluded seven-isolate budget;
+[seventeen-obstruction.md](seven-isolates-omissions/seventeen-obstruction.md) records a
+computed 17-omission configuration (a deep triple beside a missing complementary
+four) for which no fixed weighted sum of the frequency inequalities suffices (written analysis).
+With weights depending on the counterexample, a coupling lemma and a bound for rank-three
+slices, [seventeen-c1.md](seven-isolates-omissions/seventeen-c1.md) excludes that configuration
+when both slices are tall (written + two exact replays, log `seventeen-c1.log`);
+[seventeen-c2.md](seven-isolates-omissions/seventeen-c2.md) does the same for C2 with one fixed
+weighting (log `seventeen-c2.log`). The other numbers of forcing sources are not covered here.

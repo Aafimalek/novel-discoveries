@@ -1,0 +1,4 @@
+command: python3 -B audit43-two-fourteen.py
+c80a3006059371740af5cdbc33caf39c4b2e35efab7e7e62b8143c629808b319  audit43-two-fourteen.py
+Support >=7 shadow lower bounds [(1, 23), (2, 24), (3, 25), (4, 24), (5, 24), (6, 25), (7, 24), (8, 23)]
+No count tuple for a=14, b=10, and a missing six.

@@ -1,0 +1,13 @@
+command: python3 -B check-budget42-coverage.py
+d96a2ba0a2935dc289c4ccf1e289b7fc7fb98ac0e7e896a8f3d735776681ccf0  check-budget42-coverage.py
+45 groups: 41 completed by the group runner, 1 focus replay, 2 shadow exclusions, and 1 group closed by two implementations.
+Two-six overlap counts and every single outside-point rank 3-6 hole checked
+Replacement-four maximum 8, star overlap, and 25-hole exceptional shadow checked
+All exact score margins strictly positive at L=4 and increasing
+1568cee8a07ed29e42e1642124b13c6b9e2cc58f89ab06fca20d7c540aa81d7e  budget42-projection-groups.json
+t=1 a=14: colex shadow=20, valid (alpha,b,c)=[(1, 14, 1)], incidence upper=56, lower at least 62
+t=1 a=15: colex shadow=20, valid (alpha,b,c)=[(1, 14, 1), (1, 15, 1)], incidence upper=60, lower at least 62
+Verified six masks for d=[16, 17, 18] against 177 source traces. Avoiding capacities [(4, 53), (5, 68)].
+All 90 three-triple residuals give avoiding capacities 53 (L=4) and 68 (L=5).
+Both (4,17) residuals share the old co-leaf core, with leaf score at least 177 - 11.
+All 36 (4,18) residuals meet the co-leaf core test and give the same positive score.

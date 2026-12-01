@@ -1,0 +1,6 @@
+command: python3 -B check-budget44-present-four.py
+Python 3.13.17
+Replacement overlap 6; internal six capacities 8 fours and 2 fives.
+The forced 48 incidences require 20 missing triples; a missing six exceeds the slack.
+At most one exceptional outside triple; both L=4 score margins are positive and increasing.
+9302ad6013e7c20cd74534b73acab79597d20204e71f31aa3f25fe32d34f0ea5  check-budget44-present-four.py

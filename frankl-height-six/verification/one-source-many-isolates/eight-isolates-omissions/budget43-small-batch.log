@@ -1,0 +1,62 @@
+5edc8966dd7ce687bb7ad0f06d5f4fd133cbdf9e56658652ede12a42b02aa189  /var/tmp/codex-frankl/budget43-small-controls/project
+d5d67adaa4fdbec6433f5116df23fead491c581ee56bf84eef2ffca88e4e0e66  /var/tmp/codex-frankl/budget43-small-stage/project-five-exceptional-43.cpp
+ef931f5253742f5dd0a151f1a62b539f7b686c6f71bb4b062b14c1cd516e0f39  /var/tmp/codex-frankl/budget43-small-stage/refine-budget43.py
+d8b561c67a5c652062abd3a75fa71703cb77e907dd97268c66089e1671286d96  /var/tmp/codex-frankl/budget43-small-stage/budget43-remaining-groups.json
+Group 2,16: timeout 26 nice -n 10 project 43 16 2 16
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=1.76 peak_rss_kib=8140 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-small-batch/projected-2-16.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-small-batch/refined-2-16.json
+Group 2,17: timeout 26 nice -n 10 project 43 17 2 15
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+Projection exit 0
+elapsed_s=1.89 peak_rss_kib=8236 exit=0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-small-batch/projected-2-17.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-small-batch/refined-2-17.json
+Group 2,18: timeout 26 nice -n 10 project 43 18 2 14
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=2.25 peak_rss_kib=8080 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-small-batch/projected-2-18.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-small-batch/refined-2-18.json
+Group 3,14: timeout 26 nice -n 10 project 43 14 3 22
+bases=13 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=0.03 peak_rss_kib=8032 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-small-batch/projected-3-14.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-small-batch/refined-3-14.json
+Group 3,15: timeout 26 nice -n 10 project 43 15 3 21
+bases=19 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=0.06 peak_rss_kib=8020 exit=0
+Projection exit 0
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  /var/tmp/codex-frankl/budget43-small-batch/projected-3-15.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  /var/tmp/codex-frankl/budget43-small-batch/refined-3-15.json
+Group 3,16: timeout 26 nice -n 10 project 43 16 3 20
+bases=19 viable_visits=60 star_visits=0 open_masks=60 projected_rows=216
+elapsed_s=0.08 peak_rss_kib=8208 exit=0
+Projection exit 0
+projected_cases: 216
+feasible_five_six_choices: 84
+open_cases: 24
+b97debb2a1a358663083deb0bfc92d5c986709ecefc928e8068c8f0b2989920c  /var/tmp/codex-frankl/budget43-small-batch/projected-3-16.json
+51c9a8b2c1329f090ee085666825cd9219064df629b892b7ffcfa2c3d60b0946  /var/tmp/codex-frankl/budget43-small-batch/refined-3-16.json
+Group 3,17: timeout 26 nice -n 10 project 43 17 3 19
+bases=19 viable_visits=4035 star_visits=0 open_masks=3915 projected_rows=5985
+elapsed_s=0.44 peak_rss_kib=7956 exit=0
+Projection exit 0

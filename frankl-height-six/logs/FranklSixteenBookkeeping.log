@@ -1,0 +1,18 @@
+# Clean build of frankl-height-six/lean/FranklSixteenBookkeeping.lean
+# date: 2026-11-30T08:13:29Z  free RAM before: 3658152 KB
+# Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+# Lean: Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# source sha256: 49766f49a9c2d437aabb20543094b9ebd4cb8e3beecdbad9062fdf1e624c29b0
+# command (from /c/Users/aafim/Downloads/Novel-discoveries/novel-discoveries/orthogonal-latin-square-gap/lean): lake env lean -j1 -M2450 -DwarningAsError=true -R <frankl lean dir> -o <tmp>/FranklSixteenBookkeeping.olean /c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/frankl/frankl-height-six/lean/FranklSixteenBookkeeping.lean
+'FranklSixteen.chain_free_of_five_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.low_traces_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.low_antichain_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.ordinary_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.deep_height_two_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.deep_height_three_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.present_deep_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.star_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.slice_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklSixteen.star_repeated_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+# exit code: 0  elapsed: 40 s

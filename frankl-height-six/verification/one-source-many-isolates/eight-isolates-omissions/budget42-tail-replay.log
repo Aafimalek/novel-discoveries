@@ -1,0 +1,140 @@
+timeout 100 nice -n 10 python3 -B run-forty-two-groups.py WORK --node NODE --seconds 90 --group-seconds 16 --skip previously-checked-groups 3,16 1,14 1,15
+The exact explicit checked skip list is on the first output line below.
+Previously checked groups: 1,16 2,10 2,11 2,12 2,13 2,14 2,15 2,16 2,17 2,18 2,19 3,12 3,13 3,14 3,15 3,17 3,18 3,19 3,20 3,21 4,14 4,15 4,16 4,17
+b562e015a997c613e72e2eff6082ce5ae54bbfd8eb864f26f7cfc8a74630ae76  enumerate-forty.cjs
+eacaf24f85f847b93c084382ead53c35db474cdfa7c0fda1a56c4ad471083bcb  run-forty-two-groups.py
+0176ff320260a159489fb0bdf4c86533a3b293f2958831478503a5345e0f3ebd  refine-forty-one.py
+{"group":"4,18","seconds":6.117,"status":"checked","projected_sha256":"e8ff5562b1542b216335ff11f5dca30da2701643181f97f551f7ccb3edb271df","refined_sha256":"f32575d901aa329d5a4309714b8762eb86765f40b725d7ae3f92792661d66a11","projected_cases":131,"exact_choices":169,"open_cases":36}
+{"group":"4,19","seconds":4.362,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"4,20","seconds":1.392,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"4,21","seconds":1.034,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"4,22","seconds":0.834,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"4,23","seconds":1.137,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,15","seconds":0.808,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,16","seconds":0.684,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,17","seconds":0.989,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,18","seconds":1.593,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,19","seconds":2.799,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,20","seconds":10.751,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,21","seconds":16.082,"status":"timeout"}
+{"group":"5,22","seconds":16.013,"status":"timeout"}
+{"group":"5,23","seconds":7.065,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,24","seconds":5.377,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,25","seconds":4.815,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+{"group":"5,26","seconds":4.16,"status":"checked","projected_sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","refined_sha256":"1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39","projected_cases":0,"exact_choices":0,"open_cases":0}
+group-4-18.log
+{"phase":"begin","t":4,"a":18,"d":20}
+{"phase":"end","t":4,"a":18,"d":20,"found":46263,"stars":760,"exactTs":19,"scored":12565,"surviving":32919}
+{"budget":42,"groups":1,"checked":35664,"unresolved":131}
+projected_cases: 131
+feasible_five_six_choices: 169
+open_cases: 36
+group-4-19.log
+{"phase":"begin","t":4,"a":19,"d":19}
+{"phase":"end","t":4,"a":19,"d":19,"found":27815,"stars":90,"exactTs":80,"scored":1764,"surviving":25881}
+{"budget":42,"groups":1,"checked":26025,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-4-20.log
+{"phase":"begin","t":4,"a":20,"d":18}
+{"phase":"end","t":4,"a":20,"d":18,"found":48,"stars":0,"exactTs":12,"scored":0,"surviving":36}
+{"budget":42,"groups":1,"checked":36,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-4-21.log
+{"phase":"begin","t":4,"a":21,"d":17}
+{"phase":"end","t":4,"a":21,"d":17,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-4-22.log
+{"phase":"begin","t":4,"a":22,"d":16}
+{"phase":"end","t":4,"a":22,"d":16,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-4-23.log
+{"phase":"begin","t":4,"a":23,"d":15}
+{"phase":"end","t":4,"a":23,"d":15,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-15.log
+{"phase":"begin","t":5,"a":15,"d":27}
+{"phase":"end","t":5,"a":15,"d":27,"found":1,"stars":1,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-16.log
+{"phase":"begin","t":5,"a":16,"d":26}
+{"phase":"end","t":5,"a":16,"d":26,"found":55,"stars":55,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-17.log
+{"phase":"begin","t":5,"a":17,"d":25}
+{"phase":"end","t":5,"a":17,"d":25,"found":1380,"stars":1380,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-18.log
+{"phase":"begin","t":5,"a":18,"d":24}
+{"phase":"end","t":5,"a":18,"d":24,"found":21586,"stars":21580,"exactTs":0,"scored":0,"surviving":6}
+{"budget":42,"groups":1,"checked":27,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-19.log
+{"phase":"begin","t":5,"a":19,"d":23}
+{"phase":"end","t":5,"a":19,"d":23,"found":172680,"stars":172391,"exactTs":0,"scored":0,"surviving":289}
+{"budget":42,"groups":1,"checked":903,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-20.log
+{"phase":"begin","t":5,"a":20,"d":22}
+{"phase":"end","t":5,"a":20,"d":22,"found":959546,"stars":953700,"exactTs":0,"scored":0,"surviving":5846}
+{"budget":42,"groups":1,"checked":11840,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-21.log
+{"phase":"begin","t":5,"a":21,"d":21}
+group-5-22.log
+{"phase":"begin","t":5,"a":22,"d":20}
+group-5-23.log
+{"phase":"begin","t":5,"a":23,"d":19}
+{"phase":"end","t":5,"a":23,"d":19,"found":198,"stars":0,"exactTs":0,"scored":0,"surviving":198}
+{"budget":42,"groups":1,"checked":198,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-24.log
+{"phase":"begin","t":5,"a":24,"d":18}
+{"phase":"end","t":5,"a":24,"d":18,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-25.log
+{"phase":"begin","t":5,"a":25,"d":17}
+{"phase":"end","t":5,"a":25,"d":17,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+group-5-26.log
+{"phase":"begin","t":5,"a":26,"d":16}
+{"phase":"end","t":5,"a":26,"d":16,"found":0,"stars":0,"exactTs":0,"scored":0,"surviving":0}
+{"budget":42,"groups":1,"checked":0,"unresolved":0}
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0

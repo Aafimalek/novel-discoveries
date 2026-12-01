@@ -1,0 +1,5 @@
+command: python3 -B exclude-budget43-three-seventeen.py
+Python 3.13.17
+273c0deddadd307628c2fd287a96ecb9ac7c52ee461276f67c3c39c57683974f  exclude-budget43-three-seventeen.py
+f829461fc984735d3000db7677fdd3420fca5bf7f1ae871146d37acc56a96b94  refined-43-3-17.json (LF)
+All 360 rows excluded; capacities {4: Counter({53: 336, 57: 24}), 5: Counter({68: 360})}.

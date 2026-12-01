@@ -1,0 +1,23 @@
+{"phase":"begin","t":5,"a":21,"d":21}
+
+<--- Last few GCs --->
+
+[46680:0x31a51000]    20521 ms: Mark-Compact (reduce) 274.2 (297.8) -> 274.2 (276.8) MB, pooled: 0.0 MB, 485.10 / 0.00 ms (average mu = 0.129, current mu = 0.000) last resort; GC in old space requested
+[46680:0x31a51000]    21398 ms: Mark-Compact (reduce) 274.2 (276.8) -> 274.2 (275.8) MB, pooled: 0.0 MB, 876.30 / 0.00 ms (average mu = 0.064, current mu = 0.000) last resort; GC in old space requested
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x842e50  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+ 2: 0x8430bd node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+ 3: 0xcd716b  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+ 4: 0xf46aa5  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+ 5: 0xf44cac  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+ 6: 0xf454b9  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+ 7: 0xf37bec  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+ 8: 0xf374ff  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+ 9: 0xf11e1d  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+10: 0xefa41f  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+11: 0x10d5e3e  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+12: 0xd36110  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]
+13: 0x1ae59b6  [/var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node]

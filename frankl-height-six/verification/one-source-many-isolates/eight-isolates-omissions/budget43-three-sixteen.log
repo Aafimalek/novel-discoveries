@@ -1,0 +1,5 @@
+command: python3 -B check-budget43-three-sixteen.py
+Python 3.13.17
+53dcf89b685e5199c3ce1b3b4ab8119fe891a43bab98fb6957e440ee9493ba95  refined-focus42.json (LF)
+51c9a8b2c1329f090ee085666825cd9219064df629b892b7ffcfa2c3d60b0946  refined-43-3-16.json (LF)
+All six upper-rank patterns match; the only extension is d=19 in each.

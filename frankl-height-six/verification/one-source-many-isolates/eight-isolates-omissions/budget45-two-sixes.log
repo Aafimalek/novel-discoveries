@@ -1,0 +1,53 @@
+Python 3.14.4
+structural input commit: d1724b4
+c20d9ad34b1a86184f8bf39b8684d1a79b723a959082c5caf654effdf71c88b2  forty-four-two-sixes.md
+044b562bcb4c2ad399055876c2c47862576c367d2edd93ef83402f912ae9f6a9  forty-five-four-extensions.md
+command: timeout 25 nice -n 10 python3 -B check-budget45-two-sixes.py
+68e843ee1ecc72ed55ae80082fced2a8dd34b47657f6379eb26a265e3e767566  check-budget45-two-sixes.py
+mandatory star holes by rank 3/4/5: 14/16/9
+profiles checked 5051; capacity checks 1070
+(2, 9, 2, 4): 135 profiles, capacity at most 41
+(3, 9, 2, 4): 191 profiles, capacity at most 42
+(3, 9, 3, 4): 168 profiles, capacity at most 40
+(3, 9, 3, 5): 168 profiles, capacity at most 46
+(3, 9, 3, 6): 120 profiles, capacity at most 38
+(3, 10, 1, 4): 144 profiles, capacity at most 43
+(3, 10, 2, 4): 24 profiles, capacity at most 124
+(3, 10, 2, 5): 24 profiles, capacity at most 85
+(3, 10, 3, 4): 4 profiles, capacity at most 107
+(3, 10, 3, 5): 4 profiles, capacity at most 113
+(3, 10, 3, 6): 4 profiles, capacity at most 128
+(3, 10, 3, 7): 4 profiles, capacity at most 90
+(3, 10, 3, 8): 4 profiles, capacity at most 91
+(3, 10, 3, 9): 4 profiles, capacity at most 103
+(3, 10, 3, 10): 4 profiles, capacity at most 112
+(4, 9, 1, 4): 14 profiles, capacity at most 45
+(4, 9, 2, 4): 27 profiles, capacity at most 123
+(4, 9, 2, 5): 27 profiles, capacity at most 49
+maximum avoiding capacity 128 < 174
+elapsed_s=1.28 maxrss_kib=17680 exit=0
+command: timeout 25 nice -n 10 python3 -B verify-budget45-two-sixes.py
+0e6cbbf09561fa2cbcd67e84dd37aac169b655e2e2871a21de75d68b41b1da42  verify-budget45-two-sixes.py
+mandatory star holes by rank 3/4/5: 14/16/9
+profiles checked 5051; capacity checks 1070
+(2, 9, 2, 4): 135 profiles, capacity at most 41
+(3, 9, 2, 4): 191 profiles, capacity at most 42
+(3, 9, 3, 4): 168 profiles, capacity at most 40
+(3, 9, 3, 5): 168 profiles, capacity at most 46
+(3, 9, 3, 6): 120 profiles, capacity at most 38
+(3, 10, 1, 4): 144 profiles, capacity at most 43
+(3, 10, 2, 4): 24 profiles, capacity at most 124
+(3, 10, 2, 5): 24 profiles, capacity at most 85
+(3, 10, 3, 4): 4 profiles, capacity at most 107
+(3, 10, 3, 5): 4 profiles, capacity at most 113
+(3, 10, 3, 6): 4 profiles, capacity at most 128
+(3, 10, 3, 7): 4 profiles, capacity at most 90
+(3, 10, 3, 8): 4 profiles, capacity at most 91
+(3, 10, 3, 9): 4 profiles, capacity at most 103
+(3, 10, 3, 10): 4 profiles, capacity at most 112
+(4, 9, 1, 4): 14 profiles, capacity at most 45
+(4, 9, 2, 4): 27 profiles, capacity at most 123
+(4, 9, 2, 5): 27 profiles, capacity at most 49
+maximum avoiding capacity 128 < 174
+elapsed_s=2.31 maxrss_kib=17676 exit=0
+Independent capacity tables matched byte for byte.

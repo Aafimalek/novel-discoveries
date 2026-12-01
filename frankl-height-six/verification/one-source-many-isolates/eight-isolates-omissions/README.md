@@ -108,3 +108,27 @@ Run `python3 replay.py` to check the finite shadow and score claims. This
 does not check the written reductions or Kruskal–Katona in Lean. The
 next eight-isolate stratum starts at 27; the seven-isolate bound is
 unchanged.
+
+## Current lower bound
+
+The [44-omission exclusion](forty-four-omissions.md) raises the
+lower bound to 45 omitted source-containing traces of rank at
+least three under the one-source, eight-isolate assumptions.
+It is a written proof supported by exact finite computations.
+Run `python3 -B check-budget44-closure.py` for the closure ledger.
+The earlier 42-budget ledger remains available through
+`python3 -B check-budget42-coverage.py`.
+
+For the next budget, the [two-six reduction](forty-three-two-sixes.md)
+shows that at most one six can be missing at 43 omissions. Its
+remaining rank-capacity check is `python3 -B check-budget43-two-sixes.py`.
+
+At budget 45, the [two-six](forty-five-two-sixes.md) and
+[three-or-more-six](forty-five-three-sixes.md) reductions show that
+at most one six can be missing. The [one-six exterior incidence
+bound](forty-five-projection.md) eliminates the last group with just
+one exceptional triple. Exact independent replays then excluded
+[all six two-exception groups](forty-five-two-exception.md) and
+[four small three-exception groups](forty-five-three-small.md).
+Thirty-two groups remain at budget 45. The next group has three
+exceptional triples and sixteen missing fours.

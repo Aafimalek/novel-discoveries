@@ -1,0 +1,72 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+e6718f7e0c7d057c3ff77b550c603da9bc4030e3ede3c053705acce1293dbe4d  /usr/bin/g++
+a56a311d296fc23688c9300fb94d819af6fcd73a837e1e981d99db221c7823c5  project-five-exceptional-45.cpp
+a423693551c4cd6fb185487c3b1b0113747b8842551ba85c8055eb13ac35bde4  refine-budget45.py
+nice -n 10 g++ -std=c++20 -O3 -Wall -Wextra -Werror project-five-exceptional-45.cpp -o project45
+ad5c00cf2ee24651c48e22a056f4f9490bdee35f348cfa913affaffbbb2978b0  project45
+
+timeout 20 nice -n 10 ./project45 45 14 2 20 > projected-45-2-14.json
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=0.01 peak_rss_kib=8156 exit=0
+timeout 20 nice -n 10 python3 -B refine-budget45.py projected-45-2-14.json refined-45-2-14.json --budget 45
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.09 peak_rss_kib=15988 exit=0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  projected-45-2-14.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  refined-45-2-14.json
+
+timeout 20 nice -n 10 ./project45 45 15 2 19 > projected-45-2-15.json
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=0.01 peak_rss_kib=8036 exit=0
+timeout 20 nice -n 10 python3 -B refine-budget45.py projected-45-2-15.json refined-45-2-15.json --budget 45
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.11 peak_rss_kib=16016 exit=0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  projected-45-2-15.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  refined-45-2-15.json
+
+timeout 20 nice -n 10 ./project45 45 16 2 18 > projected-45-2-16.json
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=0.17 peak_rss_kib=7948 exit=0
+timeout 20 nice -n 10 python3 -B refine-budget45.py projected-45-2-16.json refined-45-2-16.json --budget 45
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.12 peak_rss_kib=15960 exit=0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  projected-45-2-16.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  refined-45-2-16.json
+
+timeout 20 nice -n 10 ./project45 45 17 2 17 > projected-45-2-17.json
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=2.26 peak_rss_kib=8188 exit=0
+timeout 20 nice -n 10 python3 -B refine-budget45.py projected-45-2-17.json refined-45-2-17.json --budget 45
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.10 peak_rss_kib=15992 exit=0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  projected-45-2-17.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  refined-45-2-17.json
+
+timeout 20 nice -n 10 ./project45 45 18 2 16 > projected-45-2-18.json
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=4.79 peak_rss_kib=8172 exit=0
+timeout 20 nice -n 10 python3 -B refine-budget45.py projected-45-2-18.json refined-45-2-18.json --budget 45
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.12 peak_rss_kib=16000 exit=0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  projected-45-2-18.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  refined-45-2-18.json
+
+timeout 20 nice -n 10 ./project45 45 19 2 15 > projected-45-2-19.json
+bases=3 viable_visits=0 star_visits=0 open_masks=0 projected_rows=0
+elapsed_s=3.15 peak_rss_kib=8132 exit=0
+timeout 20 nice -n 10 python3 -B refine-budget45.py projected-45-2-19.json refined-45-2-19.json --budget 45
+projected_cases: 0
+feasible_five_six_choices: 0
+open_cases: 0
+elapsed_s=0.12 peak_rss_kib=15992 exit=0
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  projected-45-2-19.json
+1d9c1bcabd205b654dda14cf7632526780ed25f8d09b0db7f1c40297950c2c39  refined-45-2-19.json

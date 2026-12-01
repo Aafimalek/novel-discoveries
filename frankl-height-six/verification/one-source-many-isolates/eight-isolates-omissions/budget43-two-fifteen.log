@@ -1,0 +1,6 @@
+command: python3 -B audit43-two-fifteen.py
+Python 3.13.17
+Fourteen-four and fifteen-four shadow splits: [23, 24, 25, 24, 24, 25, 24, 23]; [23, 25, 25, 25, 26, 25, 25, 25]
+Only external incidence profile: (10, 5, 5, 0, 5, 0).
+Every triple would require seven single-external four holes in the equality case.
+2497630a4a2db14824a6c2d34480de507404b4c2598ba81843de89cd9e2d6394  audit43-two-fifteen.py
