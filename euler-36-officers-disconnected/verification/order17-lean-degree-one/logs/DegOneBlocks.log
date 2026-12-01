@@ -1,0 +1,10 @@
+'LatinGap.PairEncoding.DegreeOne.Mem.supportBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.Mem.supportCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.Mem.excessHi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.Mem.degreeUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.Mem.rectPlain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.Mem.rectShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.Mem.lex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.Mem.extraDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.Mem.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+1966980

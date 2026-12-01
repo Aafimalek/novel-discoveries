@@ -1,0 +1,14 @@
+DF3.cnf 191577
+[14:29:51] cnf c19c44f6c00b3bd2f36add5b5a4cd4af493302c6c8c8b2c2034fee5d32fe1142 p cnf 11558 191577
+[14:30:29] round 1 kissat rc=20 drat 10878138
+[14:31:50] round 1 core 23776 rows; c 52040 of 75939 lemmas in core using 15855331 resolution steps
+c 0 RAT lemmas in core; 62500 redundant literals in core lemmas
+[14:32:03] round 2 kissat rc=20 drat 4654473
+[14:32:20] round 2 core 17250 rows; c 26482 of 40164 lemmas in core using 5242146 resolution steps
+c 0 RAT lemmas in core; 28678 redundant literals in core lemmas
+[14:32:28] round 3 kissat rc=20 drat 4057670
+[14:32:34] round 3 core 15195 rows; c 25150 of 36717 lemmas in core using 4902502 resolution steps
+c 0 RAT lemmas in core; 29670 redundant literals in core lemmas
+[14:33:28] lrat-check: c verification time = 2.81 secs
+final: additions 34270 hints 6844666
+[14:33:30] final.cnf 7444bed6ca5a954b3d4df6c4f5c601073cbb72a31772ce57d86a292fe89cf4fe rows 15195; final.lrat 21495de46671a36b10ddbf49689687cdc64c468af666d916c54f361f683e3e5d

@@ -1,0 +1,5 @@
+'LatinGap.PairEncoding.DegreeOne.noModel_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.rect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.rect_sum_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.DegreeOne.degOneCNF_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+1950860

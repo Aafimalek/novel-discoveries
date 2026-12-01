@@ -1,0 +1,11 @@
+D114.cnf 191580
+[13:43:33] cnf b55f47559bee6a01172b3bd789afa82434c854c4e19d6e12a40ffdb68410d4fe p cnf 11558 191580
+[13:43:33] round 1 kissat rc=20 drat 2440732
+[13:43:37] round 1 core 4157 rows; c 619 of 8289 lemmas in core using 93402 resolution steps
+c 0 RAT lemmas in core; 402 redundant literals in core lemmas
+[13:43:37] round 2 kissat rc=20 drat 42897
+[13:43:39] round 2 core 3310 rows; c 744 of 1598 lemmas in core using 54030 resolution steps
+c 0 RAT lemmas in core; 87 redundant literals in core lemmas
+[13:43:40] lrat-check: c verification time = 0.11 secs
+final: additions 667 hints 53942
+[13:43:40] final.cnf 272d017dabcc7e6efd7bb4aab65e3310d92108ddd7a0563955daa53af1cb773b rows 3310; final.lrat 922aaf6efa9b0b873fe7c231161ccbcf3a91ce956547de6963371f8137ec471f

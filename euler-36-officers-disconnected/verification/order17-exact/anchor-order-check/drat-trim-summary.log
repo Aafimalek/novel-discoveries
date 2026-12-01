@@ -1,0 +1,45 @@
+== high-double-cross1.noanchor.trim.out
+c 18882 of 68706 clauses in core                            
+c 441558 of 796247 lemmas in core using 32090781 resolution steps
+c 8360 RAT lemmas in core; 216 redundant literals in core lemmas
+s VERIFIED
+== high-double-cross2.noanchor.trim.out
+c 18819 of 68706 clauses in core                            
+c 456744 of 835994 lemmas in core using 37155281 resolution steps
+c 8615 RAT lemmas in core; 236 redundant literals in core lemmas
+s VERIFIED
+== high-double-same.noanchor.trim.out
+c 18931 of 68706 clauses in core                            
+c 378791 of 690736 lemmas in core using 27873966 resolution steps
+c 8339 RAT lemmas in core; 213 redundant literals in core lemmas
+s VERIFIED
+== low-double-cross1.0.noanchor.trim.out
+c 20657 of 67368 clauses in core                            
+c 418546 of 706471 lemmas in core using 35494167 resolution steps
+c 9341 RAT lemmas in core; 108 redundant literals in core lemmas
+s VERIFIED
+== low-double-cross1.2.noanchor.trim.out
+c 12978 of 67356 clauses in core                            
+c 21398 of 58502 lemmas in core using 1029189 resolution steps
+c 2393 RAT lemmas in core; 232 redundant literals in core lemmas
+s VERIFIED
+== low-double-cross2.0.noanchor.trim.out
+c 20268 of 67368 clauses in core                            
+c 319183 of 530837 lemmas in core using 27557849 resolution steps
+c 8634 RAT lemmas in core; 105 redundant literals in core lemmas
+s VERIFIED
+== low-double-cross2.2.noanchor.trim.out
+c 11299 of 67356 clauses in core                            
+c 17808 of 47517 lemmas in core using 936743 resolution steps
+c 1659 RAT lemmas in core; 193 redundant literals in core lemmas
+s VERIFIED
+== low-double-same.0.noanchor.trim.out
+c 20482 of 67368 clauses in core                            
+c 322138 of 598775 lemmas in core using 23527084 resolution steps
+c 8785 RAT lemmas in core; 105 redundant literals in core lemmas
+s VERIFIED
+== low-double-same.2.noanchor.trim.out
+c 14339 of 67356 clauses in core                            
+c 31970 of 65757 lemmas in core using 1697501 resolution steps
+c 3500 RAT lemmas in core; 237 redundant literals in core lemmas
+s VERIFIED

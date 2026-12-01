@@ -1,0 +1,9 @@
+{"cnf": "high-double-same.noanchor.cnf", "sha256": "492031f5cc916144deae18f683ec73c2e4a72ad92b1e0c1aaed7ccbaee6cf5ae", "kissat_exit": 20, "seconds": 134, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
+{"cnf": "high-double-cross1.noanchor.cnf", "sha256": "b86e8f19ba632019aeca3e71f13a7817f71e9496b8156a24ef7fe379561983bd", "kissat_exit": 20, "seconds": 167, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
+{"cnf": "low-double-cross1.2.noanchor.cnf", "sha256": "2b51fdccfb7da7c1913d8a38c81cfe009cb266538e706082ffc46aac50d3f80f", "kissat_exit": 20, "seconds": 10, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
+{"cnf": "high-double-cross2.noanchor.cnf", "sha256": "7417b7cb55b3819595ebc615637ac5330d86b4ea12f99ddd8318a31af3d31668", "kissat_exit": 20, "seconds": 178, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
+{"cnf": "low-double-cross2.2.noanchor.cnf", "sha256": "51b30d6a5c4a969365cc6245ef3ae709530cf42ca39f26b603a555e9c5eee29f", "kissat_exit": 20, "seconds": 6, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
+{"cnf": "low-double-same.0.noanchor.cnf", "sha256": "f1767fefbbc0394e254a1c5e846d2efa4ebc0f606f51d9b3a6d0a5ca8a54b708", "kissat_exit": 20, "seconds": 145, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
+{"cnf": "low-double-same.2.noanchor.cnf", "sha256": "c5a7f6ca35205a8f6e06015290bec2d1c57b7e676ca6c5d1955248ce390caed8", "kissat_exit": 20, "seconds": 11, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
+{"cnf": "low-double-cross2.0.noanchor.cnf", "sha256": "837db8a731ee2132f7aacf264fe2b133bc19d3365c39682d43420607ea6a8796", "kissat_exit": 20, "seconds": 178, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
+{"cnf": "low-double-cross1.0.noanchor.cnf", "sha256": "24300a7aa4f7e83b0e7a8c05ab14234911172150c9f629fabd7225b88e833139", "kissat_exit": 20, "seconds": 287, "drat_trim": "VERIFIED", "lrat_check": "VERIFIED"}
