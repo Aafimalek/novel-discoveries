@@ -1,0 +1,2 @@
+{"branch_models": 293, "closed_branch_models": 1, "closed_duties": 1, "closed_orientations": 0, "orientations": 122, "original_duties": 171}
+{"duty":"C003","filename":"C003.json.gz","leaves":1771,"max_depth":66,"sep_nodes":1770,"slice":null,"status":"verified","tree_sha256":"f89ee2943baa56c152eac03249998915c1b1cf6f40b3fe07b1685bd7a8adf458","verified":true,"word":"-----++++"}

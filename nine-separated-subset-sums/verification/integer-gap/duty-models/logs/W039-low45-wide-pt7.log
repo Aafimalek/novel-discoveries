@@ -1,0 +1,17 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601  checkpoints/W039-low45-wide-pt6.json.gz
+b86405790672ca63e2f60907230be1fb2b1c9375518aaec743e9aa06cbf46030  sep_bb_fast.py
+52490f8c52279ce86fc11d629c21482219bfa35b79d9670c017fe506b07e9c96  wide_fold.py
+dc8c3e48a07d2955d2605cda4e91cb0c10a99499a8a90b55869b27b95e8ad0ae  wide_projection.py
+5b18b3b718f032f67db51383d43082dea2980876b293ae6923414edc9fb85ca4  close_projection.py
+655cd2b3f8a7707c99e3c7a8aaf54daaafa7855edc741fcfbc45dde760a8cc46  ../anchor-separation/exactlp.py
+e21e95c72a72c35c741a4c5a4a830b1dd603148dc9040eff762d8a817ce0f37a  check_sep_bb.py
+Command: timeout 60s nice -n 10 python3 -B sep_bb_fast.py WORK/duty-models.json W039-low45 WORK/W039-low45-wide-pt7-certificate.json.gz --wide-fold --strong 1 --limit 45000 --seconds 35 --resume checkpoints/W039-low45-wide-pt6.json.gz --checkpoint WORK/W039-low45-wide-pt7.json.gz
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 31332, "leaves": 15662, "lps": 31332, "max_depth": 74, "strong": 1, "rule": "wide_fold", "candidate_forms": 5467, "lp_dimension": 8, "fallbacks": 0, "max_support": 9, "seconds": 35.1, "prior_tree_sha256": "30b71c9c0dc525d047193654e5146189a5d08a9b22e2095214369e4b2bd85601", "prior_checked_leaves": 58526, "stop_reason": "time_limit", "checkpoint_sha256": "6ce85fcad0af366b313da839882bc11613f892838f3cb2535d449c33afa4dd3c"}
+elapsed_s=56.45 peak_rss_kib=335976 timed_program_exit=0
+6ce85fcad0af366b313da839882bc11613f892838f3cb2535d449c33afa4dd3c  /var/tmp/codex-nine/W039-low45-wide-pt7.json.gz
+Command: timeout 45s nice -n 10 python3 -I check_sep_bb.py /var/tmp/codex-nine/duty-models.json /var/tmp/codex-nine/W039-low45-wide-pt7.json.gz 6ce85fcad0af366b313da839882bc11613f892838f3cb2535d449c33afa4dd3c --checkpoint
+{"verified_checkpoint": true, "open_nodes": 25, "duty": "W039-low45", "slice": null, "word": "-+----+++", "sep_nodes": 74212, "leaves": 74188, "max_depth": 110, "tree_sha256": "6ce85fcad0af366b313da839882bc11613f892838f3cb2535d449c33afa4dd3c"}
+elapsed_s=18.04 peak_rss_kib=296680 checker_exit=0

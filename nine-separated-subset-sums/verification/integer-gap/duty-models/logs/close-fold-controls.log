@@ -1,0 +1,5 @@
+Exact grouping verified 9841 original forms, 3 automatic, 2551 folded.
+Fold preconditions verified for all 49 close models and rejected for all 244 wide models.
+close folded split: verified
+wide model folded split: rejected
+folded row from wrong branch: rejected

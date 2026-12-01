@@ -1,0 +1,216 @@
+{"top": [342, 346], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 151, "d3_cuts": 152, "square_cuts": 162}}
+{"top": [418, 418], "z1": null, "z2": null, "hull_pairs": 231, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 327, "d3_cuts": 114, "square_cuts": 87}}
+{"top": [406, 410], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 292, "d3_cuts": 219, "square_cuts": 158}}
+{"top": [370, 374], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 195, "d3_cuts": 115, "square_cuts": 130}}
+{"top": [418, 418], "z1": null, "z2": null, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 275, "d3_cuts": 131, "square_cuts": 90}}
+{"top": [366, 370], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 197, "d3_cuts": 148, "square_cuts": 64}}
+{"top": [418, 422], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 56, "d2_cuts": 275, "d3_cuts": 269, "square_cuts": 128}}
+{"top": [370, 370], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 28, "d2_cuts": 226, "d3_cuts": 89, "square_cuts": 83}}
+{"top": [362, 366], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 72, "d2_cuts": 247, "d3_cuts": 79, "square_cuts": 188}}
+{"top": [342, 346], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 58, "d2_cuts": 128, "d3_cuts": 164, "square_cuts": 181}}
+{"top": [422, 426], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 36, "d2_cuts": 315, "d3_cuts": 568, "square_cuts": 110}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 32, "d2_cuts": 129, "d3_cuts": 1086, "square_cuts": 61}}
+{"top": [410, 414], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 69, "d2_cuts": 281, "d3_cuts": 429, "square_cuts": 145}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 31, "d2_cuts": 170, "d3_cuts": 650, "square_cuts": 52}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 110, "d3_cuts": 339, "square_cuts": 55}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 33, "d2_cuts": 105, "d3_cuts": 676, "square_cuts": 54}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 283, "d3_cuts": 558, "square_cuts": 102}}
+{"top": [414, 414], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 38, "d2_cuts": 276, "d3_cuts": 330, "square_cuts": 74}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 54, "d2_cuts": 288, "d3_cuts": 45, "square_cuts": 179}}
+{"top": [398, 402], "z1": null, "z2": null, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 165, "d3_cuts": 152, "square_cuts": 100}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 48, "d2_cuts": 170, "d3_cuts": 46, "square_cuts": 98}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 183, "d3_cuts": 195, "square_cuts": 185}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 51, "d2_cuts": 129, "d3_cuts": 600, "square_cuts": 66}}
+{"top": [418, 422], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 104, "d3_cuts": 85, "square_cuts": 85}}
+{"top": [414, 418], "z1": null, "z2": null, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 67, "d2_cuts": 180, "d3_cuts": 454, "square_cuts": 120}}
+{"top": [374, 378], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 152, "d3_cuts": 68, "square_cuts": 142}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 51, "d2_cuts": 174, "d3_cuts": 59, "square_cuts": 96}}
+{"top": [430, 430], "z1": null, "z2": null, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 21, "d2_cuts": 137, "d3_cuts": 82, "square_cuts": 64}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 226, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 74, "d2_cuts": 148, "d3_cuts": 106, "square_cuts": 76}}
+{"top": [430, 430], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 30, "d2_cuts": 219, "d3_cuts": 127, "square_cuts": 100}}
+{"top": [406, 410], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 70, "d2_cuts": 238, "d3_cuts": 68, "square_cuts": 140}}
+{"top": [414, 418], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 56, "d2_cuts": 209, "d3_cuts": 63, "square_cuts": 156}}
+{"top": [426, 426], "z1": null, "z2": null, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 155, "d3_cuts": 66, "square_cuts": 56}}
+{"top": [430, 430], "z1": null, "z2": null, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 16, "d2_cuts": 220, "d3_cuts": 387, "square_cuts": 68}}
+SciPy 1.17.0, NumPy 2.4.3, threads 1, 80 rounds of up to 300s
+{"top": [430, 434], "z1": 8, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 44, "d2_cuts": 117, "d3_cuts": 489, "square_cuts": 57}}
+{"round": 1, "status": 0, "rows": 51905}
+wrote ps3.json.gz sha256 280b88b1f4e049c16e74ba5c5fed8763e6fa15a49d6499f3135e24f0599c6701
+{"top": [394, 394], "z1": 78, "z2": 86, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 27, "d2_cuts": 177, "d3_cuts": 192, "square_cuts": 44}}
+{"round": 2, "status": 0, "rows": 52612}
+wrote ps3.json.gz sha256 6e883110fcbdcc451a3369296df45d8023da439bbd92b0dfdd3ffa97b4d34803
+{"top": [426, 426], "z1": 17, "z2": 56, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 210, "d3_cuts": 84, "square_cuts": 73}}
+{"round": 3, "status": 0, "rows": 53052}
+wrote ps3.json.gz sha256 e19a41f81ccfb045f028bdd3ae2ec945fdc9bb44b625071d2ddfcee1b37807a8
+{"top": [430, 430], "z1": 8, "z2": 120, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 23, "d2_cuts": 236, "d3_cuts": 321, "square_cuts": 45}}
+{"round": 4, "status": 0, "rows": 53466}
+wrote ps3.json.gz sha256 f1ddaa7d1cf04d2efd18e4befbdf9cfd9ecbb1285437b3e83f083b2bf90ec49b
+{"top": [378, 378], "z1": 112, "z2": 144, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 41, "d2_cuts": 92, "d3_cuts": 172, "square_cuts": 51}}
+{"round": 5, "status": 0, "rows": 54091}
+wrote ps3.json.gz sha256 aac1858624227056865b16d3332abde9c5f9748d6d9bb416d04253e55635b4fc
+{"top": [398, 402], "z1": 72, "z2": 88, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 71, "d2_cuts": 166, "d3_cuts": 218, "square_cuts": 131}}
+{"round": 6, "status": 0, "rows": 54447}
+wrote ps3.json.gz sha256 b9978eeca3927580f0c8b8d45c4f41d806bef6888cbb5710fdb45296a50e850d
+{"top": [426, 430], "z1": 16, "z2": 178, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 63, "d2_cuts": 122, "d3_cuts": 93, "square_cuts": 106}}
+{"round": 7, "status": 0, "rows": 55033}
+wrote ps3.json.gz sha256 a334ecd8f115bd52b5154f91d5f407976a487fb814866166818604ad92ad7af5
+{"top": [430, 434], "z1": 9, "z2": 16, "hull_pairs": 226, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 31, "d2_cuts": 131, "d3_cuts": 110, "square_cuts": 107}}
+{"round": 8, "status": 0, "rows": 55417}
+wrote ps3.json.gz sha256 c05dec4401ee35d5ed4649444f43774e9dd113749fcbba7bd8ace38825f640ff
+{"round": 9, "status": 1, "rows": 55796}
+wrote ps3.json.gz sha256 fc7080788cab0e33fab50b1bafa95b721559cdb3f9da4b51a791acd30eede2fe
+
+real	19m25.833s
+user	0m0.030s
+sys	0m0.030s
+# --- resumed from pair-square-v3-r9.json.gz with CP-SAT; stopped by the operator after round 43 (archive sha below) ---
+{"top": [342, 346], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 151, "d3_cuts": 152, "square_cuts": 162}}
+{"top": [418, 418], "z1": null, "z2": null, "hull_pairs": 231, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 327, "d3_cuts": 114, "square_cuts": 87}}
+{"top": [406, 410], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 292, "d3_cuts": 219, "square_cuts": 158}}
+{"top": [370, 374], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 195, "d3_cuts": 115, "square_cuts": 130}}
+{"top": [418, 418], "z1": null, "z2": null, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 275, "d3_cuts": 131, "square_cuts": 90}}
+{"top": [366, 370], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d2_cuts": 197, "d3_cuts": 148, "square_cuts": 64}}
+{"top": [418, 422], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 56, "d2_cuts": 275, "d3_cuts": 269, "square_cuts": 128}}
+{"top": [370, 370], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 28, "d2_cuts": 226, "d3_cuts": 89, "square_cuts": 83}}
+{"top": [362, 366], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 72, "d2_cuts": 247, "d3_cuts": 79, "square_cuts": 188}}
+{"top": [342, 346], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 58, "d2_cuts": 128, "d3_cuts": 164, "square_cuts": 181}}
+{"top": [422, 426], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 36, "d2_cuts": 315, "d3_cuts": 568, "square_cuts": 110}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 32, "d2_cuts": 129, "d3_cuts": 1086, "square_cuts": 61}}
+{"top": [410, 414], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 69, "d2_cuts": 281, "d3_cuts": 429, "square_cuts": 145}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 31, "d2_cuts": 170, "d3_cuts": 650, "square_cuts": 52}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 110, "d3_cuts": 339, "square_cuts": 55}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 33, "d2_cuts": 105, "d3_cuts": 676, "square_cuts": 54}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 283, "d3_cuts": 558, "square_cuts": 102}}
+{"top": [414, 414], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 38, "d2_cuts": 276, "d3_cuts": 330, "square_cuts": 74}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 54, "d2_cuts": 288, "d3_cuts": 45, "square_cuts": 179}}
+{"top": [398, 402], "z1": null, "z2": null, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 165, "d3_cuts": 152, "square_cuts": 100}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 48, "d2_cuts": 170, "d3_cuts": 46, "square_cuts": 98}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 183, "d3_cuts": 195, "square_cuts": 185}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 51, "d2_cuts": 129, "d3_cuts": 600, "square_cuts": 66}}
+{"top": [418, 422], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 104, "d3_cuts": 85, "square_cuts": 85}}
+{"top": [414, 418], "z1": null, "z2": null, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 67, "d2_cuts": 180, "d3_cuts": 454, "square_cuts": 120}}
+{"top": [374, 378], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 61, "d2_cuts": 152, "d3_cuts": 68, "square_cuts": 142}}
+{"top": [426, 430], "z1": null, "z2": null, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 51, "d2_cuts": 174, "d3_cuts": 59, "square_cuts": 96}}
+{"top": [430, 430], "z1": null, "z2": null, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 21, "d2_cuts": 137, "d3_cuts": 82, "square_cuts": 64}}
+{"top": [430, 434], "z1": null, "z2": null, "hull_pairs": 226, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 74, "d2_cuts": 148, "d3_cuts": 106, "square_cuts": 76}}
+{"top": [430, 430], "z1": null, "z2": null, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 30, "d2_cuts": 219, "d3_cuts": 127, "square_cuts": 100}}
+{"top": [406, 410], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 70, "d2_cuts": 238, "d3_cuts": 68, "square_cuts": 140}}
+{"top": [414, 418], "z1": null, "z2": null, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 56, "d2_cuts": 209, "d3_cuts": 63, "square_cuts": 156}}
+{"top": [426, 426], "z1": null, "z2": null, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 34, "d2_cuts": 155, "d3_cuts": 66, "square_cuts": 56}}
+{"top": [430, 430], "z1": null, "z2": null, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 16, "d2_cuts": 220, "d3_cuts": 387, "square_cuts": 68}}
+{"top": [430, 434], "z1": 8, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 44, "d2_cuts": 117, "d3_cuts": 489, "square_cuts": 57}}
+{"top": [394, 394], "z1": 78, "z2": 86, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 27, "d2_cuts": 177, "d3_cuts": 192, "square_cuts": 44}}
+{"top": [426, 426], "z1": 17, "z2": 56, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 47, "d2_cuts": 210, "d3_cuts": 84, "square_cuts": 73}}
+{"top": [430, 430], "z1": 8, "z2": 120, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 23, "d2_cuts": 236, "d3_cuts": 321, "square_cuts": 45}}
+{"top": [378, 378], "z1": 112, "z2": 144, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 41, "d2_cuts": 92, "d3_cuts": 172, "square_cuts": 51}}
+{"top": [398, 402], "z1": 72, "z2": 88, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 71, "d2_cuts": 166, "d3_cuts": 218, "square_cuts": 131}}
+{"top": [426, 430], "z1": 16, "z2": 178, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 63, "d2_cuts": 122, "d3_cuts": 93, "square_cuts": 106}}
+{"top": [430, 434], "z1": 9, "z2": 16, "hull_pairs": 226, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 31, "d2_cuts": 131, "d3_cuts": 110, "square_cuts": 107}}
+Exact replay verified 24454 new rows beyond the 451 cuts, 43 trials.
+{"top": [422, 426], "z1": 16, "z2": 56, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 78, "d2_cuts": 133, "d3_cuts": 213, "square_cuts": 149}}
+{"round": 10, "status": "external", "rows": 55796}
+SciPy 1.17.0, NumPy 2.4.3, OR-Tools 9.12.4544 CP-SAT workers 3 seed 2026, 200 rounds of up to 600s
+{"top": [426, 430], "z1": 16, "z2": 45, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 63, "d2_cuts": 259, "d3_cuts": 237, "square_cuts": 121}}
+{"round": 11, "status": "cpsat:OPTIMAL", "rows": 56369}
+wrote ps4.json.gz sha256 cc9a946279dc61aa837b8214b0fcb0a0eaf91a929dfd54315d34a291199c50f3
+{"top": [414, 414], "z1": 40, "z2": 54, "hull_pairs": 100, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 41, "d2_cuts": 87, "d3_cuts": 146, "square_cuts": 43}}
+{"round": 12, "status": "cpsat:OPTIMAL", "rows": 57049}
+wrote ps4.json.gz sha256 7b6cc3cef3b65812bfdaed9fbfbd65d40d88ee299945f099a825b752802d5d28
+{"top": [394, 398], "z1": 72, "z2": 184, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 60, "d2_cuts": 129, "d3_cuts": 72, "square_cuts": 93}}
+{"round": 13, "status": "cpsat:OPTIMAL", "rows": 57366}
+wrote ps4.json.gz sha256 4dc9d826bcc41b3f32f2fc8212ea0f3f19fa21cb25af00c4aaeed3ab95a6a30d
+{"top": [354, 358], "z1": 152, "z2": 184, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 53, "d2_cuts": 89, "d3_cuts": 82, "square_cuts": 92}}
+{"round": 14, "status": "cpsat:OPTIMAL", "rows": 57720}
+wrote ps4.json.gz sha256 40b01382ff02f92500f99cadf282ab1517ce2183ea0386b847f91d0fbc51a71d
+{"top": [426, 430], "z1": 16, "z2": 114, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 37, "d2_cuts": 171, "d3_cuts": 103, "square_cuts": 132}}
+{"round": 15, "status": "cpsat:OPTIMAL", "rows": 58036}
+wrote ps4.json.gz sha256 380b9330498704101138ad4eee3bf12f3a2c684af4adce1e59228694f37ff268
+{"top": [406, 406], "z1": 64, "z2": 87, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 43, "d2_cuts": 205, "d3_cuts": 120, "square_cuts": 88}}
+{"round": 16, "status": "cpsat:OPTIMAL", "rows": 58479}
+wrote ps4.json.gz sha256 b8c7150d636a9dd1702c2cd71bc669fe816986dcfa4c8d8b85f67ccf410d6dc7
+{"top": [430, 434], "z1": 16, "z2": 36, "hull_pairs": 247, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 41, "d2_cuts": 102, "d3_cuts": 343, "square_cuts": 101}}
+{"round": 17, "status": "cpsat:OPTIMAL", "rows": 58935}
+wrote ps4.json.gz sha256 4945e016c0db2b440b8ab89e21eda9730899318f1b467ed5105e8ac07209275f
+{"top": [430, 434], "z1": 16, "z2": 53, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 41, "d2_cuts": 108, "d3_cuts": 293, "square_cuts": 77}}
+{"round": 18, "status": "cpsat:OPTIMAL", "rows": 59522}
+wrote ps4.json.gz sha256 c238431c00281a48bb7cdb835669b3a50187ac265d8b0f8cadcf3e9b548ddcdd
+{"top": [370, 374], "z1": 120, "z2": 161, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 68, "d2_cuts": 75, "d3_cuts": 76, "square_cuts": 77}}
+{"round": 19, "status": "cpsat:OPTIMAL", "rows": 60041}
+wrote ps4.json.gz sha256 c6536b87e9e0a602ecd18ca1037d447d0d18065ad1a63c0b0de5dc978c36d100
+{"top": [422, 426], "z1": 16, "z2": 248, "hull_pairs": 399, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 48, "d2_cuts": 126, "d3_cuts": 68, "square_cuts": 136}}
+{"round": 20, "status": "cpsat:OPTIMAL", "rows": 60337}
+wrote ps4.json.gz sha256 107d3b9313f136e9268da607882dc68035ed3efcfebdee2a608d70a9ef1e12f9
+{"top": [410, 410], "z1": 52, "z2": 60, "hull_pairs": 100, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 33, "d2_cuts": 101, "d3_cuts": 266, "square_cuts": 39}}
+{"round": 21, "status": "cpsat:OPTIMAL", "rows": 60715}
+wrote ps4.json.gz sha256 1666a034feb3ad82e69b8040b4a2034e8c2d5ee0b597ab16515e5a31f07a4a26
+{"top": [378, 378], "z1": 120, "z2": 136, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 36, "d2_cuts": 187, "d3_cuts": 181, "square_cuts": 94}}
+{"round": 22, "status": "cpsat:OPTIMAL", "rows": 61154}
+wrote ps4.json.gz sha256 28960a8b19667e27e2bb28dfc7df192a99d28bf30127070d9d839c2fca2f80df
+{"top": [422, 426], "z1": 16, "z2": 148, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 62, "d2_cuts": 197, "d3_cuts": 157, "square_cuts": 157}}
+{"round": 23, "status": "cpsat:OPTIMAL", "rows": 61652}
+wrote ps4.json.gz sha256 9419c37fc272b4f6c9595307fbfa89c5ca2edaf8e2d8b9b6f33ed17e0ec91e67
+{"top": [390, 390], "z1": 88, "z2": 160, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 36, "d2_cuts": 227, "d3_cuts": 131, "square_cuts": 97}}
+{"round": 24, "status": "cpsat:OPTIMAL", "rows": 62225}
+wrote ps4.json.gz sha256 4b959409f22d3c51091a694538f026c64b59c1e3b4fbe44ab91b9d689d6a02af
+{"top": [374, 378], "z1": 128, "z2": 136, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 54, "d2_cuts": 137, "d3_cuts": 108, "square_cuts": 78}}
+{"round": 25, "status": "cpsat:OPTIMAL", "rows": 62716}
+wrote ps4.json.gz sha256 fa89ee6fb73ac7d4d39761d242ba61198ed99821f6a0ac3387bb38f41ebb6131
+{"top": [430, 434], "z1": 9, "z2": 17, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 31, "d2_cuts": 70, "d3_cuts": 74, "square_cuts": 67}}
+{"round": 26, "status": "cpsat:OPTIMAL", "rows": 63093}
+wrote ps4.json.gz sha256 25ae4dbf037481b74dc4e2ca09dbcb13e27059765e4ae5486220a44e75d47181
+{"top": [422, 426], "z1": 16, "z2": 185, "hull_pairs": 361, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 41, "d2_cuts": 271, "d3_cuts": 135, "square_cuts": 157}}
+{"round": 27, "status": "cpsat:OPTIMAL", "rows": 63335}
+wrote ps4.json.gz sha256 acf170f04937ae057038a49a6fdcfb4eb49d0fa8830375492de6f2f16d49d615
+{"top": [374, 378], "z1": 126, "z2": 140, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 66, "d2_cuts": 96, "d3_cuts": 253, "square_cuts": 66}}
+{"round": 28, "status": "cpsat:OPTIMAL", "rows": 63939}
+wrote ps4.json.gz sha256 a9edf49f17ba9d0b59adcfb2e5f5e3f39e6e1f92b3a16e8e3f4a93b2ac53c149
+{"top": [430, 434], "z1": 16, "z2": 64, "hull_pairs": 247, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 35, "d2_cuts": 149, "d3_cuts": 314, "square_cuts": 80}}
+{"round": 29, "status": "cpsat:OPTIMAL", "rows": 64420}
+wrote ps4.json.gz sha256 7bd6f86393ecbfbabcb348c0a77a0fbaf0b80330c1474a9c65e28af29b234813
+{"top": [406, 410], "z1": 48, "z2": 68, "hull_pairs": 340, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 56, "d2_cuts": 166, "d3_cuts": 216, "square_cuts": 152}}
+{"round": 30, "status": "cpsat:OPTIMAL", "rows": 64998}
+wrote ps4.json.gz sha256 381885be99cf30a5373fa923be07e171a626f54ac1342cef0ca30761315a7866
+{"top": [410, 410], "z1": 56, "z2": 108, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 53, "d2_cuts": 147, "d3_cuts": 53, "square_cuts": 35}}
+{"round": 31, "status": "cpsat:OPTIMAL", "rows": 65588}
+wrote ps4.json.gz sha256 fe25bafb15d7300d1a3eae537f604389cac6cbfee58c35c092158a9727dbd1a1
+{"top": [402, 402], "z1": 64, "z2": 85, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 42, "d2_cuts": 222, "d3_cuts": 114, "square_cuts": 87}}
+{"round": 32, "status": "cpsat:OPTIMAL", "rows": 65876}
+wrote ps4.json.gz sha256 17c0ba521364a5ad9fe7d8443bab0d3fad605e9dcfd4779aa461230258f7cb42
+{"top": [430, 430], "z1": 8, "z2": 40, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 49, "d2_cuts": 114, "d3_cuts": 348, "square_cuts": 65}}
+{"round": 33, "status": "cpsat:OPTIMAL", "rows": 66341}
+wrote ps4.json.gz sha256 a3e43fcf24051b4267bdc76779e013473e008fd03e151caa5db435d89f86e091
+{"top": [430, 434], "z1": 12, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 10, "d2_cuts": 70, "d3_cuts": 281, "square_cuts": 51}}
+{"round": 34, "status": "cpsat:OPTIMAL", "rows": 66917}
+wrote ps4.json.gz sha256 2765212ec049b0e546cb34f1f71094dd25dc86d497e99fc5b1696df3aa67b06a
+{"top": [354, 358], "z1": 168, "z2": 172, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 54, "d2_cuts": 110, "d3_cuts": 61, "square_cuts": 104}}
+{"round": 35, "status": "cpsat:OPTIMAL", "rows": 67329}
+wrote ps4.json.gz sha256 22c56044e53991ec6c5517a52af27bb43b77f17d1c7e785b300022668f62652b
+{"top": [430, 434], "z1": 9, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 30, "d2_cuts": 102, "d3_cuts": 94, "square_cuts": 65}}
+{"round": 36, "status": "cpsat:OPTIMAL", "rows": 67658}
+wrote ps4.json.gz sha256 fb8ab0417a38c7b9d04df9f980c3dbf60b7d81b2f379f3e46d8489bffd5ec1ae
+{"top": [426, 426], "z1": 16, "z2": 44, "hull_pairs": 121, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 30, "d2_cuts": 60, "d3_cuts": 106, "square_cuts": 55}}
+{"round": 37, "status": "cpsat:OPTIMAL", "rows": 67949}
+wrote ps4.json.gz sha256 aa791e63d6afb32239f30716567c6883e98e2a1f7f5f27f7d17eba4ad7bbe817
+{"top": [410, 414], "z1": 42, "z2": 52, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 56, "d2_cuts": 158, "d3_cuts": 111, "square_cuts": 137}}
+{"round": 38, "status": "cpsat:OPTIMAL", "rows": 68200}
+wrote ps4.json.gz sha256 06fbd50d045a198886efddc0037d148f834e17195595ba51f0e4e1ff531e760c
+{"top": [430, 434], "z1": 12, "z2": 16, "hull_pairs": 143, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 45, "d2_cuts": 73, "d3_cuts": 82, "square_cuts": 58}}
+{"round": 39, "status": "cpsat:OPTIMAL", "rows": 68662}
+wrote ps4.json.gz sha256 d1ee147c4082097635994dcd5b32360965a4ba054a3c7e65eca93bfeba4e9f09
+{"top": [354, 358], "z1": 160, "z2": 164, "hull_pairs": 256, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 70, "d2_cuts": 141, "d3_cuts": 63, "square_cuts": 117}}
+{"round": 40, "status": "cpsat:OPTIMAL", "rows": 68920}
+wrote ps4.json.gz sha256 4dc336f4debeae557ca4ee0c99fc6a52292bbafd416154f9b6d871816d642f02
+{"top": [430, 430], "z1": 12, "z2": 61, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 30, "d2_cuts": 140, "d3_cuts": 245, "square_cuts": 63}}
+{"round": 41, "status": "cpsat:OPTIMAL", "rows": 69311}
+wrote ps4.json.gz sha256 9beb58a5bd0714467c1cfabe978718530be7724a1ad8f0ef21ec9e735ab18ce2
+{"top": [426, 426], "z1": 16, "z2": 109, "hull_pairs": 209, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 26, "d2_cuts": 213, "d3_cuts": 65, "square_cuts": 94}}
+{"round": 42, "status": "cpsat:OPTIMAL", "rows": 69789}
+wrote ps4.json.gz sha256 12c97a9a4e6868e327e81204cf7dc852faced1e8afa18eee77cdbd6637016826
+{"top": [398, 398], "z1": 78, "z2": 86, "hull_pairs": 188, "unresolved": 0, "cover_pairs": [], "added": {"d1_cuts": 39, "d2_cuts": 168, "d3_cuts": 93, "square_cuts": 44}}
+{"round": 43, "status": "cpsat:OPTIMAL", "rows": 70187}
+wrote ps4.json.gz sha256 36709f9519575141a33974fa86cb131ef622a3c627f6284729ba68e71a84f832
+Terminated                 $P2 pair-square.py $S/sieve $S/ps4.json.gz --resume $S/ps3-r9.json.gz --resume-sha fc7080788cab0e33fab50b1bafa95b721559cdb3f9da4b51a791acd30eede2fe --inject $S/cpsat-r9.json --solver cpsat --workers 3 --seconds 600 --rounds 200
+
+real	45m23.375s
+user	0m0.077s
+sys	0m0.031s

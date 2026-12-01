@@ -1,0 +1,22 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+b86405790672ca63e2f60907230be1fb2b1c9375518aaec743e9aa06cbf46030  /var/tmp/codex-nine/support-reference-sep_bb_fast.py
+db22ab4cd0ddd1af60565bf1a78c2f8ce46002a5b264b9b74d2f38a1979c2236  /var/tmp/codex-nine/wide-fold-controls-final/mixed.json.gz
+f89ee2943baa56c152eac03249998915c1b1cf6f40b3fe07b1685bd7a8adf458  certs/C003.json.gz
+98013a8fcfae5b6453002c0270f6223d575c3473c699fecaad6796a1a20b6eb5  sep_bb_fast.py
+067c01c8a7fd225d385dc1ef496cbdca8706484c3655a191a6ae623cf2cce572  check_producer_support.py
+Command: timeout 10s nice -n 10 python3 -B check_producer_support.py WORK/duty-models.json WORK/wide-fold-controls-final/mixed.json.gz WORK/support-reference-sep_bb_fast.py
+C003: 1771 exact comparisons, 1771 supports, 0.7032s rational, 0.2226s integer.
+W039-low45: 491 exact comparisons, 491 supports, 0.2425s rational, 0.0724s integer.
+Synthetic: 7 exact comparisons, 3 supports, 0.0003s rational, 0.0001s integer.
+Positive rational rescaling accepted, sign and weight mutations rejected.
+Command: timeout 20s nice -n 10 python3 -B check_wide_fold.py WORK/duty-models.json --scratch WORK/wide-support-arithmetic-controls
+Exact original forms 9841; automatic 1; grouped intervals 5467.
+Exact equality rows in all 244 wide models; checked 11616 row substitutions.
+Both lift signs independently summed to zero coefficients and RHS -1 in every model.
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 9, "leaves": 0, "lps": 9, "max_depth": 8, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 9, "fallbacks": 0, "max_support": 0, "seconds": 0.0, "stop_reason": "node_limit", "checkpoint_sha256": "a4d1fbb4bfeef02ae9b954fbac231a23e9ec5845d1d04d8fa9e0e99b11d4b447"}
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 1024, "leaves": 491, "lps": 1024, "max_depth": 92, "strong": 1, "rule": "wide_fold", "candidate_forms": 5467, "lp_dimension": 8, "fallbacks": 0, "max_support": 9, "seconds": 0.9, "prior_tree_sha256": "a4d1fbb4bfeef02ae9b954fbac231a23e9ec5845d1d04d8fa9e0e99b11d4b447", "prior_checked_leaves": 0, "stop_reason": "node_limit", "checkpoint_sha256": "db22ab4cd0ddd1af60565bf1a78c2f8ce46002a5b264b9b74d2f38a1979c2236"}
+Mixed tree replay: 491 exact leaves, 52 open nodes.
+Wrong wide-fold path sign rejected.
+Both generated archives match their pinned original-producer counterparts byte for byte.

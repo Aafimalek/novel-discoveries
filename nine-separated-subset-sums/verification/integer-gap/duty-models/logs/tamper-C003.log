@@ -1,0 +1,8 @@
+perturbed multiplier: rejected
+dropped leaf row: rejected
+pos subtree reused as neg: rejected
+zero separation vector: rejected
+off-path separation row: rejected
+unresolved point: rejected
+untampered: accepted
+all controls behave: True

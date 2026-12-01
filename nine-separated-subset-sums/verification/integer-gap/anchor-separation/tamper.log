@@ -1,0 +1,8 @@
+# Negative controls: each tampered certificate must be rejected
+$ python3 -I tamper.py SOURCE anchor-separation-tree.json.gz
+drop one root child: REJECTED ValueError: anchor node does not cover all 64 patterns
+perturb one multiplier: REJECTED ValueError: leaf is not a Farkas contradiction
+drop one leaf row: REJECTED ValueError: leaf is not a Farkas contradiction
+reuse pos subtree as neg: REJECTED ValueError: separation row not on path
+zero separation vector: REJECTED ValueError: bad separation vector
+off-path anchor row: REJECTED ValueError: anchor row not on path

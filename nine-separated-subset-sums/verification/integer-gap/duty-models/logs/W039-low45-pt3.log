@@ -1,0 +1,14 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+f407ed471afa449d7d7a61a48d58a4fecfdfd8464c3175f77ee9ab2a836c0532  checkpoints/W039-low45-pt2.json.gz
+8c999cbd8ee30430d310f27d3770c92795368f7c7b8f8593b14ecfacb7dda850  sep_bb_fast.py
+655cd2b3f8a7707c99e3c7a8aaf54daaafa7855edc741fcfbc45dde760a8cc46  ../anchor-separation/exactlp.py
+1cc8dc39490174041f6da4b318364543c07f8855c7d5ac992a1d9fb660f66edd  check_sep_bb.py
+Command: timeout 60s nice -n 10 python3 -B sep_bb_fast.py WORK/duty-models.json W039-low45 WORK/W039-low45-pt3-certificate.json.gz --strong 1 --limit 45000 --seconds 35 --resume checkpoints/W039-low45-pt2.json.gz --checkpoint WORK/W039-low45-pt3.json.gz
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 21698, "leaves": 10842, "lps": 21698, "max_depth": 64, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 9, "fallbacks": 0, "max_support": 10, "seconds": 35.1, "prior_tree_sha256": "f407ed471afa449d7d7a61a48d58a4fecfdfd8464c3175f77ee9ab2a836c0532", "prior_checked_leaves": 19489, "stop_reason": "time_limit", "checkpoint_sha256": "cadc1d72aa745c42643c4cd7a505e819dace0a5067db3f94ae2b4ce6f5298e8c"}
+elapsed_s=51.91 peak_rss_kib=148656 timed_program_exit=0
+cadc1d72aa745c42643c4cd7a505e819dace0a5067db3f94ae2b4ce6f5298e8c  /var/tmp/codex-nine/W039-low45-pt3.json.gz
+Command: timeout 45s nice -n 10 python3 -I check_sep_bb.py /var/tmp/codex-nine/duty-models.json /var/tmp/codex-nine/W039-low45-pt3.json.gz cadc1d72aa745c42643c4cd7a505e819dace0a5067db3f94ae2b4ce6f5298e8c --checkpoint
+{"verified_checkpoint": true, "open_nodes": 23, "duty": "W039-low45", "slice": null, "word": "-+----+++", "sep_nodes": 30353, "leaves": 30331, "max_depth": 110, "tree_sha256": "cadc1d72aa745c42643c4cd7a505e819dace0a5067db3f94ae2b4ce6f5298e8c"}
+elapsed_s=16.89 peak_rss_kib=132884 checker_exit=0

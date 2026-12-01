@@ -1,0 +1,6 @@
+command: python3 -B check_c039_coverage.py WORK/duty-models.json
+Python 3.13.17
+49003469b17945070ea0fe550e45469371a918e43acb1975c570102461ff0fd8  check_c039_coverage.py
+Prior replay ledger SHA-256 9c9f7c87ae1e5abb8205ea244d353157e451ecebc46f3e85ff8ffb6b69d88caf
+C039 certificate SHA-256 361afaf3318a1e6b328ec4c725888ebf83e174a78c020d6f789b00028f023ab8
+{"branch_models": 293, "c039_orientation": {"C039": true, "W039-high6": false, "W039-low45": false}, "checked_leaves": 352052, "closed_branch_models": 16, "closed_duties": 16, "closed_orientations": 0, "orientations": 122, "original_duties": 171, "remaining_by_branch": {"close": 33, "high6": 122, "low45": 122}}

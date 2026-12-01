@@ -1,0 +1,11 @@
+$ python resume-270.py EXTRACTED_SIEVE OUT --audit rounds-after-397.json.gz
+Exact replay verified 451 cut rows.
+$ python audit-270-squares.py EXTRACTED_SIEVE --after 397
+{"control": "synthetic: two perfect matchings and all local squares, but no disjoint cover", "half_grid_bounds": [[2, 2], [6, 6]], "atoms": 1, "top_square_atoms": 1, "local_support_atoms": 1, "exact_cover_atoms": 0}
+{"atoms": 209, "exact_cover_atoms": 0, "half_grid_bounds": [[63, 72], [83, 88]], "local_support_atoms": 0, "round": 6, "top_square_atoms": 4}
+$ python audit-matching-rows.py EXTRACTED_SIEVE --after 397
+Independent signed-interval audit verified 451 matching rows.
+$ python audit-matching-rows.py EXTRACTED_SIEVE
+Independent signed-interval audit verified 397 matching rows.
+$ sha256sum rounds-after-397.json.gz
+a3e093bbc414e67ca2ac028bdc03cba5ef4b9cf5b3a97c9d3b84054c8322c4b6 rounds-after-397.json.gz

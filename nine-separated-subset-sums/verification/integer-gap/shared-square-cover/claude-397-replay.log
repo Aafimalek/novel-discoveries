@@ -1,0 +1,13 @@
+# Claude replay 2026-11-29: Windows 11, Python 3.13.17, scipy 1.17.0, numpy 2.4.3, OMP/OPENBLAS/MKL threads 1
+# EXTRACTED_SIEVE rebuilt per ../singleton-tail-sieve/README.md; model-with-sieve.json CRLF->LF normalised (Windows text-mode write) to SHA-256 90255c3f...02c3
+$ python resume-270.py EXTRACTED_SIEVE OUT --audit rounds-after-368.json.gz
+Exact replay verified 397 cut rows.
+$ python audit-270-squares.py EXTRACTED_SIEVE --after 368
+{"control": "synthetic: two perfect matchings and all local squares, but no disjoint cover", "half_grid_bounds": [[2, 2], [6, 6]], "atoms": 1, "top_square_atoms": 1, "local_support_atoms": 1, "exact_cover_atoms": 0}
+{"atoms": 206, "exact_cover_atoms": 0, "half_grid_bounds": [[15, 20], [19, 28]], "local_support_atoms": 0, "round": 5, "top_square_atoms": 10}
+$ python audit-matching-rows.py EXTRACTED_SIEVE
+Independent signed-interval audit verified 397 matching rows.
+$ sha256sum rounds-after-*.json.gz
+b10e063a259fc9d116fdcc2f1dba5b4ac2d7b53de67e49dc8eaef81057f1e01a rounds-after-162.json.gz
+58d23ac7a2266cdb21414accb1b7b56d0dd18317ecfa7d65c475dcd0c2ac73d9 rounds-after-270.json.gz
+041b610aede1cf7f2927078d1ed3da2bbee7916c0436fa2a6808797976e334b0 rounds-after-368.json.gz
