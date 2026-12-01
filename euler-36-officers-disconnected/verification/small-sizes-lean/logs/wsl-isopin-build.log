@@ -1,0 +1,6 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallIsoPin  814115195cdbf0e372d794bacad597cce3bff18ff2ec6e11540f79ddc5809303  euler-36-officers-disconnected/verification/small-sizes-lean/SmallIsoPin.lean
+'LatinGap.Small.exists_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.validC_of_isoPin' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallIsoPin peak_rss_kib=1998584
+== SmallIsoPin ok (5 s)

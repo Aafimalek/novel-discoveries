@@ -1,0 +1,31 @@
+{
+  "name": "s15m1",
+  "size": 15,
+  "minimum": 1,
+  "core_sha256": "0df6d75f5516d0cd75c973f84ecc25d6f03b48c8a07f00a7482b05c3512841a6",
+  "lrat_sha256": "d1bac4f373fb74a2635f20ff1c6ed2a14cce45706ef0c3df18a211adad438bb2",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 6216,
+  "additions": 3056,
+  "bands": 6,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S15M1ProofCore",
+    "S15M1Inputs00001",
+    "S15M1Inputs01025",
+    "S15M1Inputs02049",
+    "S15M1Inputs03073",
+    "S15M1Inputs04097",
+    "S15M1Inputs05121",
+    "S15M1Inputs06145",
+    "S15M1KernelBand001",
+    "S15M1KernelBand002",
+    "S15M1KernelBand003",
+    "S15M1KernelBand004",
+    "S15M1KernelBand005",
+    "S15M1KernelTerminal",
+    "S15M1CoreOk",
+    "S15M1Linked"
+  ]
+}

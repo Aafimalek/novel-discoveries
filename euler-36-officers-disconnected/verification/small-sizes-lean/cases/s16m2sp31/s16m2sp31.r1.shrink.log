@@ -1,0 +1,16 @@
+shrink s16m2sp31 round 1 input s16m2sp31.core.cnf 9d1c349b491d3aa7fba5371aa35004b19dc503f1442539c639d90000b5297827
+s UNSATISFIABLE
+kissat exit 20 (19 s)
+c 29245 of 40724 clauses in core                            
+c 77435 of 120590 lemmas in core using 7791342 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+core 29245 of 40724 clauses; 77435 additions
+c parsed a formula with 4247 variables and 29245 clauses
+c VERIFIED
+c allocated 1024 444156 42470
+c Added clauses = 106680.  Deleted clauses = 106517.  Max live clauses = 29920
+c verification time = 4.06 secs
+lrat-check core: VERIFIED
+additions 77435 hints 7791342
+4c0faad1e776387dc0533156747abec86c61f14f4ee580354658c0591d274bcd  s16m2sp31.r1.core.cnf
+593831dedc916c968bd0471c51ec6d8a1366437663cc869e5d2ea0b750fb2606  s16m2sp31.r1.core.lrat

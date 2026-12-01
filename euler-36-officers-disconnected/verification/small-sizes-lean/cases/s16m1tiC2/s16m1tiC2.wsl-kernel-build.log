@@ -1,0 +1,33 @@
+manifest 956fcfa25c4e55e7ff529b07f6c55994c0fda4fa73916a7adc5009d65a7fe2dd
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source 946e005b98eadae0e024417ea67a28590e295f5f08ebe6b1dadb63e27a16755b S16M1TIC2CoreOk.lean
+source c47ef3717ba03d3bc2c2acafcd7ae7dbf959a904243b85e52466f028d707e44f S16M1TIC2Inputs00001.lean
+source 186a9655a5439e0f33b64afe10d5f487f5f9c1db1bb2653b95187966e8613ac5 S16M1TIC2Inputs01025.lean
+source 1bee3d40eb617ef1bde43f1f04e8ae576941926ae0868035223ffdd894177ae4 S16M1TIC2KernelTerminal.lean
+source 8b0bd6a4fb7ab1d8285c84f5f1b6886cc06459812e9387ef0a3836c6b8a90dd1 S16M1TIC2Linked.lean
+source 482410e9913783e7f6e893e9817da0d372b427a4717b104d7163e3a40d511c35 S16M1TIC2ProofCore.lean
+source 421bdcc7a8c178fb6213dddebee5ec7d3bf7dd2e57201850bbb930666933ee1d S16M1TIC2KernelTerminal.seeds.lrat
+source 4c82717dbd85d4d95b470c4fa7081a7a22ce0a5f3c586e5b7870b114ddedb756 S16M1TIC2KernelTerminal.steps.lrat
+source 272ad0c1b56a21dd0f033876a9dba2edfee84dd081e4b5478f7967944f35d971 core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S16M1TIC2ProofCore  482410e9913783e7f6e893e9817da0d372b427a4717b104d7163e3a40d511c35  /var/tmp/claude-small/stage/s16m1tiC2/S16M1TIC2ProofCore.lean
+== S16M1TIC2ProofCore peak_rss_kib=1085072
+== S16M1TIC2ProofCore ok (1 s)
+== S16M1TIC2Inputs00001  c47ef3717ba03d3bc2c2acafcd7ae7dbf959a904243b85e52466f028d707e44f  /var/tmp/claude-small/stage/s16m1tiC2/S16M1TIC2Inputs00001.lean
+== S16M1TIC2Inputs00001 peak_rss_kib=1097140
+== S16M1TIC2Inputs00001 ok (3 s)
+== S16M1TIC2Inputs01025  186a9655a5439e0f33b64afe10d5f487f5f9c1db1bb2653b95187966e8613ac5  /var/tmp/claude-small/stage/s16m1tiC2/S16M1TIC2Inputs01025.lean
+== S16M1TIC2Inputs01025 peak_rss_kib=1084756
+== S16M1TIC2Inputs01025 ok (1 s)
+== S16M1TIC2KernelTerminal  1bee3d40eb617ef1bde43f1f04e8ae576941926ae0868035223ffdd894177ae4  /var/tmp/claude-small/stage/s16m1tiC2/S16M1TIC2KernelTerminal.lean
+'Euler.Small.S16M1TIC2.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIC2KernelTerminal peak_rss_kib=1111812
+== S16M1TIC2KernelTerminal ok (3 s)
+== S16M1TIC2CoreOk  946e005b98eadae0e024417ea67a28590e295f5f08ebe6b1dadb63e27a16755b  /var/tmp/claude-small/stage/s16m1tiC2/S16M1TIC2CoreOk.lean
+'Euler.Small.S16M1TIC2.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIC2CoreOk peak_rss_kib=1952352
+== S16M1TIC2CoreOk ok (6 s)
+== S16M1TIC2Linked  8b0bd6a4fb7ab1d8285c84f5f1b6886cc06459812e9387ef0a3836c6b8a90dd1  /var/tmp/claude-small/stage/s16m1tiC2/S16M1TIC2Linked.lean
+'LatinGap.Small.S16M1TIC2.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIC2Linked peak_rss_kib=1923856
+== S16M1TIC2Linked ok (2 s)

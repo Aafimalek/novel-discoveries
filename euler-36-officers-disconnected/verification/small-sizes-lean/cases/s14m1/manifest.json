@@ -1,0 +1,28 @@
+{
+  "name": "s14m1",
+  "size": 14,
+  "minimum": 1,
+  "core_sha256": "142e5c4a90e2f76a1365c006424d1d0a295bf458b7a3a62fb39785c11511ffef",
+  "lrat_sha256": "c9910d61e774e5f9e32eaa7156d1ad8c90ad7226de5840940c758950dbea423f",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 4834,
+  "additions": 1796,
+  "bands": 5,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S14M1ProofCore",
+    "S14M1Inputs00001",
+    "S14M1Inputs01025",
+    "S14M1Inputs02049",
+    "S14M1Inputs03073",
+    "S14M1Inputs04097",
+    "S14M1KernelBand001",
+    "S14M1KernelBand002",
+    "S14M1KernelBand003",
+    "S14M1KernelBand004",
+    "S14M1KernelTerminal",
+    "S14M1CoreOk",
+    "S14M1Linked"
+  ]
+}

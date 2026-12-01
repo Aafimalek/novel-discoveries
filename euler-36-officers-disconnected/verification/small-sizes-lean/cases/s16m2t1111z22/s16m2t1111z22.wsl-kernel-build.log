@@ -1,0 +1,67 @@
+manifest c78cdf678ded1a8c30aa716d21839072a086378926304ac21895d04e1a3baa2c
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source 92f620b941b229afdfc8fd208bd512a5aea75832b86538f3dae5d0af5c255f4c S16M2T1111Z22CoreOk.lean
+source d3800c0c89079d080f5a0f00be15c74c3f4299047fe5bb73063dd16d1de4e691 S16M2T1111Z22Inputs00001.lean
+source 9c44a19b7793b398c11bd6219290c583b842261ef580ead1c1527f5d86c5623f S16M2T1111Z22Inputs01025.lean
+source ce14335f16a08019e4387c61af412135de5a0d37c858301733f3eeba582fcf84 S16M2T1111Z22Inputs02049.lean
+source 4cce8cbf139caa1f874ebcd47cf6392ebfe97f8cfc981f83c1d8bd0f2c279ca8 S16M2T1111Z22Inputs03073.lean
+source 5dedadcb61add5878244ece02edc0c4046fed40e80704cca9dab181582f7723f S16M2T1111Z22Inputs04097.lean
+source fb33a0d833ff249ee458c93744f4d3a9ce058ee37d6a5a3aece0dab0c3e7233e S16M2T1111Z22Inputs05121.lean
+source 9660532203d0cd23f9ec2e041a2732d47ba6e66a13a3edcd394fa1f5cd095be7 S16M2T1111Z22Inputs06145.lean
+source b347be355a3fde26a95c78c7be1d646990edbc883bdde008c17addabb045c27b S16M2T1111Z22KernelBand001.lean
+source 4c9e105d16b7fa8c16f4a39048343d3d9d13e25088038962e08f0d8159d365df S16M2T1111Z22KernelBand002.lean
+source a7ae2f9b22f952708f1dbf5b3f9fc5f500d08d3fc3963502a765a34a3d9d7614 S16M2T1111Z22KernelTerminal.lean
+source 7829c47a3e8f890b361feacb1053c67326dfa057173519fc275a01294da7530f S16M2T1111Z22Linked.lean
+source 4f2f6319baf13a00ec3b10d9ac4fefb6e04ad92a616fa877cdc5773dc47bc28d S16M2T1111Z22ProofCore.lean
+source afca20bc2c19945d437c2892ad91a4538402cfc5b3f66fd5d124b8cc9ba766a9 S16M2T1111Z22KernelBand001.seeds.lrat
+source 9e7944ee714a146047280083e88bb59bf6f102e975e26ed9c12f75ba31e72347 S16M2T1111Z22KernelBand001.steps.lrat
+source a2e2a0b1044b09df275792a511c70ef5b0ca27ff3974eb978f1d4c77739d8987 S16M2T1111Z22KernelBand002.seeds.lrat
+source f32c14927b3223fb37070868bf8321351660d1518b35f4f6aba6146a5196f1f0 S16M2T1111Z22KernelBand002.steps.lrat
+source 7df1f4dc5768a695b81d9c695e443e6a55f435a2e3c97e043b7bd9a4772dfeac S16M2T1111Z22KernelTerminal.seeds.lrat
+source ca5bcb30aced0b043e9247188a6defc0d7b1aa71330e7045eb78e0d138a318fe S16M2T1111Z22KernelTerminal.steps.lrat
+source cbf46f309dcfe18d9511555c4389e859c26d98c06cbf3d10f5903c878483deb6 core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S16M2T1111Z22ProofCore  4f2f6319baf13a00ec3b10d9ac4fefb6e04ad92a616fa877cdc5773dc47bc28d  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22ProofCore.lean
+== S16M2T1111Z22ProofCore peak_rss_kib=1115000
+== S16M2T1111Z22ProofCore ok (2 s)
+== S16M2T1111Z22Inputs00001  d3800c0c89079d080f5a0f00be15c74c3f4299047fe5bb73063dd16d1de4e691  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Inputs00001.lean
+== S16M2T1111Z22Inputs00001 peak_rss_kib=1099608
+== S16M2T1111Z22Inputs00001 ok (2 s)
+== S16M2T1111Z22Inputs01025  9c44a19b7793b398c11bd6219290c583b842261ef580ead1c1527f5d86c5623f  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Inputs01025.lean
+== S16M2T1111Z22Inputs01025 peak_rss_kib=1114864
+== S16M2T1111Z22Inputs01025 ok (2 s)
+== S16M2T1111Z22Inputs02049  ce14335f16a08019e4387c61af412135de5a0d37c858301733f3eeba582fcf84  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Inputs02049.lean
+== S16M2T1111Z22Inputs02049 peak_rss_kib=1114784
+== S16M2T1111Z22Inputs02049 ok (2 s)
+== S16M2T1111Z22Inputs03073  4cce8cbf139caa1f874ebcd47cf6392ebfe97f8cfc981f83c1d8bd0f2c279ca8  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Inputs03073.lean
+== S16M2T1111Z22Inputs03073 peak_rss_kib=1118728
+== S16M2T1111Z22Inputs03073 ok (2 s)
+== S16M2T1111Z22Inputs04097  5dedadcb61add5878244ece02edc0c4046fed40e80704cca9dab181582f7723f  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Inputs04097.lean
+== S16M2T1111Z22Inputs04097 peak_rss_kib=1112180
+== S16M2T1111Z22Inputs04097 ok (3 s)
+== S16M2T1111Z22Inputs05121  fb33a0d833ff249ee458c93744f4d3a9ce058ee37d6a5a3aece0dab0c3e7233e  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Inputs05121.lean
+== S16M2T1111Z22Inputs05121 peak_rss_kib=1117004
+== S16M2T1111Z22Inputs05121 ok (2 s)
+== S16M2T1111Z22Inputs06145  9660532203d0cd23f9ec2e041a2732d47ba6e66a13a3edcd394fa1f5cd095be7  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Inputs06145.lean
+== S16M2T1111Z22Inputs06145 peak_rss_kib=1107940
+== S16M2T1111Z22Inputs06145 ok (2 s)
+== S16M2T1111Z22KernelBand001  b347be355a3fde26a95c78c7be1d646990edbc883bdde008c17addabb045c27b  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22KernelBand001.lean
+'Euler.Small.S16M2T1111Z22.through10577' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Z22KernelBand001 peak_rss_kib=1335192
+== S16M2T1111Z22KernelBand001 ok (20 s)
+== S16M2T1111Z22KernelBand002  4c9e105d16b7fa8c16f4a39048343d3d9d13e25088038962e08f0d8159d365df  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22KernelBand002.lean
+'Euler.Small.S16M2T1111Z22.through11608' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Z22KernelBand002 peak_rss_kib=1305152
+== S16M2T1111Z22KernelBand002 ok (18 s)
+== S16M2T1111Z22KernelTerminal  a7ae2f9b22f952708f1dbf5b3f9fc5f500d08d3fc3963502a765a34a3d9d7614  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22KernelTerminal.lean
+'Euler.Small.S16M2T1111Z22.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Z22KernelTerminal peak_rss_kib=1274328
+== S16M2T1111Z22KernelTerminal ok (14 s)
+== S16M2T1111Z22CoreOk  92f620b941b229afdfc8fd208bd512a5aea75832b86538f3dae5d0af5c255f4c  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22CoreOk.lean
+'Euler.Small.S16M2T1111Z22.coreOk' depends on axioms: [propext]
+== S16M2T1111Z22CoreOk peak_rss_kib=1961528
+== S16M2T1111Z22CoreOk ok (20 s)
+== S16M2T1111Z22Linked  7829c47a3e8f890b361feacb1053c67326dfa057173519fc275a01294da7530f  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Linked.lean
+'LatinGap.Small.S16M2T1111Z22.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Z22Linked peak_rss_kib=1978940
+== S16M2T1111Z22Linked ok (2 s)

@@ -1,0 +1,5 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallMatchLink  5fe3a17d87a30910e5992b0ffd70490848fa5973f763d515370ac7cb631ca960  euler-36-officers-disconnected/verification/small-sizes-lean/SmallMatchLink.lean
+'LatinGap.Small.no_design_of_refutation_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallMatchLink peak_rss_kib=1934972
+== SmallMatchLink ok (9 s)

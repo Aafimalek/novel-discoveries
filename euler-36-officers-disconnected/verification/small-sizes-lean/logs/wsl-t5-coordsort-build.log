@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallT5  90257f3f17fe2c66859ac1ad98f54ab5409e93f57ab79f40241ccc52617928e9  euler-36-officers-disconnected/verification/small-sizes-lean/SmallT5.lean
+'LatinGap.Small.t5_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.chkT5_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallT5 peak_rss_kib=2039292
+== SmallT5 ok (24 s)
+== SmallCoordSort  b6ddfdb5778838f3e49b163fb3f1e1b750fa591fdc988b87cc17687bfc40c133  euler-36-officers-disconnected/verification/small-sizes-lean/SmallCoordSort.lean
+'LatinGap.Small.exists_coordSorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.valid_okClauseC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.validC_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.no_design_of_validC' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallCoordSort peak_rss_kib=1933628
+== SmallCoordSort ok (5 s)

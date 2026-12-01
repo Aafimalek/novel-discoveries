@@ -1,0 +1,6 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallAllThr  cf504afe400af51c5d61110636d046ab172bf4eb3c9f593c1d6c779102b5ec63  euler-36-officers-disconnected/verification/small-sizes-lean/SmallAllThr.lean
+'LatinGap.Small.valid_okClauseMHT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.valid_okClauseCT' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallAllThr peak_rss_kib=1928356
+== SmallAllThr ok (4 s)

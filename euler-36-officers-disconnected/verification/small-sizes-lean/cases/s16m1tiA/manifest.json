@@ -1,0 +1,20 @@
+{
+  "name": "s16m1tiA",
+  "size": 16,
+  "minimum": 1,
+  "core_sha256": "21892e20fd887d7b5b75e136d8819cc1842c1df4b9f172c9e5e2aa8f16063cb0",
+  "lrat_sha256": "4c82622ad32178337a6278400bdcbc03f54a31b79ff15f2698bf30f4e5d314bd",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 195,
+  "additions": 160,
+  "bands": 1,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S16M1TIAProofCore",
+    "S16M1TIAInputs00001",
+    "S16M1TIAKernelTerminal",
+    "S16M1TIACoreOk",
+    "S16M1TIALinked"
+  ]
+}

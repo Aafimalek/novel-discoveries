@@ -1,0 +1,20 @@
+{
+  "name": "s16m1tiD1",
+  "size": 16,
+  "minimum": 1,
+  "core_sha256": "f56e50ba4fc886d4873274634fc2f9be373c96854f060f5c10be34181982378a",
+  "lrat_sha256": "d2771b39d85d5ca59a8b53db781de65e1fd43abb702dcda38cae4a85f4e5cb3b",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 232,
+  "additions": 223,
+  "bands": 1,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S16M1TID1ProofCore",
+    "S16M1TID1Inputs00001",
+    "S16M1TID1KernelTerminal",
+    "S16M1TID1CoreOk",
+    "S16M1TID1Linked"
+  ]
+}

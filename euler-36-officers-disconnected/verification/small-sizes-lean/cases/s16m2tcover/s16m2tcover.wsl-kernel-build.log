@@ -1,0 +1,30 @@
+manifest efb5ac7f1ae9189976079d5da278f62629a0b1db1e6f1a1075e76446748e0f8e
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source e7517570888efbbdbadab5e3905958bc70d9f919e0e999d0c638b5be60bd4793 S16M2TCOVERCoreOk.lean
+source 6a2bd82426e79b1fdd13d26af3b2fb174b37fa8b40d7ba642944793287726d81 S16M2TCOVERInputs00001.lean
+source 8077a25017f849a98ae0097b64c04b91144b3a3b0f6c5ab74f180fa4b5940230 S16M2TCOVERKernelTerminal.lean
+source 92ba7d44b2e93c2105e07d1ed315bf02408413a06b75cde0a5f61e93e7a9f510 S16M2TCOVERLinked.lean
+source 94ddef7bfc5b62cabf674a6aa30e59c9f5d22c22a33fb2eaae51018f0579c390 S16M2TCOVERProofCore.lean
+source 69712c7ac809f5c58fb165a538a7d8f7ed14bcaf8e984b12aae14ef47fee281d S16M2TCOVERKernelTerminal.seeds.lrat
+source 446e318163a61963d57cfad4c2da47de3ebd0faa927d97949bd9fde6a60c2828 S16M2TCOVERKernelTerminal.steps.lrat
+source 9183703bf7ac8dc159d82e925815412f50e916a6f9e12daaf00381b2e311cd42 core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S16M2TCOVERProofCore  94ddef7bfc5b62cabf674a6aa30e59c9f5d22c22a33fb2eaae51018f0579c390  /var/tmp/claude-small/stage/s16m2tcover/S16M2TCOVERProofCore.lean
+== S16M2TCOVERProofCore peak_rss_kib=1091844
+== S16M2TCOVERProofCore ok (1 s)
+== S16M2TCOVERInputs00001  6a2bd82426e79b1fdd13d26af3b2fb174b37fa8b40d7ba642944793287726d81  /var/tmp/claude-small/stage/s16m2tcover/S16M2TCOVERInputs00001.lean
+== S16M2TCOVERInputs00001 peak_rss_kib=1102136
+== S16M2TCOVERInputs00001 ok (2 s)
+== S16M2TCOVERKernelTerminal  8077a25017f849a98ae0097b64c04b91144b3a3b0f6c5ab74f180fa4b5940230  /var/tmp/claude-small/stage/s16m2tcover/S16M2TCOVERKernelTerminal.lean
+'Euler.Small.S16M2TCOVER.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2TCOVERKernelTerminal peak_rss_kib=1106240
+== S16M2TCOVERKernelTerminal ok (3 s)
+== S16M2TCOVERCoreOk  e7517570888efbbdbadab5e3905958bc70d9f919e0e999d0c638b5be60bd4793  /var/tmp/claude-small/stage/s16m2tcover/S16M2TCOVERCoreOk.lean
+'Euler.Small.S16M2TCOVER.coreOk' depends on axioms: [propext]
+== S16M2TCOVERCoreOk peak_rss_kib=1959356
+== S16M2TCOVERCoreOk ok (4 s)
+== S16M2TCOVERLinked  92ba7d44b2e93c2105e07d1ed315bf02408413a06b75cde0a5f61e93e7a9f510  /var/tmp/claude-small/stage/s16m2tcover/S16M2TCOVERLinked.lean
+'LatinGap.Small.S16M2TCOVER.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.S16M2TCOVER.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2TCOVERLinked peak_rss_kib=6414228
+== S16M2TCOVERLinked ok (5 s)

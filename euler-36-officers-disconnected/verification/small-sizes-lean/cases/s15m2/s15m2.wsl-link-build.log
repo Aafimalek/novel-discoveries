@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S15M2CoreOk  827a5d02bfd9b60c182635464fddc7ec041293f8a297b0bcd7843eb804c3b630  /var/tmp/claude-small/stage/s15m2/S15M2CoreOk.lean
+'Euler.Small.S15M2.coreOk' depends on axioms: [propext]
+== S15M2CoreOk peak_rss_kib=1969584
+== S15M2CoreOk ok (177 s)
+== S15M2Linked  62a78e60d85aacc552606e6421f7325fd4671a5636962b4e5c1fb2b66b2c9ed1  /var/tmp/claude-small/stage/s15m2/S15M2Linked.lean
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+== S15M2Linked peak_rss_kib=2750908
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S15M2Linked  62a78e60d85aacc552606e6421f7325fd4671a5636962b4e5c1fb2b66b2c9ed1  /var/tmp/claude-small/stage/s15m2/S15M2Linked.lean
+'LatinGap.Small.S15M2.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S15M2Linked peak_rss_kib=2906132
+== S15M2Linked ok (23 s)

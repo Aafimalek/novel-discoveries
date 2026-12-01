@@ -1,0 +1,8 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallMinHighs  bee6e8200291719459bfaf0c56f3530594af4092614d8acb6be75bacb683e8ba  euler-36-officers-disconnected/verification/small-sizes-lean/SmallMinHighs.lean
+'LatinGap.Small.exists_normal_minHighs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.valid_okClauseMH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.validM_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.no_design_of_validM' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallMinHighs peak_rss_kib=1934648
+== SmallMinHighs ok (12 s)

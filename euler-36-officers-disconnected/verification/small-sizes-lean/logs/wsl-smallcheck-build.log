@@ -1,0 +1,4 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallCheck  92a4345705a8ab66d17362a39521a6865c8296f72075ae3e275c1256dd2b60ea  euler-36-officers-disconnected/verification/small-sizes-lean/SmallCheck.lean
+== SmallCheck peak_rss_kib=1107268
+== SmallCheck ok (3 s)

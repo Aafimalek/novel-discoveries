@@ -1,0 +1,6 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallCard14  e58eff74e6c6d1cdbb14c195e56ee1a744072e2301af63d881ce6eb5c4f227e4  euler-36-officers-disconnected/verification/small-sizes-lean/SmallCard14.lean
+'LatinGap.Small.card_ne_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.fifteen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallCard14 peak_rss_kib=2321724
+== SmallCard14 ok (4 s)
