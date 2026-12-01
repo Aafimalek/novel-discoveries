@@ -1,0 +1,4 @@
+8481fc6b1f5e6f2e586f4a0cc9d010d08c5f42455b198e8e6dee962625baadb3  in.cnf
+036c49e5a25e769cb9c64fbc8f0c4ed28ab4a8496faffda0c5f44f5a600e6121  final.cnf
+3f2b67f77d4933b803dbdb7e33d81ea59088fd97b88088e2075191fb9d2ea4fd  final.lrat
+final: additions 4946 hints 149557 negative 0

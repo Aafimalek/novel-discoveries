@@ -1,0 +1,58 @@
+{
+  "case": "XHiSame",
+  "core_sha256": "206d61b56b49e459419909372bd5ed28bfe14d3cb914eae8554236ae69852c6f",
+  "trace_sha256": "08aca733c508e63259a36a983d03dd6a5a535a1711b54b460818fad2c075cf8a",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "XHiSameProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "XHiSameInputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "XHiSameInputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "XHiSameInputs04097",
+      "kind": "input",
+      "last_id": 6144
+    },
+    {
+      "module": "XHiSameInputs06145",
+      "kind": "input",
+      "last_id": 6687
+    },
+    {
+      "module": "XHiSameKernelTerminal",
+      "kind": "band",
+      "last_id": 91711,
+      "additions": 4573,
+      "hints": 107778,
+      "audit": "Euler.Families.XHiSame.coreUnsat"
+    }
+  ],
+  "sources": {
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "XHiSameInputs00001.lean": "78e4b770a8aead88d701d9023028ea7586ef71a62fb9f3b1eb73122e800402ce",
+    "XHiSameInputs02049.lean": "09fcec08447543dd3488a045d213b04a8955a5016ea70deb8e8e31a36f8a6c97",
+    "XHiSameInputs04097.lean": "55da41933df96086b1b7cec109b6a0a88fb2e516560ed49228c3187e6a2f2e73",
+    "XHiSameInputs06145.lean": "1c198e98caae4158fa5bdc7fcddeee679b1f0d90f7de61f9ee349f9084ed2c62",
+    "XHiSameKernelTerminal.lean": "863e46b4d86786dbd1d86acdbeda926db8cd5a7406d33617879339157256df09",
+    "XHiSameKernelTerminal.seeds.lrat": "08f9f7d1b1f95eafcb5f7e7ee8350576809877646c57db1d3c884478c592cdea",
+    "XHiSameKernelTerminal.steps.lrat": "85e99934609247339fc9b591595a1f8f94b60a5f53bf819ee521e202db6755cb",
+    "XHiSameProofCore.lean": "bad504b121aaa87561f05b20c73d2c410f8f84cdf56f6cda0cc3445dd6cc7f53",
+    "core.cnf": "206d61b56b49e459419909372bd5ed28bfe14d3cb914eae8554236ae69852c6f"
+  }
+}

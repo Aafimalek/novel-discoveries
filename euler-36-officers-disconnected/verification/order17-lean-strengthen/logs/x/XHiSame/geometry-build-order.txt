@@ -1,0 +1,17 @@
+XHiSameGeometryBand00
+XHiSameGeometryBand01
+XHiSameGeometryBand02
+XHiSameGeometryBand03
+XHiSameGeometryBand04
+XHiSameGeometryBand05
+XHiSameGeometryBand06
+XHiSameGeometryBand07
+XHiSameGeometryBand08
+XHiSameGeometryBand09
+XHiSameGeometryBand10
+XHiSameGeometryBand11
+XHiSameGeometryBand12
+XHiSameGeometryBand13
+XHiSameGeometryBand14
+XHiSameGeometryBand15
+XHiSameGeometryCore

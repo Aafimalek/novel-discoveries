@@ -1,0 +1,254 @@
+{
+  "case": "XOne",
+  "core_sha256": "894420067dc086c6b93fdfe9dc8ae3cd8f591afbc11480b25e4cdbb89416bd73",
+  "trace_sha256": "cbd39b8915eb40a117167c8115872cc77e5eb1390b52ee4f9cc692c1b4c0fddb",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "XOneProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "XOneInputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "XOneInputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "XOneInputs04097",
+      "kind": "input",
+      "last_id": 6144
+    },
+    {
+      "module": "XOneInputs06145",
+      "kind": "input",
+      "last_id": 8192
+    },
+    {
+      "module": "XOneInputs08193",
+      "kind": "input",
+      "last_id": 10240
+    },
+    {
+      "module": "XOneInputs10241",
+      "kind": "input",
+      "last_id": 12288
+    },
+    {
+      "module": "XOneInputs12289",
+      "kind": "input",
+      "last_id": 14336
+    },
+    {
+      "module": "XOneInputs14337",
+      "kind": "input",
+      "last_id": 16384
+    },
+    {
+      "module": "XOneInputs16385",
+      "kind": "input",
+      "last_id": 18432
+    },
+    {
+      "module": "XOneInputs18433",
+      "kind": "input",
+      "last_id": 20480
+    },
+    {
+      "module": "XOneInputs20481",
+      "kind": "input",
+      "last_id": 22291
+    },
+    {
+      "module": "XOneKernelBand001",
+      "kind": "band",
+      "last_id": 104432,
+      "additions": 11194,
+      "hints": 119895,
+      "audit": "Euler.Families.XOne.through104432"
+    },
+    {
+      "module": "XOneKernelBand002",
+      "kind": "band",
+      "last_id": 117969,
+      "additions": 24731,
+      "hints": 119961,
+      "audit": "Euler.Families.XOne.through117969"
+    },
+    {
+      "module": "XOneKernelBand003",
+      "kind": "band",
+      "last_id": 121035,
+      "additions": 27797,
+      "hints": 119993,
+      "audit": "Euler.Families.XOne.through121035"
+    },
+    {
+      "module": "XOneKernelBand004",
+      "kind": "band",
+      "last_id": 123727,
+      "additions": 30489,
+      "hints": 119929,
+      "audit": "Euler.Families.XOne.through123727"
+    },
+    {
+      "module": "XOneKernelBand005",
+      "kind": "band",
+      "last_id": 129265,
+      "additions": 36027,
+      "hints": 119991,
+      "audit": "Euler.Families.XOne.through129265"
+    },
+    {
+      "module": "XOneKernelBand006",
+      "kind": "band",
+      "last_id": 130972,
+      "additions": 37734,
+      "hints": 119978,
+      "audit": "Euler.Families.XOne.through130972"
+    },
+    {
+      "module": "XOneKernelBand007",
+      "kind": "band",
+      "last_id": 133419,
+      "additions": 40181,
+      "hints": 119894,
+      "audit": "Euler.Families.XOne.through133419"
+    },
+    {
+      "module": "XOneKernelBand008",
+      "kind": "band",
+      "last_id": 135866,
+      "additions": 42628,
+      "hints": 119990,
+      "audit": "Euler.Families.XOne.through135866"
+    },
+    {
+      "module": "XOneKernelBand009",
+      "kind": "band",
+      "last_id": 138456,
+      "additions": 45218,
+      "hints": 119982,
+      "audit": "Euler.Families.XOne.through138456"
+    },
+    {
+      "module": "XOneKernelBand010",
+      "kind": "band",
+      "last_id": 140557,
+      "additions": 47319,
+      "hints": 119952,
+      "audit": "Euler.Families.XOne.through140557"
+    },
+    {
+      "module": "XOneKernelBand011",
+      "kind": "band",
+      "last_id": 145211,
+      "additions": 51973,
+      "hints": 119975,
+      "audit": "Euler.Families.XOne.through145211"
+    },
+    {
+      "module": "XOneKernelBand012",
+      "kind": "band",
+      "last_id": 147397,
+      "additions": 54159,
+      "hints": 119927,
+      "audit": "Euler.Families.XOne.through147397"
+    },
+    {
+      "module": "XOneKernelBand013",
+      "kind": "band",
+      "last_id": 150426,
+      "additions": 57188,
+      "hints": 119993,
+      "audit": "Euler.Families.XOne.through150426"
+    },
+    {
+      "module": "XOneKernelBand014",
+      "kind": "band",
+      "last_id": 154546,
+      "additions": 61308,
+      "hints": 119995,
+      "audit": "Euler.Families.XOne.through154546"
+    },
+    {
+      "module": "XOneKernelTerminal",
+      "kind": "band",
+      "last_id": 156520,
+      "additions": 63282,
+      "hints": 90378,
+      "audit": "Euler.Families.XOne.coreUnsat"
+    }
+  ],
+  "sources": {
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "XOneInputs00001.lean": "31564faf6ad9ec4996a388e8f180d482f47e92dc41bb7642f7faa364f6f6f5f8",
+    "XOneInputs02049.lean": "a6e90e1d7d951b2ad5b42395537d731d6172bff9cee4c9673dd336d2c88bd9e4",
+    "XOneInputs04097.lean": "761afc01efad6e66e722920ee1ddeeab49fa5d2cec0de371426e8b65ed3c7e2d",
+    "XOneInputs06145.lean": "068d75d797fc9b4558ac3e36455234726a5c2fa3d52c0819f3de0295d849bf91",
+    "XOneInputs08193.lean": "4930361a433337cffce0c60d4d0ed264b480b40d8e06a3a16e781efd72f707d0",
+    "XOneInputs10241.lean": "6d3a548ef415450f3e917d0d3da04caa2e64cd7ab65e69b9488664170d02f8dc",
+    "XOneInputs12289.lean": "6b03bdab5ae4964a9af0ab95f210d01e0e647d707d84ae81b2875db19850175f",
+    "XOneInputs14337.lean": "dd51f9946e8809a40f8010144704bacec5d13b09c9901394099965d0ec90eb18",
+    "XOneInputs16385.lean": "a6702ceb83e70484109b6240e4b114e65c94c1ee16a9f576a3b35d8d6af117f0",
+    "XOneInputs18433.lean": "d8e02d6bd71c4718e52f33d552776f1ddf782080e0bcb0cce04ed5d7b0d780fe",
+    "XOneInputs20481.lean": "b9a76f93b72e0e6a2dbcfdf27c85f603af624ec9c94aa252655fb2de8cd14b66",
+    "XOneKernelBand001.lean": "dd767e86b502dd9d81abbf6ca09b2f278d043b9e7637eee70d7909ae25cd1d57",
+    "XOneKernelBand001.seeds.lrat": "a17728110d1da6c3e8623eed29283a87d1278201f5f1432d08f1b3587d41bba3",
+    "XOneKernelBand001.steps.lrat": "3ab020513468583a5d01d2476ac557423c92da33fb68ef9db088d14ce276d50e",
+    "XOneKernelBand002.lean": "fc4f953e5f81607f3d8783c12fe38923efc075f4463b429d951443de03341a1c",
+    "XOneKernelBand002.seeds.lrat": "9a8955b8c36bfde9dd4db6ff23981d156d0cbd555a806ca18378d3910394107c",
+    "XOneKernelBand002.steps.lrat": "59deffe5651fe12b694ae8c2f4cdf4e2a6bb28f7233257e074f32be3bc0a3597",
+    "XOneKernelBand003.lean": "f58d1728a7db2da258d6ff355592743572cc3279616ac38a9b9a37f5734caa6a",
+    "XOneKernelBand003.seeds.lrat": "73aa6996f33d0287439fadabf34bc264e4c94e83bdf48589b8d0a5514a897e75",
+    "XOneKernelBand003.steps.lrat": "2549cec3150390caa1d5c6db77bc00a3d9e2bad448a29d4cc4e5845bdc9fb569",
+    "XOneKernelBand004.lean": "f473e42b3c8b752890e16790f8fbb2c19400771f32528d78b9ebebc08a2c82b5",
+    "XOneKernelBand004.seeds.lrat": "19eac3d35d5268bb3827f20693032295f39082a89ebacb4a719d34c30773a0e2",
+    "XOneKernelBand004.steps.lrat": "7cd7eb1ba800dceff38cab14cac23e507aafb8cce1b5d59f477c72f757d740e7",
+    "XOneKernelBand005.lean": "c58db3c74a98ca82d7cdcd093cd6758f241d3973b25723043ee4ff15b0fa54b4",
+    "XOneKernelBand005.seeds.lrat": "f6c8acbb5379d7de85a6d426622015ddedc740c1829b1be67eea12eb037ffab8",
+    "XOneKernelBand005.steps.lrat": "ff8ab52a5973f6bb57bdb0505ea71ddaa90a7c75c5c4b0e4217d45f6aff2aaaa",
+    "XOneKernelBand006.lean": "4ed155b281f4c4cc048a5e7fde54528967d033971b3bad938523d10f88451b72",
+    "XOneKernelBand006.seeds.lrat": "bbbed6e2dfd0ae846edc47dd908dd0ca201a1fae712fae4d24b1faceac55ac9d",
+    "XOneKernelBand006.steps.lrat": "cc585a2f8e5e802cf50c676e8728492129326d585dfdf95c24f58f08a7d46a7b",
+    "XOneKernelBand007.lean": "8cc897a85bee8182a274eb6897ffda26d43827c90143ef29ef194c9501f5ee82",
+    "XOneKernelBand007.seeds.lrat": "e0ce30b20bf93b8bc57248c1f7e3f9b8e189e12f6464ca74de84156bcf1f9b63",
+    "XOneKernelBand007.steps.lrat": "7dca6475d3360e01e335db8f8799c487fceeeab98f97f0fd48dd4d1f33ce0afc",
+    "XOneKernelBand008.lean": "51d6514a930b6fbc7a8738ccecee412d53ccd24d50a9796b2fa820916d984ee7",
+    "XOneKernelBand008.seeds.lrat": "9a640521479483880acd8114b6d0fc583c9b4730d0c6f1d2e993323327629ae0",
+    "XOneKernelBand008.steps.lrat": "4e6caa7bf60cbd1fd5934d7bb00177cfbace9bd0ee98018fd04c264dddbf2476",
+    "XOneKernelBand009.lean": "6f580ca9da111d1d2cac328bac05fdfec9b797c4058b108d1aee50a99d0a5372",
+    "XOneKernelBand009.seeds.lrat": "54110849795a9b51143cf553f4a51dc7d972824a827021c26ff0cb77b4a8f0e7",
+    "XOneKernelBand009.steps.lrat": "abb5020cca661b40213802e732e24edf130ffcd86e3d508c531a466195361c15",
+    "XOneKernelBand010.lean": "89f3ab37d2367e6040654ba38f7b1a66774bfc063ca913964b940c0f3d9c96c6",
+    "XOneKernelBand010.seeds.lrat": "02808cd1fdff4a0c24e13c9b0194b3948401cca9ca9a9bb5150d22ceabfa6e49",
+    "XOneKernelBand010.steps.lrat": "8e2aa5f77208099415941eb530316285397f9238b9f2dbd132c569fc4f9c9848",
+    "XOneKernelBand011.lean": "3f3b2569645f08a7941aece8458cc31c5597f4917979fb5050ef9386842492e5",
+    "XOneKernelBand011.seeds.lrat": "7a0adb108a63dfc462ed97cee6d0bbedccc292f97511413159dbfe172cca46e4",
+    "XOneKernelBand011.steps.lrat": "48442fc2ea6c97b16c3651772ec161d07524c1978d98905f91637b8e8f18fe27",
+    "XOneKernelBand012.lean": "1a0f01a3b7488784de9bbc38ce4ea67d327e16ae4c27ccca835d31a5d2d8dd47",
+    "XOneKernelBand012.seeds.lrat": "106d6e449a20897d8c0bf41b0fa15ebf9db7b8a810d70435c513b5333d8dced0",
+    "XOneKernelBand012.steps.lrat": "50cb91cd0ea9fd4f674311eeff9b48c101f79e971347fd3f88b09760ebfe3f37",
+    "XOneKernelBand013.lean": "edbd43f04606ca784892dc64169fd541a3fbc8e00bc922e1a51b59201abede6e",
+    "XOneKernelBand013.seeds.lrat": "107abe8f251269eb6584a75c0853748261904778080ee5524e1480b23ac66bdf",
+    "XOneKernelBand013.steps.lrat": "5ada570b2f303f86a3047a300b172bb60aa544badec5e82e603786cde5f934a8",
+    "XOneKernelBand014.lean": "b95034c101eafdc0f6bb6a7965333479c035b91aace3459acabe06491610b04b",
+    "XOneKernelBand014.seeds.lrat": "e1bd140e81b06fab849b244162f474713726de3d5e183249f8dbf55f9d4dffd5",
+    "XOneKernelBand014.steps.lrat": "e523870d763ad5ae1f80087f7f75ee95aed045a01afd121e0efcd0e5b8ca9538",
+    "XOneKernelTerminal.lean": "1ca9597c8352fa9c497f82c47a8989f4f724818fce65b31ed8839dcd868c1e58",
+    "XOneKernelTerminal.seeds.lrat": "134e211de59697183a094b2e96222a5a44531349f65cb4b682206329d8cf88a3",
+    "XOneKernelTerminal.steps.lrat": "f838b2612ac85912257ac372e071c53abbffbe9fe97638e83bf6caab9093e67f",
+    "XOneProofCore.lean": "86f1ecdacdb4ad00f8a14f9d3efd20558dff4001d0903553702ea1a977255b02",
+    "core.cnf": "894420067dc086c6b93fdfe9dc8ae3cd8f591afbc11480b25e4cdbb89416bd73"
+  }
+}

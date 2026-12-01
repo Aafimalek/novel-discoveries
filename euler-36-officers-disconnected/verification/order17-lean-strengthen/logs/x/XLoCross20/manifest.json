@@ -1,0 +1,58 @@
+{
+  "case": "XLoCross20",
+  "core_sha256": "b5c2dedbb1719da122f4ac474dc658e5b2f9cfa104a8050a5738279e0ba94bba",
+  "trace_sha256": "c0f2770ef3019e28424c2628bc0aca1d26d4c7f8f57c3b3ab66d166fcc82336d",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "XLoCross20ProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "XLoCross20Inputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "XLoCross20Inputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "XLoCross20Inputs04097",
+      "kind": "input",
+      "last_id": 6144
+    },
+    {
+      "module": "XLoCross20Inputs06145",
+      "kind": "input",
+      "last_id": 7256
+    },
+    {
+      "module": "XLoCross20KernelTerminal",
+      "kind": "band",
+      "last_id": 90702,
+      "additions": 4902,
+      "hints": 100514,
+      "audit": "Euler.Families.XLoCross20.coreUnsat"
+    }
+  ],
+  "sources": {
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "XLoCross20Inputs00001.lean": "218877e2c4ab86bce49d0b2cf941a62a2c7c6c1f92beba02da5714efe943fe2d",
+    "XLoCross20Inputs02049.lean": "25196e944741f98ab98b3a294915c0d3ce3f76b73f692058451d562050cd8373",
+    "XLoCross20Inputs04097.lean": "9506f43b06a8b4a91bdae88fc14e58ef8300e20ecd6af139e00ee7ce7c3d8f16",
+    "XLoCross20Inputs06145.lean": "6dba8a3a41a4d081318768dff2155f3d600b411d6ce0ac5e1603455944f2f736",
+    "XLoCross20KernelTerminal.lean": "467d00c938fe85861aecbd6153b5faddd1c48f5ed23b8e20302f405d55afb1dc",
+    "XLoCross20KernelTerminal.seeds.lrat": "7f7332b7f01ef769c34bac4c5d240620041ab4c09dc86db723be5a7cfbfacbf0",
+    "XLoCross20KernelTerminal.steps.lrat": "e00c02349078ab3f350a97216f391d215bf167fb29d277e92971b6fae78c0a90",
+    "XLoCross20ProofCore.lean": "35921b8e8ccae86723971b82eb2898d4c20eaadd411c90cccb574ddf2dd40faa",
+    "core.cnf": "b5c2dedbb1719da122f4ac474dc658e5b2f9cfa104a8050a5738279e0ba94bba"
+  }
+}
