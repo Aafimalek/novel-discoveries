@@ -670,3 +670,25 @@ done
   "$WORK/duty-models.json" checkpoints/W039-low45-wide-pt6.json.gz \
   "$WORK/reference/check_sep_bb.py" "$WORK/integer-controls")
 ```
+
+
+### W039-low45 after integer replay optimization
+
+A 35-second search from mixed wide pt6 expanded 31,332 nodes and
+added 15,662 Farkas leaves. The producer exited normally after
+56.45 seconds under the 60-second guard. A separate exact checker
+process replayed the resulting mixed tree in 18.04 seconds.
+It verified **74,188 leaves** and counted **25 open nodes**.
+The ledger remains at 16 closed original duties and 16 closed
+branch models. All 122 orientations remain unresolved, and
+the bounds remain 149–161. [Pinned receipt](logs/W039-low45-wide-pt7.log)
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-pt7.json.gz \
+  6ce85fcad0af366b313da839882bc11613f892838f3cb2535d449c33afa4dd3c --checkpoint
+(ulimit -v 2500000; timeout 60s nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-wide-pt8-certificate.json.gz" \
+  --wide-fold --seconds 28 --strong 1 --limit 45000 \
+  --resume checkpoints/W039-low45-wide-pt7.json.gz \
+  --checkpoint "$WORK/W039-low45-wide-pt8.json.gz")
+```
