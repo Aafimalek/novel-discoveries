@@ -9,16 +9,19 @@ has at least 17 words. Together with the size-17 work this gives the minimum 18.
 |---|---|---|
 | 14 | `LatinGap.Small.card_ne_14`, `fifteen_le` (`SmallCard14`) | Kernel-checked, one environment |
 | 15 | `LatinGap.Small.card_ne_15`, `sixteen_le` (`SmallCard15`) | Kernel-checked, one environment |
-| 16 | `card_ne_16`, `seventeen_le` (`SmallCard16.lean`, not built) | Open: see "Size 16" |
+| 16 | `LatinGap.Small.card_ne_16`, `seventeen_le` (`SmallCard16`) | Kernel-checked, one environment |
+
+`seventeen_le : ∀ D : Design 6, Linear D → Saturated D → 17 ≤ D.card`.
 
 Every built theorem prints only `propext`, `Classical.choice`, `Quot.sound`. Build logs with
 source SHA-256 hashes are in `logs/` and `cases/*/`.
 
-Sizes 14 and 15 also build on the flattened size-17 base (`join17.sh`,
-`logs/wsl-join17-s14-s15.log`): `LatinGap` is the shim `LatinGapShim.lean`
-(`import C14GeometryDeps06`), whose object is byte-identical to
+All three sizes also build on the flattened size-17 base (`join17.sh`,
+`logs/wsl-join17-s14-s15.log`, `logs/wsl-join17-s16.log`): `LatinGap` is the shim
+`LatinGapShim.lean` (`import C14GeometryDeps06`), whose object is byte-identical to
 `/var/tmp/claude-c17/structure/LatinGap.olean`; the kernel-band objects are reused because
-`FastRupDriver.olean` is byte-identical to the size-17 one.
+`FastRupDriver.olean` is byte-identical to the size-17 one. Objects: `/var/tmp/claude-small/olean17`
+(with `/var/tmp/claude-c17/c14` and `/var/tmp/claude-small/olean` on `LEAN_PATH`).
 
 ## How a case is proved
 
@@ -49,30 +52,27 @@ Sizes 14 and 15 also build on the flattened size-17 base (`join17.sh`,
 
 ## Size 16
 
-All clause families and normalizations are kernel-checked. Every formula below is UNSAT
-with an `lrat-check`-verified pure RUP proof (`/var/tmp/claude-small/<case>/`,
-`c16/proofs.log`); hints = total RUP hints of the trimmed proof.
+`SmallCard16`: minimum frequency one by `S16M1TCOVER.no_design`, two by
+`S16M2TCOVER.no_design`. All formulas use `--all-thr` (thresholds over every other
+coordinate, `SmallAllThr`), solved by CaDiCaL 2.1.3 `--lrat` and trimmed by `trimlrat.py`;
+`lrat-check` VERIFIED; about 12M RUP hints in total (`cases/s16m*t*`).
 
-| m | Case (cube) | Formula | Hints | Lean |
-|---|---|---|---|---|
-| 2 | group-0 profile (4) | plain | 3.1M | **K(sep)** `S16M2P4.valid` (`cases/s16m2p4`) |
-| 2 | (3,1) | anchor-sym | 7.8M | **K(sep)** `S16M2SP31.valid` (`cases/s16m2sp31`) |
-| 2 | (2,2) | min-highs, CaDiCaL | 11.2M | chain started, stopped |
-| 2 | (2,1,1), f(1,0) = 2 / ≥ 3 | min-highs, CaDiCaL | 23.8M + 3.4M | – |
-| 2 | (1,1,1,1), (f(1,0),f(1,1)) = (2,2)/(2,3)/(3,3) | min-highs, CaDiCaL | 42.3M + 29.4M + 4.9M | x33 chain started, stopped |
-| 2 | cover (anchor-sym base + 5 lemmas) | | 12k | – |
-| 1 | f(3,0) ≥ 2 | coord-sort + t5 + matching | 1.2M | – |
-| 1 | isolated anchor word (f(g,0) = 1): 5 cubes | same | solved (default kissat ≤ 18 min); proofs not made | – |
+| m | Cases (cube) | Extra normalization | Hints |
+|---|---|---|---|
+| 2 | group-0 profiles (4), (3,1), (2,2), (2,1,1) | anchor symmetry, min-highs | 0.24M, 0.93M, 1.7M, 2.2M |
+| 2 | (1,1,1,1) split by `f(1,0),f(1,1)`, then `f(2,·)`, `f(3,·)` (9 cubes) | same | 6.4M |
+| 2 | cover (13 lemma clauses) | same | 3.8k |
+| 1 | `f(3,0) ≥ 2` | coordinate sort, t5, matching | 0.5M |
+| 1 | isolated anchor word, split by group profiles (6 cubes) | same | < 0.06M |
+| 1 | isolated, coordinates 0..2 all frequency 3 | pinned words (`SmallIsoPin`) | 66k |
+| 1 | cover (8 lemma clauses) | same | 44k |
 
-**Blocker: composition memory.** A kernel band object costs about 370 bytes per RUP hint
-(`S16M2SP31` bands: 2.9 GB for 7.8M hints), and importing a chain reads it in full
-(importing the two finished chains: 4.7 GB resident). The size-16 cases total about 130M
-hints, i.e. roughly 48 GB of objects, while compositions are limited to `-M11000` and the
-final ≥ 18 theorem must also import the size-17 chains. Size 16 therefore needs proofs about
-15× smaller (stronger Lean-provable clauses or normalizations, e.g. the archive's
-`order16/` profile and wedge cases), not more replay time. `SmallRupDriver` (shared
-subterms) gives byte-identical object sizes, so it does not help; larger bands do not
-change the kernel time (≈ 25 min per million hints).
+Lessons (numbers measured here): kernel replay costs about 25 min per million hints;
+band objects about 370 bytes per hint, and importing reads them in full, so one
+environment holds about 25M hints under `-M11000`. The partner-only threshold encoding
+needed about 130M hints for size 16 (cases `s16m2p4`, `s16m2sp31` were built that way and
+are superseded); thresholds over all coordinates and the pinned words cut this to 12M.
+`SmallRupDriver` (subterm sharing) gives byte-identical objects and was dropped again.
 
 ## Scripts (run in WSL)
 

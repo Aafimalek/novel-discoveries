@@ -1,0 +1,209 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== SmallMinHighs  bee6e8200291719459bfaf0c56f3530594af4092614d8acb6be75bacb683e8ba  euler-36-officers-disconnected/verification/small-sizes-lean/SmallMinHighs.lean
+'LatinGap.Small.exists_normal_minHighs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.valid_okClauseMH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.validM_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.no_design_of_validM' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallMinHighs peak_rss_kib=1980124
+== SmallMinHighs ok (3 s)
+== SmallAllThr  cf504afe400af51c5d61110636d046ab172bf4eb3c9f593c1d6c779102b5ec63  euler-36-officers-disconnected/verification/small-sizes-lean/SmallAllThr.lean
+'LatinGap.Small.valid_okClauseMHT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.valid_okClauseCT' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallAllThr peak_rss_kib=1957332
+== SmallAllThr ok (2 s)
+== SmallIsoPin  814115195cdbf0e372d794bacad597cce3bff18ff2ec6e11540f79ddc5809303  euler-36-officers-disconnected/verification/small-sizes-lean/SmallIsoPin.lean
+'LatinGap.Small.exists_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.validC_of_isoPin' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallIsoPin peak_rss_kib=2014528
+== SmallIsoPin ok (6 s)
+== S16M2T1111Z33CoreOk  48893f0b945fe67268df45e697bea01d94011af0ec0a6f616da07b518b136cb8  /var/tmp/claude-small/stage/s16m2t1111z33/S16M2T1111Z33CoreOk.lean
+'Euler.Small.S16M2T1111Z33.coreOk' depends on axioms: [propext]
+== S16M2T1111Z33CoreOk peak_rss_kib=2050636
+== S16M2T1111Z33CoreOk ok (62 s)
+== S16M2T1111Z33Linked  29b53a4beac4a861dd2607740519e4596779ad5653f34209a529668b8cd90580  /var/tmp/claude-small/stage/s16m2t1111z33/S16M2T1111Z33Linked.lean
+'LatinGap.Small.S16M2T1111Z33.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Z33Linked peak_rss_kib=3391692
+== S16M2T1111Z33Linked ok (2 s)
+== S16M2T31CoreOk  00395061e7448c186a6bb5366e33b7f4b572f6ae27f600fbfadf1728caf5d6ea  /var/tmp/claude-small/stage/s16m2t31/S16M2T31CoreOk.lean
+'Euler.Small.S16M2T31.coreOk' depends on axioms: [propext]
+== S16M2T31CoreOk peak_rss_kib=2030272
+== S16M2T31CoreOk ok (75 s)
+== S16M2T31Linked  8c11cac8d299b814cfd06271a905b6d16476869ca1b7f3ca084110f5246ad2c8  /var/tmp/claude-small/stage/s16m2t31/S16M2T31Linked.lean
+'LatinGap.Small.S16M2T31.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T31Linked peak_rss_kib=2301756
+== S16M2T31Linked ok (1 s)
+== S16M2T4CoreOk  1233cb43ba675ef6be19a6922a05af675b707e2d918145122768c9b1ae0013ef  /var/tmp/claude-small/stage/s16m2t4/S16M2T4CoreOk.lean
+'Euler.Small.S16M2T4.coreOk' depends on axioms: [propext]
+== S16M2T4CoreOk peak_rss_kib=2004400
+== S16M2T4CoreOk ok (40 s)
+== S16M2T4Linked  fd90938132bdbdfb1e8c7fe29637ef238fe487dd5a0b56ef11472fc83cc27415  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Linked.lean
+'LatinGap.Small.S16M2T4.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T4Linked peak_rss_kib=2026804
+== S16M2T4Linked ok (1 s)
+== S16M2T1111X23CoreOk  2d7e17365aa22d3097469ae72ab338a40a43240588a76e63088aca51e4c5eecf  /var/tmp/claude-small/stage/s16m2t1111x23/S16M2T1111X23CoreOk.lean
+'Euler.Small.S16M2T1111X23.coreOk' depends on axioms: [propext]
+== S16M2T1111X23CoreOk peak_rss_kib=2025832
+== S16M2T1111X23CoreOk ok (54 s)
+== S16M2T1111X23Linked  42a51e47de1ec9965256968cb97c56f316be56b69a9a1901c3b86393323ec288  /var/tmp/claude-small/stage/s16m2t1111x23/S16M2T1111X23Linked.lean
+'LatinGap.Small.S16M2T1111X23.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111X23Linked peak_rss_kib=2250420
+== S16M2T1111X23Linked ok (1 s)
+== S16M2T1111Y33CoreOk  adb154a203bb424dadfd0babe8204acfdeec8714408172fec12b7ef395298fdb  /var/tmp/claude-small/stage/s16m2t1111y33/S16M2T1111Y33CoreOk.lean
+'Euler.Small.S16M2T1111Y33.coreOk' depends on axioms: [propext]
+== S16M2T1111Y33CoreOk peak_rss_kib=1994704
+== S16M2T1111Y33CoreOk ok (36 s)
+== S16M2T1111Y33Linked  c99a5edae8f8c642db6973ebf7e05a561bd0e2ab7867870f30bb3fc2247a427f  /var/tmp/claude-small/stage/s16m2t1111y33/S16M2T1111Y33Linked.lean
+'LatinGap.Small.S16M2T1111Y33.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Y33Linked peak_rss_kib=2069996
+== S16M2T1111Y33Linked ok (1 s)
+== S16M2T1111Z22CoreOk  92f620b941b229afdfc8fd208bd512a5aea75832b86538f3dae5d0af5c255f4c  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22CoreOk.lean
+'Euler.Small.S16M2T1111Z22.coreOk' depends on axioms: [propext]
+== S16M2T1111Z22CoreOk peak_rss_kib=1969000
+== S16M2T1111Z22CoreOk ok (17 s)
+== S16M2T1111Z22Linked  7829c47a3e8f890b361feacb1053c67326dfa057173519fc275a01294da7530f  /var/tmp/claude-small/stage/s16m2t1111z22/S16M2T1111Z22Linked.lean
+'LatinGap.Small.S16M2T1111Z22.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Z22Linked peak_rss_kib=1980972
+== S16M2T1111Z22Linked ok (1 s)
+== S16M2T1111Z32CoreOk  0e9ea2b8fb0ae8f4fa3fb8be90707138291e7a70e0d7aa6692c168a10010b6dd  /var/tmp/claude-small/stage/s16m2t1111z32/S16M2T1111Z32CoreOk.lean
+'Euler.Small.S16M2T1111Z32.coreOk' depends on axioms: [propext]
+== S16M2T1111Z32CoreOk peak_rss_kib=1970360
+== S16M2T1111Z32CoreOk ok (16 s)
+== S16M2T1111Z32Linked  3cb5ff306fb2b7460851701979b3d4451d0fd161b0b0bd77c70a2d4f68d5eae4  /var/tmp/claude-small/stage/s16m2t1111z32/S16M2T1111Z32Linked.lean
+'LatinGap.Small.S16M2T1111Z32.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Z32Linked peak_rss_kib=1965520
+== S16M2T1111Z32Linked ok (2 s)
+== S16M2T211CoreOk  1efbe5d365c7496e6194ad06eead0499e91d37bfddf3a2f9b7a4df710f1ba029  /var/tmp/claude-small/stage/s16m2t211/S16M2T211CoreOk.lean
+'Euler.Small.S16M2T211.coreOk' depends on axioms: [propext]
+== S16M2T211CoreOk peak_rss_kib=2094196
+== S16M2T211CoreOk ok (99 s)
+== S16M2T211Linked  6ef9588b015886d34d36603139544c8739c443b444bddb805d639e08d2483e05  /var/tmp/claude-small/stage/s16m2t211/S16M2T211Linked.lean
+'LatinGap.Small.S16M2T211.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T211Linked peak_rss_kib=2781196
+== S16M2T211Linked ok (2 s)
+== S16M2T22CoreOk  9fcc11a100f2d960e60f2b35592d461199702b615d8a35375bc98ebabf07e381  /var/tmp/claude-small/stage/s16m2t22/S16M2T22CoreOk.lean
+'Euler.Small.S16M2T22.coreOk' depends on axioms: [propext]
+== S16M2T22CoreOk peak_rss_kib=2093368
+== S16M2T22CoreOk ok (96 s)
+== S16M2T22Linked  8d76e66d8553f235eb87d52211fd2d1dafbb85b5be9e40034622c4461c527d09  /var/tmp/claude-small/stage/s16m2t22/S16M2T22Linked.lean
+'LatinGap.Small.S16M2T22.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T22Linked peak_rss_kib=2587660
+== S16M2T22Linked ok (2 s)
+== S16M2T1111X33CoreOk  a648053d707379d97832c61cea23a889aa2069475b9606991267abde15494782  /var/tmp/claude-small/stage/s16m2t1111x33/S16M2T1111X33CoreOk.lean
+'Euler.Small.S16M2T1111X33.coreOk' depends on axioms: [propext]
+== S16M2T1111X33CoreOk peak_rss_kib=1997320
+== S16M2T1111X33CoreOk ok (32 s)
+== S16M2T1111X33Linked  5cbafc12f5545015bf213e4b8d57e56c39fb8f45458637b7699d7af954fc1fc4  /var/tmp/claude-small/stage/s16m2t1111x33/S16M2T1111X33Linked.lean
+'LatinGap.Small.S16M2T1111X33.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111X33Linked peak_rss_kib=2044148
+== S16M2T1111X33Linked ok (2 s)
+== S16M2T1111Y23CoreOk  d46220c597894b16a56b6214e1ef02e7e191fddf4a7cba18982ebff6b9dd2433  /var/tmp/claude-small/stage/s16m2t1111y23/S16M2T1111Y23CoreOk.lean
+'Euler.Small.S16M2T1111Y23.coreOk' depends on axioms: [propext]
+== S16M2T1111Y23CoreOk peak_rss_kib=1990352
+== S16M2T1111Y23CoreOk ok (31 s)
+== S16M2T1111Y23Linked  b23b072feb1395de972af9f860b54c15378793a9e51edb661e8441cd7542fbd4  /var/tmp/claude-small/stage/s16m2t1111y23/S16M2T1111Y23Linked.lean
+'LatinGap.Small.S16M2T1111Y23.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Y23Linked peak_rss_kib=2037836
+== S16M2T1111Y23Linked ok (1 s)
+== S16M2T1111Y32CoreOk  15a75f8fb1de0dc0d4a0bf2c4b13ba3bd5a0074cb94f79d0e5ff3bcc95053f60  /var/tmp/claude-small/stage/s16m2t1111y32/S16M2T1111Y32CoreOk.lean
+'Euler.Small.S16M2T1111Y32.coreOk' depends on axioms: [propext]
+== S16M2T1111Y32CoreOk peak_rss_kib=1989240
+== S16M2T1111Y32CoreOk ok (38 s)
+== S16M2T1111Y32Linked  3bf89ee8fa0a31c40dcfa0d4cf8b975ae16d3a3bdd4ed91f02bef8e4af781a7e  /var/tmp/claude-small/stage/s16m2t1111y32/S16M2T1111Y32Linked.lean
+'LatinGap.Small.S16M2T1111Y32.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Y32Linked peak_rss_kib=2060928
+== S16M2T1111Y32Linked ok (1 s)
+== S16M2T1111Z23CoreOk  5c1d7a3fb408b65fcdce158a8934b99b97a300e1bbee47d92cb843548d4854db  /var/tmp/claude-small/stage/s16m2t1111z23/S16M2T1111Z23CoreOk.lean
+'Euler.Small.S16M2T1111Z23.coreOk' depends on axioms: [propext]
+== S16M2T1111Z23CoreOk peak_rss_kib=1975256
+== S16M2T1111Z23CoreOk ok (20 s)
+== S16M2T1111Z23Linked  85fc62566db55f4e36da4b45e4ebb5b836894a2402e4f70163ca081703d8e04d  /var/tmp/claude-small/stage/s16m2t1111z23/S16M2T1111Z23Linked.lean
+'LatinGap.Small.S16M2T1111Z23.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T1111Z23Linked peak_rss_kib=1994348
+== S16M2T1111Z23Linked ok (2 s)
+== S16M2TCOVERCoreOk  e7517570888efbbdbadab5e3905958bc70d9f919e0e999d0c638b5be60bd4793  /var/tmp/claude-small/stage/s16m2tcover/S16M2TCOVERCoreOk.lean
+'Euler.Small.S16M2TCOVER.coreOk' depends on axioms: [propext]
+== S16M2TCOVERCoreOk peak_rss_kib=1967988
+== S16M2TCOVERCoreOk ok (4 s)
+== S16M2TCOVERLinked  92ba7d44b2e93c2105e07d1ed315bf02408413a06b75cde0a5f61e93e7a9f510  /var/tmp/claude-small/stage/s16m2tcover/S16M2TCOVERLinked.lean
+'LatinGap.Small.S16M2TCOVER.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.S16M2TCOVER.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2TCOVERLinked peak_rss_kib=6435392
+== S16M2TCOVERLinked ok (3 s)
+== S16M1TBCoreOk  02219a66440c36be0f6579a5ca07345746deb6b5d442b8a6d537e1a17fb0a302  /var/tmp/claude-small/stage/s16m1tb/S16M1TBCoreOk.lean
+'Euler.Small.S16M1TB.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TBCoreOk peak_rss_kib=2029552
+== S16M1TBCoreOk ok (48 s)
+== S16M1TBLinked  eef58d17436e7268c17ff53d84fc2eb55988067ce10fc0fc24907416e2493816  /var/tmp/claude-small/stage/s16m1tb/S16M1TBLinked.lean
+'LatinGap.Small.S16M1TB.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TBLinked peak_rss_kib=2084120
+== S16M1TBLinked ok (1 s)
+== S16M1TIACoreOk  8f95bef5fbcebb3e9aef5e41daf8c66c721b9713d8bce8d7fd6534c61750d6b6  /var/tmp/claude-small/stage/s16m1tiA/S16M1TIACoreOk.lean
+'Euler.Small.S16M1TIA.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIACoreOk peak_rss_kib=1947232
+== S16M1TIACoreOk ok (2 s)
+== S16M1TIALinked  4a22d1e03b27bd1c04970841e1e47dad4d5157efea42af544ce256b1e4698e01  /var/tmp/claude-small/stage/s16m1tiA/S16M1TIALinked.lean
+'LatinGap.Small.S16M1TIA.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIALinked peak_rss_kib=1925456
+== S16M1TIALinked ok (2 s)
+== S16M1TIBCoreOk  ad99c87624a2981d82cda3472ac3f21b3d851920507ef05b6ff09250cea56e1e  /var/tmp/claude-small/stage/s16m1tiB/S16M1TIBCoreOk.lean
+'Euler.Small.S16M1TIB.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIBCoreOk peak_rss_kib=1973160
+== S16M1TIBCoreOk ok (16 s)
+== S16M1TIBLinked  d3d29ff1d0cc4ac06064af52ca6323576c75761e90fde99c465980c774c0f476  /var/tmp/claude-small/stage/s16m1tiB/S16M1TIBLinked.lean
+'LatinGap.Small.S16M1TIB.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIBLinked peak_rss_kib=1950048
+== S16M1TIBLinked ok (2 s)
+== S16M1TIC1CoreOk  01535c6c532696c083a735503e960150c22915a8c17c542d638bb4636c5ad671  /var/tmp/claude-small/stage/s16m1tiC1/S16M1TIC1CoreOk.lean
+'Euler.Small.S16M1TIC1.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIC1CoreOk peak_rss_kib=1945352
+== S16M1TIC1CoreOk ok (2 s)
+== S16M1TIC1Linked  c03e4d19f660627ada134c8595c2471534b329c6cd4473549b60f986845f0913  /var/tmp/claude-small/stage/s16m1tiC1/S16M1TIC1Linked.lean
+'LatinGap.Small.S16M1TIC1.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIC1Linked peak_rss_kib=1925596
+== S16M1TIC1Linked ok (1 s)
+== S16M1TIC2CoreOk  946e005b98eadae0e024417ea67a28590e295f5f08ebe6b1dadb63e27a16755b  /var/tmp/claude-small/stage/s16m1tiC2/S16M1TIC2CoreOk.lean
+'Euler.Small.S16M1TIC2.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIC2CoreOk peak_rss_kib=1962332
+== S16M1TIC2CoreOk ok (5 s)
+== S16M1TIC2Linked  8b0bd6a4fb7ab1d8285c84f5f1b6886cc06459812e9387ef0a3836c6b8a90dd1  /var/tmp/claude-small/stage/s16m1tiC2/S16M1TIC2Linked.lean
+'LatinGap.Small.S16M1TIC2.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIC2Linked peak_rss_kib=1928460
+== S16M1TIC2Linked ok (1 s)
+== S16M1TID1CoreOk  e55373d7d7ea460d80a0aaf6fa5226f5fde465d4bdf8794687a3d2427a286340  /var/tmp/claude-small/stage/s16m1tiD1/S16M1TID1CoreOk.lean
+'Euler.Small.S16M1TID1.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TID1CoreOk peak_rss_kib=1945684
+== S16M1TID1CoreOk ok (2 s)
+== S16M1TID1Linked  dce43b9dc1a8497a5249089f6909b1484b9951071a5899b75662f71db3ca0cf0  /var/tmp/claude-small/stage/s16m1tiD1/S16M1TID1Linked.lean
+'LatinGap.Small.S16M1TID1.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TID1Linked peak_rss_kib=1925768
+== S16M1TID1Linked ok (1 s)
+== S16M1TID2CoreOk  fc538dffab60f000e495eb99c36cb05bbaf21d48224bf15fd38e07a6c90fee3e  /var/tmp/claude-small/stage/s16m1tiD2/S16M1TID2CoreOk.lean
+'Euler.Small.S16M1TID2.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TID2CoreOk peak_rss_kib=1975888
+== S16M1TID2CoreOk ok (7 s)
+== S16M1TID2Linked  c90018230e82e19510128e5c979d9d3ce731c296202eefa228d2274d456124c9  /var/tmp/claude-small/stage/s16m1tiD2/S16M1TID2Linked.lean
+'LatinGap.Small.S16M1TID2.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TID2Linked peak_rss_kib=1931664
+== S16M1TID2Linked ok (2 s)
+== S16M1TPINCoreOk  297a53b597a4ab632cfdf30e870b499e19547e95c541d5f561e0e22dced0c8bf  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINCoreOk.lean
+'Euler.Small.S16M1TPIN.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TPINCoreOk peak_rss_kib=1966876
+== S16M1TPINCoreOk ok (17 s)
+== S16M1TPINLinked  530c76441cd5a1ff7ebc422d3dbee6e2af35b6043b7110deecf7ca4aafed248d  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINLinked.lean
+'LatinGap.Small.S16M1TPIN.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TPINLinked peak_rss_kib=1956952
+== S16M1TPINLinked ok (1 s)
+== S16M1TCOVERCoreOk  a916c34b2c2de23ac81a79dd1b5a79727d3dfcdc6ff4616c54e03a877d7e657d  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERCoreOk.lean
+'Euler.Small.S16M1TCOVER.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TCOVERCoreOk peak_rss_kib=1962984
+== S16M1TCOVERCoreOk ok (14 s)
+== S16M1TCOVERLinked  b4e96dad002673bba8aae3d9249da1cd658e67b02dfc53743d5d667b232a9982  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERLinked.lean
+'LatinGap.Small.S16M1TCOVER.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.S16M1TCOVER.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TCOVERLinked peak_rss_kib=2180352
+== S16M1TCOVERLinked ok (2 s)
+== SmallCard16  7b819e99d1c64efb9eb34c111208f52ab65331c305d35e078055744011d0004a  euler-36-officers-disconnected/verification/small-sizes-lean/SmallCard16.lean
+'LatinGap.Small.card_ne_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.seventeen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SmallCard16 peak_rss_kib=8281192
+== SmallCard16 ok (3 s)
