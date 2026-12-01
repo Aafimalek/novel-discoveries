@@ -120,3 +120,11 @@ After removing one redundant simp argument in `FourPointBudget`, that
 theorem and `FourPoint113Budget0` passed the strict replay. Apply
 `stage-lean436-lint-fixes.py` before rebuilding those modules. The
 guarded build has reached a prefix of 31 modules. [Budget receipt](clean149-fourpoint-budget.log)
+
+`FourPoint113Anchor1Part0` also passed in the guarded build. The next
+part hit the interpreter limit, then passed in five smaller checks and
+an unchanged aggregate theorem. On a fresh stage, run
+`python3 -B stage-split-fourpoint113.py "$STAGE" --anchor 1 --part 1`
+before the build reaches it. The aggregate uses only `propext` and
+`Quot.sound`. This checkpoint covers 38 of 10,455 modules.
+[Anchor 1 receipt](clean149-fourpoint113-anchor1.log)

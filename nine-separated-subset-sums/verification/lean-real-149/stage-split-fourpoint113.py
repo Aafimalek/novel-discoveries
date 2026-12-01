@@ -7,16 +7,18 @@ import sys
 
 
 PARTS = {
-    1: (117, 117, 'cb6b0f8b95a56f4465268daf848340ef269fcb8be45b1c436690dee5787377a4'),
-    3: (351, 118, '08afde424b8590fd245a67b434a60f580cc827c2ba11cf67b9015d0bcdee119b'),
+    (0, 1): (117, 117, 'cb6b0f8b95a56f4465268daf848340ef269fcb8be45b1c436690dee5787377a4'),
+    (0, 3): (351, 118, '08afde424b8590fd245a67b434a60f580cc827c2ba11cf67b9015d0bcdee119b'),
+    (1, 1): (117, 117, '1567b6f5ff68a2b2d43f4e4e4b2f4972f47631d1880dc3cc886b85e37043db0c'),
 }
 WIDTH = 24
 
 
-def main(stage, part):
-    base, count, digest = PARTS[part]
-    theorem = f'fourPoint113Anchor0Part{part}'
-    relative_module = f'NineSeparatedSubsetSums/FourPoint113Anchor0Part{part}.lean'
+def main(stage, anchor, part):
+    base, count, digest = PARTS[anchor, part]
+    suffix = f'113Anchor{anchor}Part{part}'
+    theorem = f'fourPoint{suffix}'
+    relative_module = f'NineSeparatedSubsetSums/FourPoint{suffix}.lean'
     module = stage / relative_module
     source = module.read_bytes()
     if sha256(source).hexdigest() != digest or module.with_suffix('.olean').exists():
@@ -96,6 +98,9 @@ def main(stage, part):
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
-    parser.add_argument('--part', type=int, choices=PARTS, default=1)
+    parser.add_argument('--anchor', type=int, default=0)
+    parser.add_argument('--part', type=int, default=1)
     args = parser.parse_args()
-    main(args.stage.resolve(), args.part)
+    if (args.anchor, args.part) not in PARTS:
+        parser.error('the anchor and part do not identify a pinned split')
+    main(args.stage.resolve(), args.anchor, args.part)
