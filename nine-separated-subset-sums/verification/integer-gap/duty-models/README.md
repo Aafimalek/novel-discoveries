@@ -768,3 +768,24 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-
   --resume checkpoints/W039-low45-wide-pt9.json.gz \
   --checkpoint "$WORK/W039-low45-wide-pt10.json.gz")
 ```
+
+
+### Tenth W039-low45 checkpoint
+
+From mixed wide pt9 the producer expanded 33,143 nodes and added
+16,555 Farkas leaves. It exited in 51.65 seconds under the
+60-second guard. The separate exact replay verified **128,702
+leaves** in 17.35 seconds and counted **42 open nodes**. Expanding
+an open subtree can grow the frontier while establishing new exact
+closures within it. Both W039 wide branches remain open and the
+bounds remain 149–161. [Pinned receipt](logs/W039-low45-wide-pt10.log)
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-pt10.json.gz \
+  01116747f8478ad73dd899ec2c89caeb5625543771d02dd556ef087426621de8 --checkpoint
+(ulimit -v 2500000; timeout 60s nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-wide-pt11-certificate.json.gz" \
+  --wide-fold --seconds 20 --strong 1 --limit 45000 \
+  --resume checkpoints/W039-low45-wide-pt10.json.gz \
+  --checkpoint "$WORK/W039-low45-wide-pt11.json.gz")
+```
