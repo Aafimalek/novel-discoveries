@@ -1,0 +1,69 @@
+{
+  "case": "XHiCross1",
+  "core_sha256": "036c49e5a25e769cb9c64fbc8f0c4ed28ab4a8496faffda0c5f44f5a600e6121",
+  "trace_sha256": "3f2b67f77d4933b803dbdb7e33d81ea59088fd97b88088e2075191fb9d2ea4fd",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "XHiCross1ProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "XHiCross1Inputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "XHiCross1Inputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "XHiCross1Inputs04097",
+      "kind": "input",
+      "last_id": 6144
+    },
+    {
+      "module": "XHiCross1Inputs06145",
+      "kind": "input",
+      "last_id": 6855
+    },
+    {
+      "module": "XHiCross1KernelBand001",
+      "kind": "band",
+      "last_id": 91413,
+      "additions": 4275,
+      "hints": 119802,
+      "audit": "Euler.Families.XHiCross1.through91413"
+    },
+    {
+      "module": "XHiCross1KernelTerminal",
+      "kind": "band",
+      "last_id": 92084,
+      "additions": 4946,
+      "hints": 29755,
+      "audit": "Euler.Families.XHiCross1.coreUnsat"
+    }
+  ],
+  "sources": {
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "XHiCross1Inputs00001.lean": "1f822c276cea7e8c0d70746c0f9bfd6459ed0531b895f6aacf396ee36e85c344",
+    "XHiCross1Inputs02049.lean": "e090ddc387a630078ed0573817b6a9225444cd782fa3f83be9e2107d808190fb",
+    "XHiCross1Inputs04097.lean": "e165ed6a7e7f1e3189dd64b99ec5516251202aeac7377dbbe019e4bb022dff9c",
+    "XHiCross1Inputs06145.lean": "7a0063fde6da4f397c17954acbea65d77ceecb94f8c0ea9a3d3ffd7c258dba71",
+    "XHiCross1KernelBand001.lean": "65b0633576635988c6416799576e4efade900df9d4a3d45119dd7a78c93266ae",
+    "XHiCross1KernelBand001.seeds.lrat": "8d5ba0333deed209bf27967b230e696da1378e0c6715246e228d61c40bbed825",
+    "XHiCross1KernelBand001.steps.lrat": "cd6460a5d9190d1350eeadda24a33d69297a8f29d12e7a2f61ee9df82464051e",
+    "XHiCross1KernelTerminal.lean": "417ddaa9047712434f46ee64c308d636d6b595a3eec97a4f53eeb7e1f72b2606",
+    "XHiCross1KernelTerminal.seeds.lrat": "1e7f02a2917d7d75c49c107ecd274f1d35073a3a37cb7c6b733452be428c9cdc",
+    "XHiCross1KernelTerminal.steps.lrat": "9eb8b46e46b104743e687a03fa739b76acc5518b0a7b0627dfba66f22b25362d",
+    "XHiCross1ProofCore.lean": "13564f00fe284469d6bc85524456211a7e09f8ccde2ed435a6978eb267ad5e79",
+    "core.cnf": "036c49e5a25e769cb9c64fbc8f0c4ed28ab4a8496faffda0c5f44f5a600e6121"
+  }
+}

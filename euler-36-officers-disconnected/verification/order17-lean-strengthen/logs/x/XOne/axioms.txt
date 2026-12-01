@@ -1,0 +1,10 @@
+'LatinGap.PairEncoding.Strengthen.XOneLinked.noNumberedModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+--
+'LatinGap.PairEncoding.Strengthen.XOneLinked.exactRawCore' does not depend on any axioms
+--
+'LatinGap.PairEncoding.Strengthen.XOneLinked.geometryModel_satisfiesCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LatinGap.PairEncoding.Strengthen.XOneLinked.noModel_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+--
+'Euler.Families.XOne.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]

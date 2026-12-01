@@ -1,0 +1,52 @@
+{
+  "case": "XLoCross22",
+  "core_sha256": "76a7d6bbba5f1e560e8692d5ff10afe4dadf303712369d32ea168db11559fff1",
+  "trace_sha256": "334426f386b71b9fcc2556135f8fd083b6b44d68e636be7af918cb930b2097ba",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "XLoCross22ProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "XLoCross22Inputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "XLoCross22Inputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "XLoCross22Inputs04097",
+      "kind": "input",
+      "last_id": 5160
+    },
+    {
+      "module": "XLoCross22KernelTerminal",
+      "kind": "band",
+      "last_id": 89695,
+      "additions": 3907,
+      "hints": 59825,
+      "audit": "Euler.Families.XLoCross22.coreUnsat"
+    }
+  ],
+  "sources": {
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "XLoCross22Inputs00001.lean": "ab8c12f809c26f82252593786d6dda5bcaa437d19e5ecefa3659ad6288e65442",
+    "XLoCross22Inputs02049.lean": "451f0e453e1c070f34747a529d2aa9c267befea2b3162a9dbed0db6d9aa76723",
+    "XLoCross22Inputs04097.lean": "be39f56f78fc409be5f821f1072f7901a5316d9761acf430513d1f2221483725",
+    "XLoCross22KernelTerminal.lean": "0d318246342883067d1fa07bf359d1c2e11a76bfd7775157d0aa2589c4599ba5",
+    "XLoCross22KernelTerminal.seeds.lrat": "c439a296ab38699c40d131957649a54af9bcf9091348f0c23ae88725528b83a8",
+    "XLoCross22KernelTerminal.steps.lrat": "1fd0d2cd92358291abf8136de57c41802f2d8d9f61dc94f1a63d3a68637d6fdd",
+    "XLoCross22ProofCore.lean": "aa1f9f78b4aa4c66335d2fbd335f3951d20c148d239ae219347b344e6fae7a62",
+    "core.cnf": "76a7d6bbba5f1e560e8692d5ff10afe4dadf303712369d32ea168db11559fff1"
+  }
+}

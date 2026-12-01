@@ -1,0 +1,69 @@
+{
+  "case": "XLoCross10",
+  "core_sha256": "808513c83f985377b3140cbb1363bd238df62c8b30c028e33879093f21d5a604",
+  "trace_sha256": "ab88cf9f89ff7049bf3fe60bea85ce84e5893cc84c33519556a3f8760bebcd40",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "XLoCross10ProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "XLoCross10Inputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "XLoCross10Inputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "XLoCross10Inputs04097",
+      "kind": "input",
+      "last_id": 6144
+    },
+    {
+      "module": "XLoCross10Inputs06145",
+      "kind": "input",
+      "last_id": 7377
+    },
+    {
+      "module": "XLoCross10KernelBand001",
+      "kind": "band",
+      "last_id": 90987,
+      "additions": 5187,
+      "hints": 119773,
+      "audit": "Euler.Families.XLoCross10.through90987"
+    },
+    {
+      "module": "XLoCross10KernelTerminal",
+      "kind": "band",
+      "last_id": 91409,
+      "additions": 5609,
+      "hints": 20649,
+      "audit": "Euler.Families.XLoCross10.coreUnsat"
+    }
+  ],
+  "sources": {
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "XLoCross10Inputs00001.lean": "1dbff1344772baf3035019fe37767e0140a5f1380c6a292b027bfdf9f3893359",
+    "XLoCross10Inputs02049.lean": "b1e65d81cf42090d8d75230f09c8437cecb0305c9a0e52bd40b7120bd6eff95e",
+    "XLoCross10Inputs04097.lean": "a53bc7f03c38fd3bc4ce7d5418c5d70bd99bb7bdf6a28a7f618189fbe5430652",
+    "XLoCross10Inputs06145.lean": "972f29eba315b0cbe5c7bc823f3000f4530b0cf90313653d9acd769dde4113ff",
+    "XLoCross10KernelBand001.lean": "7d7adddcd704c883099e49cd1a5564dac5de7448e9b510c108cc6b73cae31cb1",
+    "XLoCross10KernelBand001.seeds.lrat": "6b4fff74a3b28ad978e236667f56c41a1726ea6b038123681ededa3390412985",
+    "XLoCross10KernelBand001.steps.lrat": "5cd5b325d17c7018b23c1ed99f8c5cbedb1c3e8b8ee4630c6b136ac42f81358b",
+    "XLoCross10KernelTerminal.lean": "bd8b8575e10d6cce7dd7ab061e14e8fc1dbe223b2ed04b2deb64ce6329f2d1ba",
+    "XLoCross10KernelTerminal.seeds.lrat": "50686c88c9ce621d4923ff36ddcfed31524fec9e8c823ab4cfa7513dfc60c970",
+    "XLoCross10KernelTerminal.steps.lrat": "d266017893a82ec628dc0896c615b5fee74fed6b5bf96063ef81c90c7f9d8978",
+    "XLoCross10ProofCore.lean": "03b00cfb4eae2fcca9ada67e4bd66087b6b82225bff966b3da29cd58ce06ec4f",
+    "core.cnf": "808513c83f985377b3140cbb1363bd238df62c8b30c028e33879093f21d5a604"
+  }
+}
