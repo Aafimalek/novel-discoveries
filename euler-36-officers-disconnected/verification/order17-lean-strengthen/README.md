@@ -51,7 +51,7 @@ Lean 4.36.0 Linux (`611c117b`), `-DwarningAsError=true`, every `#print axioms` e
 | `StrengthenGeometry` | `zeroX_geometry_model`, `oneX_geometry_model`, `lowX_model`, `highX_model`, `twoGroupsX_geometry_model`: the geometry theorems of cases 3–5 with `withExtra` in the conclusion (same hypotheses as `zero_geometry_model`, `one_geometry_model`, `twoGroups_geometry_model`) |
 | `X<Tag>Linked` (11) | `noNumberedModel : ¬ ∃ v, ∀ c ∈ withExtra F, NumberedHolds v c` for the nine two-groups formulas, `oneCNF`, `zeroCNF` |
 | `StrengthenClosed` | `twoGroupsX_unsat`; **`no_design_two_groups`**, **`no_design_single_overlap`**, **`no_design_zero_overlap`**: cases 3, 4, 5 are empty, no hypothesis left (5.6 s, peak 4.8 GB) |
-| `SeventeenClosed` | bridges from the case predicates of `EulerMinTwoCaseSplit` to the `PairKey` form; `not_twoGroupsCase`, `not_singleOverlapCase`, `not_zeroOverlapCase`; **`Strengthen17.card_ne_17`** |
+| `SeventeenClosed` | bridges from the case predicates of `EulerMinTwoCaseSplit` to the `PairKey` form; `not_twoGroupsCase`, `not_singleOverlapCase`, `not_zeroOverlapCase`; **`Strengthen17.card_ne_17 : ∀ D : Design 6, Linear D → Saturated D → D.card ≠ 17`**, joined with `Structure17.seventeen_cases_after_degree_one` (degree-one branch, cases 1 and 2). Built at `-M11000`: 2,703 s, peak RSS 6.9 GB, closure 1,447 modules / 12.6 GB of objects without Mathlib (`logs/join/`) |
 | `MinimumEighteen` | **`Strengthen17.eighteen_le : ∀ D : Design 6, Linear D → Saturated D → 18 ≤ D.card`** |
 
 Per-formula kernel chains (`tools/runx.sh`; evidence in `logs/x/<Tag>/`: receipts, logs,
