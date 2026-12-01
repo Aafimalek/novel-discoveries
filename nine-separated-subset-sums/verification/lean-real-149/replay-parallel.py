@@ -12,7 +12,9 @@ relaxed: modules start at `BASE_M`, a module that hits Lean's memory limit is
 retried once at `HIGH_M`, and a module that times out is retried once with
 `LONG_TIMEOUT_SEC`.  The sum of the running processes' `-M` stays within
 `BUDGET_MB`, and a process starts only when WSL MemAvailable exceeds its
-`-M` plus 1 GiB.  `parallel-ledger.tsv` records the `-M`, timeout, time,
+`-M` plus 1 GiB.  A failure whose peak RSS reached 90% of the cap counts as a
+memory failure, because Lean can report it as a stuck kernel reduction.
+`parallel-ledger.tsv` records the `-M`, timeout, time,
 peak RSS and SHA-256 of every module checked here.
 
 usage: MATHLIB_LEAN_PATH=... replay-parallel.py STAGE LEAN_BIN
@@ -102,9 +104,12 @@ def main(stage, lean):
                 log(f'ok   [{index[src]}/{len(order)}] {src} M={m} timeout={tmo} {metrics}')
                 continue
             Path(partial).unlink(missing_ok=True)
-            if 'memory_exception' in text and m < HIGH_M:
+            peak = re.search(r'peak_rss_kib=(\d+)', metrics)
+            # Near the cap, Lean can also report a stuck kernel reduction.
+            near_cap = peak is not None and int(peak[1]) >= 0.9 * m * 1024
+            if ('memory_exception' in text or near_cap) and m < HIGH_M:
                 attempts[src] = (HIGH_M, tmo)
-                log(f'mem  [{index[src]}] {src} hit -M{m}; retrying at -M{HIGH_M}')
+                log(f'mem  [{index[src]}] {src} failed near -M{m} ({metrics}); retrying at -M{HIGH_M}')
             elif proc.returncode in (124, 137) and tmo < LONG_TIMEOUT:
                 attempts[src] = (m, LONG_TIMEOUT)
                 log(f'time [{index[src]}] {src} hit {tmo}s ({metrics}); retrying with {LONG_TIMEOUT}s')

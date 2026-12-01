@@ -205,3 +205,12 @@ when WSL MemAvailable exceeds its `-M` plus 1 GiB.
 `parallel-ledger.tsv` records the `-M`, timeout, time, peak RSS and
 hashes of every module checked after this change. Modules 1–114 passed
 in the strict serial replay at `-M2450` with the 300 s timeout.
+
+The parallel replay found the same strict-lint pattern in 494 generated
+packed certificates. They wrote `by dsimp [z] <;> omega` where `dsimp`
+leaves one goal. `stage-lean436-packed-lint.py` replaces `<;>` with `;`
+in exactly those modules. A digest pins the set of 494 inputs. Run it
+after `stage-lean436-lint-fixes.py`. Several generated shards stopped at
+about 2.5 GB with a stuck kernel reduction. `CachedThird117Part4` passes
+at `-M6000`. The replayer therefore retries any failure that peaked at 90%
+of its `-M` at `-M6000`.
