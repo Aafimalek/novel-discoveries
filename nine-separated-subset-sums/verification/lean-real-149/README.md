@@ -228,3 +228,40 @@ the verified logs. It finds only `propext`, `Classical.choice` and
 `Quot.sound`. The terminal 149 audit remains pending.
 [Parallel receipt](clean149-claude-parallel.log),
 [ledger](clean149-claude-parallel-ledger.tsv)
+
+### Fresh rebuild completed (2026-12-01)
+
+The fresh rebuild checked all 10,463 modules of the staged derivative and
+the terminal audit from an empty extraction. The audit's output matches
+the archived [audit.log](audit.log) byte for byte, except for that log's
+`EXIT` line. This covers the statement of
+`NineSeparatedSubsetSums.separated_nine_at_least_149`, its proof term and
+its axioms `[propext, Classical.choice, Quot.sound]`. The terminal audit
+ran at `-M2450`. The axiom audit covers 33,836 `#print axioms` results in
+the verified logs. It finds only those three axioms. The staged closure
+contains no `sorry`, `native_decide`, `implemented_by`, `extern` or
+`axiom` declaration.
+
+Limits: modules 1–114 passed at the strict `-M2450`, 300 s, serial
+setting. The other 10,349 modules passed under the user-approved relaxed
+replay. Of those, 10,300 passed at `-M2450` and 49 needed `-M6000`, all
+within 3600 s. Only `Profile158` took longer than 300 s (734 s). The
+ledger lists each module.
+
+Relative to the frozen archive, the derivative changes 25 hand-written
+modules and 494 generated packed certificates. It also adds 24 split
+modules and an updated build order. The changes are deprecated-name
+updates, strict-lint repairs, narrower Mathlib imports and memory splits.
+Each one is pinned by a staging script. The audit file,
+`LowMemoryRealAssembly147` and `GenericAssembly147` are unchanged. To
+reproduce it, extract the archive and run `stage-lean436-ite-compat.py`,
+`stage-lean436-narrow-imports.py`, `stage-lean436-lint-fixes.py` and
+`stage-lean436-packed-lint.py`. Then run the four `stage-split-fourpoint113.py`
+splits and `stage-split-pairpackedthird.py --a 112 --t 10`. Finish with
+`replay-parallel.py`.
+
+This rebuild independently checks the archived lower bound 149 under
+Lean 4.36. It does not touch the open range between 149 and the integer
+witness at 161. [Final receipt](clean149-claude-final.log),
+[parallel receipt](clean149-claude-parallel.log),
+[ledger](clean149-claude-parallel-ledger.tsv)

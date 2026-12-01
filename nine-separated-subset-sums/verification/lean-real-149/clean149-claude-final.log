@@ -1,0 +1,120 @@
+# Claude fresh rebuild of the 149 closure: terminal audit
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 objects
+Frozen archive b8568fd129b38a382fe7da6fda19f9f8e399df93fe7ab6f46172e31ed7b5136f  lean-real-149-source.tar.gz
+
+## Final derivative
+c99a8085143fff8f4a1e4275af239b9577d0123eb792b46c8ccc789620a971b7  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+563dadebd8e0f60e63b8725add067c5927774b1fe16e8856d1eed5ab27503c5a  AuditLowMemoryRealAssembly147.lean
+ede56cec423253c13d52d2f73b757ef05f3e58dde716295c74442db2143bc39e  NineSeparatedSubsetSums/LowMemoryRealAssembly147.lean
+5b1c08ae3b2f6f87dea4b6175a1196b263080dce530e76b65d413b94494eb7dc  NineSeparatedSubsetSums/LowMemoryRealAssembly147.olean
+3ad1f122935f2116714ae3d7594fd830b1763218c100c476ab86f48b1e262c69  replay-logs/final-audit.log
+Build order entries: 10464; modules with .ok receipts: 10463
+
+## Sources whose bytes differ from the frozen archive
+520 entries: 25 hand-written modules, 494 generated packed certificates, BUILD_ORDER.txt
+BUILD_ORDER.txt
+NineSeparatedSubsetSums/CachedSearchTree.lean
+NineSeparatedSubsetSums/CriticalLiftedStep.lean
+NineSeparatedSubsetSums/CriticalOffsets.lean
+NineSeparatedSubsetSums/Cube.lean
+NineSeparatedSubsetSums/FinalTwoSearch.lean
+NineSeparatedSubsetSums/FinsetSlab.lean
+NineSeparatedSubsetSums/FloorErrors.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+NineSeparatedSubsetSums/FourPoint117CachedShard.lean
+NineSeparatedSubsetSums/FourPoint118CachedShard.lean
+NineSeparatedSubsetSums/FourPointBudget.lean
+NineSeparatedSubsetSums/FractionReflect.lean
+NineSeparatedSubsetSums/GapBlock.lean
+NineSeparatedSubsetSums/IntegerSearchSound.lean
+NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean
+NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+NineSeparatedSubsetSums/PairPackingDual.lean
+NineSeparatedSubsetSums/Profile158.lean
+NineSeparatedSubsetSums/ProjectionLift.lean
+NineSeparatedSubsetSums/RealReduction.lean
+NineSeparatedSubsetSums/RoundedNoCollision.lean
+NineSeparatedSubsetSums/SubsetMask.lean
+(the 494 packed certificates are pinned by stage-lean436-packed-lint.py)
+
+## Modules added by the splits
+NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+
+## Unchanged from the frozen archive
+AuditLowMemoryRealAssembly147.lean, NineSeparatedSubsetSums/LowMemoryRealAssembly147.lean, NineSeparatedSubsetSums/GenericAssembly147.lean
+
+## Terminal audit command (replay-parallel.py)
+timeout --kill-after=10 14400 nice -n 10 lean -DwarningAsError=true -j1 -M2450 AuditLowMemoryRealAssembly147.lean > replay-logs/final-audit.log
+--- replay-logs/final-audit.log
+theorem NineSeparatedSubsetSums.separated_nine_at_least_149 : ∀ (w : Fin 9 → ℝ),
+  (∀ (i : Fin 9), 0 < w i) → (∀ (A B : Finset (Fin 9)), A ≠ B → 1 ≤ |∑ i ∈ A, w i - ∑ i ∈ B, w i|) → ∃ i, 149 ≤ w i :=
+fun w hpos sep =>
+  NineSeparatedSubsetSums.genericAssembly147 NineSeparatedSubsetSums.noDescendingTailsThrough122
+    NineSeparatedSubsetSums.adaptiveShelf123_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf124_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf125_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf126_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf127_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf128_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf129_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf130_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf131_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf132_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf133_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf134_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf135_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf136_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf137_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf138_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf139_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf140_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf141_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf142_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf143_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf144_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf145_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf146_no_descending_tail
+    NineSeparatedSubsetSums.adaptiveShelf147_no_descending_tail w hpos sep
+'NineSeparatedSubsetSums.separated_nine_at_least_149' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- identical to the archived audit.log apart from its EXIT line:
+diff: identical
+
+## Axiom audit over every verified module log
+verified modules with receipts: 10463
+#print axioms results: 33836
+   30298  [propext]
+    1443  [Classical.choice, Quot.sound, propext]
+    1094  [Quot.sound, propext]
+    1001  []
+violations: none
+
+## Prohibited-construct scan over the staged closure
+pattern: \bsorry\b|native_decide|implemented_by|Lean.ofReduceBool|axiom declarations|@[extern
+(only match above, if any, is reviewed in the README; FourPointActual.lean:115 is a comment)
