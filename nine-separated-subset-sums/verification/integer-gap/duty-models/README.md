@@ -291,14 +291,16 @@ replay control for a previously closed duty. The projected producer
 also rechecked two empty slices on either side of its gap domain
 and rejected projection on a wide model. [Control log](logs/close-projection-controls.log)
 
-For a future bounded search on the still-open C039, use the pinned
-HiGHS and NumPy versions above and a fresh output path.
+The guarded projected and folded search for C039 exited 124 after
+60.06 seconds, with a peak RSS of 54,576 KiB and no certificate.
+C039 remains open. [Run receipt](logs/C039-projected-60s.log)
+Replay with the pinned HiGHS and NumPy versions and a fresh output path.
 
 ```sh
 (
   ulimit -v 2500000
   export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-  timeout 90s nice -n 10 python3 -B sep_bb_fast.py "$WORK/duty-models.json" C039 \
+  timeout 60s nice -n 10 python3 -B sep_bb_fast.py "$WORK/duty-models.json" C039 \
     "$WORK/C039-projected.json.gz" --project-close --close-fold --limit 45000 --strong 1
 )
 ```

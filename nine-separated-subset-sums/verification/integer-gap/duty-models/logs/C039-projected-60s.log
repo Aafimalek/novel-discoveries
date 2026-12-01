@@ -1,0 +1,13 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+c6d3af73b2296bf8916ba69911c7cd9d7c696482cfbbcb34f48d7b788bc5eca0  sep_bb_fast.py
+640fdbe5bcfd6ab9caf818b9bd11faf06c110e8f49fe51e33b69ffa871b33e6a  close_projection.py
+916bef619910161370c9c6b1bffb9c356158b0c1793e9b2086e7eaa5defd238f  close_fold.py
+655cd2b3f8a7707c99e3c7a8aaf54daaafa7855edc741fcfbc45dde760a8cc46  ../anchor-separation/exactlp.py
+3fc8fe625b0a523c5026122f63e429902a4a0b7d26ee7f453e8e6b643be3d366  check_sep_bb.py
+Command: timeout 60s nice -n 10 python3 -B sep_bb_fast.py WORK/duty-models.json C039 WORK/C039-projected-60s.json.gz --project-close --close-fold --limit 45000 --strong 1
+Command exited with non-zero status 124
+Producer exit 124
+No certificate file produced.
+elapsed_s=60.06 peak_rss_kib=54576 timed_program_exit=124
