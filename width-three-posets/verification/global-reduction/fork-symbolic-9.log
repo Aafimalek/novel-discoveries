@@ -1,0 +1,14 @@
+{"n": 1, "fork_cuts": {}, "top_cuts_closed_form_checked": 0, "seconds": 0.0}
+{"n": 2, "fork_cuts": {}, "top_cuts_closed_form_checked": 0, "seconds": 0.0}
+{"n": 3, "fork_cuts": {}, "top_cuts_closed_form_checked": 0, "seconds": 0.0}
+{"n": 4, "fork_cuts": {}, "top_cuts_closed_form_checked": 0, "seconds": 0.0}
+{"n": 5, "fork_cuts": {"top/single": 1}, "top_cuts_closed_form_checked": 1, "seconds": 0.1}
+{"n": 6, "fork_cuts": {"top/single": 15}, "top_cuts_closed_form_checked": 15, "seconds": 0.4}
+{"n": 7, "fork_cuts": {"top/single": 166, "top/weighted": 1, "two-maxima/single": 3}, "top_cuts_closed_form_checked": 167, "seconds": 3.3}
+{"n": 8, "fork_cuts": {"top/none": 1, "top/single": 1663, "top/weighted": 17, "two-maxima/single": 64}, "top_cuts_closed_form_checked": 1681, "seconds": 26.7}
+{"n": 9, "fork_cuts": {"top/none": 30, "top/single": 16303, "top/weighted": 218, "two-maxima/single": 974}, "top_cuts_closed_form_checked": 16551, "seconds": 162.7}
+{"example": "top/none", "down": [0, 0, 0, 4, 12, 14, 28, 46, 92], "a": 0, "b": 2, "D": [2, 3], "outside": [4, 5, 6, 7, 8], "og": 3, "credit": 2}
+{"example": "top/single", "down": [0, 0, 0, 1, 2, 4, 9, 36, 54], "a": 0, "b": 2, "D": [2, 5], "outside": [7, 8], "og": 2, "credit": 2}
+{"example": "top/weighted", "down": [0, 0, 0, 1, 4, 20, 22, 54, 86], "a": 0, "b": 2, "D": [2, 4], "outside": [5, 6, 7, 8], "og": 3, "credit": 2}
+{"example": "two-maxima/single", "down": [0, 0, 0, 1, 4, 20, 22, 54, 86], "a": 0, "b": 2, "D": [2, 4, 5, 6], "outside": [7, 8], "og": 2, "credit": 3}
+OK: symbolic single condition agrees with hypotheses.certificate on every fork cut; the closed form of CutCertificate agrees on every fork cut with a top

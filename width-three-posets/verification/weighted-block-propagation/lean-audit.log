@@ -1,0 +1,179 @@
+# Command (Windows 11, Git Bash, Python 3.13.17), run from this directory:
+# python check-lean.py C:\Users\aafim\AppData\Local\Temp\claude\6da7da749bdb290d\b9ed7340-627a-4187-a54f-c08497849b1e\scratchpad\fresh-1795975879 --lean C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe --lean-path <LP> --mathlib C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\mathlib --memory 2450
+# LP = C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\LeanSearchClient\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\Qq\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\aesop\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\batteries\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\importGraph\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\mathlib\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\plausible\.lake\build\lib\lean;C:\Users\aafim\Downloads\Novel-discoveries\novel-discoveries\orthogonal-latin-square-gap\lean\.lake\packages\proofwidgets\.lake\build\lib\lean;C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\lib\lean
+# started 2026-11-29T18:11:19Z
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+386313742f81e2d0118a25666f19bc419d9499129cec3b4d0a3fcac74398a53e  width-joint-exact-replay.tar.gz
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o BranchSwap.olean BranchSwap.lean (in prereqs)
+BranchSwap.lean:122:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+BranchSwap.lean:129:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+BranchSwap.lean:137:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+BranchSwap.lean:246:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+BranchSwap.lean:227:6: warning: Unused tactic linter: `change
+  (beforeSet (branchSwap R.val hba hd (hx R)) a (Branch a b)).card = k` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'WidthThree.natCard_bin_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o BranchOrder.olean BranchOrder.lean (in prereqs)
+BranchOrder.lean:102:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+BranchOrder.lean:81:8: warning: Unused tactic linter: `change
+  (beforeSet (branchSwap R.val hba hd (hx R)) a (Branch a b)).card = k` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'WidthThree.natCard_binGiven_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o MultiRankStep.olean MultiRankStep.lean (in prereqs)
+'WidthThree.pairCount_le_add_of_pooledBranchPositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.pairCount_le_add_of_branch_card_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.pairCount_le_add_of_branchDownsetUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o JointCapDraft.olean JointCapDraft.lean (in prereqs)
+'WidthThree.JointPool.min_add_min_le_twice' depends on axioms: [propext, Quot.sound]
+'WidthThree.JointPool.cappedSum_joint' depends on axioms: [propext, Quot.sound]
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o AntitonePrefixDraft.olean AntitonePrefixDraft.lean (in prereqs)
+'WidthThree.JointPool.prefixCount_eq_cappedSum' depends on axioms: [propext, Quot.sound]
+'WidthThree.JointPool.prefixCount_joint' depends on axioms: [propext, Quot.sound]
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o ConditionalBinListDraft.olean ConditionalBinListDraft.lean (in fresh-1795975879)
+'WidthThree.JointPool.joint_of_prefix_step' depends on axioms: [propext, Quot.sound]
+0a1300ece85a5fe92737f813eb5e73718ca5f14c2e3c582a15dec0566a0c6b23  JointBranchOrderDraft.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -o JointBranchOrderDraft.olean JointBranchOrderDraft.lean (in fresh-1795975879)
+'WidthThree.jointComparisonCount_of_branchRankSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.jointComparisonFrequency_of_branchRankSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+9ce5b967ab0d6e68ce3311fab1765311b3c828ab65c61069bb8c233a925a7dbd  WeightedClipping.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedClipping.olean WeightedClipping.lean (in fresh-1795975879)
+'WidthThree.WeightedLowAnchors.clip_scale' depends on axioms: [propext]
+'WidthThree.WeightedLowAnchors.weighted_deficit_optimum' depends on axioms: [propext]
+'WidthThree.WeightedLowAnchors.weighted_deficit_attained' depends on axioms: [propext]
+'WidthThree.WeightedLowAnchors.weighted_anchor_budget' depends on axioms: [propext]
+'WidthThree.WeightedLowAnchors.weighted_anchor_clipping' depends on axioms: [propext, Quot.sound]
+7ec0e2047e17e8ac3396aec234282fbda1bf84018cf3d13053504d08d651f29e  WeightedAntitone.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedAntitone.olean WeightedAntitone.lean (in fresh-1795975879)
+'WidthThree.WeightedLowAnchors.weighted_capped_sum' depends on axioms: [propext, Quot.sound]
+'WidthThree.WeightedLowAnchors.weighted_anchor_prefix_counts' depends on axioms: [propext, Quot.sound]
+19e4885541d739c91ea667925f11a9a339b85e93d8ee3c919bf99b8036f286ae  WeightedGap.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedGap.olean WeightedGap.lean (in fresh-1795975879)
+'WidthThree.WeightedLowAnchors.fiberCount_le' depends on axioms: [propext, Quot.sound]
+'WidthThree.WeightedLowAnchors.weighted_gap_impossible' depends on axioms: [propext, Quot.sound]
+'WidthThree.WeightedLowAnchors.weighted_fiber_gap_impossible' depends on axioms: [propext, Quot.sound]
+43e0ce1706fd1b298fcfea9e8c5a093a2403a5c2d036a7a993d58529aa24e7d4  WeightedBranchGap.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedBranchGap.olean WeightedBranchGap.lean (in fresh-1795975879)
+'WidthThree.WeightedLowAnchors.weightedComparisonCount_of_anchor_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.WeightedLowAnchors.weightedRankingGap_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+f9a2d644d7181b85ffd42e24bac8b10ab99e1e2b305eed2a79e9420bbf0d1662  WeightedAnchorRanks.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WeightedAnchorRanks.olean WeightedAnchorRanks.lean (in fresh-1795975879)
+'WidthThree.WeightedLowAnchors.weightedAnchorRanks_of_downsets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+6f23f420d40612d8b5c283d306a4a15cc759666545af29de4d4523f69f7bd6d9  GateBounds.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o GateBounds.olean GateBounds.lean (in fresh-1795975879)
+'WidthThree.BlockPropagation.branchPosition_le_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.branchPosition_le_earlierGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.anchorSum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.weightedHeads_of_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+6bd8f89f9edd4f4cfafddd61d5b7f4d37a231c71dbcbbf9897722715c97072c3  CutPropagation.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o CutPropagation.olean CutPropagation.lean (in fresh-1795975879)
+'WidthThree.BlockPropagation.comparisonCount_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.ranking_card_le_final_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.single_certificate_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.weighted_certificate_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_cut_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+94aa8005191e3914e6e40156139b416f9e745d0ba76a9bbff1a69b1f46e091aa  TwoRailPropagation.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o TwoRailPropagation.olean TwoRailPropagation.lean (in fresh-1795975879)
+'WidthThree.BlockPropagation.filter_eq_take_of_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.branchIdeal_eq_railCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_rail_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+cffc48151d206ecee19c09c135c9efe9219997c722a502a24f3bbceb5de5e559  ScalarBlock.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o ScalarBlock.olean ScalarBlock.lean (in fresh-1795975879)
+'WidthThree.BlockPropagation.weighted_budget_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.cutCertificate_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.earlierGate_eq_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.card_pooledUpper_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.gateInc_eq_firstSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_railCut_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.railCut_certificate_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_rail_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+d835a8589febcccec259397cd1bbf3776e01f76e077e39153b207d51320fe0a0  OrdinalBlocks.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o OrdinalBlocks.olean OrdinalBlocks.lean (in fresh-1795975879)
+'WidthThree.BlockPropagation.levelAnchor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.scalar_of_written' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_written_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+0377d65bc803125803bb9aa9019f8bba006f549aabb8888cf1b730935a025669  IsolatedHalf.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o IsolatedHalf.olean IsolatedHalf.lean (in fresh-1795975879)
+'WidthThree.BlockPropagation.half_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+971b94145efedc09632a7c82682f8f4445481770c3e7d2c2f67ce48e7f83fdce  WrittenBlockExample.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WrittenBlockExample.olean WrittenBlockExample.lean (in fresh-1795975879)
+'WidthThree.BlockPropagation.WrittenExample.written_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.WrittenExample.wholeBranch_balanced_written' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+983a084bedd5d1414689bc6a2e2e60bd417dce4d9bce3ad897c1a5eab5cb431c  WholeBranchExample.lean
+$ C:\Users\aafim\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe -j1 -M2450 -DwarningAsError=true -o WholeBranchExample.olean WholeBranchExample.lean (in fresh-1795975879)
+'WidthThree.BlockPropagation.WholeBranch.table_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.WholeBranch.cut_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.WholeBranch.wholeBranch_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Clean build exit 0. All 29 block-propagation axiom audits passed (only propext, Classical.choice, Quot.sound).
+
+real	9m39.144s
+user	0m0.000s
+sys	0m0.062s
+# exit 0
+# finished 2026-11-29T18:20:59Z
+# LF-normalised SHA-256 of sources and scripts at this run (SHA256SUMS):
+# 6f23f420d40612d8b5c283d306a4a15cc759666545af29de4d4523f69f7bd6d9  GateBounds.lean
+# 6bd8f89f9edd4f4cfafddd61d5b7f4d37a231c71dbcbbf9897722715c97072c3  CutPropagation.lean
+# 94aa8005191e3914e6e40156139b416f9e745d0ba76a9bbff1a69b1f46e091aa  TwoRailPropagation.lean
+# cffc48151d206ecee19c09c135c9efe9219997c722a502a24f3bbceb5de5e559  ScalarBlock.lean
+# d835a8589febcccec259397cd1bbf3776e01f76e077e39153b207d51320fe0a0  OrdinalBlocks.lean
+# 0377d65bc803125803bb9aa9019f8bba006f549aabb8888cf1b730935a025669  IsolatedHalf.lean
+# 983a084bedd5d1414689bc6a2e2e60bd417dce4d9bce3ad897c1a5eab5cb431c  WholeBranchExample.lean
+# 971b94145efedc09632a7c82682f8f4445481770c3e7d2c2f67ce48e7f83fdce  WrittenBlockExample.lean
+# 29a3f7455af0a57744fb3345e57ee454e9f67eee21d0ad7f17f0966e225a25c9  WholeBranchExample.lean.in
+# 87163346c7106d962c54648e1e1490f45b696c64f4043e265df988f3e727d993  gen-example.py
+# 26875c87fc8f5856f13a689e760e6fe84beffe019901a704c41d375c71f28ace  replay-cuts.py
+# 9fff28c1dfee21e7e143f6b741c746897c536ef2fff7ba4fd7cb9159c67bd9bc  replay-written.py
+# 620f225e8450c99b6a02bd8b7e89f36db9bd3563c6a883f01d4ceb78a2295631  scalar-vs-weighted.py
+# 7a766c064e0996d04c260a5404a6589d45b3330ddb212f282800ad327b8093bd  check-lean.py

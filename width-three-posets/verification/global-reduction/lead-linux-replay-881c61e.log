@@ -1,0 +1,84 @@
+===== weighted-block-propagation
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o TwoRailPropagation.olean TwoRailPropagation.lean (in build-weighted-block-propagation)
+'WidthThree.BlockPropagation.filter_eq_take_of_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.branchIdeal_eq_railCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_rail_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+cffc48151d206ecee19c09c135c9efe9219997c722a502a24f3bbceb5de5e559  ScalarBlock.lean
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o ScalarBlock.olean ScalarBlock.lean (in build-weighted-block-propagation)
+'WidthThree.BlockPropagation.weighted_budget_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.cutCertificate_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.earlierGate_eq_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.card_pooledUpper_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.gateInc_eq_firstSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_railCut_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.railCut_certificate_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_rail_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+d835a8589febcccec259397cd1bbf3776e01f76e077e39153b207d51320fe0a0  OrdinalBlocks.lean
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o OrdinalBlocks.olean OrdinalBlocks.lean (in build-weighted-block-propagation)
+'WidthThree.BlockPropagation.levelAnchor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.scalar_of_written' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_written_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+0377d65bc803125803bb9aa9019f8bba006f549aabb8888cf1b730935a025669  IsolatedHalf.lean
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o IsolatedHalf.olean IsolatedHalf.lean (in build-weighted-block-propagation)
+'WidthThree.BlockPropagation.half_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+971b94145efedc09632a7c82682f8f4445481770c3e7d2c2f67ce48e7f83fdce  WrittenBlockExample.lean
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o WrittenBlockExample.olean WrittenBlockExample.lean (in build-weighted-block-propagation)
+'WidthThree.BlockPropagation.WrittenExample.written_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.WrittenExample.wholeBranch_balanced_written' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+983a084bedd5d1414689bc6a2e2e60bd417dce4d9bce3ad897c1a5eab5cb431c  WholeBranchExample.lean
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o WholeBranchExample.olean WholeBranchExample.lean (in build-weighted-block-propagation)
+'WidthThree.BlockPropagation.WholeBranch.table_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.WholeBranch.cut_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.WholeBranch.wholeBranch_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Clean build exit 0. All 29 block-propagation axiom audits passed (only propext, Classical.choice, Quot.sound).
+exit=0
+===== global-reduction
+ Quot.sound]
+6f23f420d40612d8b5c283d306a4a15cc759666545af29de4d4523f69f7bd6d9  GateBounds.lean
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o GateBounds.olean GateBounds.lean (in build-global-reduction)
+'WidthThree.BlockPropagation.branchPosition_le_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.branchPosition_le_earlierGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.anchorSum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.weightedHeads_of_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+6bd8f89f9edd4f4cfafddd61d5b7f4d37a231c71dbcbbf9897722715c97072c3  CutPropagation.lean
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o CutPropagation.olean CutPropagation.lean (in build-global-reduction)
+'WidthThree.BlockPropagation.comparisonCount_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.ranking_card_le_final_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.single_certificate_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.weighted_certificate_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_cut_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+85de1aac7fe8d8218eb667a0f90917149874f958f15d72816e84cd4e35373eb9  GlobalReduction.lean
+$ /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -o GlobalReduction.olean GlobalReduction.lean (in build-global-reduction)
+'WidthThree.BlockPropagation.exists_downset_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.branch_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_branch_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.branch_maxima_of_width_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.comparisonCount_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_good_pair_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_cut_certificates_weak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_width_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.singleCertificate_of_chain_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.exists_balanced_of_chain_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthThree.BlockPropagation.hasBalancedPair_of_certifiedGoodPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.widthThreeConjecture_of_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WidthThree.BlockPropagation.reductionOrBalanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean build exit 0. All 13 global-reduction axiom audits passed (only propext, Classical.choice, Quot.sound).
+exit=0
