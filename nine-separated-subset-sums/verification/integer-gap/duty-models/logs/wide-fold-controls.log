@@ -1,0 +1,29 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+52490f8c52279ce86fc11d629c21482219bfa35b79d9670c017fe506b07e9c96  wide_fold.py
+dc8c3e48a07d2955d2605cda4e91cb0c10a99499a8a90b55869b27b95e8ad0ae  wide_projection.py
+5b18b3b718f032f67db51383d43082dea2980876b293ae6923414edc9fb85ca4  close_projection.py
+b86405790672ca63e2f60907230be1fb2b1c9375518aaec743e9aa06cbf46030  sep_bb_fast.py
+a1488c44d279a0d228a497d7d7a4b243cc48709fa159bcdcef2640d69698a330  check_sep_bb.py
+cb29d48a77c211894ed70142f14f4334374c0c319c2f9571d02d08d3e5cee4d3  check_wide_fold.py
+Command: timeout 25s nice -n 10 python3 -B check_wide_fold.py WORK/duty-models.json --scratch WORK/wide-fold-controls-final
+Exact original forms 9841; automatic 1; grouped intervals 5467.
+Exact equality rows in all 244 wide models; checked 11616 row substitutions.
+Both lift signs independently summed to zero coefficients and RHS -1 in every model.
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 9, "leaves": 0, "lps": 9, "max_depth": 8, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 9, "fallbacks": 0, "max_support": 0, "seconds": 0.0, "stop_reason": "node_limit", "checkpoint_sha256": "a4d1fbb4bfeef02ae9b954fbac231a23e9ec5845d1d04d8fa9e0e99b11d4b447"}
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 1024, "leaves": 491, "lps": 1024, "max_depth": 92, "strong": 1, "rule": "wide_fold", "candidate_forms": 5467, "lp_dimension": 8, "fallbacks": 0, "max_support": 9, "seconds": 1.5, "prior_tree_sha256": "a4d1fbb4bfeef02ae9b954fbac231a23e9ec5845d1d04d8fa9e0e99b11d4b447", "prior_checked_leaves": 0, "stop_reason": "node_limit", "checkpoint_sha256": "db22ab4cd0ddd1af60565bf1a78c2f8ce46002a5b264b9b74d2f38a1979c2236"}
+Mixed tree replay: 491 exact leaves, 52 open nodes.
+Wrong wide-fold path sign rejected.
+Command: timeout 35s nice -n 10 python3 -B check_sep_checkpoints.py WORK/duty-models.json WORK/wide-legacy-controls-final
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "limit", "nodes": 64, "leaves": 31, "lps": 64, "max_depth": 11, "strong": 1, "rule": "fold", "candidate_forms": 2551, "lp_dimension": 7, "fallbacks": 0, "max_support": 8, "seconds": 0.1, "stop_reason": "node_limit", "checkpoint_sha256": "f21540d0cc78cbb09e90edc151142487429ecad8403629451da946eca3d0e016"}
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "limit", "nodes": 64, "leaves": 29, "lps": 64, "max_depth": 12, "strong": 1, "rule": "fold", "candidate_forms": 2551, "lp_dimension": 7, "fallbacks": 0, "max_support": 8, "seconds": 0.1, "prior_tree_sha256": "f21540d0cc78cbb09e90edc151142487429ecad8403629451da946eca3d0e016", "prior_checked_leaves": 31, "stop_reason": "node_limit", "checkpoint_sha256": "bbc6308e5d9cc6cee3d948ffeb3b8d1c16f28d98047350fa96f866c39108ece7"}
+resume preserved 31 exact leaves and reached 60 exact leaves
+rejected: bad tree header
+rejected: does not match
+rejected: unknown node
+rejected: unknown node
+rejected: is not a Farkas contradiction
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "limit", "nodes": 0, "leaves": 0, "lps": 0, "max_depth": 0, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 9, "fallbacks": 0, "max_support": 0, "seconds": 0.0, "stop_reason": "time_limit", "checkpoint_sha256": "5d47eb1e8cdea9552b759b38d41408a4c546bcaf19597ddea6c2da37fedd6ad1"}
+{"duty": "C003", "slice": null, "word": "-----++++", "status": "closed", "nodes": 1, "leaves": 1, "lps": 1, "max_depth": 19, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 7, "fallbacks": 0, "max_support": 8, "seconds": 0.0, "prior_tree_sha256": "2ea1266474cfc3664e4581e26a56dc2327805d542a25bfc724f1a8f4ecafbaff", "prior_checked_leaves": 1770, "sha256": "1fe37d0ee26eee4320ce71715f4797241dbbc621aff1aff8154537d638e09f84", "bytes": 33496}
+ordinary checker reaccepted the full 1771-leaf certificate

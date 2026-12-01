@@ -9,6 +9,7 @@ elastic infeasibility.  Exact Farkas multipliers on the LP dual support are
 computed in Fractions (../anchor-separation/exactlp.py) as before. With
 --project-close the LP and support solve use seven coordinates, and the
 certificate is lifted back to the original rows.
+--wide-fold groups the top-pair inequalities in eight coordinates.
 Use --checkpoint to retain exact leaves on a bounded run and --resume to
 verify and continue a prior frontier. --seconds is a cooperative wall limit.
 Usage: sep_bb_fast.py duty-models.json DUTY OUT.json.gz [--limit N] [--strong K]
@@ -20,9 +21,11 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 from fractions import Fraction as F
 import highspy
-from check_sep_bb import CHECKPOINT_VERSION, verify
+from check_sep_bb import CHECKPOINT_RULES, CHECKPOINT_VERSION, verify
 from close_fold import forms as close_forms, inequality as fold_inequality, supported as supports_fold
-from close_projection import CloseProjection, expand, project_row
+from close_projection import CloseProjection
+import wide_fold
+from wide_projection import WideProjection
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'anchor-separation'))
 import exactlp  # noqa: E402
 
@@ -77,10 +80,18 @@ def slice_rows(lo, hi):
     return out
 
 
+def branch_row(rule, form, sign):
+    if rule == 'fold':
+        return fold_inequality(form, sign)
+    if rule == 'wide_fold':
+        return wide_fold.inequality(form, sign)
+    return [-sign * coeff for coeff in form], -1
+
+
 class LP:
-    def __init__(self, rows, projected):
-        self.projected = projected
-        self.dimension = 7 if projected else 9
+    def __init__(self, rows, projection):
+        self.projection = projection
+        self.dimension = projection.dimension if projection else 9
         self.rows = []
         h = highspy.Highs()
         h.setOptionValue('output_flag', False)
@@ -94,8 +105,8 @@ class LP:
             self.push(a, b)
 
     def push(self, a, b):
-        if self.projected:
-            a, b = project_row((a, b))
+        if self.projection:
+            a, b = self.projection.project_row((a, b))
         idx = np.array([j for j in range(self.dimension) if a[j]] + [self.dimension], dtype=np.int32)
         val = np.array([float(a[j]) for j in range(self.dimension) if a[j]] + [-1.0])
         self.h.addRow(-INF, float(b), len(idx), idx, val)
@@ -111,25 +122,31 @@ class LP:
         assert st == highspy.HighsModelStatus.kOptimal, st
         sol = self.h.getSolution()
         point = sol.col_value[:self.dimension]
-        if self.projected:
-            point = expand(point)
+        if self.projection:
+            point = self.projection.expand(point)
         return self.h.getInfo().objective_function_value, np.array(point), np.array(sol.row_dual)
 
 
 class Search:
-    def __init__(self, rows, limit, strong, close_fold, project_close=False):
+    def __init__(self, rows, limit, strong, rule, projection=None):
         self.src = rows
-        self.projection = CloseProjection(rows) if project_close else None
-        self.lp = LP(rows, project_close)
+        self.projection = projection
+        self.lp = LP(rows, projection)
         self.limit = limit
         self.strong = strong
         self.nodes = self.leaves = self.maxd = self.lps = 0
-        self.rule = 'fold' if close_fold else 'sep'
-        self.forms = list(close_forms()) if close_fold else SEPS
-        self.indices = {c: i for i, c in enumerate(self.forms)}
-        self.negative = [fold_inequality(c, -1) if close_fold else (c, -1) for c in self.forms]
-        self.C = np.array([a for a, _ in self.negative], float)
-        self.threshold = np.array([-rhs for _, rhs in self.negative], float)
+        self.rule = rule
+        if rule == 'wide_fold':
+            self.forms = list(wide_fold.forms())
+            self.C = np.array(self.forms, float)
+            lo, hi = np.array([wide_fold.FORBIDDEN[form[-1]] for form in self.forms], float).T
+            self.center = (hi + lo) / 2
+            self.radius = (hi - lo) / 2
+        else:
+            self.forms = list(close_forms()) if rule == 'fold' else SEPS
+            negative = [branch_row(rule, form, -1) for form in self.forms]
+            self.C = np.array([a for a, _ in negative], float)
+            self.radius = np.array([-rhs for _, rhs in negative], float)
         self.point = None
         self.hint_sizes = []
         self.fallbacks = 0
@@ -151,12 +168,8 @@ class Search:
             raise RuntimeError('failed to lift exact Farkas certificate')
         return y
 
-    def row(self, index, sign):
-        a, rhs = self.negative[index]
-        return [-sign * coeff for coeff in a], rhs
-
     def child_value(self, index, sign):
-        self.lp.push(*self.row(index, sign))
+        self.lp.push(*branch_row(self.rule, self.forms[index], sign))
         self.lps += 1
         t, _, _ = self.lp.solve()
         self.lp.pop()
@@ -178,8 +191,11 @@ class Search:
             node.clear()
             node['farkas'] = [[keys[i], str(v)] for i, v in sorted(y.items())]
             return
-        v = np.abs(self.C @ x) / self.threshold
-        used = {tuple(k[1]) for k in skeys}
+        if self.rule == 'wide_fold':
+            v = np.abs(self.C @ x[:8] - self.center) / self.radius
+        else:
+            v = np.abs(self.C @ x) / self.radius
+        used = {tuple(k[1]) for k in skeys if k[0] == self.rule}
         low = np.nonzero(v < 1 - 1e-9)[0]
         low = low[np.argsort(v[low], kind='stable')]
         cand = [int(i) for i in low if self.forms[int(i)] not in used]
@@ -204,16 +220,16 @@ class Search:
         if 'open' in node:
             self.expand_node(node, srows, skeys, depth)
         if 'farkas' not in node:
-            c = node[self.rule]
-            ci = self.indices[tuple(c)]
+            rule = next(kind for kind in CHECKPOINT_RULES if kind in node)
+            c = node[rule]
             for name, sign in (('pos', 1), ('neg', -1)):
                 child = node[name]
                 if id(child) not in self.pending:
                     continue
-                row = self.row(ci, sign)
+                row = branch_row(rule, c, sign)
                 self.lp.push(*row)
                 try:
-                    self.node(child, srows + [row], skeys + [[self.rule, c, sign]], depth + 1)
+                    self.node(child, srows + [row], skeys + [[rule, c, sign]], depth + 1)
                 finally:
                     self.lp.pop()
         self.pending.remove(id(node))
@@ -255,6 +271,8 @@ def main():
     p.add_argument('--close-fold', action='store_true', help='branch on exact grouped close-triple forms')
     p.add_argument('--project-close', action='store_true',
                    help='substitute the two close equalities in the LP and lift certificates')
+    p.add_argument('--wide-fold', action='store_true',
+                   help='substitute the top-pair equality and branch on exact grouped intervals')
     p.add_argument('--slice', nargs=2, help='restrict to LO <= x8-x7 <= HI (integers; HI may be inf)')
     p.add_argument('--checkpoint', type=Path, help='save a new partial tree at a bounded stop')
     p.add_argument('--resume', type=Path, help='verify and reuse an earlier checkpoint')
@@ -277,6 +295,8 @@ def main():
     d = next(d for d in json.loads(blob)['duties'] if d['id'] == a.duty)
     if (a.close_fold or a.project_close) and not supports_fold(d):
         p.error('--close-fold and --project-close require a close duty with both terminal equalities')
+    if a.wide_fold and (a.close_fold or a.project_close or not wide_fold.supported(d)):
+        p.error('--wide-fold requires a wide duty with the checked top-pair equality')
     rows = [([int(t) for t in r], int(b)) for r, b in d['rows']]
     sl = None
     if a.slice:
@@ -288,15 +308,17 @@ def main():
             p.error('slice endpoints are reversed')
         sl = [lo, hi]
         rows = rows + slice_rows(lo, hi)
-    rule = 'fold' if a.close_fold else 'sep'
+    rule = 'wide_fold' if a.wide_fold else 'fold' if a.close_fold else 'sep'
     tree = {'open': True}
     prior = None
     if a.resume:
         prior_doc, prior = verify(a.models, a.resume, checkpoint=True)
-        if (prior_doc['duty'], prior_doc.get('slice'), prior_doc['search_rule']) != (a.duty, sl, rule):
+        if ((prior_doc['duty'], prior_doc.get('slice')) != (a.duty, sl)
+                or prior_doc['search_rule'] not in CHECKPOINT_RULES[rule]):
             p.error('checkpoint duty, slice or separation rule does not match this run')
         tree = prior_doc['tree']
-    search = Search(rows, a.limit, a.strong, a.close_fold, a.project_close)
+    projection = WideProjection(rows) if a.wide_fold else CloseProjection(rows) if a.project_close else None
+    search = Search(rows, a.limit, a.strong, rule, projection)
     t0 = time.monotonic()
     status = 'closed'
     stop_reason = None

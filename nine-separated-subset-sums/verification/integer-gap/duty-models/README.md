@@ -523,3 +523,60 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-pt4.j
 ```
 
 See the [guarded run and independent checker receipt](logs/W039-low45-pt4.log).
+
+## Eight-coordinate folded wide search
+
+Both signed source rows for `x9 − x8 = 1` occur in every pinned
+low45 and high6 model. Put `z = (x1,…,x8)`. The substitution
+turns `a·x ≤ b` into
+`(a1,…,a7,a8+a9)·z ≤ b−a9`. For a nine-coordinate
+separation form `c` this gives
+`|u·z+d| ≥ 1`, with
+`u = (c1,…,c7,c8+c9)` and `d = c9`.
+
+Group by `u` modulo simultaneous sign reversal of `(u,d)`.
+For fixed nonzero signed `u`, write `k = u8`. The permitted
+offsets follow by taking pairs in `{−1,0,1}²` of sum `k`.
+Their forbidden open intervals `(−1−d,1−d)` overlap
+consecutively. Excluding their union gives the closed sides
+`u·z ≤ L` or `u·z ≥ U` in the following table.
+
+| k | Offsets d | Forbidden open interval |
+| ---: | --- | --- |
+| −2 | −1 | (0, 2) |
+| −1 | −1, 0 | (−1, 2) |
+| 0 | −1, 0, 1 | (−2, 2) |
+| 1 | 0, 1 | (−2, 1) |
+| 2 | 1 | (−2, 0) |
+
+The one zero projection has absolute offset one and holds
+automatically. Thus all 9,841 normalized original forms reduce
+exactly to 5,467 nonconstant grouped disjunctions and that
+constant case.
+
+For a positive projected Farkas support, let `A,B` be the
+coefficient and right-hand-side sums taken in the original
+coordinates. Then `A1=…=A7=0`, `A8+A9=0` and `B−A9<0`.
+Add `−A9` times `x9−x8=1` using the appropriate signed
+source row and a positive multiplier. The resulting
+nine-coordinate support has zero coefficient sum and
+right-hand side `B−A9<0`.
+
+Use `--wide-fold` to enable both the eight-coordinate LP
+and the grouped branching rule. It can resume a legacy
+separation checkpoint for the same wide duty and slice.
+Already checked leaves and legacy split rows stay in the
+tree. New split rows use the grouped rule. The independent
+checker validates every path and sums every Farkas support
+in nine coordinates.
+
+```sh
+python3 -B check_wide_fold.py "$WORK/duty-models.json" --scratch "$WORK/wide-fold-controls"
+```
+
+The [controls](logs/wide-fold-controls.log) exhaust the original
+forms, check 11,616 source-row substitutions and both lift signs
+in all 244 wide models, and replay a mixed tree of 491 leaves.
+They reject a changed grouped path sign. The legacy close
+controls still replay the known 1,771-leaf certificate after
+reopening and rechecking a single leaf.

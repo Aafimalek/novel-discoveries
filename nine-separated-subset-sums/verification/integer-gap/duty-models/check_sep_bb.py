@@ -9,7 +9,8 @@ rows from duty-models.json (SHA-256 pinned), then walks the tree and checks
   * each leaf lists rows valid on its path (duty rows or separation rows of
     that path) with multipliers y > 0, sum y_i a_i = 0 and sum y_i b_i < 0.
 On a close-triple model, a 'fold' node instead uses one grouped exact
-disjunction from close_fold.py. Anything else (e.g. an unresolved point)
+disjunction from close_fold.py. A 'wide_fold' node analogously requires the
+wide-pair equality checked by wide_fold.py. Anything else (e.g. an unresolved point)
 fails. An optional header 'slice':
 [lo, hi] adds the rows lo <= x8-x7 (<= hi); the certificate then covers only
 that slice, and coverage of a branch by slices is checked separately.
@@ -24,8 +25,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from close_fold import inequality as fold_inequality, supported as supports_fold, valid_form
+from wide_fold import inequality as wide_inequality, supported as supports_wide, valid_form as valid_wide_form
 
 CHECKPOINT_VERSION = 1
+CHECKPOINT_RULES = {'sep': {'sep'}, 'fold': {'fold'}, 'wide_fold': {'sep', 'wide_fold'}}
 MODELS_SHA = 'c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c'
 
 
@@ -53,7 +56,7 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
         raise ValueError('bad tree header')
     if checkpoint and (type(doc['checkpoint_version']) is not int or
                        doc['checkpoint_version'] != CHECKPOINT_VERSION or
-                       doc['search_rule'] not in ('sep', 'fold')):
+                       doc['search_rule'] not in CHECKPOINT_RULES):
         raise ValueError('bad checkpoint metadata')
     sl = doc.get('slice')
     models = json.loads(mb)
@@ -61,8 +64,11 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
     if len(match) != 1:
         raise SystemExit('unknown duty')
     can_fold = supports_fold(match[0])
+    can_wide_fold = supports_wide(match[0])
     if checkpoint and doc['search_rule'] == 'fold' and not can_fold:
         raise ValueError('folded checkpoint requires both close equalities')
+    if checkpoint and doc['search_rule'] == 'wide_fold' and not can_wide_fold:
+        raise ValueError('wide-fold checkpoint requires the wide-pair equality')
     base = []
     for r, b in match[0]['rows']:
         if len(r) != 9:
@@ -86,7 +92,7 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
             if not (type(key[1]) is int and 0 <= key[1] < len(base)):
                 raise ValueError('bad source index')
             return base[key[1]]
-        if key[0] in ('sep', 'fold') and len(key) == 3:
+        if key[0] in CHECKPOINT_RULES and len(key) == 3:
             c, sg = tuple(key[1]), key[2]
             if any(type(a) is not int for a in c) or type(sg) is not int:
                 raise ValueError('bad separation row')
@@ -94,6 +100,9 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
                 raise ValueError('separation row not on path')
             if key[0] == 'fold':
                 co, rhs = fold_inequality(c, sg)
+                return [Fraction(a) for a in co], Fraction(rhs)
+            if key[0] == 'wide_fold':
+                co, rhs = wide_inequality(c, sg)
                 return [Fraction(a) for a in co], Fraction(rhs)
             return [Fraction(-sg * a) for a in c], Fraction(-1)
         raise ValueError('bad row key')
@@ -128,15 +137,18 @@ def verify(models_path, tree_path, expected=None, *, checkpoint=False):
                 raise ValueError('leaf is not a Farkas contradiction')
             stats['leaves'] += 1
             continue
-        rule = 'fold' if 'fold' in node else 'sep'
+        rule = next((kind for kind in CHECKPOINT_RULES if kind in node), None)
         if set(node) != {rule, 'pos', 'neg'}:
             raise ValueError('unknown node (an unresolved point is not a certificate)')
-        if checkpoint and rule != doc['search_rule']:
+        if checkpoint and rule not in CHECKPOINT_RULES[doc['search_rule']]:
             raise ValueError('checkpoint split disagrees with its search rule')
         c = node[rule]
         if rule == 'fold':
             if not can_fold or not valid_form(c):
                 raise ValueError('folded separation requires a valid form and both close equalities')
+        elif rule == 'wide_fold':
+            if not can_wide_fold or not valid_wide_form(c):
+                raise ValueError('wide folded separation requires a valid form and the wide-pair equality')
         else:
             if len(c) != 9 or any(type(a) is not int or a not in (-1, 0, 1) for a in c) or not any(c):
                 raise ValueError('bad separation vector')
