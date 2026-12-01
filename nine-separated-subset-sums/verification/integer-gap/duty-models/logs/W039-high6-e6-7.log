@@ -1,0 +1,16 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+98013a8fcfae5b6453002c0270f6223d575c3473c699fecaad6796a1a20b6eb5  sep_bb_fast.py
+52490f8c52279ce86fc11d629c21482219bfa35b79d9670c017fe506b07e9c96  wide_fold.py
+dc8c3e48a07d2955d2605cda4e91cb0c10a99499a8a90b55869b27b95e8ad0ae  wide_projection.py
+5b18b3b718f032f67db51383d43082dea2980876b293ae6923414edc9fb85ca4  close_projection.py
+655cd2b3f8a7707c99e3c7a8aaf54daaafa7855edc741fcfbc45dde760a8cc46  ../anchor-separation/exactlp.py
+e21e95c72a72c35c741a4c5a4a830b1dd603148dc9040eff762d8a817ce0f37a  check_sep_bb.py
+Command: timeout 60s nice -n 10 python3 -B sep_bb_fast.py WORK/duty-models.json W039-high6 WORK/W039-high6-e6-7.json.gz --wide-fold --slice 6 7 --strong 1 --limit 85000 --seconds 44 --checkpoint WORK/W039-high6-e6-7-pt1.json.gz
+{"duty": "W039-high6", "slice": [6, 7], "word": "-+----+++", "status": "limit", "nodes": 51332, "leaves": 25641, "lps": 51332, "max_depth": 102, "strong": 1, "rule": "wide_fold", "candidate_forms": 5467, "lp_dimension": 8, "fallbacks": 0, "max_support": 9, "seconds": 44.0, "stop_reason": "time_limit", "checkpoint_sha256": "e3f077c3c6458eaf93df682ebf668b663e1b39a3fc959c1eb7be2f329c69763b"}
+elapsed_s=47.18 peak_rss_kib=122360 timed_program_exit=0
+e3f077c3c6458eaf93df682ebf668b663e1b39a3fc959c1eb7be2f329c69763b  /var/tmp/codex-nine/W039-high6-e6-7-pt1.json.gz
+Command: timeout 45s nice -n 10 python3 -I check_sep_bb.py /var/tmp/codex-nine/duty-models.json /var/tmp/codex-nine/W039-high6-e6-7-pt1.json.gz e3f077c3c6458eaf93df682ebf668b663e1b39a3fc959c1eb7be2f329c69763b --checkpoint
+{"verified_checkpoint": true, "open_nodes": 51, "duty": "W039-high6", "slice": [6, 7], "word": "-+----+++", "sep_nodes": 25691, "leaves": 25641, "max_depth": 102, "tree_sha256": "e3f077c3c6458eaf93df682ebf668b663e1b39a3fc959c1eb7be2f329c69763b"}
+elapsed_s=5.87 peak_rss_kib=131396 checker_exit=0

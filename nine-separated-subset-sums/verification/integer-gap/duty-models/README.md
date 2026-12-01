@@ -789,3 +789,30 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-
   --resume checkpoints/W039-low45-wide-pt10.json.gz \
   --checkpoint "$WORK/W039-low45-wide-pt11.json.gz")
 ```
+
+
+## W039-high6 pilot on e in [6,7]
+
+For orientation `-+----+++`, the model `W039-high6` has
+`6 ≤ e = x8 − x7 ≤ 61`. The pilot adds both inclusive
+constraints `6 ≤ e ≤ 7`, keeps the model's top-pair equality
+`x9 = x8 + 1`, and uses the eight-variable folded producer.
+The producer expanded 51,332 nodes in 44 seconds and exited
+normally after 47.18 seconds. The independent replay verified
+**25,641 Farkas leaves** and **51 open nodes** in 5.87 seconds.
+
+This is a partial tree on `[6,7]`. The coverage ledger still
+has an empty certified interval set for W039-high6. A complete
+slice certificate would cover just `[6,7]`; the remaining
+range would be `(7,61]`. The W039-low45 checkpoint and the
+149–161 bounds are unchanged. [Pinned receipt](logs/W039-high6-e6-7.log)
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-high6-e6-7-pt1.json.gz \
+  e3f077c3c6458eaf93df682ebf668b663e1b39a3fc959c1eb7be2f329c69763b --checkpoint
+(ulimit -v 2500000; timeout 60s nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-high6 "$WORK/W039-high6-e6-7.json.gz" \
+  --wide-fold --slice 6 7 --seconds 32 --strong 1 --limit 65000 \
+  --resume checkpoints/W039-high6-e6-7-pt1.json.gz \
+  --checkpoint "$WORK/W039-high6-e6-7-pt2.json.gz")
+```
