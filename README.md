@@ -19,6 +19,8 @@ Author preprints on Zenodo, not peer-reviewed journal publications. See [publica
 | A lower bound of 149 for nine separated subset sums | v1 | [10.5281/zenodo.24724220](https://doi.org/10.5281/zenodo.24724220) |
 | A gap above the n²/3 bound for maximal orthogonal partial Latin squares | v1 | [10.5281/zenodo.24724193](https://doi.org/10.5281/zenodo.24724193) |
 | Pair-block closure in the one-isolate case | v1 | [10.5281/zenodo.24724203](https://doi.org/10.5281/zenodo.24724203) |
+| Balanced pairs in two-arm poset branches | v1 | [10.5281/zenodo.24725386](https://doi.org/10.5281/zenodo.24725386) |
+| Heule’s 510-vertex unit-distance graph | v1 | [10.5281/zenodo.24725404](https://doi.org/10.5281/zenodo.24725404) |
 
 ## Results
 
