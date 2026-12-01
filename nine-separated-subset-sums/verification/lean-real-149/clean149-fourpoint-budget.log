@@ -1,0 +1,25 @@
+Prior strict diagnostic:
+NineSeparatedSubsetSums/FourPointBudget.lean:25:34: error: This simp argument is unused:
+  Array.getElem?_eq_none (Nat.le_refl T.size)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fourPointLookupPenalty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'NineSeparatedSubsetSums.fourPointLookupBudget_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B stage-lean436-lint-fixes.py "$STAGE"
+RESUME=1 bash replay-clean-guarded.sh "$STAGE" "$LEAN_BIN"
+4f6e6087616e7c3003bdd02579261686528338982b0a651eb52aa2a358dddf35  NineSeparatedSubsetSums/FourPointBudget.lean
+8c5fbe75491453c8bed970d031bd1bc21169bf04fa6c35b37e5fec7369218f00  SHA256SUMS
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+8c5fbe75491453c8bed970d031bd1bc21169bf04fa6c35b37e5fec7369218f00  SHA256SUMS
+0f7473a9d438fe9233705ade9b3dcd1559394a643453daa103d0a9000d7a8232  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+4f6e6087616e7c3003bdd02579261686528338982b0a651eb52aa2a358dddf35  NineSeparatedSubsetSums/FourPointBudget.lean
+c919d0bf506005bad33f0d65e478b0beade8b54132604ff2c285922fb8d7d24f  NineSeparatedSubsetSums/FourPointBudget.olean
+'NineSeparatedSubsetSums.fourPointLookupBudget_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+59d583e1bf041a519190557dc25fb2870874e7e46bb5f0adca97260dec0a55fb  NineSeparatedSubsetSums/FourPoint113Budget0.lean
+162e58f83611eece781b0be90b14078d6e604886ce59c304a12662a3c9298dce  NineSeparatedSubsetSums/FourPoint113Budget0.olean
+'NineSeparatedSubsetSums.fourPoint113Budget0' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -115,3 +115,8 @@ statement passed at the same memory cap. The aggregate axiom audit
 lists `propext` and `Quot.sound`. The strict prefix now covers 29 of
 10,450 modules. To continue that prefix, set `RESUME=1` and call the
 guarded replay on the same stage. [Replay receipt](clean149-fourpoint113-part3-prefix.log)
+
+After removing one redundant simp argument in `FourPointBudget`, that
+theorem and `FourPoint113Budget0` passed the strict replay. Apply
+`stage-lean436-lint-fixes.py` before rebuilding those modules. The
+guarded build has reached a prefix of 31 modules. [Budget receipt](clean149-fourpoint-budget.log)

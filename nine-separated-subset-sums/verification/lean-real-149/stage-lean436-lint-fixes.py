@@ -5,6 +5,10 @@ import sys
 
 
 REPAIRS = {
+    'FourPointBudget.lean': (
+        ('simp [fourPointLookupPenalty, Array.getElem?_eq_none (Nat.le_refl T.size)]',
+         'simp [fourPointLookupPenalty]'),
+    ),
     'SubsetMask.lean': (
         ('decide_eq_true_eq, rep k, rep (k-a)', 'decide_eq_true_eq, rep (k-a)'),
         ('by simp [Nat.testBit_land, hm, hn]\n    simpa [h] using hz',
