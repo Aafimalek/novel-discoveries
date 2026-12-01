@@ -27,7 +27,9 @@ python3 -B frankl-height-six/paper/check-block-arithmetic.py
 python3 -B frankl-height-six/paper/check-block-arithmetic-independent.py
 ```
 
-For a clean serial rebuild, start from the repository root and use the pinned Lake environment with Mathlib's compiled dependencies available. Choose a fresh scratch directory. The script checks both toolchain revisions, stages the hashed Lean sources, compiles one module at a time with `-j1 -M2450 -DwarningAsError=true`, then checks the two final axiom lines. The historical project notes record an unused-argument lint in `FranklFewIsolates`. The strict replay's exit status and output determine whether the pinned sources pass today's strict configuration.
+For a clean serial rebuild, start from the repository root and use the pinned Lake environment with Mathlib's compiled dependencies available. Choose a fresh scratch directory. The script checks both toolchain revisions, stages the hashed Lean sources, compiles one module at a time with `-j1 -M2450 -DwarningAsError=true`, then checks the two final axiom lines.
+
+The historical project notes record an unused-argument lint in `FranklFewIsolates`. For a strict replay with the staging correction, add `--stage-unused-binder-fix`. After verifying the archive, this option renames the unused hypothesis binder `hp` to `_hp` in the staged `unique_source_all_nonisolates_present` declaration. The proposition and written proof body are unchanged. The script prints the staged module hash. Omitting the option stages the original sources verbatim.
 
 ```sh
 repo=$(pwd)
@@ -35,6 +37,16 @@ cd "$repo/orthogonal-latin-square-gap/lean"
 lake env python3 -B "$repo/frankl-height-six/paper/replay-one-isolate.py" \
   --build-dir /var/tmp/codex-frankl/one-isolate-clean \
   --mathlib "$PWD/.lake/packages/mathlib"
+```
+
+The Windows replay uses the working copy with the cached Mathlib project as its current directory and the separate research worktree as its source. From the cached project's `orthogonal-latin-square-gap/lean` directory, set `$franklWorktree` to the research checkout root and run the following PowerShell. Choose a fresh scratch directory if replaying twice.
+
+```powershell
+$replay = Join-Path $franklWorktree "frankl-height-six\paper\replay-one-isolate.py"
+$scratch = "\\wsl.localhost\Ubuntu\var\tmp\codex-frankl\one-isolate-strict-v436"
+$mathlib = Join-Path $PWD ".lake\packages\mathlib"
+lake env python -X utf8 -B $replay --build-dir $scratch --mathlib $mathlib --stage-unused-binder-fix --windows-free-kb 2500000 2>&1 |
+    Tee-Object -FilePath "$scratch.log"
 ```
 
 To typeset the manuscript, use Tectonic 0.17.0+20260731 with `default_bundle_v33.tar`, bundle cache ID `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c`. Source and output hashes and the recorded build are listed here. The PDF build is separate from the theorem replay. [Artifact SHA-256](SHA256SUMS) · [Revision replay log](preprint-replay.log)

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
 
 
 PAPER = Path(__file__).resolve().parent
@@ -63,7 +64,37 @@ def verify_archive():
     return sources
 
 
-def rebuild(sources, build_dir, mathlib):
+def stage_unused_binder_fix(sources):
+    module = "FranklFewIsolates"
+    source = sources[module]
+    start = source.index(b"theorem unique_source_all_nonisolates_present")
+    end = source.index(b"\n/--", start)
+    declaration = source[start:end]
+    if re.findall(rb"\bhp\b", declaration) != [b"hp"] or b"(hp : " not in declaration:
+        raise SystemExit("Expected hp only in the archived binder declaration")
+    fixed = declaration.replace(b"(hp : ", b"(_hp : ", 1)
+    patched = source[:start] + fixed + source[end:]
+    print(f"Staging {module}.lean with unused binder hp renamed to _hp.")
+    print(f"Staged module SHA-256: {hashlib.sha256(patched).hexdigest()}")
+    return {**sources, module: patched}
+
+
+def wait_for_windows_memory(minimum_kb):
+    if minimum_kb is None:
+        return
+    command = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+               "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory"]
+    while True:
+        free_kb = int(subprocess.check_output(command, text=True).strip())
+        if free_kb >= minimum_kb:
+            return
+        print(f"Waiting 60 s for memory: {free_kb:,} KB free, require {minimum_kb:,} KB.",
+              flush=True)
+        time.sleep(60)
+
+
+def rebuild(sources, build_dir, mathlib, windows_free_kb):
+    wait_for_windows_memory(windows_free_kb)
     version = subprocess.check_output(["lean", "--version"], text=True).strip()
     if f"commit {LEAN}" not in version or not re.search(r"\bversion 4\.36\.0\b", version):
         raise SystemExit(f"Unexpected Lean version: {version}")
@@ -87,6 +118,7 @@ def rebuild(sources, build_dir, mathlib):
     for module, source in sources.items():
         path = stage / f"{module}.lean"
         path.write_bytes(source)
+        wait_for_windows_memory(windows_free_kb)
         print(f"lean -j1 -M2450 -DwarningAsError=true {module}.lean", flush=True)
         command = ["lean", "-j1", "-M2450", "-DwarningAsError=true",
                    f"--root={stage}", "-o", str(output / f"{module}.olean"), str(path)]
@@ -106,12 +138,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path, help="new scratch directory for a serial build")
     parser.add_argument("--mathlib", type=Path, help="pinned Mathlib checkout used by lake env")
+    parser.add_argument("--stage-unused-binder-fix", action="store_true",
+                        help="rename the unused hp binder in the staged FewIsolates module")
+    parser.add_argument("--windows-free-kb", type=int,
+                        help="wait for this much free Windows memory before each Lean process")
     args = parser.parse_args()
     if (args.build_dir is None) != (args.mathlib is None):
         parser.error("--build-dir and --mathlib must be given together")
+    if args.windows_free_kb is not None and (
+            os.name != "nt" or args.build_dir is None or args.windows_free_kb <= 0):
+        parser.error("--windows-free-kb requires a Windows rebuild and a positive threshold")
     sources = verify_archive()
+    if args.stage_unused_binder_fix:
+        sources = stage_unused_binder_fix(sources)
     if args.build_dir is not None:
-        rebuild(sources, args.build_dir, args.mathlib)
+        rebuild(sources, args.build_dir, args.mathlib, args.windows_free_kb)
 
 
 if __name__ == "__main__":
