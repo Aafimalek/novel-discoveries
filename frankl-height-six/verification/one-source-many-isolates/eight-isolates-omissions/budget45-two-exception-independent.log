@@ -1,0 +1,42 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+e6718f7e0c7d057c3ff77b550c603da9bc4030e3ede3c053705acce1293dbe4d  /usr/bin/g++
+767b56efac830707ae94214be25eca109beb58b38132b0e9ae41f210684c5a76  verify-budget45-two-exception.cpp
+e060f49647e5344c5c31eebc35834fd68bc82d7bf87360bf8e9d4a99586eead1  verify-budget45-two-exception
+(a,d_cap,c,intersection)=(14,20,0,0), b_min=12, d_max=19, nodes=1, empty
+(a,d_cap,c,intersection)=(14,20,0,1), b_min=12, d_max=19, nodes=1, empty
+(a,d_cap,c,intersection)=(14,20,0,2), b_min=12, d_max=19, nodes=11, empty
+(a,d_cap,c,intersection)=(14,20,1,0), b_min=10, d_max=20, nodes=1, empty
+(a,d_cap,c,intersection)=(14,20,1,1), b_min=10, d_max=20, nodes=1, empty
+(a,d_cap,c,intersection)=(14,20,1,2), b_min=10, d_max=20, nodes=127, empty
+(a,d_cap,c,intersection)=(15,19,0,0), b_min=12, d_max=18, nodes=1, empty
+(a,d_cap,c,intersection)=(15,19,0,1), b_min=12, d_max=18, nodes=1, empty
+(a,d_cap,c,intersection)=(15,19,0,2), b_min=12, d_max=18, nodes=189, empty
+(a,d_cap,c,intersection)=(15,19,1,0), b_min=10, d_max=19, nodes=35, empty
+(a,d_cap,c,intersection)=(15,19,1,1), b_min=10, d_max=19, nodes=157, empty
+(a,d_cap,c,intersection)=(15,19,1,2), b_min=10, d_max=19, nodes=1445, empty
+(a,d_cap,c,intersection)=(16,18,0,0), b_min=12, d_max=17, nodes=29, empty
+(a,d_cap,c,intersection)=(16,18,0,1), b_min=12, d_max=17, nodes=125, empty
+(a,d_cap,c,intersection)=(16,18,0,2), b_min=12, d_max=17, nodes=1979, empty
+(a,d_cap,c,intersection)=(16,18,1,0), b_min=10, d_max=18, nodes=353, empty
+(a,d_cap,c,intersection)=(16,18,1,1), b_min=10, d_max=18, nodes=1035, empty
+(a,d_cap,c,intersection)=(16,18,1,2), b_min=10, d_max=18, nodes=10745, empty
+(a,d_cap,c,intersection)=(17,17,0,0), b_min=12, d_max=16, nodes=183, empty
+(a,d_cap,c,intersection)=(17,17,0,1), b_min=12, d_max=16, nodes=2677, empty
+(a,d_cap,c,intersection)=(17,17,0,2), b_min=12, d_max=16, nodes=15933, empty
+(a,d_cap,c,intersection)=(17,17,1,0), b_min=10, d_max=17, nodes=3313, empty
+(a,d_cap,c,intersection)=(17,17,1,1), b_min=10, d_max=17, nodes=7295, empty
+(a,d_cap,c,intersection)=(17,17,1,2), b_min=10, d_max=17, nodes=66741, empty
+(a,d_cap,c,intersection)=(18,16,0,0), b_min=12, d_max=15, nodes=1589, empty
+(a,d_cap,c,intersection)=(18,16,0,1), b_min=12, d_max=15, nodes=14721, empty
+(a,d_cap,c,intersection)=(18,16,0,2), b_min=12, d_max=15, nodes=108795, empty
+(a,d_cap,c,intersection)=(18,16,1,0), b_min=10, d_max=16, nodes=16221, empty
+(a,d_cap,c,intersection)=(18,16,1,1), b_min=10, d_max=16, nodes=53777, empty
+(a,d_cap,c,intersection)=(18,16,1,2), b_min=10, d_max=16, nodes=367253, empty
+(a,d_cap,c,intersection)=(19,15,0,0), b_min=12, d_max=14, nodes=2811, empty
+(a,d_cap,c,intersection)=(19,15,0,1), b_min=12, d_max=14, nodes=35681, empty
+(a,d_cap,c,intersection)=(19,15,0,2), b_min=12, d_max=14, nodes=334759, empty
+(a,d_cap,c,intersection)=(19,15,1,0), b_min=10, d_max=15, nodes=27991, empty
+(a,d_cap,c,intersection)=(19,15,1,1), b_min=10, d_max=15, nodes=194349, empty
+(a,d_cap,c,intersection)=(19,15,1,2), b_min=10, d_max=15, nodes=1537285, empty
+All six two-exception groups empty in 36 independent case checks.
+elapsed_s=3.14 maxrss_kib=7980 exit=0
