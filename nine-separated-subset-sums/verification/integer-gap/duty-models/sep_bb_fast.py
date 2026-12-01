@@ -41,6 +41,22 @@ def low_priority():
         pass
 
 
+def check_support(rows, dimension, support):
+    """Check a rational Farkas support on integer rows by clearing denominators."""
+    scale = math.lcm(*(y.denominator for y in support.values()))
+    total = [0] * dimension
+    rhs = 0
+    for i, y in support.items():
+        if y < 0:
+            return False
+        weight = y.numerator * (scale // y.denominator)
+        coefficients, bound = rows[i]
+        for j, coefficient in enumerate(coefficients):
+            total[j] += weight * coefficient
+        rhs += weight * bound
+    return not any(total) and rhs < 0
+
+
 def solve_support(rows, J):
     """Exact y >= 0 on support J with sum y_i a_i = 0, sum y_i b_i = -1, if the
     integer system determines it uniquely (fraction-free Bareiss elimination)."""
@@ -62,15 +78,16 @@ def solve_support(rows, J):
         r += 1
     if any(M[i][m] != 0 for i in range(r, n + 1)):
         return None
-    # back substitution on the upper-triangular m x m block
-    y = [F(0)] * m
+    # Every solution denominator divides the determinant of the triangular block.
+    scale = math.prod(abs(M[i][i]) for i in range(m))
+    numerators = [0] * m
     for i in range(m - 1, -1, -1):
-        acc = F(M[i][m]) - sum(F(M[i][t]) * y[t] for t in range(i + 1, m))
-        y[i] = acc / M[i][i]
-    if any(v < 0 for v in y):
-        return None
-    out = {J[c]: y[c] for c in range(m) if y[c]}
-    return out if exactlp.check(rows, n, out) else None
+        total = scale * M[i][m] - sum(M[i][t] * numerators[t] for t in range(i + 1, m))
+        numerators[i], remainder = divmod(total, M[i][i])
+        if remainder or numerators[i] < 0:
+            return None
+    out = {j: F(y, scale) for j, y in zip(J, numerators) if y}
+    return out if check_support(rows, n, out) else None
 
 
 def slice_rows(lo, hi):
@@ -164,7 +181,7 @@ class Search:
             return y
         rows = self.src + srows
         y = self.projection.lift(rows, y)
-        if not exactlp.check(rows, 9, y):
+        if not check_support(rows, 9, y):
             raise RuntimeError('failed to lift exact Farkas certificate')
         return y
 

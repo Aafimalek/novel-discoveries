@@ -712,3 +712,38 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-
   --resume checkpoints/W039-low45-wide-pt8.json.gz \
   --checkpoint "$WORK/W039-low45-wide-pt9.json.gz")
 ```
+
+
+### Exact support arithmetic in the producer
+
+Bareiss elimination leaves an integer triangular block with nonzero
+diagonal. The absolute determinant of that block is a common
+denominator for its unique solution by Cramer's rule. The producer
+therefore back-substitutes integer numerators, checks that each
+division is exact, and forms the same rational multipliers as before.
+It checks the support on the integer rows by clearing multiplier
+denominators. The independent certificate checker is unchanged.
+
+The old and new producer routines gave identical exact multipliers
+on all 1,771 C003 supports and all 491 projected supports from
+the mixed W039-low45 control. On pinned Linux Python 3.14.4,
+isolated support arithmetic took 0.7032 and 0.2226 seconds for
+C003 and 0.2425 and 0.0724 seconds for the wide control. Seven
+synthetic inputs exercised the empty, dependent, insufficient, and
+accepting support cases. Positive rational rescaling passed, and
+a negative or altered weight failed. The 9-node and 1,024-node
+producer smoke runs reproduced the original archives byte for
+byte. Exact replay of the latter found 491 leaves and 52 open
+nodes. These measurements cover the controls and do not measure
+end-to-end speed on the large checkpoint.
+[Pinned receipt](logs/producer-support-arithmetic.log)
+
+```sh
+# Stage the old source with Git from the host worktree if its .git path is Windows-only.
+git show 849f1ef75c644d1eb82866bf5a424e9ab9a8d05e:nine-separated-subset-sums/verification/integer-gap/duty-models/sep_bb_fast.py > "$WORK/support-reference-sep_bb_fast.py"
+(ulimit -v 2500000; timeout 20s nice -n 10 python3 -B check_wide_fold.py \
+  "$WORK/duty-models.json" --scratch "$WORK/wide-support-arithmetic-controls")
+(ulimit -v 2500000; timeout 10s nice -n 10 python3 -B check_producer_support.py \
+  "$WORK/duty-models.json" "$WORK/wide-support-arithmetic-controls/mixed.json.gz" \
+  "$WORK/support-reference-sep_bb_fast.py")
+```
