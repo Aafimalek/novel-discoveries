@@ -111,11 +111,11 @@ unchanged.
 
 ## Current lower bound
 
-The [43-omission exclusion](forty-three-omissions.md) raises the
-lower bound to 44 omitted source-containing traces of rank at
+The [44-omission exclusion](forty-four-omissions.md) raises the
+lower bound to 45 omitted source-containing traces of rank at
 least three under the one-source, eight-isolate assumptions.
 It is a written proof supported by exact finite computations.
-Run `python3 -B check-budget43-closure.py` for the closure ledger.
+Run `python3 -B check-budget44-closure.py` for the closure ledger.
 The earlier 42-budget ledger remains available through
 `python3 -B check-budget42-coverage.py`.
 
