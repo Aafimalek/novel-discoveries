@@ -97,3 +97,13 @@ four-point table passed in the same strict replay. The first packed
 anchor part also passed, for a strict prefix of 16 modules. The second
 anchor part hit Lean's 2450 MiB interpreter limit. See the [prefix
 receipt](clean149-strict-prefix.log). The final clean audit is pending.
+
+To replay the high-memory `FourPoint113Anchor0Part1` under the same cap,
+run `python3 -B stage-split-fourpoint113.py "$STAGE"` after the two
+compatibility steps and before Lean reaches that module. It partitions
+the finite indices 117–233 into five kernel checks and proves the
+original statement by reindexing. All five chunks and the original
+statement passed with strict settings. The [split replay receipt](clean149-fourpoint113-split.log)
+pins the derivative manifest and the six checked objects. This gives
+22 checked modules of the 10,445-entry derivative. The remainder and
+terminal 149 audit are pending.
