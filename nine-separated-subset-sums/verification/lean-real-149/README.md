@@ -107,3 +107,10 @@ statement passed with strict settings. The [split replay receipt](clean149-fourp
 pins the derivative manifest and the six checked objects. This gives
 22 checked modules of the 10,445-entry derivative. The remainder and
 terminal 149 audit are pending.
+
+The next strict replay passed `FourPoint113Anchor0Part2` and reached the
+interpreter limit in `FourPoint113Anchor0Part3`. The same generator now
+accepts `--part 3`. Its first new chunk passed the kernel and axiom
+audit, bringing the verified prefix to 24 modules in the 10,450-entry
+derivative. The other Part 3 chunks and their aggregate were still
+pending at this checkpoint. [Replay receipt](clean149-fourpoint113-part3-prefix.log)

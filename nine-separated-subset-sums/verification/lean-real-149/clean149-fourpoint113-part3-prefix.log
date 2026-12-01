@@ -1,0 +1,56 @@
+RESUME=1 bash replay-clean-guarded.sh "$STAGE" "$LEAN_BIN"
+[23/10445] NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+[24/10445] NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+replay-clean.sh: line 42: 575263 Aborted                    timeout --kill-after=10 "$TIMEOUT_SEC" "$LEAN" -j1 -M"$MEMORY_MB" -R "$PWD" -o "$partial" "$source" > "replay-logs/${source##*/}.log" 2>&1
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+0318c0bb0f88ecebd8a6048be8d73d493b658800c828227c39ee65220c481f1a  NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+e0b05c69a182a89f4744ee42d4d7ff87c9eaebb756b9e5c7929ea3bb807a83f1  NineSeparatedSubsetSums/FourPoint113Anchor0Part2.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part2' depends on axioms: [propext]
+python3 -B stage-split-fourpoint113.py "$STAGE" --part 3
+1ccaaa97ec348fe1849245e9e57e5e1c16fcd5311522f9e63e239d2196aeef45  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+70b7cbfa55f2ace462c83567cdf2442f9dd715dc1a8e6f9ad1a82ef6fa771f24  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+59d825c092312fe940d865f230e423a3a7d1088d492e2b549ff0bb9272cec5e5  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+1a7b7988f6cbc548d723bba9457b7a0f516683cfaa953b672e00756d13098cff  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+e3c42b2f2dd6635b24a2b0b80b5e4e7227168df7a583b69ed2d2a4f7dd8fe691  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+574394f198174e63507f7891039a03e1ae90254b69a0f82fe079e8fa68acb058  NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+5 imports added, 10450 total Lean sources
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+dadace7cbed7aaa70f89ef0d8866ba109b91c5836fc44e4d35a526a63697d6af  /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+43211d7e14c6739a2274ebd694e8e66bed8be46624f6f66af269fbc79c9374e4  SHA256SUMS
+0f7473a9d438fe9233705ade9b3dcd1559394a643453daa103d0a9000d7a8232  BUILD_ORDER.txt
+Windows FreePhysicalMemory 7565448 KB
+timeout 180 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-nine/lean149-clean-20261201/source-ite-compat -o NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.olean.partial NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk0' depends on axioms: [propext]
+elapsed_s=15.09 peak_rss_kib=1900044 exit=0
+1ccaaa97ec348fe1849245e9e57e5e1c16fcd5311522f9e63e239d2196aeef45  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+3edb5825bb9f211eea076351556ee98a5293745a4bc9cd76f136e7146bab8937  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.olean
+Windows FreePhysicalMemory 5709016 KB
+timeout 180 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-nine/lean149-clean-20261201/source-ite-compat -o NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.olean.partial NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk24' depends on axioms: [propext]
+elapsed_s=2.57 peak_rss_kib=1940272 exit=0
+70b7cbfa55f2ace462c83567cdf2442f9dd715dc1a8e6f9ad1a82ef6fa771f24  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+41c3797fc41a9a1a6575480466e5b5ae9aeb9f080db6ad73bd1c365eb9a7f19b  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.olean
+Windows FreePhysicalMemory 5582128 KB
+timeout 180 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-nine/lean149-clean-20261201/source-ite-compat -o NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.olean.partial NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk48' depends on axioms: [propext]
+elapsed_s=2.68 peak_rss_kib=1954700 exit=0
+59d825c092312fe940d865f230e423a3a7d1088d492e2b549ff0bb9272cec5e5  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+d3f732fc16f841725f31cc28d08409d0b94c6e7dcb81480ce9f64e1ed746e505  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.olean
+Windows FreePhysicalMemory 5409816 KB
+timeout 180 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-nine/lean149-clean-20261201/source-ite-compat -o NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.olean.partial NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk72' depends on axioms: [propext]
+elapsed_s=2.56 peak_rss_kib=1970844 exit=0
+1a7b7988f6cbc548d723bba9457b7a0f516683cfaa953b672e00756d13098cff  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+e2736d36bef8597b05f25bd75010c0751e40d71fe98bed53d42b03ad4077565e  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.olean
+Windows FreePhysicalMemory 5381236 KB
+timeout 180 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-nine/lean149-clean-20261201/source-ite-compat -o NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.olean.partial NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk96' depends on axioms: [propext]
+elapsed_s=2.55 peak_rss_kib=1964648 exit=0
+e3c42b2f2dd6635b24a2b0b80b5e4e7227168df7a583b69ed2d2a4f7dd8fe691  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+f5413b6030cd8b5a7ca3a1876130a488aaef81020b01de2afe2163ee1a5f0977  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.olean
+Windows FreePhysicalMemory 5422388 KB
+timeout 180 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-nine/lean149-clean-20261201/source-ite-compat -o NineSeparatedSubsetSums/FourPoint113Anchor0Part3.olean.partial NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3' depends on axioms: [propext, Quot.sound]
+elapsed_s=1.87 peak_rss_kib=1781720 exit=0
+574394f198174e63507f7891039a03e1ae90254b69a0f82fe079e8fa68acb058  NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+6f41145329488110abe47d44048c127938707a50c10bc176ca543dcb4a46fdd6  NineSeparatedSubsetSums/FourPoint113Anchor0Part3.olean
