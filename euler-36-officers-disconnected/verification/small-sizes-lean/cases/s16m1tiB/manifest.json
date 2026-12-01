@@ -1,0 +1,26 @@
+{
+  "name": "s16m1tiB",
+  "size": 16,
+  "minimum": 1,
+  "core_sha256": "76c1849766096405660eeeb11d8e5e116eec37fb28662e55dc9d062e3f17128c",
+  "lrat_sha256": "c1b5f96a19fe9b7d602a5e30c3ca70043e8882f12bb31d6a26b16d894d0c0f56",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 6071,
+  "additions": 3804,
+  "bands": 2,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S16M1TIBProofCore",
+    "S16M1TIBInputs00001",
+    "S16M1TIBInputs01025",
+    "S16M1TIBInputs02049",
+    "S16M1TIBInputs03073",
+    "S16M1TIBInputs04097",
+    "S16M1TIBInputs05121",
+    "S16M1TIBKernelBand001",
+    "S16M1TIBKernelTerminal",
+    "S16M1TIBCoreOk",
+    "S16M1TIBLinked"
+  ]
+}

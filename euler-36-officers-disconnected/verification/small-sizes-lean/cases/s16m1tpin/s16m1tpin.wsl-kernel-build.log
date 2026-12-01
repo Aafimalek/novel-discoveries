@@ -1,0 +1,56 @@
+manifest 39f44bf7043a21452d0d14bebf707cadd2e996abf5b7554837ae64064935aa7c
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source 297a53b597a4ab632cfdf30e870b499e19547e95c541d5f561e0e22dced0c8bf S16M1TPINCoreOk.lean
+source 910624b1eed5c651e3a23bf2f2055134282ff0dbcedccf093a0cfe90eb0f5b20 S16M1TPINInputs00001.lean
+source a008b144df5a436d2dbb64fbb30ae7eab50096e6d756581e5d3e2e97962fc53a S16M1TPINInputs01025.lean
+source 864738d9b4828707e585631a765c0aef54268d451d19c562dacd50a6c881461e S16M1TPINInputs02049.lean
+source 834f9f34ab2d7a326ebe0321e6e04565a6fe6506342816d779ab278e27cb28be S16M1TPINInputs03073.lean
+source a1a300bcebd7216a2d0d8ba068b5b48271b0d393efb9952c05fbf9806023edce S16M1TPINInputs04097.lean
+source 7abe271ee2bff96c888f9e18608ed78c1e882d31b69461fc28d250e32b317a14 S16M1TPINInputs05121.lean
+source 6ecb9698ce3106fccf1d89af83de386337fe226536fc9c93fe0b89bf908e7c4b S16M1TPINKernelBand001.lean
+source 95cbd60166841e034f3b2346d85173be6e7ed26765c5cc6a3b447f6ff5da6b34 S16M1TPINKernelTerminal.lean
+source 530c76441cd5a1ff7ebc422d3dbee6e2af35b6043b7110deecf7ca4aafed248d S16M1TPINLinked.lean
+source 561ab0319b787d6dd13dabb884537c20ae5b24e454167f0e40414df5f6700831 S16M1TPINProofCore.lean
+source 4ee475b89150320321b648000e37b7bc9c7adcc880cf6ed85292208a85227307 S16M1TPINKernelBand001.seeds.lrat
+source b7770dd0fdad004da3d44d88e05621ebf81055acc4f3a4566b51126cedb04ef5 S16M1TPINKernelBand001.steps.lrat
+source 3ef40f9bdfec37a82ebf2cc600f6f2ff6689535b7083469cf8ef68545881f55f S16M1TPINKernelTerminal.seeds.lrat
+source 5de50db1f39044ddd013609e39b78a6361e5626ba3c9afec9a5056f097d8eafe S16M1TPINKernelTerminal.steps.lrat
+source f8249213a01bd62a70c1ab4ae9c3e054dc04f7fa6267087651f3cdd38efa0bac core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S16M1TPINProofCore  561ab0319b787d6dd13dabb884537c20ae5b24e454167f0e40414df5f6700831  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINProofCore.lean
+== S16M1TPINProofCore peak_rss_kib=1121236
+== S16M1TPINProofCore ok (2 s)
+== S16M1TPINInputs00001  910624b1eed5c651e3a23bf2f2055134282ff0dbcedccf093a0cfe90eb0f5b20  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINInputs00001.lean
+== S16M1TPINInputs00001 peak_rss_kib=1100988
+== S16M1TPINInputs00001 ok (2 s)
+== S16M1TPINInputs01025  a008b144df5a436d2dbb64fbb30ae7eab50096e6d756581e5d3e2e97962fc53a  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINInputs01025.lean
+== S16M1TPINInputs01025 peak_rss_kib=1116296
+== S16M1TPINInputs01025 ok (2 s)
+== S16M1TPINInputs02049  864738d9b4828707e585631a765c0aef54268d451d19c562dacd50a6c881461e  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINInputs02049.lean
+== S16M1TPINInputs02049 peak_rss_kib=1107980
+== S16M1TPINInputs02049 ok (3 s)
+== S16M1TPINInputs03073  834f9f34ab2d7a326ebe0321e6e04565a6fe6506342816d779ab278e27cb28be  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINInputs03073.lean
+== S16M1TPINInputs03073 peak_rss_kib=1114164
+== S16M1TPINInputs03073 ok (2 s)
+== S16M1TPINInputs04097  a1a300bcebd7216a2d0d8ba068b5b48271b0d393efb9952c05fbf9806023edce  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINInputs04097.lean
+== S16M1TPINInputs04097 peak_rss_kib=1116880
+== S16M1TPINInputs04097 ok (2 s)
+== S16M1TPINInputs05121  7abe271ee2bff96c888f9e18608ed78c1e882d31b69461fc28d250e32b317a14  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINInputs05121.lean
+== S16M1TPINInputs05121 peak_rss_kib=1109520
+== S16M1TPINInputs05121 ok (2 s)
+== S16M1TPINKernelBand001  6ecb9698ce3106fccf1d89af83de386337fe226536fc9c93fe0b89bf908e7c4b  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINKernelBand001.lean
+'Euler.Small.S16M1TPIN.through10116' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TPINKernelBand001 peak_rss_kib=1323972
+== S16M1TPINKernelBand001 ok (17 s)
+== S16M1TPINKernelTerminal  95cbd60166841e034f3b2346d85173be6e7ed26765c5cc6a3b447f6ff5da6b34  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINKernelTerminal.lean
+'Euler.Small.S16M1TPIN.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TPINKernelTerminal peak_rss_kib=1188912
+== S16M1TPINKernelTerminal ok (7 s)
+== S16M1TPINCoreOk  297a53b597a4ab632cfdf30e870b499e19547e95c541d5f561e0e22dced0c8bf  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINCoreOk.lean
+'Euler.Small.S16M1TPIN.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TPINCoreOk peak_rss_kib=1967676
+== S16M1TPINCoreOk ok (17 s)
+== S16M1TPINLinked  530c76441cd5a1ff7ebc422d3dbee6e2af35b6043b7110deecf7ca4aafed248d  /var/tmp/claude-small/stage/s16m1tpin/S16M1TPINLinked.lean
+'LatinGap.Small.S16M1TPIN.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TPINLinked peak_rss_kib=1951556
+== S16M1TPINLinked ok (1 s)

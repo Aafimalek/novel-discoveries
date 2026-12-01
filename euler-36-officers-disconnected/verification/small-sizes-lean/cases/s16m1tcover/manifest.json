@@ -1,0 +1,24 @@
+{
+  "name": "s16m1tcover",
+  "size": 16,
+  "minimum": 1,
+  "core_sha256": "c937f2e09ebe4a8d9852ca33f6256d1fe9f82f9fac081440f39b76da35119cef",
+  "lrat_sha256": "69fc4bd582abc1c7a7916580886def8d63e6c1aa591563a9ddbd953007fb38c1",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 4915,
+  "additions": 3412,
+  "bands": 1,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S16M1TCOVERProofCore",
+    "S16M1TCOVERInputs00001",
+    "S16M1TCOVERInputs01025",
+    "S16M1TCOVERInputs02049",
+    "S16M1TCOVERInputs03073",
+    "S16M1TCOVERInputs04097",
+    "S16M1TCOVERKernelTerminal",
+    "S16M1TCOVERCoreOk",
+    "S16M1TCOVERLinked"
+  ]
+}

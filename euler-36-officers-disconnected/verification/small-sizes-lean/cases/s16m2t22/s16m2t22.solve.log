@@ -1,0 +1,21 @@
+case s16m2t22 input f5fda9e65e2e916c0ba334ab17d2e612d5c9f216969c3f47012e5e6fe22c0b80 solver cadical-lrat
+date 2026-11-30T22:35:42Z
+renumber.py 417d5588eb42e159e2a20dcae1ea8aa4db60fdf2b4ffd997f67971ca2624b79c
+drat-trim 463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef lrat-check e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14
+cadical 2.1.3 --lrat
+s UNSATISFIABLE
+solver exit 20 (7 s)
+trimlrat.py 48c2d3a469a3f6a3379e0e87232895acd1c2c159469583244927a9ecb94877d0
+kept 45490 of 178647 additions
+trimlrat (2 s)
+core 35209 of 289015 clauses; 45490 additions
+c parsed a formula with 4247 variables and 35209 clauses
+c VERIFIED
+c allocated 1024 534735 42470
+c Added clauses = 80699.  Deleted clauses = 62089.  Max live clauses = 39803
+c verification time = 0.48 secs
+lrat-check core: VERIFIED
+additions 45490 hints 1721428
+f5fda9e65e2e916c0ba334ab17d2e612d5c9f216969c3f47012e5e6fe22c0b80  s16m2t22.cnf
+63324c18c3f199695ff4643f3c60aa3d484706c0e768dcfb694d6590dd1d7f70  s16m2t22.core.cnf
+1b2afb9d13ca4bf3cef8406f4bd16d1ef9eb152a1d62d88fa10f34a5775e7d74  s16m2t22.core.lrat

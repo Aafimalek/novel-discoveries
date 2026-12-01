@@ -1,0 +1,28 @@
+{
+  "name": "s16m2t1111z22",
+  "size": 16,
+  "minimum": 2,
+  "core_sha256": "cbf46f309dcfe18d9511555c4389e859c26d98c06cbf3d10f5903c878483deb6",
+  "lrat_sha256": "4b75fa3a2fbe207790fa39d41d744da408e0ca12035255386b1d04a41920ad95",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 6702,
+  "additions": 5721,
+  "bands": 3,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S16M2T1111Z22ProofCore",
+    "S16M2T1111Z22Inputs00001",
+    "S16M2T1111Z22Inputs01025",
+    "S16M2T1111Z22Inputs02049",
+    "S16M2T1111Z22Inputs03073",
+    "S16M2T1111Z22Inputs04097",
+    "S16M2T1111Z22Inputs05121",
+    "S16M2T1111Z22Inputs06145",
+    "S16M2T1111Z22KernelBand001",
+    "S16M2T1111Z22KernelBand002",
+    "S16M2T1111Z22KernelTerminal",
+    "S16M2T1111Z22CoreOk",
+    "S16M2T1111Z22Linked"
+  ]
+}

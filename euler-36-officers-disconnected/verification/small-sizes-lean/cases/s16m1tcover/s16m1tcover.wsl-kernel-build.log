@@ -1,0 +1,46 @@
+manifest 903a8dbcdc45979b8596c53d433129c18943ea01e6e42327b1554188057742bf
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source a916c34b2c2de23ac81a79dd1b5a79727d3dfcdc6ff4616c54e03a877d7e657d S16M1TCOVERCoreOk.lean
+source 257574b954fb7e8f58675a32ca55c5324c6d0d5aa44ab85c710d644e5c14dd00 S16M1TCOVERInputs00001.lean
+source f3281298a23c04acffd647cf8fe3bde401e2d983b19e21af91a1fa3ae28ca065 S16M1TCOVERInputs01025.lean
+source 0d7023a6703966f175a040ebe431a5c206bb4d97a7a4002867d53adf8b92e813 S16M1TCOVERInputs02049.lean
+source 07477d19b881d84ab8b12dc6c314fcc6d32500e99eb71f6e476d879a25ddface S16M1TCOVERInputs03073.lean
+source b89f30a0c676bfccdd5609220c0d72da4285f7fecab13529973b66d0fc49fe31 S16M1TCOVERInputs04097.lean
+source 4d780e4c6d4c7735c460828601f3b747b228ad08c87817b6c7c1a8b1a202f0f6 S16M1TCOVERKernelTerminal.lean
+source b4e96dad002673bba8aae3d9249da1cd658e67b02dfc53743d5d667b232a9982 S16M1TCOVERLinked.lean
+source f8b8d6f728c5dbb091e6cd28f6882b4fc0631d654785fb498e71a006ed8a7339 S16M1TCOVERProofCore.lean
+source e40bec7aa7205d38f14561210f98729933f2d9df8654f16b549e7138975e51fb S16M1TCOVERKernelTerminal.seeds.lrat
+source 9e200a741fc9f9899a6a3e923db7f55b91dc3499f1f55b4986240fcb63ee8d28 S16M1TCOVERKernelTerminal.steps.lrat
+source c937f2e09ebe4a8d9852ca33f6256d1fe9f82f9fac081440f39b76da35119cef core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S16M1TCOVERProofCore  f8b8d6f728c5dbb091e6cd28f6882b4fc0631d654785fb498e71a006ed8a7339  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERProofCore.lean
+== S16M1TCOVERProofCore peak_rss_kib=1114972
+== S16M1TCOVERProofCore ok (1 s)
+== S16M1TCOVERInputs00001  257574b954fb7e8f58675a32ca55c5324c6d0d5aa44ab85c710d644e5c14dd00  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERInputs00001.lean
+== S16M1TCOVERInputs00001 peak_rss_kib=1109928
+== S16M1TCOVERInputs00001 ok (2 s)
+== S16M1TCOVERInputs01025  f3281298a23c04acffd647cf8fe3bde401e2d983b19e21af91a1fa3ae28ca065  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERInputs01025.lean
+== S16M1TCOVERInputs01025 peak_rss_kib=1123412
+== S16M1TCOVERInputs01025 ok (2 s)
+== S16M1TCOVERInputs02049  0d7023a6703966f175a040ebe431a5c206bb4d97a7a4002867d53adf8b92e813  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERInputs02049.lean
+== S16M1TCOVERInputs02049 peak_rss_kib=1118976
+== S16M1TCOVERInputs02049 ok (2 s)
+== S16M1TCOVERInputs03073  07477d19b881d84ab8b12dc6c314fcc6d32500e99eb71f6e476d879a25ddface  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERInputs03073.lean
+== S16M1TCOVERInputs03073 peak_rss_kib=1118796
+== S16M1TCOVERInputs03073 ok (2 s)
+== S16M1TCOVERInputs04097  b89f30a0c676bfccdd5609220c0d72da4285f7fecab13529973b66d0fc49fe31  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERInputs04097.lean
+== S16M1TCOVERInputs04097 peak_rss_kib=1116600
+== S16M1TCOVERInputs04097 ok (2 s)
+== S16M1TCOVERKernelTerminal  4d780e4c6d4c7735c460828601f3b747b228ad08c87817b6c7c1a8b1a202f0f6  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERKernelTerminal.lean
+'Euler.Small.S16M1TCOVER.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TCOVERKernelTerminal peak_rss_kib=1290764
+== S16M1TCOVERKernelTerminal ok (15 s)
+== S16M1TCOVERCoreOk  a916c34b2c2de23ac81a79dd1b5a79727d3dfcdc6ff4616c54e03a877d7e657d  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERCoreOk.lean
+'Euler.Small.S16M1TCOVER.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TCOVERCoreOk peak_rss_kib=1954232
+== S16M1TCOVERCoreOk ok (15 s)
+== S16M1TCOVERLinked  b4e96dad002673bba8aae3d9249da1cd658e67b02dfc53743d5d667b232a9982  /var/tmp/claude-small/stage/s16m1tcover/S16M1TCOVERLinked.lean
+'LatinGap.Small.S16M1TCOVER.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.Small.S16M1TCOVER.no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TCOVERLinked peak_rss_kib=2177676
+== S16M1TCOVERLinked ok (1 s)

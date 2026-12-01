@@ -1,0 +1,26 @@
+{
+  "name": "s16m1tpin",
+  "size": 16,
+  "minimum": 1,
+  "core_sha256": "f8249213a01bd62a70c1ab4ae9c3e054dc04f7fa6267087651f3cdd38efa0bac",
+  "lrat_sha256": "4107609368c75ec7eb31f9e461808d24d07086dd5a66faab271547444e010e8a",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 5732,
+  "additions": 5040,
+  "bands": 2,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S16M1TPINProofCore",
+    "S16M1TPINInputs00001",
+    "S16M1TPINInputs01025",
+    "S16M1TPINInputs02049",
+    "S16M1TPINInputs03073",
+    "S16M1TPINInputs04097",
+    "S16M1TPINInputs05121",
+    "S16M1TPINKernelBand001",
+    "S16M1TPINKernelTerminal",
+    "S16M1TPINCoreOk",
+    "S16M1TPINLinked"
+  ]
+}

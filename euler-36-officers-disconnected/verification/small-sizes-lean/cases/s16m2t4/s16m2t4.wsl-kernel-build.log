@@ -1,0 +1,112 @@
+manifest 3528450378c975d973393bc398bc1a58659f9b16033338d81aa403f5cb8fd8ca
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source 1233cb43ba675ef6be19a6922a05af675b707e2d918145122768c9b1ae0013ef S16M2T4CoreOk.lean
+source 4d34e4895c81bff7b7a5becc066e4c49c7eb1d28ff675a883d4adf5100e05fea S16M2T4Inputs00001.lean
+source 0ce721e0f5395cb54ae520ad90bd7ee7464fd17925b14543975ec62c8dc2b637 S16M2T4Inputs01025.lean
+source 431c3ed16f168659f8755144efdd563b65213e860154fd24fbe7cf09cf64bda6 S16M2T4Inputs02049.lean
+source 1152209322794674034b62fcd27714a13f2a068c74f4cd27b3bbd8a6f116b413 S16M2T4Inputs03073.lean
+source 1377b8232fafaa7e248b9510d3d86a4ea4c8e5e8e0db36f6d91eafe4742aa287 S16M2T4Inputs04097.lean
+source 1b50c171ecf14c764b1f8a574ff2a502c6a992529cba49a1f5b6c33d73ed52e0 S16M2T4Inputs05121.lean
+source a86bb75c957e91894ac477d13703a682597a1e9defeba0b58d8a6253ef232ff4 S16M2T4Inputs06145.lean
+source 0cf644969bcfab024138a2c30bdf9a69d49dc5cc473ea2ad3c7265da0ed8b2c4 S16M2T4Inputs07169.lean
+source c45d4d22ae2f102de170c29f39d116bcb495d3595ae11f6b50652ac85ef8112e S16M2T4Inputs08193.lean
+source 6a2779d74fca702558c0456e4169109c6447daff808bbba731cf7fcb8205b4cc S16M2T4Inputs09217.lean
+source 2d483fd7136deb9db5ac1e32813961605336d09ed05e76f8e0c4be3656107b1f S16M2T4Inputs10241.lean
+source c63fff1b7c8832fa3b6316d6e2639f7bf22afbd045c2e2fd70ac27f6c47eed59 S16M2T4Inputs11265.lean
+source 5d40dc3d7a560cada15d111b736e5d48032f68266a7c45ad5d283a182b133560 S16M2T4Inputs12289.lean
+source cb85b0d44de696436120c2b5cfa78f84f82335fa2acfc6c5f6c1feac8335d128 S16M2T4KernelBand001.lean
+source 750185f6103e77356f892b1f208b17a1db8a6164d148e14476f760016af61ed2 S16M2T4KernelBand002.lean
+source fc6fd064ec8f2cb2bea2506a006f36aca5a29649dc02898930ee45c06d92dd18 S16M2T4KernelBand003.lean
+source d28775ff572a9849ef79bd4b4c05a0c5ded1ef22b1c9d86da0717971f69605b4 S16M2T4KernelBand004.lean
+source ca3cdfaab111764fee3300e051dfc2012db4280b35c59cc16d45ea6620ec9a24 S16M2T4KernelBand005.lean
+source 0ba35f648e0136df351ef6cf6814710b93b83d7f076e2c0c909ddea7597a2605 S16M2T4KernelTerminal.lean
+source fd90938132bdbdfb1e8c7fe29637ef238fe487dd5a0b56ef11472fc83cc27415 S16M2T4Linked.lean
+source 5ea2603b43095243c152880847eb3588b96bec430711d691a84d68d2a29f54dd S16M2T4ProofCore.lean
+source a7fd17916a7c1f91be4f485c31f13fdacf9dbe89ac51dc04b27decdc532463b5 S16M2T4KernelBand001.seeds.lrat
+source 430b7675ef08334f21aff59236f9e5d8468eed9086c45e03957bb0145f0bbf2a S16M2T4KernelBand001.steps.lrat
+source 449f2c844367aab9fe8c5b1bd2c1ca12fadb96ecd410bac942792c74bd5bc24b S16M2T4KernelBand002.seeds.lrat
+source 45334d70ea5789473cea9ddc0d5f59485d63b8becdcf4df62f64050b38bff785 S16M2T4KernelBand002.steps.lrat
+source e937a907696154d23d01954549d8ee4b2c642b622468a8c40f870eb186d23e1a S16M2T4KernelBand003.seeds.lrat
+source 03ea8ac50086176a2cb7c29d85c1bfae70604207848fecc5b0bae9db0d87c556 S16M2T4KernelBand003.steps.lrat
+source e81da501a5994814ff8850d6355192192ce704a10f85d6377602b9be54d9585a S16M2T4KernelBand004.seeds.lrat
+source 2ef15760128be1ff1574d01628085e27cb5e403edb0918a376fceff07e2735ba S16M2T4KernelBand004.steps.lrat
+source 68c1529aca1baa63dac9b0eb99f3f88768f7c090ac8843fcfe47e261512df841 S16M2T4KernelBand005.seeds.lrat
+source 80d4c8f86711e3a6143f6cfff4514128545c88b3011abe950bdf3e50cb6fea7b S16M2T4KernelBand005.steps.lrat
+source d232007f5a5489126687c0b43289f752cb60701b656fa3252b3c7234e66fa7bf S16M2T4KernelTerminal.seeds.lrat
+source dcdf882db5e9d04645991f6dfd4f671ea928708129ec74dcafbece3922342a03 S16M2T4KernelTerminal.steps.lrat
+source 8da1ac3e23e8aee7577ba1bcfb4d5ee20fb5854e50b1d2075ef7f28376b8939c core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S16M2T4ProofCore  5ea2603b43095243c152880847eb3588b96bec430711d691a84d68d2a29f54dd  /var/tmp/claude-small/stage/s16m2t4/S16M2T4ProofCore.lean
+== S16M2T4ProofCore peak_rss_kib=1158224
+== S16M2T4ProofCore ok (3 s)
+== S16M2T4Inputs00001  4d34e4895c81bff7b7a5becc066e4c49c7eb1d28ff675a883d4adf5100e05fea  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs00001.lean
+== S16M2T4Inputs00001 peak_rss_kib=1115708
+== S16M2T4Inputs00001 ok (2 s)
+== S16M2T4Inputs01025  0ce721e0f5395cb54ae520ad90bd7ee7464fd17925b14543975ec62c8dc2b637  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs01025.lean
+== S16M2T4Inputs01025 peak_rss_kib=1111036
+== S16M2T4Inputs01025 ok (3 s)
+== S16M2T4Inputs02049  431c3ed16f168659f8755144efdd563b65213e860154fd24fbe7cf09cf64bda6  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs02049.lean
+== S16M2T4Inputs02049 peak_rss_kib=1119160
+== S16M2T4Inputs02049 ok (3 s)
+== S16M2T4Inputs03073  1152209322794674034b62fcd27714a13f2a068c74f4cd27b3bbd8a6f116b413  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs03073.lean
+== S16M2T4Inputs03073 peak_rss_kib=1118640
+== S16M2T4Inputs03073 ok (2 s)
+== S16M2T4Inputs04097  1377b8232fafaa7e248b9510d3d86a4ea4c8e5e8e0db36f6d91eafe4742aa287  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs04097.lean
+== S16M2T4Inputs04097 peak_rss_kib=1123212
+== S16M2T4Inputs04097 ok (3 s)
+== S16M2T4Inputs05121  1b50c171ecf14c764b1f8a574ff2a502c6a992529cba49a1f5b6c33d73ed52e0  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs05121.lean
+== S16M2T4Inputs05121 peak_rss_kib=1117104
+== S16M2T4Inputs05121 ok (2 s)
+== S16M2T4Inputs06145  a86bb75c957e91894ac477d13703a682597a1e9defeba0b58d8a6253ef232ff4  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs06145.lean
+== S16M2T4Inputs06145 peak_rss_kib=1124396
+== S16M2T4Inputs06145 ok (2 s)
+== S16M2T4Inputs07169  0cf644969bcfab024138a2c30bdf9a69d49dc5cc473ea2ad3c7265da0ed8b2c4  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs07169.lean
+== S16M2T4Inputs07169 peak_rss_kib=1127380
+== S16M2T4Inputs07169 ok (3 s)
+== S16M2T4Inputs08193  c45d4d22ae2f102de170c29f39d116bcb495d3595ae11f6b50652ac85ef8112e  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs08193.lean
+== S16M2T4Inputs08193 peak_rss_kib=1126988
+== S16M2T4Inputs08193 ok (3 s)
+== S16M2T4Inputs09217  6a2779d74fca702558c0456e4169109c6447daff808bbba731cf7fcb8205b4cc  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs09217.lean
+== S16M2T4Inputs09217 peak_rss_kib=1128292
+== S16M2T4Inputs09217 ok (3 s)
+== S16M2T4Inputs10241  2d483fd7136deb9db5ac1e32813961605336d09ed05e76f8e0c4be3656107b1f  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs10241.lean
+== S16M2T4Inputs10241 peak_rss_kib=1121776
+== S16M2T4Inputs10241 ok (2 s)
+== S16M2T4Inputs11265  c63fff1b7c8832fa3b6316d6e2639f7bf22afbd045c2e2fd70ac27f6c47eed59  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs11265.lean
+== S16M2T4Inputs11265 peak_rss_kib=1127924
+== S16M2T4Inputs11265 ok (3 s)
+== S16M2T4Inputs12289  5d40dc3d7a560cada15d111b736e5d48032f68266a7c45ad5d283a182b133560  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Inputs12289.lean
+== S16M2T4Inputs12289 peak_rss_kib=1125476
+== S16M2T4Inputs12289 ok (3 s)
+== S16M2T4KernelBand001  cb85b0d44de696436120c2b5cfa78f84f82335fa2acfc6c5f6c1feac8335d128  /var/tmp/claude-small/stage/s16m2t4/S16M2T4KernelBand001.lean
+'Euler.Small.S16M2T4.through19132' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T4KernelBand001 peak_rss_kib=1382740
+== S16M2T4KernelBand001 ok (24 s)
+== S16M2T4KernelBand002  750185f6103e77356f892b1f208b17a1db8a6164d148e14476f760016af61ed2  /var/tmp/claude-small/stage/s16m2t4/S16M2T4KernelBand002.lean
+'Euler.Small.S16M2T4.through20327' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T4KernelBand002 peak_rss_kib=1322964
+== S16M2T4KernelBand002 ok (19 s)
+== S16M2T4KernelBand003  fc6fd064ec8f2cb2bea2506a006f36aca5a29649dc02898930ee45c06d92dd18  /var/tmp/claude-small/stage/s16m2t4/S16M2T4KernelBand003.lean
+'Euler.Small.S16M2T4.through21121' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T4KernelBand003 peak_rss_kib=1316708
+== S16M2T4KernelBand003 ok (17 s)
+== S16M2T4KernelBand004  d28775ff572a9849ef79bd4b4c05a0c5ded1ef22b1c9d86da0717971f69605b4  /var/tmp/claude-small/stage/s16m2t4/S16M2T4KernelBand004.lean
+'Euler.Small.S16M2T4.through22707' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T4KernelBand004 peak_rss_kib=1341628
+== S16M2T4KernelBand004 ok (19 s)
+== S16M2T4KernelBand005  ca3cdfaab111764fee3300e051dfc2012db4280b35c59cc16d45ea6620ec9a24  /var/tmp/claude-small/stage/s16m2t4/S16M2T4KernelBand005.lean
+'Euler.Small.S16M2T4.through24974' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T4KernelBand005 peak_rss_kib=1369348
+== S16M2T4KernelBand005 ok (22 s)
+== S16M2T4KernelTerminal  0ba35f648e0136df351ef6cf6814710b93b83d7f076e2c0c909ddea7597a2605  /var/tmp/claude-small/stage/s16m2t4/S16M2T4KernelTerminal.lean
+'Euler.Small.S16M2T4.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T4KernelTerminal peak_rss_kib=1254672
+== S16M2T4KernelTerminal ok (7 s)
+== S16M2T4CoreOk  1233cb43ba675ef6be19a6922a05af675b707e2d918145122768c9b1ae0013ef  /var/tmp/claude-small/stage/s16m2t4/S16M2T4CoreOk.lean
+'Euler.Small.S16M2T4.coreOk' depends on axioms: [propext]
+== S16M2T4CoreOk peak_rss_kib=1987756
+== S16M2T4CoreOk ok (48 s)
+== S16M2T4Linked  fd90938132bdbdfb1e8c7fe29637ef238fe487dd5a0b56ef11472fc83cc27415  /var/tmp/claude-small/stage/s16m2t4/S16M2T4Linked.lean
+'LatinGap.Small.S16M2T4.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M2T4Linked peak_rss_kib=2025032
+== S16M2T4Linked ok (2 s)

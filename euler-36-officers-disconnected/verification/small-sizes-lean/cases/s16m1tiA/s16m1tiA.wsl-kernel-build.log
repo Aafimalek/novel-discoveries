@@ -1,0 +1,29 @@
+manifest 8d92cec08b4fcbace677875e753b540a1507f1ca499d5413c719f4822c0c7f19
+source b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86 FastRupDriver.lean
+source 8f95bef5fbcebb3e9aef5e41daf8c66c721b9713d8bce8d7fd6534c61750d6b6 S16M1TIACoreOk.lean
+source b6ca5708a56eda5f26ad7d9de7ddd0aa6de5967e0af3ded86e6a48725448a6ad S16M1TIAInputs00001.lean
+source fe1a4b94fc70d2b234593c3365a8ad49e6c70c10e6aa1c0ef4049b9bc6e993c7 S16M1TIAKernelTerminal.lean
+source 4a22d1e03b27bd1c04970841e1e47dad4d5157efea42af544ce256b1e4698e01 S16M1TIALinked.lean
+source b282b63a31eea2f1e4cac6ab4818dcaefc43ac4586b94df02cb622fe419120e9 S16M1TIAProofCore.lean
+source bb16c1508af0fe578165c84b6ccc5e4d75d4693d32bfa87fb33399f8607b86cf S16M1TIAKernelTerminal.seeds.lrat
+source 14ca8694616fa98b4513ed264c006c37c0d8918380c51952deda0dd236aa8aa1 S16M1TIAKernelTerminal.steps.lrat
+source 21892e20fd887d7b5b75e136d8819cc1842c1df4b9f172c9e5e2aa8f16063cb0 core.cnf
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== S16M1TIAProofCore  b282b63a31eea2f1e4cac6ab4818dcaefc43ac4586b94df02cb622fe419120e9  /var/tmp/claude-small/stage/s16m1tiA/S16M1TIAProofCore.lean
+== S16M1TIAProofCore peak_rss_kib=1087588
+== S16M1TIAProofCore ok (1 s)
+== S16M1TIAInputs00001  b6ca5708a56eda5f26ad7d9de7ddd0aa6de5967e0af3ded86e6a48725448a6ad  /var/tmp/claude-small/stage/s16m1tiA/S16M1TIAInputs00001.lean
+== S16M1TIAInputs00001 peak_rss_kib=1087072
+== S16M1TIAInputs00001 ok (1 s)
+== S16M1TIAKernelTerminal  fe1a4b94fc70d2b234593c3365a8ad49e6c70c10e6aa1c0ef4049b9bc6e993c7  /var/tmp/claude-small/stage/s16m1tiA/S16M1TIAKernelTerminal.lean
+'Euler.Small.S16M1TIA.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIAKernelTerminal peak_rss_kib=1089308
+== S16M1TIAKernelTerminal ok (1 s)
+== S16M1TIACoreOk  8f95bef5fbcebb3e9aef5e41daf8c66c721b9713d8bce8d7fd6534c61750d6b6  /var/tmp/claude-small/stage/s16m1tiA/S16M1TIACoreOk.lean
+'Euler.Small.S16M1TIA.coreOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIACoreOk peak_rss_kib=1940244
+== S16M1TIACoreOk ok (3 s)
+== S16M1TIALinked  4a22d1e03b27bd1c04970841e1e47dad4d5157efea42af544ce256b1e4698e01  /var/tmp/claude-small/stage/s16m1tiA/S16M1TIALinked.lean
+'LatinGap.Small.S16M1TIA.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== S16M1TIALinked peak_rss_kib=1922916
+== S16M1TIALinked ok (2 s)

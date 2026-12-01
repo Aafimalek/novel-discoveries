@@ -1,0 +1,21 @@
+{
+  "name": "s16m1tiC2",
+  "size": 16,
+  "minimum": 1,
+  "core_sha256": "272ad0c1b56a21dd0f033876a9dba2edfee84dd081e4b5478f7967944f35d971",
+  "lrat_sha256": "7a5b7a64213c6d1420b775b1cfd64226ed126ee85fef03e7d96655485d76ea29",
+  "driver_sha256": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+  "core_clauses": 1027,
+  "additions": 1064,
+  "bands": 1,
+  "hint_budget": 45000,
+  "modules": [
+    "FastRupDriver",
+    "S16M1TIC2ProofCore",
+    "S16M1TIC2Inputs00001",
+    "S16M1TIC2Inputs01025",
+    "S16M1TIC2KernelTerminal",
+    "S16M1TIC2CoreOk",
+    "S16M1TIC2Linked"
+  ]
+}
