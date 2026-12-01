@@ -391,6 +391,20 @@ For the next guarded search, pass
 `--resume checkpoints/C039-seeded-pt1.json.gz` and a fresh output
 checkpoint to the command above.
 
+
+The second 35-second pass expanded 11,508 nodes from that
+checkpoint and added 5,756 exact Farkas leaves. The separate
+checker accepted all 10,650 leaves and counted 17 open nodes.
+The [receipt](logs/C039-seeded-pt2.log) pins the input, command,
+and output SHA-256. For the next guarded pass, set
+`--resume checkpoints/C039-seeded-pt2.json.gz` and use a fresh
+output path.
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/C039-seeded-pt2.json.gz \
+  57d4622e3b2b35fd1c6d328ca2c09370cf10fc61d551f6cbfd1db054de40d2a1 --checkpoint
+```
+
 ## Replay
 
 ```sh
