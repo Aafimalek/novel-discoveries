@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\G}{\mathcal{G}}
+\title{A Lean verification of Heule's 510-vertex unit-distance graph}
+\author{Aafi Khan Malek\\\small Independent researcher, Ahmedabad, India}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We verify that the 510-vertex unit-distance graph in Heule's CNP-SAT
+archive has chromatic number five. Lean checks a packed five-colouring
+on all 2,504 edges and a 41,633-addition refutation of the ordered
+10,529-clause four-colouring formula. The two checks compose into one
+finite-graph theorem with the three standard Lean axioms. A separate
+Lean theorem verifies the squared real distance of every listed edge.
+\end{abstract}
+
+\begin{theorem}
+Let $\G$ have the 510 vertices and 2,504 edges of the pinned graph
+described below. There exists a proper five-colouring of $\G$ and there
+is no proper four-colouring of $\G$. Thus $\chi(\G)=5$.
+\end{theorem}
+
+In Lean the theorem is \texttt{HN.G510.chromatic\_five\_witness}. It
+conjoins existence of a map from \texttt{Fin 510} to \texttt{Fin 5}
+with unequal colours on every listed edge and nonexistence of such a
+map to \texttt{Fin 4}. A colouring using fewer than four colours would
+give a four-colouring by including its colours into \texttt{Fin 4}.
+The graph is Heule's archived example \cite{heule}. A separate result
+gives the stronger lower bound of six for the unrestricted plane
+\cite{plane}. The result here verifies a fixed finite benchmark.
+
+\section{Coordinates and ordered formula}
+
+Each coordinate in the archived input has eight integer coefficients
+over 96 in the basis
+\[
+1,\ \sqrt{3},\ \sqrt{5},\ \sqrt{15},\ \sqrt{11},\ \sqrt{33},\ \sqrt{55},\ \sqrt{165}.
+\]
+The prime square classes of 3, 5 and 11 are independent over the
+rationals. For a subset $a$ of the three primes write $r_a$ for its
+product. Multiplication in the basis uses
+$\sqrt{r_a}\sqrt{r_b}=r_{a\cap b}\sqrt{r_{a\triangle b}}$.
+An exact comparison of squared distances on all $\binom{510}{2}$
+pairs recovers the 2,504 archived edges and verifies all coordinates
+are distinct. Lean separately proves \texttt{HN.G510.real\_edges\_unit},
+the real squared-distance identity for the endpoints of every listed edge.
+
+The Boolean variable for vertex $v$ and colour $c$ is $4v+c+1$, with
+zero-based vertex and colour indices. One clause at each vertex requires
+some colour. Four binary clauses at each edge forbid a common colour,
+and three unit clauses fix the colours of the triangle $(0,3,4)$ to
+$(0,1,2)$. A proper four-colouring can be relabelled to meet the three
+units. Conversely a satisfying valuation gives a proper colouring by
+selecting any available colour at each vertex. The clause count is
+$510+4\cdot2504+3=10529$. The Lean bridge checks clause containment for
+this ordered DIMACS input in 32 bands.
+
+\section{Kernel checks}
+
+The refutation uses reverse unit propagation. To justify an addition,
+the checker falsifies the proposed clause and follows ordered hints.
+A hinted clause with one remaining literal forces that literal. A clause
+with no remaining literal supplies the contradiction. The checked
+sequence contains 41,633 additions and 2,302,997 hints and ends at empty
+clause ID 80,607. The kernel replay has 11 input shards and 52 proof
+bands. It yields \texttt{HN.G510.coreUnsat}. A separate Python replay
+and external DRAT and LRAT checkers verify the pinned trace as well.
+The coverage theorem and the refutation yield
+\texttt{HN.G510.no\_four\_colouring\_via\_raw}.
+
+For the upper bound, let $c_0,\ldots,c_{509}$ be the pinned witness and
+store $W=\sum_{i=0}^{509}c_i8^i$ as a natural number. The colour at $i$
+is computed from $(W\mathbin{\mathrm{div}}8^i)\bmod 8$. Independently
+decoding all digits reproduces the original witness. Lean reduces the
+colour comparisons on the edge shards, then combines the shard checks.
+The packed kernel check completed in 3.49 seconds in the reported
+environment. The final finite theorem composes this witness with the
+refutation. Its axiom audit lists \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+Lean also checks the implication that a finite no-four-colouring theorem
+for this graph rules out a proper four-colouring of the real plane.
+The single module composing the full finite proof with this implication
+reached the interpreter memory limit of the replay configuration.
+
+\section{Reproduction and contributions}
+
+The \href{https://github.com/Aafimalek/novel-discoveries/tree/ccf011baa5b48711fe38fd980f93b6cb8ef3d4dd/hadwiger-nelson/verification/g510-lean}{pinned replay packet}
+contains commands, source hashes and the axiom receipts. It uses Lean
+4.36.0 at revision \texttt{611c117b} and Mathlib at revision
+\texttt{fc4f59e5}. The strict builds used one worker, a 2450 MiB Lean
+memory limit, and warnings treated as errors. The replay instructions
+include the source and certificate inputs and the packed witness generator.
+
+Aafi Khan Malek directed the project. ChatGPT and Codex assisted with
+proof engineering, checker implementation, and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{heule} M. Heule, \emph{CNP-SAT}, pinned repository revision
+\texttt{bb414955}, \href{https://github.com/marijnheule/CNP-SAT/blob/bb414955a6ef5f49f7df2b245b1e778aa67c068a/vtx/510.vtx}{510-vertex input}.
+\bibitem{plane} \emph{The Euclidean plane is not five-colorable},
+23 September 2026, \href{https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026}{manuscript and verification materials}.
+\end{thebibliography}
+\end{document}
