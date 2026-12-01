@@ -56,4 +56,24 @@ replayer checks SHA-256 and the exact source import order, compiles
 the modules serially, and writes the final theorem and its axioms to
 `replay-logs/final-audit.log`. This is a long rebuild; the frozen
 source closure contains 10,440 Lean files including the final audit.
-No Codex was used.
+The earlier kernel-checking record was produced without Codex.
+
+### Strict replay on a shared Windows host
+
+In WSL, pass the fresh extracted tree and the pinned Lean binary to
+`replay-clean-guarded.sh` from this directory. It uses the unchanged
+frozen replayer with one Lean worker, a 2450 MiB Lean limit, and warnings
+treated as errors. Each check waits for at least 2,500,000 KB of free
+Windows memory before starting its per-module timeout.
+
+```sh
+MATHLIB_LEAN_PATH=/absolute/path/to/pinned/objects \
+  bash replay-clean-guarded.sh /absolute/path/to/extracted/source /absolute/path/to/lean
+```
+
+The [strict replay checkpoint](clean149-start.log) records the fully
+verified archive and import inventory, a strict check of `SignedMoment`
+from an empty extracted tree, and the restart after fixing a launcher
+input-stream issue. The full clean rebuild and new terminal axiom audit
+are pending. Only set `RESUME=1` on an interrupted run of the same frozen
+release in the same guarded build directory.
