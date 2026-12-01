@@ -503,3 +503,23 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-pt3.j
 ```
 
 See the [guarded run and independent checker receipt](logs/W039-low45-pt3.log).
+
+### Fourth low45 checkpoint for orientation 039
+
+The 30-second resume expanded 30,175 nodes and added 15,086
+exact Farkas leaves. The producer exited normally after 43.50
+seconds including initialization and output. The separate exact
+checker verified all **45,417 leaves** and counted **26 open
+nodes**. This is a frontier for the unsliced low45 branch.
+The remaining open branch leaves the 149–161 bounds unchanged.
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-pt4.json.gz \
+  f1abedb81e6d090e69b52cecc6b99da85c11df3a5268911717318c918571997e --checkpoint
+(ulimit -v 2500000; timeout 60 nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-pt5-certificate.json.gz" \
+  --seconds 25 --strong 1 --limit 45000 --resume checkpoints/W039-low45-pt4.json.gz \
+  --checkpoint "$WORK/W039-low45-pt5.json.gz")
+```
+
+See the [guarded run and independent checker receipt](logs/W039-low45-pt4.log).
