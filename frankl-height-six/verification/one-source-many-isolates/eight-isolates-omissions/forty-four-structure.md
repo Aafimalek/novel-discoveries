@@ -124,3 +124,19 @@ python3 -B check-budget44-first.py
 
 The [stage](budget44-stage.log), [stream](budget44-first.log),
 and [transfer check](budget44-first-check.log) pin the exact inputs.
+
+The next twelve small-exception projections and exact refinements
+all finished. Six refined lists were empty, so 19 groups remain
+at this checkpoint. The six nonempty groups ((3,17),(3,18),(3,19),
+(4,17),(4,18),(4,19)) have 702, 3,258, 255, 4, 199 and 954
+rows, respectively. Their pinned refined inputs are archived.
+
+The independent refiner now represents each finite incidence by a
+precomputed integer mask. The exceptional-shadow, eligible-five,
+eligible-six, and repeat checks still use the same exact edges
+between layers. It reproduced all twelve second-batch outputs
+and both older budget-42 controls byte for byte. Its largest
+control handled 45,354 projected rows in 2.32 seconds.
+
+[Original bounded projection and refinement](budget44-second.log).
+[Independent integer-mask refinement control](budget44-indexed-control.log).

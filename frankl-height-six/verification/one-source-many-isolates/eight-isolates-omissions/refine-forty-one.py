@@ -18,17 +18,27 @@ def subset(a, b):
     return a & b == a
 
 
-def decode_mask(text):
-    bits = int(text)
-    return frozenset(row for i, row in enumerate(FOURS) if bits >> i & 1)
+def membership_mask(layer, predicate):
+    return sum(1 << i for i, item in enumerate(layer) if predicate(item))
+
+
+TRIPLE_SHADOW = tuple(membership_mask(FOURS, lambda q: subset(t, q)) for t in TRIPLES)
+FIVE_SUBFOURS = tuple(membership_mask(FOURS, lambda q: subset(q, f)) for f in FIVES)
+FIVE_SUPERS = tuple(membership_mask(FIVES, lambda f: subset(q, f)) for q in range(256))
+SIX_SUBFIVES = tuple(membership_mask(FIVES, lambda f: subset(f, s)) for s in SIXES)
+FIVE_BIT = {f: 1 << i for i, f in enumerate(FIVES)}
+
+
+def missing_five_mask(holes5):
+    return sum(FIVE_BIT[f] for f in holes5)
 
 
 @lru_cache(maxsize=16384)
 def independent_number(exceptional, holes5, cap):
-    present5 = set(FIVES) - set(holes5)
+    missing = missing_five_mask(holes5)
     union_has_chain = {
         a | b for a, b in combinations(exceptional, 2)
-        if any(subset(a | b, five) for five in present5)
+        if FIVE_SUPERS[a | b] & ~missing
     }
     for size in range(min(cap, len(exceptional)), 0, -1):
         for group in combinations(exceptional, size):
@@ -39,17 +49,18 @@ def independent_number(exceptional, holes5, cap):
 
 @lru_cache(maxsize=8192)
 def shape(raw):
-    missing4 = decode_mask(raw)
-    exceptional = tuple(t for t in TRIPLES if all(
-        f in missing4 for f in FOURS if subset(t, f)
-    ))
-    eligible5 = tuple(f for f in FIVES if sum(subset(q, f) for q in missing4) >= 4)
-    return len(missing4), exceptional, eligible5
+    mask = int(raw)
+    if mask < 0 or mask >> len(FOURS):
+        raise ValueError("four-hole mask exceeds its layer")
+    exceptional = tuple(t for t, sh in zip(TRIPLES, TRIPLE_SHADOW) if sh & mask == sh)
+    eligible5 = tuple(f for f, sh in zip(FIVES, FIVE_SUBFOURS) if (sh & mask).bit_count() >= 4)
+    return mask.bit_count(), exceptional, eligible5
 
 
 @lru_cache(maxsize=16384)
 def six_choices(holes5):
-    return tuple(six for six in SIXES if sum(subset(f, six) for f in holes5) >= 5)
+    missing = missing_five_mask(holes5)
+    return tuple(s for s, sh in zip(SIXES, SIX_SUBFIVES) if (sh & missing).bit_count() >= 5)
 
 
 def refine(rows, budget):
