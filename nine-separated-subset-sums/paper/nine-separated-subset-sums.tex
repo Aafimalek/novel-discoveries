@@ -146,14 +146,15 @@ determining the exact optimum, and does not settle the conjecture
 for all $n\ge6$. The companion script independently checks the boundary count and
 the classical witness of maximum 161. The written proof cites the
 published integer optimum. Separately, the
-\href{https://github.com/Aafimalek/novel-discoveries/tree/research/lean-rounding/nine-separated-subset-sums/verification/lean-real-149}{Lean 4.36.0 development}
+\href{https://github.com/Aafimalek/novel-discoveries/tree/76beffd491584923083c1c3d8f2abe637dde12a3/nine-separated-subset-sums/verification/lean-real-149}{Lean 4.36.0 development}
 checks the full real statement, including the real-to-integer
 reduction and every required integer exclusion. The final theorem
 \texttt{separated\_nine\_at\_least\_149} has no input beyond positivity
 and unit separation, and its axiom audit reports only
 \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 The frozen source closure makes the proof replayable; the development
-was checked in its pinned Lean/Mathlib environment. This does not
+was checked in its pinned Lean/Mathlib environment. A fresh build of every
+module from the extracted archive remains to be run. This does not
 determine the exact real optimum, and the paper has not been peer
 reviewed.
 
@@ -161,7 +162,7 @@ reviewed.
 Aafi Khan Malek selected and directed the research project and requested
 the repository and verification workflow. ChatGPT assisted with the
 literature search, proof development, manuscript, and verification
-script. Codex was not used.
+script. Codex checked the submission build and prepared the source archive.
 
 \begin{thebibliography}{9}
 \bibitem{harper} L. H. Harper, Optimal numberings and isoperimetric
