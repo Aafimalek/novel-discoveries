@@ -16,8 +16,9 @@ We verify that the 510-vertex unit-distance graph in Heule's CNP-SAT
 archive has chromatic number five. Lean checks a packed five-colouring
 on all 2,504 edges and a 41,633-addition refutation of the ordered
 10,529-clause four-colouring formula. The two checks compose into one
-finite-graph theorem with the three standard Lean axioms. A separate
-Lean theorem verifies the squared real distance of every listed edge.
+finite-graph theorem. Lean also checks that the graph's real unit
+edges rule out a proper four-colouring of the plane. Both conclusions
+use only the three standard Lean axioms.
 \end{abstract}
 
 \begin{theorem}
@@ -33,7 +34,7 @@ map to \texttt{Fin 4}. A colouring using fewer than four colours would
 give a four-colouring by including its colours into \texttt{Fin 4}.
 The graph is Heule's archived example \cite{heule}. A separate result
 gives the stronger lower bound of six for the unrestricted plane
-\cite{plane}. The result here verifies a fixed finite benchmark.
+\cite{plane}. The result here verifies the archived benchmark and its plane obstruction.
 
 \section{Coordinates and ordered formula}
 
@@ -84,19 +85,22 @@ environment. The final finite theorem composes this witness with the
 refutation. Its axiom audit lists \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-Lean also checks the implication that a finite no-four-colouring theorem
-for this graph rules out a proper four-colouring of the real plane.
-The single module composing the full finite proof with this implication
-reached the interpreter memory limit of the replay configuration.
+The real embedding uses square roots constructed from the least-upper-bound
+property. Restricting any proper plane colouring to these coordinates
+would give a proper colouring of the graph. The audited theorem
+\texttt{HN.G510.unit\_distance\_plane\_requires\_five} rules out every map
+$\mathbb{R}^2\to\{0,1,2,3\}$ assigning distinct colours at unit distance.
 
 \section{Reproduction and contributions}
 
-The \href{https://github.com/Aafimalek/novel-discoveries/tree/ccf011baa5b48711fe38fd980f93b6cb8ef3d4dd/hadwiger-nelson/verification/g510-lean}{pinned replay packet}
+The \href{https://github.com/Aafimalek/novel-discoveries/tree/76052afeda019f352b950b91eb1cc958fcdc24f3/hadwiger-nelson/verification/g510-lean}{pinned replay packet}
 contains commands, source hashes and the axiom receipts. It uses Lean
 4.36.0 at revision \texttt{611c117b} and Mathlib at revision
 \texttt{fc4f59e5}. The strict builds used one worker, a 2450 MiB Lean
 memory limit, and warnings treated as errors. The replay instructions
 include the source and certificate inputs and the packed witness generator.
+The plane composition passed in a fresh overlay. A repeat run hit the
+same configured memory cap during the final import.
 
 Aafi Khan Malek directed the project. ChatGPT and Codex assisted with
 proof engineering, checker implementation, and manuscript preparation.
