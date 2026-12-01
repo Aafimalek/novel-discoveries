@@ -1,0 +1,108 @@
+bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE"
+Lean 4.36.0 @611c117b, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Serial -j1 -M2450 -DwarningAsError=true; 10,529 ordered DIMACS clauses.
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  /var/tmp/codex-hadwiger/formula-build/G510Edges.olean
+da625cec4d020e0ea315c6fea08e2406748ed5f7e4d83b94797fd6abfdf7e31c  /var/tmp/codex-hadwiger/formula-build/ColourCNF.olean
+d6517fb64ee3836dfb615663f1bc1605c4cfb31d0dbb6544c22e395a1973c72c  /var/tmp/codex-hadwiger/formula-build/G510ProofCore.olean
+'HN.G510.no_four_colouring_of_coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.RawBridge.bridge02' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge03' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge04' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge05' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge06' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge07' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge08' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge09' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge10' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge11' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge12' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge13' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge14' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge15' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge16' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge17' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge18' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge19' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge20' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge21' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge22' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge23' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge24' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge25' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge26' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge27' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge28' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge29' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.bridge30' depends on axioms: [propext, Quot.sound]
+'HN.G510.RawBridge.core_subsumed' depends on axioms: [propext, Classical.choice, Quot.sound]
+6a8311006fbe34b6ad64604eea2c7b54eb66e294821fc6a799746947f871f78f  G510GraphBridge.lean
+486bda87d341b1456882f2589d95701bb08b4a7f40bc770ba5fa1d6aae773dd7  G510GraphBridge.olean
+082540b6a72f6e46eb0e907bea728cc00b40cfcf32f988964eeb35396ef22a50  G510RawBand00.lean
+05335780b0c3785f30ee2fd51e41647111e44400bf18b7a7e6077de8c60b53e5  G510RawBand00.olean
+02b4210f5869513f821850b022b6b61227aa22271203116e7e50783872d5f6ce  G510RawBand01.lean
+91cdeb5008a035270008a1bb81a89e3b9768c82e83f262b53ce70e3571d0182e  G510RawBand01.olean
+d37539003a93af81e6500cf145f77b3e9ca6c8d31bec6a4ca3083ea3791c5f2f  G510RawBand02.lean
+cfbe214a223c01a5d2266eaa56220c05c858c224f8c93c9784bfcd807db6b558  G510RawBand02.olean
+94d540536efc0b0f8972454f19d5f5124439ac3340f3dbde91f234034518503e  G510RawBand03.lean
+8c7f5b8b776e4dcb8921357a16fdc26eb979aa578426b9ea0c7f0f25b6d4bb9d  G510RawBand03.olean
+057d5d5835a3e617050dcb44185d0072e80b6673e4682f7b8f37a87c79530250  G510RawBand04.lean
+a6552475744479c6bd5ff94958e0c760e61aebbe158f59d297e2bc4c7e2b07cf  G510RawBand04.olean
+27bdefa6e959210458f107f9b29fd22a21026527063858b698b830965d8c60a1  G510RawBand05.lean
+d089750e7881f8896b89c83f2bc26c81e15a36c0e41f7df5eebadadd9ccd0a44  G510RawBand05.olean
+9f7422d0adcd3315c8df50bd5f72062f8c26f7d031533ff74877c0382eae4a07  G510RawBand06.lean
+c175c6d557db993b4eabbb847125bab5169e3a7a65435cccfe6ef42058d7f62a  G510RawBand06.olean
+a77911b328a12073034738aabba6951ca81271f375dbabe5bf604a00cc5b1c0f  G510RawBand07.lean
+aca29f43b41ec834881acf90a1d7a6ef1cbf92ec6e7e0bfff2547f2d0f131f46  G510RawBand07.olean
+40abb7b7a7ce652eeb8fcda0817c1ac1f9de60c3ef69a6884d65239ba93424b9  G510RawBand08.lean
+8295f7eda1e519e7c87034742bab354a977a7175ed783449dc1c379f68052aeb  G510RawBand08.olean
+b6129fad9a62a488b0e6c4cecfdae70d8ee8cf5fb72edd875f65ac4b1e887025  G510RawBand09.lean
+5fb46e193f6c0bed8171eda39f80ca8621fbd6301754d6aa98b8492c15e6df9d  G510RawBand09.olean
+9222582c29faee2f52b134788dda16edc9fde08127d06f95a7f387a90cb05c71  G510RawBand10.lean
+29afda4cb68f812a4b3c98c51492306fb9d8866b9d6034f24617d89b10559d8a  G510RawBand10.olean
+94c0bd371dd4b6cfeb68ff01c6ab6a4be4b2bc2279c27cf8add300eb44f97291  G510RawBand11.lean
+39ff88da3902e26a37c77482f3d44959e1a41127046b6e4e8b7d5c5161178bab  G510RawBand11.olean
+c3b2c12674a3dca17fa8a7b832959d120924bbbc188142142d717156cf1cd477  G510RawBand12.lean
+bae2fca045b37fe5488703e3ca4262056991ab5415a5fe9de645f30eb3a2403f  G510RawBand12.olean
+9a31071a64a3c07026df5d9af72f83a2d3d91a76ce5da060dde0037c19f75d35  G510RawBand13.lean
+cde4fc49540e3ea9860c7e4bc24acca49322588a9afc3cea849fd059b1e22d85  G510RawBand13.olean
+404af49470c96a8ee7107970bb55db8751064699c2a2b5f630fde42a981360b2  G510RawBand14.lean
+a2c41ef53b0cde01e71753cdf306368a76545fc1d547be5bbf61a44486167eba  G510RawBand14.olean
+1965d519a17484833658e082f8dd1c5d992c6b88e5fbbb2c628ce7cae491388d  G510RawBand15.lean
+863eef6c7ce96636ad2ad4f9efd7983642afacdb1377e32c15df8991148086e5  G510RawBand15.olean
+af8dc8b80e939964edb0e864530f31f6134dd2cff195f50edbc4fa4629174954  G510RawBand16.lean
+829dcfd4ed21e9933a45bc01d23e3913793986ca4c7b0e6e51eeaaca9ae306be  G510RawBand16.olean
+3520e3e6cd745d1e884b429db28d8103be2dd3b015727fe2138b7ff072a77565  G510RawBand17.lean
+fc4c495d0b97e37151a315aff9bc3b02ad1fe9e9fcc6fdd57f6add3dbcfc76c6  G510RawBand17.olean
+3dcbb0c3c32bbc23c0309a24abef993d1ba130bb46e0325e946cbed4f1568796  G510RawBand18.lean
+a87e196e925fc3812fdfe385d62ba7a84d6b69febed669e02f4aa7042083154e  G510RawBand18.olean
+a79f133fd31b7792af79b3ef09ee0fc30181b7d65e64974176b6d4fb371bb177  G510RawBand19.lean
+86a766acd71914a3fd6763071751e69fe62182edfef0f4b3f338de320718e3e9  G510RawBand19.olean
+38fcfe32bd846da376c613aa9739aac313875684669b9cbb6aa0debe8862ab71  G510RawBand20.lean
+39def2ca61c17fbaa4a4224c3ed6394b12a05fcce9544cc92e9c48d8d6c06807  G510RawBand20.olean
+c348f21ef3ae7e9db8da25d492dc07fc04c3b637ddd1665e0ec896708ffa2942  G510RawBand21.lean
+a79537a8de5f74329d1183ce023bc13646fc90fc680f0309c37407585439c676  G510RawBand21.olean
+91b2d7debca9c2140d01b5b1cce2360acbaad90a0f94a0666b4788bb5b464dfd  G510RawBand22.lean
+b19d0f608bdbee37fcbf6166ba1c402d8c4f5bc969da69ede853eb1cb5583703  G510RawBand22.olean
+66092cf37fca2e2a03f65edc99b7399bb0c735a91ce7a4e7383d16d35418d6fe  G510RawBand23.lean
+2799562df169364c300877f1eedaba70f5fb6a9303291cd6c4d0570ef4779e1d  G510RawBand23.olean
+c293b16773de2dd40204753c5e59337dbdec4be372a23a83b9cbc97ab3474dc7  G510RawBand24.lean
+54f97b91a9877438af1b42f3b2f22b2bd3a426a626f5852a69e214c46c3dce54  G510RawBand24.olean
+d78ed8b4f634c26f0d4c0a055392b02ca8e61eacf2c395a4246c7b17d6b40150  G510RawBand25.lean
+8a5ff00f0520b7d534def55027cefb23e88e215a012beeed42c1940a7d85aab2  G510RawBand25.olean
+a73cb9f23ca5913c3d4ee49de8c14b07e925500fb4a5acaba667161469f5e56f  G510RawBand26.lean
+79426cbea925c24a69782b90563bc88684d6b0ee1a8d89e71471192e4b414011  G510RawBand26.olean
+ea1d60edb5d84613e9559f31a53dac32ea17156390a32b9aee8fe1e506c4f436  G510RawBand27.lean
+1caa9fc981ca5ede5c7c48e06fe8b04a3f63564f0bdcc7fefeef9203cc152a2c  G510RawBand27.olean
+efca092c14dc5145144a77eb96ef41ef12849d27828ff222ec3fd183b10d2f97  G510RawBand28.lean
+a8754704ed329e563e41d180e6e4a203b8ccd9760337b231b625bbe808ca6748  G510RawBand28.olean
+30cd7303726829afa46fd4b22250c5bfc81df01b0e5141b827b02b45dbb9b5db  G510RawBand29.lean
+996080e515d2ef7054bf35b70b3e61e19492afac2f29f0c16adc29afd659b9ad  G510RawBand29.olean
+21403147ce1b4098bbdcaf4c585ccefc831a5f62d4ac63c18a87934563475a85  G510RawBand30.lean
+08c23f50790aa8e7ce1b6daddf4b2fc7ae42da67bb9463d82e51afd372df7e98  G510RawBand30.olean
+e43e52144d9256782ec6635dbe65ee45dc940fc80b902b3b9cda51a1da440826  G510RawBand31.lean
+2ca6c0f61812d6cee110983fd46bb5149c7d95a5386120f344cb7fa7b37df0e8  G510RawBand31.olean
+7c473fd9703a548edb1f495499d8119d968ce47e2bf4393e1e366567b5016dcc  G510RawBase.lean
+6be87c59a9560b21361cca1df6c6af551170825276c663cf8bd85501627cdc0a  G510RawBase.olean
+229ef6df0b34ebf9a0e11a2ac8ad5b1e3ffe79b343d5d318e9a743b45dcf68e5  G510RawBridge.lean
+2697c889e73a9443342650912337c2858cad99ce8a39187d6d571d02c46f2894  G510RawBridge.olean
