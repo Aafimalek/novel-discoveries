@@ -8,7 +8,7 @@
 \author{Aafi Khan Malek\\
 \small Independent researcher\\
 \small\href{mailto:aafimalek2032@gmail.com}{\texttt{aafimalek2032@gmail.com}}}
-\date{27 November 2026; revised 30 November 2026}
+\date{27 November 2026; revised 30 November and 1 December 2026}
 \begin{document}
 \maketitle
 
@@ -17,8 +17,9 @@ The smallest maximal partial arrangement of Euler's 36 officers has 18
 officers. The upper construction was already known. We prove the lower bound
 by a finite case split and independently replayed SAT certificates. In
 particular, the size-17 exclusion uses 56 normalized instances. The
-certificate generators and case reductions accompany the paper. The upper
-construction is verified in Lean; the full lower bound is not.
+certificate generators and case reductions accompany the paper. The whole
+theorem, lower bound included, is also checked by the Lean~4 kernel in a
+single environment, with every SAT certificate replayed inside the kernel.
 \end{abstract}
 
 \section{Problem and result}
@@ -34,6 +35,8 @@ orthogonal partial Latin squares of order six \cite{dgy25}.
 Every maximal partial arrangement contains at least 18 officers, and one
 contains exactly 18.
 \end{theorem}
+Section~\ref{sec:lean} describes a complete Lean formalization of this
+theorem, which does not depend on the SAT encoder described below.
 
 \paragraph{The known upper bound.}
 For $c=0,1$ and $a,b\in\mathbf F_3$, use the words
@@ -58,8 +61,7 @@ and the degrees of its labels sum to the number of selected words.
 
 The \href{https://github.com/Aafimalek/novel-discoveries/tree/research/euler-order16/euler-36-officers-disconnected}{companion
 repository} gives the size-14 and size-15 exclusions and the size-16 audit.
-The size-14 structural lower bound, before those exclusions, is separately
-formalized in Lean. We treat the remaining size~17 below.
+Section~\ref{sec:lean} gives an independent Lean proof of these sizes. We treat the remaining size~17 below.
 
 \paragraph{Unused labels.}
 Suppose one group contains a degree-zero label. On the other three groups,
@@ -71,8 +73,8 @@ $e(u)+e(v)\le6$. There are $M=36-17=19$ missing edges between any two groups.
 Summing over these edges gives a combined squared-degree sum at most
 $6M$. The two sums of degrees are both $M$, so Cauchy--Schwarz gives a
 combined squared-degree sum at least $2M^2/6$, forcing $M\le18$.
-This rules out degree zero. A corresponding lower bound follows in Lean
-from the earlier matching inequality.
+This rules out degree zero. This argument is formalized in Lean
+(Section~\ref{sec:lean}).
 
 \paragraph{Degree one.}
 With minimum degree one, choose a degree-one label and normalize its
@@ -114,7 +116,7 @@ the refutations used here are those of the corrected formulas described
 in the correction paragraph below. A larger minimum degree would force at least 18 words
 directly from one group's degree sum.
 
-\section{Independent verification}
+\section{Independent verification}\label{sec:verify}
 The CNF encoding selects exactly 17 words, defines pair use from those
 words, enforces pair uniqueness, and prohibits any candidate with all
 six pairs unused. The case constraints fix labels or enforce necessary
@@ -125,8 +127,8 @@ reproduction commands, and an independent verifier. All $56$
 size-17 refutations passed DRAT-trim after generation with Kissat.
 The certificate binaries are generated on demand, not bundled.
 The upper witness was also checked in Lean 4.36.0 in
-\texttt{EulerOfficers.exists\_maximal\_eighteen}. The lower-bound SAT
-certificates and the full encoding have not been checked in Lean.
+\texttt{EulerOfficers.exists\_maximal\_eighteen}. The lower bound is
+formalized separately (Section~\ref{sec:lean}).
 This note has not been peer reviewed.
 
 \paragraph{Correction (30 November 2026).}
@@ -145,15 +147,58 @@ theorem, is unchanged. The corrected formulas, their hashes, the proof
 hashes and the replay commands are in the
 \href{https://github.com/Aafimalek/novel-discoveries/tree/research/claude-euler-paper-20261130/euler-36-officers-disconnected/verification/order17-exact/anchor-order-check}{correction audit}.
 The issue surfaced while formally linking these cases to the geometry
-in Lean. That work also checks, in Lean, that the corresponding clauses
-are justified in the zero-overlap and two-neighbors cases.
+in Lean. The Lean proof of Section~\ref{sec:lean} proves every clause it
+uses, so it does not rely on this correction.
+
+\section{Lean formalization}\label{sec:lean}
+Added 1 December 2026. The theorem is checked by the kernel of Lean~4.36.0
+with Mathlib in one environment of about 2{,}300 project modules:
+\begin{verbatim}
+theorem euler_officers_minimum :
+    IsLeast {n : Nat | exists D : Design 6,
+      Linear D /\ Saturated D /\ D.card = n} 18
+\end{verbatim}
+A \texttt{Word 6} is a map from the four coordinates (row, column, rank,
+regiment) to $\{0,\ldots,5\}$, and a \texttt{Design 6} is a finite set of
+words. \texttt{Linear} says that two words agreeing in two distinct
+coordinates are equal. \texttt{Saturated} says that every word in
+$\{0,\ldots,5\}^4$ contains a used pair. These are the notions of
+Section~2, so the formal statement is the theorem above. The only axioms
+reported by \texttt{\#print axioms} are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. There is no
+\texttt{sorry}, no added axiom and no call to native code.
+
+The witness is the construction above. The lower bound
+\texttt{eighteen\_le} combines three parts.
+\begin{itemize}
+\item Sizes at most $13$ are excluded by a structural degree argument.
+\item Sizes $14$--$16$ use a normalization and case split developed for
+      the formalization. It is not the companion audit's formula set.
+\item Size $17$ follows the case split of Section~2. Degree zero uses
+      the Cauchy--Schwarz argument. Degree one and each of cases~1--5
+      prove that a design would yield a model of an explicit CNF.
+\end{itemize}
+Each clause of these CNFs is proved valid for designs in Lean, so no
+encoder output is trusted. Each CNF is then refuted by replaying a
+pure-RUP LRAT certificate, from CaDiCaL or Kissat, inside the kernel.
+For cases~3--5 the formulas are first strengthened by additional
+degree clauses, also proved valid in Lean. These say that a label's
+degree equals its number of used neighbours in every other coordinate.
+They reduce the certificates for the eleven formulas of these cases from
+about $1.08$ billion hints in total to $7.5$ million. The solvers only propose
+certificates, and the kernel checks them, so no external solver or
+checker is trusted. The final audit module, \texttt{EulerMinimumAudit},
+builds in under four minutes with about 11\,GB of memory. The sources, build logs and SHA-256 receipts are in the
+\href{https://github.com/Aafimalek/novel-discoveries/tree/research/claude-euler-strengthen-20261201/euler-36-officers-disconnected/verification/order17-lean-strengthen}{Lean
+audit}.
 
 \paragraph{Contributions and AI disclosure.}
 Aafi Khan Malek selected and directed the research project and requested
 the verification and publication workflow. ChatGPT assisted with this
 extension's case analysis, computational proof, manuscript, and local
 verification. Codex was not used for this extension. Claude (Anthropic)
-assisted with the 30 November correction and the accompanying Lean work. The companion
+assisted with the 30 November correction and with the Lean formalization
+of Section~\ref{sec:lean}. The companion
 repository retains the attribution of earlier work.
 
 \begin{thebibliography}{9}
