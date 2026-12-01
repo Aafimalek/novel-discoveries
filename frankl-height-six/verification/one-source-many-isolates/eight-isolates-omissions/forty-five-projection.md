@@ -36,9 +36,10 @@ formerly left the group (t, a) = (1, 17) at budget 45. Its only possible
 rank counts are (a, b, c, d) = (17, 14, 1, 13). The new exterior cap
 excludes this tuple because 4 × 14 + 30 = 86 > 85 = 5 × 17.
 
-The [42 remaining groups](budget45-remaining-groups.json) require exact
-projection or new structural cuts. This checkpoint is a written bound and
-an exact group computation. The full 45-omission exclusion remains open.
+The [42-group input ledger](budget45-remaining-groups.json) records this
+stage before exact projection. See the [current status](README.md#current-lower-bound)
+for groups excluded by later checks. The full 45-omission exclusion remains
+open.
 
 ```sh
 python3 -B check-budget45-one-six.py

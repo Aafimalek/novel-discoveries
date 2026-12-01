@@ -127,4 +127,8 @@ At budget 45, the [two-six](forty-five-two-sixes.md) and
 [three-or-more-six](forty-five-three-sixes.md) reductions show that
 at most one six can be missing. The [one-six exterior incidence
 bound](forty-five-projection.md) eliminates the last group with just
-one exceptional triple. Forty-two projection groups remain.
+one exceptional triple. Exact independent replays then excluded
+[all six two-exception groups](forty-five-two-exception.md) and
+[four small three-exception groups](forty-five-three-small.md).
+Thirty-two groups remain at budget 45. The next group has three
+exceptional triples and sixteen missing fours.
