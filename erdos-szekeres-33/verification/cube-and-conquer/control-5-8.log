@@ -1,0 +1,21 @@
+# control pipeline run 2026-11-29T19:21:34Z
+5bcd109d3bd5d0181d33048d27503792cf798b59df847121dad0bb895a551c71  anchor-5-8.cnf
+7af922816deb724feba81b32159ce48c47b6ce51be3a6289747008ab35e04bfa  /var/tmp/claude-tools/kissat/build/kissat
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  /var/tmp/claude-tools/drat-trim/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
+1 2 0
+1 -2 0
+-1 3 4 0
+-1 3 -4 0
+-1 -3 0
+conquer finished: 5 checked of 5 leaves
+{"leaf": 1, "cube": "1 2", "kissat_exit": 20, "seconds": 0.26, "cnf": "39319497e5509c4522434b65779a588695eab6ba07e550fd7
+{"leaf": 2, "cube": "1 -2", "kissat_exit": 20, "seconds": 0.17, "cnf": "1a49333667aa1bfc240b06392dc0d4ee2c8433b6d0019bd2
+{"leaf": 3, "cube": "-1 3 4", "kissat_exit": 20, "seconds": 0.15, "cnf": "ffbb6e4683a7dbf28b4497e6977189e0dbbd339b4eceda
+{"leaf": 4, "cube": "-1 3 -4", "kissat_exit": 20, "seconds": 0.15, "cnf": "5ee1c1941bdb4102dab6955b39c555b73cf0d11bd0640
+{"leaf": 5, "cube": "-1 -3", "kissat_exit": 20, "seconds": 0.23, "cnf": "7b70473f52e0e91d41307a931d729268faa851eb86110d7
+composed 5 leaves, 4 inner nodes, 522 lemmas, final id 1522
+8a18b07ab82bf51670782ad0627242eb0bf263ed20cae7f9d7015ab491e3999b  composed.lrat
+c VERIFIED
+# negative: drop leaf 4
+ValueError: missing subtree (-1, 3, -4)

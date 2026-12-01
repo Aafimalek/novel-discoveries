@@ -1,0 +1,28 @@
+4.0.4
+7af922816deb724feba81b32159ce48c47b6ce51be3a6289747008ab35e04bfa  /var/tmp/claude-tools/kissat/build/kissat
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  /var/tmp/claude-tools/drat-trim/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
+Command: timeout 29 nice -n 10 kissat --unsat --factor=false negative.cnf receipts/negative.drat
+2af7cedb967b9237b0e3dd00d8e8ed4e2b19b034986de366f14c4421bec130ea  negative.cnf
+Kissat exit 124
+c focused glue 17   used  10 clauses  1.03% accumulated 90.69% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:         60375040 bytes         58 MB
+c process-time:                            20s              19.99 seconds
+c raising signal 15 (SIGTERM)
+41c269683c77bca0d632126297cb4eb38f994dd9246cf8a8fe2a6842464bea35  receipts/negative.drat
+1048576 receipts/negative.drat
+Command: timeout 29 nice -n 10 kissat --unsat --factor=false positive.cnf receipts/positive.drat
+0e8b108057f32f744675e57a8d8fb7c1e76b3bd8eaf32bca0332e0a7d9468c5a  positive.cnf
+Kissat exit 124
+c focused glue 15   used  21 clauses  1.75% accumulated 90.34% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:         59801600 bytes         57 MB
+c process-time:                            16s              15.67 seconds
+c raising signal 15 (SIGTERM)
+c070e02c1122fb33942d213bff567c1a6fb874525e5a062786d4c312337f6ee2  receipts/positive.drat
+1048576 receipts/positive.drat

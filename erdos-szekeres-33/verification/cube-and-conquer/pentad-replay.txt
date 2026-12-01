@@ -1,0 +1,45 @@
+Python 3.13.17; gate inputs and script hashes use LF bytes.
+Parent SHA-256: 7f79b4e0e4186450489292b4cf823b75b0d85e7c70cae14d4ab0fbbf61cccd95.
+Manifest SHA-256: 032fcf990bee1edd263c8b722114f9f6e8d4be8572558185ce5c6432fe10d1e0.
+Repeated staging reproduced the exact manifest.
+
+Source SHA-256:
+b2bf029ce72dd6fee02caa10cb8fefccc9a1e127368e070fe1ebc4037c55a9e7 stage_pentad.py
+ed62ffb5a2e4c3f6788991fc84c4fef13c2ca500c9c3d7d195ede7a43ee8a7e8 verify_pentad.py
+5b7dd9f8d6555c90c583a0289ad4f9d5a56b47dcac4670122350972565a6e883 verify_tree.py
+
+Canonical root SHA-256 and leaf-list SHA-256:
+0000 c01705d87261900d78b3037f21aae001f9bb47a8982cd358638670c8d669c6de e711c74d5df6da50a88dd0e1ab6daa556a1773f6ad1c81d5c3b73c4d98144c8d
+0001 d4e440d8924732db3bfd65b44143e2cd990f8b0e0f880d3743aa17b99c50ec37 b1be422e7b19822d63f309d2c72c406716a6d558a24275bad16dc607dbf8dd39
+0011 537785df9877a38713be6f0771307b5b8314b6ce69db54daead03cad73e54102 513affafa72c571fe943649424c9271ef19fb22fc0a0ec7e61358f77bdade75c
+0111 c1cafd01f6b2b42767c3b9bb719f6ad9d31bd0961bb23b308e456b431662dbd7 e54c2cc87a5ffaa1d747658046d46b85cb1d35e8f1a0835495d6c3355ae3a2f0
+1111 d9bb73c7bb6bcaca32d2caeb73c4f78a97f889f01a7575d2da30c33de82674a6 f9c3572dc556a418b32512483a63a05d97bf7fd5686192b7559f407a4ff5159a
+
+python3 -B stage_pentad.py TARGET OUT
+0000: 23 leaves, 14 packet-RUP, 9 open
+0001: 22 leaves, 15 packet-RUP, 7 open
+0011: 24 leaves, 16 packet-RUP, 8 open
+0111: 22 leaves, 15 packet-RUP, 7 open
+1111: 23 leaves, 14 packet-RUP, 9 open
+
+python3 -B verify_pentad.py TARGET OUT
+0000: exact ordered root, complete tree, 14 packet RUP, 9 open
+0001: exact ordered root, complete tree, 15 packet RUP, 7 open
+0011: exact ordered root, complete tree, 16 packet RUP, 8 open
+0111: exact ordered root, complete tree, 15 packet RUP, 7 open
+1111: exact ordered root, complete tree, 14 packet RUP, 9 open
+114 leaves, 74 packet-RUP, 40 open across five roots
+
+python3 -B verify_pentad.py TARGET OUT --extract 0011 1 OUT/pilot-rup
+Leaf 0011:1 DIMACS SHA-256 2b53cf52c0021a74b9124f0c9fe604f768f832a1a04b76f067310b11066fbf54.
+Leaf 0011:1 LRAT SHA-256 b2097c34d048b898325978413d83f30c0d0da7d971b4024ad5ce3b651a237ac5.
+python3 -B verify_pentad.py TARGET OUT --extract 0011 2 OUT/pilot-open
+Leaf 0011:2 DIMACS SHA-256 8cd23830329cdb8b0f6f875aff4829935079c9abfd45906d159e5e6800a0d5ee.
+
+For k in 1..4, python3 -B complete_tree.py hardness/levelK.icnf > OUT/diagnostic-K.leaves.
+python3 -B verify_tree.py OUT/diagnostic-K.leaves --variables 37365
+Each checked 1024 leaves, 1023 inner nodes, maximum depth 10.
+python3 -B verify_tree.py calibration-6-16/leaves.txt --variables 3338
+Checked 245 leaves, 244 inner nodes, maximum depth 8.
+Removed last leaf from cube-0011.leaves and reran verify_tree.py; rejected.
+ValueError: incomplete or inconsistent sibling pair at (240,)

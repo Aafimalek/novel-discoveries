@@ -1,0 +1,13 @@
+7191c5d97fcccff3048bcba48a8b95eea23419153581502ec59c252951f6124b  select_global_unit_split.py
+0000: exact ordered root, complete tree, 14 packet RUP, 9 open
+0001: exact ordered root, complete tree, 15 packet RUP, 7 open
+0011: exact ordered root, complete tree, 16 packet RUP, 8 open
+0111: exact ordered root, complete tree, 15 packet RUP, 7 open
+1111: exact ordered root, complete tree, 14 packet RUP, 9 open
+114 leaves, 74 packet-RUP, 40 open across five roots
+Leaf 0000:18, variable 4285; minimum incremental propagation 56.
+Parent propagation 8779; signed propagation {-4285: 8836, 4285: 8835}.
+5d45eba36d66f97bc2a91e6ff6734fea00f9145c63c9bd3701273a6c9c3d11ef  base.cnf
+2af7cedb967b9237b0e3dd00d8e8ed4e2b19b034986de366f14c4421bec130ea  negative.cnf
+0e8b108057f32f744675e57a8d8fb7c1e76b3bd8eaf32bca0332e0a7d9468c5a  positive.cnf
+Checked 2 leaves, 1 inner nodes, maximum depth 1

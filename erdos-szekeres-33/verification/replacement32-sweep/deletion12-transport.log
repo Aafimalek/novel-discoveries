@@ -1,0 +1,48 @@
+Initial ordered stage with the original per-field serializer
+Python 3.14.4
+f72c754dbfddf61cf8382ba00a2652a82bcb083b4d75fc56b2ef0bf361c124f3 ../extension32/points.csv (LF)
+3109f44456ce185bf2365b450b231ea9c8abc34bf059d66013132c99525c4741  stage.py
+dadcd106ba164f7637e6c86229d63ae9e74ae7d9a68cfd1bf390e73de730699f  ../extension32/extension32.py
+9a2e67cd014b069455e7dfd41f53b9b6ef829c1016b3723b1306bd0144fb43cc  ../extension32/signotope_cnf.py
+ca38cd476c15f5b935bf199245b3e176885ce413385b09c5c2a08a97abb5bdf8  replace15-15-16.drat.gz
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  /var/tmp/claude-tools/drat-trim/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
+timeout 35 nice -n 10 python3 -B stage.py ../extension32/points.csv 15 15 16 "$scratch/delete15.cnf"
+Command exited with non-zero status 124
+elapsed_s=35.08 peak_rss_kib=65684 exit=124
+
+Retry using one write per clause
+Python 3.14.4
+f72c754dbfddf61cf8382ba00a2652a82bcb083b4d75fc56b2ef0bf361c124f3 ../extension32/points.csv (LF)
+b5d7e012330ab0aec59aab4944a62ddafe1f9297a3ca83fb1c2d52c1743b3ecc  stage.py
+dadcd106ba164f7637e6c86229d63ae9e74ae7d9a68cfd1bf390e73de730699f  ../extension32/extension32.py
+9a2e67cd014b069455e7dfd41f53b9b6ef829c1016b3723b1306bd0144fb43cc  ../extension32/signotope_cnf.py
+ca38cd476c15f5b935bf199245b3e176885ce413385b09c5c2a08a97abb5bdf8  replace15-15-16.drat.gz
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  /var/tmp/claude-tools/drat-trim/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
+timeout 45 nice -n 10 python3 -B stage.py ../extension32/points.csv 15 15 16 "$scratch/delete15-batched.cnf"
+Removed original point 15; insert at final sorted positions (15, 16)
+961 new orientation variables, 9455 new four-set bits
+57660 local clauses, 42618 old convex pentagons, 33015 old convex hexagons, zero old convex heptagons
+10416 variables and 166308 clauses
+SHA-256 99611b76cbc22b72c9029fbe4f2a729e6116eb16941b8d9f52f8a6bbb8c35819
+timeout 45 nice -n 10 python3 -B stage.py ../extension32/points.csv 12 15 16 "$scratch/delete12-batched.cnf"
+elapsed_s=40.79 peak_rss_kib=79360 exit=0
+Removed original point 12; insert at final sorted positions (15, 16)
+961 new orientation variables, 9455 new four-set bits
+57660 local clauses, 42618 old convex pentagons, 33015 old convex hexagons, zero old convex heptagons
+10416 variables and 166308 clauses
+SHA-256 99611b76cbc22b72c9029fbe4f2a729e6116eb16941b8d9f52f8a6bbb8c35819
+elapsed_s=33.65 peak_rss_kib=79084 exit=0
+cmp accepted the two freshly staged DIMACS files
+/var/tmp/codex-erdos/deletion12-transport/delete12-batched.cnf: OK
+timeout 35 nice -n 10 drat-trim delete12-batched.cnf archive.drat -L delete12.lrat
+elapsed_s=19.06 peak_rss_kib=80088 exit=0
+s VERIFIED
+timeout 35 nice -n 10 lrat-check delete12-batched.cnf delete12.lrat
+elapsed_s=1.98 peak_rss_kib=47612 exit=0
+c VERIFIED
+99611b76cbc22b72c9029fbe4f2a729e6116eb16941b8d9f52f8a6bbb8c35819  /var/tmp/codex-erdos/deletion12-transport/delete12-batched.cnf
+99611b76cbc22b72c9029fbe4f2a729e6116eb16941b8d9f52f8a6bbb8c35819  /var/tmp/codex-erdos/deletion12-transport/delete15-batched.cnf
+7c32530a6b7fe67042cf1b1b3f77907764d491d34963068309ca0d72ecf0e257  /var/tmp/codex-erdos/deletion12-transport/archive.drat
+8d74b2bc8e28ca8f86d693725ce117f5fbb5a1fe31369ff23a553aa40000b130  /var/tmp/codex-erdos/deletion12-transport/delete12.lrat

@@ -1,0 +1,82 @@
+Python 3.14.4
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+f72c754dbfddf61cf8382ba00a2652a82bcb083b4d75fc56b2ef0bf361c124f3 points.csv (LF)
+3109f44456ce185bf2365b450b231ea9c8abc34bf059d66013132c99525c4741  stage.py
+e4afe24790a6fc22b7d0a275c68a325609328a2c4a0d4686f43c3fb18f824df3  ../extension32/witness_hull_check.cpp
+9a2e67cd014b069455e7dfd41f53b9b6ef829c1016b3723b1306bd0144fb43cc  ../extension32/signotope_cnf.py
+7af922816deb724feba81b32159ce48c47b6ce51be3a6289747008ab35e04bfa  /var/tmp/claude-tools/kissat/build/kissat
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  /var/tmp/claude-tools/drat-trim/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
+Removed original point 0; insert at final sorted positions (0, 1)
+961 new orientation variables, 9455 new four-set bits
+57660 local clauses, 40528 old convex pentagons, 29642 old convex hexagons, zero old convex heptagons
+10416 variables and 157472 clauses
+SHA-256 b95a52b5197b7b178611d086f4e9d41ad288f1a580fa5b10d3fdedb5f2427196
+
++ set -euo pipefail
++ base=/var/tmp/codex-erdos/deletion0-pilot
++ repo=/mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/erdos/erdos-szekeres-33/verification
++ t=/var/tmp/claude-tools
++ export TMPDIR=/var/tmp/codex-erdos/deletion0-pilot
++ TMPDIR=/var/tmp/codex-erdos/deletion0-pilot
++ cd /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/erdos/erdos-szekeres-33/verification/replacement32
++ ulimit -v 2500000
++ python3 --version
+Python 3.14.4
++ head -n 1
++ g++ --version
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
++ python3 -c 'from pathlib import Path; from hashlib import sha256; print(sha256(Path("../extension32/points.csv").read_bytes().replace(b"\r\n", b"\n")).hexdigest(), "points.csv (LF)")'
+f72c754dbfddf61cf8382ba00a2652a82bcb083b4d75fc56b2ef0bf361c124f3 points.csv (LF)
++ sha256sum stage.py ../extension32/witness_hull_check.cpp ../extension32/signotope_cnf.py /var/tmp/claude-tools/kissat/build/kissat /var/tmp/claude-tools/drat-trim/drat-trim /var/tmp/claude-tools/drat-trim/lrat-check
+3109f44456ce185bf2365b450b231ea9c8abc34bf059d66013132c99525c4741  stage.py
+e4afe24790a6fc22b7d0a275c68a325609328a2c4a0d4686f43c3fb18f824df3  ../extension32/witness_hull_check.cpp
+9a2e67cd014b069455e7dfd41f53b9b6ef829c1016b3723b1306bd0144fb43cc  ../extension32/signotope_cnf.py
+7af922816deb724feba81b32159ce48c47b6ce51be3a6289747008ab35e04bfa  /var/tmp/claude-tools/kissat/build/kissat
+463a21fd1b8214280c55dfc32c4faf845c765cf98d54334e5d01c8c09bd76cef  /var/tmp/claude-tools/drat-trim/drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  /var/tmp/claude-tools/drat-trim/lrat-check
++ printf '%s  %s\n' b95a52b5197b7b178611d086f4e9d41ad288f1a580fa5b10d3fdedb5f2427196 /var/tmp/codex-erdos/deletion0-pilot/leaf.cnf
++ sha256sum -c
+/var/tmp/codex-erdos/deletion0-pilot/leaf.cnf: OK
++ echo 'Resume after staged file binding'
++ g++ -std=c++17 -O2 ../extension32/witness_hull_check.cpp -o /var/tmp/codex-erdos/deletion0-pilot/hull
+Resume after staged file binding
++ timeout 22 nice -n 10 /var/tmp/codex-erdos/deletion0-pilot/hull ../extension32/points.csv 0
+4495 noncollinear triples
+size 5: 169911 checked, 40528 convex
+size 6: 736281 checked, 29642 convex
+size 7: 2629575 checked, 0 convex
++ sha256sum /var/tmp/codex-erdos/deletion0-pilot/leaf.cnf
+b95a52b5197b7b178611d086f4e9d41ad288f1a580fa5b10d3fdedb5f2427196  /var/tmp/codex-erdos/deletion0-pilot/leaf.cnf
++ status=0
++ timeout 28 nice -n 10 /var/tmp/claude-tools/kissat/build/kissat --unsat --factor=false /var/tmp/codex-erdos/deletion0-pilot/leaf.cnf /var/tmp/codex-erdos/deletion0-pilot/leaf.drat
++ status=20
++ echo 'Kissat exit 20'
++ tail -n 9 /var/tmp/codex-erdos/deletion0-pilot/kissat.log
+Kissat exit 20
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:         52043776 bytes         50 MB
+c process-time:                             2s               2.09 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
++ test 20 = 20
++ timeout 35 nice -n 10 /var/tmp/claude-tools/drat-trim/drat-trim /var/tmp/codex-erdos/deletion0-pilot/leaf.cnf /var/tmp/codex-erdos/deletion0-pilot/leaf.drat -L /var/tmp/codex-erdos/deletion0-pilot/leaf.lrat
++ timeout 35 nice -n 10 /var/tmp/claude-tools/drat-trim/lrat-check /var/tmp/codex-erdos/deletion0-pilot/leaf.cnf /var/tmp/codex-erdos/deletion0-pilot/leaf.lrat
++ grep -a '^s VERIFIED'
++ tr '\r' '\n'
+s VERIFIED
++ tr '\r' '\n'
++ grep -a '^c VERIFIED'
+c VERIFIED
++ sha256sum /var/tmp/codex-erdos/deletion0-pilot/leaf.drat /var/tmp/codex-erdos/deletion0-pilot/leaf.lrat
+cb6a40e576ef5a68f0510b8964c72f36a52e5cbd9a29f10999e330fb0e3bad41  /var/tmp/codex-erdos/deletion0-pilot/leaf.drat
+a31839b0f4e51ee9511ae67e1c8d14d13e4f0af33e72d20ac71a2686ac52f6ad  /var/tmp/codex-erdos/deletion0-pilot/leaf.lrat
++ gzip -n -c /var/tmp/codex-erdos/deletion0-pilot/leaf.drat
++ sha256sum /var/tmp/codex-erdos/deletion0-pilot/leaf.drat.gz
+27926e8d0bbbac80aa92913f8b33a47be04ab729233321c8c4c2362b3f878a01  /var/tmp/codex-erdos/deletion0-pilot/leaf.drat.gz
++ wc -c /var/tmp/codex-erdos/deletion0-pilot/leaf.drat.gz
+48072 /var/tmp/codex-erdos/deletion0-pilot/leaf.drat.gz

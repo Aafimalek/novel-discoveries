@@ -85,3 +85,66 @@ timeout 40 nice -n 10 "$KISSAT" --unsat "$OUT/instance.cnf" "$OUT/rebuilt.drat"
 The [replay record](replay-output.txt) includes stage, hull, solver,
 and checker output. The next slot in this restricted search can
 be staged with `python3 stage.py ../extension32/points.csv 15 14 16 "$OUT/next.cnf"`.
+
+## Restricted slice after deleting the first witness point
+
+Delete zero-based witness point 0. Consider 33 points in general
+position with distinct first coordinates, sorted by that coordinate.
+If their final positions 2 through 32 have the same triple
+orientations as the retained 31-point witness in order, they contain
+a convex heptagon. This covers insertions at final positions 0 and 1
+and allows the retained coordinates to vary.
+
+The written reduction produces a 10,416-variable, 157,472-clause
+formula with SHA-256
+`b95a52b5197b7b178611d086f4e9d41ad288f1a580fa5b10d3fdedb5f2427196`.
+The independent integer hull checker counted 40,528 convex
+pentagons, 29,642 convex hexagons and zero convex heptagons in the
+retained witness. DRAT-trim accepted the archived trace, and the
+separate LRAT checker accepted the converted certificate on the
+exact same DIMACS. The other 527 slices for this deletion and the
+unrestricted target remain open.
+
+```sh
+python3 -B stage.py ../extension32/points.csv 0 0 1 "$OUT/leaf.cnf"
+g++ -std=c++17 -O2 ../extension32/witness_hull_check.cpp -o "$OUT/hull"
+"$OUT/hull" ../extension32/points.csv 0
+gzip -dc replace0-0-1.drat.gz > "$OUT/leaf.drat"
+"$DRAT_TRIM" "$OUT/leaf.cnf" "$OUT/leaf.drat" -L "$OUT/leaf.lrat"
+"$LRAT_CHECK" "$OUT/leaf.cnf" "$OUT/leaf.lrat"
+```
+
+The [replay receipt](replay-delete0-0-1.log) pins the tools, source,
+input and certificate hashes. Change the three indices to
+`0 0 2` to stage the next slice.
+
+### Bytewise transport control for deletion 12
+
+For sorted 33-point configurations in general position, fixing positions
+other than 15 and 16 to the ordered signs of witness deletion 12 forces a
+convex heptagon. The two exact staging runs for deletion 12 and deletion 15
+at positions `(15,16)` produced byte-identical DIMACS files. The regenerated
+input has 10,416 variables and 166,308 clauses and matches the original
+SHA-256 `99611b76cbc22b72c9029fbe4f2a729e6116eb16941b8d9f52f8a6bbb8c35819`.
+DRAT-trim accepted the archived deletion-15 proof on the fresh deletion-12
+input. The separate LRAT checker accepted the converted proof on the same
+input. This checks the input transport in one of the 528 slices of the
+existing full class.
+
+From the `replacement32` directory, with the pinned executables and a
+fresh scratch directory `OUT`:
+
+```sh
+(ulimit -v 2500000
+timeout 45 nice -n 10 python3 -B stage.py ../extension32/points.csv 15 15 16 "$OUT/delete15.cnf" &&
+timeout 45 nice -n 10 python3 -B stage.py ../extension32/points.csv 12 15 16 "$OUT/delete12.cnf" &&
+cmp "$OUT/delete15.cnf" "$OUT/delete12.cnf" &&
+gzip -dc replace15-15-16.drat.gz > "$OUT/archive.drat" &&
+timeout 35 nice -n 10 "$DRAT_TRIM" "$OUT/delete12.cnf" "$OUT/archive.drat" -L "$OUT/delete12.lrat" &&
+timeout 35 nice -n 10 "$LRAT_CHECK" "$OUT/delete12.cnf" "$OUT/delete12.lrat")
+```
+
+The initial 35-second stage stopped while writing its DIMACS file.
+A one-write-per-row serializer preserved the exact ordered bytes in
+the completed retry. The [combined log](../replacement32-sweep/deletion12-transport.log)
+records both runs, input and tool hashes, and the two checker verdicts.
