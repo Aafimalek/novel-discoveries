@@ -1,0 +1,26 @@
+LEAN_PATH="$OVERLAY:$BRIDGE:$FORMULA_BUILD:$MATHLIB_OBJECTS"; python3 -u g510_memory.py
+timeout 150 nice -n 10 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true -R "$OVERLAY" -o "$OVERLAY/G510FiniteLower.olean" "$OVERLAY/G510FiniteLower.lean"
+Lean and Mathlib: 4.36.0 @611c117b; fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+'HN.G510.no_four_colouring_via_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=10.27 peak_rss_kib=1663548 exit=0
+cc1c1721df574b8e6f76f3015032a4c96d17b6923f954a7baa4bf45749d1a3df  G510FiniteLower.lean
+2951ba4c6afb9e741326d043c75cfbe04ef8bec5d3264b6249e97ce601ffae45  G510FiniteLower.olean
+Separately checked plane-transfer theorem:
+'HN.G510.no_four_colour_plane_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.40 peak_rss_kib=2042564 exit=0
+713939f4b43c934e36435a37da7ec56ddfeb23bce8efa43965780e56bdf02aea  G510PlaneBridge.lean
+aeabbdbcea1b315fc99833d27e033bf047dc4114d783e3d5e3ef1db70f42f75d  G510PlaneBridge.olean
+Ordinary combined build retry:
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+elapsed_s=7.45 peak_rss_kib=2526440 exit=0
+Lean kernel-only composition attempt after disabling elaborator extensions:
+Windows FreePhysicalMemory 5246824 KB
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+6aa909a5e8d90647acc5969222eae3bf0582fb805edd190388cb0236d17ce000  /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/G510ComposeKernel.lean
+2951ba4c6afb9e741326d043c75cfbe04ef8bec5d3264b6249e97ce601ffae45  G510FiniteLower.olean
+aeabbdbcea1b315fc99833d27e033bf047dc4114d783e3d5e3ef1db70f42f75d  G510PlaneBridge.olean
+timeout 150 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true --run /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/G510ComposeKernel.lean /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux /var/tmp/codex-hadwiger/codex-low-ram/G510KernelComposed.olean
+uncaught exception: (kernel) excessive memory consumption detected
+Command exited with non-zero status 1
+elapsed_s=1.95 peak_rss_kib=3016780 exit=1

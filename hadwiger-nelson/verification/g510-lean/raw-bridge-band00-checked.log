@@ -1,0 +1,17 @@
+command: bash replay_raw_bridge.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" G510RawBase G510RawBand00
+Lean 4.36.0 commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  /var/tmp/codex-hadwiger/formula-build/G510Edges.olean
+da625cec4d020e0ea315c6fea08e2406748ed5f7e4d83b94797fd6abfdf7e31c  /var/tmp/codex-hadwiger/formula-build/ColourCNF.olean
+d6517fb64ee3836dfb615663f1bc1605c4cfb31d0dbb6544c22e395a1973c72c  /var/tmp/codex-hadwiger/formula-build/G510ProofCore.olean
+7c473fd9703a548edb1f495499d8119d968ce47e2bf4393e1e366567b5016dcc  G510RawBase.lean
+6be87c59a9560b21361cca1df6c6af551170825276c663cf8bd85501627cdc0a  G510RawBase.olean
+082540b6a72f6e46eb0e907bea728cc00b40cfcf32f988964eeb35396ef22a50  G510RawBand00.lean
+05335780b0c3785f30ee2fd51e41647111e44400bf18b7a7e6077de8c60b53e5  G510RawBand00.olean
+Windows FreePhysicalMemory 3036176 KB
+'HN.G510.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.RawBridge.edgeLeaf' depends on axioms: [propext, Quot.sound]
+elapsed_s=4.32 peak_rss_kib=1111100 exit=0
+Windows FreePhysicalMemory 2788840 KB
+'HN.G510.RawBridge.bridge00' depends on axioms: [propext, Quot.sound]
+elapsed_s=3.39 peak_rss_kib=1113900 exit=0

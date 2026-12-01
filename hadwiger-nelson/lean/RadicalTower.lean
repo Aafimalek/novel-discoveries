@@ -1,47 +1,9 @@
+import TowerArithmetic
 import ExactEdges
 
 namespace PlaneColouring
 
-/-- Exact coefficients in an arbitrarily long nested radical basis.
-A coefficient at a nonempty tower is A + B√r, where A and B are in the tail. -/
-def Tower : List ℚ → Type
-  | [] => ℚ
-  | _ :: ts => Tower ts × Tower ts
-
 namespace Tower
-
-instance decEq (ts : List ℚ) : DecidableEq (Tower ts) := by
-  induction ts with
-  | nil => exact inferInstanceAs (DecidableEq ℚ)
-  | cons r ts ih =>
-    letI := ih
-    exact inferInstanceAs (DecidableEq (Tower ts × Tower ts))
-
-def zero : (ts : List ℚ) → Tower ts
-  | [] => (0 : ℚ)
-  | _ :: ts => (zero ts, zero ts)
-
-def one : (ts : List ℚ) → Tower ts
-  | [] => (1 : ℚ)
-  | _ :: ts => (one ts, zero ts)
-
-def add : (ts : List ℚ) → Tower ts → Tower ts → Tower ts
-  | [], a, b => Rat.add a b
-  | _ :: ts, (a,b), (c,d) => (add ts a c, add ts b d)
-
-def sub : (ts : List ℚ) → Tower ts → Tower ts → Tower ts
-  | [], a, b => Rat.sub a b
-  | _ :: ts, (a,b), (c,d) => (sub ts a c, sub ts b d)
-
-def scale (k : ℚ) : (ts : List ℚ) → Tower ts → Tower ts
-  | [], a => Rat.mul k a
-  | _ :: ts, (a,b) => (scale k ts a, scale k ts b)
-
-def mul : (ts : List ℚ) → Tower ts → Tower ts → Tower ts
-  | [], a, b => Rat.mul a b
-  | r :: ts, (a,b), (c,d) =>
-      (add ts (mul ts a c) (scale r ts (mul ts b d)),
-        add ts (mul ts a d) (mul ts b c))
 
 noncomputable def eval : (ts : List ℚ) → Tower ts → ℝ
   | [], a => Rat.cast (K := ℝ) a
@@ -100,15 +62,8 @@ noncomputable def eval : (ts : List ℚ) → Tower ts → ℝ
 
 end Tower
 
-abbrev TowerPoint (ts : List ℚ) := Tower ts × Tower ts
-
 noncomputable def towerEmbed (ts : List ℚ) (p : TowerPoint ts) : Plane :=
   !₂[Tower.eval ts p.1, Tower.eval ts p.2]
-
-def towerUnitTest (ts : List ℚ) (p q : TowerPoint ts) : Bool :=
-  let u := Tower.sub ts p.1 q.1
-  let v := Tower.sub ts p.2 q.2
-  decide (Tower.add ts (Tower.mul ts u u) (Tower.mul ts v v) = Tower.one ts)
 
 /-- Exact arithmetic for unit-distance certificates works with any number of
 radicals, with no algebraic independence theorem needed for edge soundness. -/

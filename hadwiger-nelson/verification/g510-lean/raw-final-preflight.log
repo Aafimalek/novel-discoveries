@@ -1,0 +1,19 @@
++ bash -n replay_raw_final.sh
++ bash replay_raw_final.sh --plan /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean /var/tmp/codex-hadwiger/formula-build /var/tmp/codex-hadwiger/raw-bridge-direct-name /var/tmp/codex-hadwiger/raw-final-overlay
+Raw bridge receipts: 4/35.
+Pending raw bridge modules: G510GraphBridge G510RawBand02 G510RawBand03 G510RawBand04 G510RawBand05 G510RawBand06 G510RawBand07 G510RawBand08 G510RawBand09 G510RawBand10 G510RawBand11 G510RawBand12 G510RawBand13 G510RawBand14 G510RawBand15 G510RawBand16 G510RawBand17 G510RawBand18 G510RawBand19 G510RawBand20 G510RawBand21 G510RawBand22 G510RawBand23 G510RawBand24 G510RawBand25 G510RawBand26 G510RawBand27 G510RawBand28 G510RawBand29 G510RawBand30 G510RawBridge
+LRAT proof receipts: 2/65.
+First pending LRAT module: G510Inputs00001.
+713939f4b43c934e36435a37da7ec56ddfeb23bce8efa43965780e56bdf02aea  /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/G510PlaneBridge.lean
+18aacb9a188d53880d32ea5008b073ac0ff11f893ea679d044ed674d9b8f89eb  /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/G510RawFinal.lean
++ sha256sum replay_raw_final.sh
+7eedd24dbf08d588eb0d3f4d42685b611325acda47bded1d34414ba6eb5f5676  replay_raw_final.sh
++ cmp G510PlaneBridge.lean /var/tmp/codex-hadwiger/codex-low-ram/G510PlaneBridge.lean
++ cmp G510RawFinal.lean /var/tmp/codex-hadwiger/raw-bridge-direct-name/G510RawFinal.lean
++ cmp G510GraphBridge.lean /var/tmp/codex-hadwiger/raw-bridge-direct-name/G510GraphBridge.lean
++ bash replay_raw_final.sh --plan /usr/bin/true /var/tmp/codex-hadwiger/formula-build /var/tmp/codex-hadwiger/raw-bridge-direct-name /var/tmp/codex-hadwiger/raw-final-overlay
+dependencies.sha256 /dev/fd/63 differ: byte 1, line 1
++ echo 'Mixed-tool negative control rejected as expected.'
+Mixed-tool negative control rejected as expected.
++ set +x
+Both checks were offline. Neither paused process was signalled.

@@ -1,0 +1,49 @@
+Packed witness generator was checked against all 510 colours, and default generation matched the previous source byte for byte.
+Lean 4.36.0 @611c117b; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+python3 -B stage_g510_five_colours.py g510-colours5.json "$FORMULA_BUILD" "$WITNESS_BUILD/G510FiveColourPacked.lean" --packed
+5cfbd9e6a9da66d882739f592962a73119c631f71fd01b4ef2ea9ff1781ec7f7  G510Edges00.lean
+b17c5c8de245888f4cff46ec19c0585845535268b8678e804e7ea9807ab78332  G510Edges01.lean
+898fb7ed4a4f45a9f093d7bcb95614bfdd2be87ad2eccb763827781ff5e70362  G510Edges02.lean
+7ee6ff3f5eeaea47bada256e9b76c54ac42b3aee544b49d23d48dfc7d75ad75d  G510Edges03.lean
+5811a3a3e92c488944fbd2365fc9263084a7f06453cc583f58893168301e79b3  G510Edges04.lean
+af0a9d5ff5855600030f6001a08f1a7c108ffceaf3df161baf5c230a2a77114f  G510Edges05.lean
+614d903a02af8a416853e48481b3a40e8852e7551cf55f2a3e8af4ee8c21f742  G510Edges06.lean
+59f0ff2864e09b730173b8452648baa4190c7c3836799f4429eabfa5e64c0a4e  G510Edges07.lean
+c823c7f934a41a8077f9ae77a630a34f364d4afe2f6e1ccdd9291cbd355856ee  G510Edges08.lean
+a6a2da430a3f4f17ed79cc335fb13b0d124bfbf23ca1a2d4b1579795ef8af04c  G510Edges09.lean
+7c2af3a7729cfb3d4cd0f8231614dd42a10376dca4cc53e8ff3c7ee387ab3fdb  G510Edges10.lean
+82db584b3f68ffe0a4b84be3bc0717c95f91f439f2b07465c8ea939d08d79184  g510-colours5.json
+56e4d4e923e762acdabac80123532c6bf099a24ae6fc886ff169d04ce5565c4c  default.lean
+Checked 2504 distinct geometry edges and 510 colours. Class sizes: [113, 107, 109, 95, 86]
+5cfbd9e6a9da66d882739f592962a73119c631f71fd01b4ef2ea9ff1781ec7f7  G510Edges00.lean
+b17c5c8de245888f4cff46ec19c0585845535268b8678e804e7ea9807ab78332  G510Edges01.lean
+898fb7ed4a4f45a9f093d7bcb95614bfdd2be87ad2eccb763827781ff5e70362  G510Edges02.lean
+7ee6ff3f5eeaea47bada256e9b76c54ac42b3aee544b49d23d48dfc7d75ad75d  G510Edges03.lean
+5811a3a3e92c488944fbd2365fc9263084a7f06453cc583f58893168301e79b3  G510Edges04.lean
+af0a9d5ff5855600030f6001a08f1a7c108ffceaf3df161baf5c230a2a77114f  G510Edges05.lean
+614d903a02af8a416853e48481b3a40e8852e7551cf55f2a3e8af4ee8c21f742  G510Edges06.lean
+59f0ff2864e09b730173b8452648baa4190c7c3836799f4429eabfa5e64c0a4e  G510Edges07.lean
+c823c7f934a41a8077f9ae77a630a34f364d4afe2f6e1ccdd9291cbd355856ee  G510Edges08.lean
+a6a2da430a3f4f17ed79cc335fb13b0d124bfbf23ca1a2d4b1579795ef8af04c  G510Edges09.lean
+7c2af3a7729cfb3d4cd0f8231614dd42a10376dca4cc53e8ff3c7ee387ab3fdb  G510Edges10.lean
+82db584b3f68ffe0a4b84be3bc0717c95f91f439f2b07465c8ea939d08d79184  g510-colours5.json
+552bd2266fa6cf25268eef6fe265d5391e881e01a7f7bc18477a8e19c82e632c  G510FiveColourPacked.lean
+Checked 2504 distinct geometry edges and 510 colours. Class sizes: [113, 107, 109, 95, 86]
+Windows FreePhysicalMemory 7211024 KB
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  /var/tmp/codex-hadwiger/formula-build/G510Edges.olean
+7894ebfe044bffcd04841494d315fe40d0c30cccca9b52c3067c7247369508a2  /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/stage_g510_five_colours.py
+552bd2266fa6cf25268eef6fe265d5391e881e01a7f7bc18477a8e19c82e632c  G510FiveColourPacked.lean
+timeout 80 nice -n 10 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true -R "$OUT" -o G510FiveColourPacked.olean G510FiveColourPacked.lean
+'HN.G510.fiveColour_is_proper' depends on axioms: [propext, Quot.sound]
+elapsed_s=3.49 peak_rss_kib=478368 exit=0
+765bf9e0a62a30f9554853b6f0c4eed3ebf7b6752776622c05d5457744009d4a  G510FiveColourPacked.olean
+Composition inputs:
+cc1c1721df574b8e6f76f3015032a4c96d17b6923f954a7baa4bf45749d1a3df  G510FiniteLower.lean
+2951ba4c6afb9e741326d043c75cfbe04ef8bec5d3264b6249e97ce601ffae45  G510FiniteLower.olean
+With the checked witness and finite refutation on LEAN_PATH:
+timeout 150 nice -n 10 "$LEAN_BIN" -j1 -M2450 -DwarningAsError=true -R "$OVERLAY" -o G510ChromaticFive.olean G510ChromaticFive.lean
+'HN.G510.chromatic_five_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=6.89 peak_rss_kib=1674920 exit=0
+2b74ef42095d47b04b0405f9cf3be74596cbfbb8b155fed235fb9302d039023b  G510ChromaticFive.lean
+e1da6458b530148705cdd06082139ad7e9e5ca2ceaf40c52edeacf9a62758aec  G510ChromaticFive.olean

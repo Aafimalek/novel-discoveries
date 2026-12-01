@@ -1,0 +1,37 @@
+Initial strict run
+Windows FreePhysicalMemory 3685504 KB
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Windows FreePhysicalMemory 3696832 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/strict-build -o /var/tmp/codex-hadwiger/strict-build/ColourCNF.olean /var/tmp/codex-hadwiger/strict-build/ColourCNF.lean
+/var/tmp/codex-hadwiger/strict-build/ColourCNF.lean:64:11: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  List.map (fun t => [Literal.neg (e.fst * k + t), Literal.neg (e.snd * k + t)]) (List.range k) = c :: as✝
+at case `List.Mem.head`
+/var/tmp/codex-hadwiger/strict-build/ColourCNF.lean:63:28: error: This simp argument is unused:
+  List.mem_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeClauses, List.mem_range] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/codex-hadwiger/strict-build/ColourCNF.lean:63:42: error: This simp argument is unused:
+  List.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeClauses, List.mem_map] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Command exited with non-zero status 1
+elapsed_s=1.80 peak_rss_kib=1081656 exit=1
+
+Repaired strict module
+Windows FreePhysicalMemory 3651956 KB
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Windows FreePhysicalMemory 3581692 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/strict-build -o /var/tmp/codex-hadwiger/strict-build/ColourCNF.olean /var/tmp/codex-hadwiger/strict-build/ColourCNF.lean
+'HN.ColourCNF.colourFmla_sat' depends on axioms: [propext, Quot.sound]
+'HN.ColourCNF.no_colouring_of_refutation' depends on axioms: [propext, Quot.sound]
+elapsed_s=1.96 peak_rss_kib=1094556 exit=0
+da625cec4d020e0ea315c6fea08e2406748ed5f7e4d83b94797fd6abfdf7e31c  ColourCNF.olean
+80406f1ced938bd628e1300038add13774724f16cb7657e0811913533defec0c  /var/tmp/codex-hadwiger/strict-build/ColourCNF.lean
+da625cec4d020e0ea315c6fea08e2406748ed5f7e4d83b94797fd6abfdf7e31c  /var/tmp/codex-hadwiger/strict-build/ColourCNF.olean

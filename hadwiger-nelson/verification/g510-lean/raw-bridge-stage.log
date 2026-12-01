@@ -1,0 +1,51 @@
+Python 3.14.4
+5cec159c2b0ff0579f3432780767f9b45f8a05465fe1db5314b39f16e2a1cdf1  stage_g510_raw_bridge.py
+bb7e4b4f12515ac66d58a2d3a7d042ea686608bcf14e4702f1811fb8db91c764  replay_raw_bridge.sh
+fa8fc9fd5cb63a2175ff286c2e8afae6f2cc9d3306a30b5d3eb477a29127bf6c  G510GraphBridge.lean
+b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86  FastRupDriver.lean
+G510 ordered input 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9. All 10529 rows staged in 32 proof bands.
+G510RawBase.lean: OK
+G510RawBand00.lean: OK
+G510RawBand01.lean: OK
+G510RawBand02.lean: OK
+G510RawBand03.lean: OK
+G510RawBand04.lean: OK
+G510RawBand05.lean: OK
+G510RawBand06.lean: OK
+G510RawBand07.lean: OK
+G510RawBand08.lean: OK
+G510RawBand09.lean: OK
+G510RawBand10.lean: OK
+G510RawBand11.lean: OK
+G510RawBand12.lean: OK
+G510RawBand13.lean: OK
+G510RawBand14.lean: OK
+G510RawBand15.lean: OK
+G510RawBand16.lean: OK
+G510RawBand17.lean: OK
+G510RawBand18.lean: OK
+G510RawBand19.lean: OK
+G510RawBand20.lean: OK
+G510RawBand21.lean: OK
+G510RawBand22.lean: OK
+G510RawBand23.lean: OK
+G510RawBand24.lean: OK
+G510RawBand25.lean: OK
+G510RawBand26.lean: OK
+G510RawBand27.lean: OK
+G510RawBand28.lean: OK
+G510RawBand29.lean: OK
+G510RawBand30.lean: OK
+G510RawBand31.lean: OK
+G510RawBridge.lean: OK
+Traceback (most recent call last):
+  File "/mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/stage_g510_raw_bridge.py", line 174, in <module>
+    stage(args.core, args.target, args.bound)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/stage_g510_raw_bridge.py", line 109, in stage
+    pairs = validate(core)
+  File "/mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/stage_g510_raw_bridge.py", line 86, in validate
+    raise ValueError("unexpected G510 core")
+ValueError: unexpected G510 core
+One changed DIMACS literal rejected before staging
+Final runner: bash -n passed. SHA-256 8c0bb19b5bd1e6a6fefaf76b442575c1d3905b9c123ee77ebfc04ac3fb6d443d.

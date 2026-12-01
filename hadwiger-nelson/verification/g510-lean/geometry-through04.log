@@ -1,0 +1,37 @@
+Gated strict geometry through G510Edges04
+Windows FreePhysicalMemory 3186764 KB
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Windows FreePhysicalMemory 3158588 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges01.olean /var/tmp/codex-hadwiger/pure-build/G510Edges01.lean
+elapsed_s=14.59 peak_rss_kib=1348468 exit=0
+322f70c2f0d806f60dce0834001879a8d1909b805d06c1fc40c6762d259f5dd6  G510Edges01.olean
+Windows FreePhysicalMemory 2500236 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges02.olean /var/tmp/codex-hadwiger/pure-build/G510Edges02.lean
+elapsed_s=17.19 peak_rss_kib=1327844 exit=0
+7e9eb026ee1e6668fce6037748fe5337183bf44b772b351b62212ae22464c563  G510Edges02.olean
+Windows FreePhysicalMemory 2439880 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 3308060 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges03.olean /var/tmp/codex-hadwiger/pure-build/G510Edges03.lean
+elapsed_s=13.32 peak_rss_kib=1340056 exit=0
+47ba3df39d8dc26ed5c5cc50ae45b8c3b57a2fb72d9d2798f6bf8a596bdae01e  G510Edges03.olean
+Windows FreePhysicalMemory 2887808 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges04.olean /var/tmp/codex-hadwiger/pure-build/G510Edges04.lean
+elapsed_s=23.47 peak_rss_kib=1413776 exit=0
+c61d67ba6fd7c345a7674cecd252dd3935f065bc06d35f5b1ef12fd3f73a5ac0  G510Edges04.olean
+
+Exact sources and checked objects
+5cfbd9e6a9da66d882739f592962a73119c631f71fd01b4ef2ea9ff1781ec7f7  G510Edges00.lean
+b17c5c8de245888f4cff46ec19c0585845535268b8678e804e7ea9807ab78332  G510Edges01.lean
+898fb7ed4a4f45a9f093d7bcb95614bfdd2be87ad2eccb763827781ff5e70362  G510Edges02.lean
+7ee6ff3f5eeaea47bada256e9b76c54ac42b3aee544b49d23d48dfc7d75ad75d  G510Edges03.lean
+5811a3a3e92c488944fbd2365fc9263084a7f06453cc583f58893168301e79b3  G510Edges04.lean
+523c5918571dc7915a11ba656abcb7e685b21cbfbc02f25c9da14851485f4999  G510Edges00.olean
+322f70c2f0d806f60dce0834001879a8d1909b805d06c1fc40c6762d259f5dd6  G510Edges01.olean
+7e9eb026ee1e6668fce6037748fe5337183bf44b772b351b62212ae22464c563  G510Edges02.olean
+47ba3df39d8dc26ed5c5cc50ae45b8c3b57a2fb72d9d2798f6bf8a596bdae01e  G510Edges03.olean
+c61d67ba6fd7c345a7674cecd252dd3935f065bc06d35f5b1ef12fd3f73a5ac0  G510Edges04.olean
+G510Edges00.olean: OK
+G510Edges01.olean: OK
+G510Edges02.olean: OK
+G510Edges03.olean: OK
+G510Edges04.olean: OK

@@ -1,0 +1,51 @@
+Successful fresh G510 geometry and raw-solver-to-plane composition
+Lean 4.36.0 (611c117b); Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+CNF SHA-256: 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+LRAT SHA-256: 183e86129ff6f2d90fb772b7afadd0d1341f95f1a482867129509b2af6cf20b1
+Raw bridge receipts: 35/35. LRAT proof receipts: 65/65.
+Use bash replay_raw_final.sh "$LEAN_BIN" "$FORMULA_BUILD" "$BRIDGE" "$OVERLAY".
+Successful run in a fresh overlay:
+Windows FreePhysicalMemory 7442276 KB
+timeout 150 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/g510-light-final-20261201 -o G510RealRoots.olean G510RealRoots.lean
+'PlaneColouring.exists_real_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneColouring.sq_lightweightSqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=13.56 peak_rss_kib=1690380 exit=0
+05a8650239a4eb8aa8fc5ece7045b0dc280340e5d4e66ec6a4b591e302027215  G510RealRoots.lean
+26aa57b6018b70dd8b1c1f96a8022fec1b6ef5c6c3fb80276a758c8d680c523d  G510RealRoots.olean
+Windows FreePhysicalMemory 5925112 KB
+timeout 150 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/g510-light-final-20261201 -o RealTowerSoundness.olean RealTowerSoundness.lean
+'PlaneColouring.Tower.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneColouring.real_sq_dist_of_towerUnitTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=2.05 peak_rss_kib=1719836 exit=0
+9c500c83e0cc6696522cd93b3f7bc1a905828a40c42f1200385b5e808a60bc2a  RealTowerSoundness.lean
+b66ee26a61ec924e713eeaf605c2f070a4a5c8314d7f7e815177d4d07c7d64a7  RealTowerSoundness.olean
+Windows FreePhysicalMemory 5862560 KB
+timeout 150 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/g510-light-final-20261201 -o G510RealEdges.olean G510RealEdges.lean
+'HN.G510.real_edges_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.42 peak_rss_kib=1708400 exit=0
+c76d8917d54fef1e32166f3a225e901005456baa869a353f5df9079b4fc63903  G510RealEdges.lean
+c3f611480c96121b004ba4ca2484da39dd088742e130c0d5e068e1f5d668dd95  G510RealEdges.olean
+Windows FreePhysicalMemory 5900404 KB
+timeout 150 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/g510-light-final-20261201 -o G510PlaneBridge.olean G510PlaneBridge.lean
+'HN.G510.no_four_colour_plane_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.10 peak_rss_kib=1707520 exit=0
+713939f4b43c934e36435a37da7ec56ddfeb23bce8efa43965780e56bdf02aea  G510PlaneBridge.lean
+aeabbdbcea1b315fc99833d27e033bf047dc4114d783e3d5e3ef1db70f42f75d  G510PlaneBridge.olean
+Windows FreePhysicalMemory 5892204 KB
+timeout 150 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/g510-light-final-20261201 -o G510RawFinal.olean G510RawFinal.lean
+'HN.G510.RawBridge.core_subsumed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.no_four_colouring_via_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.unit_distance_plane_requires_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=3.81 peak_rss_kib=2383856 exit=0
+18aacb9a188d53880d32ea5008b073ac0ff11f893ea679d044ed674d9b8f89eb  G510RawFinal.lean
+4f1da85ebaa35ecb31d32c3ecd132d80f9706d7f27495f147488ff994c291a2a  G510RawFinal.olean
+Subsequent fresh overlay:
+'HN.G510.no_four_colour_plane_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.15 peak_rss_kib=1707876 exit=0
+713939f4b43c934e36435a37da7ec56ddfeb23bce8efa43965780e56bdf02aea  G510PlaneBridge.lean
+aeabbdbcea1b315fc99833d27e033bf047dc4114d783e3d5e3ef1db70f42f75d  G510PlaneBridge.olean
+Windows FreePhysicalMemory 4914620 KB
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+elapsed_s=1.29 peak_rss_kib=2510264 exit=0

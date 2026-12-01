@@ -1,0 +1,11 @@
+Python 3.14.4
+71ad9242e6d0f5738bc7dd475708613276ffb37163b271c963f61a4d65516cd1  ball.py (LF; run used CRLF copy 79cc0a1c…)
+584c7d35e8d7f664ed0f9e273bfb630c7b36523390f295a4376f1da3d6e5871b  check_coloring.py
+directions 54, K=2: 1459 points, 5868 unit edges
+K=2: 1459 vertices, 5868 exact unit edges, 4 colours, monochromatic edges = 0
+class sizes [609, 334, 249, 267]
+PROPER COLOURING VERIFIED
+directions 54, K=3: 24949 points, 155640 unit edges
+K=3: 24949 vertices, 155640 exact unit edges, 4 colours, monochromatic edges = 0
+class sizes [5111, 6792, 6794, 6252]
+PROPER COLOURING VERIFIED

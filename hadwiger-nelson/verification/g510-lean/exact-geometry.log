@@ -1,0 +1,27 @@
++ python3 --version
+Python 3.14.4
++ timeout 25 python3 /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/exact_g510.py /var/tmp/codex-hadwiger/inputs/510.vtx /var/tmp/codex-hadwiger/inputs/510.edge --cnf /var/tmp/codex-hadwiger/inputs/g510-4.cnf
+510 points; 129795 unordered pairs; common denominator 96; 2555 scalar candidates; 2504 exact edges
+vertex SHA-256 66defa1743e64073776ed4c6a2e9c496abbd4628bf7d973dcc07cf834ce35b37; edge SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+ordered triangle (0, 3, 4); four-colour CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
++ timeout 25 python3 /mnt/c/Users/aafim/Downloads/Novel-discoveries/codex-worktrees/hadwiger/hadwiger-nelson/verification/g510-lean/gen_lean_510.py /var/tmp/codex-hadwiger/inputs/510.vtx /var/tmp/codex-hadwiger/inputs/510.edge /var/tmp/codex-hadwiger/env
+510 points; 129795 unordered pairs; common denominator 96; 2555 scalar candidates; 2504 exact edges
+vertex SHA-256 66defa1743e64073776ed4c6a2e9c496abbd4628bf7d973dcc07cf834ce35b37; edge SHA-256 c6178b5a6ee12f9469d33f2cdac51e6e76b3cc6b39d3bd2358b0f97a894aac0a
+ordered triangle (0, 3, 4); four-colour CNF SHA-256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
+points 510 edges 2504 shards 11 cnf sha256 402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9
++ cmp /var/tmp/codex-hadwiger/inputs/g510-4.cnf /var/tmp/codex-hadwiger/env/core.cnf
++ sha256sum /var/tmp/codex-hadwiger/env/G510Edges.lean /var/tmp/codex-hadwiger/env/G510Edges00.lean /var/tmp/codex-hadwiger/env/G510Edges01.lean /var/tmp/codex-hadwiger/env/G510Edges02.lean /var/tmp/codex-hadwiger/env/G510Edges03.lean /var/tmp/codex-hadwiger/env/G510Edges04.lean /var/tmp/codex-hadwiger/env/G510Edges05.lean /var/tmp/codex-hadwiger/env/G510Edges06.lean /var/tmp/codex-hadwiger/env/G510Edges07.lean /var/tmp/codex-hadwiger/env/G510Edges08.lean /var/tmp/codex-hadwiger/env/G510Edges09.lean /var/tmp/codex-hadwiger/env/G510Edges10.lean /var/tmp/codex-hadwiger/env/G510Points.lean /var/tmp/codex-hadwiger/env/core.cnf
+651114717fa3682eaed5f5cd8db18dbea8885f59ec8ed316062b428ede0c6ee8  /var/tmp/codex-hadwiger/env/G510Edges.lean
+5cfbd9e6a9da66d882739f592962a73119c631f71fd01b4ef2ea9ff1781ec7f7  /var/tmp/codex-hadwiger/env/G510Edges00.lean
+b17c5c8de245888f4cff46ec19c0585845535268b8678e804e7ea9807ab78332  /var/tmp/codex-hadwiger/env/G510Edges01.lean
+898fb7ed4a4f45a9f093d7bcb95614bfdd2be87ad2eccb763827781ff5e70362  /var/tmp/codex-hadwiger/env/G510Edges02.lean
+7ee6ff3f5eeaea47bada256e9b76c54ac42b3aee544b49d23d48dfc7d75ad75d  /var/tmp/codex-hadwiger/env/G510Edges03.lean
+5811a3a3e92c488944fbd2365fc9263084a7f06453cc583f58893168301e79b3  /var/tmp/codex-hadwiger/env/G510Edges04.lean
+af0a9d5ff5855600030f6001a08f1a7c108ffceaf3df161baf5c230a2a77114f  /var/tmp/codex-hadwiger/env/G510Edges05.lean
+614d903a02af8a416853e48481b3a40e8852e7551cf55f2a3e8af4ee8c21f742  /var/tmp/codex-hadwiger/env/G510Edges06.lean
+59f0ff2864e09b730173b8452648baa4190c7c3836799f4429eabfa5e64c0a4e  /var/tmp/codex-hadwiger/env/G510Edges07.lean
+c823c7f934a41a8077f9ae77a630a34f364d4afe2f6e1ccdd9291cbd355856ee  /var/tmp/codex-hadwiger/env/G510Edges08.lean
+a6a2da430a3f4f17ed79cc335fb13b0d124bfbf23ca1a2d4b1579795ef8af04c  /var/tmp/codex-hadwiger/env/G510Edges09.lean
+7c2af3a7729cfb3d4cd0f8231614dd42a10376dca4cc53e8ff3c7ee387ab3fdb  /var/tmp/codex-hadwiger/env/G510Edges10.lean
+034bfc6b6f2f8d27edaf62c239256dff48732f7f37fc55f53591ea67af434c0b  /var/tmp/codex-hadwiger/env/G510Points.lean
+402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9  /var/tmp/codex-hadwiger/env/core.cnf

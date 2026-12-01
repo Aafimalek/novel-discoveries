@@ -1,0 +1,13 @@
+Both runs below are failed whole-CNF comparisons. They supply no equality theorem.
+proof core, then geometry G510Formula in the staged replay.
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/formula-build -o /var/tmp/codex-hadwiger/formula-build/G510Formula.olean /var/tmp/codex-hadwiger/formula-build/G510Formula.lean
+/var/tmp/codex-hadwiger/formula-build/G510Formula.lean:17:2: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+'HN.G510.core_eq' depends on axioms: [propext, sorryAx]
+'HN.G510.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command exited with non-zero status 1
+elapsed_s=180.02 peak_rss_kib=2509564 exit=1
+Second attempt uses rfl in a fresh target module with a 115-second wall limit.
+Command exited with non-zero status 124
+elapsed_s=115.29 peak_rss_kib=1127828 exit=124

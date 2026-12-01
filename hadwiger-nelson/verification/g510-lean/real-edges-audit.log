@@ -1,0 +1,14 @@
+c76d8917d54fef1e32166f3a225e901005456baa869a353f5df9079b4fc63903  G510RealEdges.lean
+cbebae6e69842a6be2feddb41d402ea2261b16dbf8e71c9b6cad9bbcfad66441  RealTowerSoundness.olean
+7de4707de7596c77ada9f509a8459ea4689816a510e35693f8a269e94073621f  /var/tmp/codex-hadwiger/formula-build/G510Edges.olean
+Windows FreePhysicalMemory 1946704 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1764680 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2257896 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1741208 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1284316 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1897256 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1558848 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2652156 KB
+'HN.G510.real_edges_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=8.09 peak_rss_kib=2193888 exit=0
+aa02a89c97fbd124b60680885a7ac4ccf6fcaef21a6a44173bbafb3bb98160a8  G510RealEdges.olean

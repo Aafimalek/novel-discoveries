@@ -1,0 +1,51 @@
++ ulimit -v 2500000
++ cd /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985
++ timeout 35 nice -n 10 gcc drat-trim.c -D_GNU_SOURCE -std=c99 -O2 -o drat-trim
++ timeout 35 nice -n 10 make -s -j1 lrat-check
+lrat-check.c: In function ‘main’:
+lrat-check.c:398:5: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  398 |     fgets (ignore, sizeof (ignore), cnf);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ /var/tmp/codex-hadwiger/tools/kissat-8af8e56f174b778aef3aa45af9f739b2a5f492c2/build/kissat --version
+4.0.4
++ sha256sum /var/tmp/codex-hadwiger/tools/kissat-8af8e56f174b778aef3aa45af9f739b2a5f492c2/build/kissat drat-trim lrat-check
+4c37e8fee09a25a52b6c2065a63bda54dc66b28f090a63bcd2c34e966aeb665f  /var/tmp/codex-hadwiger/tools/kissat-8af8e56f174b778aef3aa45af9f739b2a5f492c2/build/kissat
+66a1a9328207f502970bf42d57de1002751f1e4ad9dbcec9464b937d3999f536  drat-trim
+e9a774c0a87e01c072a507366adf5a95a02a2fca277822f0a2c6ade653787a14  lrat-check
++ cd /var/tmp/codex-hadwiger/inputs
++ sha256sum g510-4.cnf g510-5.cnf g510-4.drat
+402a62b9e2c4fabdecf8668d9df85f41c2011f2e3b17697cfa424d82ae8723e9  g510-4.cnf
+6c800a129d44d555bcc6df0c63f5c0ec68572a836e2ecbefeab3844331405f1e  g510-5.cnf
+78e9b2e1053111fcc0cc742279b031caaa94fe0998ec821d5ab7350143192ebb  g510-4.drat
++ status=0
++ timeout 65 nice -n 10 /var/tmp/codex-hadwiger/tools/kissat-8af8e56f174b778aef3aa45af9f739b2a5f492c2/build/kissat --witness g510-5.cnf
++ status=1
++ echo 'five-colour solver exit=1'
+five-colour solver exit=1
++ '[' 1 -eq 10 ']'
++ timeout 70 nice -n 10 /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985/drat-trim g510-4.cnf g510-4.drat -L g510-4.lrat
+
+c parsing input formula with 2040 variables and 10529 clauses
+
+c finished parsing
+
+c detected empty clause; start verification via backward checking
+
+c 9238 of 10529 clauses in core
+
+c 41633 of 70078 lemmas in core using 2302997 resolution steps
+
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 4.953 seconds
++ printf '%s  %s\n' 183e86129ff6f2d90fb772b7afadd0d1341f95f1a482867129509b2af6cf20b1 g510-4.lrat
++ sha256sum -c
+g510-4.lrat: OK
++ timeout 30 nice -n 10 /var/tmp/codex-hadwiger/tools/drat-trim-2e3b2dc0ecf938addbd779d42877b6ed69d9a985/lrat-check g510-4.cnf g510-4.lrat
+c parsed a formula with 2040 variables and 10529 clauses
+c VERIFIED
+c allocated 1024 106605 20400
+c Added clauses = 52162.  Deleted clauses = 52102.  Max live clauses = 10529
+c verification time = 0.82 secs

@@ -1,0 +1,17 @@
+Gated geometry shard 05
+Windows FreePhysicalMemory 2105812 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2182216 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2492776 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 3111280 KB
+timeout 240 nice -n 10 /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean -j1 -M2450 -DwarningAsError=true -R /var/tmp/codex-hadwiger/pure-build -o /var/tmp/codex-hadwiger/pure-build/G510Edges05.olean /var/tmp/codex-hadwiger/pure-build/G510Edges05.lean
+elapsed_s=15.67 peak_rss_kib=1516128 exit=0
+cc8d3e6d6060e827bbfc762d64f7d203c28e81e171c30bbcef1aaaf2022377a8  G510Edges05.olean
+Windows FreePhysicalMemory 2258284 KB. Waiting 60 seconds.
+af0a9d5ff5855600030f6001a08f1a7c108ffceaf3df161baf5c230a2a77114f  G510Edges05.lean
+cc8d3e6d6060e827bbfc762d64f7d203c28e81e171c30bbcef1aaaf2022377a8  G510Edges05.olean
+G510Edges05.lean: OK
+G510Points.olean: OK
+G510Edges05.olean: OK
+G510Edges05.lean: OK
+G510Points.olean: OK
+G510Edges05.olean: OK

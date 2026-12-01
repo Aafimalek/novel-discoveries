@@ -1,0 +1,26 @@
+9d5ad9bb8163761d447491b70a5bcfd497a037282db8e2ed00f08b887cefa077  G510RawBase.lean
+Windows FreePhysicalMemory 2046844 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1370248 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory unavailable. Waiting 60 seconds.
+Windows FreePhysicalMemory 703392 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 977532 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 1699036 KB. Waiting 60 seconds.
+Windows FreePhysicalMemory 2706180 KB
+G510RawBase.lean:57:50: error: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edges, List.mem_append, he, true_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+G510RawBase.lean:107:41: error: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edges, List.mem_append, he, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HN.G510.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HN.G510.RawBridge.edgeLeaf' depends on axioms: [propext, Quot.sound]
+Command exited with non-zero status 1
+elapsed_s=21.40 peak_rss_kib=1098076 exit=1
