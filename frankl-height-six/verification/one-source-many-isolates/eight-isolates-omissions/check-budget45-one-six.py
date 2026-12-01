@@ -33,7 +33,7 @@ max_fives = 0
 for f in (5, 6):
     for a1 in range(a):
         for a2 in range(a):
-            if a1 + a2 + f * (f - 1) // 2 > a:
+            if a1 + a2 + 2 * f > a:
                 continue
             for b1 in range(a1 + 1):
                 for b2 in range(a):

@@ -26,10 +26,11 @@ are exactly sixteen missing fours.
 Write two of the sixes as `U ∪ {x}` and `U ∪ {y}`, with `|U| = 5`.
 Both have exactly ten internal missing fours. If either had
 eleven or more, the pair would force at least seventeen different
-missing fours by the earlier overlap count. Within each six,
-the ten fours are precisely the pairwise intersections of the
-five missing fives, so all ten contain the point shared by the
-five missing fives. At most four fours are shared between the
+missing fours by the earlier overlap count. The five missing fives
+need twenty hole-four incidences. The ten available missing fours
+can each count at most twice, so they all lie in two missing fives.
+They are precisely the ten pairwise intersections and all contain
+the point common to the five missing fives. At most four fours are shared between the
 sixes. Equality at sixteen total fours forces those shared four
 holes, so the shared five (U) is missing and the distinguished
 point (w) is the same point of (U) on both sides. Distinct

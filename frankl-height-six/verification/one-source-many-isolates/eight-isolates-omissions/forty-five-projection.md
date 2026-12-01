@@ -11,8 +11,10 @@ The projection uses t = 5 to include all cases with at least five such triples.
 
 Fix a missing six S. Let f of the missing fives lie within S. By the
 [incidence bound](forty-two-structure.md#two-missing-sixes), f is 5 or 6.
-The pairwise intersections of these fives are distinct missing fours, so
-at least 10 fours lie in S for f = 5, and at least 15 for f = 6.
+Each missing five needs at least four missing fours below it. Each
+internal four is contained in exactly two internal fives. Counting
+these incidences gives at least 2f internal missing fours, hence
+at least 10 if f = 5 and at least 12 if f = 6.
 
 Write a1 and a2 for the counts of missing fours meeting the two-point
 complement of S in one or two points, and b1 and b2 for the analogous
@@ -23,7 +25,7 @@ needs at least four exterior missing fours. Each exterior missing four
 lies in at most four missing fives of either kind combined. Consequently
 3b1 + 4b2 ≤ 4(a1 + a2), and 4(b1 + b2) ≤ 5(a1 + a2).
 For f = 5 this gives 4b ≤ 5a − 30. For f = 6 it gives the stronger
-4b ≤ 5a − 51.
+4b ≤ 5a − 36.
 
 ## Projection
 

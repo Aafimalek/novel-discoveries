@@ -21,3 +21,10 @@ Group exclusions by shadow or missing-six bounds: [(1, 14), (1, 15), (1, 16), (1
 a5d77b0d7c82d5230feedeb6dbf11f72cbf519d09530ffb3b371a5adc0d56658  budget45-remaining-groups.json
 Budget 43 staged group files match the committed files byte for byte.
 Budget 44 staged group files match the committed files byte for byte.
+
+Corrected internal incidence count: at least 2f missing fours.
+python3 -B check-budget45-one-six.py
+Python 3.13.17
+Only (a,b,c,d)=(17,14,1,13) survives the previous one-exception cuts.
+The one-six exterior incidence system permits at most 13 missing fives.
+bb109caade6ffa2da590e21c07c9d055f55d0ea3196b339640d3bdd54fea39c4  check-budget45-one-six.py
