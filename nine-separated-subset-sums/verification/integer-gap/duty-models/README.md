@@ -461,3 +461,24 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-pt1.j
 
 The [replay receipt](logs/W039-low45-pt1.log) pins the model,
 programs, tools, and partial archive.
+
+### Second low45 checkpoint for orientation 039
+
+The resume expanded 25,906 nodes and added 12,960 exact Farkas
+leaves in its 42-second search window. Its outer 60-second guard
+returned normally after 53.83 seconds. The independent checker
+accepted all **19,489 leaves** and counted **9 open nodes**.
+The low45 branch remains open, so the coverage ledger and
+149–161 bounds are unchanged.
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-pt2.json.gz \
+  f407ed471afa449d7d7a61a48d58a4fecfdfd8464c3175f77ee9ab2a836c0532 --checkpoint
+(ulimit -v 2500000; timeout 60 nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-pt3-certificate.json.gz" \
+  --seconds 35 --strong 1 --limit 45000 --resume checkpoints/W039-low45-pt2.json.gz \
+  --checkpoint "$WORK/W039-low45-pt3.json.gz")
+```
+
+The [replay receipt](logs/W039-low45-pt2.log) pins the input,
+tool and source versions, the output hash, and both exit codes.
