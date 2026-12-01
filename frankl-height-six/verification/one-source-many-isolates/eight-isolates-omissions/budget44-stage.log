@@ -1,0 +1,24 @@
+d623ab5485957b999f12ff1ed764bc24b411d602367990faf0d9e47adec5737d  stage-budget43-projection.py
+8dd5deca0fd95c210127fdf1029b438147cddfdfa9b53195e8646d4bf66ff571  check-budget44-first.py
+d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9  /var/tmp/codex-frankl/node-v26.13.1-linux-x64/bin/node
+ac1f7c37a93cf25eee59528b38de31713964d93fded1c817041f04e9adfff01d  enumerate-budget44.cjs
+e5b19cd08534e8143bd2b36b883b17dfd1ccc9297d001701d9500d60051ee7c1  project-five-exceptional-44.cpp
+cbe06e4123b4bfc2edeaebe4b763dcd728a8bba8f87f10663e6fb40832c47a3b  refine-budget44.py
+0191626803f7bb8ea3b95160ec79c1c4f0d24a0e41a30847bff7bda2d3597da0  budget44-projection-groups.json
+53 necessary groups; t=1 groups [14, 15, 16, 17, 18]
+One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {14: (20, 14), 15: (20, 14), 16: (23, 14)}
+Extra group exclusions by degree: [(1, 17), (1, 18), (2, 20), (3, 22), (3, 23), (4, 24), (4, 25)]
+Group exclusions by shadow or missing-six bounds: [(1, 14), (1, 15), (1, 16), (2, 10), (2, 11), (2, 12), (2, 13)]
+39 groups remain after the incidence filters
+ffd668a7743ba72e3f61fb710eff53d6be60c7e856381366e4773e0a6fd2c3c3  budget44-remaining-groups.json
+7cd5edc8aa319a9658cc443fc6c8a9a5afc3538e119da1a43ca449a592b40193  enumerate-budget43.cjs
+d5d67adaa4fdbec6433f5116df23fead491c581ee56bf84eef2ffca88e4e0e66  project-five-exceptional-43.cpp
+3c55480e1ece76ede741f6b3b939d39749a0ad3b44a6c0de84e4c2dde086d23b  refine-budget43.py
+cf38cb6d65fbcfb8d4be5a9dce75277a6ee56239b3186cd9f7e248c649210e89  budget43-projection-groups.json
+49 necessary groups; t=1 groups [14, 15, 16, 17]
+One-exceptional-triple shadow exclusions (a: shadow lower bound, b lower bound): {14: (20, 14), 15: (20, 14), 16: (23, 14)}
+Extra group exclusions by degree: [(1, 17), (2, 19), (2, 20), (3, 22), (4, 23), (4, 24)]
+Group exclusions by shadow or missing-six bounds: [(1, 14), (1, 15), (1, 16), (2, 10), (2, 11), (2, 12), (2, 13)]
+36 groups remain after the incidence filters
+d8b561c67a5c652062abd3a75fa71703cb77e907dd97268c66089e1671286d96  budget43-remaining-groups.json
+All five budget-44 artifacts match the run; the default budget-43 stage remains byte-identical.

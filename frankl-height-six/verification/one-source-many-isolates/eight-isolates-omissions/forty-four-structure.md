@@ -88,3 +88,39 @@ has two or three outside four holes.
 
 Run `python3 -B check-budget44-initial.py` for the exact
 [incidence and repeat count replay](budget44-initial.log).
+
+## One-six projection at budget 44
+
+The [two-six exclusion](forty-four-two-sixes.md) leaves at most one
+missing six. The [present-four reduction](forty-four-present-four.md)
+restores the chains needed by the budget-43 score and projection.
+The pinned Node stage and an independent group-list calculation
+agree on 53 coarse groups, and the shadow, triple-degree and
+single missing-six incidence cuts leave 39. There are no
+one-exceptional-triple groups after those cuts.
+
+The written ((2,14)) and ((2,15)) exclusions at
+[budget 43](forty-three-projection-reductions.md) use only the
+chain caps, (t,a), the score condition, and at most one missing
+six. They therefore still apply. The first streaming batch
+gave 11 empty refined lists and 30 rows in ((3,16)).
+These 30 rows have the exact six upper-rank patterns already
+excluded at budget 43, adding only (d=20). The score still
+forces three repeating missing triples with (b=7,c=1).
+The previous capacity bound of at most 68 avoiding members
+is below the new requirement (219-44=175).
+Thus the first 12 replay groups are all excluded, and
+25 projection groups remain.
+
+From this directory:
+
+```sh
+python3 -B stage-budget43-projection.py "$WORK" --node "$NODE" --budget 44
+g++ -std=c++20 -O3 -Wall -Wextra -Werror "$WORK/project-five-exceptional-44.cpp" -o "$WORK/project"
+(ulimit -v 2500000; timeout 26 nice -n 10 "$WORK/project" 44 16 3 21) > "$WORK/projected-3-16.json"
+python3 -B "$WORK/refine-budget44.py" "$WORK/projected-3-16.json" "$WORK/refined-3-16.json" --budget 44
+python3 -B check-budget44-first.py
+```
+
+The [stage](budget44-stage.log), [stream](budget44-first.log),
+and [transfer check](budget44-first-check.log) pin the exact inputs.
