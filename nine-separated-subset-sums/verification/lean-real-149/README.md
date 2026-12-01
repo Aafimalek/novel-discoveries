@@ -133,3 +133,17 @@ The resumed build also checked the unchanged `FourPoint113Anchor1Part2`.
 This brings the strict prefix to 39 modules. The next original part,
 `FourPoint113Anchor1Part3`, exceeded the interpreter cap. The final 149
 audit remains pending. [Part 2 receipt](clean149-fourpoint113-anchor1-part2.log)
+
+A separate fresh replay rebuilt the prefix from an empty extraction. It
+split `FourPoint113Anchor1Part3` (indices 351–468) into five checks of at
+most 24 indices and proved the unchanged statement by reindexing. On a
+fresh stage, run both staging scripts, then the four splits
+`--anchor 0 --part 1`, `--anchor 0 --part 3`, `--anchor 1 --part 1` and
+`--anchor 1 --part 3`. The chunks use only `propext`. The aggregate uses
+`propext` and `Quot.sound`. The objects for the shared prefix are
+byte-identical to the earlier receipts. The next module, `FinalTwoSearch`,
+failed on Lean 4.36's `push_neg` deprecation. `stage-lean436-lint-fixes.py`
+now replaces it with `push Not`, the replacement that Lean's deprecation
+message names. The repaired module passed.
+This strict prefix covers 49 of 10,460 modules. The terminal 149 audit
+remains pending. [Fresh replay receipt](clean149-claude-anchor1-part3.log)

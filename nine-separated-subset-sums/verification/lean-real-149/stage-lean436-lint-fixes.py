@@ -5,6 +5,10 @@ import sys
 
 
 REPAIRS = {
+    'FinalTwoSearch.lean': (
+        ('rw [decide_eq_true_eq, ← opp]\n  push_neg\n',
+         'rw [decide_eq_true_eq, ← opp]\n  push Not\n'),
+    ),
     'FourPointBudget.lean': (
         ('simp [fourPointLookupPenalty, Array.getElem?_eq_none (Nat.le_refl T.size)]',
          'simp [fourPointLookupPenalty]'),

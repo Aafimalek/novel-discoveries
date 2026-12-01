@@ -1,0 +1,510 @@
+# Claude fresh strict replay: FourPoint113Anchor1Part3 split and FinalTwoSearch lint
+Toolchain: Lean 4.36.0 611c117b; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 objects
+Mathlib object spot check against lake checkout at fc4f59e (sha256 identical):
+363d54c52d97d4862ef130b874519053f6f5da4095f1b825bf6d9cd8063ebee5  mathlib/Mathlib.olean
+51b7357fcb82af415bde365be695606319a6d813d323d6503f3ca9be95d60032  mathlib/Mathlib/Order/Basic.olean
+c42948e4a2f8479bfd86939b4c486a8cdb1c8374093844c781c6b6e93d5d3bac  batteries/Batteries.olean
+52658bf0ad30d07679aed6cbd9ac7224d9c4a063d6d55e9e157dcb220a74ddc5  aesop/Aesop.olean
+
+## Fresh stage preparation (prepare.sh)
+#!/usr/bin/env bash
+# Prepare a fresh strict derivative stage for the 149 replay (Claude scratch).
+set -euo pipefail
+repo=/mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149
+S=/var/tmp/claude-nine-rebuild
+cd "$S/stage"
+printf 'Fresh extraction: %s project .olean files.\n' "$(find . -name '*.olean' | wc -l)"
+sha256sum --strict --quiet -c SHA256SUMS
+sha256sum "$repo"/stage-lean436-ite-compat.py "$repo"/stage-lean436-lint-fixes.py "$repo"/stage-split-fourpoint113.py "$repo"/replay-clean-guarded.sh
+python3 -B "$repo/stage-lean436-ite-compat.py" "$PWD"
+python3 -B "$repo/stage-lean436-lint-fixes.py" "$PWD"
+python3 -B "$repo/stage-split-fourpoint113.py" "$PWD" --anchor 0 --part 1
+python3 -B "$repo/stage-split-fourpoint113.py" "$PWD" --anchor 0 --part 3
+python3 -B "$repo/stage-split-fourpoint113.py" "$PWD" --anchor 1 --part 1
+python3 -B "$repo/stage-split-fourpoint113.py" "$PWD" --anchor 1 --part 3
+sha256sum --strict --quiet -c SHA256SUMS
+python3 source-closure.py AuditLowMemoryRealAssembly147.lean | cmp - BUILD_ORDER.txt
+sha256sum SHA256SUMS BUILD_ORDER.txt AuditLowMemoryRealAssembly147.lean
+printf 'Build order entries: %s\n' "$(wc -l < BUILD_ORDER.txt)"
+head -50 BUILD_ORDER.txt | nl | sed -n '14,50p'
+--- output
+Fresh extraction: 0 project .olean files.
+faf942ba04e922787e4c6a75b712d8c9d63ec7123ce68500483fe1cefa5e33e5  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-ite-compat.py
+ad4badcafbe0722da1933625bffaad265538253db57b9d01c4e4ae10600dd90a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-lint-fixes.py
+82ac356cff4ad3527481c5949f07c5f9f27c262168ffbab39f92dfb1f56faa47  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+2de8b54499c4e07477dfe0139c5805203daf6cca1f25e05d472a4ed75163eb5a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh
+207fd2a8dd02b2c23ac7f22c60720f7ca0c4625cb30aa555cde0d9515e165857  NineSeparatedSubsetSums/CriticalOffsets.lean (1 deprecated names replaced)
+2ef818b8e3d584d8a8fc8eefc18791d964c50d13dc24afc866ae6b44a507c3b8  NineSeparatedSubsetSums/FinalTwoSearch.lean (1 deprecated names replaced)
+a38863ff0e93b8ce64ce2014ad431d1ed9766a62564b868cd099b8a05b0cd12e  NineSeparatedSubsetSums/IntegerSearchSound.lean (1 deprecated names replaced)
+6227cee381a43e11316dfebfe8f2428bb9e25608522ba6f3ab8153a5147ff79c  NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean (4 deprecated names replaced)
+67012128987595573f4c38acfa3b624e553e3ce8e664a06bee8a7de5cef69416  NineSeparatedSubsetSums/PairPackingDual.lean (1 deprecated names replaced)
+7b108a78bfe47c0937c25655e6376cddd8b3e710b732300deec91846999c9f4e  SHA256SUMS
+4f6e6087616e7c3003bdd02579261686528338982b0a651eb52aa2a358dddf35  NineSeparatedSubsetSums/FourPointBudget.lean
+c2b8cdd860d00821dd627707b4b0c65b094bcb178a380ddcaa8eec659d24355a  NineSeparatedSubsetSums/SubsetMask.lean
+1556e64852f94f2eba94dc28be42d984df410be2fc00d7148905ba44a84025f4  SHA256SUMS
+c4ae52cc2be517d19395258d8b2def9377adb6578c0a42cdf17a353a18ca9715  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+35448ab3e2cbb0ad55faecfcf18418630925084242c388c2763f719949cee622  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+b171bd3cbfb98b736401643377e310c68e106cc4c6e202b429bd4e87690b918b  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+d3731388b73f0e4f8237cc1d0bed3b4ec17be358b750a9cacc4584c8da1bbbc2  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+983e0ddbb249a6f46475a4b6baee983c42145fe207b42314c803e801702a7e3f  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+5b04168ecf56113064aa3e3e7f9d42cf37147ccef9aaa79dc950568c617d217a  NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+5 imports added, 10445 total Lean sources
+1ccaaa97ec348fe1849245e9e57e5e1c16fcd5311522f9e63e239d2196aeef45  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+70b7cbfa55f2ace462c83567cdf2442f9dd715dc1a8e6f9ad1a82ef6fa771f24  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+59d825c092312fe940d865f230e423a3a7d1088d492e2b549ff0bb9272cec5e5  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+1a7b7988f6cbc548d723bba9457b7a0f516683cfaa953b672e00756d13098cff  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+e3c42b2f2dd6635b24a2b0b80b5e4e7227168df7a583b69ed2d2a4f7dd8fe691  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+574394f198174e63507f7891039a03e1ae90254b69a0f82fe079e8fa68acb058  NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+5 imports added, 10450 total Lean sources
+ec5dc10672e5701cc38d695ef803d31dfd1ed958d7cac1714c28e5bcb8fd079b  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+38c54e716112ba38b6260fc5f4e7bfc1e8dc815d7cf7d65ea4437be942eebfac  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+c8d1b445e2860693483ecdf67e1ab3a9cca843e48a913c2e19ff5bb182c3678b  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+7d177abd8b120f8bbf501d2c80e96013ba7fbab4447ebed225ece470ec89bc9c  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+0287dacfb5a6dd090b805d7c4ea181ee08947dd6b38b500f8eb8c62e2e862a54  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+f613db726178ab25536cf071a06d6317778ce5f10fe657c5e88bfc53001c776f  NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+5 imports added, 10455 total Lean sources
+caa2570bf772c1b5e5ddb1ec42661c4ad58e6a9632043e9556b982d71bdf73c1  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+6a841355d47c3cab0a27c92c32a2f29b37eb26bdeb838f958fa73ba25ee891ca  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+8c71ef89ef51d2eeb44bcdd887b37196042e9268fea7cd80560e8acf7dfa912a  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+979b4b6dfb23cb3299b19079a6f475571221d1d0d48bab094472f187b5711588  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+8474617f5cee97a6a730a9c10f8960c19e8f22adb7c97f1631651effef604104  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+b55c48fe5b9c9b4c9b4196d79fbb383b5345158ae6c4aabaa89216de3cdcceff  NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+5 imports added, 10460 total Lean sources
+6dc39b2567be971280133b8bdff06a0232c00fe9def3b63bb75a2df1243379eb  SHA256SUMS
+d612cce992ef3f583490e5ac26777292fc2e12cea35063780c39b47a3b0f55f2  BUILD_ORDER.txt
+563dadebd8e0f60e63b8725add067c5927774b1fe16e8856d1eed5ab27503c5a  AuditLowMemoryRealAssembly147.lean
+Build order entries: 10460
+    14	NineSeparatedSubsetSums/FourPointSymmetry.lean
+    15	NineSeparatedSubsetSums/FourPoint113Tables.lean
+    16	NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+    17	NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+    18	NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+    19	NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+    20	NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+    21	NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+    22	NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+    23	NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+    24	NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+    25	NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+    26	NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+    27	NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+    28	NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+    29	NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+    30	NineSeparatedSubsetSums/FourPointBudget.lean
+    31	NineSeparatedSubsetSums/FourPoint113Budget0.lean
+    32	NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+    33	NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+    34	NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+    35	NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+    36	NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+    37	NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+    38	NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+    39	NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+    40	NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+    41	NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+    42	NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+    43	NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+    44	NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+    45	NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+    46	NineSeparatedSubsetSums/FourPoint113Budget1.lean
+    47	NineSeparatedSubsetSums/FourPoint113Checked.lean
+    48	NineSeparatedSubsetSums/CapacityWindow.lean
+    49	NineSeparatedSubsetSums/FinalTwoSearch.lean
+    50	NineSeparatedSubsetSums/IntegerShards.lean
+
+## Statement check: original vs recomposed FourPoint113Anchor1Part3 (diff touches only imports and proof)
+1a2,7
+> import Lean.Elab.Tactic.Omega
+> import NineSeparatedSubsetSums.FourPoint113Anchor1Part3Chunk0
+> import NineSeparatedSubsetSums.FourPoint113Anchor1Part3Chunk24
+> import NineSeparatedSubsetSums.FourPoint113Anchor1Part3Chunk48
+> import NineSeparatedSubsetSums.FourPoint113Anchor1Part3Chunk72
+> import NineSeparatedSubsetSums.FourPoint113Anchor1Part3Chunk96
+10c16,56
+<         ((j.val : ℤ)+351) := by decide +kernel
+---
+>         ((j.val : ℤ)+351) := by
+>   intro j hp
+>   have jBound : j.val < 118 := j.isLt
+>   by_cases h0 : j.val < 24
+>   · let localIndex : Fin 24 := ⟨j.val - 0, by omega⟩
+>     have hIndex : (localIndex.val : ℤ) + 351 = (j.val : ℤ) + 351 := by
+>       change ((j.val - 0 : ℕ) : ℤ) + 351 = _
+>       omega
+>     rw [← hIndex] at hp ⊢
+>     exact fourPoint113Anchor1Part3Chunk0 localIndex hp
+>   ·
+>     by_cases h1 : j.val < 48
+>     · let localIndex : Fin 24 := ⟨j.val - 24, by omega⟩
+>       have hIndex : (localIndex.val : ℤ) + 375 = (j.val : ℤ) + 351 := by
+>         change ((j.val - 24 : ℕ) : ℤ) + 375 = _
+>         omega
+>       rw [← hIndex] at hp ⊢
+>       exact fourPoint113Anchor1Part3Chunk24 localIndex hp
+>     ·
+>       by_cases h2 : j.val < 72
+>       · let localIndex : Fin 24 := ⟨j.val - 48, by omega⟩
+>         have hIndex : (localIndex.val : ℤ) + 399 = (j.val : ℤ) + 351 := by
+>           change ((j.val - 48 : ℕ) : ℤ) + 399 = _
+>           omega
+>         rw [← hIndex] at hp ⊢
+>         exact fourPoint113Anchor1Part3Chunk48 localIndex hp
+>       ·
+>         by_cases h3 : j.val < 96
+>         · let localIndex : Fin 24 := ⟨j.val - 72, by omega⟩
+>           have hIndex : (localIndex.val : ℤ) + 423 = (j.val : ℤ) + 351 := by
+>             change ((j.val - 72 : ℕ) : ℤ) + 423 = _
+>             omega
+>           rw [← hIndex] at hp ⊢
+>           exact fourPoint113Anchor1Part3Chunk72 localIndex hp
+>         ·
+>           let localIndex : Fin 22 := ⟨j.val - 96, by omega⟩
+>           have hIndex : (localIndex.val : ℤ) + 447 = (j.val : ℤ) + 351 := by
+>             change ((j.val - 96 : ℕ) : ℤ) + 447 = _
+>             omega
+>           rw [← hIndex] at hp ⊢
+>           exact fourPoint113Anchor1Part3Chunk96 localIndex hp
+
+## Strict replay launcher (run-replay.sh)
+#!/usr/bin/env bash
+# Strict serial replay of the Claude fresh stage (all four FourPoint113 splits staged).
+set -euo pipefail
+repo=/mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149
+deps=/var/tmp/codex-euler-lean-v436
+S=/var/tmp/claude-nine-rebuild
+export MATHLIB_LEAN_PATH="$(cat "$deps/native-lean-path")"
+export RESUME=${RESUME:-0}
+date -u +'start %FT%TZ'
+sha256sum "$repo/replay-clean-guarded.sh" "$repo/stage-split-fourpoint113.py"
+bash -n "$repo/replay-clean-guarded.sh"
+bash "$repo/replay-clean-guarded.sh" "$S/stage" "$deps/verified/lean-4.36.0-linux/bin/lean"
+status=$?
+date -u +'end %FT%TZ'
+exit $status
+--- first run, RESUME=0
+start 2026-12-01T14:56:37Z
+2de8b54499c4e07477dfe0139c5805203daf6cca1f25e05d472a4ed75163eb5a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh
+82ac356cff4ad3527481c5949f07c5f9f27c262168ffbab39f92dfb1f56faa47  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+6dc39b2567be971280133b8bdff06a0232c00fe9def3b63bb75a2df1243379eb  SHA256SUMS
+d612cce992ef3f583490e5ac26777292fc2e12cea35063780c39b47a3b0f55f2  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=0
+[1/10460] NineSeparatedSubsetSums/SignedMoment.lean
+[2/10460] NineSeparatedSubsetSums/PairPackingDual.lean
+[3/10460] NineSeparatedSubsetSums/FourPointPrinciple.lean
+[4/10460] NineSeparatedSubsetSums/SubsetMask.lean
+[5/10460] NineSeparatedSubsetSums/DifferenceMask.lean
+[6/10460] NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+[7/10460] NineSeparatedSubsetSums/PackingMoment.lean
+[8/10460] NineSeparatedSubsetSums/IntegerMomentBridge.lean
+[9/10460] NineSeparatedSubsetSums/SearchPruning.lean
+[10/10460] NineSeparatedSubsetSums/IntegerSearchSound.lean
+[11/10460] NineSeparatedSubsetSums/IntegerSearchInput.lean
+[12/10460] NineSeparatedSubsetSums/PairPackingWeights.lean
+[13/10460] NineSeparatedSubsetSums/FourPointActual.lean
+[14/10460] NineSeparatedSubsetSums/FourPointSymmetry.lean
+[15/10460] NineSeparatedSubsetSums/FourPoint113Tables.lean
+[16/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+[17/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+[18/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+[19/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+[20/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+[21/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+[22/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+[23/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+[24/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+[25/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+[26/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+[27/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+[28/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+[29/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+[30/10460] NineSeparatedSubsetSums/FourPointBudget.lean
+[31/10460] NineSeparatedSubsetSums/FourPoint113Budget0.lean
+[32/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+[33/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+[34/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+[35/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+[36/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+[37/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+[38/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+[39/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+[40/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+[41/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+[42/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+[43/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+[44/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+[45/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+[46/10460] NineSeparatedSubsetSums/FourPoint113Budget1.lean
+[47/10460] NineSeparatedSubsetSums/FourPoint113Checked.lean
+[48/10460] NineSeparatedSubsetSums/CapacityWindow.lean
+[49/10460] NineSeparatedSubsetSums/FinalTwoSearch.lean
+NineSeparatedSubsetSums/FinalTwoSearch.lean:53:2: error: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'NineSeparatedSubsetSums.ceilSquareRootNat_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.finalTwoAt_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.finalTwoSearch_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.no_finalTwo_of_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Lint repair (apply-lint.sh), then RESUME=1 on the same stage
+#!/usr/bin/env bash
+# Re-apply the pinned proof-local lint repairs to the partially built Claude stage.
+set -euo pipefail
+repo=/mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149
+cd /var/tmp/claude-nine-rebuild/stage
+sha256sum --strict --quiet -c SHA256SUMS
+sha256sum "$repo/stage-lean436-lint-fixes.py"
+python3 -B "$repo/stage-lean436-lint-fixes.py" "$PWD"
+sha256sum --strict --quiet -c SHA256SUMS
+python3 source-closure.py AuditLowMemoryRealAssembly147.lean | cmp - BUILD_ORDER.txt
+sha256sum BUILD_ORDER.txt
+--- output
+6d139f04130e6c31b94883f7f68fff504bd22489691c9d9dd6c57b905113bd5b  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-lint-fixes.py
+82f41f140565aaad1a7ac3d614f44064dbf9ed733671117f628dc120251113eb  NineSeparatedSubsetSums/FinalTwoSearch.lean
+d858a03ab1435df08c6ce56950e2b286b8a58db9fb40e351578fd54e79de025e  SHA256SUMS
+d612cce992ef3f583490e5ac26777292fc2e12cea35063780c39b47a3b0f55f2  BUILD_ORDER.txt
+
+## Verified modules 1-49: source and object SHA-256, #print axioms
+[1] NineSeparatedSubsetSums/SignedMoment.lean
+1f9f6a1d3d7c1211d2f35ac64d43f217218622a4ab358775237398cd27065bbc  NineSeparatedSubsetSums/SignedMoment.lean
+a49cb2a8f05bb0e4318afd36eb8f0667fa336bafc60d9fabaf190bd06df18484  NineSeparatedSubsetSums/SignedMoment.olean
+'NineSeparatedSubsetSums.spread_length' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.signedSums_length' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.spread_sum_sq' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.signedSums_sum_sq' depends on axioms: [propext, Quot.sound]
+[2] NineSeparatedSubsetSums/PairPackingDual.lean
+67012128987595573f4c38acfa3b624e553e3ce8e664a06bee8a7de5cef69416  NineSeparatedSubsetSums/PairPackingDual.lean
+0b038a042c5f787cb189eab06872739454ca22b6d854e89c3360989fecf5c8d5  NineSeparatedSubsetSums/PairPackingDual.olean
+'NineSeparatedSubsetSums.pairPotential_add296' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.pairParityBox_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.pairParityBox_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.pairPackingSquareLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3] NineSeparatedSubsetSums/FourPointPrinciple.lean
+f706672c1975769423d6368ed48152a3d965f54dff17f96133070c03a2539d24  NineSeparatedSubsetSums/FourPointPrinciple.lean
+de38dc2d7478de7b52427194ffbb240cfd15bfb0f0f195c9a1040b98f4c15d64  NineSeparatedSubsetSums/FourPointPrinciple.olean
+'NineSeparatedSubsetSums.blockCharge_check_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.fourPointPacking_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4] NineSeparatedSubsetSums/SubsetMask.lean
+c2b8cdd860d00821dd627707b4b0c65b094bcb178a380ddcaa8eec659d24355a  NineSeparatedSubsetSums/SubsetMask.lean
+87dcff55225c2c98ea362d00697b98b24d337299d997bfdf4d186b17d21086c3  NineSeparatedSubsetSums/SubsetMask.olean
+'NineSeparatedSubsetSums.maskRep_shift' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.addSubsetMask_represents' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.addSubsetMask_collision_iff' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.computeSubsetMask_correct' depends on axioms: [propext, Quot.sound]
+[5] NineSeparatedSubsetSums/DifferenceMask.lean
+323c4a506285db03aaff4b82631804a7908148cc4382a8c211e7bca6e51df9c2  NineSeparatedSubsetSums/DifferenceMask.lean
+e5b63a11b1ada88e4027b97b932725b0c23d5a9f25619026dd9e1987efb1cfd6  NineSeparatedSubsetSums/DifferenceMask.olean
+'NineSeparatedSubsetSums.addCenteredDiffMask_rep' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.centeredDiff_snoc_nodup_iff' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.two_weight_tail_nodup_iff' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.interval_masked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.two_weight_interval_excluded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[6] NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+78a9f8e7c8cd87e4f4cf7c1293077774e8f7661811ebe32922a12e6b3d17df1b  NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+df4c0895ad693552eaa1c1cdbd16e3fe5ebb580b4db4b9ebdc1173ea34004c99  NineSeparatedSubsetSums/ConstructDifferenceMask.olean
+'NineSeparatedSubsetSums.natSubsetSums_le_sum' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.computeCenteredMask_correct' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.subset_tail_interval_excluded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[7] NineSeparatedSubsetSums/PackingMoment.lean
+fa6dae68abeba19b51ca803a994577fe7013ce17eb92373b8addaa571fa19a83  NineSeparatedSubsetSums/PackingMoment.lean
+eff5d4440653e1199ac2351c8924316601466f767fe2f2fe6fff1a7d5c3b134f  NineSeparatedSubsetSums/PackingMoment.olean
+'NineSeparatedSubsetSums.oddSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.momentOfRankedSignedScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+[8] NineSeparatedSubsetSums/IntegerMomentBridge.lean
+51223761c9512768e5eb534bcee1a9c387f216d6edc7990ace59f13374377485  NineSeparatedSubsetSums/IntegerMomentBridge.lean
+780be6fa42d11ec9598282eb464dca6c078ce43ece0465bd8936e024c263e418  NineSeparatedSubsetSums/IntegerMomentBridge.olean
+'NineSeparatedSubsetSums.signedSums_eq_centered_sublists' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.unitGap_of_adjacent' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.integerMomentBoundOfDistinctSublists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[9] NineSeparatedSubsetSums/SearchPruning.lean
+88f6dbdfe5856562e1310c7e43408b7a79aa2d652c70019a9da85e839aef565f  NineSeparatedSubsetSums/SearchPruning.lean
+97a0052577fb332302aa9c6af3342959fca23a30ed636ee01c11ff248b4c32d0  NineSeparatedSubsetSums/SearchPruning.olean
+'NineSeparatedSubsetSums.descending_weights_bounds' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.capacity_cut_sound' depends on axioms: [propext, Quot.sound]
+[10] NineSeparatedSubsetSums/IntegerSearchSound.lean
+a38863ff0e93b8ce64ce2014ad431d1ed9766a62564b868cd099b8a05b0cd12e  NineSeparatedSubsetSums/IntegerSearchSound.lean
+e9e3a9e73dc77b4106b9937a50c1de37a3f5e7118173d38e9a3635ac00eb455f  NineSeparatedSubsetSums/IntegerSearchSound.olean
+'NineSeparatedSubsetSums.search_true_of_completion' depends on axioms: [propext, Quot.sound]
+[11] NineSeparatedSubsetSums/IntegerSearchInput.lean
+fc7d19b90f2538498ae2af0f8a9793ff33e05887931f3decf90f590d1f01d411  NineSeparatedSubsetSums/IntegerSearchInput.lean
+1b1eb750458714f64be7b2e13b80963ad3927b8f652b860850c9330a3b5b83ff  NineSeparatedSubsetSums/IntegerSearchInput.olean
+'NineSeparatedSubsetSums.nat_moment_bound_of_distinct_subset_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NineSeparatedSubsetSums.nat_total_bound_of_distinct_subset_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NineSeparatedSubsetSums.integer_max148_to_search_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.integer_max148_forces_search_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+[12] NineSeparatedSubsetSums/PairPackingWeights.lean
+75adcb33f6bc0d4996e171ed69825657faa2fcd537a7021d3957fef9b5a2942d  NineSeparatedSubsetSums/PairPackingWeights.lean
+f5841885294e532369ad777ed2154cf60297192492191992dc04c5989d0d9c22  NineSeparatedSubsetSums/PairPackingWeights.olean
+'NineSeparatedSubsetSums.max148_nat_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.integer_max148_forces_stronger_search_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[13] NineSeparatedSubsetSums/FourPointActual.lean
+e01083a186b9d7c2ed818782fc0f255664418488050251dbeb8a6e0dc99350a3  NineSeparatedSubsetSums/FourPointActual.lean
+03289302be09caefc7e0c43d7c961c245a9d0e9b3bf811087bf43482c8a8bcfc  NineSeparatedSubsetSums/FourPointActual.olean
+'NineSeparatedSubsetSums.fourPointNatMomentLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.fourPointCertificateOfTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+[14] NineSeparatedSubsetSums/FourPointSymmetry.lean
+807d0f9acf082a9f92b0d5b7766bb305dbe72bb08a17546b183c2ec4d68f5ba1  NineSeparatedSubsetSums/FourPointSymmetry.lean
+c0a46cb385ce5c43c4981890a30c7e21021de2759e6bf2b3f9e4aadf07febf58  NineSeparatedSubsetSums/FourPointSymmetry.olean
+'NineSeparatedSubsetSums.blockCharge_check_from_positive_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[15] NineSeparatedSubsetSums/FourPoint113Tables.lean
+79f4d1f797c90d4ec9f24eb486d17105bfa31715ca4500cf08df230290ebb9dc  NineSeparatedSubsetSums/FourPoint113Tables.lean
+efa6fcbde9f3006a18bb4cb3c557915c67f60298b0e6e5d65c846fdf192cb159  NineSeparatedSubsetSums/FourPoint113Tables.olean
+[16] NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+b0613a8c1f2a7787cdf828f053954fd4033e3749dc26985e2e6fe59785f69409  NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+c8cb5c2c3f6f0a2e15534e273a3e20d40138cbeddefe51568f36b793a76a74cf  NineSeparatedSubsetSums/FourPoint113Anchor0Part0.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part0' depends on axioms: [propext]
+[17] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+c4ae52cc2be517d19395258d8b2def9377adb6578c0a42cdf17a353a18ca9715  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+7fffc0a3bf69785a499adf94ec8ac7977cc7ecfafca5d0475f76c827c29069fb  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part1Chunk0' depends on axioms: [propext]
+[18] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+35448ab3e2cbb0ad55faecfcf18418630925084242c388c2763f719949cee622  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+92675a517bd01cb65af595d188fc460df09d4dd41e4be62361e3376ca39ccad8  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part1Chunk24' depends on axioms: [propext]
+[19] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+b171bd3cbfb98b736401643377e310c68e106cc4c6e202b429bd4e87690b918b  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+45f258b6f7490a2e15ec7eef8a9e9e6f9d4b834ee77efaac40c43a97d2d325bd  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part1Chunk48' depends on axioms: [propext]
+[20] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+d3731388b73f0e4f8237cc1d0bed3b4ec17be358b750a9cacc4584c8da1bbbc2  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+c7c3d670648f68b325f332796220afdfba65080d0041d5112c7ea0faa547ab7f  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part1Chunk72' depends on axioms: [propext]
+[21] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+983e0ddbb249a6f46475a4b6baee983c42145fe207b42314c803e801702a7e3f  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+7ab0b14a9e55bea68f9ba9b37251e1e43d4e571782e0ab554109c48254364043  NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part1Chunk96' depends on axioms: [propext]
+[22] NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+5b04168ecf56113064aa3e3e7f9d42cf37147ccef9aaa79dc950568c617d217a  NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+72e2cb96d1372d7573c0c6ea1037f3fbb1c3e0299d9e61595da8151172a6496e  NineSeparatedSubsetSums/FourPoint113Anchor0Part1.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part1' depends on axioms: [propext, Quot.sound]
+[23] NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+0318c0bb0f88ecebd8a6048be8d73d493b658800c828227c39ee65220c481f1a  NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+e0b05c69a182a89f4744ee42d4d7ff87c9eaebb756b9e5c7929ea3bb807a83f1  NineSeparatedSubsetSums/FourPoint113Anchor0Part2.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part2' depends on axioms: [propext]
+[24] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+1ccaaa97ec348fe1849245e9e57e5e1c16fcd5311522f9e63e239d2196aeef45  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+3edb5825bb9f211eea076351556ee98a5293745a4bc9cd76f136e7146bab8937  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk0' depends on axioms: [propext]
+[25] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+70b7cbfa55f2ace462c83567cdf2442f9dd715dc1a8e6f9ad1a82ef6fa771f24  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+41c3797fc41a9a1a6575480466e5b5ae9aeb9f080db6ad73bd1c365eb9a7f19b  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk24' depends on axioms: [propext]
+[26] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+59d825c092312fe940d865f230e423a3a7d1088d492e2b549ff0bb9272cec5e5  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+d3f732fc16f841725f31cc28d08409d0b94c6e7dcb81480ce9f64e1ed746e505  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk48' depends on axioms: [propext]
+[27] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+1a7b7988f6cbc548d723bba9457b7a0f516683cfaa953b672e00756d13098cff  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+e2736d36bef8597b05f25bd75010c0751e40d71fe98bed53d42b03ad4077565e  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk72' depends on axioms: [propext]
+[28] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+e3c42b2f2dd6635b24a2b0b80b5e4e7227168df7a583b69ed2d2a4f7dd8fe691  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+f5413b6030cd8b5a7ca3a1876130a488aaef81020b01de2afe2163ee1a5f0977  NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3Chunk96' depends on axioms: [propext]
+[29] NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+574394f198174e63507f7891039a03e1ae90254b69a0f82fe079e8fa68acb058  NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+6f41145329488110abe47d44048c127938707a50c10bc176ca543dcb4a46fdd6  NineSeparatedSubsetSums/FourPoint113Anchor0Part3.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor0Part3' depends on axioms: [propext, Quot.sound]
+[30] NineSeparatedSubsetSums/FourPointBudget.lean
+4f6e6087616e7c3003bdd02579261686528338982b0a651eb52aa2a358dddf35  NineSeparatedSubsetSums/FourPointBudget.lean
+c919d0bf506005bad33f0d65e478b0beade8b54132604ff2c285922fb8d7d24f  NineSeparatedSubsetSums/FourPointBudget.olean
+'NineSeparatedSubsetSums.fourPointLookupBudget_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+[31] NineSeparatedSubsetSums/FourPoint113Budget0.lean
+59d583e1bf041a519190557dc25fb2870874e7e46bb5f0adca97260dec0a55fb  NineSeparatedSubsetSums/FourPoint113Budget0.lean
+162e58f83611eece781b0be90b14078d6e604886ce59c304a12662a3c9298dce  NineSeparatedSubsetSums/FourPoint113Budget0.olean
+'NineSeparatedSubsetSums.fourPoint113Budget0' depends on axioms: [propext, Classical.choice, Quot.sound]
+[32] NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+424d27db60c5e1ceb7d66f5802df50c197021aa0774f5ca1f71821d9ff009d39  NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+925d55ac120cb35279cf1eb9026e86bbcb5d33d307df0f17c797476a27a5e7a2  NineSeparatedSubsetSums/FourPoint113Anchor1Part0.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part0' depends on axioms: [propext]
+[33] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+ec5dc10672e5701cc38d695ef803d31dfd1ed958d7cac1714c28e5bcb8fd079b  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+0ce4f4bb75e1c9888b24fb33f9a741c25d85bff4d5079dbec89576e329802d57  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part1Chunk0' depends on axioms: [propext]
+[34] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+38c54e716112ba38b6260fc5f4e7bfc1e8dc815d7cf7d65ea4437be942eebfac  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+bf76c35c2039ace17f656f4c35ac9fd3f51b29ba3a802db9ab225bce6bc3be30  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part1Chunk24' depends on axioms: [propext]
+[35] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+c8d1b445e2860693483ecdf67e1ab3a9cca843e48a913c2e19ff5bb182c3678b  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+307f79943ccd8032c79b6d71c82c67e59d73184cf9a1a7fe1367698d6789d370  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part1Chunk48' depends on axioms: [propext]
+[36] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+7d177abd8b120f8bbf501d2c80e96013ba7fbab4447ebed225ece470ec89bc9c  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+4a2f93d88397ea060028ae7d154e90d3b61c872af1cd733defec5b4d7653bd5c  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part1Chunk72' depends on axioms: [propext]
+[37] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+0287dacfb5a6dd090b805d7c4ea181ee08947dd6b38b500f8eb8c62e2e862a54  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+2105dd270d9cef27540eddf626b9c9840e4d6730eaa954e96744bd7b5037d0de  NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part1Chunk96' depends on axioms: [propext]
+[38] NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+f613db726178ab25536cf071a06d6317778ce5f10fe657c5e88bfc53001c776f  NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+957c1e0d99bea9cc15edf66c54cf72f3b6ef7c0b45c1b1bdeec659e4a15809c7  NineSeparatedSubsetSums/FourPoint113Anchor1Part1.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part1' depends on axioms: [propext, Quot.sound]
+[39] NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+bc0a0e08540cdb4bb71fa220d2ede189f286dbc38e727e16609a814f75068e18  NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+bade1fd027857f4ca0e75a039bf1fe7572ad6f485db7eab32143b30c90b7829c  NineSeparatedSubsetSums/FourPoint113Anchor1Part2.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part2' depends on axioms: [propext]
+[40] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+caa2570bf772c1b5e5ddb1ec42661c4ad58e6a9632043e9556b982d71bdf73c1  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+01051cd491fa9ab08671827a2e46436c8d6c31dd5d842d0cdfba5249b6bb659e  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part3Chunk0' depends on axioms: [propext]
+[41] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+6a841355d47c3cab0a27c92c32a2f29b37eb26bdeb838f958fa73ba25ee891ca  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+d992c90fb3f5515144f99b23685e9cc5fc1687d0d862a1d4063a750fead9779d  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part3Chunk24' depends on axioms: [propext]
+[42] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+8c71ef89ef51d2eeb44bcdd887b37196042e9268fea7cd80560e8acf7dfa912a  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+d8775f10c354d741818437f4e2d0c610709596913a453b66685339fb6617b789  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part3Chunk48' depends on axioms: [propext]
+[43] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+979b4b6dfb23cb3299b19079a6f475571221d1d0d48bab094472f187b5711588  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+5a3ee6b78575a6ad95adf2b33a41deca241331eddfbb8843f0594e551f312e07  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part3Chunk72' depends on axioms: [propext]
+[44] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+8474617f5cee97a6a730a9c10f8960c19e8f22adb7c97f1631651effef604104  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+4625cf2e2810fe5afcccc9e5a547a7e899b749716971bf3a0e3afcd92ca04c8e  NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part3Chunk96' depends on axioms: [propext]
+[45] NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+b55c48fe5b9c9b4c9b4196d79fbb383b5345158ae6c4aabaa89216de3cdcceff  NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+02b7dbb68ad9564672320304753c87bbd04d6a1b6263ed62e5d1c6078b2548db  NineSeparatedSubsetSums/FourPoint113Anchor1Part3.olean
+'NineSeparatedSubsetSums.fourPoint113Anchor1Part3' depends on axioms: [propext, Quot.sound]
+[46] NineSeparatedSubsetSums/FourPoint113Budget1.lean
+f01fac62a2eb6d8c178feef1d1c1184f0764acf781a9794168d10ff469576ca7  NineSeparatedSubsetSums/FourPoint113Budget1.lean
+36081f086adfcf277514366a7f2eb79f42b6df3d9f259ea809ca4daf86e0bc67  NineSeparatedSubsetSums/FourPoint113Budget1.olean
+'NineSeparatedSubsetSums.fourPoint113Budget1' depends on axioms: [propext, Classical.choice, Quot.sound]
+[47] NineSeparatedSubsetSums/FourPoint113Checked.lean
+fa9d5e29dff3d6dbaed096b21f705a8b811387ad2aee103e376c1fefd1a87f02  NineSeparatedSubsetSums/FourPoint113Checked.lean
+3183bb1d736e71dd2d8051893b32312e6b645969333f1a56066674f1b7721b9a  NineSeparatedSubsetSums/FourPoint113Checked.olean
+'NineSeparatedSubsetSums.max148_second113_fourPoint_moment_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[48] NineSeparatedSubsetSums/CapacityWindow.lean
+1b74c08821f9ac5dd18937eb3367ca3b9ca84a74af21f12fe077f344f28882e3  NineSeparatedSubsetSums/CapacityWindow.lean
+f244f0dd87b39544619cf8a67a40aa728729454b69afde4f526ce3f9d7945a68  NineSeparatedSubsetSums/CapacityWindow.olean
+'NineSeparatedSubsetSums.monotoneLowerCut_sound' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.capacityWindow_sound' depends on axioms: [propext, Quot.sound]
+[49] NineSeparatedSubsetSums/FinalTwoSearch.lean
+82f41f140565aaad1a7ac3d614f44064dbf9ed733671117f628dc120251113eb  NineSeparatedSubsetSums/FinalTwoSearch.lean
+0b3dd4817d0d5f5f7092c77bd13590a0751c31efa550e64b4aa91391bc1851e1  NineSeparatedSubsetSums/FinalTwoSearch.olean
+'NineSeparatedSubsetSums.ceilSquareRootNat_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.finalTwoAt_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.finalTwoSearch_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.no_finalTwo_of_false' depends on axioms: [propext, Classical.choice, Quot.sound]
