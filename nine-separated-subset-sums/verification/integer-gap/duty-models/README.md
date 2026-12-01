@@ -482,3 +482,24 @@ python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-pt2.j
 
 The [replay receipt](logs/W039-low45-pt2.log) pins the input,
 tool and source versions, the output hash, and both exit codes.
+
+### Third low45 checkpoint for orientation 039
+
+The next guarded resume expanded 21,698 nodes and added 10,842
+Farkas leaves. Its 35-second search window ended at the
+cooperative time limit. The independent checker accepted all
+**30,331 leaves** and counted **23 open nodes**. The resumed
+search branched at a shallower part of the tree, increasing
+the explicit frontier while excluding new paths. The low45
+branch remains open and the bounds stay 149–161.
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-pt3.json.gz \
+  cadc1d72aa745c42643c4cd7a505e819dace0a5067db3f94ae2b4ce6f5298e8c --checkpoint
+(ulimit -v 2500000; timeout 60 nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-pt4-certificate.json.gz" \
+  --seconds 30 --strong 1 --limit 45000 --resume checkpoints/W039-low45-pt3.json.gz \
+  --checkpoint "$WORK/W039-low45-pt4.json.gz")
+```
+
+See the [guarded run and independent checker receipt](logs/W039-low45-pt3.log).
