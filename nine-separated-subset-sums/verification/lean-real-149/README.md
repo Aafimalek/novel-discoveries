@@ -128,3 +128,8 @@ an unchanged aggregate theorem. On a fresh stage, run
 before the build reaches it. The aggregate uses only `propext` and
 `Quot.sound`. This checkpoint covers 38 of 10,455 modules.
 [Anchor 1 receipt](clean149-fourpoint113-anchor1.log)
+
+The resumed build also checked the unchanged `FourPoint113Anchor1Part2`.
+This brings the strict prefix to 39 modules. The next original part,
+`FourPoint113Anchor1Part3`, exceeded the interpreter cap. The final 149
+audit remains pending. [Part 2 receipt](clean149-fourpoint113-anchor1-part2.log)
