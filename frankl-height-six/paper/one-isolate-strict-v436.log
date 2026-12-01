@@ -1,0 +1,199 @@
+Verified 37 local Lean modules byte-for-byte at e2ee55d790778fe261480552c915b08ca0701bab.
+Archived Lean transcript SHA-256: 59b6d43237179f2199d44faf427899fe79db84e64d532df4bf6150c5de596911
+'FranklForcingFiber.one_isolate_excludes_thirteen_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.one_isolate_nonzero_sources_ge_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Staging FranklFewIsolates.lean with unused binder hp renamed to _hp.
+Staged module SHA-256: 48a0d17198e67d0a5b3a8dcf7a293b6e83ccc87d59f1c105945866f6ed997d2f
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib commit: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+lean -j1 -M2450 -DwarningAsError=true FranklBlockIncidence.lean
+'FranklBlockIncidence.away_card_mul_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklForcingFiber.lean
+'FranklForcingFiber.noThreeForcingChain_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.minimal_noThreeForcingChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.weakMinimalGround_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.exists_noThree_reduction_of_noStrictMajority' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.weak_no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.weak_canonical_coordinate_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.terminal_pair_avoidance_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.terminal_avoider_noFourChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.coSingleton_of_outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.weakMinimalGround_unique_proper_predecessor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.avoid_eq_coPair_of_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.exists_forcing_star_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.terminal_pair_top_noFiveChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.local_twins_across_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklHeightThreeSauer.lean
+'FranklHeightThreeSauer.shatter_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklHeightThreeSauer.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklCrossStarPair.lean
+'FranklForcingFiber.cross_pair_noFourChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_compress_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_compress_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_compress_noFourChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.pairReps_card_add_leaves_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.compress_pair_unionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_actual_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklPairSaturation.lean
+'FranklForcingFiber.cross_pair_support_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_top_exact_of_ground_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_independent_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklSaturatedPartners.lean
+'FranklForcingFiber.center_unary_of_two_saturated_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.center_unary_of_two_numerically_saturated_partners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklStarIndex.lean
+'FranklForcingFiber.partition_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.pairReps_card_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.sources_card_le_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.outsideStars_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.repLeaf_mem_outsideStars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.outsideStars_omit_more_than_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklMultiLeafPair.lean
+'FranklForcingFiber.multileaf_center_three_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_top_constant_of_multileaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_top_subset_isolated_of_multileaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.multileaf_center_isolated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklTerminalPairGeometry.lean
+'FranklForcingFiber.terminal_pair_top_noFiveChain_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.terminal_pair_fiber_noFiveChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_top_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.isolated_coSingleton_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.terminal_pair_fiber_noFourChain_of_intermediate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.terminal_pair_top_exchange_of_large_fiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklProjection.lean
+'FranklForcingFiber.restrictFamily_noSevenChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.restrictFamily_frequency_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.restrict_leaves_injOn_avoiders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.isolated_nonempty_of_weakMinimalGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.exists_isolated_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklIsolatedWitness.lean
+'FranklForcingFiber.source_erase_injOn_leaf_avoiders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.exists_isolated_majority_after_source_erasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.source_edge_with_isolated_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklSharedIsolate.lean
+'FranklForcingFiber.canonical_sharedIsolate_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.source_mem_avoider_when_shared_isolated_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.source_isolate_coPair_of_unique_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklOneIsolateCounting.lean
+'FranklForcingFiber.terminal_pair_avoidance_extra_noncanonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.one_isolate_leaf_pair_avoidance_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklPairExtra.lean
+'FranklForcingFiber.card_omitted_single_avoid_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.terminal_pair_avoidance_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklHeightThreeArithmetic.lean
+'FranklHeightThreeArithmetic.tail_le_choose_of_basic' depends on axioms: [propext, Quot.sound]
+'FranklHeightThreeArithmetic.no_isolates_side_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklHeightThreeArithmetic.basic_strict_of_strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklHeightThreeArithmetic.tail_add_min_le_choose_of_strengthened' depends on axioms: [propext, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklStarCounting.lean
+'FranklForcingFiber.forcing_star_leaf_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.all_pair_maxima_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.forcing_star_count_disjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.forcing_star_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.no_isolated_forcing_star_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.forcing_star_leaf_strict_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.extra_from_full_pair_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.forcing_star_basic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklWitnessCounting.lean
+'FranklForcingFiber.sourceWitnessTop_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.sourceWitnessTop_ne_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.leaf_pair_avoidance_extra_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.forcing_star_leaf_add_sources_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklAllIsolatedEdges.lean
+'FranklForcingFiber.coordinate_edge_avoiding_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.canonical_coordinate_edge_avoiding_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.all_isolated_structured_pair_per_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklOneIsolateOrdinaryLine.lean
+'FranklForcingFiber.exists_majority_after_coordinate_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.unique_isolate_erasure_has_leaf_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.unique_isolate_has_exact_coTriple_avoider' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.unique_isolate_has_center_with_all_pair_maxima_containing_isolate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklOmittedStarBlocks.lean
+'FranklForcingFiber.starBlocks_pairDesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.compressed_support_le_omit_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.cross_pair_actual_upper_of_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklLowFrequency.lean
+'FranklForcingFiber.weakMinimalGround_frequency_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.no_unique_source_unique_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklFewIsolates.lean
+'FranklForcingFiber.exists_low_frequency_in_containing_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.unique_source_isolated_card_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklOneIsolateSmallSources.lean
+'FranklForcingFiber.all_pair_maxima_full_of_one_isolate_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.one_isolate_nonzero_sources_ge_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklBlockWitnesses.lean
+'FranklForcingFiber.leaf_pair_count_with_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.one_isolate_nonzero_sources_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklElevenStarStructure.lean
+'FranklForcingFiber.omittedStars_block_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.leaf_membership_iff_of_link_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.one_isolate_eleven_star_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklTripleDegree.lean
+'FranklBlockIncidence.away_card_exact_of_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBlockIncidence.exists_high_triple_degree_sum_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklTripleLinks.lean
+'FranklBlockIncidence.linkEdges_card_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBlockIncidence.link_edge_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklFiberSignatures.lean
+'FranklBlockIncidence.family_card_le_pow_signatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBlockIncidence.equal_label_pairs_card_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklExcludeElevenStars.lean
+'FranklForcingFiber.one_isolate_excludes_eleven_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.one_isolate_nonzero_sources_ge_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklBlockClosureEncoding.lean
+'FranklForcingFiber.compressed_pair_signatures_eq_of_blockLink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FranklForcingFiber.pair_fiber_card_le_pow_block_signatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.pair_fiber_le_thirtytwo_of_eight_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklFourBlockGroups.lean
+'FranklBlockIncidence.away_card_ge_eleven_of_four_block_eight_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklNineSignatureMatching.lean
+'FranklBlockIncidence.card_links_in_subset_le_three_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBlockIncidence.image_card_le_four_of_nine_matchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklExcludeTwelveStars.lean
+'FranklBlockIncidence.exists_high_triple_degree_sum_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.one_isolate_excludes_twelve_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.one_isolate_nonzero_sources_ge_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklNineOutsiderGroups.lean
+'FranklBlockIncidence.five_outside_blocks_of_nine_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBlockIncidence.some_away_card_ge_eighteen_of_four_block_nine_ten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklDenseSignatureCounts.lean
+'FranklBlockIncidence.equal_label_pairs_card_le_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklBlockIncidence.image_card_le_four_of_ten_matchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.pair_fiber_le_thirtytwo_of_nine_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklThirteenDegreeMoment.lean
+'FranklBlockIncidence.exists_high_triple_degree_sum_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M2450 -DwarningAsError=true FranklExcludeThirteenStars.lean
+'FranklForcingFiber.one_isolate_excludes_thirteen_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranklForcingFiber.one_isolate_nonzero_sources_ge_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strict clean Lean build and both final axiom audits passed.

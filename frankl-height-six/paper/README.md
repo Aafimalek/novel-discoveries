@@ -15,7 +15,16 @@ theorem one_isolate_nonzero_sources_ge_fourteen {G : Finset (Finset α)}
     14 ≤ (sources G).card
 ```
 
-The declaration is in namespace `FranklForcingFiber` with `{α : Type*} [DecidableEq α]`. The historical final audit reports exactly `propext`, `Classical.choice`, and `Quot.sound`. For this manuscript revision, the static audit reproduced the byte identity of the 37 source modules and verified the archived transcript. The fresh strict Lean build is pending.
+The declaration is in namespace `FranklForcingFiber` with `{α : Type*} [DecidableEq α]`. The fresh Windows build on 1 December 2026 compiled all 37 modules with `-j1 -M2450 -DwarningAsError=true` and exited successfully. The final theorem and the thirteen-source exclusion each report exactly `propext`, `Classical.choice`, and `Quot.sound`. An independent receipt check compared all staged source hashes, counted 37 fresh compiled modules, and checked all 123 axiom reports against the standard axiom list. [Fresh build and axiom audit](one-isolate-strict-v436.log)
+
+## Structural lemmas used in the manuscript
+
+| Step | Checked declarations |
+| --- | --- |
+| At least nine sources, and no star with several leaves | `one_isolate_nonzero_sources_ge_nine` and `multileaf_center_four_isolated`. [Small sources](../lean/FranklOneIsolateSmallSources.lean) · [Multiple leaves](../lean/FranklWitnessMultiLeaf.lean) |
+| Pair exchange and the pair design | `cross_pair_top_exchange` and `starBlocks_pairDesign`. [Pair exchange](../lean/FranklTerminalPairGeometry.lean) · [Pair design](../lean/FranklOmittedStarBlocks.lean) |
+| Lower and upper bounds in (1) | `leaf_pair_count_with_blocks` and `cross_pair_actual_upper_of_omitted`. [Lower bound](../lean/FranklBlockWitnesses.lean) · [Upper bound](../lean/FranklOmittedStarBlocks.lean) |
+| Closure along link edges | `compressed_pair_signatures_eq_of_blockLink` and `pair_fiber_card_le_pow_block_signatures`. [Closure](../lean/FranklBlockClosureEncoding.lean) |
 
 ## Replays
 
@@ -29,14 +38,15 @@ python3 -B frankl-height-six/paper/check-block-arithmetic-independent.py
 
 For a clean serial rebuild, start from the repository root and use the pinned Lake environment with Mathlib's compiled dependencies available. Choose a fresh scratch directory. The script checks both toolchain revisions, stages the hashed Lean sources, compiles one module at a time with `-j1 -M2450 -DwarningAsError=true`, then checks the two final axiom lines.
 
-The historical project notes record an unused-argument lint in `FranklFewIsolates`. For a strict replay with the staging correction, add `--stage-unused-binder-fix`. After verifying the archive, this option renames the unused hypothesis binder `hp` to `_hp` in the staged `unique_source_all_nonisolates_present` declaration. The proposition and written proof body are unchanged. The script prints the staged module hash. Omitting the option stages the original sources verbatim.
+The strict replay used `--stage-unused-binder-fix`. After verifying the archive, this option renames the unused hypothesis binder `hp` to `_hp` in the staged `unique_source_all_nonisolates_present` declaration in `FranklFewIsolates`. The proposition and written proof body are unchanged. The staged module has SHA-256 `48a0d17198e67d0a5b3a8dcf7a293b6e83ccc87d59f1c105945866f6ed997d2f`. The other 36 staged modules match the archived source hashes. [Static staging check](strict-preparation.log)
 
 ```sh
 repo=$(pwd)
 cd "$repo/orthogonal-latin-square-gap/lean"
 lake env python3 -B "$repo/frankl-height-six/paper/replay-one-isolate.py" \
   --build-dir /var/tmp/codex-frankl/one-isolate-clean \
-  --mathlib "$PWD/.lake/packages/mathlib"
+  --mathlib "$PWD/.lake/packages/mathlib" \
+  --stage-unused-binder-fix
 ```
 
 The Windows replay uses the working copy with the cached Mathlib project as its current directory and the separate research worktree as its source. From the cached project's `orthogonal-latin-square-gap/lean` directory, set `$franklWorktree` to the research checkout root and run the following PowerShell. Choose a fresh scratch directory if replaying twice.
