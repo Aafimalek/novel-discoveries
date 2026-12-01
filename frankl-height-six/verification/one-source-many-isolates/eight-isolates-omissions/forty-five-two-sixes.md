@@ -1,4 +1,4 @@
-# No pair of missing sixes at budget 45
+# Exactly two missing sixes are impossible at budget 45
 
 Assume a weak ground-minimal height-at-most-six Frankl counterexample
 with one forcing source, exactly eight isolates, and at most 45
@@ -113,8 +113,8 @@ An exterior five needs at least three exterior four holes below
 it. It can occur only when $k=3$, and then it uses the final
 available omission. Its three missing exterior four children
 are the entire set of exterior four holes, and its inner four
-must be one of the sixteen mandatory missing fours. The other
-four-subsets of the exterior five are present. Thus the replay
+must be one of the sixteen mandatory missing fours. The fourth
+exterior four child is present. Thus the replay
 either uses just the nine mandatory five holes, or fixes the
 whole rank-four mask from a mandatory inner four $Q$ and a
 choice of three out of its four triples.
