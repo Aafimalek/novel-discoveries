@@ -53,3 +53,41 @@ MinimumEighteen exit=0
 586afcae22775b8bb312f97eaf98e79c5c68ac514d80166e66fffb2c31460b99  /var/tmp/claude-strengthen/join/MinimumEighteen.lean
 18e1409d2f66f3217c1f7712c395b4bf2e8e42c939f3e1375e070fcd58060a1f  /var/tmp/claude-strengthen/join/MinimumEighteen.olean
 JOIN-OK
+== 2026-12-01T13:02:15Z EulerOfficers:11000:7500 EulerMinimumAudit:11000:7500
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+NOTE differing copy LatinGap /var/tmp/claude-small/olean/LatinGap.olean
+modules 8 dirs 2
+a030af46bdbf690e00e43a09ff363004dfcce85a8cf8177611db90d3c6cea531  /var/tmp/claude-strengthen/join/EulerOfficers.lean
+'EulerOfficers.exists_maximal_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerOfficers elapsed_s=17.40 peak_rss_kib=1839336
+EulerOfficers exit=0
+a030af46bdbf690e00e43a09ff363004dfcce85a8cf8177611db90d3c6cea531  /var/tmp/claude-strengthen/join/EulerOfficers.lean
+bb23b0ce6a81da202b356434e4d5c079aa6f4c35cca86252cd5be5aca9cba427  /var/tmp/claude-strengthen/join/EulerOfficers.olean
+NOTE differing copy LatinGap /var/tmp/claude-small/olean/LatinGap.olean
+NOTE differing copy SmallMatching /var/tmp/claude-small/olean/SmallMatching.olean
+NOTE differing copy SmallAnchorSym /var/tmp/claude-small/olean/SmallAnchorSym.olean
+NOTE differing copy SmallIsoPin /var/tmp/claude-small/olean/SmallIsoPin.olean
+NO-SOURCE Q2KernelTerminal
+NO-SOURCE Q2CoreMatch
+NOTE differing copy C17Linked /var/tmp/claude-c17/geometry/C17Linked.olean
+NOTE differing copy DOneCoreMatch /var/tmp/claude-degree-one/cases/DOne/build/old-v1/DOneCoreMatch.olean
+NOTE differing copy DegOneBlocks /var/tmp/claude-degree-one/lean/old-v1/DegOneBlocks.olean
+NOTE differing copy DegOneCNF /var/tmp/claude-degree-one/lean/old-v1/DegOneCNF.olean
+modules 2282 dirs 47
+95a1814c7d273362bb2504fa0bf86144b414dead47e6a22a109228f5425c8276  /var/tmp/claude-strengthen/join/EulerMinimumAudit.lean
+@[reducible] def LatinGap.Word : ℕ → Type :=
+fun n => Coord → Fin n
+@[reducible] def LatinGap.Design : ℕ → Type :=
+fun n => Finset (Word n)
+def LatinGap.Linear : {n : ℕ} → Design n → Prop :=
+fun {n} D => ∀ ⦃u : Word n⦄, u ∈ D → ∀ ⦃v : Word n⦄, v ∈ D → ∀ ⦃i j : Coord⦄, i ≠ j → u i = v i → u j = v j → u = v
+def LatinGap.Used : {n : ℕ} → Design n → Label n → Label n → Prop :=
+fun {n} D x y => x.1 ≠ y.1 ∧ ∃ w ∈ D, w x.1 = x.2 ∧ w y.1 = y.2
+def LatinGap.Saturated : {n : ℕ} → Design n → Prop :=
+fun {n} D => ∀ (w : Word n), ∃ i j, Used D (i, w i) (j, w j)
+'euler_officers_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerMinimumAudit elapsed_s=215.78 peak_rss_kib=10827796
+EulerMinimumAudit exit=0
+95a1814c7d273362bb2504fa0bf86144b414dead47e6a22a109228f5425c8276  /var/tmp/claude-strengthen/join/EulerMinimumAudit.lean
+29fa5647032a1e7faf440de601fc3155a2f0b68ab9c1ba9955ef03dbb4986685  /var/tmp/claude-strengthen/join/EulerMinimumAudit.olean
+JOIN-OK

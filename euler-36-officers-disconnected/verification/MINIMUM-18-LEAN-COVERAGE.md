@@ -6,8 +6,10 @@
 `#print axioms` is `propext, Classical.choice, Quot.sound`. It composes
 `Strengthen17.card_ne_17` (size 17, all cases, `SeventeenClosed.lean`) with
 `LatinGap.Small.seventeen_le` (sizes ≤ 16, branch `research/claude-euler-small-20261130`).
-The upper witness `EulerOfficers.exists_maximal_eighteen` is a separate kernel-checked
-theorem (not in this environment). The axiom list shows that no SAT certificate is assumed:
+The audit module `order17-lean-strengthen/EulerMinimumAudit.lean` puts the witness
+`EulerOfficers.exists_maximal_eighteen` in the same environment and proves
+`euler_officers_minimum : IsLeast {n | ∃ D : Design 6, Linear D ∧ Saturated D ∧ D.card = n} 18`
+(standard axioms, 2,282-module closure). The axiom list shows that no SAT certificate is assumed:
 every refutation the bound uses is an LRAT proof replayed in the kernel. The table below is the history of the audit.
 
 Target theorem (proved 2026-12-01, see above):
