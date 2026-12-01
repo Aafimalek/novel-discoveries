@@ -1,0 +1,24 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+f1abedb81e6d090e69b52cecc6b99da85c11df3a5268911717318c918571997e  checkpoints/W039-low45-pt4.json.gz
+b86405790672ca63e2f60907230be1fb2b1c9375518aaec743e9aa06cbf46030  sep_bb_fast.py
+52490f8c52279ce86fc11d629c21482219bfa35b79d9670c017fe506b07e9c96  wide_fold.py
+dc8c3e48a07d2955d2605cda4e91cb0c10a99499a8a90b55869b27b95e8ad0ae  wide_projection.py
+5b18b3b718f032f67db51383d43082dea2980876b293ae6923414edc9fb85ca4  close_projection.py
+a1488c44d279a0d228a497d7d7a4b243cc48709fa159bcdcef2640d69698a330  check_sep_bb.py
+655cd2b3f8a7707c99e3c7a8aaf54daaafa7855edc741fcfbc45dde760a8cc46  ../anchor-separation/exactlp.py
+Mode legacy, same 4096-node cap and same pinned frontier
+Command: timeout 60s nice -n 10 python3 -B sep_bb_fast.py WORK/duty-models.json W039-low45 WORK/W039-wide-benchmark/legacy-certificate.json.gz --limit 4096 --seconds 25 --strong 1 --resume checkpoints/W039-low45-pt4.json.gz --checkpoint WORK/W039-wide-benchmark/legacy-partial.json.gz
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 4096, "leaves": 2052, "lps": 4096, "max_depth": 62, "strong": 1, "rule": "sep", "candidate_forms": 9841, "lp_dimension": 9, "fallbacks": 0, "max_support": 10, "seconds": 6.4, "prior_tree_sha256": "f1abedb81e6d090e69b52cecc6b99da85c11df3a5268911717318c918571997e", "prior_checked_leaves": 45417, "stop_reason": "node_limit", "checkpoint_sha256": "07db067f1a584edd831199a929f236142c54b76536d801263ed49ef3f7b23431"}
+producer_wall_s=32.64 producer_user_s=31.77 peak_rss_kib=225036 producer_exit=0
+Command: timeout 45s nice -n 10 python3 -I check_sep_bb.py WORK/duty-models.json /var/tmp/codex-nine/W039-wide-benchmark/legacy-partial.json.gz 07db067f1a584edd831199a929f236142c54b76536d801263ed49ef3f7b23431 --checkpoint
+{"verified_checkpoint": true, "open_nodes": 18, "duty": "W039-low45", "slice": null, "word": "-+----+++", "sep_nodes": 47486, "leaves": 47469, "max_depth": 110, "tree_sha256": "07db067f1a584edd831199a929f236142c54b76536d801263ed49ef3f7b23431"}
+checker_wall_s=25.64 checker_user_s=25.25 peak_rss_kib=189352 checker_exit=0
+Mode wide, same 4096-node cap and same pinned frontier
+Command: timeout 60s nice -n 10 python3 -B sep_bb_fast.py WORK/duty-models.json W039-low45 WORK/W039-wide-benchmark/wide-certificate.json.gz --limit 4096 --seconds 25 --strong 1 --resume checkpoints/W039-low45-pt4.json.gz --checkpoint WORK/W039-wide-benchmark/wide-partial.json.gz --wide-fold
+{"duty": "W039-low45", "slice": null, "word": "-+----+++", "status": "limit", "nodes": 4096, "leaves": 2056, "lps": 4096, "max_depth": 51, "strong": 1, "rule": "wide_fold", "candidate_forms": 5467, "lp_dimension": 8, "fallbacks": 0, "max_support": 9, "seconds": 5.0, "prior_tree_sha256": "f1abedb81e6d090e69b52cecc6b99da85c11df3a5268911717318c918571997e", "prior_checked_leaves": 45417, "stop_reason": "node_limit", "checkpoint_sha256": "88f26e661130ecce10c74ab1515624c1111eecdaf9cc62c2a4d3ac7daa6aedef"}
+producer_wall_s=26.45 producer_user_s=25.95 peak_rss_kib=224768 producer_exit=0
+Command: timeout 45s nice -n 10 python3 -I check_sep_bb.py WORK/duty-models.json /var/tmp/codex-nine/W039-wide-benchmark/wide-partial.json.gz 88f26e661130ecce10c74ab1515624c1111eecdaf9cc62c2a4d3ac7daa6aedef --checkpoint
+{"verified_checkpoint": true, "open_nodes": 10, "duty": "W039-low45", "slice": null, "word": "-+----+++", "sep_nodes": 47482, "leaves": 47473, "max_depth": 110, "tree_sha256": "88f26e661130ecce10c74ab1515624c1111eecdaf9cc62c2a4d3ac7daa6aedef"}
+checker_wall_s=22.45 checker_user_s=22.11 peak_rss_kib=190164 checker_exit=0

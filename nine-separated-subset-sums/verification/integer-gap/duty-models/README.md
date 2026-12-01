@@ -580,3 +580,37 @@ in all 244 wide models, and replay a mixed tree of 491 leaves.
 They reject a changed grouped path sign. The legacy close
 controls still replay the known 1,771-leaf certificate after
 reopening and rechecking a single leaf.
+
+### Same-frontier benchmark on W039-low45
+
+Both modes resumed the same pinned pt4 tree with 45,417 checked
+leaves and 26 open nodes. They used 4,096 new nodes, strong parameter
+one, a 25-second cooperative limit, the same solver versions, and
+the same outer guard, thread and memory settings.
+
+| Mode | Search time | Producer wall time | New exact leaves | Verified total | Open |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nine-variable separation | 6.4 s | 32.64 s | 2,052 | 47,469 | 18 |
+| Eight-variable folding | 5.0 s | 26.45 s | 2,056 | 47,473 | 10 |
+
+The search phase took 22% less wall time with folding in this run.
+Both ordinary paths and grouped paths were checked exactly. The
+frontiers use different disjunctions, so their open-node counts
+do not establish relative remaining work or predict closure.
+Both searches stopped at the node cap. The independent checker
+verified the full partial tree for each mode, with wall times
+25.64 and 22.45 seconds respectively.
+
+The [benchmark receipt](logs/W039-wide-benchmark.log) pins both
+commands and both output hashes. The selected mixed tree is
+archived at `checkpoints/W039-low45-wide-pt5.json.gz`.
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/W039-low45-wide-pt5.json.gz \
+  88f26e661130ecce10c74ab1515624c1111eecdaf9cc62c2a4d3ac7daa6aedef --checkpoint
+(ulimit -v 2500000; timeout 60 nice -n 10 python3 -B sep_bb_fast.py \
+  "$WORK/duty-models.json" W039-low45 "$WORK/W039-low45-wide-pt6-certificate.json.gz" \
+  --wide-fold --seconds 25 --strong 1 --limit 45000 \
+  --resume checkpoints/W039-low45-wide-pt5.json.gz \
+  --checkpoint "$WORK/W039-low45-wide-pt6.json.gz")
+```
