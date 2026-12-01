@@ -1,0 +1,16 @@
+Python 3.14.4
+HiGHS 1.13.0, NumPy 2.4.3
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+57d4622e3b2b35fd1c6d328ca2c09370cf10fc61d551f6cbfd1db054de40d2a1  checkpoints/C039-seeded-pt2.json.gz
+8c999cbd8ee30430d310f27d3770c92795368f7c7b8f8593b14ecfacb7dda850  sep_bb_fast.py
+640fdbe5bcfd6ab9caf818b9bd11faf06c110e8f49fe51e33b69ffa871b33e6a  close_projection.py
+916bef619910161370c9c6b1bffb9c356158b0c1793e9b2086e7eaa5defd238f  close_fold.py
+655cd2b3f8a7707c99e3c7a8aaf54daaafa7855edc741fcfbc45dde760a8cc46  ../anchor-separation/exactlp.py
+1cc8dc39490174041f6da4b318364543c07f8855c7d5ac992a1d9fb660f66edd  check_sep_bb.py
+Command: timeout 60s nice -n 10 python3 -B sep_bb_fast.py WORK/duty-models.json C039 WORK/C039-seeded-pt3-certificate.json.gz --project-close --close-fold --limit 45000 --seconds 42 --resume checkpoints/C039-seeded-pt2.json.gz --checkpoint WORK/C039-seeded-pt3.json.gz
+{"duty": "C039", "slice": null, "word": "-+----+++", "status": "closed", "nodes": 6069, "leaves": 3043, "lps": 6069, "max_depth": 297, "strong": 1, "rule": "fold", "candidate_forms": 2551, "lp_dimension": 7, "fallbacks": 0, "max_support": 8, "seconds": 14.3, "prior_tree_sha256": "57d4622e3b2b35fd1c6d328ca2c09370cf10fc61d551f6cbfd1db054de40d2a1", "prior_checked_leaves": 10650, "sha256": "361afaf3318a1e6b328ec4c725888ebf83e174a78c020d6f789b00028f023ab8", "bytes": 468345}
+elapsed_s=25.62 peak_rss_kib=107648 timed_program_exit=0
+361afaf3318a1e6b328ec4c725888ebf83e174a78c020d6f789b00028f023ab8  /var/tmp/codex-nine/C039-seeded-pt3-certificate.json.gz
+Command: timeout 45s nice -n 10 python3 -I check_sep_bb.py /var/tmp/codex-nine/duty-models.json /var/tmp/codex-nine/C039-seeded-pt3-certificate.json.gz 361afaf3318a1e6b328ec4c725888ebf83e174a78c020d6f789b00028f023ab8
+{"verified": true, "duty": "C039", "slice": null, "word": "-+----+++", "sep_nodes": 13692, "leaves": 13693, "max_depth": 302, "tree_sha256": "361afaf3318a1e6b328ec4c725888ebf83e174a78c020d6f789b00028f023ab8"}
+elapsed_s=14.56 peak_rss_kib=82684 checker_exit=0

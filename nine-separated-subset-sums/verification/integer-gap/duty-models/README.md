@@ -111,7 +111,8 @@ Controls:
 | --- | --- | --- | ---: | ---: | --- |
 | C003 | `-----++++` | **closed, checked** ([log](logs/coverage-C003.log)) | 1,771 | 66 | `f89ee2943baa56c152eac03249998915c1b1cf6f40b3fe07b1685bd7a8adf458` |
 | 14 additional close | | **closed, independently replayed** ([replay log](logs/replay-all-15.log)) | | | |
-| other 34 close | | open | | | |
+| C039 | `-+----+++` | **closed, checked** ([log](logs/C039-closed.log)) | 13,693 | 302 | `361afaf3318a1e6b328ec4c725888ebf83e174a78c020d6f789b00028f023ab8` |
+| other 33 close | | open | | | |
 | 122 `low45`, 122 `high6` | | open | | | |
 | W000-high6 ∩ `e ∈ [9,10]` | `------+++` | closed earlier by [anchor-separation](../anchor-separation/README.md) | 68,176 | 24 | `a357b14c…c30b` |
 
@@ -146,7 +147,7 @@ python3 -B check_coverage_controls.py WORK/duty-models.json
 
 This bounded pass checked C003 and recorded the other 14 handoff
 certificates as awaiting replay in this invocation. To check all
-currently listed certificates, use `--limit 15 --timeout 60 --checkpoint`
+currently listed certificates, use `--limit 16 --timeout 60 --checkpoint`
 and a fresh output path. Checkpoint mode atomically updates the ledger
 and prints each receipt before starting the next certificate. An
 interruption leaves the latest completed snapshot. Pass
@@ -241,7 +242,7 @@ path. [Control log](logs/close-fold-controls.log)
 The first folded C039 attempt used CPython 3.14.4 and the pinned
 HiGHS/NumPy versions above. It reached the 90-second wall limit before a
 terminal result. The process exited 124 and produced no certificate.
-The C039 duty stays open. [Guarded run log](logs/C039-fold-run.log)
+C039 remained open after this run. [Guarded run log](logs/C039-fold-run.log)
 
 ```sh
 (
@@ -293,7 +294,7 @@ and rejected projection on a wide model. [Control log](logs/close-projection-con
 
 The guarded projected and folded search for C039 exited 124 after
 60.06 seconds, with a peak RSS of 54,576 KiB and no certificate.
-C039 remains open. [Run receipt](logs/C039-projected-60s.log)
+C039 remained open after this run. [Run receipt](logs/C039-projected-60s.log)
 Replay with the pinned HiGHS and NumPy versions and a fresh output path.
 
 ```sh
@@ -379,7 +380,7 @@ C039 producer command above to continue from the archived frontier.
 The first seeded C039 resume expanded 9,296 nodes in its
 35-second search window and added 4,638 exact Farkas leaves.
 The independent checker verified all 4,894 leaves and counted
-21 open nodes. C039 remains open. The [receipt](logs/C039-seeded-pt1.log)
+21 open nodes. The [receipt](logs/C039-seeded-pt1.log)
 pins the input checkpoint, tools, source, and output hash.
 
 ```sh
@@ -404,6 +405,30 @@ output path.
 python3 -I check_sep_bb.py "$WORK/duty-models.json" checkpoints/C039-seeded-pt2.json.gz \
   57d4622e3b2b35fd1c6d328ca2c09370cf10fc61d551f6cbfd1db054de40d2a1 --checkpoint
 ```
+
+### C039 closure
+
+The third guarded run exhausted the 17 remaining nodes from the
+second checkpoint. The producer added 3,043 exact leaves in
+14.3 seconds of search and wrote the ordinary unsliced certificate
+`certs/C039.json.gz`. The independent checker verified its full
+13,693-leaf tree and the certificate is included in `certs/SHA256SUMS`.
+The [closure receipt](logs/C039-closed.log) pins the earlier checkpoint,
+producer, checker, and both exit codes.
+
+```sh
+python3 -I check_sep_bb.py "$WORK/duty-models.json" certs/C039.json.gz \
+  361afaf3318a1e6b328ec4c725888ebf83e174a78c020d6f789b00028f023ab8
+python3 -B check_c039_coverage.py "$WORK/duty-models.json"
+```
+
+The [current coverage receipt](logs/C039-coverage.log) binds that
+independent replay to the previously verified 15-certificate ledger.
+It gives **16 closed branch models and 16 closed original duties**.
+The open cases are 33 close duties and 122 wide duties with
+244 open branch models, for 155 original duties and 277 branch models.
+Both wide branches of C039's orientation remain open. All 122
+orientations are unresolved, and the bounds remain 149–161.
 
 ## Replay
 
