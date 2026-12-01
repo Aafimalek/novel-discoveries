@@ -1,0 +1,15 @@
+Python 3.14.4
+e72806ec48c8d5d76c04ea0e92d3f7366d95bebe0d885763953b0c43720abb02  replay.py
+1cc8dc39490174041f6da4b318364543c07f8855c7d5ac992a1d9fb660f66edd  ../check_sep_bb.py
+916bef619910161370c9c6b1bffb9c356158b0c1793e9b2086e7eaa5defd238f  ../close_fold.py
+c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c  /var/tmp/codex-nine/duty-models.json
+Command: python3 -B replay.py "$WORK/duty-models.json" --scratch "$WORK"
+Model SHA-256 c41a06b604aa0840b0f9652061e2980a662d987304c572a2a8b8178bb75fa47c.
+The required terminal rows occur in all 244 wide models.
+All 9,841 normalized forms recovered, including 13 automatic top-only forms.
+364 prefix groups, 2,548 (prefix,k) groups, and 5,460 (prefix,k,q) clusters.
+Each prefix has 15 ordered clusters. Adjacent offset gaps are at least 3 within k and 24 across k.
+{"verified_checkpoint": true, "open_nodes": 16, "duty": "W039-low45", "slice": null, "word": "-+----+++", "sep_nodes": 27, "leaves": 12, "max_depth": 24, "tree_sha256": "ac0ce9e420b8db4ff24d182fe5060bd4e0c146ce8ff6f6d47cd154a78bc6e923"}
+Required equality row omitted: checker rejected SHA-256 a3a0653cda327e4aa2d048e420590fd089a25375f984fea5325fe6caa2294f5d.
+{"verified_checkpoint": true, "open_nodes": 16, "duty": "W039-high6", "slice": null, "word": "-+----+++", "sep_nodes": 27, "leaves": 12, "max_depth": 24, "tree_sha256": "3d689f7258649d09baa0cfbe8621a710dcdf602cebfe8b6fc7a7872b06962af4"}
+Required equality row omitted: checker rejected SHA-256 a88664f8c51da7f6ca16d5090b48336cd9c0ed03f8bf2a41dde97a84dc7f843e.
