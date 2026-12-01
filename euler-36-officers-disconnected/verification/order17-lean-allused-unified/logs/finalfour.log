@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+3aae026b86f48b5dcd169e88c2263f91c8686cc17c46dd0587797713e10ea42a  ArchiveClosure.lean
+6436c47659239c8c78e328e515cb284116718fb5209a80dbaec81b355ecdc10c  FinalFour.lean
+Mem:           11963         963        8177           4        3038       11000
+Swap:          16384           0       16384
+'LatinGap.PairEncoding.AllUsedArchiveClosure.complement' does not depend on any axioms
+'LatinGap.PairEncoding.AllUsedArchiveClosure.earlierModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.AllUsedArchiveClosure.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArchiveClosure elapsed_s=3.00 peak_rss_kib=2178500 exit=0
+'LatinGap.PairEncoding.FinalFour.allUsed_seventeen_of_earlier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FinalFour elapsed_s=67.92 peak_rss_kib=4298784 exit=0
+FINAL FOUR OK

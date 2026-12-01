@@ -1,0 +1,6 @@
+'LatinGap.PairEncoding.Families.rename_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.symNoOverlap_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.exists_perm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.exists_coord_perm3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.exists_sorted_lex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.sort_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]

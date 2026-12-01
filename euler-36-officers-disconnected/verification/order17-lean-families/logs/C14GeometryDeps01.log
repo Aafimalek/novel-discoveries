@@ -1,0 +1,24 @@
+'LatinGap.PairEncoding.supportWord_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.supportWord_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.geometry_support_prefixOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.stateAtSequentialSlot_correct' depends on axioms: [propext, Quot.sound]
+'LatinGap.PairEncoding.installSequentialGrid_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.sequentialBound_of_local_agreement' depends on axioms: [propext, Quot.sound]
+'LatinGap.PairEncoding.numericSequentialBlock_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.installSupportGrids_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.geometry_satisfies_archived_support_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LatinGap.PairEncoding.geometry_satisfies_archived_support_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LatinGap.PairEncoding.installArchivedCounters_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.geometry_satisfies_archived_cardinality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LatinGap.PairEncoding.numericSequentialBlock_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.geometry_satisfies_archived_prefix_and_cardinality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LatinGap.PairEncoding.rectangle_size_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.rectangleCut_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

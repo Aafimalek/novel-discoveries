@@ -1,0 +1,406 @@
+{
+  "case": "Q2",
+  "core_sha256": "d0017049a2f98eec536382c6ab03d68efd54cee883b82c87cdb5a21cba34f4c4",
+  "trace_sha256": "8515f15f5f423ebcffb3f4944782c252dcd3c8cdff7c1a0d761f68d8b07be5de",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "hints": 120000,
+  "cache_size": 2048,
+  "units": [
+    {
+      "module": "FastRupDriver",
+      "kind": "driver"
+    },
+    {
+      "module": "Q2ProofCore",
+      "kind": "core"
+    },
+    {
+      "module": "Q2Inputs00001",
+      "kind": "input",
+      "last_id": 2048
+    },
+    {
+      "module": "Q2Inputs02049",
+      "kind": "input",
+      "last_id": 4096
+    },
+    {
+      "module": "Q2Inputs04097",
+      "kind": "input",
+      "last_id": 6144
+    },
+    {
+      "module": "Q2Inputs06145",
+      "kind": "input",
+      "last_id": 8192
+    },
+    {
+      "module": "Q2Inputs08193",
+      "kind": "input",
+      "last_id": 10240
+    },
+    {
+      "module": "Q2Inputs10241",
+      "kind": "input",
+      "last_id": 12288
+    },
+    {
+      "module": "Q2Inputs12289",
+      "kind": "input",
+      "last_id": 13843
+    },
+    {
+      "module": "Q2KernelBand001",
+      "kind": "band",
+      "last_id": 20141,
+      "additions": 2244,
+      "hints": 119829,
+      "audit": "Euler.Families.Q2.through20141"
+    },
+    {
+      "module": "Q2KernelBand002",
+      "kind": "band",
+      "last_id": 23594,
+      "additions": 3541,
+      "hints": 119878,
+      "audit": "Euler.Families.Q2.through23594"
+    },
+    {
+      "module": "Q2KernelBand003",
+      "kind": "band",
+      "last_id": 25765,
+      "additions": 4572,
+      "hints": 119974,
+      "audit": "Euler.Families.Q2.through25765"
+    },
+    {
+      "module": "Q2KernelBand004",
+      "kind": "band",
+      "last_id": 29152,
+      "additions": 5862,
+      "hints": 119792,
+      "audit": "Euler.Families.Q2.through29152"
+    },
+    {
+      "module": "Q2KernelBand005",
+      "kind": "band",
+      "last_id": 31951,
+      "additions": 6919,
+      "hints": 119867,
+      "audit": "Euler.Families.Q2.through31951"
+    },
+    {
+      "module": "Q2KernelBand006",
+      "kind": "band",
+      "last_id": 35063,
+      "additions": 7988,
+      "hints": 119845,
+      "audit": "Euler.Families.Q2.through35063"
+    },
+    {
+      "module": "Q2KernelBand007",
+      "kind": "band",
+      "last_id": 38364,
+      "additions": 9123,
+      "hints": 119920,
+      "audit": "Euler.Families.Q2.through38364"
+    },
+    {
+      "module": "Q2KernelBand008",
+      "kind": "band",
+      "last_id": 43047,
+      "additions": 10405,
+      "hints": 119892,
+      "audit": "Euler.Families.Q2.through43047"
+    },
+    {
+      "module": "Q2KernelBand009",
+      "kind": "band",
+      "last_id": 45978,
+      "additions": 11381,
+      "hints": 119903,
+      "audit": "Euler.Families.Q2.through45978"
+    },
+    {
+      "module": "Q2KernelBand010",
+      "kind": "band",
+      "last_id": 48516,
+      "additions": 12231,
+      "hints": 119990,
+      "audit": "Euler.Families.Q2.through48516"
+    },
+    {
+      "module": "Q2KernelBand011",
+      "kind": "band",
+      "last_id": 49600,
+      "additions": 12902,
+      "hints": 119636,
+      "audit": "Euler.Families.Q2.through49600"
+    },
+    {
+      "module": "Q2KernelBand012",
+      "kind": "band",
+      "last_id": 50206,
+      "additions": 13384,
+      "hints": 119693,
+      "audit": "Euler.Families.Q2.through50206"
+    },
+    {
+      "module": "Q2KernelBand013",
+      "kind": "band",
+      "last_id": 53273,
+      "additions": 14354,
+      "hints": 119652,
+      "audit": "Euler.Families.Q2.through53273"
+    },
+    {
+      "module": "Q2KernelBand014",
+      "kind": "band",
+      "last_id": 55282,
+      "additions": 15230,
+      "hints": 119712,
+      "audit": "Euler.Families.Q2.through55282"
+    },
+    {
+      "module": "Q2KernelBand015",
+      "kind": "band",
+      "last_id": 59059,
+      "additions": 16368,
+      "hints": 119975,
+      "audit": "Euler.Families.Q2.through59059"
+    },
+    {
+      "module": "Q2KernelBand016",
+      "kind": "band",
+      "last_id": 60371,
+      "additions": 17114,
+      "hints": 119986,
+      "audit": "Euler.Families.Q2.through60371"
+    },
+    {
+      "module": "Q2KernelBand017",
+      "kind": "band",
+      "last_id": 62005,
+      "additions": 17854,
+      "hints": 119852,
+      "audit": "Euler.Families.Q2.through62005"
+    },
+    {
+      "module": "Q2KernelBand018",
+      "kind": "band",
+      "last_id": 63790,
+      "additions": 18607,
+      "hints": 119643,
+      "audit": "Euler.Families.Q2.through63790"
+    },
+    {
+      "module": "Q2KernelBand019",
+      "kind": "band",
+      "last_id": 64552,
+      "additions": 19138,
+      "hints": 119933,
+      "audit": "Euler.Families.Q2.through64552"
+    },
+    {
+      "module": "Q2KernelBand020",
+      "kind": "band",
+      "last_id": 65368,
+      "additions": 19692,
+      "hints": 119850,
+      "audit": "Euler.Families.Q2.through65368"
+    },
+    {
+      "module": "Q2KernelBand021",
+      "kind": "band",
+      "last_id": 67596,
+      "additions": 20429,
+      "hints": 119966,
+      "audit": "Euler.Families.Q2.through67596"
+    },
+    {
+      "module": "Q2KernelBand022",
+      "kind": "band",
+      "last_id": 68659,
+      "additions": 21108,
+      "hints": 119972,
+      "audit": "Euler.Families.Q2.through68659"
+    },
+    {
+      "module": "Q2KernelBand023",
+      "kind": "band",
+      "last_id": 69727,
+      "additions": 21683,
+      "hints": 119821,
+      "audit": "Euler.Families.Q2.through69727"
+    },
+    {
+      "module": "Q2KernelBand024",
+      "kind": "band",
+      "last_id": 71179,
+      "additions": 22361,
+      "hints": 119801,
+      "audit": "Euler.Families.Q2.through71179"
+    },
+    {
+      "module": "Q2KernelBand025",
+      "kind": "band",
+      "last_id": 75784,
+      "additions": 23831,
+      "hints": 119892,
+      "audit": "Euler.Families.Q2.through75784"
+    },
+    {
+      "module": "Q2KernelBand026",
+      "kind": "band",
+      "last_id": 77292,
+      "additions": 24567,
+      "hints": 119873,
+      "audit": "Euler.Families.Q2.through77292"
+    },
+    {
+      "module": "Q2KernelBand027",
+      "kind": "band",
+      "last_id": 78472,
+      "additions": 25270,
+      "hints": 119975,
+      "audit": "Euler.Families.Q2.through78472"
+    },
+    {
+      "module": "Q2KernelBand028",
+      "kind": "band",
+      "last_id": 79850,
+      "additions": 25997,
+      "hints": 119929,
+      "audit": "Euler.Families.Q2.through79850"
+    },
+    {
+      "module": "Q2KernelBand029",
+      "kind": "band",
+      "last_id": 80703,
+      "additions": 26597,
+      "hints": 119930,
+      "audit": "Euler.Families.Q2.through80703"
+    },
+    {
+      "module": "Q2KernelBand030",
+      "kind": "band",
+      "last_id": 81505,
+      "additions": 27204,
+      "hints": 119996,
+      "audit": "Euler.Families.Q2.through81505"
+    },
+    {
+      "module": "Q2KernelTerminal",
+      "kind": "band",
+      "last_id": 82351,
+      "additions": 27424,
+      "hints": 42918,
+      "audit": "Euler.Families.Q2.coreUnsat"
+    }
+  ],
+  "sources": {
+    "core.cnf": "d0017049a2f98eec536382c6ab03d68efd54cee883b82c87cdb5a21cba34f4c4",
+    "FastRupDriver.lean": "b49a10d19b297e282188e69570e057ce8a947b700360a28f511cdb8341e89a86",
+    "Q2Inputs00001.lean": "ea9f5e3662e705b85442bf3686d3c2eaad7a95b7317223181d66dc9e8655c474",
+    "Q2Inputs02049.lean": "3d131114875a888e3058e6d7aaee9f62d46c0ebf215256f8d65fa658525c5fcf",
+    "Q2Inputs04097.lean": "6b2157fbd0b7cca241cda4058b1bdeed70a432346039bd9c52af8bbcbf682ad8",
+    "Q2Inputs06145.lean": "2895c9fc1f1b8a0e87be47a2f459c041d57ff1dd62bc86ed3bf53fe046a6067f",
+    "Q2Inputs08193.lean": "afb7b4941624925bc73dcef04a3ec92911278b5be6867e90d79666e89f72e5ad",
+    "Q2Inputs10241.lean": "8e73d152e1b199fd1248425f7af63afc5693ae03fcf7b3ff5126bf6fbcd0bf62",
+    "Q2Inputs12289.lean": "3748e6190fe4353aa5d94e43ef7b096f256872d32ff9a7a74cd6b5d0dced40f2",
+    "Q2KernelBand001.lean": "4d274b860690e2c558060b01c578f6d12108b11dce8a9b0d7c663ce0b3963adc",
+    "Q2KernelBand001.seeds.lrat": "25de6885f222057f953a207ba2ed95b51712c7fd8e0058ff97effd6cb4bcd5c9",
+    "Q2KernelBand001.steps.lrat": "5aa519458b2a3c5c1d072a5e3feaa40a01970531c7dfe54e6ef6e51f3107104a",
+    "Q2KernelBand002.lean": "ea34768d459dac56fda99b3e6ea347cc3007574b069a4278a8c10a9ba65d6041",
+    "Q2KernelBand002.seeds.lrat": "77838ceb4d8f552f918159123f8dbec00c060f1208996a165437cb8f3217ca73",
+    "Q2KernelBand002.steps.lrat": "44bb7c2c7b296dcee36acb7f50d2160844e81fe1211566a9fcb679a5ea7cfab5",
+    "Q2KernelBand003.lean": "556a0e06bc25d873bbc0fa532f4856726f880d9b00147b044683caf24be06226",
+    "Q2KernelBand003.seeds.lrat": "83f740df5d1993f31d6de7c9e99b0faa36012f6d443ffcc487f63e771369018a",
+    "Q2KernelBand003.steps.lrat": "8431f1f6fd8d71f6a6134b091235205e50bbb6f7797817fc38f8e48086f27763",
+    "Q2KernelBand004.lean": "2927f5044872cd6c45ccd097a2ab3517d38e3cea3432ffed2fb1667ef8a9c749",
+    "Q2KernelBand004.seeds.lrat": "05f9159f0667e6f6f90bbbb02a9bdf9e555c3840ed9f833f49a6dd559cf4acba",
+    "Q2KernelBand004.steps.lrat": "9b24d5f567c60d6599f22d8c7b28618f4ee9a3d7ca845349846d6a3132ebb0ef",
+    "Q2KernelBand005.lean": "ef6a4519b99e16502a9c34d8b445ac6f978af16c779ca9e7536977604d63624a",
+    "Q2KernelBand005.seeds.lrat": "9c4f2fa9c7f2e8294f1e2073ce906f1e69e09bd31a1497e1b93c0f98d867e73a",
+    "Q2KernelBand005.steps.lrat": "2c72e0578b13a9df05a93386bfad7ad1d702c653ec30ad256ad079f86cc08869",
+    "Q2KernelBand006.lean": "134e2fe5f246f36b1758efc0576b06afeff9d20d47cb53adbce1cba575a6a21a",
+    "Q2KernelBand006.seeds.lrat": "5f6ab56198e7d1b943de56472c9c5351ef53908923246461c4f0b15eef0e871d",
+    "Q2KernelBand006.steps.lrat": "ad3b7086d3bac97dee0e7d1c1302afe9102c896c2c8da84cde98e781fd38dc35",
+    "Q2KernelBand007.lean": "03c1c745216d58c71b74dd446984c02e971b7cadbc85d16c032e0f60aa35e6d0",
+    "Q2KernelBand007.seeds.lrat": "d3bcdfeb5b4a8c3c1747509ce2e61689ae125e111fd5c32801f836888f8f1755",
+    "Q2KernelBand007.steps.lrat": "4b4c8ed79b36ea476e0e3f7b6fff9ed3a87c8f8ae5f552017402311d5983e7f6",
+    "Q2KernelBand008.lean": "0f8d6b43ae1d9290f2562ba2f44917bfcb828529d0b37d240a86883b055a8584",
+    "Q2KernelBand008.seeds.lrat": "94feefba8e13f3fc95925098270ae88444187d4b84e2a3fb6ba02d85cb5cd2fe",
+    "Q2KernelBand008.steps.lrat": "81485fce88f20b9c08d379c7f74b7fbfbef94a699a24828b4eca14352bba97ec",
+    "Q2KernelBand009.lean": "808807c08cafcad7dc0e7e90214cac7a91164fae1773d3929101e3018816afbd",
+    "Q2KernelBand009.seeds.lrat": "84a3ffc9705fd3ece52376b66cd3ac78ba2d17d733c77eb637eacdef23b5f664",
+    "Q2KernelBand009.steps.lrat": "9612e72af7846bc7635def5ad7c2048c254890c7dd921d523d57d77cb98d6972",
+    "Q2KernelBand010.lean": "c382fe958501463db5f90640fcc0867ca3e2bd2d1c837969062bf5804d0e1a85",
+    "Q2KernelBand010.seeds.lrat": "34cdbe00d843ed264667e6198c01dc4862d6f1b79d5072262224f79d2196d982",
+    "Q2KernelBand010.steps.lrat": "2481949a8632beca7d19ca67323a8fdfaab57905a8461c3e9998305e1ce53234",
+    "Q2KernelBand011.lean": "f215a470618da52d8efd272f45bf1d0484150fda1af8e121cb255a3cbe2cf932",
+    "Q2KernelBand011.seeds.lrat": "6ee0aab14123b4f42763e99681cfe6ecf70e7a9e3695cefe0ed32ea93a1641e2",
+    "Q2KernelBand011.steps.lrat": "21efd0cb5331d4a511a0dc52ecbf8e2bf576cc349cdc7644e889c2c100f33a0f",
+    "Q2KernelBand012.lean": "fcd9c540e277ed734ddd1b79d16ef718bc8faacd164e3b4664891cc6639b126e",
+    "Q2KernelBand012.seeds.lrat": "9541f2c2772ea70026c8968d53cd71f8dc106524d10a2f4e5d6128a17d2015e4",
+    "Q2KernelBand012.steps.lrat": "1f8e84628833778a32c8bb0d9e9b7a1c015028d558d402027570b4659545f429",
+    "Q2KernelBand013.lean": "519dfb48aa93a16146490a39770cc59d9e976473a4fe2f4d8a635cbfca4cbaca",
+    "Q2KernelBand013.seeds.lrat": "bb1e48eb1096acf6e7cec23ab5b30b12ca2f01ae72d601b4cccc89b0cd09cb84",
+    "Q2KernelBand013.steps.lrat": "401444cd70dcb7255b225c176f0dbb2e20bed60e19ca54e0cf296f009fa71026",
+    "Q2KernelBand014.lean": "a50f3729cd9d36bb13357c3315e5b9b2be6edcfec1cccc9ce9efbb2ebed152d6",
+    "Q2KernelBand014.seeds.lrat": "ee783780646d11905a497b67cbdfc62128a6158a8af6cb86c3751b89fe765b61",
+    "Q2KernelBand014.steps.lrat": "0db92815b1588eda40632e9368dc37a1af6967e0eb8b6cec12b608217abd1452",
+    "Q2KernelBand015.lean": "7dee7450a2390e4c3096ef4f75d88493b4897631bce36bbf630516199129c8b6",
+    "Q2KernelBand015.seeds.lrat": "6bfbeb4697a0b405ce9431fd504e80b9d76159890a61230cabdc4fc62222fe2b",
+    "Q2KernelBand015.steps.lrat": "7b43b37518cae449366a08abd7aa4c4b5642cadc343c0fe001f712f7a1a70a2b",
+    "Q2KernelBand016.lean": "e1f205d4fadffa68d3e2b69bb207e03c78bd6b45908f55b3466b94efbd831309",
+    "Q2KernelBand016.seeds.lrat": "eef879059265fa1644fc91e1ed869550336aefda2b7050bbc0da2bd3695c7a4c",
+    "Q2KernelBand016.steps.lrat": "fff107fed8f5ae319d0f1cc4636755591d3f0293a2ee654fca7fe557be7e7d65",
+    "Q2KernelBand017.lean": "c0ba50997d8c23d985b81340515b45dc31cff97b469b3c7b54c1ee97ac6c9419",
+    "Q2KernelBand017.seeds.lrat": "141896bd43a3983a01ae922b2a888f6e74f1e7ec17391f5a426aae8e9717692a",
+    "Q2KernelBand017.steps.lrat": "9910d6d42bc42f39d38875bacf1f060b2f68b90fdd2411c6ca7e87bb1dbcd4c2",
+    "Q2KernelBand018.lean": "72efae107f0d19cbfa2763394d1f3f1a117e69c0a6bed34cadce5a92aadc6fec",
+    "Q2KernelBand018.seeds.lrat": "848b37dd2d89be405e3c091afa2bdec981d9753e242db731b447d7d3394c40d0",
+    "Q2KernelBand018.steps.lrat": "24ff68914a836150e4bc5a78e5483a3ad2cd70c5bb8e34835e9ae9536579e473",
+    "Q2KernelBand019.lean": "99f7094c50ac7b1a17080df866aa80bb5d510554041b5a6c007abc2870ae29e6",
+    "Q2KernelBand019.seeds.lrat": "fdf3ec80bad00ffc90801603a0f511ee153380a19878e3aa055315a99da71ab7",
+    "Q2KernelBand019.steps.lrat": "cc821b0ce9df117d3ad001f7af42e3eae0d54143d30823d1a158367bc0070dc8",
+    "Q2KernelBand020.lean": "da96fb4eb7df1d6543b9e43794c36ac362c1c325eceabdb5332f3100489a9485",
+    "Q2KernelBand020.seeds.lrat": "178ac09a194fb24c065a9a12b7d0078aee049cdd840341d78b69dda191cbbc91",
+    "Q2KernelBand020.steps.lrat": "52dc5698d8ef47ca5410d0eefb7fc02ad2de981ed0033ae25c6726ed88cbaf8f",
+    "Q2KernelBand021.lean": "e97c444c3fc2294d71da26eb7bd8dfb6c33b28931d2407a374004a07dca8e25b",
+    "Q2KernelBand021.seeds.lrat": "5bc2c2c0095e25594f3897766d0f2db3a9c364e341f6282b9a242dbb2f1da25c",
+    "Q2KernelBand021.steps.lrat": "e951b8487eebcd6709b186094eac538e5d30ceaedcc7c9d77102b785a4a399fa",
+    "Q2KernelBand022.lean": "862c1cf7495ed8892bd0da9bbc8abaf74a0fe39c6c985d2aba53db7c74a58741",
+    "Q2KernelBand022.seeds.lrat": "49f3a774b754153d1e7a5cc69e5794dca3cb348d13b41fd369f868e0a8b1f0d1",
+    "Q2KernelBand022.steps.lrat": "e017be4ec08199e50b6ab42ac04e1c88e151f03f364ec23fe5f34b6d8ba56d6c",
+    "Q2KernelBand023.lean": "0fd7d6187a7d3ec6f7b882e9d81615088b8c40027193cfb5eb3d9bd19e14b161",
+    "Q2KernelBand023.seeds.lrat": "0dd2b159de8b08a3a567791e008f35281bed89e83c6a41281856944a77f1d626",
+    "Q2KernelBand023.steps.lrat": "583ad4be521e5e5abeb34f62828927b92eba3c2d87a0ccda26eec328ca72f2bc",
+    "Q2KernelBand024.lean": "406ef4831110b4ae0a300d17533edccd7c6890b8c6399e90c332b986ee7943ef",
+    "Q2KernelBand024.seeds.lrat": "83bdf39a7ac3dfb4abe2ea2abb4c89a48e81d4a825bc9f23df99ec906a249b59",
+    "Q2KernelBand024.steps.lrat": "c005a0ccc1869975005f90c82ff8298243df6b320121193033d91a66969b1414",
+    "Q2KernelBand025.lean": "1692f5f7d18afb93c5b84864bce8424e3d3d3ff60dfbc7eff7ebbb7c4f7fdaef",
+    "Q2KernelBand025.seeds.lrat": "af08b3c16c1c2ef2255a56f602b6ee68c9cbeee361562af709d0c8d5a4854331",
+    "Q2KernelBand025.steps.lrat": "87f864f1c65413546fe31ef491b82cc5fd4c4000d12cd7a26d173f3298783c5f",
+    "Q2KernelBand026.lean": "1c0d112f748205c28ca378e709e4a8614933d247e0eb0fadda3afb70da75c1a1",
+    "Q2KernelBand026.seeds.lrat": "be07d3af66c847187b5c8f018cd24b521c51a28711ee38e0c087870472dc0175",
+    "Q2KernelBand026.steps.lrat": "ef10f0cbd3052a057baf666e3eaf8580bbec38a46eae7955a6dfbe0ae0636178",
+    "Q2KernelBand027.lean": "68d0b5becf24502084e6ae9cec23ecb228f07b27da87566c8a68dba22c6f0ff3",
+    "Q2KernelBand027.seeds.lrat": "128a8c960153bce3345e5105a0f6f5b6dbcfa68944c742c23cb12859b6fe4cdb",
+    "Q2KernelBand027.steps.lrat": "ff791f672f4cbf4716fb38099de99b8eecdcf3280e9b9e3ed6dc930aa685c1ff",
+    "Q2KernelBand028.lean": "efa7b5b7b673b4a0c29e30a4c716d79b8f86d2901127312ed889fb8b5df61de9",
+    "Q2KernelBand028.seeds.lrat": "e91f4097e46e4513e86bd09c2e49cf9fcedb80ac621e1de636b21f188fbbd37a",
+    "Q2KernelBand028.steps.lrat": "874ea7d25577a70ae8a6a5e86ef3b6a4d8cf006c5565e7bada4223548fbb1d7e",
+    "Q2KernelBand029.lean": "71caae7a3418902ad50d0d8e1b8ad822438cdad6ee5cb6729ce9ea980a0d4bb9",
+    "Q2KernelBand029.seeds.lrat": "b772b3057c7857883d53a30daf6d65112699568f320a61e9e401a2bf295374aa",
+    "Q2KernelBand029.steps.lrat": "4263d29ed5b7c803c4daf8b1c1abd4e11a24eb9032f7f9456d989e532ea08ee3",
+    "Q2KernelBand030.lean": "9814f2c1017b1078f63b71da5530c9a3327471ef0f2c3152d571ba9288eee17a",
+    "Q2KernelBand030.seeds.lrat": "60decdb317db9a8c0547db09831dcd50da0040d6056841f38d5238f97ae6c403",
+    "Q2KernelBand030.steps.lrat": "487988287b4bbaf98ee292210cd83e7372772fc21a675f309d6adf7d8719863f",
+    "Q2KernelTerminal.lean": "3fc4cd0744dd7ac676a583e073078ffafa96be5f5f9ccf8d276b489425a94ad9",
+    "Q2KernelTerminal.seeds.lrat": "96924e8dfc9187facb9d0e23716387d4c8cc61947e778a922e07e5c3f2c1d7fe",
+    "Q2KernelTerminal.steps.lrat": "23398a9464ad98008efb9083ed4f181eb7470754e9e6dbaec751fcb21296d9b2",
+    "Q2ProofCore.lean": "7e7ff11371aa168074e6dde51e943df7ba9327bc1a6d45227ec6c9fd0ca66faf"
+  }
+}

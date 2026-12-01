@@ -68,6 +68,34 @@ addition, and uses closed Lean theorem references for earlier clauses.
 The Python output supplies terms and has no authority to introduce a
 proof or an axiom into the result.
 
+## Complete C17 kernel refutation (two independent routes)
+
+`Euler.Batch.C17.coreUnsat : Sat.Fmla.proof Euler.Batch.C17.core.cnf Sat.Clause.nil`
+is now kernel-checked for the exact ordered C17 core
+(SHA-256 `4ba2a1c35f8a34a0a2d6669ea429ebb0bec6c735d113aca7a96213e476010e08`)
+and the pinned negative-phase trace
+(SHA-256 `f90890b83cf489bbfcc3d681cf072327bea22388441097ee40039503a189e531`).
+Both routes audit to `propext`, `Classical.choice`, and `Quot.sound`. Neither
+uses `sorry`, an added axiom, or a native/runtime verdict.
+
+1. **Serial.** The resumed `replay-case.py ... --profile length-stable-negative
+   --hints 160000 --cache-size 3072 --timeout 240 --resume` run checked all 32
+   bands and `C17KernelTerminal`, covering all 31,451 additions through raw ID 51512.
+   Every unit has exit 0. The receipts with exact commands and object hashes
+   are in `c17-negative-complete.jsonl`. The per-band axiom lines are in
+   `c17-negative-complete-audit.log`. The terminal object SHA-256 is
+   `10d2a157d727762895ee3c9cae80f37fe8a9ce6f241f750204beba4e88d5da0b`.
+2. **Join.** `stage-profile.py SERIAL JOIN --after-band 23 --reuse-local
+   parallel-profile-after-six` transplanted the ten previously checked local
+   objects (bands 24–32 and the terminal), after it checked every byte-identical module input and
+   object receipt. `build-profile.sh ... link` then checked the bridge and ten
+   links on top of checked serial band 23 (object SHA-256 `32901cd1…537f`).
+   See `parallel-bands/join-after-23-*.{log,json,sha256}`. Each link took
+   about 2 s and peaked at 2.43 GB RSS.
+
+Lean 4.36.0 (`611c117b`, x86-64 Linux) and Mathlib `fc4f59e5` were used under WSL2, with `-j1 -M2450
+-DwarningAsError=true`.
+
 ## Smaller C17 certificate for the same core
 
 Reordering the clauses by length, with ties left in input order, and using
@@ -110,7 +138,7 @@ negative-phase replay passed eleven bands through raw ID 26350, covering
 10,785 of the 31,451 additions. Both audits list only `propext`,
 `Classical.choice`, and `Quot.sound`. Resume with the same profile and
 schedule and add `--resume` to the kernel command above. The full kernel
-refutation and geometry exclusion remain open. The parallel research
+refutation is now complete; see the section above. The parallel research
 branch has separately checked the terminal refutation conditional on its
 seed clauses and the method for joining serial and independent bands.
 See [the parallel replay checkpoint](https://github.com/Aafimalek/novel-discoveries/commit/b4b1ed0461a0d8b54d7e9b3950bcf654dbd56168).

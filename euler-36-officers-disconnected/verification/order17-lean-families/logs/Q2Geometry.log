@@ -1,0 +1,3 @@
+'LatinGap.PairEncoding.Families.q2_shape_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.q2_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.q2_geometry_model' depends on axioms: [propext, Classical.choice, Quot.sound]

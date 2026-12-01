@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+5ad1c8295f2db7cc39d9b73ff29e846bbb7035ab88fdc5e5649642d665ebcc83  AuditAllUsedComplete.lean
+e803b76f320b0a325c37541bfccedc8d5c36f61b442538926ec72e6287a59f2e  /var/tmp/claude-c17/compose/AllUsedComplete.lean
+02357086c0ba47b70a85af2dfa54f61b71aaedc2028b66b1cc920b4a9be87e8e  /var/tmp/claude-c17/compose/AllUsedComplete.olean
+@AllUsedComplete.allUsed_seventeen_impossible : ∀ {D : Design 6},
+  Linear D →
+    Saturated D →
+      Finset.card D = 17 →
+        (∀ (x : Label 6), 2 ≤ freq D x) →
+          (∀ (i j : Coord) (a b : Fin 6), i ≠ j → freq D (i, a) = 2 → freq D (j, b) = 2 → Used D (i, a) (j, b)) → False
+'LatinGap.PairEncoding.AllUsedComplete.allUsed_seventeen_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LatinGap.PairEncoding.AllUsedComplete.earlier_noModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit elapsed_s=3.92 peak_rss_kib=4918548 exit=0

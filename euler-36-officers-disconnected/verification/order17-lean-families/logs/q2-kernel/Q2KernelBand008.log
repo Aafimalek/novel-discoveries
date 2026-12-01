@@ -1,0 +1,1 @@
+'Euler.Families.Q2.through43047' depends on axioms: [propext, Classical.choice, Quot.sound]

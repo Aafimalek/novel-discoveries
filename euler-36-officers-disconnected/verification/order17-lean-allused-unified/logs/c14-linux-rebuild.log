@@ -1,0 +1,243 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+C14SignedRows elapsed_s=222.69 peak_rss_kib=1322600 exit=0
+751caeb002cde68d1b9083263b7c3bf0d0542f4f7fbf24e7e3316b6e427eddd9  C14SignedRows.olean
+C14GeometryDeps00 elapsed_s=80.57 peak_rss_kib=2137008 exit=0
+'LatinGap.no_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.plus_two_minimum_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.six_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+cd2e651c3bf3c66bef0e834f6e308144cb80e5f1280a75ca5e8f0b3e22bf4691  C14GeometryDeps00.olean
+C14GeometryDeps01 elapsed_s=11.48 peak_rss_kib=1971720 exit=0
+'LatinGap.PairEncoding.supportWord_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.supportWord_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.geometry_support_prefixOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+cef1062b7c0d503767e00088de1bd5bafc449d1eab24c7aed34754543747910b  C14GeometryDeps01.olean
+C14GeometryDeps02 elapsed_s=14.43 peak_rss_kib=1973256 exit=0
+'LatinGap.PairEncoding.designNumeric_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.designNumeric_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.designNumeric_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+f612a80a803c75ecd022ad9817fc354852b1a506fd3f5bb047b4eb848cef5ddb  C14GeometryDeps02.olean
+C14GeometryDeps03 elapsed_s=274.08 peak_rss_kib=2511580 exit=0
+FAILED C14GeometryDeps03
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+C14GeometryDeps03 elapsed_s=274.08 peak_rss_kib=2511580 exit=0
+reused C14GeometryDeps00 (identical source, receipted object)
+reused C14GeometryDeps01 (identical source, receipted object)
+reused C14GeometryDeps02 (identical source, receipted object)
+reused C14GeometryDeps03 (identical source, receipted object)
+reused C14GeometryDeps04 (identical source, receipted object)
+reused C14GeometryDeps05 (identical source, receipted object)
+reused C14GeometryDeps06 (identical source, receipted object)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+have C14SignedRows
+have C14GeometryDeps00
+have C14GeometryDeps01
+have C14GeometryDeps02
+have C14GeometryDeps03
+have C14GeometryDeps04
+have C14GeometryDeps05
+have C14GeometryDeps06
+C14Codes elapsed_s=7.91 peak_rss_kib=1903924 exit=0
+3b9675bdfafa5da1efdff21c5eb80980b22bfcb6b3b29601477babb9ffb03dab  C14Codes.olean
+C14GeometryMembers00 elapsed_s=391.95 peak_rss_kib=2023296 exit=0
+8f4f5e0a627e9566e7b96d55f02ceff3a4e71918a5964cb4fe6d636dd1adcc10  C14GeometryMembers00.olean
+C14GeometryMembers01 elapsed_s=250.07 peak_rss_kib=2031896 exit=0
+8839a7e0e2ccb2240d50f49f2ee0690d53ee92b8bf4fdf8118195b9b80e91e88  C14GeometryMembers01.olean
+C14GeometryMembers02 elapsed_s=207.79 peak_rss_kib=1999988 exit=0
+5d5d3b8887c6855eb665a604a6534ba2915a0b6f3255022468cc47bc42ace821  C14GeometryMembers02.olean
+C14GeometryMembers03 elapsed_s=261.31 peak_rss_kib=2005480 exit=0
+c05e17fbffd4daadd9b7f510c82c5e5c8c97359df30ac551dedea835cdb478cc  C14GeometryMembers03.olean
+C14GeometryMembers04 elapsed_s=254.28 peak_rss_kib=2009840 exit=0
+c5ea8b6477849999e598f851e6331c36e315e896606d2e379201ac76ff8fb6e0  C14GeometryMembers04.olean
+C14GeometryMembers05 elapsed_s=330.97 peak_rss_kib=2017580 exit=0
+b6694c55d09d50fe8a7aba88d2ced6b1c5cf238cc96b2556edba59b09f15d9fd  C14GeometryMembers05.olean
+C14GeometryMembers06 elapsed_s=365.16 peak_rss_kib=2010036 exit=0
+1b536396a7cce7bc7b6bcea800cee58471a7b046c0c6aaba4510e1e4a338509e  C14GeometryMembers06.olean
+C14GeometryMembers07 elapsed_s=241.42 peak_rss_kib=2037488 exit=0
+eae2a49244cd7b7dbea7cc6fac40d450c0a2cbb3349c01c9b2f4a10c3353a47b  C14GeometryMembers07.olean
+C14GeometryAllMembers elapsed_s=10.13 peak_rss_kib=1933280 exit=0
+'LatinGap.PairEncoding.C14Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+96a9169a9bace412aeb7f65a2536cb6cd91a43ec2d4c260d9d8b23b38775deba  C14GeometryAllMembers.olean
+RupThroughDriver elapsed_s=4.78 peak_rss_kib=1097756 exit=0
+ff8134098241f0c47f2ed33692b05454c9aac2a8c3d0a3f3cb9ad939276453d0  RupThroughDriver.olean
+C14DirectPrefix elapsed_s=5.06 peak_rss_kib=1070652 exit=1
+FAILED C14DirectPrefix
+C14DirectPrefix.lean:5:32: error: cannot compute parent directory of `C14DirectPrefix.lean`
+C14DirectPrefix.lean:5:0: error: cannot evaluate code because 'sorryAx' uses 'sorry' and/or contains errors
+C14DirectPrefix.lean:7:14: error(lean.unknownIdentifier): Unknown constant `Euler.C14.Production.ordered11673`
+Command exited with non-zero status 1
+C14DirectPrefix elapsed_s=5.06 peak_rss_kib=1070652 exit=1
+reused C14GeometryDeps00 (identical source, receipted object)
+reused C14GeometryDeps01 (identical source, receipted object)
+reused C14GeometryDeps02 (identical source, receipted object)
+reused C14GeometryDeps03 (identical source, receipted object)
+reused C14GeometryDeps04 (identical source, receipted object)
+reused C14GeometryDeps05 (identical source, receipted object)
+reused C14GeometryDeps06 (identical source, receipted object)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+have C14SignedRows
+have C14GeometryDeps00
+have C14GeometryDeps01
+have C14GeometryDeps02
+have C14GeometryDeps03
+have C14GeometryDeps04
+have C14GeometryDeps05
+have C14GeometryDeps06
+have C14Codes
+have C14GeometryMembers00
+have C14GeometryMembers01
+have C14GeometryMembers02
+have C14GeometryMembers03
+have C14GeometryMembers04
+have C14GeometryMembers05
+have C14GeometryMembers06
+have C14GeometryMembers07
+have C14GeometryAllMembers
+have RupThroughDriver
+C14DirectPrefix elapsed_s=559.90 peak_rss_kib=1289368 exit=0
+'Euler.C14.Production.ordered11673' depends on axioms: [propext]
+ba1754d3805d0207a63f89343d8434b2f007c46ed100bec6ccdde8a9c9c86b89  C14DirectPrefix.olean
+C14RawFactored elapsed_s=294.62 peak_rss_kib=2282812 exit=0
+'Euler.C14RawFactored.expected_matches_checked_core' does not depend on any axioms
+'Euler.C14RawFactored.rows_match_checked_core' depends on axioms: [propext]
+8f16ab477b937721accaf30d57e3d04f82ce49d6f4a5f5c17070eea8d152ec65  C14RawFactored.olean
+RupContinueDriver elapsed_s=2.45 peak_rss_kib=1099952 exit=0
+e079a48278a8050422d534a0cd70f7e61189ceecc6b6a8aed64aa8c136294e40  RupContinueDriver.olean
+C14RawBand01 elapsed_s=93.94 peak_rss_kib=1222092 exit=0
+'Euler.Batch.C14Archive.through11822' depends on axioms: [propext]
+aa6f52d5fbe9baaee99c0c631c0dc8188a7ed4d93006da1618a5c64e4aa08a87  C14RawBand01.olean
+C14RawBand02 elapsed_s=80.64 peak_rss_kib=1204584 exit=0
+'Euler.Batch.C14Archive.through11980' depends on axioms: [propext]
+8e52eff35d55af275326b4d9b7949c15ee9ed5654b3b824931a7403a19adc4dc  C14RawBand02.olean
+C14RawBand03 elapsed_s=128.03 peak_rss_kib=1216304 exit=0
+'Euler.Batch.C14Archive.through12120' depends on axioms: [propext]
+67e2aa9c9af5e45f2d694ccf990490f4bfffd63e0467e650d134d607796c391e  C14RawBand03.olean
+C14RawBand04 elapsed_s=140.40 peak_rss_kib=1223784 exit=0
+'Euler.Batch.C14Archive.through12340' depends on axioms: [propext]
+4d8a00e672dae0294c70ceaca7a33302b3cad9b56ae1f06006989fdeee675bcf  C14RawBand04.olean
+C14RawBand05 elapsed_s=76.44 peak_rss_kib=1196964 exit=0
+'Euler.Batch.C14Archive.through12577' depends on axioms: [propext]
+8c21b9e8931ff6ff0f3a140d09c053dea2193a6f789077a637dffcbe54ff51b1  C14RawBand05.olean
+C14RawBand06 elapsed_s=83.19 peak_rss_kib=1259560 exit=0
+'Euler.Batch.C14Archive.through12725' depends on axioms: [propext]
+37e659a91bd4a4bdff27dbc06cd583d508a9a5947772f5cd9e59a0e687ab97cc  C14RawBand06.olean
+C14RawBand07 elapsed_s=84.92 peak_rss_kib=1265496 exit=0
+'Euler.Batch.C14Archive.through12873' depends on axioms: [propext]
+605d2e78347c0efe26e6901af923f866ad673a7d886168f78852bb68cd34bf94  C14RawBand07.olean
+C14RawBand08 elapsed_s=72.94 peak_rss_kib=1276308 exit=0
+'Euler.Batch.C14Archive.through13023' depends on axioms: [propext]
+8ff9d25f93e883ce2872548b14d90a7b6ba28784f9c3f47d9502aeebc82fb222  C14RawBand08.olean
+C14RawBand09 elapsed_s=89.90 peak_rss_kib=1321184 exit=0
+'Euler.Batch.C14Archive.through13157' depends on axioms: [propext]
+30f2559db93cce78bc20c767248e6f3ff5826b0f816875bf20b868b7eebdf303  C14RawBand09.olean
+C14RawBand10 elapsed_s=115.80 peak_rss_kib=1334600 exit=0
+'Euler.Batch.C14Archive.through13288' depends on axioms: [propext]
+2dd822e9e8bd3836a74c788418034ee831553ee0112ed66a97e9da5faee040f5  C14RawBand10.olean
+C14RawBand11 elapsed_s=106.81 peak_rss_kib=1346688 exit=0
+'Euler.Batch.C14Archive.through13427' depends on axioms: [propext]
+a6819e6503532f5c0907e81fb30170ed1a6c826169357d648045fc68b4619fb6  C14RawBand11.olean
+C14RawBand12 elapsed_s=81.44 peak_rss_kib=1322944 exit=0
+'Euler.Batch.C14Archive.through13573' depends on axioms: [propext]
+90052304d5b56fac3bb82e53b1b17b914bd177d7a0a418cf4b23e484d683244b  C14RawBand12.olean
+C14RawBand13 elapsed_s=78.44 peak_rss_kib=1326284 exit=0
+'Euler.Batch.C14Archive.through13736' depends on axioms: [propext]
+d8096eca6b8cc75b78b80afc26bf666bea74175f5b13492a22850610d501245f  C14RawBand13.olean
+C14RawBand14 elapsed_s=107.80 peak_rss_kib=1309284 exit=0
+'Euler.Batch.C14Archive.through13896' depends on axioms: [propext]
+d202cce89c76ed694d26dbeea2e7f3e69ad1df96b4bacbc26c08e5ee9beff749  C14RawBand14.olean
+C14RawBand15 elapsed_s=98.54 peak_rss_kib=1344792 exit=0
+'Euler.Batch.C14Archive.through14051' depends on axioms: [propext]
+f8e615d5d1803c1e2a1dd29df7923d03444c761aa9a00c85888311ba44162254  C14RawBand15.olean
+C14RawBand16 elapsed_s=112.95 peak_rss_kib=1343932 exit=0
+'Euler.Batch.C14Archive.through14201' depends on axioms: [propext]
+c35d7e38c7e6120583331bff38fb8153de43224cfa8db147ed383612d16c832e  C14RawBand16.olean
+C14RawBand17 elapsed_s=106.85 peak_rss_kib=1366160 exit=0
+'Euler.Batch.C14Archive.through14349' depends on axioms: [propext]
+65873b3fc554794620cdccb340a049307cdf5818d843dbb6a836b902b2650231  C14RawBand17.olean
+C14RawBand18 elapsed_s=103.34 peak_rss_kib=1411024 exit=0
+'Euler.Batch.C14Archive.through14485' depends on axioms: [propext]
+fe9c606311186cfc39b43609222de1b3e0f466bbea0ab311ea8d28687f06d07f  C14RawBand18.olean
+C14RawBand19 elapsed_s=95.16 peak_rss_kib=1388104 exit=0
+'Euler.Batch.C14Archive.through14637' depends on axioms: [propext]
+3caab0287c6687706d82b19dcce42d7c503dbed539b26931f17b3b08ff3a1986  C14RawBand19.olean
+C14RawBand20 elapsed_s=83.50 peak_rss_kib=1357552 exit=0
+'Euler.Batch.C14Archive.through14802' depends on axioms: [propext]
+6b111c485cb0ab9088b973fe078b865ad14e08d0bfc5d34f299b172d0e29d663  C14RawBand20.olean
+C14RawBand21 elapsed_s=85.95 peak_rss_kib=1390632 exit=0
+'Euler.Batch.C14Archive.through14987' depends on axioms: [propext]
+ef15156f2299b3714f7e0f635d6312ae379a2d4ab54f8dd00f2faa2a553d9a46  C14RawBand21.olean
+C14RawBand22 elapsed_s=115.44 peak_rss_kib=1366100 exit=0
+'Euler.Batch.C14Archive.through15178' depends on axioms: [propext]
+c9419f9bc85774fe43db8b5477503a6fabee7422f6d53e6d5a63609bac5ceeff  C14RawBand22.olean
+C14RawBand23 elapsed_s=150.71 peak_rss_kib=1375752 exit=0
+'Euler.Batch.C14Archive.through15319' depends on axioms: [propext]
+267be09707e80026e083b6b683edd8669fa7b8eceefbba2028c50dc2e439cbd7  C14RawBand23.olean
+C14RawBand24 elapsed_s=163.86 peak_rss_kib=1391540 exit=0
+'Euler.Batch.C14Archive.through15473' depends on axioms: [propext]
+c8d04c445ff6e1f59648de2fdda19f060a68105aa0554d81375ba48dcdf96899  C14RawBand24.olean
+C14RawBand25 elapsed_s=139.45 peak_rss_kib=1360980 exit=0
+'Euler.Batch.C14Archive.through15645' depends on axioms: [propext]
+df183bd1d12c353bff04f40aae8494d900c8a2f5633a1665b3752391d98174d0  C14RawBand25.olean
+C14RawBand26 elapsed_s=102.40 peak_rss_kib=1413328 exit=0
+'Euler.Batch.C14Archive.through15817' depends on axioms: [propext]
+bdfe068dfe89f5aa52b1b051a441db040ffdec6ae99c51fe8861ef864d15dffc  C14RawBand26.olean
+C14RawBand27 elapsed_s=107.53 peak_rss_kib=1399048 exit=0
+'Euler.Batch.C14Archive.through16090' depends on axioms: [propext]
+85a68cadb2c3a5f0c34170a8284e4884957b7f415e92fd18a0b31fce70229300  C14RawBand27.olean
+C14RawBand28 elapsed_s=92.05 peak_rss_kib=1408104 exit=0
+'Euler.Batch.C14Archive.through16243' depends on axioms: [propext]
+02a62cf35cb8c218167b52ed4429a76258878c6686199a8e891cd9491d775aa5  C14RawBand28.olean
+C14RawBand29 elapsed_s=122.83 peak_rss_kib=1458276 exit=0
+'Euler.Batch.C14Archive.through16388' depends on axioms: [propext]
+44e5945d305cd715c7917335854d9641101e90effd1cd5103cf4e05d75b779c2  C14RawBand29.olean
+C14RawBand30 elapsed_s=110.75 peak_rss_kib=1445372 exit=0
+'Euler.Batch.C14Archive.through16578' depends on axioms: [propext]
+801c5ca10925fca5c0679b918e94f5d267adf6545e2d2e5c7907f8f473f6e5da  C14RawBand30.olean
+C14RawBand31 elapsed_s=102.98 peak_rss_kib=1464904 exit=0
+'Euler.Batch.C14Archive.through16730' depends on axioms: [propext]
+c7a716a904f547320e7c590235dacb6f95482b01e9816bc00662764d348dbd4f  C14RawBand31.olean
+C14RawBand32 elapsed_s=95.33 peak_rss_kib=1449228 exit=0
+'Euler.Batch.C14Archive.through17123' depends on axioms: [propext]
+337cf1b23d5a0170dbbf2ff4145332b92f8abcf9cc7b34475fe559690fb52189  C14RawBand32.olean
+C14RawBand33 elapsed_s=82.66 peak_rss_kib=1452704 exit=0
+'Euler.Batch.C14Archive.through17283' depends on axioms: [propext]
+e83c49f65463191529603f2ff819044bf92984441d7c981597e8f5ed3daa74b5  C14RawBand33.olean
+C14RawBand34 elapsed_s=79.71 peak_rss_kib=1503260 exit=0
+'Euler.Batch.C14Archive.through17432' depends on axioms: [propext]
+0c799490caa92e02ab3a7acb0ce66e72be0f6cea8d9472c1b11647954837520b  C14RawBand34.olean
+C14RawBand35 elapsed_s=72.47 peak_rss_kib=1511512 exit=0
+'Euler.Batch.C14Archive.coreUnsat' depends on axioms: [propext]
+8f07b4d4d6218be3e0552dd83051b1a37ca395672109f7223bd26c761aacbd68  C14RawBand35.olean
+C14Linked elapsed_s=11.44 peak_rss_kib=2167588 exit=0
+'LatinGap.PairEncoding.C14Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C14Linked.c14_no_numbered_archive_model' depends on axioms: [propext,
+'LatinGap.PairEncoding.C14Linked.allUsed_geometry_except_c14' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab8a472886a25a3ea859e6358cf016fb0968eb292111b7d921567932e3f6096a  C14Linked.olean
+C14ImportAudit elapsed_s=2.37 peak_rss_kib=2162500 exit=0
+'LatinGap.PairEncoding.C14Linked.all_core_rows_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C14Linked.c14_no_numbered_archive_model' depends on axioms: [propext,
+'LatinGap.PairEncoding.C14Linked.allUsed_geometry_except_c14' depends on axioms: [propext, Classical.choice, Quot.sound]
+dfcb9fc8ddd76fff111432bd8e9902dfaba92a0e598efca7b12613b5a8ac14c6  C14ImportAudit.olean
+C14 ALL OK
+MATCH C14GeometryDeps00.olean
+MATCH C14GeometryDeps01.olean
+MATCH C14GeometryDeps02.olean
+MATCH C14GeometryDeps03.olean
+MATCH C14GeometryDeps04.olean
+MATCH C14GeometryDeps05.olean
+MATCH C14GeometryDeps06.olean
+MATCH C14SignedRows.olean
+MATCH C14Codes.olean
+MATCH C14GeometryMembers00.olean
+MATCH C14GeometryMembers01.olean
+MATCH C14GeometryMembers02.olean
+MATCH C14GeometryMembers03.olean
+MATCH C14GeometryMembers04.olean
+MATCH C14GeometryMembers05.olean
+MATCH C14GeometryMembers06.olean
+MATCH C14GeometryMembers07.olean
+MATCH C14GeometryAllMembers.olean
+MATCH C14RawFactored.olean
+MATCH C14Linked.olean
+MATCH C14ImportAudit.olean
+MATCH C14RawBand35.olean

@@ -1,0 +1,137 @@
+2026-11-29T17:15:48Z
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+708d099e4f72a95d335f09e245b70bf715c75a4f3c74cc81a6b3d158dc528952  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/euler/euler-36-officers-disconnected/verification/order17-lean-c15-c17/euler-c15-c17-pinned-inputs.tar.gz
+c15.cnf: OK
+c15.core.cnf: OK
+c15.lrat: OK
+c16.cnf: OK
+c16.core.cnf: OK
+c16.lrat: OK
+c17.cnf: OK
+c17.core.cnf: OK
+c17.lrat: OK
+Traceback (most recent call last):
+  File "/var/tmp/claude-c17/geo-scripts/stage-geometry.py", line 290, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/claude-c17/geo-scripts/stage-geometry.py", line 270, in main
+    plan(verification, args.original.resolve(), args.core.resolve(), recipe_dir,
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         case, codes, terminal, theorem)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/claude-c17/geo-scripts/stage-geometry.py", line 53, in plan
+    check(packet, PACKET_SHA)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/claude-c17/geo-scripts/stage-geometry.py", line 36, in check
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+                            ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/claude-c17/order17-lean-c13-geometry-link/euler-c13-geometry-replay.tar.gz'
+2026-11-29T17:15:59Z
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+708d099e4f72a95d335f09e245b70bf715c75a4f3c74cc81a6b3d158dc528952  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/euler/euler-36-officers-disconnected/verification/order17-lean-c15-c17/euler-c15-c17-pinned-inputs.tar.gz
+c15.cnf: OK
+c15.core.cnf: OK
+c15.lrat: OK
+c16.cnf: OK
+c16.core.cnf: OK
+c16.lrat: OK
+c17.cnf: OK
+c17.core.cnf: OK
+c17.lrat: OK
+C17: 11501 of 11501 ordered signed rows; {'saturation': 217, 'support': 10459, 'projectionLo': 98, 'projectionHi': 99, 'anchors': 2, 'degreeRow': 375, 'degreeOrder': 2, 'excessHi': 182, 'pins': 26, 'lex': 41}
+exact recipe arithmetic: all 11501 core leaf rows match independently
+Counter({'support': 10459, 'degreeRow': 375, 'saturation': 217, 'excessHi': 182, 'projectionHi': 99, 'projectionLo': 98, 'lex': 41, 'pins': 26, 'anchors': 2, 'degreeOrder': 2})
+C17: 28 build units through the final link
+'LatinGap.PairEncoding.geometry_first_projection_prefixOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.geometry_degree_excess_prefixOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.geometry_seventeen_counter_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+C14GeometryDeps00 elapsed_s=97.16 peak_rss_kib=2132796 exit=0
+cd2e651c3bf3c66bef0e834f6e308144cb80e5f1280a75ca5e8f0b3e22bf4691  C14GeometryDeps00.olean
+ Quot.sound]
+'LatinGap.PairEncoding.rectangle_size_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.rectangleCut_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+C14GeometryDeps01 elapsed_s=8.65 peak_rss_kib=1982104 exit=0
+cef1062b7c0d503767e00088de1bd5bafc449d1eab24c7aed34754543747910b  C14GeometryDeps01.olean
+'LatinGap.all_used_unique_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.all_used_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.all_used_four_outer_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+C14GeometryDeps02 elapsed_s=8.13 peak_rss_kib=1981860 exit=0
+f612a80a803c75ecd022ad9817fc354852b1a506fd3f5bb047b4eb848cef5ddb  C14GeometryDeps02.olean
+'LatinGap.all_used_actual_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.archivedCoordinatePerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.archived_permutation_realizes_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+C14GeometryDeps03 elapsed_s=210.67 peak_rss_kib=2389064 exit=0
+a345fe1b8ed14afb9b9d1fa5763341b597530f1dd0f0b196a246f50ba4ca7a6c  C14GeometryDeps03.olean
+'LatinGap.PairEncoding.allUsed_geometry_pin_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.allUsed_geometry_with_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.actual_allUsed_nonLex_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+C14GeometryDeps04 elapsed_s=10.08 peak_rss_kib=1975252 exit=0
+1667109ff0ab57dda87d99c4a70b52ea7d6d2f4db669ddd2747fa29ee7a8afc8  C14GeometryDeps04.olean
+'LatinGap.PairEncoding.numberedHolds_iff_sat_satisfies' depends on axioms: [propext, Quot.sound]
+'LatinGap.PairEncoding.numberedFormula_iff_sat_satisfies' depends on axioms: [propext, Quot.sound]
+'LatinGap.PairEncoding.numberedUnsat_of_kernel_proof' depends on axioms: [propext, Quot.sound]
+C14GeometryDeps05 elapsed_s=8.08 peak_rss_kib=1964620 exit=0
+1400de8f60b9cf38fe8e76d28592c1b0aee895748e9e500602eba64123fde7f4  C14GeometryDeps05.olean
+'LatinGap.PairEncoding.ArchiveCoreBlocks.projectionLo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.ArchiveCoreBlocks.projectionHi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.ArchiveCoreBlocks.excessLo' depends on axioms: [propext, Classical.choice, Quot.sound]
+C14GeometryDeps06 elapsed_s=36.40 peak_rss_kib=1937440 exit=0
+6b820c91e84cb2755c51e3e26e5bf1bb65970b04a2c5b2ecd60efb7855470575  C14GeometryDeps06.olean
+'LatinGap.PairEncoding.SatGeometryTransport.satOrderedLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SatGeometryTransport.satRawLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SatGeometryTransport.satAnd' depends on axioms: [propext]
+SatGeometryTransport elapsed_s=1.52 peak_rss_kib=1917520 exit=0
+5cec5fa14c1c36304a6f6b53b467caa47b2d6ab5140b5a9d2a09456b7a53d0c6  SatGeometryTransport.olean
+'LatinGap.PairEncoding.SupportGeometryFast.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.SupportGeometryFast.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+SupportGeometryFast elapsed_s=2.10 peak_rss_kib=1920884 exit=0
+b56a66ebae23d9b2fdd02ec344304adc03bc2ac8131cdbe6ab72c08d310d3af1  SupportGeometryFast.olean
+C17GeometryCodes elapsed_s=1.62 peak_rss_kib=1909652 exit=0
+7a88bc618fb695dd0dec645cf41e7e238a14d7362ff395136663de4587f55058  C17GeometryCodes.olean
+C17GeometryBand00 elapsed_s=29.83 peak_rss_kib=2256936 exit=0
+a41ed15c7216c698031fe70d1431f8656b3b160d5b8bbec55a519d7f16d4e6a2  C17GeometryBand00.olean
+C17GeometryBand01 elapsed_s=46.69 peak_rss_kib=2246960 exit=0
+ebed928b891b733234bbdb955be74263b76a0a28d6219ef93bf717688c7dae27  C17GeometryBand01.olean
+C17GeometryBand02 elapsed_s=33.37 peak_rss_kib=2201564 exit=0
+ce00415fb0ce12bde1a2d66d197d91b440230074474767b07e37c430db16b312  C17GeometryBand02.olean
+C17GeometryBand03 elapsed_s=33.99 peak_rss_kib=2334416 exit=0
+049922542f3f7fa4b9438d58bdefc00806e230d4afc9ddec225749e25241d2bf  C17GeometryBand03.olean
+C17GeometryBand04 elapsed_s=30.40 peak_rss_kib=2232656 exit=0
+02d24110bcd1162248ac611aa46a2ea31f6259e666d1bf7eafdcde2de2c61f51  C17GeometryBand04.olean
+C17GeometryBand05 elapsed_s=42.48 peak_rss_kib=2291204 exit=0
+4e6e84d0f63bcc47a845ba5bc7f974342096da5902d90e2ba1512d530acff1ef  C17GeometryBand05.olean
+C17GeometryBand06 elapsed_s=35.88 peak_rss_kib=2267340 exit=0
+052917d8db5ae4fcad9b66c9fb244bac1dd2a2da36a0027eccfd0e69370183e4  C17GeometryBand06.olean
+C17GeometryBand07 elapsed_s=29.35 peak_rss_kib=2229544 exit=0
+b7b135b7f9e862296791809acbf5af6656c46f798fa8894bb3e72855e0419e96  C17GeometryBand07.olean
+C17GeometryBand08 elapsed_s=34.37 peak_rss_kib=2332072 exit=0
+2f1c3c7f5eee42c9c08e1b6b5e8f82e1ac5d62eeaa559bb3ccb1de591e4e5c27  C17GeometryBand08.olean
+C17GeometryBand09 elapsed_s=40.68 peak_rss_kib=2324292 exit=0
+1ae8bbbb9f356e9433fac87165e15c35fced29a55369e1a169473ca6f8ac308d  C17GeometryBand09.olean
+C17GeometryBand10 elapsed_s=43.11 peak_rss_kib=2443160 exit=0
+f9b30a988e3db41765b83ddb0d5f9f86170cf69875ab57861d228a8dc4dd9e4d  C17GeometryBand10.olean
+C17GeometryBand11 elapsed_s=35.86 peak_rss_kib=2309876 exit=0
+73624bd1095ec02870be3cf77307b6758fdec6bb6bd06d083f4750b2bcf7ec15  C17GeometryBand11.olean
+C17GeometryBand12 elapsed_s=40.27 peak_rss_kib=2369256 exit=0
+9de518f38d5776dae30e53591f6ec4cc7f341cbae2e632820039fcb4dc5b696c  C17GeometryBand12.olean
+C17GeometryBand13 elapsed_s=42.65 peak_rss_kib=2381432 exit=0
+19ebb2de98cf9c6dd81e6c518edb4ce0c4a0c24be45ff841a4b66292ac7bd016  C17GeometryBand13.olean
+C17GeometryBand14 elapsed_s=50.06 peak_rss_kib=2309716 exit=0
+323db13d7bd296f2faecb4edd5195756bc743ed2e3870fb8b2e783ed2fa7159d  C17GeometryBand14.olean
+C17GeometryBand15 elapsed_s=46.81 peak_rss_kib=2419044 exit=0
+58e5916adea038ac37f4214136e2eaeacdda416b8124bc08f0e125403271d7aa  C17GeometryBand15.olean
+'LatinGap.PairEncoding.C17Linked.geometryModel_satisfiesCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C17Linked.archiveNoModel_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+C17GeometryCore elapsed_s=1.69 peak_rss_kib=1952908 exit=0
+547e708127bbfb1d95a1b17dac0d441d2c83e142b1601b382eb7ae45e3d7747f  C17GeometryCore.olean
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+C17Linked elapsed_s=1.23 peak_rss_kib=2982580 exit=0
+FAILED C17Linked exit=134

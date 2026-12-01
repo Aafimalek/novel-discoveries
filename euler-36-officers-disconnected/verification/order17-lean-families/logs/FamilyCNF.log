@@ -1,0 +1,7 @@
+'LatinGap.PairEncoding.Families.common_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.lexClause_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.familyCNF_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.Blocks.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.Blocks.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.Blocks.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.Blocks.lex' depends on axioms: [propext, Classical.choice, Quot.sound]

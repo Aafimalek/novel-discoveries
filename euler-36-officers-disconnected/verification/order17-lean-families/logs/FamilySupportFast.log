@@ -1,0 +1,5 @@
+'LatinGap.PairEncoding.Families.SupportFast.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.SupportFast.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.SupportFast.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.SupportFast.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.Families.SupportFast.stop' depends on axioms: [propext, Classical.choice, Quot.sound]

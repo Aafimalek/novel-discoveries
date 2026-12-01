@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+a9d1ce05155f893914e0c4c0b5f72c57e7df3f2a66cc83c025e8dfd4dc4adcf7  AuditC17Geometry.lean
+== join route
+63cdf3cd3b81e5d16e0c42299172a50e42be65b8a237fb0fc84cb45dbc1fe083  /var/tmp/claude-c17/geometry/C17Linked.olean
+1db26497c90c9fa82cf0926bedaf9ecc66636c2b110c2b1d28c9bda248e32001  /var/tmp/claude-c17/join-after-23/LinkC17KernelTerminal.olean
+'Euler.Batch.C17.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C17Linked.exactRawCore' does not depend on any axioms
+'LatinGap.PairEncoding.C17Linked.noNumberedArchiveModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C17Linked.allUsed_geometry_except_c17' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit[join] elapsed_s=18.39 peak_rss_kib=3217956 exit=0
+== serial route
+fb0323ec07c0e9130765226a12c7a85e3aa77e177b9829e07cf1154163c5ad4e  /var/tmp/claude-c17/geometry-serial-link/C17Linked.olean
+10d2a157d727762895ee3c9cae80f37fe8a9ce6f241f750204beba4e88d5da0b  /var/tmp/codex-euler-lean-v436/c17-negative/C17KernelTerminal.olean
+'Euler.Batch.C17.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C17Linked.exactRawCore' does not depend on any axioms
+'LatinGap.PairEncoding.C17Linked.noNumberedArchiveModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinGap.PairEncoding.C17Linked.allUsed_geometry_except_c17' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit[serial] elapsed_s=2.98 peak_rss_kib=3136016 exit=0
