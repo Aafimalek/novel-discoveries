@@ -87,3 +87,13 @@ of core conditional lemma aliases in five files. The terminal theorem,
 its audit, and the 10,440-entry build order retain their original bytes.
 The [compatibility receipt](clean149-ite-compat.log) pins this derivative
 manifest. The strict replay of the derivative remains pending.
+
+After the alias update, the strict run passed its first three modules.
+`SubsetMask` then flagged two unused simp arguments and an unnecessary
+`simpa`. The pinned `stage-lean436-lint-fixes.py` step applies the
+compiler's proof-local repairs after `stage-lean436-ite-compat.py`.
+The repaired `SubsetMask` and all prerequisites for the first packed
+four-point table passed in the same strict replay. The first packed
+anchor part also passed, for a strict prefix of 16 modules. The second
+anchor part hit Lean's 2450 MiB interpreter limit. See the [prefix
+receipt](clean149-strict-prefix.log). The final clean audit is pending.

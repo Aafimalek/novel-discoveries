@@ -1,0 +1,49 @@
+"""Apply proof-local strict-lint repairs to the pinned Lean 4.36 derivative."""
+from hashlib import sha256
+from pathlib import Path
+import sys
+
+
+REPAIRS = {
+    'SubsetMask.lean': (
+        ('decide_eq_true_eq, rep k, rep (k-a)', 'decide_eq_true_eq, rep (k-a)'),
+        ('by simp [Nat.testBit_land, hm, hn]\n    simpa [h] using hz',
+         'by simp [hm, hn]\n    simp [h] at hz'),
+    ),
+}
+
+
+def main(stage):
+    manifest = stage / 'SHA256SUMS'
+    rows = manifest.read_text().splitlines()
+    project = 'NineSeparatedSubsetSums'
+    updates = []
+    for source, replacements in REPAIRS.items():
+        relative = f'{project}/{source}'
+        path = stage / relative
+        raw = path.read_bytes()
+        text = raw.decode('utf-8')
+        if all(text.count(new) == 1 and text.count(old) == 0 for old, new in replacements):
+            continue
+        row = f'{sha256(raw).hexdigest()}  {relative}'
+        if rows.count(row) != 1 or path.with_suffix('.olean').exists():
+            raise SystemExit(f'Unexpected manifest or built object for {relative}')
+        for old, new in replacements:
+            if text.count(old) != 1:
+                raise SystemExit(f'Source text differs at {relative}')
+            text = text.replace(old, new)
+        data = text.encode('utf-8')
+        digest = sha256(data).hexdigest()
+        rows[rows.index(row)] = f'{digest}  {relative}'
+        updates.append((path, data, digest, relative))
+    for path, data, digest, relative in updates:
+        path.write_bytes(data)
+        print(f'{digest}  {relative}')
+    manifest.write_bytes(('\n'.join(rows) + '\n').encode())
+    print(f'{sha256(manifest.read_bytes()).hexdigest()}  SHA256SUMS')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2:
+        raise SystemExit('usage: stage-lean436-lint-fixes.py GUARDED_SOURCE')
+    main(Path(sys.argv[1]))
