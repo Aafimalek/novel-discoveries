@@ -188,3 +188,12 @@ Run this after the higher-priority clause-bridge replay reaches a
 checkpoint. The [receipt](five-colour-lean-stage.log) pins the assignment,
 all geometry shard sources and the generated module. Its Lean build
 and axiom audit are still pending.
+
+Direct name lookup passed a fresh strict build of `G510RawBase`
+and `G510RawBand00`. The theorem
+`HN.G510.RawBridge.bridge00` establishes clause coverage for
+the first 329 ordered clauses of the imported solver formula.
+Its axiom audit reports only `propext` and `Quot.sound`.
+The [strict receipt](raw-bridge-band00-checked.log) pins the
+verified objects and dependencies. The next band covers mixed
+vertex and edge clauses and is waiting at the shared memory gate.
