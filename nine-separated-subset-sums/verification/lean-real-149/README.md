@@ -110,7 +110,8 @@ terminal 149 audit are pending.
 
 The next strict replay passed `FourPoint113Anchor0Part2` and reached the
 interpreter limit in `FourPoint113Anchor0Part3`. The same generator now
-accepts `--part 3`. Its first new chunk passed the kernel and axiom
-audit, bringing the verified prefix to 24 modules in the 10,450-entry
-derivative. The other Part 3 chunks and their aggregate were still
-pending at this checkpoint. [Replay receipt](clean149-fourpoint113-part3-prefix.log)
+accepts `--part 3`. All five chunks and the unchanged aggregate
+statement passed at the same memory cap. The aggregate axiom audit
+lists `propext` and `Quot.sound`. The strict prefix now covers 29 of
+10,450 modules. To continue that prefix, set `RESUME=1` and call the
+guarded replay on the same stage. [Replay receipt](clean149-fourpoint113-part3-prefix.log)
