@@ -36,6 +36,14 @@ REPAIRS = {
         *((f'have e : o.val+{n}=t := by dsimp [o] <;> omega', f'have e : o.val+{n}=t := by dsimp [o]; omega')
           for n in (2, 4, 6, 8)),
     ),
+    'CachedSearchTree.lean': (
+        ('simp only [hn,true_and, Nat.succ_sub_one, Nat.succ_eq_add_one,\n      Nat.add_assoc,',
+         'simp only [hn,true_and, Nat.succ_sub_one,\n      Nat.add_assoc,'),
+    ),
+    'RealReduction.lean': (
+        ('    change Int.fract (w (Fin.last 8)) ≤ d\n    change M - ', '    change M - '),
+        ('push_cast <;> exact sf)', 'push_cast; exact sf)'),
+    ),
     'FinsetSlab.lean': (
         ('private theorem slabScore_mono', 'omit [DecidableEq ι] in\nprivate theorem slabScore_mono'),
     ),
