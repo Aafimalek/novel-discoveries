@@ -1,0 +1,192 @@
+{
+  "higher_order_archive_structure_count": 2,
+  "relative_change_from_17_to_21_with_isotopes": {
+    "wurtzite_c_axis": -0.06759963206730124,
+    "wurtzite_mean": -0.04004456363458886,
+    "zincblende_mean": 0.05720465630150673
+  },
+  "results": [
+    {
+      "natural_isotopes": false,
+      "nominal_mesh_tier": 9,
+      "wurtzite": {
+        "c_axis": 1.2250120531176723,
+        "in_plane": 0.5905017598782168,
+        "mesh": [
+          9,
+          9,
+          6
+        ],
+        "trace_mean": 0.8020051909580355
+      },
+      "wurtzite_over_zincblende_c_axis": 1.5390109201717777,
+      "wurtzite_over_zincblende_mean": 1.0075776346669991,
+      "zincblende": {
+        "c_axis": 0.7959735938591922,
+        "in_plane": 0.7959735938591922,
+        "mesh": [
+          9,
+          9,
+          9
+        ],
+        "trace_mean": 0.7959735938591922
+      }
+    },
+    {
+      "natural_isotopes": true,
+      "nominal_mesh_tier": 9,
+      "wurtzite": {
+        "c_axis": 1.1678153492237837,
+        "in_plane": 0.5878863279823975,
+        "mesh": [
+          9,
+          9,
+          6
+        ],
+        "trace_mean": 0.7811960017295263
+      },
+      "wurtzite_over_zincblende_c_axis": 1.4710929439002818,
+      "wurtzite_over_zincblende_mean": 0.9840698931652762,
+      "zincblende": {
+        "c_axis": 0.7938419894310527,
+        "in_plane": 0.7938419894310527,
+        "mesh": [
+          9,
+          9,
+          9
+        ],
+        "trace_mean": 0.7938419894310527
+      }
+    },
+    {
+      "natural_isotopes": false,
+      "nominal_mesh_tier": 13,
+      "wurtzite": {
+        "c_axis": 1.240298070091261,
+        "in_plane": 0.7975945925948221,
+        "mesh": [
+          13,
+          13,
+          8
+        ],
+        "trace_mean": 0.9451624184269686
+      },
+      "wurtzite_over_zincblende_c_axis": 0.989776054266516,
+      "wurtzite_over_zincblende_mean": 0.754253474798045,
+      "zincblende": {
+        "c_axis": 1.2531097966503109,
+        "in_plane": 1.2531097966503109,
+        "mesh": [
+          13,
+          13,
+          13
+        ],
+        "trace_mean": 1.2531097966503109
+      }
+    },
+    {
+      "natural_isotopes": true,
+      "nominal_mesh_tier": 13,
+      "wurtzite": {
+        "c_axis": 1.2292633372108681,
+        "in_plane": 0.7904257186761593,
+        "mesh": [
+          13,
+          13,
+          8
+        ],
+        "trace_mean": 0.9367049248543958
+      },
+      "wurtzite_over_zincblende_c_axis": 1.1247954818056491,
+      "wurtzite_over_zincblende_mean": 0.8570998868736207,
+      "zincblende": {
+        "c_axis": 1.0928772004289307,
+        "in_plane": 1.0928772004289307,
+        "mesh": [
+          13,
+          13,
+          13
+        ],
+        "trace_mean": 1.0928772004289307
+      }
+    },
+    {
+      "natural_isotopes": false,
+      "nominal_mesh_tier": 17,
+      "wurtzite": {
+        "c_axis": 1.6832958450692481,
+        "in_plane": 1.0082421388468297,
+        "mesh": [
+          17,
+          17,
+          10
+        ],
+        "trace_mean": 1.2332600409209693
+      },
+      "wurtzite_over_zincblende_c_axis": 1.153421812672941,
+      "wurtzite_over_zincblende_mean": 0.8450499275352584,
+      "zincblende": {
+        "c_axis": 1.4593931088994898,
+        "in_plane": 1.4593931088994898,
+        "mesh": [
+          17,
+          17,
+          17
+        ],
+        "trace_mean": 1.4593931088994898
+      }
+    },
+    {
+      "natural_isotopes": true,
+      "nominal_mesh_tier": 17,
+      "wurtzite": {
+        "c_axis": 1.6463322670713154,
+        "in_plane": 0.9973223120582069,
+        "mesh": [
+          17,
+          17,
+          10
+        ],
+        "trace_mean": 1.2136589637292434
+      },
+      "wurtzite_over_zincblende_c_axis": 1.1488069974882673,
+      "wurtzite_over_zincblende_mean": 0.8468885279013473,
+      "zincblende": {
+        "c_axis": 1.4330799435160382,
+        "in_plane": 1.4330799435160382,
+        "mesh": [
+          17,
+          17,
+          17
+        ],
+        "trace_mean": 1.4330799435160382
+      }
+    },
+    {
+      "natural_isotopes": true,
+      "nominal_mesh_tier": 21,
+      "wurtzite": {
+        "c_axis": 1.5350408115567686,
+        "in_plane": 0.9800673744098634,
+        "mesh": [
+          21,
+          21,
+          12
+        ],
+        "trace_mean": 1.1650585201254986
+      },
+      "wurtzite_over_zincblende_c_axis": 1.0131889419490374,
+      "wurtzite_over_zincblende_mean": 0.7689856845679122,
+      "zincblende": {
+        "c_axis": 1.5150587891374558,
+        "in_plane": 1.5150587891374558,
+        "mesh": [
+          21,
+          21,
+          21
+        ],
+        "trace_mean": 1.5150587891374558
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "calculation": "RTA with published PBE displacements and forces",
+  "input_sha256": "c01de7d3ca1523fd240a44677cf49c74d0d18fde002d83a9f620ccef2f03f40a",
+  "nac": true,
+  "phase": "wurtzite",
+  "phono3py": "4.13.0",
+  "primitive_atoms": 4,
+  "results": [
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        0.9800673744098634,
+        0.9800673744098642,
+        1.5350408115567686,
+        -8.81963232131353e-19,
+        -5.27454142820119e-19,
+        -1.0809658522280724e-16
+      ],
+      "mesh": [
+        21,
+        21,
+        12
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 72228,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 1.1650585201254986
+    }
+  ],
+  "temperature_K": 300
+}
