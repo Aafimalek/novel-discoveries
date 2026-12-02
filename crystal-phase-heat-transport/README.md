@@ -44,3 +44,5 @@ OpenAI Codex gathered the sources, wrote and ran the audit, and drafted this not
 See the [CuCl conductivity replay](cucl-conductivity-replay.md) for the additional mesh and isotope checks.
 
 The [validation research note](paper/cucl-thermal-transport.md) compares the mesh calculations and audits the independent higher-order structure archive.
+
+A [second force dataset](cucl-conductivity-replay.md#force-dataset-comparison-for-cucl) reverses the calculated trace-average phase ordering at two mesh sizes.

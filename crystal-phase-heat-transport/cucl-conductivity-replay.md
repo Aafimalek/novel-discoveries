@@ -31,3 +31,30 @@ python cucl_transport_replay.py wurtzite wurtzite.yaml.xz wurtzite-rta.json
 The zincblende input SHA-256 is `a15a8f3c027c4b90df480e28b1f78a77099c4885b5eddf2da8bc5478cdcdd339`. The wurtzite input SHA-256 is `c01de7d3ca1523fd240a44677cf49c74d0d18fde002d83a9f620ccef2f03f40a`. The outputs record the full tensors. The finest-grid isotope-on runs printed means of `1.4330799435160382` and `1.2136589637292434` W/(m·K).
 
 OpenAI Codex collected the force data, ran and checked the conductivity replay, and drafted this note.
+
+## Force dataset comparison for CuCl
+
+An independent published [Phonondb PBEsol force set](https://github.com/atztogo/phonondb/tree/main/mdr/phono3py_103compounds_fd) gives the opposite phase ranking to the original PBE force set. The direction persists on both matched mesh tiers, while the predicted wurtzite advantage shrinks on the finer tier.
+
+| Force dataset | Cubic mesh | Hexagonal mesh | Zincblende | Wurtzite | Wurtzite / zincblende |
+| --- | --- | --- | ---: | ---: | ---: |
+| PBE | 13³ | 13×13×8 | 1.0921 | 0.9367 | 0.8577 |
+| PBEsol | 13³ | 13×13×8 | 1.4913 | 1.8889 | 1.2666 |
+| PBE | 17³ | 17×17×10 | 1.4326 | 1.2138 | 0.8473 |
+| PBEsol | 17³ | 17×17×10 | 1.7458 | 1.8634 | 1.0673 |
+
+Conductivities are tensor trace averages in W/(m K) at 300 K. All four comparisons used the relaxation-time approximation, natural-isotope scattering, non-analytic corrections, and the Rust backend in phono3py 4.13.0. The sets also differ in published structural and force inputs, so this comparison tests their combined effect. The PBEsol values still vary materially with mesh size. Settling the physical ranking requires a converged matched treatment of both phases and comparable higher-order scattering or experimental measurements.
+
+Download the original [zincblende](https://mdr.nims.go.jp/concern/datasets/2z10wx073) and [wurtzite](https://mdr.nims.go.jp/concern/datasets/v692td267) ZIP archives. The [input manifest](cucl-pbesol-inputs.json) records SHA-256 hashes for the archives and the single `phono3py_params.yaml.xz` member from each. Extract them as `zincblende-pbesol.yaml.xz` and `wurtzite-pbesol.yaml.xz`, and use the following replay.
+
+```powershell
+python cucl_transport_replay.py zincblende zincblende-pbesol.yaml.xz zincblende-pbesol-13.json --mesh 13 13 13 --isotopes natural --force-set PBEsol
+python cucl_transport_replay.py zincblende zincblende-pbesol.yaml.xz zincblende-pbesol-17.json --mesh 17 17 17 --isotopes natural --force-set PBEsol
+python cucl_transport_replay.py wurtzite wurtzite-pbesol.yaml.xz wurtzite-pbesol-13.json --mesh 13 13 8 --isotopes natural --force-set PBEsol
+python cucl_transport_replay.py wurtzite wurtzite-pbesol.yaml.xz wurtzite-pbesol-17.json --mesh 17 17 10 --isotopes natural --force-set PBEsol
+python cucl_transport_replay.py zincblende zincblende.yaml.xz zincblende-pbe-rust.json --isotopes natural
+python cucl_transport_replay.py wurtzite wurtzite.yaml.xz wurtzite-pbe-rust-13.json --mesh 13 13 8 --isotopes natural
+python check_cucl_force_sets.py
+```
+
+The lightweight checker reconstructs the mean from the conductivity tensor in every row and verifies the phase ordering at each mesh tier. The full replay recalculates the phonon transport from the published inputs.

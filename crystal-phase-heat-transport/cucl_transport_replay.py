@@ -14,7 +14,7 @@ GRIDS = {
 }
 
 
-def record(path, phase, output, meshes, isotopes):
+def record(path, phase, output, meshes, isotopes, force_set="PBE"):
     records = []
     digest = sha256(path.read_bytes()).hexdigest()
     started = monotonic()
@@ -45,7 +45,7 @@ def record(path, phase, output, meshes, isotopes):
                 "phase": phase, "phono3py": phono3py.__version__, "temperature_K": 300,
                 "nac": True, "input_sha256": digest, "primitive_atoms": len(instance.primitive),
                 "backend": instance.lang,
-                "calculation": "RTA with published PBE displacements and forces",
+                "calculation": f"RTA with published {force_set} displacements and forces",
                 "results": records,
             }, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
@@ -58,9 +58,10 @@ if __name__ == "__main__":
     p.add_argument("--limit", type=int, choices=(1, 2, 3), default=3)
     p.add_argument("--mesh", type=int, nargs=3, metavar=("NX", "NY", "NZ"))
     p.add_argument("--isotopes", choices=("both", "natural", "none"), default="both")
+    p.add_argument("--force-set", choices=("PBE", "PBEsol"), default="PBE")
     a = p.parse_args()
     if a.mesh and min(a.mesh) < 1:
         p.error("mesh dimensions must be positive")
     meshes = [a.mesh] if a.mesh else GRIDS[a.phase][:a.limit]
     isotopes = {"both": (False, True), "natural": (True,), "none": (False,)}[a.isotopes]
-    record(a.input, a.phase, a.output, meshes, isotopes)
+    record(a.input, a.phase, a.output, meshes, isotopes, a.force_set)

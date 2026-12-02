@@ -28,3 +28,4 @@ jobs:
       - run: >-
           python compare_cucl_axial_sampling.py zincblende-rta.json wurtzite-rta.json
           wurtzite-17x17x10-natural-repeat.json wurtzite-17x17x12-natural.json
+      - run: python check_cucl_force_sets.py
