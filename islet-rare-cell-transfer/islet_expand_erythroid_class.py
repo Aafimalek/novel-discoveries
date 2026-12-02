@@ -24,7 +24,7 @@ def scoring(truth, prediction, annotation):
             "erythroid_predictions_by_reference_label":dict(Counter(truth[prediction=="erythrocyte"]))}
 
 
-def test(name, matrix, match, truth, label, aorta, aorta_match, target, raw, labels):
+def test(name, matrix, match, truth, label, aorta, aorta_match, target, raw, labels, *, donors=None):
     shared=np.intersect1d(match,aorta_match)
     target_map={int(gene):i for i,gene in enumerate(match)}
     aorta_map={int(gene):i for i,gene in enumerate(aorta_match)}
@@ -46,6 +46,18 @@ def test(name, matrix, match, truth, label, aorta, aorta_match, target, raw, lab
     summary={"shared_gene_count":len(shared),"feature_count":len(panel),
              "baseline":scoring(truth,baseline,label),"expanded":scoring(truth,revised,label),
              "old_acinar_to_new_erythroid_by_reference_label":dict(Counter(truth[(baseline==LABEL)&(revised=="erythrocyte")]))}
+    if donors is not None:
+        summary["by_donor"] = {}
+        for donor in sorted(set(donors)):
+            block = donors == donor
+            reference = truth[block] == label
+            counts = {}
+            for scheme, predicted in (("baseline", baseline), ("expanded", revised)):
+                called = predicted[block] == LABEL
+                counts[scheme] = {key: int(mask.sum()) for key, mask in
+                                  (("tp", reference & called), ("fp", ~reference & called),
+                                   ("fn", reference & ~called), ("tn", ~reference & ~called))}
+            summary["by_donor"][str(donor)] = counts
     print(name,summary,flush=True)
     return summary
 

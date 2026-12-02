@@ -107,3 +107,23 @@ python islet_acinar_targeted_veto.py @files targeted-veto-results.json
 python islet_acinar_centroid_fallback.py @files centroid-four-cohorts-results.json
 python verify_islet_targeted_veto.py
 ```
+
+## Donor and prevalence checks
+
+Replaying both Senis classifiers with counts grouped by mouse shows that the entire net FACS loss of 11 correct acinar calls was concentrated in one 24-month donor. That mouse went from 107 to 96 correct calls among its 110 annotated acinar cells. The other three donors had unchanged correct-call counts. Both droplet fits retained all 2,141 correct calls. These are sample-specific outcomes.
+
+| Cohort | Baseline logistic | Expanded logistic | Cosine centroid |
+| --- | ---: | ---: | ---: |
+| Mouse Cell Atlas | 13.6% | 19.9% | 18.7% |
+| Tabula Muris | 55.5% | 60.4% | 46.2% |
+| Senis droplet | 18.2% | 18.1% | 16.9% |
+| Senis FACS | 53.7% | 60.0% | 43.7% |
+
+These are standardized precisions at 1% reference prevalence, holding each measured sensitivity and false-positive rate fixed within its cohort. The ranking at any common prevalence strictly between zero and one follows by cross-multiplying the precision expressions. With sensitivity t and false-positive rate f, precision is p t / (p t + (1 − p) f), so the sign of A minus B is the sign of t_A f_B − t_B f_A. This removes the dependence on common reference prevalence. It leaves cohort-specific expression, negative-class composition and assay effects in the measured rates. The expanded FACS model improves precision at common prevalence and sacrifices sensitivity.
+
+```powershell
+python islet_senis_check.py mouse-islets.h5ad aorta-tabula-member.bin tabula-muris-annotations.csv senis-droplet-pancreas.h5ad senis-facs-pancreas.h5ad senis-donor.replay.json --by-donor
+python standardize_acinar_prevalence.py targeted-veto-results.json centroid-four-cohorts-results.json standardized-prevalence.replay.json
+python verify_prevalence_and_donors.py
+python paper/build_acinar_results.py --check
+```

@@ -29,3 +29,4 @@ jobs:
       - run: python paper/build_acinar_results.py --check
       - run: python verify_senis_check.py
       - run: python verify_islet_targeted_veto.py
+      - run: python islet-rare-cell-transfer/verify_prevalence_and_donors.py

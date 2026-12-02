@@ -85,7 +85,7 @@ def main(args):
         if aorta_donors.intersection(mice):
             raise ValueError("Test cohort shares an aorta training donor")
         metrics = test(assay, matrix, matches, truth, LABEL, aorta, aorta_match,
-                       erythrocytes, raw, training_labels)
+                       erythrocytes, raw, training_labels, donors=mice if args.by_donor else None)
         results[assay] = {"reference_labels": dict(Counter(truth)), "cells_by_donor": dict(Counter(mice)),
                           "cells_by_age": dict(Counter(ages)), "excluded_younger_cells": excluded,
                           "metrics": metrics}
@@ -98,4 +98,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("atlas", "aorta", "tabula_labels", "droplet", "facs", "output"):
         p.add_argument(name, type=Path)
+    p.add_argument("--by-donor", action="store_true", help="Record donor-level confusion counts")
     main(p.parse_args())

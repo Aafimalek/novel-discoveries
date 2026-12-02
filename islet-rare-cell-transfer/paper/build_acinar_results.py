@@ -69,6 +69,19 @@ def macros():
                               for key in ("baseline", "expanded")]
     assert (drop_before[:3], drop_after[:3]) == ((2141, 184, 0), (2141, 185, 0))
     assert (facs_before[:3], facs_after[:3]) == ((376, 12, 9), (365, 9, 20))
+    new = read("senis-donor-results.json")
+    assert new["input_sha256"] == read("senis-acinar-results.json")["input_sha256"]
+    for assay, cohort in new["cohorts"].items():
+        donors = cohort["metrics"]["by_donor"]
+        assert len(donors) == len(cohort["cells_by_donor"])
+        for method in ("baseline", "expanded"):
+            for key in ("tp", "fp", "fn", "tn"):
+                assert sum(row[method][key] for row in donors.values()) == senis[assay]["metrics"][method][key]
+    facs = new["cohorts"]["facs"]["metrics"]["by_donor"]
+    losses = [row["baseline"]["tp"] - row["expanded"]["tp"] for row in facs.values()]
+    assert sorted(losses) == [0, 0, 0, facs_before[0]-facs_after[0]]
+    fixed = read("standardized-prevalence-results.json")["cohorts"]
+    mca_fixed = fixed["mouse_cell_atlas"]["methods"]
     return {
         "BaselineRows": "\n".join(rows),
         "ExpansionAbstract": (
@@ -85,6 +98,14 @@ def macros():
             f"In Senis droplet, both fits recovered all {drop_after[0]:,} acinar cells "
             f"and expansion added one extra call. In Senis FACS, correct calls fell from "
             f"{facs_before[0]} to {facs_after[0]} out of {facs_after[0]+facs_after[2]}."
+        ),
+        "DonorAndPrevalence": (
+            f"The net loss of {max(losses)} correct FACS calls was confined to one of {len(facs)} older mice. "
+            r"Applying the measured rates to a common reference prevalence of 1\%, predicted MCA "
+            f"precision rose from {pct(mca_fixed['baseline']['precision_by_prevalence']['1/100'])} "
+            f"to {pct(mca_fixed['expanded']['precision_by_prevalence']['1/100'])}. "
+            "That standardization holds sensitivity and the false-positive rate fixed within each cohort. "
+            "The reference prevalence alone does not explain the difference between models."
         ),
         "ExpansionMethods": (
             f"In an exploratory follow-up, we trained an additional erythrocyte class using "
