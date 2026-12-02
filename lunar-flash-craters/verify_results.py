@@ -65,3 +65,14 @@ for candidate in bridge["original_after_against_february"]:
     after = candidate["registered_crops"]
     assert all(row["core_delta_percent"][0] > 0 for key, row in after.items() if key != "before")
 print("VERIFIED: two separate April alignment paths, aperture coverage, and the illumination-dependent sign reversal")
+
+companion = json.loads((ROOT / "april-companion-final.json").read_bytes())
+assert len(companion["start_times"]) == 2
+assert set(companion["start_times"].values()) == {"2017-04-19T16:13:36.433000Z"}
+seam, = [entry["match"] for entry in companion["edge_matches"] if entry["match"] is not None]
+assert seam["inliers"] == 797 and .24 < seam["inlier_median_pixel"] < .26
+for example in seam["projected_right_samples_lines"]:
+    assert example[0][0] < -280 and example[1][0] < -1250
+for example in companion["projected_left_samples_lines"]:
+    assert example[0][1] < 0 < example[1][1]
+print("VERIFIED: April companion detectors started together, and neither candidate falls inside the right strip")

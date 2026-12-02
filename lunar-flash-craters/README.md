@@ -43,13 +43,15 @@ We downloaded two additional calibrated NAC strips, from September 2019 and July
 - **Second candidate.** Its April 2017 aperture is covered on both paths. Compared with February 2012, the core is about 5% brighter at radius two pixels and 11–12% darker at radius four. Local alignment correlations are around 0.58 in the highly oblique illumination. This image does not establish a new crater at that position.
 - **Lighting sensitivity.** Relative to the same February 2012 reference, both locations still brighten in the original three high-Sun post-flash frames. Both darken in the two additional post-flash frames taken under lower Sun. The first location changes by about −12.0% and −13.4% in the new frames, while the second changes by about −5.8% in each. This sign reversal makes brightness alone an unreliable discriminator of crater formation here.
 
+**Simultaneous right-detector check.** We retrieved M1247257683RC from NASA PDS. Its label has exactly the same exposure start as the April left detector. The two calibrated strips share a narrow seam. Matching that seam in the first 6,500 detector lines gave 797 inliers with a median residual of 0.25 detector pixel. Both April alignment paths project the strongest candidate about 290 samples outside the right detector and the second about 1,302 samples outside it. The strongest candidate is also roughly two raw lines before the start of the left strip on both paths. The archived right-detector footprint independently places both nominal coordinates west of that strip. [Right-detector product and footprint](https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1247257683RC) · [NAC detector overlap documentation](https://ode.rsl.wustl.edu/moon/pagehelp/Content/Missions_Instruments/Lunar%20Reconnaissance%20Orbiter%20%28LRO%29/LROC/Calibrated/CDRNAC.htm)
+
 ![April 2017 coverage and later illumination across both candidates](lighting-bridge-review.png)
 
 The ticks meet at the two candidate centers. Crops have independent display stretches, and gray marks unusable pixels. These panels use the global terrain alignment and the numerical crop checks also refine the local translation. The earliest interpretable post-flash observation for the first candidate remains December 2018. The date and origin of both features remain inconclusive.
 
 ## Replay
 
-Verified with CPython 3.13.17 and the versions in `requirements.txt`. The public inputs use about 3.3 GB including the two additional strips. Run from this directory.
+Verified with CPython 3.13.17 and the versions in `requirements.txt`. The public inputs use about 3.5 GB including the 2017 right detector and the two additional strips. Run from this directory.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -60,6 +62,7 @@ python check_top_locations.py five-image-registration.replay.npz registered-sear
 python check_early_after.py inputs neliota-002-ode.json five-image-registration.replay.npz registered-search.replay.json april-2017-registration.replay.json
 python render_review.py five-image-registration.replay.npz registered-search.replay.json two-location-review.replay.png 0 2
 python check_lighting_bridge.py inputs neliota-002-ode.json five-image-registration.replay.npz registered-search.replay.json lighting-bridge.replay.json --figure lighting-bridge-review.replay.png
+python check_companion_detector.py inputs neliota-002-ode.json lighting-bridge.replay.json registered-search.replay.json april-companion.replay.json
 python verify_results.py
 ```
 

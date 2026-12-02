@@ -18,5 +18,15 @@
     "file": "M1412876929LC.IMG",
     "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1052B/DATA/ESM4/2022200/NAC/M1412876929LC.IMG",
     "sha256": "0c6c30f07f4f6ff7569a272c87ebc051a82f5a4c9dab638a371d42611b816784"
+  },
+  {
+    "file": "m1247257683rc.xml",
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-3-cdr/LROLRC_1031/DATA/ESM3/2017109/NAC/M1247257683RC.xml",
+    "sha256": "2fb1eda811efde6ab5d186f137ac1d713c6ff3d4007eee0a491020bff0c846df"
+  },
+  {
+    "file": "M1247257683RC.IMG",
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-3-cdr/LROLRC_1031/DATA/ESM3/2017109/NAC/M1247257683RC.IMG",
+    "sha256": "223d96b33886e764d6d510eee42610d91b92097e7d12faec952c23e1861fb77a"
   }
 ]
