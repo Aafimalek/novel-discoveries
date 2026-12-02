@@ -45,3 +45,16 @@ python verify_pz4_2019.py
 The [orbit cross-check](decam-2019-orbit-crosscheck.json) retains model elements, residuals and uncertainties for both fits, plus the leave-one-night-out forecasts. The underlying calibrated images and astrometric reference stacks remain with NOIRLab and MAST.
 
 OpenAI Codex gathered the inputs, wrote and ran the analysis and verification, and drafted this report.
+
+## Test using two withheld images
+
+To test the pixel signal without fitting the October or September centroid, we used the catalog-plus-June-only orbit to predict both the October 2019 and September 2022 positions. The two epochs used the same empirical-PSF procedure, each with its own plate solution and local noise scale. Every control path shifted both predictions by the same fixed sky offset. A 2″ grid from 6″ to 34″ yielded 826 pairs free of flagged or nonfinite pixels in both frames. The fixed target scored 4.37 and 4.08 in units of local robust scatter.
+
+**15 of 826** controls equaled or exceeded the two-image mean score, while **0 of 826** reached the target score in both frames. Bright neighbors can drive a control mean, so we report both comparisons. Controls share nearby sky and were chosen around a system first identified in a retrospective archive search. The ranks measure local background behavior and do not give a survey-wide false-alarm probability or confer catalog acceptance.
+
+From the parent directory, after replaying the downloads above:
+
+```powershell
+python test_pz4_heldout_pair.py archive-2019/decam-2019-orbit-crosscheck.json archive-2019/pz4-two-withheld-epochs.json --october archive-2019/pz4-c4d_191001_005820_ooi_i_v1-hdu23.fits archive-2019/c4d_191001_005820-ps1.fits archive-2019/c4d_191001_005820-mask.fits --september pz4-c4d_220915_043646_ooi_i_v1-neighbor.fits orbit-inputs/september-dr10-wide.fits orbit-inputs/september-dq.fits
+python verify_pz4_heldout_pair.py
+```
