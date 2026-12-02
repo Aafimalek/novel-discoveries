@@ -45,4 +45,4 @@ See the [CuCl conductivity replay](cucl-conductivity-replay.md) for the addition
 
 The [validation research note](paper/cucl-thermal-transport.md) compares the mesh calculations and audits the independent higher-order structure archive.
 
-A [second force dataset](cucl-conductivity-replay.md#force-dataset-comparison-for-cucl) reverses the calculated trace-average phase ordering at two mesh sizes.
+The [PBEsol force-data comparison](cucl-conductivity-replay.md#force-dataset-comparison-for-cucl) favors wurtzite on two coarser mesh tiers and zincblende on the finest completed tier. The calculated ranking is sensitive to mesh size.

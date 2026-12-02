@@ -34,7 +34,7 @@ OpenAI Codex collected the force data, ran and checked the conductivity replay, 
 
 ## Force dataset comparison for CuCl
 
-An independent published [Phonondb PBEsol force set](https://github.com/atztogo/phonondb/tree/main/mdr/phono3py_103compounds_fd) gives the opposite phase ranking to the original PBE force set. The direction persists on both matched mesh tiers, while the predicted wurtzite advantage shrinks on the finer tier.
+An independent published [Phonondb PBEsol force set](https://github.com/atztogo/phonondb/tree/main/mdr/phono3py_103compounds_fd) favors wurtzite on the two coarser matched mesh tiers. Increasing the PBEsol mesh size changes its ranking from wurtzite to zincblende.
 
 | Force dataset | Cubic mesh | Hexagonal mesh | Zincblende | Wurtzite | Wurtzite / zincblende |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -42,8 +42,9 @@ An independent published [Phonondb PBEsol force set](https://github.com/atztogo/
 | PBEsol | 13³ | 13×13×8 | 1.4913 | 1.8889 | 1.2666 |
 | PBE | 17³ | 17×17×10 | 1.4326 | 1.2138 | 0.8473 |
 | PBEsol | 17³ | 17×17×10 | 1.7458 | 1.8634 | 1.0673 |
+| PBEsol | 21³ | 21×21×13 | 2.2103 | 1.7453 | 0.7896 |
 
-Conductivities are tensor trace averages in W/(m K) at 300 K. All four comparisons used the relaxation-time approximation, natural-isotope scattering, non-analytic corrections, and the Rust backend in phono3py 4.13.0. The sets also differ in published structural and force inputs, so this comparison tests their combined effect. The PBEsol values still vary materially with mesh size. Settling the physical ranking requires a converged matched treatment of both phases and comparable higher-order scattering or experimental measurements.
+Conductivities are tensor trace averages in W/(m K) at 300 K. All five comparisons used the relaxation-time approximation, natural-isotope scattering, non-analytic corrections, and the Rust backend in phono3py 4.13.0. The sets also differ in published structural and force inputs, so this comparison tests their combined effect. The primitive-cell volumes from PBEsol are about 8.4% smaller per atom than the PBE values for both phases. At the finest PBEsol mesh zincblende's mean is 26.6% higher. The original PBE 21-tier calculation also favored zincblende and used a different hexagonal axial count of 12. The mesh trend leaves convergence open. Settling the physical ranking requires a converged matched treatment of both phases and comparable higher-order scattering or experimental measurements.
 
 Download the original [zincblende](https://mdr.nims.go.jp/concern/datasets/2z10wx073) and [wurtzite](https://mdr.nims.go.jp/concern/datasets/v692td267) ZIP archives. The [input manifest](cucl-pbesol-inputs.json) records SHA-256 hashes for the archives and the single `phono3py_params.yaml.xz` member from each. Extract them as `zincblende-pbesol.yaml.xz` and `wurtzite-pbesol.yaml.xz`, and use the following replay.
 
@@ -54,6 +55,8 @@ python cucl_transport_replay.py wurtzite wurtzite-pbesol.yaml.xz wurtzite-pbesol
 python cucl_transport_replay.py wurtzite wurtzite-pbesol.yaml.xz wurtzite-pbesol-17.json --mesh 17 17 10 --isotopes natural --force-set PBEsol
 python cucl_transport_replay.py zincblende zincblende.yaml.xz zincblende-pbe-rust.json --isotopes natural
 python cucl_transport_replay.py wurtzite wurtzite.yaml.xz wurtzite-pbe-rust-13.json --mesh 13 13 8 --isotopes natural
+python cucl_transport_replay.py zincblende zincblende-pbesol.yaml.xz zincblende-pbesol-21.json --mesh 21 21 21 --isotopes natural --force-set PBEsol
+python cucl_transport_replay.py wurtzite wurtzite-pbesol.yaml.xz wurtzite-pbesol-21.json --mesh 21 21 13 --isotopes natural --force-set PBEsol
 python check_cucl_force_sets.py
 ```
 
