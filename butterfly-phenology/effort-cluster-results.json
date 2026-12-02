@@ -1,0 +1,33 @@
+{
+  "draws": 10000,
+  "seed": 20261202,
+  "species": {
+    "Dingy Skipper": {
+      "mean_first_minus_peak_shift_days": 0.0,
+      "site_bootstrap_95_interval_days": [
+        0.0,
+        0.0
+      ],
+      "site_count": 14,
+      "site_year_count": 117
+    },
+    "Green Hairstreak": {
+      "mean_first_minus_peak_shift_days": 1.3513513513513513,
+      "site_bootstrap_95_interval_days": [
+        0.22033050847457628,
+        3.0459722780233
+      ],
+      "site_count": 22,
+      "site_year_count": 111
+    },
+    "Orange-tip": {
+      "mean_first_minus_peak_shift_days": 3.1294117647058823,
+      "site_bootstrap_95_interval_days": [
+        2.24179932782671,
+        4.152455410344006
+      ],
+      "site_count": 38,
+      "site_year_count": 340
+    }
+  }
+}

@@ -12,6 +12,7 @@ for line in (ROOT / "SHA256SUMS.txt").read_text().splitlines():
 
 trends = json.loads((ROOT / "matched-phenology-results.json").read_bytes())
 effort = json.loads((ROOT / "visit-removal-results.json").read_bytes())
+cluster = json.loads((ROOT / "effort-cluster-results.json").read_bytes())
 expected_counts = {
     "Anthocharis cardamines": (218, 49, True),
     "Callophrys rubi": (62, 17, False),
@@ -38,4 +39,10 @@ for name, result in effort["outcomes"].items():
         assert all(x >= 0 for x in changes)
         assert isclose(mean(changes), result["mean_early_shift_days"][i])
         assert isclose(mean(row["random_mean_shift"][i] for row in rows), result["mean_random_shift_days"][i])
+    clustered = cluster["species"][name]
+    assert clustered["site_count"] == sites and clustered["site_year_count"] == seasons
+    assert isclose(mean(a-b for a, b in (r["early_shift"] for r in rows)),
+                   clustered["mean_first_minus_peak_shift_days"])
+    lo, hi = clustered["site_bootstrap_95_interval_days"]
+    assert 0 < lo < hi if first_shifts else lo == hi == 0.
 print("VERIFIED: artifact hashes, three paired trends, and 568 visit-removal site-years")

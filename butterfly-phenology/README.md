@@ -24,7 +24,7 @@ We joined counts to confirmed visits in the Natural England LTMN006 workbooks. W
 | Green Hairstreak | 22 | 111 | 14 (12.6%) | 2 (1.8%) | +1.65 / +0.30 |
 | Dingy Skipper | 14 | 117 | 0 | 0 | 0 / 0 |
 
-The table drops the first two visits. With 99 random two-visit removals per site-year, Orange-tip average delays were 1.72 days for first sightings and 0.35 days for peak dates. This is a sensitivity experiment on recorded visits. The UKBMS trend estimates describe recorded dates, and the experiment does not measure actual emergence or reconstruct changes in historical survey effort. [Natural England LTMN006 workbooks](https://publications.naturalengland.org.uk/publication/5692468885979136)
+The table drops the first two visits. Resampling whole monitoring sites 10,000 times gave a mean first-minus-peak delay of 3.13 days [2.24, 4.15] for Orange-tip and 1.35 days [0.22, 3.05] for Green Hairstreak, with 95% percentile intervals. Both dates were unchanged in every selected Dingy Skipper site-year, so its empirical bootstrap interval is degenerate. With 99 random two-visit removals per site-year, Orange-tip average delays were 1.72 days for first sightings and 0.35 days for peak dates. This is a sensitivity experiment on recorded visits. The UKBMS trend estimates describe recorded dates, and the experiment does not measure actual emergence or reconstruct changes in historical survey effort. [Natural England LTMN006 workbooks](https://publications.naturalengland.org.uk/publication/5692468885979136)
 
 ## Replay
 
@@ -36,10 +36,11 @@ python fetch_inputs.py inputs inputs.json
 python compare_butterfly_dates.py inputs/ukbms-2024.zip butterfly-pilot.replay.json
 python matched_phenology.py inputs/ukbms-2024.zip matched-phenology.replay.json
 python mask_spring_visits.py inputs/ltmn-weekly.xls inputs/ltmn-visits.xls visit-removal.replay.json
+python cluster_visit_sensitivity.py visit-removal.replay.json effort-cluster.replay.json
 python verify_results.py
 ```
 
-Compare the three replay files as JSON with `butterfly-pilot.json`, `matched-phenology-results.json` and `visit-removal-results.json`. Floating-point results may differ at the final digits across platforms. The verifier checks artifact hashes and independently recalculates the listed summaries from result rows.
+Compare the replay files as JSON with `butterfly-pilot.json`, `matched-phenology-results.json`, `visit-removal-results.json` and `effort-cluster-results.json`. Floating-point results may differ at the final digits across platforms. The verifier checks artifact hashes and independently recalculates several summaries from result rows.
 
 Contains UK Butterfly Monitoring Scheme (UKBMS) data © copyright and database right Butterfly Conservation, the Centre for Ecology & Hydrology, British Trust for Ornithology, and the Joint Nature Conservation Committee. Botham, M. S., Middlebrook, I., Heywood, J., Harrower, C. A., Milborrow, J., & Roy, D. B. (2025), *United Kingdom Butterfly Monitoring Scheme: phenology 2024*, NERC EDS Environmental Information Data Centre.
 
