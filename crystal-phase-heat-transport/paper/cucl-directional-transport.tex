@@ -1,0 +1,127 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=0.9in,vmargin=0.72in]{geometry}
+\usepackage{amsmath,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Aafi Khan Malek},pdftitle={Mesh sensitivity of directional lattice thermal transport in CuCl}}
+
+\title{Mesh sensitivity of directional lattice thermal transport in CuCl}
+\author{Aafi Khan Malek\\
+\small Independent researcher\\
+\small \href{mailto:aafimalek2032@gmail.com}{\texttt{aafimalek2032@gmail.com}}\\
+\small \href{https://orcid.org/0009-0008-3211-5028}{ORCID 0009-0008-3211-5028}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare lattice thermal conductivity tensors of zincblende and wurtzite CuCl
+at 300 K using published PBEsol forces, three-phonon scattering, natural isotopes,
+and the relaxation-time approximation. The two coarser mesh tiers favor
+wurtzite in the tensor trace average. The $21^3$ and $23^3$ cubic grids paired
+with comparable hexagonal grids favor zincblende by 26.6\% and 34.0\%,
+respectively. Wurtzite remains more conductive along its $c$ axis in both
+pairs, but its advantage falls from 8.8\% to 1.9\%. The fraction of uniformly
+distributed directions favoring wurtzite falls from 10.40\% to 2.31\%.
+The numerical comparison quantifies the sensitivity of the phase ordering to
+reciprocal-space sampling. A physical phase ranking requires phase-matched
+higher-order calculations or measurements.
+\end{abstract}
+
+\section{Introduction}
+The zincblende and wurtzite structures of copper(I) chloride have different
+symmetries, so a phase comparison requires specifying the direction of heat flow
+or the averaging rule. Prior calculations compared these phases in the
+phonon Boltzmann framework \cite{Togo2015}. We hold the published force data and
+scattering model fixed while changing the Brillouin-zone meshes. The comparison
+tests whether the ordering of the trace averages and the ordering along the
+hexagonal $c$ axis persist under refinement.
+
+\section{Methods}
+We used Phono3py 4.13.0 with the Rust backend and archived PBEsol displacements,
+forces and long-range correction data \cite{Phono3py,Zincblende,Wurtzite}. The
+calculations included three-phonon scattering, the natural isotope mixture and
+nonanalytic corrections. All used the relaxation-time approximation at 300 K.
+The hexagonal grids use fewer points along the third reciprocal direction. The
+cubic and hexagonal grids are approximate resolution matches.
+
+Write $k_z$ for the scalar cubic conductivity and $k_a$ and $k_c$ for the
+hexagonal basal and axial conductivities. For a unit direction at angle
+$\theta$ to the hexagonal axis, projecting the tensor onto that direction gives
+\begin{equation}
+  k_{\mathrm w}(\theta)=k_a+(k_c-k_a)\cos^2\theta.
+\end{equation}
+The uniform direction average is $(2k_a+k_c)/3$, since all three components of a
+uniformly distributed unit vector have mean square $1/3$. When
+$k_a<k_z<k_c$, wurtzite leads in two polar caps. Their combined fraction of the
+unit sphere is $1-\cos\theta_*$, where
+\begin{equation}
+  \theta_* = \arccos\sqrt{\frac{k_z-k_a}{k_c-k_a}}.
+\end{equation}
+The trace average is a tensor statistic. A physical polycrystal can have
+texture and additional grain-boundary scattering.
+
+\newpage
+\section{Results}
+\begin{table}[h]
+  \centering
+  \caption{Calculated CuCl lattice conductivities at 300 K in
+    $\mathrm{W\,m^{-1}\,K^{-1}}$. $\theta_*$ is measured from either end of
+    the wurtzite axis. The last column gives the area fraction of the two
+    caps favoring wurtzite.}
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Zincblende mesh & Wurtzite mesh & $k_z$ & Wurtzite mean & $k_c$ & $\theta_*$ & Favoring wurtzite (\%)\\
+    \midrule
+    \input{cucl-directional-table.tex}
+  \end{tabular}
+  \label{tab:direction}
+\end{table}
+
+The $13^3$ versus $13\times13\times8$ pair gives trace means of 1.4913 and
+1.8889~$\mathrm{W\,m^{-1}\,K^{-1}}$ for zincblende and wurtzite, respectively.
+The $17^3$ versus $17\times17\times10$ pair retains the same ordering, at
+1.7458 and 1.8634~$\mathrm{W\,m^{-1}\,K^{-1}}$. Both hexagonal axial counts
+tested with the $21^3$ cubic mesh reverse the trace ordering. The axial
+wurtzite component remains above the cubic value in the three fine
+comparisons (Table~\ref{tab:direction}).
+
+On refining the paired grids from $21^3$ and $21\times21\times13$ to $23^3$
+and $23\times23\times14$, the cubic conductivity rises by 3.05\%, while
+the wurtzite axial conductivity falls from 2.4056 to 2.3203 in the same
+units. The cap boundary moves from $26.36^\circ$ to $12.34^\circ$.
+These movements are appreciable relative to the 1.9\% axial margin on the
+finest pair. They leave axial convergence open.
+
+\section{Physical interpretation}
+The calculations compare two specified CuCl structures at a common 300 K.
+Neutron diffraction characterized bulk hexagonal CuCl at 683 K
+\cite{Diffraction}. A released higher-order calculation gives a large
+four-phonon correction for cubic CuCl \cite{Kundu,KunduData}. The two
+released geometries used for its fixed-volume and expanded cases are both
+cubic. Quantifying the corresponding correction for wurtzite remains a separate
+requirement before drawing a physical ordering from the present comparison.
+
+\paragraph{Data and code.} Full tensors, force-archive identifiers and hashes,
+replay commands and a checker for the directional comparison are deposited with
+the \href{https://github.com/Aafimalek/novel-discoveries/pull/6}{project records}.
+The manuscript table is generated directly from the archived tensor comparison.
+
+\paragraph{Acknowledgment.} OpenAI Codex assisted with input retrieval,
+calculation, verification and drafting under the author's direction.
+
+\begin{thebibliography}{9}\small
+\bibitem{Togo2015} A. Togo, L. Chaput, and I. Tanaka, Phys. Rev. B
+\textbf{91}, 094306 (2015). \href{https://doi.org/10.1103/PhysRevB.91.094306}{doi:10.1103/PhysRevB.91.094306}.
+\bibitem{Phono3py} A. Togo, L. Chaput, T. Tadano, and I. Tanaka,
+J. Phys.: Condens. Matter \textbf{35}, 353001 (2023).
+\href{https://doi.org/10.1088/1361-648X/acd831}{doi:10.1088/1361-648X/acd831}.
+\bibitem{Zincblende} Phonondb, NIMS MDR. \href{https://mdr.nims.go.jp/concern/datasets/2z10wx073}{Zincblende CuCl force data}.
+\bibitem{Wurtzite} Phonondb, NIMS MDR. \href{https://mdr.nims.go.jp/concern/datasets/v692td267}{Wurtzite CuCl force data}.
+\bibitem{Diffraction} \href{https://www.sciencedirect.com/science/article/abs/pii/S0167273888800523}{Neutron diffraction of CuCl}, Solid State Ionics (1988).
+\bibitem{Kundu} A. Kundu, F. Knoop, and I. A. Abrikosov,
+\href{https://doi.org/10.1103/8p6y-fsmh}{Revisiting thermal transport in CuCl}.
+\bibitem{KunduData} \href{https://doi.org/10.5281/zenodo.17601091}{CuCl source geometries and force data}, Zenodo.
+\end{thebibliography}
+\end{document}

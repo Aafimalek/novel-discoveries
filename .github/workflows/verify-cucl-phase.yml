@@ -31,3 +31,4 @@ jobs:
       - run: python check_cucl_force_sets.py
       - run: python verify_cucl_pbesol_axial_control.py
       - run: python verify_cucl_directional_crossover.py
+      - run: python paper/build_cucl_paper_table.py --check

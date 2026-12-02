@@ -2,6 +2,8 @@
 
 **Status.** Reproducible third-order calculation and audit of available higher-order validation data.
 
+The directional mesh comparison also has a [two-page manuscript](cucl-directional-transport.pdf) with [LaTeX source](cucl-directional-transport.tex). Build it from this directory with `python build_cucl_paper_table.py` and `tectonic cucl-directional-transport.tex`. `python build_cucl_paper_table.py --check` verifies the checked-in table against the paired tensor results.
+
 ## Abstract
 
 We compared the zincblende and wurtzite phases of CuCl using matched published PBE force sets with the same relaxation-time transport approximation and nonanalytic treatment. At the finest grids, the zincblende trace mean is 30.0% higher. Refining the grid reduces the apparent wurtzite c-axis advantage from 14.9% to 1.3%. An independent structural audit of the two publicly released 300 K higher-order calculations found cubic zincblende in both. The published bulk heat-transport measurements and the fourth-order data therefore provide a benchmark for one phase. The phase ordering for real samples remains unresolved.
