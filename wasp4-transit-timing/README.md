@@ -41,12 +41,27 @@ python check_joint_timing_shape.py limb-darkened-results.json joint-shape-result
 
 Across all 120 transit times at 120-second cadence, adding a free quadratic term after subtracting the fixed published light-time trajectory gave an apparent period derivative of −3.77 ± 5.23 ms/yr for the printed phase, and +2.92 ± 5.23 ms/yr for the conjunction-phase reading. Both are consistent with zero under this fixed-shape fit. Dropping one entire sector moved the estimates substantially, including sign changes. The errors are formal fit errors and omit outer-orbit posterior uncertainty. [Harre et al. 2026](https://arxiv.org/html/2611.16782v1)
 
-The NASA archive distance of 267.206 pc and the published outer-orbit radial-velocity parameters imply a **minimum stellar reflex semimajor axis of 0.339 milliarcseconds**. Sampling uniformly across the Gaia DR4 window and removing position and proper motion leaves RMS excursions of roughly 0.005–0.035 milliarcseconds for the tested phases and inclinations. This calculation is a scale estimate. It uses no Gaia epochs, scanning law or parallax fit. The DR4 target query returned rate-limit and service errors during the release. The epoch product is documented publicly, with the next comparison requiring successful retrieval for the target. [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-4) · [Gaia DR4 epoch product](https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/)
+The NASA archive distance of 267.206 pc and the published outer-orbit radial-velocity parameters imply a **minimum stellar reflex semimajor axis of 0.339 milliarcseconds**. Sampling uniformly across the Gaia DR4 window and removing position and proper motion leaves RMS excursions of roughly 0.005–0.035 milliarcseconds for the tested phases and inclinations. This calculation is a scale estimate. It uses no Gaia epochs, scanning law or parallax fit. [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-4)
 
 ```sh
 python check_decay_and_gaia_scale.py limb-darkened-results.json wasp4-exoplanet-archive-parallax.csv decay-gaia-scale.replay.json
 python verify_results.py
 ```
+
+### Gaia DR4 catalog cross-check
+
+We retrieved the newly released Gaia DR4 catalog on 2 December 2026 from ESA's bulk archive. Source `6535499658122055552` agrees with the SIMBAD identification and with its J2000 position within 0.002 arcseconds after correction for proper motion. The DR4 row gives parallax **3.63417 ± 0.00611 mas** (catalog formal error), RUWE **0.991**, zero reported excess noise and **1,018 good along-scan measurements** with 116 matched field-of-view transits. No entry with this source ID appears in either `NssAccelerationAstro` or `NssTwoBodyOrbit`. We searched the complete `B11` partition of each table. [GaiaSource columns](https://gaia.aip.de/metadata/gaiadr4/gaia_source/) · [ESA bulk archive](https://cdn.gea.esac.esa.int/Gaia/gdr4/) · [SIMBAD source](https://simbad.cds.unistra.fr/simbad/sim-id?Ident=WASP-4)
+
+Using the DR4 parallax directly, the inverse parallax is about 275.17 pc and the radial-velocity-based minimum angular reflex axis becomes **0.329 mas**. This scale is about 3% smaller than the one based on the NASA archive distance. The catalog goodness of fit and lack of a published acceleration or two-body solution leave a long-period companion possible. Directly testing the predicted wobble requires the individual observations with their scan angles and uncertainties. The release-day epoch requests timed out, so this check used the source and non-single-star catalog summaries. [Gaia DR4 epoch astrometry](https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/)
+
+```sh
+python -m pip install pyarrow==22.0.0
+python fetch_inputs.py inputs gaia-dr4-inputs.json
+python extract_gaia_dr4.py gaia-dr4-inputs.json inputs gaia-dr4-summary.replay.json
+python verify_results.py
+```
+
+The three archive files total approximately 298 MB. The extractor checks their sizes and SHA-256 hashes. We used data from ESA's Gaia mission, processed by the Gaia Data Processing and Analysis Consortium (DPAC), with funding from national institutions, particularly Gaia Multilateral Agreement participants. [Gaia](https://www.cosmos.esa.int/gaia) · [DPAC](https://www.cosmos.esa.int/web/gaia/dpac/consortium)
 
 ## Replay
 

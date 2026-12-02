@@ -2,7 +2,7 @@
 from collections import Counter
 from hashlib import sha256
 import json
-from math import isclose
+from math import cos, hypot, isclose, radians
 from pathlib import Path
 from statistics import mean, median
 
@@ -77,3 +77,34 @@ for block in followup["phase_readings"].values():
     assert isclose(block["idealized_astrometry"]["minimum_sky_semimajor_axis_mas"], .33885, abs_tol=.00001)
     assert all(row["detrended_rms_mas"] < .04 for row in block["idealized_astrometry"]["examples_by_inclination_degrees"].values())
 print("VERIFIED: free transit curvature and the expected Gaia scale for both outer phases")
+
+
+gaia = json.loads((ROOT / "gaia-dr4-summary.json").read_bytes())
+gaia_inputs = json.loads((ROOT / "gaia-dr4-inputs.json").read_bytes())
+sid = "6535499658122055552"
+assert gaia["reference_source_id"] == sid
+assert {e["catalog"] for e in gaia_inputs} == set(gaia["catalogs"])
+for entry in gaia_inputs:
+    catalog = gaia["catalogs"][entry["catalog"]]
+    assert entry["url"].endswith("/region=B11/sector_001/" + entry["file"])
+    assert len(entry["sha256"]) == 64
+    assert int(catalog["source_id_min"]) <= int(sid) <= int(catalog["source_id_max"])
+    assert catalog["partition_rows"] > 0
+source, = gaia["catalogs"]["GaiaSource"]["matches"]
+assert source["source_id"] == sid and source["designation"] == "Gaia DR4 " + sid
+assert gaia["catalogs"]["NssAccelerationAstro"]["matches"] == []
+assert gaia["catalogs"]["NssTwoBodyOrbit"]["matches"] == []
+ra, dec = gaia["reference_position_deg"]
+years = source["ref_epoch"] - gaia["reference_epoch"]
+offset_ra = (source["ra"] - years * source["pmra"] / (3_600_000 * cos(radians(dec)))) - ra
+offset_dec = (source["dec"] - years * source["pmdec"] / 3_600_000) - dec
+offset = 3600 * hypot(offset_ra * cos(radians(dec)), offset_dec)
+assert isclose(offset, gaia["offset_arcsec_at_common_epoch"], abs_tol=1e-9) and offset < .002
+assert source["astrometric_n_good_obs_al"] == 1018 and source["astrometric_matched_transits"] == 116
+assert isclose(source["parallax"], 3.63417, abs_tol=0.000005)
+assert isclose(source["parallax_error"], .00611, abs_tol=0.000005)
+assert isclose(source["ruwe"], .991, abs_tol=.0005)
+assert isclose(1000 / source["parallax"], 275.17, abs_tol=.005)
+projected_au = followup["phase_readings"]["edge_on_conjunction"]["idealized_astrometry"]["minimum_projected_stellar_axis_au"]
+assert isclose(projected_au * source["parallax"], .329, abs_tol=.0005)
+print("VERIFIED: Gaia DR4 source match, both non-single-star table queries, and updated reflex scale")

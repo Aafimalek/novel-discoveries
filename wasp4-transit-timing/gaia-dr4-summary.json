@@ -1,0 +1,51 @@
+{
+  "catalogs": {
+    "GaiaSource": {
+      "matches": [
+        {
+          "astrometric_excess_noise": 0.0,
+          "astrometric_matched_transits": 116,
+          "astrometric_n_good_obs_al": 1018,
+          "astrometric_n_obs_al": 1018,
+          "astrometry_origin": "all_source_astrometry",
+          "dec": -42.061828038277056,
+          "dec_error": 0.003178756684064865,
+          "designation": "Gaia DR4 6535499658122055552",
+          "parallax": 3.6341710217604066,
+          "parallax_error": 0.006106452085077763,
+          "pmdec": -87.50121996173613,
+          "pmdec_error": 0.002055714838206768,
+          "pmra": 9.937886765494486,
+          "pmra_error": 0.0031849469523876905,
+          "ra": 353.56292228450553,
+          "ra_error": 0.004396012518554926,
+          "ref_epoch": 2017.5,
+          "ruwe": 0.9911686778068542,
+          "source_id": "6535499658122055552"
+        }
+      ],
+      "partition_rows": 936157,
+      "source_id_max": "6557241023092160768",
+      "source_id_min": "6521212260432484608"
+    },
+    "NssAccelerationAstro": {
+      "matches": [],
+      "partition_rows": 6144,
+      "source_id_max": "6557239167666269952",
+      "source_id_min": "6521212711405699456"
+    },
+    "NssTwoBodyOrbit": {
+      "matches": [],
+      "partition_rows": 8586,
+      "source_id_max": "6557239927875573504",
+      "source_id_min": "6521215013508169216"
+    }
+  },
+  "offset_arcsec_at_common_epoch": 0.0010115615900981232,
+  "reference_epoch": 2000.0,
+  "reference_position_deg": [
+    353.5628575,
+    -42.0614025
+  ],
+  "reference_source_id": "6535499658122055552"
+}
