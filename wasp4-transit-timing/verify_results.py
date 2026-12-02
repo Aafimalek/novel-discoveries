@@ -33,6 +33,10 @@ for cadence, (n, control, light_time_rms, decay_rms) in expected.items():
         assert isclose(mean(r["residual_seconds"]**2 for r in rows)**.5, rms, abs_tol=.005)
         assert all(index[cadence, r["epoch"]]["sector"] == r["sector"] for r in rows)
     assert all(r["sector"] in training | test for r in fits["times"])
+light, decay = [published[model]["heldout"]["120"]["rows"] for model in ("light_time", "decay")]
+assert [r["epoch"] for r in light] == [r["epoch"] for r in decay]
+gap = [abs(a["residual_seconds"] - b["residual_seconds"]) for a, b in zip(light, decay)]
+assert isclose(median(gap), 1.85, abs_tol=.005) and isclose(max(gap), 3.12, abs_tol=.005)
 diffs = fits["fast_minus_slow_holdout_seconds"]
 assert len(diffs) == 42 and isclose(median(abs(d) for d in diffs), 14.04, abs_tol=.005)
 print("VERIFIED: artifact hashes, 15 published reference times, 42/43 held-out fits, and both published forecasts")

@@ -19,7 +19,7 @@ As an external numerical check, we recovered all 15 published Sector 96 times wi
 
 The TESS-only fits use the same 78 older 120-second midpoints with a 25-second minimum formal uncertainty. We evaluated both published ephemerides with their printed parameters and no fit to the 2026 sectors. The light-time model uses Equations 10 and 14 and the version-of-record Table 1, with the polynomial time measured in Julian years from BJD(TDB) 2457000. The quadratic timing law uses Equation 3 of Baştürk et al. Across the 15 external Sector 96 timestamps, these ephemerides give residual RMS values of 26.78 and 26.03 seconds respectively. [Winn & Stefánsson, light-travel time](https://doi.org/10.3847/PSJ/ae21db) · [Baştürk et al., orbital decay](https://doi.org/10.1093/mnras/staf1009)
 
-The local constant-period fit narrowly leads on both cadences. The spread across forecasts is small compared with the timing scatter, and the two published interpretations make nearly the same 2026 predictions. These are fixed point forecasts without propagated ephemeris uncertainty. Three sectors of new transit photometry do not measure the stellar radial-velocity drift or determine its contribution to the apparent period change.
+The local constant-period fit narrowly leads on both cadences. The two published point forecasts are separated by a median of 1.85 seconds and a maximum of 3.12 seconds over the 42 events at 120-second cadence. These are fixed point forecasts without propagated ephemeris uncertainty. Three sectors of new transit photometry do not measure the stellar radial-velocity drift or determine its contribution to the apparent period change.
 
 ## Replay
 
