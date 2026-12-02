@@ -47,6 +47,8 @@ These folders hold partial results, failed routes and tools. Each is a good plac
 
 More targets and context: [research roadmap](research-roadmap.md) · [Lean foundations](LEAN-FOUNDATIONS.md) · [publications and citations](PUBLICATIONS.md).
 
+[Five research problems beyond mathematics](docs/beyond-math-research-shortlist.md) with public starting points and independent checks.
+
 ## How results are labelled
 
 Every claim says how it was checked, so you know what you are trusting.
