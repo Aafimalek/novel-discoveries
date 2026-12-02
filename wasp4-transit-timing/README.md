@@ -61,6 +61,8 @@ python extract_gaia_dr4.py gaia-dr4-inputs.json inputs gaia-dr4-summary.replay.j
 python verify_results.py
 ```
 
+We also ran the ESA tutorial's `Gaia.load_data` call for source `6535499658122055552`, release `Gaia DR4`, retrieval type `EPOCH_ASTROMETRY` and data structure `DATAMODEL_GAIA`. Its POST request reached the archive connection and timed out while waiting for the response. The separate AIP DataLink lookup returned HTTP 200 with a [valid VOTable containing zero rows](gaia-aip-datalink-response.vot). AIP's current instructions serve the epoch table through its Data Delivery Service. Scripted delivery requires an AIP API token and a TAP job containing `source_id`. [AIP data delivery instructions](https://gaia.aip.de/files/cms/services/data-delivery-service/)
+
 The four bulk archive files total approximately 354 MB. The extractor checks their sizes and SHA-256 hashes. We used data from ESA's Gaia mission, processed by the Gaia Data Processing and Analysis Consortium (DPAC), with funding from national institutions, particularly Gaia Multilateral Agreement participants. [Gaia](https://www.cosmos.esa.int/gaia) · [DPAC](https://www.cosmos.esa.int/web/gaia/dpac/consortium)
 
 ## Replay

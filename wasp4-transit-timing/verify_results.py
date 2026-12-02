@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from math import cos, hypot, isclose, radians
 from pathlib import Path
+from xml.etree import ElementTree
 from statistics import mean, median
 
 from check_new_harps import comparison, night_means
@@ -116,3 +117,10 @@ assert flags["has_epoch_photometry"] is True and flags["has_epoch_rv"] is True
 assert flags["non_single_star"] == 0
 assert gaia["catalogs"]["AllSourceFlags"]["partition_rows"] == 3292550
 print("VERIFIED: the published Gaia DR4 flags explicitly mark WASP-4 as having epoch astrometry")
+
+
+release_lookup = ElementTree.parse(ROOT / "gaia-aip-datalink-response.vot")
+votable = {"v": "http://www.ivoa.net/xml/VOTable/v1.3"}
+assert release_lookup.find(".//v:TABLEDATA", votable) is not None
+assert release_lookup.findall(".//v:TABLEDATA/v:TR", votable) == []
+print("VERIFIED: the saved AIP lookup is a valid DataLink table with zero rows")
