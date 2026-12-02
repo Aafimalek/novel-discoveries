@@ -1,6 +1,6 @@
 # Publications and citations
 
-The author of the preprints below is Aafi Khan Malek ([ORCID 0009-0008-3211-5028](https://orcid.org/0009-0008-3211-5028)). The seven preprints first appeared on Zenodo on 1 December 2026. Six v2 releases followed on 2 December 2026. Frankl, the two-arm poset paper, and G510 include revised PDFs and reproducibility ZIPs; Fink, nine subset sums, and the Latin-square gap retain their original PDFs and add reproducibility ZIPs.
+The author of the preprints below is Aafi Khan Malek ([ORCID 0009-0008-3211-5028](https://orcid.org/0009-0008-3211-5028)). Seven preprints first appeared on Zenodo on 1 December 2026. Six v2 releases and the Erdős #385/#430 v1 deposit followed on 2 December 2026. Frankl, the two-arm poset paper, and G510 include revised PDFs and reproducibility ZIPs; Fink, nine subset sums, and the Latin-square gap retain their original PDFs and add reproducibility ZIPs.
 
 | Paper | Version and DOI | Manuscript and scope |
 | --- | --- | --- |
@@ -11,7 +11,6 @@ The author of the preprints below is Aafi Khan Malek ([ORCID 0009-0008-3211-5028
 | *Pair-block closure in the one-isolate case* | v2 · [10.5281/zenodo.24741675](https://doi.org/10.5281/zenodo.24741675) · [v1](https://doi.org/10.5281/zenodo.24724203) | [v2 PDF](https://github.com/Aafimalek/novel-discoveries/blob/45a4432a7df2b0ab42fa60a819c8a906ecb403d3/frankl-height-six/paper/one-isolate-block-closure.pdf) · Lean-checked partial result for Frankl at height six. |
 | *Balanced pairs in two-arm poset branches* | v2 · [10.5281/zenodo.24741704](https://doi.org/10.5281/zenodo.24741704) · [v1](https://doi.org/10.5281/zenodo.24725386) | [v2 PDF](https://github.com/Aafimalek/novel-discoveries/blob/45a4432a7df2b0ab42fa60a819c8a906ecb403d3/width-three-posets/paper/two-arm-balanced-pairs.pdf) |
 | *A Lean verification of Heule’s 510-vertex unit-distance graph* | v2 · [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) · [v1](https://doi.org/10.5281/zenodo.24725404) | [v2 PDF](https://github.com/Aafimalek/novel-discoveries/blob/45a4432a7df2b0ab42fa60a819c8a906ecb403d3/hadwiger-nelson/paper/g510-lean-verification.pdf) |
-
 | *Erdős Problems #385 and #430: the size of F(n) − n for almost all n* | v1 · [10.5281/zenodo.24743197](https://doi.org/10.5281/zenodo.24743197) | [Same PDF as aiXiv v1](https://aixiv.online/pdf/2612.00667v1) · Almost-all results; the Lean square-root proof retains a zeta hypothesis. The original pointwise problems remain open. |
 
 Euler’s earlier [v1](https://doi.org/10.5281/zenodo.24624423) remains citable. The [all-versions DOI](https://doi.org/10.5281/zenodo.24624422) identifies the work across versions; use the v2 DOI to cite the manuscript with the full Lean proof.
