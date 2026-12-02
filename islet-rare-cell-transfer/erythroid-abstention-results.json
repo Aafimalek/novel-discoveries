@@ -1,0 +1,106 @@
+{
+  "cohorts": {
+    "mouse_cell_atlas": {
+      "abstentions_among_acinar_calls_by_reference_label": {
+        "Erythroblast_Hbb-bt high(Pancreas)": 2
+      },
+      "baseline": {
+        "fn": 2,
+        "fp": 220,
+        "precision": 0.5397489539748954,
+        "recall": 0.9923076923076923,
+        "tn": 3130,
+        "tp": 258
+      },
+      "marker_detection_among_called_cells": {
+        "reference_acinar": [
+          244,
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reference_other": [
+          197,
+          21,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "missing_marker_columns": [],
+      "n_eligible": 3610,
+      "n_flagged": 14,
+      "reference_erythroblast_acinar_calls_flagged": 2,
+      "reference_erythroblast_cells": 817,
+      "reference_erythroblasts_flagged": 13,
+      "with_abstention": {
+        "fn": 2,
+        "fp": 218,
+        "precision": 0.542016806722689,
+        "recall": 0.9923076923076923,
+        "tn": 3132,
+        "tp": 258
+      }
+    },
+    "tabula_muris": {
+      "abstentions_among_acinar_calls_by_reference_label": {},
+      "baseline": {
+        "fn": 3,
+        "fp": 11,
+        "precision": 0.9421052631578948,
+        "recall": 0.9835164835164835,
+        "tn": 1371,
+        "tp": 179
+      },
+      "marker_detection_among_called_cells": {
+        "reference_acinar": [
+          169,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reference_other": [
+          11,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "missing_marker_columns": [
+        "Epb42"
+      ],
+      "n_eligible": 1564,
+      "n_flagged": 4,
+      "with_abstention": {
+        "fn": 3,
+        "fp": 11,
+        "precision": 0.9421052631578948,
+        "recall": 0.9835164835164835,
+        "tn": 1371,
+        "tp": 179
+      }
+    }
+  },
+  "input_sha256": {
+    "atlas": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+    "mca_counts": "83c5980e5689a15ff3e74243fcaf7d505857610d03c2d6fae55c45bed4e785d1",
+    "mca_labels": "b0f4e456c28864b61fdd32863f4adca06cd988151f72f8cc66e5615ececa0cd5",
+    "tabula_counts": "7376288b1b76bc2ef17b48b11acf8a31c6541b91bca10d3b3d8f2ae7c85eef5c",
+    "tabula_labels": "1819d87f3754e99348e1cfa351d250970d1afe550fb054f29d48113ddc15c69b"
+  },
+  "markers": [
+    "Alas2",
+    "Gypa",
+    "Slc4a1",
+    "Epb42",
+    "Klf1"
+  ],
+  "minimum_distinct_expressed_markers": 2
+}

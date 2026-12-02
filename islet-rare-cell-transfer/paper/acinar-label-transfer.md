@@ -25,6 +25,12 @@ Both MCA models recovered 258 of the 260 reference acinar cells. The logistic cl
 
 The very low acinar prevalence in the held-out NOD cohort explains why a low false-positive rate can coexist with low precision. In MCA the false-positive rate is much higher, with errors concentrated in a particular reference population. The results describe agreement with published annotations. They do not establish the cause of the erythroblast calls or biological identities of discordant cells. The independently annotated MCA comparison comes from one archived pancreas sample and differs in tissue preparation and platform from the islet cohort.
 
+## Follow-up using a fixed erythroid marker rule
+
+We tested whether a simple expression rule could flag acinar calls for manual review without access to the reference answers. We used five published erythroid markers, `Alas2`, `Gypa`, `Slc4a1`, `Epb42`, `Klf1`. The rule withheld an acinar call if at least two distinct markers had recorded expression. The panel and threshold were fixed before running the rule. The earlier error analysis motivated the test in MCA, so this is a retrospective check. The Tabula Muris count matrix did not contain `Epb42`. We kept the two-marker threshold on the four available markers there. [Erythroid marker study](https://doi.org/10.1073/pnas.1401598111)
+
+The rule flagged **13 of 817** reference erythroblasts in MCA. It caught **2 of the 211** erythroblasts that had been assigned acinar. Of the 220 total extra acinar calls, **218** remained. The number of correct calls went from 258 to 258. This explains why the precision after ideal reference-label exclusion cannot be obtained by this simple rule. The independent Tabula Muris comparison went from 179 correct and 11 extra calls to 179 correct and 11 extra calls.
+
 ## Replay
 
 Use Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1, and h5py 3.16.0. The project README describes the large training atlas download and original Tabula Muris replay. This analysis downloads the primary MCA author assignments and the primary count matrix directly. Hashes for both downloads and the pinned training atlas are in `islet-mca-results.json`.
@@ -36,6 +42,8 @@ curl.exe -fLSs https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2906nnn/GSM2906458/su
 curl.exe -fLSs https://ndownloader.figshare.com/files/11083451 -o MCA_CellAssignments.csv
 python islet_mca_replication.py mouse-islets.h5ad islet-cross-study-results.json GSM2906458_Pancreas_dge.txt.gz MCA_CellAssignments.csv islet-mca-results.json
 python compare_islet_cohorts.py islet-acinar-full-holdout.json islet-tabula-muris-results.json islet-mca-results.json --output acinar-cohort-comparison.json
+python islet_marker_abstention.py mouse-islets.h5ad GSM2906458_Pancreas_dge.txt.gz MCA_CellAssignments.csv tabula-pancreas-member.bin tabula-muris-annotations.csv erythroid-abstention-results.json
+python verify_marker_abstention.py erythroid-abstention-results.json
 ```
 
 The verifier prints `Verified 64/147 NOD, 179/190 Tabula Muris, and 258/478 MCA acinar precision counts` and `Verified 211/220 MCA logistic false positives had reference erythroblast labels`.
