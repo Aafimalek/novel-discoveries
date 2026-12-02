@@ -39,3 +39,5 @@ OpenAI Codex screened the archive, measured the images, checked the public refer
 The [independent orbit-fit research note](paper/september-2022-precovery.md) gives the revised September astrometry, orbit with and without the point, sensitivity tests, and replay instructions.
 
 The [2019 archival follow-up](archive-2019/README.md) reports three earlier candidates and checks their orbit prediction against the withheld September 2022 position.
+
+[Independent Pan-STARRS warp check](archive-ps1/README.md) reports the result on 52 older cutouts at frozen orbit predictions.

@@ -30,3 +30,4 @@ jobs:
       - run: python verify_pz4_2019.py
       - run: python verify_pz4_heldout_pair.py
       - run: python verify_pz4_2025_holdout.py
+      - run: python verify_pz4_ps1_warps.py
