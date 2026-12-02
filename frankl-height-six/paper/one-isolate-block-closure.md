@@ -1,3 +1,5 @@
+> This Markdown mirror is the 1 December 2026 version. The revised version of 2 December 2026, with a Preliminaries section and the checked results stated in full, is [one-isolate-block-closure.pdf](one-isolate-block-closure.pdf) and its [LaTeX source](one-isolate-block-closure.tex).
+
 # Pair-block closure in the one-isolate case
 
 Aafi Khan Malek · Independent researcher · Ahmedabad, India · aafimalek2032@gmail.com
