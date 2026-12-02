@@ -1,5 +1,6 @@
 name: Verify lunar flash crater search
 on:
+  workflow_dispatch:
   push:
     paths: ['lunar-flash-craters/**', '.github/workflows/verify-lunar-flash-craters.yml']
   pull_request:
