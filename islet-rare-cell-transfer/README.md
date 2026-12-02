@@ -85,3 +85,5 @@ python paper/build_acinar_results.py --check
 Set-Location paper
 tectonic acinar-transfer.tex
 ```
+
+The [Tabula Muris Senis validation](paper/acinar-label-transfer.md#older-mouse-validation-of-the-added-class) found a cohort-specific trade-off. Adding the class kept all 2,141 acinar matches in the older droplet cohort and reduced the number of correct FACS acinar calls from 376 to 365.

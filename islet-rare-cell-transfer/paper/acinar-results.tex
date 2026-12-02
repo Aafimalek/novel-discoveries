@@ -4,7 +4,13 @@ Tabula Muris pancreas & 182 / 1,564 & 179 / 190 & 94.2\% & 98.4\%\\
 Mouse Cell Atlas pancreas & 260 / 3,610 & 258 / 478 & 54.0\% & 99.2\%\\
 }
 \newcommand{\ExpansionAbstract}{%
-Adding an erythrocyte training class raised Mouse Cell Atlas precision from 54.8\% to 65.6\% in a matched comparison, with 258 correct calls in each fit.
+Adding an erythrocyte training class raised Mouse Cell Atlas precision from 54.8\% to 65.6\% in a matched comparison, with 258 correct calls in each fit. In an older-mouse FACS cohort, expansion lost 11 correct calls.
+}
+\newcommand{\SenisMethods}{%
+We also tested Tabula Muris Senis~\cite{senis} pancreas cells from mice aged 18--30 months, using 6,201 droplet and 1,796 FACS profiles. The retained mice shared no donors with aorta training.
+}
+\newcommand{\SenisResult}{%
+In Senis droplet, both fits recovered all 2,141 acinar cells and expansion added one extra call. In Senis FACS, correct calls fell from 376 to 365 out of 385.
 }
 \newcommand{\ExpansionMethods}{%
 In an exploratory follow-up, we trained an additional erythrocyte class using 91 Tabula Muris FACS aorta cells from six mice. Within each test cohort, both models used the same 700 features and the same islet training cells. The comparison used the common gene intersection across the islet atlas, aorta and the test assay. All 4 Tabula Muris pancreas donors also provided aorta training cells. MCA came from a separate study.

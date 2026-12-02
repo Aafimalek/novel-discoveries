@@ -63,3 +63,23 @@ python paper/build_acinar_results.py --check
 The verifier prints `Verified 64/147 NOD, 179/190 Tabula Muris, and 258/478 MCA acinar precision counts` and `Verified 211/220 MCA logistic false positives had reference erythroblast labels`.
 
 OpenAI Codex acquired the data, implemented and ran the analyses, verified the results and drafted the note.
+
+## Older-mouse validation of the added class
+
+We reused the same class-expansion comparison in the author-released Tabula Muris Senis pancreas data. Both fits used the same islet-derived features within each assay. The droplet cohort contains 6,201 cells from eight older mice. The FACS cohort contains 1,796 cells from four older mice after excluding 1,588 cells from three-month-old mice, whose four donor IDs overlap the aorta training data. The retained mice were 18–30 months old and donor-disjoint from the aorta training set. Neither assay provided a separate erythroid reference label. This checks acinar performance on an additional cell mixture. [Tabula Muris Senis paper](https://doi.org/10.1038/s41586-020-2496-1) · [Versioned pancreas files](https://figshare.com/articles/dataset/Tabula_Muris_Senis_Data_Objects/12654728/1)
+
+| Assay | Correct / reference, baseline to expanded | Extra calls, baseline to expanded | Precision, baseline to expanded |
+| --- | ---: | ---: | ---: |
+| Droplet | 2,141 / 2,141 in both fits | 184 to 185 | 92.09% to 92.05% |
+| FACS | 376 / 385 to 365 / 385 | 12 to 9 | 96.91% to 97.59% |
+
+In the Senis FACS set, eleven previously correct acinar cells moved into the erythrocyte class. The total number of correct acinar calls fell by eleven. The improvement on Mouse Cell Atlas therefore has a sensitivity cost in this older FACS cohort. In Senis droplet, neither precision nor recall changed substantially. The [recorded comparison](../senis-acinar-results.json) includes cohort counts, predicted/reference counts, and input hashes.
+
+Use the same Python environment and training inputs as above. The versioned Figshare files have MD5 values `c6fba1219fadd833f9d7c1c6ac231eeb` for droplet and `139fd8921ded17ba66a3c53ce6b98333` for FACS.
+
+```powershell
+curl.exe -fLSs https://ndownloader.figshare.com/files/23872580 -o senis-droplet-pancreas.h5ad
+curl.exe -fLSs https://ndownloader.figshare.com/files/23872643 -o senis-facs-pancreas.h5ad
+python islet_senis_check.py mouse-islets.h5ad aorta-tabula-member.bin tabula-muris-annotations.csv senis-droplet-pancreas.h5ad senis-facs-pancreas.h5ad senis-acinar-results.json
+python verify_senis_check.py
+```

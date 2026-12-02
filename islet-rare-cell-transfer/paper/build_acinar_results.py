@@ -62,12 +62,29 @@ def macros():
     assert (before["fp"], after["fp"], before["tp"], after["tp"], *erythroblasts) == (213, 135, 258, 258, 203, 127)
     assert (tab_before["fp"], tab_after["fp"], tab_before["tp"], tab_after["tp"]) == (11, 9, 179, 179)
     assert marker
+    senis = read("senis-acinar-results.json")["cohorts"]
+    drop_before, drop_after = [score(senis["droplet"]["metrics"][key])
+                              for key in ("baseline", "expanded")]
+    facs_before, facs_after = [score(senis["facs"]["metrics"][key])
+                              for key in ("baseline", "expanded")]
+    assert (drop_before[:3], drop_after[:3]) == ((2141, 184, 0), (2141, 185, 0))
+    assert (facs_before[:3], facs_after[:3]) == ((376, 12, 9), (365, 9, 20))
     return {
         "BaselineRows": "\n".join(rows),
         "ExpansionAbstract": (
             f"Adding an erythrocyte training class raised Mouse Cell Atlas precision from "
             f"{pct(before['precision'])} to {pct(after['precision'])} in a matched comparison, "
-            f"with {after['tp']} correct calls in each fit."
+            f"with {after['tp']} correct calls in each fit. In an older-mouse FACS cohort, expansion lost {facs_before[0] - facs_after[0]} correct calls."
+        ),
+        "SenisMethods": (
+            r"We also tested Tabula Muris Senis~\cite{senis} pancreas cells from mice aged 18--30 months, "
+            f"using {sum(drop_before):,} droplet and {sum(facs_before):,} FACS profiles. "
+            f"The retained mice shared no donors with aorta training."
+        ),
+        "SenisResult": (
+            f"In Senis droplet, both fits recovered all {drop_after[0]:,} acinar cells "
+            f"and expansion added one extra call. In Senis FACS, correct calls fell from "
+            f"{facs_before[0]} to {facs_after[0]} out of {facs_after[0]+facs_after[2]}."
         ),
         "ExpansionMethods": (
             f"In an exploratory follow-up, we trained an additional erythrocyte class using "

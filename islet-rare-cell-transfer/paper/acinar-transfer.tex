@@ -1,7 +1,7 @@
 \documentclass[10pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[hmargin=0.90in,vmargin=0.75in]{geometry}
+\usepackage[hmargin=0.90in,vmargin=0.68in]{geometry}
 \usepackage{booktabs}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
@@ -29,8 +29,6 @@ exceeded 98\% in all three evaluations, while precision ranged from 43.5\% to 94
 In Mouse Cell Atlas pancreas, 211 of 220 extra acinar calls had published
 erythroblast labels. A fixed non-globin marker rule caught only two of those calls.
 \ExpansionAbstract
-Reporting the cell counts and identities behind extra calls helps explain variation
-in rare-label precision across cohorts.
 \end{abstract}
 
 \section*{Introduction}
@@ -57,6 +55,7 @@ Each external model used genes shared with the test assay. Precision is the
 fraction of acinar calls with an acinar reference label. Recall is the fraction
 of reference acinar cells recovered. False-positive rates use non-acinar
 reference cells as the denominator.
+\SenisMethods
 
 \section*{Results}
 \begin{table}[htbp]
@@ -73,12 +72,9 @@ Cohort & Reference / total & Correct / called & Precision & Recall\\
 \end{tabular}
 \end{table}
 
-Despite its low false-positive rate (0.155\%), the held-out NOD cohort had the
-lowest precision because it had only 65 reference acinar cells in more than
-53,000 eligible cells. In MCA, the false-positive rate was 6.57\%, and 211 of
-220 extra calls belonged to two published erythroblast groups. Excluding all
-817 reference erythroblasts from the scoring cohort raised precision to 96.6\%.
-This retrospective calculation used the reference labels to define the subset.
+In NOD the false-positive rate was 0.155\%, with 65 reference acinar cells.
+In MCA it was 6.57\%. Excluding the 817 reference erythroblasts retrospectively
+raised acinar precision to 96.6\%.
 
 A fixed marker rule withheld an acinar call when at least two non-globin
 erythroid markers were detected \cite{erythroid}. MCA had all five markers
@@ -92,6 +88,8 @@ It withheld none of the 190 Tabula Muris acinar calls.
 
 \ExpansionResult
 
+\SenisResult Neither Senis assay had a separate erythroid reference label.
+
 \section*{Discussion}
 In this evaluation, high recall coexisted with markedly different precision.
 The NOD result illustrates the effect of class prevalence. The MCA result shows
@@ -100,8 +98,8 @@ actual confusion counts alongside precision and recall makes those cases visible
 These results compare to published annotations, which can be imperfect. The
 integrated atlas may share annotation information across studies. The external
 cohorts differ in tissue preparation, sequencing assay, and donor representation.
-MCA contributed one adult pancreas sample. The measured disagreement cannot
-establish the molecular cause of mixed expression profiles.
+MCA contributed one adult pancreas sample. The cause of its erythroid disagreement
+remains open.
 
 \section*{Data and code availability}
 The \href{https://github.com/Aafimalek/novel-discoveries/pull/4}{companion
@@ -109,12 +107,10 @@ GitHub pull request} contains versioned source links, raw data identifiers,
 replay commands, scripts, recorded results, SHA-256 checksums, and continuous
 integration checks. The underlying matrices remain with their original archives.
 
-\section*{AI assistance}
-OpenAI Codex assisted with data retrieval, analysis code, calculation replay,
-verification, manuscript drafting, and LaTeX preparation.
+\paragraph{AI assistance.} OpenAI Codex assisted with data retrieval, analysis, verification, manuscript drafting, and LaTeX preparation.
 
 \begin{thebibliography}{9}
-\small
+\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
 \bibitem{hrovatin}
 Hrovatin K, Bastidas-Ponce A, Bakhti M, et al.
 Delineating mouse $\beta$-cell identity during lifetime and in diabetes with a single cell atlas.
@@ -130,6 +126,11 @@ Han X, Wang R, Zhou Y, et al.
 Mapping the Mouse Cell Atlas by Microwell-Seq.
 \textit{Cell}. 2018;172:1091--1107.e17.
 \href{https://doi.org/10.1016/j.cell.2018.02.001}{doi:10.1016/j.cell.2018.02.001}.
+\bibitem{senis}
+The Tabula Muris Consortium.
+A single-cell transcriptomic atlas characterizes ageing tissues in the mouse.
+\textit{Nature}. 2020;583:590--595.
+\href{https://doi.org/10.1038/s41586-020-2496-1}{doi:10.1038/s41586-020-2496-1}.
 \bibitem{erythroid}
 Pishesha N, Thiru P, Shi J, et al.
 Transcriptional divergence and conservation of human and mouse erythropoiesis.
