@@ -12,7 +12,7 @@ We want to push open problems forward in public, one checked step at a time, and
 
 Author preprints on [Zenodo](https://zenodo.org) and [aiXiv](https://aixiv.online), the open archive for AI-assisted research. They are not peer-reviewed journal publications. See [publications and citations](PUBLICATIONS.md) for manuscripts and version history.
 
-| Paper | Version | Zenodo DOI | aiXiv |
+| Paper | Version | Zenodo DOI | Other preprint links |
 | --- | --- | --- | --- |
 | The minimum size of a maximal partial arrangement of Euler's 36 officers | v2 | [10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) | [2612.00664](https://aixiv.online/abs/2612.00664) · [PDF](https://aixiv.online/pdf/2612.00664) |
 | A proof of Fink's conjecture on recursive divisors | v2 | [10.5281/zenodo.24741727](https://doi.org/10.5281/zenodo.24741727) | [2612.00665](https://aixiv.online/abs/2612.00665) · [PDF](https://aixiv.online/pdf/2612.00665) |
@@ -21,7 +21,7 @@ Author preprints on [Zenodo](https://zenodo.org) and [aiXiv](https://aixiv.onlin
 | Pair-block closure in the one-isolate case | v2 | [10.5281/zenodo.24741675](https://doi.org/10.5281/zenodo.24741675) | [2612.00669](https://aixiv.online/abs/2612.00669) · [PDF](https://aixiv.online/pdf/2612.00669) |
 | Balanced pairs in two-arm poset branches | v2 | [10.5281/zenodo.24741704](https://doi.org/10.5281/zenodo.24741704) | [2612.00670](https://aixiv.online/abs/2612.00670) · [PDF](https://aixiv.online/pdf/2612.00670) |
 | Heule’s 510-vertex unit-distance graph | v2 | [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) | [2612.00671](https://aixiv.online/abs/2612.00671) · [PDF](https://aixiv.online/pdf/2612.00671) |
-| Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v2 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667](https://aixiv.online/abs/2612.00667) · [PDF](https://aixiv.online/pdf/2612.00667) |
+| Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v2 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667](https://aixiv.online/abs/2612.00667) · [PDF](https://aixiv.online/pdf/2612.00667) · [Hexagon:2612.00213v1](https://hexagonmath.org/2612.00213v1) |
 
 ## Results
 
