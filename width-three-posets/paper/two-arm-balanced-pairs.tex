@@ -12,22 +12,26 @@
 \author{Aafi Khan Malek\\[-2pt]
 \small Independent researcher, Ahmedabad, India\\[-2pt]
 \small \href{mailto:aafimalek2032@gmail.com}{aafimalek2032@gmail.com}}
-\date{1 December 2026}
+\date{1 December 2026; revised 2 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 We give two sufficient conditions for a balanced pair among marked points of
-a finite partially ordered set. For a branch with arms of lengths two and
-three, the conditions give the probability thresholds $7/30$ and, with an
-extra comparison, $1/4$. For two arms of arbitrary finite lengths below a
-common chain prefix of length $h$, cross comparisons at offsets $d,e$
-suffice when $de\le(h-1)(d+e)$. The common ingredient is monotonicity of
+a finite partially ordered set. Both concern an incomparable pair $a,b$ and
+the branch of points at or above $b$ and not above $a$. For a branch with arms of
+lengths two and three, there is a balanced pair among $a$ and the branch if
+$\Pr(a\prec b)\le7/30$, or if $\Pr(a\prec b)\le1/4$ and an extra comparison
+holds. For two arms of arbitrary finite lengths below a common chain prefix
+of length $h\ge2$, suppose $\Pr(a\prec b)\le1/2$ and cross comparisons hold
+at offsets $d,e$ with $de\le(h-1)(d+e)$. Then $a\prec z$ is balanced for
+some $z$ in the branch. The common ingredient is monotonicity of
 linear-extension cutoff counts for each fixed branch order. In the first
 case we use exact finite inequalities and exhibit a sharp obstruction
 for the counting relaxation. In the second we transfer weighted rank
-inequalities to extension counts. Lean~4 checks the two sufficient
-conditions. Neither solves the full width-three case of the
+inequalities to extension counts. Lean~4 checks both conditions; the formal
+statement of the first places the balanced pair only somewhere in the poset,
+not among the marked points. Neither result solves the full width-three case of the
 $1/3$--$2/3$ conjecture.
 \end{abstract}
 
@@ -46,8 +50,8 @@ bound below $1/3$ \cite{bft}; a recent preprint by Aires, Chan, Pak and
 Panova improves that bound by a positive amount \cite{acpp}.
 Linial's width-two case and Sah's quantitative strengthening concern
 the best comparison anywhere in the poset \cite{linial,sah}.
-Both results locate a balanced comparison in a specified subset of an
-otherwise unrestricted ambient poset. Section~\ref{sec:weighted} treats
+Theorems~\ref{thm:main} and~\ref{thm:weighted} locate a balanced
+comparison in a specified subset of an otherwise unrestricted ambient poset. Section~\ref{sec:weighted} treats
 arbitrary arm lengths under different local order assumptions. It does not
 subsume the finite theorem below: its common prefix must have length at
 least two.
@@ -273,20 +277,75 @@ and then across induced orders gives the corresponding ambient count
 inequality. This does not require independent cuts or equal weighting
 of distinct induced orders.
 
-\subsection{Application to the two first high comparisons}
-The \href{https://github.com/Aafimalek/novel-discoveries/tree/5b1476e2b00d787dc6ae630fefd4b8510d0e50e3/width-three-posets/verification/diagonal-gated-two-arm-branches/lean-complete-rank-only-class}{checked
-unweighted assembly} handles the prefix, final cuts, and the cases
-with no high comparison or with high comparisons in just one rail.
-For the remaining case, assume no balanced comparison and take the
-first high points \(x_i,y_j\), where high means probability strictly
-above \(2/3\) and low means strictly below \(1/3\). Put
+\subsection{Proof of Theorem~\ref{thm:weighted}}
+Write the prefix as \(b=s_0<s_1<\dots<s_{h-1}\).
+Every prefix point lies below every rail point, so \(s_k\) has one-based
+rank \(k+1\) in every induced order of \(S\). Since \(x_0<\dots<x_{i-1}\)
+lie below \(x_i\), a rail point \(x_i\) has rank at least \(h+i+1\);
+similarly for \(y_j\). The case \(p=1\), \(q=0\) of the transfer above
+gives the pooling rule: if \(r_z\le r_u+r_v\) in every induced order, then
+\(C(a,z)\le C(a,u)+C(a,v)\), where \(C(a,z)\) counts extensions with
+\(a\prec z\).
+
+Assume that no comparison \(a\prec z\) with \(z\in S\) is balanced, and
+let \(N=e(P)\). Call \(z\) low if \(3C(a,z)<N\) and high if
+\(3C(a,z)>2N\); every \(z\in S\) is one or the other. By the pooling rule,
+if \(u,v\) are low and \(r_z\le r_u+r_v\) in every induced order, then
+\(C(a,z)<2N/3\), so \(z\) is low.
+
+\emph{Prefix.} Since \(\PrE(a\prec b)\le1/2\), the point \(b\) is low.
+If \(s_{k-1}\) is low, then \(r_{s_k}=k+1\le2k=2r_{s_{k-1}}\), so
+\(s_k\) is low by pooling with \(u=v=s_{k-1}\). Hence the whole prefix
+is low.
+
+\emph{Anchor choice.} Let \(0\le i\le|X|\) and \(0\le j\le|Y|\), and
+suppose that \(x_0,\dots,x_{i-1}\) and \(y_0,\dots,y_{j-1}\) are low. Put
+\(u_X=x_{i-1}\) if \(i>0\) and \(u_X=s_{h-1}\) if \(i=0\); define \(u_Y\) from
+\(y_{j-1}\) in the same way. Both points are low, and in every induced
+order \(r_{u_X}\ge h+i\) and \(r_{u_Y}\ge h+j\). The later of the two has
+the whole prefix, \(x_0,\dots,x_{i-1}\) and \(y_0,\dots,y_{j-1}\) at or
+before it, so its rank is at least \(h+i+j\). Put
+\(M=\max\{\min(i,j),|i-j|\}\). If \(|i-j|\le\min(i,j)\), take
+\(u=u_X\), \(v=u_Y\); adding the bound \(h+i+j\) for the later one to
+the bound \(h+\min(i,j)\) for the earlier one gives
+\(r_u+r_v\ge 2h+i+j+\min(i,j)\). If \(|i-j|>\min(i,j)\), take \(u=v\)
+to be the anchor of the longer low prefix, that is, \(u_X\) if \(i>j\)
+and \(u_Y\) if \(j>i\); then \(r_u+r_v\ge2(h+\max(i,j))=2h+i+j+|i-j|\).
+In both cases,
+\begin{equation}\label{eq:anchors}
+ r_u+r_v\ge 2h+i+j+M\quad\text{in every induced order.}
+\end{equation}
+In the second case, two distinct low points may not suffice. For example,
+take \(h=2\), \(d=0\), \(e=3\), \(i=3\), \(j=0\), and an induced order
+beginning \(b,s_1,x_0,x_1,x_2,y_0,x_3\). The low points
+\(b,s_1,x_0,x_1,x_2\) have ranks \(1,\dots,5\). Any two distinct ones
+have rank sum at most \(9<10=2h+i+j+M\), whereas \(u=v=x_2\) gives \(10\).
+
+\emph{All points low.} If every point of \(S\) is low, take \(i=|X|\),
+\(j=|Y|\) and the low points \(u_X,u_Y\). Every \(z\in S\) satisfies
+\(z\le u_X\) or \(z\le u_Y\). Thus every extension has \(a\prec u_X\),
+\(a\prec u_Y\), or all of \(S\) before \(a\). Summing the swap-lemma
+monotonicity over induced orders, at most as many extensions have all of
+\(S\) before \(a\) as have no point of \(S\) before \(a\), and each of the
+latter has \(a\prec b\). Hence
+\(N\le C(a,u_X)+C(a,u_Y)+C(a,b)<N\), a contradiction.
+
+\emph{High points in one rail.} Suppose that \(X\) has a high point and
+every point of \(Y\) is low. Let \(x_i\) be the first high point of \(X\),
+and choose \(u,v\) as above with this \(i\) and \(j=|Y|\). At most
+\(h+i+|Y|\) points of \(S\) precede \(x_i\), so
+\(r_{x_i}\le h+i+|Y|+1\le r_u+r_v\) by \eqref{eq:anchors} and \(h\ge1\).
+Pooling makes \(x_i\) low, a contradiction. The case with the roles of
+\(X\) and \(Y\) exchanged is symmetric.
+
+\emph{High points in both rails.} Let \(x_i,y_j\) be the first high
+points of the two rails. Put
 \[
  B=h+i+j+1,\quad \delta=i-j,\quad
  M=\max\{\min(i,j),|\delta|\}.
 \]
-The fixed two low anchors \(u,v\) selected in the
-\href{https://github.com/Aafimalek/novel-discoveries/tree/1ec4dfe997e57556815c849c30fb2cc4c384428e/width-three-posets/verification/diagonal-gated-two-arm-branches/lean-all-fixed-anchors}{checked
-anchor argument} have \(r_u+r_v\ge B+(h-1)+M\) in every induced order.
+The anchors chosen above satisfy \(r_u+r_v\ge B+(h-1)+M\) in every
+induced order, by~\eqref{eq:anchors}.
 The earlier head has rank at most \(B\). If \(x_i\) is later its
 rank is at most \(B+d+\delta\); if \(y_j\) is later the bound is
 \(B+e-\delta\). These gate bounds remain valid at finite ends:
@@ -298,18 +357,43 @@ weighted excess over \((d+e)B\) is at most
 the two high comparisons and the two low anchor comparisons
 when \(d+e>0\). If both offsets vanish and there are two heads,
 the gates at index zero would force opposite strict orders.
-This completes the change to the existing finite case assembly.
+This proves Theorem~\ref{thm:weighted}.
 
+In the
+\href{https://github.com/Aafimalek/novel-discoveries/tree/b6e15ab63380419495d7fe9813427c704283e869/width-three-posets/verification/diagonal-gated-two-arm-branches/lean-asymmetric-weighted-class}{Lean development},
+the prefix, all-low and one-rail cases are assembled in
+\texttt{Labels.\allowbreak balanced\_of\_\allowbreak firstHigh\_\allowbreak obstruction}, and the two-rail case
+is \texttt{Labels.\allowbreak heads\_not\_\allowbreak both\_high\_\allowbreak product}. The
+\href{https://github.com/Aafimalek/novel-discoveries/tree/1ec4dfe997e57556815c849c30fb2cc4c384428e/width-three-posets/verification/diagonal-gated-two-arm-branches/lean-all-fixed-anchors}{anchor
+choice} and~\eqref{eq:anchors} are \texttt{Labels.\allowbreak exists\_fixed\_\allowbreak anchors}.
 
-When $h=4$, offsets $(4,12)$ satisfy the product criterion but not the
-earlier sufficient condition $\max(d,e)\le2h-2$. More generally, if one
-offset is at most $h-1$, the criterion does not put an upper bound on
+The same assembly, with unweighted pooling in the two-rail case, was
+checked earlier in Lean under the condition \(\max(d,e)\le2h-2\)
+(\href{https://github.com/Aafimalek/novel-discoveries/tree/5b1476e2b00d787dc6ae630fefd4b8510d0e50e3/width-three-posets/verification/diagonal-gated-two-arm-branches/lean-complete-rank-only-class}{\texttt{Labels.\allowbreak balanced\_of\_\allowbreak diagonal\_gates}}).
+That condition implies the product criterion, because
+\(de\le(h-1)(d+e)\) is equivalent to \((d-h+1)(e-h+1)\le(h-1)^2\).
+The converse fails. When \(h=4\), offsets \((4,12)\) satisfy the product
+criterion but not \(\max(d,e)\le2h-2\). More generally, if one
+offset is at most \(h-1\), the criterion does not put an upper bound on
 the other. This compares two sufficient conditions, not the scope of
 the other results on balanced pairs cited above.
 
 \section{Reproducibility}
 The \href{\repo/verification/two-by-three-balanced}{Lean package}
-proves \texttt{WidthThree.balanced\_of\_twoByThreeShape}. It checks
+proves \texttt{WidthThree.balanced\_of\_twoByThreeShape}. Its hypotheses
+are those of Theorem~\ref{thm:main} for an injective labelling
+\(v\colon\{0,\dots,6\}\to P\) with \((v_0,\dots,v_6)=(b,x,X,y,Y,Z,a)\).
+Probabilities are written as integer inequalities between counts of
+rankings, the injective strictly monotone maps from \(P\) to
+\(\{0,\dots,n-1\}\); for \(n=|P|\) these are the linear extensions.
+Let \(N\) be the number of rankings and \(C(u,w)\) the number with \(u\)
+ranked before \(w\). The formal conclusion is that some distinct
+\(u,w\in P\) satisfy \(N\le3C(u,w)\le2N\). This is weaker than
+Theorem~\ref{thm:main}: the formal statement places the balanced pair
+only somewhere in \(P\), not among the seven marked elements. The Lean
+proof does take the two witnesses from among the \(v_k\), but the
+statement does not record this, so the location in
+Theorem~\ref{thm:main} rests on the written proof above. The package checks
 the actual extension counts, their antitone histogram, the exact
 cutoff decomposition, the strict-majority order classification,
 and the finite inequalities. The replay used Lean 4.36.0 and the
@@ -319,9 +403,11 @@ An independent short Python audit accompanies the finite result. The weighted re
 This work does not settle the full width-three or unrestricted conjecture.
 
 \paragraph{Research and verification.}
-Aafi Khan Malek directed the project. ChatGPT assisted with
-proof development, drafting, formalization, and independent checking.
-Codex was not used in the two-by-three result. The weighted rank-pooling note, argument, and Lean development used AI assistance. ChatGPT combined and edited the two notes for this manuscript.
+This paper is AI-authored. AI systems (ChatGPT and OpenAI Codex)
+produced the arguments, the Lean checks and the text. Codex was not used
+in the two-by-three result. ChatGPT combined the two original notes into
+this manuscript. Aafi Khan Malek directed the project and checked the
+results. Claude (Anthropic) made the 2 December revisions.
 
 \section*{Statements and Declarations}
 \paragraph{Funding and competing interests.}
