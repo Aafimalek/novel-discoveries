@@ -46,5 +46,29 @@
     "uniform_direction_wurtzite_wins": 0.10396977040871502,
     "wurtzite_axial_advantage_percent": 8.832751934619676,
     "zincblende_mean_advantage_percent": 26.643887911134236
+  },
+  {
+    "crossover_from_hexagonal_axis_degrees": 12.33732784638449,
+    "hashes": {
+      "wurtzite-pbesol-23.json": "3dcf1e1c6ba25d479fb26e8124e333b80518ad27b6a3551d06d013221eac82bd",
+      "zincblende-pbesol-23.json": "2c967918e8520322ba06e0903f3b837e961e97d4713d713a7b926fe814fcb7f7"
+    },
+    "kappa_wurtzite_axial": 2.320257111141028,
+    "kappa_wurtzite_basal": 1.3890124564714141,
+    "kappa_wurtzite_mean": 1.6994273413612855,
+    "kappa_zincblende": 2.277742500068465,
+    "mesh_wurtzite": [
+      23,
+      23,
+      14
+    ],
+    "mesh_zincblende": [
+      23,
+      23,
+      23
+    ],
+    "uniform_direction_wurtzite_wins": 0.023093420886149962,
+    "wurtzite_axial_advantage_percent": 1.8665240285627327,
+    "zincblende_mean_advantage_percent": 34.03000202667881
   }
 ]

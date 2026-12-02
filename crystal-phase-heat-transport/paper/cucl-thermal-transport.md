@@ -65,12 +65,13 @@ For a uniaxial tensor with basal conductivity k_a and axial conductivity k_c, he
 
 On the 21³ cubic grid, comparing with the two tested hexagonal axial samplings gives crossovers at **23.73°** and **26.36°** from the wurtzite c-axis. Thus wurtzite wins near its axis for these specific 300 K PBEsol calculations. Zincblende wins most directions and has the larger trace average. Across uniformly distributed directions, the axial cones favor wurtzite for about 8.5% and 10.4% of directions. This states precisely how the directional and trace orderings coexist.
 
-A fresh 23³ cubic run gives 2.27774 W/(m K), about 3.05% above the 21³ cubic value. The 23³ cubic result alone cannot test the phase ranking.
+The next calculation uses 23³ zincblende points and 23 × 23 × 14 wurtzite points. Zincblende gives 2.27774 W/(m K) in all directions. Wurtzite gives 1.38901 in the basal plane, 2.32026 along the c-axis, and 1.69943 as its trace average. The zincblende trace advantage grows from 26.6% on the preceding pair to 34.0%. The wurtzite axial advantage falls from 8.8% to 1.9%. Its favorable cone shrinks to **12.34°** from the axis, or **2.31%** of uniformly distributed directions. The two fine pairs preserve the signs of both rankings, with sizable mesh sensitivity in the axial margin. Neither pair establishes axial convergence. The new cubic and hexagonal runs took 520 and 1,114 seconds, respectively.
 
 Neutron diffraction characterized hexagonal β-CuCl at 683 K. The 300 K comparison here evaluates two specified force-data structures at a common temperature. Comparable experimental transport and converged higher-order calculations for both phases are still needed to establish a physical ranking. [Neutron diffraction](https://www.sciencedirect.com/science/article/abs/pii/S0167273888800523)
 
 ```powershell
 python cucl_transport_replay.py zincblende zincblende-pbesol.yaml.xz zincblende-pbesol-23.replay.json --mesh 23 23 23 --isotopes natural --force-set PBEsol
-python cucl_directional_crossover.py cucl-directional.replay.json --pair zincblende-pbesol-21.json wurtzite-pbesol-21x21x12.json --pair zincblende-pbesol-21.json wurtzite-pbesol-21.json
+python cucl_transport_replay.py wurtzite wurtzite-pbesol.yaml.xz wurtzite-pbesol-23.replay.json --mesh 23 23 14 --isotopes natural --force-set PBEsol
+python cucl_directional_crossover.py cucl-directional.replay.json --pair zincblende-pbesol-21.json wurtzite-pbesol-21x21x12.json --pair zincblende-pbesol-21.json wurtzite-pbesol-21.json --pair zincblende-pbesol-23.replay.json wurtzite-pbesol-23.replay.json
 python verify_cucl_directional_crossover.py
 ```
