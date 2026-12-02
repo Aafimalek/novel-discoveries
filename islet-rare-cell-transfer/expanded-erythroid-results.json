@@ -1,0 +1,133 @@
+{
+  "aorta_erythrocyte_counts_by_mouse": {
+    "3_10_M": 4,
+    "3_11_M": 12,
+    "3_38_F": 2,
+    "3_39_F": 22,
+    "3_8_M": 37,
+    "3_9_M": 14
+  },
+  "aorta_erythrocytes": 91,
+  "cohorts": {
+    "mouse_cell_atlas": {
+      "baseline": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "B cell(Pancreas)": 1,
+          "Ductal cell(Pancreas)": 6,
+          "Endothelial cell_Fabp4 high(Pancreas)": 1,
+          "Erythroblast_Hbb-bt high(Pancreas)": 9,
+          "Erythroblast_Igkc high(Pancreas)": 194,
+          "Macrophage(Pancreas)": 2
+        },
+        "fn": 2,
+        "fp": 213,
+        "precision": 0.5477707006369427,
+        "recall": 0.9923076923076923,
+        "tn": 3137,
+        "tp": 258
+      },
+      "expanded": {
+        "erythroid_predictions_by_reference_label": {
+          "Acinar cell(Pancreas)": 2,
+          "B cell(Pancreas)": 2,
+          "Dendrtic cell(Pancreas)": 1,
+          "Ductal cell(Pancreas)": 6,
+          "Endocrine cell(Pancreas)": 2,
+          "Endothelial cell_Fabp4 high(Pancreas)": 4,
+          "Endothelial cell_Tm4sf1 high(Pancreas)": 2,
+          "Erythroblast_Hbb-bt high(Pancreas)": 32,
+          "Erythroblast_Igkc high(Pancreas)": 514,
+          "Granulocyte(Pancreas)": 7,
+          "Macrophage(Pancreas)": 36,
+          "Smooth muscle cell_Rgs5 high(Pancreas)": 8,
+          "Stromal cell_Fn1 high(Pancreas)": 3,
+          "Stromal cell_Smoc2 high(Pancreas)": 8,
+          "T cell(Pancreas)": 2
+        },
+        "extra_calls_by_reference_label": {
+          "Ductal cell(Pancreas)": 4,
+          "Endothelial cell_Fabp4 high(Pancreas)": 1,
+          "Erythroblast_Hbb-bt high(Pancreas)": 3,
+          "Erythroblast_Igkc high(Pancreas)": 124,
+          "Macrophage(Pancreas)": 2,
+          "T cell(Pancreas)": 1
+        },
+        "fn": 2,
+        "fp": 135,
+        "precision": 0.6564885496183206,
+        "recall": 0.9923076923076923,
+        "tn": 3215,
+        "tp": 258
+      },
+      "feature_count": 700,
+      "old_acinar_to_new_erythroid_by_reference_label": {
+        "Acinar cell(Pancreas)": 1,
+        "B cell(Pancreas)": 1,
+        "Ductal cell(Pancreas)": 2,
+        "Erythroblast_Hbb-bt high(Pancreas)": 7,
+        "Erythroblast_Igkc high(Pancreas)": 102
+      },
+      "shared_gene_count": 13442
+    },
+    "tabula_muris": {
+      "baseline": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "hematopoietic cell": 4,
+          "pancreatic D cell": 1,
+          "pancreatic ductal cell": 5,
+          "pancreatic stellate cell": 1
+        },
+        "fn": 3,
+        "fp": 11,
+        "precision": 0.9421052631578948,
+        "recall": 0.9835164835164835,
+        "tn": 1371,
+        "tp": 179
+      },
+      "expanded": {
+        "erythroid_predictions_by_reference_label": {
+          "hematopoietic cell": 1,
+          "pancreatic acinar cell": 1,
+          "pancreatic ductal cell": 1,
+          "pancreatic stellate cell": 2
+        },
+        "extra_calls_by_reference_label": {
+          "hematopoietic cell": 3,
+          "pancreatic D cell": 1,
+          "pancreatic ductal cell": 4,
+          "pancreatic stellate cell": 1
+        },
+        "fn": 3,
+        "fp": 9,
+        "precision": 0.9521276595744681,
+        "recall": 0.9835164835164835,
+        "tn": 1373,
+        "tp": 179
+      },
+      "feature_count": 700,
+      "old_acinar_to_new_erythroid_by_reference_label": {
+        "hematopoietic cell": 1,
+        "pancreatic ductal cell": 1
+      },
+      "shared_gene_count": 17629
+    }
+  },
+  "input_sha256": {
+    "aorta": "6fefc93e97c39d3ce7a9c141dc4f54a18b481dacad96b0101a7284b3ce3daeca",
+    "atlas": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+    "mca_counts": "83c5980e5689a15ff3e74243fcaf7d505857610d03c2d6fae55c45bed4e785d1",
+    "mca_labels": "b0f4e456c28864b61fdd32863f4adca06cd988151f72f8cc66e5615ececa0cd5",
+    "pancreas": "7376288b1b76bc2ef17b48b11acf8a31c6541b91bca10d3b3d8f2ae7c85eef5c",
+    "tabula_labels": "1819d87f3754e99348e1cfa351d250970d1afe550fb054f29d48113ddc15c69b"
+  },
+  "islet_training_cells": 15116,
+  "overlap_between_tabula_aorta_and_pancreas_mice": [
+    "3_10_M",
+    "3_38_F",
+    "3_39_F",
+    "3_8_M"
+  ],
+  "seeded_target_cells_in_training": false
+}

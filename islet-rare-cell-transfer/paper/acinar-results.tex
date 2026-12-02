@@ -1,0 +1,14 @@
+\newcommand{\BaselineRows}{%
+8-16wNOD & 65 / 53,690 & 64 / 147 & 43.5\% & 98.5\%\\
+Tabula Muris pancreas & 182 / 1,564 & 179 / 190 & 94.2\% & 98.4\%\\
+Mouse Cell Atlas pancreas & 260 / 3,610 & 258 / 478 & 54.0\% & 99.2\%\\
+}
+\newcommand{\ExpansionAbstract}{%
+Adding an erythrocyte training class raised Mouse Cell Atlas precision from 54.8\% to 65.6\% in a matched comparison, with 258 correct calls in each fit.
+}
+\newcommand{\ExpansionMethods}{%
+In an exploratory follow-up, we trained an additional erythrocyte class using 91 Tabula Muris FACS aorta cells from six mice. Within each test cohort, both models used the same 700 features and the same islet training cells. The comparison used the common gene intersection across the islet atlas, aorta and the test assay. All 4 Tabula Muris pancreas donors also provided aorta training cells. MCA came from a separate study.
+}
+\newcommand{\ExpansionResult}{%
+In MCA, the added class reduced extra acinar calls from 213 to 135 and extra acinar calls with erythroblast reference labels from 203 to 127. Precision rose from 54.8\% to 65.6\% at 99.2\% recall. One originally correct acinar call changed to erythrocyte, with no net change in the number of correct acinar calls. In Tabula Muris pancreas, extra calls fell from 11 to 9, with 179 correct calls in both fits. We evaluated this follow-up on the MCA cohort that motivated it.
+}

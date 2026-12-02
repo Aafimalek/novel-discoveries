@@ -71,3 +71,17 @@ OpenAI Codex collected the evidence, wrote and ran the audits, verified the resu
 See the [full-cohort acinar audit](acinar-cohort-audit.md) for the exact held-out precision and sample counts.
 
 The [cross-cohort research note](paper/acinar-label-transfer.md) adds the independent Mouse Cell Atlas evaluation and compares the three cohorts.
+
+## Short paper
+
+[Cohort-dependent precision of acinar cell annotation in mouse pancreas (PDF)](paper/acinar-transfer.pdf) is the manuscript by Aafi Khan Malek. The [LaTeX source](paper/acinar-transfer.tex) draws its main table and follow-up results from [generated values](paper/acinar-results.tex). The [full research note](paper/acinar-label-transfer.md) retains the count-level analysis and input instructions.
+
+The follow-up added an erythrocyte class with 91 training cells from Tabula Muris aorta. In the matched Mouse Cell Atlas evaluation, acinar precision increased from 54.8% to 65.6%, and correct calls remained at 258 out of 260. Extra calls fell from 213 to 135. Mouse Cell Atlas is an independent study, but we inspected it before designing the follow-up. The Tabula Muris pancreas comparison shares four donors with the added aorta training data.
+
+From this directory, verify the manuscript values and compile the PDF with Tectonic (or run pdfLaTeX twice):
+
+```powershell
+python paper/build_acinar_results.py --check
+Set-Location paper
+tectonic acinar-transfer.tex
+```

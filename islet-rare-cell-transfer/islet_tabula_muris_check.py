@@ -23,19 +23,27 @@ CRC32 = 3333508255
 
 
 def read_pancreas(member_path, annotation_path, source_names):
+    data = read_tabula_tissue(member_path, annotation_path, source_names,
+                            "Pancreas", COMPRESSED, UNCOMPRESSED, CRC32)
+    if len(data[2]) != 1564 or len(set(data[3])) != 4:
+        raise ValueError("Unexpected external cell or mouse count")
+    return data
+
+
+def read_tabula_tissue(member_path, annotation_path, source_names, tissue, compressed, uncompressed, crc32):
     fragment = member_path.read_bytes()
     if fragment[:4] != b"PK\x03\x04":
         raise ValueError("Missing ZIP local file header")
     filename_length, metadata_length = struct.unpack_from("<HH", fragment, 26)
-    if fragment[30:30+filename_length] != b"FACS/Pancreas-counts.csv":
+    if fragment[30:30+filename_length] != f"FACS/{tissue}-counts.csv".encode():
         raise ValueError("Unexpected ZIP member filename")
     start = 30 + filename_length + metadata_length
-    table = zlib.decompress(memoryview(fragment)[start:start+COMPRESSED], -15)
-    if len(table) != UNCOMPRESSED or zlib.crc32(table) != CRC32:
-        raise ValueError("Pancreas count table failed ZIP integrity check")
+    table = zlib.decompress(memoryview(fragment)[start:start+compressed], -15)
+    if len(table) != uncompressed or zlib.crc32(table) != crc32:
+        raise ValueError(f"{tissue} count table failed ZIP integrity check")
 
     with annotation_path.open(encoding="utf-8", newline="") as annotations:
-        selected_cells = [row for row in csv.DictReader(annotations) if row["tissue"] == "Pancreas"]
+        selected_cells = [row for row in csv.DictReader(annotations) if row["tissue"] == tissue]
     labels = np.asarray(["hematopoietic cell" if row["cell_ontology_class"] == "leukocyte"
                          else row["cell_ontology_class"] for row in selected_cells])
     samples = np.asarray([row["mouse.id"] for row in selected_cells])
@@ -60,8 +68,8 @@ def read_pancreas(member_path, annotation_path, source_names):
                 observed.add(gene)
                 records.append(vector)
                 gene_indices.append(source_index[gene])
-    if len(labels) != 1564 or len(set(samples)) != 4 or (totals <= 0).any():
-        raise ValueError("Unexpected external cell or mouse count")
+    if not len(labels) or (totals <= 0).any():
+        raise ValueError(f"Missing usable {tissue} expression counts")
     cc = np.vstack(records).T
     cc *= (10000 / totals).astype(np.float32)[:, None]
     np.log1p(cc, out=cc)

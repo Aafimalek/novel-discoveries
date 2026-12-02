@@ -26,3 +26,4 @@ jobs:
           python compare_islet_cohorts.py islet-acinar-full-holdout.json
           islet-tabula-muris-results.json islet-mca-results.json
       - run: python verify_marker_abstention.py erythroid-abstention-results.json
+      - run: python paper/build_acinar_results.py --check
