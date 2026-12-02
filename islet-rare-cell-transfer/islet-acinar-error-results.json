@@ -1,0 +1,912 @@
+{
+  "atlas_sha256": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+  "caveat": "Retrospective source-label and sample-matched descriptive comparisons; ambient RNA was not measured.",
+  "marker_panels": {
+    "acinar": [
+      "Cpa1",
+      "Prss2",
+      "Cela3b",
+      "Amy2a5",
+      "Pnlip"
+    ],
+    "ductal": [
+      "Krt19",
+      "Sox9",
+      "Krt8",
+      "Krt18"
+    ],
+    "stellate": [
+      "Col1a1",
+      "Col3a1",
+      "Dcn",
+      "Lum"
+    ]
+  },
+  "reference_results_sha256": "961cc1115887cf5c0a6430beafdfec3159e87088364e8042e179eebebf1bda90",
+  "studies": {
+    "8-16wNOD": {
+      "by_competing_reference_label": [
+        {
+          "extra_acinar_calls": {
+            "sampled_cells": 1,
+            "weighted_cells": 66.01953125,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.858066082000732,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0574060949681077,
+              "ductal_log_normalized_expression": 0.0,
+              "ductal_markers_detected": 0.0,
+              "log10_n_counts": 3.6869936,
+              "mt_frac": 0.024054276,
+              "n_genes": 1033.0,
+              "stellate_log_normalized_expression": 2.223646879196167,
+              "stellate_markers_detected": 4.0
+            }
+          },
+          "other_cells_with_same_label_in_affected_samples": {
+            "sampled_cells": 22,
+            "weighted_cells": 1452.4296875,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 0.31866297125816345,
+              "acinar_markers_detected": 1.0,
+              "doublet_score": 0.0141819439640262,
+              "ductal_log_normalized_expression": 0.0,
+              "ductal_markers_detected": 0.0,
+              "log10_n_counts": 3.5294304,
+              "mt_frac": 0.03820663,
+              "n_genes": 1362.0,
+              "stellate_log_normalized_expression": 3.064329147338867,
+              "stellate_markers_detected": 4.0
+            }
+          },
+          "reference_label": "pancreatic stellate cell"
+        },
+        {
+          "extra_acinar_calls": {
+            "sampled_cells": 2,
+            "weighted_cells": 41.7734375,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.520050525665283,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.041068777832756,
+              "ductal_log_normalized_expression": 2.1663625240325928,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 3.5036545,
+              "mt_frac": 0.017279685,
+              "n_genes": 1205.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "other_cells_with_same_label_in_affected_samples": {
+            "sampled_cells": 30,
+            "weighted_cells": 626.6015625,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 0.7762067914009094,
+              "acinar_markers_detected": 3.0,
+              "doublet_score": 0.0221586847748391,
+              "ductal_log_normalized_expression": 2.44309139251709,
+              "ductal_markers_detected": 4.0,
+              "log10_n_counts": 3.9122224,
+              "mt_frac": 0.04812834,
+              "n_genes": 2864.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "reference_label": "pancreatic ductal cell"
+        }
+      ],
+      "samples": {
+        "8-16wNOD__14w__SRR7610298": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 1,
+            "weighted_cells": 1.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.333038330078125,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0542035398230088,
+              "ductal_log_normalized_expression": 0.43216970562934875,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 3.8622508,
+              "mt_frac": 0.025267784,
+              "n_genes": 880.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "8-16wNOD__14w__SRR7610299": {
+          "false_positives": {
+            "sampled_cells": 1,
+            "weighted_cells": 5.14453125,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 2.856107711791992,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0430889759373251,
+              "ductal_log_normalized_expression": 1.2871167659759521,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 3.306425,
+              "mt_frac": 0.08987654,
+              "n_genes": 920.0,
+              "stellate_log_normalized_expression": 0.44545722007751465,
+              "stellate_markers_detected": 1.0
+            }
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {
+            "pancreatic PP cell": 1
+          },
+          "sampled_original_labels_of_false_positives": {
+            "": 1
+          },
+          "true_positives": {
+            "sampled_cells": 3,
+            "weighted_cells": 3.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.228329181671143,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0662695457930007,
+              "ductal_log_normalized_expression": 1.6787135601043701,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 3.8910356,
+              "mt_frac": 0.0059202057,
+              "n_genes": 1223.0,
+              "stellate_log_normalized_expression": 0.1522476226091385,
+              "stellate_markers_detected": 1.0
+            }
+          },
+          "weighted_precision": 0.3683453237410072
+        },
+        "8-16wNOD__14w__SRR7610300": {
+          "false_positives": {
+            "sampled_cells": 1,
+            "weighted_cells": 66.01953125,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.858066082000732,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0574060949681077,
+              "ductal_log_normalized_expression": 0.0,
+              "ductal_markers_detected": 0.0,
+              "log10_n_counts": 3.6869936,
+              "mt_frac": 0.024054276,
+              "n_genes": 1033.0,
+              "stellate_log_normalized_expression": 2.223646879196167,
+              "stellate_markers_detected": 4.0
+            }
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {
+            "pancreatic stellate cell": 1
+          },
+          "sampled_original_labels_of_false_positives": {
+            "": 1
+          },
+          "true_positives": {
+            "sampled_cells": 3,
+            "weighted_cells": 3.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.642216682434082,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0574060949681077,
+              "ductal_log_normalized_expression": 0.28958332538604736,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 4.2705164,
+              "mt_frac": 0.004827549,
+              "n_genes": 1051.0,
+              "stellate_log_normalized_expression": 0.18222372233867645,
+              "stellate_markers_detected": 1.0
+            }
+          },
+          "weighted_precision": 0.04346595732639085
+        },
+        "8-16wNOD__16w__SRR7610301": {
+          "false_positives": {
+            "sampled_cells": 2,
+            "weighted_cells": 41.7734375,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.520050525665283,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.041068777832756,
+              "ductal_log_normalized_expression": 2.1663625240325928,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 3.5036545,
+              "mt_frac": 0.017279685,
+              "n_genes": 1205.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {
+            "pancreatic ductal cell": 2
+          },
+          "sampled_original_labels_of_false_positives": {
+            "": 2
+          },
+          "true_positives": {
+            "sampled_cells": 29,
+            "weighted_cells": 29.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.919495105743408,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0773899848254931,
+              "ductal_log_normalized_expression": 0.34494662284851074,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 4.3256187,
+              "mt_frac": 0.010134257,
+              "n_genes": 1596.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 0.40975825146263384
+        },
+        "8-16wNOD__16w__SRR7610302": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 1,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 10,
+            "weighted_cells": 10.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.827591419219971,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0641791044776119,
+              "ductal_log_normalized_expression": 0.8429657220840454,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 4.1426716,
+              "mt_frac": 0.011434394,
+              "n_genes": 1051.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "8-16wNOD__16w__SRR7610303": {
+          "false_positives": {
+            "sampled_cells": 1,
+            "weighted_cells": 10.05078125,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.824094295501709,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0069502363080344,
+              "ductal_log_normalized_expression": 0.0,
+              "ductal_markers_detected": 0.0,
+              "log10_n_counts": 3.3740149,
+              "mt_frac": 0.02874049,
+              "n_genes": 848.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {
+            "hematopoietic cell": 1
+          },
+          "sampled_original_labels_of_false_positives": {
+            "": 1
+          },
+          "true_positives": {
+            "sampled_cells": 13,
+            "weighted_cells": 13.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.789669513702393,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0724165988608624,
+              "ductal_log_normalized_expression": 0.35063493251800537,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 4.2278614,
+              "mt_frac": 0.010034377,
+              "n_genes": 1147.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 0.563972208100322
+        },
+        "8-16wNOD__8w__SRR7610295": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "weighted_precision": null
+        },
+        "8-16wNOD__8w__SRR7610296": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "weighted_precision": null
+        },
+        "8-16wNOD__8w__SRR7610297": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 5,
+            "weighted_cells": 5.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.2325868606567383,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.1568938193343898,
+              "ductal_log_normalized_expression": 1.3317791223526,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 3.7898629,
+              "mt_frac": 0.011680727,
+              "n_genes": 1000.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        }
+      }
+    },
+    "db/db": {
+      "by_competing_reference_label": [
+        {
+          "extra_acinar_calls": {
+            "sampled_cells": 1,
+            "weighted_cells": 14.4453125,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.242603778839111,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0367947669664758,
+              "ductal_log_normalized_expression": 0.3941341042518616,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 4.3751335,
+              "mt_frac": 0.008684288,
+              "n_genes": 2314.0,
+              "stellate_log_normalized_expression": 2.523416042327881,
+              "stellate_markers_detected": 4.0
+            }
+          },
+          "other_cells_with_same_label_in_affected_samples": {
+            "sampled_cells": 62,
+            "weighted_cells": 895.609375,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 0.2056593894958496,
+              "acinar_markers_detected": 1.0,
+              "doublet_score": 0.0112911143838978,
+              "ductal_log_normalized_expression": 0.0,
+              "ductal_markers_detected": 0.0,
+              "log10_n_counts": 3.6427612,
+              "mt_frac": 0.03576405,
+              "n_genes": 1793.0,
+              "stellate_log_normalized_expression": 2.6561431884765625,
+              "stellate_markers_detected": 4.0
+            }
+          },
+          "reference_label": "pancreatic stellate cell"
+        },
+        {
+          "extra_acinar_calls": {
+            "sampled_cells": 1,
+            "weighted_cells": 11.3515625,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.5469980239868164,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.1291666666666666,
+              "ductal_log_normalized_expression": 1.9387805461883545,
+              "ductal_markers_detected": 4.0,
+              "log10_n_counts": 5.01733,
+              "mt_frac": 0.021687118,
+              "n_genes": 7364.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "other_cells_with_same_label_in_affected_samples": {
+            "sampled_cells": 61,
+            "weighted_cells": 692.4453125,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 0.04897020384669304,
+              "acinar_markers_detected": 1.0,
+              "doublet_score": 0.0218312153796024,
+              "ductal_log_normalized_expression": 3.207263708114624,
+              "ductal_markers_detected": 4.0,
+              "log10_n_counts": 4.218247,
+              "mt_frac": 0.04901412,
+              "n_genes": 4042.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "reference_label": "pancreatic ductal cell"
+        }
+      ],
+      "samples": {
+        "db/db__PF_Lepr-/-__MUC13631": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 22,
+            "weighted_cells": 28.015625,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.34883975982666,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0665301944728761,
+              "ductal_log_normalized_expression": 1.4098081588745117,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 3.948853,
+              "mt_frac": 0.011052632,
+              "n_genes": 859.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "db/db__PF_Lepr-/-__MUC13632": {
+          "false_positives": {
+            "sampled_cells": 1,
+            "weighted_cells": 4.72265625,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 2.9474196434020996,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.1590163934426229,
+              "ductal_log_normalized_expression": 1.7761067152023315,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 3.9934804,
+              "mt_frac": 0.078469194,
+              "n_genes": 2118.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {
+            "pancreatic PP cell": 1
+          },
+          "sampled_original_labels_of_false_positives": {
+            "alpha": 1
+          },
+          "true_positives": {
+            "sampled_cells": 47,
+            "weighted_cells": 59.8515625,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.131944179534912,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0659565751741089,
+              "ductal_log_normalized_expression": 0.7257058024406433,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 4.190164,
+              "mt_frac": 0.0070128907,
+              "n_genes": 1091.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 0.9268646784828504
+        },
+        "db/db__VSG_Lepr-/-__MUC13640": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 7,
+            "weighted_cells": 8.9140625,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.346644878387451,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0673379483952171,
+              "ductal_log_normalized_expression": 0.3252447843551636,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 4.076021,
+              "mt_frac": 0.001129518,
+              "n_genes": 623.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "db/db__VSG_Lepr-/-__MUC13642": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 43,
+            "weighted_cells": 54.7578125,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.331923484802246,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0404040404040404,
+              "ductal_log_normalized_expression": 0.5407489538192749,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 4.0327396,
+              "mt_frac": 0.0016672958,
+              "n_genes": 845.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "db/db__chow_WT__MUC13633": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 5,
+            "weighted_cells": 6.3671875,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.404141426086426,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0763888888888888,
+              "ductal_log_normalized_expression": 0.3730623424053192,
+              "ductal_markers_detected": 1.0,
+              "log10_n_counts": 3.2345173,
+              "mt_frac": 0.0093240095,
+              "n_genes": 427.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "db/db__chow_WT__MUC13634": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 4,
+            "weighted_cells": 5.09375,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.88120174407959,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0327949094468918,
+              "ductal_log_normalized_expression": 0.3777482509613037,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 3.8927069,
+              "mt_frac": 0.0043771043,
+              "n_genes": 461.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "db/db__sham_Lepr-/-__MUC13639": {
+          "false_positives": {
+            "sampled_cells": 2,
+            "weighted_cells": 19.16796875,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.242603778839111,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.0367947669664758,
+              "ductal_log_normalized_expression": 0.3941341042518616,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 4.3751335,
+              "mt_frac": 0.008684288,
+              "n_genes": 2314.0,
+              "stellate_log_normalized_expression": 2.523416042327881,
+              "stellate_markers_detected": 4.0
+            }
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {
+            "pancreatic PP cell": 1,
+            "pancreatic stellate cell": 1
+          },
+          "sampled_original_labels_of_false_positives": {
+            "alpha": 1,
+            "stellate": 1
+          },
+          "true_positives": {
+            "sampled_cells": 103,
+            "weighted_cells": 131.1640625,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.922267436981201,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0468528159015617,
+              "ductal_log_normalized_expression": 0.81610506772995,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 3.813381,
+              "mt_frac": 0.0029641606,
+              "n_genes": 752.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 0.8724957775756789
+        },
+        "db/db__sham_Lepr-/-__MUC13641": {
+          "false_positives": {
+            "sampled_cells": 1,
+            "weighted_cells": 11.3515625,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.5469980239868164,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.1291666666666666,
+              "ductal_log_normalized_expression": 1.9387805461883545,
+              "ductal_markers_detected": 4.0,
+              "log10_n_counts": 5.01733,
+              "mt_frac": 0.021687118,
+              "n_genes": 7364.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {
+            "pancreatic ductal cell": 1
+          },
+          "sampled_original_labels_of_false_positives": {
+            "": 1
+          },
+          "true_positives": {
+            "sampled_cells": 25,
+            "weighted_cells": 31.8359375,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.300599575042725,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0574971815107102,
+              "ductal_log_normalized_expression": 0.6521768569946289,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 4.1435146,
+              "mt_frac": 0.0054910574,
+              "n_genes": 1116.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 0.7371562952243126
+        }
+      }
+    },
+    "mSTZ": {
+      "by_competing_reference_label": [
+        {
+          "extra_acinar_calls": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "other_cells_with_same_label_in_affected_samples": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "reference_label": "pancreatic stellate cell"
+        },
+        {
+          "extra_acinar_calls": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "other_cells_with_same_label_in_affected_samples": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "reference_label": "pancreatic ductal cell"
+        }
+      ],
+      "samples": {
+        "mSTZ__STZ_GLP-1__G4": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 22,
+            "weighted_cells": 22.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.202159881591797,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0778242677824267,
+              "ductal_log_normalized_expression": 1.689962387084961,
+              "ductal_markers_detected": 3.0,
+              "log10_n_counts": 3.930338,
+              "mt_frac": 0.0025719798,
+              "n_genes": 1927.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "mSTZ__STZ_GLP-1_estrogen+insulin__G8": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "weighted_precision": null
+        },
+        "mSTZ__STZ_GLP-1_estrogen__G6": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 1,
+            "weighted_cells": 1.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.7965593338012695,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0539419087136929,
+              "ductal_log_normalized_expression": 0.6034290790557861,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 4.1711707,
+              "mt_frac": 0.017058862,
+              "n_genes": 1251.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "mSTZ__STZ__G2": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 1,
+            "weighted_cells": 1.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 4.42903470993042,
+              "acinar_markers_detected": 5.0,
+              "doublet_score": 0.149587750294464,
+              "ductal_log_normalized_expression": 0.30239757895469666,
+              "ductal_markers_detected": 1.0,
+              "log10_n_counts": 3.9297256,
+              "mt_frac": 0.014107688,
+              "n_genes": 1035.0,
+              "stellate_log_normalized_expression": 0.19437846541404724,
+              "stellate_markers_detected": 1.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "mSTZ__STZ_estrogen__G5": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 8,
+            "weighted_cells": 8.0,
+            "weighted_median": {
+              "acinar_log_normalized_expression": 3.759019613265991,
+              "acinar_markers_detected": 4.0,
+              "doublet_score": 0.0698344132469402,
+              "ductal_log_normalized_expression": 0.9307787418365479,
+              "ductal_markers_detected": 2.0,
+              "log10_n_counts": 3.6873505,
+              "mt_frac": 0.0015654352,
+              "n_genes": 869.0,
+              "stellate_log_normalized_expression": 0.0,
+              "stellate_markers_detected": 0.0
+            }
+          },
+          "weighted_precision": 1.0
+        },
+        "mSTZ__STZ_insulin__G3": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "weighted_precision": null
+        },
+        "mSTZ__control__G1": {
+          "false_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "misses": 0,
+          "sampled_false_positive_labels": {},
+          "sampled_original_labels_of_false_positives": {},
+          "true_positives": {
+            "sampled_cells": 0,
+            "weighted_cells": 0.0,
+            "weighted_median": {}
+          },
+          "weighted_precision": null
+        }
+      }
+    }
+  }
+}

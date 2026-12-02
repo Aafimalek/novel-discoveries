@@ -1,0 +1,43 @@
+# Acinar label transfer across three mouse pancreatic cohorts
+
+**Status.** Reproducible analysis of agreement with released single-cell annotations.
+
+## Abstract
+
+A model trained on the mouse pancreatic islet atlas recovered more than 98% of annotated acinar cells in three evaluations, while precision varied from 43.5% to 94.2%. In a new external evaluation on 3,610 cells from the Mouse Cell Atlas (MCA), 211 of the 220 extra acinar calls carried original erythroblast annotations. The comparable failure in the held-out non-obese diabetic (NOD) islet study involved several different lineages. The results separate the ability to recover an annotated acinar signal from the reliability of an acinar call in a new cell mixture.
+
+## Data and comparison
+
+The integrated islet atlas supplies the reference training counts. The `8-16wNOD` result is a whole-study holdout. Its full-cohort run classified all 53,690 cells with supported reference labels. The independent Tabula Muris FACS pancreas cohort covers four mice. The new adult MCA pancreas cohort is accession GSM2906458 and uses Microwell-seq. A deterministic full barcode join with the original Figshare cell assignments retained 3,610 of 4,405 cells, including 260 annotated acinar cells. Cells without matched assignments were excluded. All matched original labels were kept for the binary acinar evaluation, including labels outside the classifier's output taxonomy. [Mouse islet atlas](https://www.nature.com/articles/s42255-023-00876-x) · [Tabula Muris](https://escholarship.org/uc/item/4g6228b7) · [MCA count matrix](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2906458) · [MCA versioned annotation release](https://doi.org/10.6084/m9.figshare.5435866.v8)
+
+For the MCA test, the atlas training subset comprised 15,116 cells drawn using the original deterministic script. The 700 training features were selected within 15,753 unique shared gene names. Library totals were computed before subsetting genes. The model used library-size normalization, log transformation, row normalization, and class-balanced logistic regression. A cosine centroid classifier was run on the same feature panel. The external cohorts used their own shared-gene intersections.
+
+## Results
+
+| Evaluation, logistic model | Annotated acinar / total | Correct acinar calls / all acinar calls | Recall | Precision | False-positive rate among annotated non-acinar |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Held-out NOD islet cohort | 65 / 53,690 | 64 / 147 | 98.5% | 43.5% | 0.155% |
+| Tabula Muris FACS pancreas | 182 / 1,564 | 179 / 190 | 98.4% | 94.2% | 0.796% |
+| Mouse Cell Atlas pancreas | 260 / 3,610 | 258 / 478 | 99.2% | 54.0% | 6.57% |
+| MCA, excluding reference erythroblasts | 260 / 2,793 | 258 / 267 | 99.2% | 96.6% | 0.355% |
+
+Both MCA models recovered 258 of the 260 reference acinar cells. The logistic classifier made 220 extra acinar calls and the centroid made 108, giving 54.0% and 70.5% precision respectively. The original erythroblast annotations account for 211 logistic errors and 100 centroid errors. The source atlas output taxonomy has no separate erythroblast class. Removing the 817 MCA cells already identified as erythroblasts by the external annotations reduces the logistic model's extra calls from 220 to nine. This is an analysis of the annotated cell mixture. It does not test deployment on cells with unknown identities.
+
+The very low acinar prevalence in the held-out NOD cohort explains why a low false-positive rate can coexist with low precision. In MCA the false-positive rate is much higher, with errors concentrated in a particular reference population. The results describe agreement with published annotations. They do not establish the cause of the erythroblast calls or biological identities of discordant cells. The independently annotated MCA comparison comes from one archived pancreas sample and differs in tissue preparation and platform from the islet cohort.
+
+## Replay
+
+Use Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1, and h5py 3.16.0. The project README describes the large training atlas download and original Tabula Muris replay. This analysis downloads the primary MCA author assignments and the primary count matrix directly. Hashes for both downloads and the pinned training atlas are in `islet-mca-results.json`.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '2'
+$env:OMP_NUM_THREADS = '2'
+curl.exe -fLSs https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2906nnn/GSM2906458/suppl/GSM2906458_Pancreas_dge.txt.gz -o GSM2906458_Pancreas_dge.txt.gz
+curl.exe -fLSs https://ndownloader.figshare.com/files/11083451 -o MCA_CellAssignments.csv
+python islet_mca_replication.py mouse-islets.h5ad islet-cross-study-results.json GSM2906458_Pancreas_dge.txt.gz MCA_CellAssignments.csv islet-mca-results.json
+python compare_islet_cohorts.py islet-acinar-full-holdout.json islet-tabula-muris-results.json islet-mca-results.json --output acinar-cohort-comparison.json
+```
+
+The verifier prints `Verified 64/147 NOD, 179/190 Tabula Muris, and 258/478 MCA acinar precision counts` and `Verified 211/220 MCA logistic false positives had reference erythroblast labels`.
+
+OpenAI Codex acquired the data, implemented and ran the analyses, verified the results and drafted the note.

@@ -1,0 +1,330 @@
+{
+  "cohort_cells": 253165,
+  "distinct_samples": 56,
+  "distinct_studies": 9,
+  "excluded_labels": [
+    "cell",
+    "pancreatic endocrine cell",
+    "unknown"
+  ],
+  "input": {
+    "asset_url": "https://datasets.cellxgene.cziscience.com/2cf0b367-e31b-4ab3-8557-8f2c4ac2a31a.h5ad",
+    "columns_sha256": {
+      "GEO_accession": "f72e8f07df9fdd12ad73c038d8afd9252df479e7915344aa1eab0a1e40e77f8c",
+      "cell_type": "6ab5d4ced30f01fb3607f2bc36895042ae8bf5b7d8aac34835d4048cae0abf63",
+      "cell_type_originalDataset_unified": "40701f0134f9248056add43de2684d2333880b4ed785c50119c1f20fbfce6df7",
+      "cell_type_reannotatedIntegrated": "d6d71cfdc1c10e7a4f04930baababc3cc16e804a693937c392cb911519acf047",
+      "dataset": "373f48bf1610f2dfc42c4a9342055b2a8b7e7d7bda1915ba59056101412107a3",
+      "dataset__design__sample": "48e7a25aa86187470e3952095a0cf809a1bd62116480ed6ce9054076aef41021"
+    },
+    "etag": "\"22ff9571bb883626c95e14ede2cb7c8c-486\"",
+    "n_cells": 301796
+  },
+  "rare_labels": {
+    "Schwann cell": {
+      "cells": 617,
+      "folds": [
+        {
+          "cell_counts_by_sample": {
+            "4m__head_Fltp-__mouse1": 2
+          },
+          "cells": 2,
+          "eligible": false,
+          "original_harmonized_annotations": {
+            "": 2
+          },
+          "other_studies": 8,
+          "other_study_cells": 615,
+          "samples": 1,
+          "study": "4m"
+        },
+        {
+          "cell_counts_by_sample": {
+            "5wNOD__IRE1alphabeta-/-__SRR10985097": 8,
+            "5wNOD__IRE1alphabeta-/-__SRR10985098": 12
+          },
+          "cells": 20,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 20
+          },
+          "other_studies": 8,
+          "other_study_cells": 597,
+          "samples": 2,
+          "study": "5wNOD"
+        },
+        {
+          "cell_counts_by_sample": {
+            "8-16wNOD__14w__SRR7610298": 18,
+            "8-16wNOD__14w__SRR7610299": 17,
+            "8-16wNOD__14w__SRR7610300": 44,
+            "8-16wNOD__16w__SRR7610301": 24,
+            "8-16wNOD__16w__SRR7610302": 9,
+            "8-16wNOD__16w__SRR7610303": 9,
+            "8-16wNOD__8w__SRR7610295": 25,
+            "8-16wNOD__8w__SRR7610296": 39,
+            "8-16wNOD__8w__SRR7610297": 39
+          },
+          "cells": 224,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 224
+          },
+          "other_studies": 8,
+          "other_study_cells": 393,
+          "samples": 9,
+          "study": "8-16wNOD"
+        },
+        {
+          "cell_counts_by_sample": {
+            "P16__mRFP__146_mRFP": 37,
+            "P16__mTmG__147_mTmG": 20
+          },
+          "cells": 57,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 4,
+            "alpha": 1,
+            "stellate": 52
+          },
+          "other_studies": 8,
+          "other_study_cells": 560,
+          "samples": 2,
+          "study": "P16"
+        },
+        {
+          "cell_counts_by_sample": {
+            "aged__mRFP__MUC13974": 12,
+            "aged__mTmG__MUC13975": 9
+          },
+          "cells": 21,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 21
+          },
+          "other_studies": 8,
+          "other_study_cells": 596,
+          "samples": 2,
+          "study": "aged"
+        },
+        {
+          "cell_counts_by_sample": {
+            "chem__A10_r1__SRR10751503": 1,
+            "chem__A10_r2__SRR10751508": 4,
+            "chem__A10_r3__SRR10751513": 2,
+            "chem__A1_r1__SRR10751502": 13,
+            "chem__A1_r2__SRR10751507": 3,
+            "chem__A1_r3__SRR10751512": 1,
+            "chem__DMSO_r1__SRR10751504": 11,
+            "chem__FOXO_r1__SRR10751505": 1,
+            "chem__FOXO_r2__SRR10751510": 4,
+            "chem__FOXO_r3__SRR10751515": 7,
+            "chem__GABA_r1__SRR10751506": 4,
+            "chem__GABA_r2__SRR10751511": 4,
+            "chem__GABA_r3__SRR10751516": 6
+          },
+          "cells": 61,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 3,
+            "beta": 2,
+            "endothelial": 56
+          },
+          "other_studies": 8,
+          "other_study_cells": 556,
+          "samples": 13,
+          "study": "chem"
+        },
+        {
+          "cell_counts_by_sample": {
+            "db/db__PF_Lepr-/-__MUC13632": 15,
+            "db/db__VSG_Lepr-/-__MUC13640": 2,
+            "db/db__VSG_Lepr-/-__MUC13642": 2,
+            "db/db__chow_WT__MUC13633": 5,
+            "db/db__chow_WT__MUC13634": 2,
+            "db/db__sham_Lepr-/-__MUC13639": 15,
+            "db/db__sham_Lepr-/-__MUC13641": 4
+          },
+          "cells": 45,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 1,
+            "acinar": 1,
+            "beta": 1,
+            "ductal": 4,
+            "stellate": 38
+          },
+          "other_studies": 8,
+          "other_study_cells": 572,
+          "samples": 7,
+          "study": "db/db"
+        },
+        {
+          "cell_counts_by_sample": {
+            "embryonic__E15.5__E15_5": 1
+          },
+          "cells": 1,
+          "eligible": false,
+          "original_harmonized_annotations": {
+            "E alpha secondary": 1
+          },
+          "other_studies": 8,
+          "other_study_cells": 616,
+          "samples": 1,
+          "study": "embryonic"
+        },
+        {
+          "cell_counts_by_sample": {
+            "mSTZ__STZ_GLP-1__G4": 31,
+            "mSTZ__STZ_GLP-1_estrogen+insulin__G8": 19,
+            "mSTZ__STZ_GLP-1_estrogen__G6": 40,
+            "mSTZ__STZ__G2": 42,
+            "mSTZ__STZ_estrogen__G5": 23,
+            "mSTZ__STZ_insulin__G3": 16,
+            "mSTZ__control__G1": 15
+          },
+          "cells": 186,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 186
+          },
+          "other_studies": 8,
+          "other_study_cells": 431,
+          "samples": 7,
+          "study": "mSTZ"
+        }
+      ],
+      "studies": 9
+    },
+    "pancreatic acinar cell": {
+      "cells": 480,
+      "folds": [
+        {
+          "cell_counts_by_sample": {
+            "8-16wNOD__14w__SRR7610298": 1,
+            "8-16wNOD__14w__SRR7610299": 3,
+            "8-16wNOD__14w__SRR7610300": 3,
+            "8-16wNOD__16w__SRR7610301": 29,
+            "8-16wNOD__16w__SRR7610302": 11,
+            "8-16wNOD__16w__SRR7610303": 13,
+            "8-16wNOD__8w__SRR7610297": 5
+          },
+          "cells": 65,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 65
+          },
+          "other_studies": 5,
+          "other_study_cells": 415,
+          "samples": 7,
+          "study": "8-16wNOD"
+        },
+        {
+          "cell_counts_by_sample": {
+            "P16__mRFP__146_mRFP": 36,
+            "P16__mTmG__147_mTmG": 2
+          },
+          "cells": 38,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "acinar/ductal": 38
+          },
+          "other_studies": 5,
+          "other_study_cells": 442,
+          "samples": 2,
+          "study": "P16"
+        },
+        {
+          "cell_counts_by_sample": {
+            "aged__mRFP__MUC13974": 8,
+            "aged__mTmG__MUC13975": 6
+          },
+          "cells": 14,
+          "eligible": false,
+          "original_harmonized_annotations": {
+            "": 14
+          },
+          "other_studies": 5,
+          "other_study_cells": 466,
+          "samples": 2,
+          "study": "aged"
+        },
+        {
+          "cell_counts_by_sample": {
+            "chem__A1_r3__SRR10751512": 1,
+            "chem__DMSO_r1__SRR10751504": 2,
+            "chem__GABA_r1__SRR10751506": 1,
+            "chem__GABA_r2__SRR10751511": 1
+          },
+          "cells": 5,
+          "eligible": false,
+          "original_harmonized_annotations": {
+            "beta": 1,
+            "delta": 1,
+            "gamma": 3
+          },
+          "other_studies": 5,
+          "other_study_cells": 475,
+          "samples": 4,
+          "study": "chem"
+        },
+        {
+          "cell_counts_by_sample": {
+            "db/db__PF_Lepr-/-__MUC13631": 26,
+            "db/db__PF_Lepr-/-__MUC13632": 61,
+            "db/db__VSG_Lepr-/-__MUC13640": 9,
+            "db/db__VSG_Lepr-/-__MUC13642": 56,
+            "db/db__chow_WT__MUC13633": 6,
+            "db/db__chow_WT__MUC13634": 6,
+            "db/db__sham_Lepr-/-__MUC13639": 127,
+            "db/db__sham_Lepr-/-__MUC13641": 35
+          },
+          "cells": 326,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 107,
+            "acinar": 218,
+            "alpha": 1
+          },
+          "other_studies": 5,
+          "other_study_cells": 154,
+          "samples": 8,
+          "study": "db/db"
+        },
+        {
+          "cell_counts_by_sample": {
+            "mSTZ__STZ_GLP-1__G4": 22,
+            "mSTZ__STZ_GLP-1_estrogen__G6": 1,
+            "mSTZ__STZ__G2": 1,
+            "mSTZ__STZ_estrogen__G5": 8
+          },
+          "cells": 32,
+          "eligible": true,
+          "original_harmonized_annotations": {
+            "": 32
+          },
+          "other_studies": 5,
+          "other_study_cells": 448,
+          "samples": 4,
+          "study": "mSTZ"
+        }
+      ],
+      "studies": 6
+    }
+  },
+  "source_labels": {
+    "Schwann cell": 617,
+    "cell": 853,
+    "endothelial cell": 13469,
+    "hematopoietic cell": 31703,
+    "pancreatic A cell": 40935,
+    "pancreatic D cell": 24775,
+    "pancreatic PP cell": 6999,
+    "pancreatic acinar cell": 480,
+    "pancreatic ductal cell": 8742,
+    "pancreatic endocrine cell": 10853,
+    "pancreatic stellate cell": 23302,
+    "type B pancreatic cell": 102143,
+    "unknown": 36925
+  }
+}

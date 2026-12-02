@@ -1,0 +1,525 @@
+{
+  "acinar_calls": 147,
+  "acinar_precision": 0.43537414965986393,
+  "acinar_recall": 0.9846153846153847,
+  "acinar_reference_cells": 65,
+  "acinar_true_positives": 64,
+  "competing_reference_labels": {
+    "pancreatic ductal cell": {
+      "extra_acinar_calls": {
+        "sampled_cells": 18,
+        "weighted_cells": 18.0,
+        "weighted_median": {
+          "acinar": 3.6511552333831787,
+          "doublet_score": 0.0617283950617284,
+          "ductal": 1.9963970184326172,
+          "log10_n_counts": 3.5965972,
+          "mt_frac": 0.05022683,
+          "n_genes": 1423.0,
+          "stellate": 0.0
+        }
+      },
+      "other_same_label_in_the_same_samples": {
+        "sampled_cells": 2525,
+        "weighted_cells": 2525.0,
+        "weighted_median": {
+          "acinar": 0.6479029059410095,
+          "doublet_score": 0.0187125748502994,
+          "ductal": 2.4715700149536133,
+          "log10_n_counts": 3.8452842,
+          "mt_frac": 0.03726382,
+          "n_genes": 2579.0,
+          "stellate": 0.0
+        }
+      }
+    },
+    "pancreatic stellate cell": {
+      "extra_acinar_calls": {
+        "sampled_cells": 18,
+        "weighted_cells": 18.0,
+        "weighted_median": {
+          "acinar": 4.422030925750732,
+          "doublet_score": 0.0645375914836992,
+          "ductal": 0.21954020857810974,
+          "log10_n_counts": 3.6427612,
+          "mt_frac": 0.023622047,
+          "n_genes": 1033.0,
+          "stellate": 0.8037603497505188
+        }
+      },
+      "other_same_label_in_the_same_samples": {
+        "sampled_cells": 11257,
+        "weighted_cells": 11257.0,
+        "weighted_median": {
+          "acinar": 0.4946141839027405,
+          "doublet_score": 0.0180878552971576,
+          "ductal": 0.0,
+          "log10_n_counts": 3.6021686,
+          "mt_frac": 0.0341903,
+          "n_genes": 1618.0,
+          "stellate": 2.9648523330688477
+        }
+      }
+    }
+  },
+  "confusion": [
+    [
+      211,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      12,
+      7404,
+      21,
+      0,
+      1,
+      0,
+      8,
+      0,
+      28,
+      0
+    ],
+    [
+      0,
+      7,
+      2546,
+      1,
+      4,
+      0,
+      7,
+      0,
+      8,
+      0
+    ],
+    [
+      6,
+      0,
+      3,
+      7818,
+      10,
+      183,
+      19,
+      0,
+      2,
+      14
+    ],
+    [
+      1,
+      1,
+      4,
+      15,
+      7951,
+      7,
+      6,
+      0,
+      0,
+      10
+    ],
+    [
+      0,
+      0,
+      0,
+      125,
+      20,
+      1159,
+      4,
+      0,
+      0,
+      9
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      64,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      2,
+      0,
+      0,
+      1,
+      18,
+      5317,
+      2,
+      3
+    ],
+    [
+      6,
+      13,
+      3,
+      9,
+      1,
+      3,
+      18,
+      1,
+      16843,
+      4
+    ],
+    [
+      3,
+      0,
+      2,
+      8,
+      14,
+      9,
+      3,
+      0,
+      3,
+      3697
+    ]
+  ],
+  "eligible_test_cells": 53690,
+  "holdout": "8-16wNOD",
+  "labels": [
+    "Schwann cell",
+    "endothelial cell",
+    "hematopoietic cell",
+    "pancreatic A cell",
+    "pancreatic D cell",
+    "pancreatic PP cell",
+    "pancreatic acinar cell",
+    "pancreatic ductal cell",
+    "pancreatic stellate cell",
+    "type B pancreatic cell"
+  ],
+  "matched_previous_test_sample": 2337,
+  "previous_results_sha256": "961cc1115887cf5c0a6430beafdfec3159e87088364e8042e179eebebf1bda90",
+  "samples": {
+    "8-16wNOD__14w__SRR7610298": {
+      "false_positives": {
+        "sampled_cells": 1,
+        "weighted_cells": 1.0,
+        "weighted_median": {
+          "acinar": 2.7549691200256348,
+          "doublet_score": 0.1326086956521739,
+          "ductal": 0.27892494201660156,
+          "log10_n_counts": 3.6878855,
+          "mt_frac": 0.071399264,
+          "n_genes": 1040.0,
+          "stellate": 0.27892494201660156
+        }
+      },
+      "misses": 0,
+      "sampled_false_positive_labels": {
+        "type B pancreatic cell": 1
+      },
+      "sampled_original_labels_of_false_positives": {
+        "": 1
+      },
+      "true_positives": {
+        "sampled_cells": 1,
+        "weighted_cells": 1.0,
+        "weighted_median": {
+          "acinar": 4.333038330078125,
+          "doublet_score": 0.0542035398230088,
+          "ductal": 0.43216970562934875,
+          "log10_n_counts": 3.8622508,
+          "mt_frac": 0.025267784,
+          "n_genes": 880.0,
+          "stellate": 0.0
+        }
+      },
+      "weighted_precision": 0.5
+    },
+    "8-16wNOD__14w__SRR7610299": {
+      "false_positives": {
+        "sampled_cells": 6,
+        "weighted_cells": 6.0,
+        "weighted_median": {
+          "acinar": 3.6511552333831787,
+          "doublet_score": 0.0445714285714285,
+          "ductal": 0.3694746196269989,
+          "log10_n_counts": 3.53428,
+          "mt_frac": 0.02929838,
+          "n_genes": 970.0,
+          "stellate": 0.20662946999073029
+        }
+      },
+      "misses": 0,
+      "sampled_false_positive_labels": {
+        "endothelial cell": 1,
+        "pancreatic A cell": 2,
+        "pancreatic PP cell": 1,
+        "pancreatic ductal cell": 1,
+        "pancreatic stellate cell": 1
+      },
+      "sampled_original_labels_of_false_positives": {
+        "": 6
+      },
+      "true_positives": {
+        "sampled_cells": 3,
+        "weighted_cells": 3.0,
+        "weighted_median": {
+          "acinar": 4.228329181671143,
+          "doublet_score": 0.0662695457930007,
+          "ductal": 1.6787135601043701,
+          "log10_n_counts": 3.8910356,
+          "mt_frac": 0.0059202057,
+          "n_genes": 1223.0,
+          "stellate": 0.1522476226091385
+        }
+      },
+      "weighted_precision": 0.3333333333333333
+    },
+    "8-16wNOD__14w__SRR7610300": {
+      "false_positives": {
+        "sampled_cells": 2,
+        "weighted_cells": 2.0,
+        "weighted_median": {
+          "acinar": 2.799112319946289,
+          "doublet_score": 0.0574060949681077,
+          "ductal": 0.0,
+          "log10_n_counts": 3.3577445,
+          "mt_frac": 0.01711277,
+          "n_genes": 838.0,
+          "stellate": 0.421038419008255
+        }
+      },
+      "misses": 0,
+      "sampled_false_positive_labels": {
+        "endothelial cell": 1,
+        "pancreatic stellate cell": 1
+      },
+      "sampled_original_labels_of_false_positives": {
+        "": 2
+      },
+      "true_positives": {
+        "sampled_cells": 3,
+        "weighted_cells": 3.0,
+        "weighted_median": {
+          "acinar": 4.642216682434082,
+          "doublet_score": 0.0574060949681077,
+          "ductal": 0.28958332538604736,
+          "log10_n_counts": 4.2705164,
+          "mt_frac": 0.004827549,
+          "n_genes": 1051.0,
+          "stellate": 0.18222372233867645
+        }
+      },
+      "weighted_precision": 0.6
+    },
+    "8-16wNOD__16w__SRR7610301": {
+      "false_positives": {
+        "sampled_cells": 39,
+        "weighted_cells": 39.0,
+        "weighted_median": {
+          "acinar": 4.146443843841553,
+          "doublet_score": 0.0692792162351294,
+          "ductal": 0.4063146710395813,
+          "log10_n_counts": 3.5744944,
+          "mt_frac": 0.04555141,
+          "n_genes": 1205.0,
+          "stellate": 0.0
+        }
+      },
+      "misses": 0,
+      "sampled_false_positive_labels": {
+        "endothelial cell": 3,
+        "pancreatic A cell": 11,
+        "pancreatic D cell": 4,
+        "pancreatic PP cell": 2,
+        "pancreatic ductal cell": 11,
+        "pancreatic stellate cell": 7,
+        "type B pancreatic cell": 1
+      },
+      "sampled_original_labels_of_false_positives": {
+        "": 39
+      },
+      "true_positives": {
+        "sampled_cells": 29,
+        "weighted_cells": 29.0,
+        "weighted_median": {
+          "acinar": 4.919495105743408,
+          "doublet_score": 0.0773899848254931,
+          "ductal": 0.34494662284851074,
+          "log10_n_counts": 4.3256187,
+          "mt_frac": 0.010134257,
+          "n_genes": 1596.0,
+          "stellate": 0.0
+        }
+      },
+      "weighted_precision": 0.4264705882352941
+    },
+    "8-16wNOD__16w__SRR7610302": {
+      "false_positives": {
+        "sampled_cells": 15,
+        "weighted_cells": 15.0,
+        "weighted_median": {
+          "acinar": 3.9072518348693848,
+          "doublet_score": 0.0414798206278026,
+          "ductal": 0.3291521966457367,
+          "log10_n_counts": 3.559787,
+          "mt_frac": 0.061939344,
+          "n_genes": 947.0,
+          "stellate": 0.0
+        }
+      },
+      "misses": 1,
+      "sampled_false_positive_labels": {
+        "endothelial cell": 1,
+        "hematopoietic cell": 3,
+        "pancreatic A cell": 5,
+        "pancreatic D cell": 1,
+        "pancreatic ductal cell": 3,
+        "pancreatic stellate cell": 1,
+        "type B pancreatic cell": 1
+      },
+      "sampled_original_labels_of_false_positives": {
+        "": 15
+      },
+      "true_positives": {
+        "sampled_cells": 10,
+        "weighted_cells": 10.0,
+        "weighted_median": {
+          "acinar": 4.827591419219971,
+          "doublet_score": 0.0641791044776119,
+          "ductal": 0.8429657220840454,
+          "log10_n_counts": 4.1426716,
+          "mt_frac": 0.011434394,
+          "n_genes": 1051.0,
+          "stellate": 0.0
+        }
+      },
+      "weighted_precision": 0.4
+    },
+    "8-16wNOD__16w__SRR7610303": {
+      "false_positives": {
+        "sampled_cells": 18,
+        "weighted_cells": 18.0,
+        "weighted_median": {
+          "acinar": 3.95137357711792,
+          "doublet_score": 0.0695102685624012,
+          "ductal": 0.0,
+          "log10_n_counts": 3.5780659,
+          "mt_frac": 0.026437331,
+          "n_genes": 959.0,
+          "stellate": 0.20140497386455536
+        }
+      },
+      "misses": 0,
+      "sampled_false_positive_labels": {
+        "endothelial cell": 2,
+        "hematopoietic cell": 4,
+        "pancreatic A cell": 1,
+        "pancreatic PP cell": 1,
+        "pancreatic ductal cell": 3,
+        "pancreatic stellate cell": 7
+      },
+      "sampled_original_labels_of_false_positives": {
+        "": 18
+      },
+      "true_positives": {
+        "sampled_cells": 13,
+        "weighted_cells": 13.0,
+        "weighted_median": {
+          "acinar": 4.789669513702393,
+          "doublet_score": 0.0724165988608624,
+          "ductal": 0.35063493251800537,
+          "log10_n_counts": 4.2278614,
+          "mt_frac": 0.010034377,
+          "n_genes": 1147.0,
+          "stellate": 0.0
+        }
+      },
+      "weighted_precision": 0.41935483870967744
+    },
+    "8-16wNOD__8w__SRR7610295": {
+      "false_positives": {
+        "sampled_cells": 1,
+        "weighted_cells": 1.0,
+        "weighted_median": {
+          "acinar": 3.120122194290161,
+          "doublet_score": 0.0302083333333333,
+          "ductal": 0.9575072526931763,
+          "log10_n_counts": 3.2375438,
+          "mt_frac": 0.1400463,
+          "n_genes": 840.0,
+          "stellate": 0.47875362634658813
+        }
+      },
+      "misses": 0,
+      "sampled_false_positive_labels": {
+        "pancreatic D cell": 1
+      },
+      "sampled_original_labels_of_false_positives": {
+        "": 1
+      },
+      "true_positives": {
+        "sampled_cells": 0,
+        "weighted_cells": 0.0,
+        "weighted_median": {}
+      },
+      "weighted_precision": 0.0
+    },
+    "8-16wNOD__8w__SRR7610296": {
+      "false_positives": {
+        "sampled_cells": 1,
+        "weighted_cells": 1.0,
+        "weighted_median": {
+          "acinar": 3.9879744052886963,
+          "doublet_score": 0.0472779369627507,
+          "ductal": 0.4404936730861664,
+          "log10_n_counts": 3.3165994,
+          "mt_frac": 0.023154847,
+          "n_genes": 834.0,
+          "stellate": 0.0
+        }
+      },
+      "misses": 0,
+      "sampled_false_positive_labels": {
+        "pancreatic stellate cell": 1
+      },
+      "sampled_original_labels_of_false_positives": {
+        "": 1
+      },
+      "true_positives": {
+        "sampled_cells": 0,
+        "weighted_cells": 0.0,
+        "weighted_median": {}
+      },
+      "weighted_precision": 0.0
+    },
+    "8-16wNOD__8w__SRR7610297": {
+      "false_positives": {
+        "sampled_cells": 0,
+        "weighted_cells": 0.0,
+        "weighted_median": {}
+      },
+      "misses": 0,
+      "sampled_false_positive_labels": {},
+      "sampled_original_labels_of_false_positives": {},
+      "true_positives": {
+        "sampled_cells": 5,
+        "weighted_cells": 5.0,
+        "weighted_median": {
+          "acinar": 3.2325868606567383,
+          "doublet_score": 0.1568938193343898,
+          "ductal": 1.3317791223526,
+          "log10_n_counts": 3.7898629,
+          "mt_frac": 0.011680727,
+          "n_genes": 1000.0,
+          "stellate": 0.0
+        }
+      },
+      "weighted_precision": 1.0
+    }
+  },
+  "source_atlas_sha256": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+  "training_cells": 12779
+}
