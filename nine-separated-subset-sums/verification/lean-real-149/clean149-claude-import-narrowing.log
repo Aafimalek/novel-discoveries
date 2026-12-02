@@ -1,0 +1,683 @@
+# Claude fresh strict replay: import narrowing and Lean 4.36 lint repairs
+## Memory probes (overlay, strict, -M2450, one Lean process)
+--- probe/ImportOnly.lean
+import Mathlib.Tactic
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Order.Interval.Finset.Fin
+#check Nat
+result: aborted, lean::memory_exception at interpreter, peak_rss_kib=2870036 (elapsed 1.08 s)
+--- probe/AllButTactic.lean (every Mathlib import of the closure except Mathlib.Tactic)
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Algebra.BigOperators.Group.Finset.Interval
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Ring.List
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Floor.Ring
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Finset.SDiff
+import Mathlib.Data.Finset.Sort
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.List.FinRange
+import Mathlib.Data.List.Nodup
+import Mathlib.Data.List.Sort
+import Mathlib.Data.List.Sublists
+import Mathlib.Data.Nat.Bitwise
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Logic.Relation
+import Mathlib.Order.Fin.Basic
+import Mathlib.Order.Interval.Finset.Fin
+import Mathlib.Order.Preorder.Finite
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+#check Nat
+result: elapsed_s=1.02 peak_rss_kib=1782320 exit=0
+--- probe/AllPlusArch.lean (the same plus Mathlib.Data.Real.Archimedean)
+result: elapsed_s=18.06 peak_rss_kib=1762088 exit=0
+
+## Replay segment 3 (RESUME=1 after the previous repair)
+start 2026-12-01T15:06:58Z
+2de8b54499c4e07477dfe0139c5805203daf6cca1f25e05d472a4ed75163eb5a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh
+82ac356cff4ad3527481c5949f07c5f9f27c262168ffbab39f92dfb1f56faa47  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+777149c31430f5a51a5dadd7638929f633d56433f2d01b3bbea2227a94f344e4  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=1
+[1/10464] NineSeparatedSubsetSums/SignedMoment.lean
+[2/10464] NineSeparatedSubsetSums/PairPackingDual.lean
+[3/10464] NineSeparatedSubsetSums/FourPointPrinciple.lean
+[4/10464] NineSeparatedSubsetSums/SubsetMask.lean
+[5/10464] NineSeparatedSubsetSums/DifferenceMask.lean
+[6/10464] NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+[7/10464] NineSeparatedSubsetSums/PackingMoment.lean
+[8/10464] NineSeparatedSubsetSums/IntegerMomentBridge.lean
+[9/10464] NineSeparatedSubsetSums/SearchPruning.lean
+[10/10464] NineSeparatedSubsetSums/IntegerSearchSound.lean
+[11/10464] NineSeparatedSubsetSums/IntegerSearchInput.lean
+[12/10464] NineSeparatedSubsetSums/PairPackingWeights.lean
+[13/10464] NineSeparatedSubsetSums/FourPointActual.lean
+[14/10464] NineSeparatedSubsetSums/FourPointSymmetry.lean
+[15/10464] NineSeparatedSubsetSums/FourPoint113Tables.lean
+[16/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+[17/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+[18/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+[19/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+[20/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+[21/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+[22/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+[23/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+[24/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+[25/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+[26/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+[27/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+[28/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+[29/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+[30/10464] NineSeparatedSubsetSums/FourPointBudget.lean
+[31/10464] NineSeparatedSubsetSums/FourPoint113Budget0.lean
+[32/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+[33/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+[34/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+[35/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+[36/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+[37/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+[38/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+[39/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+[40/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+[41/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+[42/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+[43/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+[44/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+[45/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+[46/10464] NineSeparatedSubsetSums/FourPoint113Budget1.lean
+[47/10464] NineSeparatedSubsetSums/FourPoint113Checked.lean
+[48/10464] NineSeparatedSubsetSums/CapacityWindow.lean
+[49/10464] NineSeparatedSubsetSums/FinalTwoSearch.lean
+[50/10464] NineSeparatedSubsetSums/IntegerShards.lean
+[51/10464] NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean
+[52/10464] NineSeparatedSubsetSums/PairPackingWindowedCap.lean
+[53/10464] NineSeparatedSubsetSums/FourPoint113Shard.lean
+[54/10464] NineSeparatedSubsetSums/PairPackedShardsThrough103.lean
+[55/10464] NineSeparatedSubsetSums/PairPackedShard104.lean
+[56/10464] NineSeparatedSubsetSums/PairPackedShard105.lean
+[57/10464] NineSeparatedSubsetSums/PairPackedShard106.lean
+[58/10464] NineSeparatedSubsetSums/PairPackedShard107.lean
+[59/10464] NineSeparatedSubsetSums/PairPackedShard108.lean
+[60/10464] NineSeparatedSubsetSums/PairPackedShard109.lean
+[61/10464] NineSeparatedSubsetSums/PairPackingThirdSplit.lean
+[62/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_0.lean
+[63/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_1.lean
+[64/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_2.lean
+[65/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_3.lean
+[66/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_4.lean
+[67/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_5.lean
+[68/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_6.lean
+[69/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_7.lean
+[70/10464] NineSeparatedSubsetSums/PairPackedShard110Split.lean
+[71/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_0.lean
+[72/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_1.lean
+[73/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_2.lean
+[74/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_3.lean
+[75/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_4.lean
+[76/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_5.lean
+[77/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_6.lean
+[78/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_7.lean
+[79/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_8.lean
+[80/10464] NineSeparatedSubsetSums/PairPackedShard111Split.lean
+[81/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_0.lean
+[82/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_1.lean
+[83/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_2.lean
+[84/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_3.lean
+[85/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_4.lean
+[86/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_5.lean
+[87/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_6.lean
+[88/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_7.lean
+[89/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_8.lean
+[90/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_9.lean
+[91/10464] NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+[92/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+[93/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+[94/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+[95/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+[96/10464] NineSeparatedSubsetSums/PairPackedShard112Split.lean
+[97/10464] NineSeparatedSubsetSums/Cube.lean
+replay-clean.sh: line 42: 580414 Aborted                    timeout --kill-after=10 "$TIMEOUT_SEC" "$LEAN" -j1 -M"$MEMORY_MB" -R "$PWD" -o "$partial" "$source" > "replay-logs/${source##*/}.log" 2>&1
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+
+## Replay segment 4 (RESUME=1 after the previous repair)
+start 2026-12-01T15:11:08Z
+2de8b54499c4e07477dfe0139c5805203daf6cca1f25e05d472a4ed75163eb5a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh
+82ac356cff4ad3527481c5949f07c5f9f27c262168ffbab39f92dfb1f56faa47  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+99366ace11f93d4bc404733de50b11fed3ac49e2be86879afb9d4ab56779dabb  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=1
+[1/10464] NineSeparatedSubsetSums/SignedMoment.lean
+[2/10464] NineSeparatedSubsetSums/PairPackingDual.lean
+[3/10464] NineSeparatedSubsetSums/FourPointPrinciple.lean
+[4/10464] NineSeparatedSubsetSums/SubsetMask.lean
+[5/10464] NineSeparatedSubsetSums/DifferenceMask.lean
+[6/10464] NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+[7/10464] NineSeparatedSubsetSums/PackingMoment.lean
+[8/10464] NineSeparatedSubsetSums/IntegerMomentBridge.lean
+[9/10464] NineSeparatedSubsetSums/SearchPruning.lean
+[10/10464] NineSeparatedSubsetSums/IntegerSearchSound.lean
+[11/10464] NineSeparatedSubsetSums/IntegerSearchInput.lean
+[12/10464] NineSeparatedSubsetSums/PairPackingWeights.lean
+[13/10464] NineSeparatedSubsetSums/FourPointActual.lean
+[14/10464] NineSeparatedSubsetSums/FourPointSymmetry.lean
+[15/10464] NineSeparatedSubsetSums/FourPoint113Tables.lean
+[16/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+[17/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+[18/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+[19/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+[20/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+[21/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+[22/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+[23/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+[24/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+[25/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+[26/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+[27/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+[28/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+[29/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+[30/10464] NineSeparatedSubsetSums/FourPointBudget.lean
+[31/10464] NineSeparatedSubsetSums/FourPoint113Budget0.lean
+[32/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+[33/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+[34/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+[35/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+[36/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+[37/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+[38/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+[39/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+[40/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+[41/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+[42/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+[43/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+[44/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+[45/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+[46/10464] NineSeparatedSubsetSums/FourPoint113Budget1.lean
+[47/10464] NineSeparatedSubsetSums/FourPoint113Checked.lean
+[48/10464] NineSeparatedSubsetSums/CapacityWindow.lean
+[49/10464] NineSeparatedSubsetSums/FinalTwoSearch.lean
+[50/10464] NineSeparatedSubsetSums/IntegerShards.lean
+[51/10464] NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean
+[52/10464] NineSeparatedSubsetSums/PairPackingWindowedCap.lean
+[53/10464] NineSeparatedSubsetSums/FourPoint113Shard.lean
+[54/10464] NineSeparatedSubsetSums/PairPackedShardsThrough103.lean
+[55/10464] NineSeparatedSubsetSums/PairPackedShard104.lean
+[56/10464] NineSeparatedSubsetSums/PairPackedShard105.lean
+[57/10464] NineSeparatedSubsetSums/PairPackedShard106.lean
+[58/10464] NineSeparatedSubsetSums/PairPackedShard107.lean
+[59/10464] NineSeparatedSubsetSums/PairPackedShard108.lean
+[60/10464] NineSeparatedSubsetSums/PairPackedShard109.lean
+[61/10464] NineSeparatedSubsetSums/PairPackingThirdSplit.lean
+[62/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_0.lean
+[63/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_1.lean
+[64/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_2.lean
+[65/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_3.lean
+[66/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_4.lean
+[67/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_5.lean
+[68/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_6.lean
+[69/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_7.lean
+[70/10464] NineSeparatedSubsetSums/PairPackedShard110Split.lean
+[71/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_0.lean
+[72/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_1.lean
+[73/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_2.lean
+[74/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_3.lean
+[75/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_4.lean
+[76/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_5.lean
+[77/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_6.lean
+[78/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_7.lean
+[79/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_8.lean
+[80/10464] NineSeparatedSubsetSums/PairPackedShard111Split.lean
+[81/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_0.lean
+[82/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_1.lean
+[83/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_2.lean
+[84/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_3.lean
+[85/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_4.lean
+[86/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_5.lean
+[87/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_6.lean
+[88/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_7.lean
+[89/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_8.lean
+[90/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_9.lean
+[91/10464] NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+[92/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+[93/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+[94/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+[95/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+[96/10464] NineSeparatedSubsetSums/PairPackedShard112Split.lean
+[97/10464] NineSeparatedSubsetSums/Cube.lean
+[98/10464] NineSeparatedSubsetSums/Weighted.lean
+[99/10464] NineSeparatedSubsetSums/ScoreRanking.lean
+[100/10464] NineSeparatedSubsetSums/CubeFinsetEncoding.lean
+[101/10464] NineSeparatedSubsetSums/ReindexWeights.lean
+[102/10464] NineSeparatedSubsetSums/FinsetDirection.lean
+[103/10464] NineSeparatedSubsetSums/ProjectionCount.lean
+[104/10464] NineSeparatedSubsetSums/ProjectionLift.lean
+NineSeparatedSubsetSums/ProjectionLift.lean:15:58: error: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+NineSeparatedSubsetSums/ProjectionLift.lean:15:68: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+NineSeparatedSubsetSums/ProjectionLift.lean:15:58: error: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+NineSeparatedSubsetSums/ProjectionLift.lean:15:68: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+NineSeparatedSubsetSums/ProjectionLift.lean:38:46: error: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+NineSeparatedSubsetSums/ProjectionLift.lean:44:46: error: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+NineSeparatedSubsetSums/ProjectionLift.lean:44:56: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+NineSeparatedSubsetSums/ProjectionLift.lean:48:26: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+'NineSeparatedSubsetSums.lift_exists_iff_in_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.two_lifts_only_at_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.projected_edge_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Replay segment 5 (RESUME=1 after the previous repair)
+start 2026-12-01T15:12:41Z
+2de8b54499c4e07477dfe0139c5805203daf6cca1f25e05d472a4ed75163eb5a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh
+82ac356cff4ad3527481c5949f07c5f9f27c262168ffbab39f92dfb1f56faa47  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+682b8254d5922c0fed3cc397b426bfe940299f98a08926df3aff09bae6a825e9  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=1
+[1/10464] NineSeparatedSubsetSums/SignedMoment.lean
+[2/10464] NineSeparatedSubsetSums/PairPackingDual.lean
+[3/10464] NineSeparatedSubsetSums/FourPointPrinciple.lean
+[4/10464] NineSeparatedSubsetSums/SubsetMask.lean
+[5/10464] NineSeparatedSubsetSums/DifferenceMask.lean
+[6/10464] NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+[7/10464] NineSeparatedSubsetSums/PackingMoment.lean
+[8/10464] NineSeparatedSubsetSums/IntegerMomentBridge.lean
+[9/10464] NineSeparatedSubsetSums/SearchPruning.lean
+[10/10464] NineSeparatedSubsetSums/IntegerSearchSound.lean
+[11/10464] NineSeparatedSubsetSums/IntegerSearchInput.lean
+[12/10464] NineSeparatedSubsetSums/PairPackingWeights.lean
+[13/10464] NineSeparatedSubsetSums/FourPointActual.lean
+[14/10464] NineSeparatedSubsetSums/FourPointSymmetry.lean
+[15/10464] NineSeparatedSubsetSums/FourPoint113Tables.lean
+[16/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+[17/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+[18/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+[19/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+[20/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+[21/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+[22/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+[23/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+[24/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+[25/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+[26/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+[27/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+[28/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+[29/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+[30/10464] NineSeparatedSubsetSums/FourPointBudget.lean
+[31/10464] NineSeparatedSubsetSums/FourPoint113Budget0.lean
+[32/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+[33/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+[34/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+[35/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+[36/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+[37/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+[38/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+[39/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+[40/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+[41/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+[42/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+[43/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+[44/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+[45/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+[46/10464] NineSeparatedSubsetSums/FourPoint113Budget1.lean
+[47/10464] NineSeparatedSubsetSums/FourPoint113Checked.lean
+[48/10464] NineSeparatedSubsetSums/CapacityWindow.lean
+[49/10464] NineSeparatedSubsetSums/FinalTwoSearch.lean
+[50/10464] NineSeparatedSubsetSums/IntegerShards.lean
+[51/10464] NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean
+[52/10464] NineSeparatedSubsetSums/PairPackingWindowedCap.lean
+[53/10464] NineSeparatedSubsetSums/FourPoint113Shard.lean
+[54/10464] NineSeparatedSubsetSums/PairPackedShardsThrough103.lean
+[55/10464] NineSeparatedSubsetSums/PairPackedShard104.lean
+[56/10464] NineSeparatedSubsetSums/PairPackedShard105.lean
+[57/10464] NineSeparatedSubsetSums/PairPackedShard106.lean
+[58/10464] NineSeparatedSubsetSums/PairPackedShard107.lean
+[59/10464] NineSeparatedSubsetSums/PairPackedShard108.lean
+[60/10464] NineSeparatedSubsetSums/PairPackedShard109.lean
+[61/10464] NineSeparatedSubsetSums/PairPackingThirdSplit.lean
+[62/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_0.lean
+[63/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_1.lean
+[64/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_2.lean
+[65/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_3.lean
+[66/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_4.lean
+[67/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_5.lean
+[68/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_6.lean
+[69/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_7.lean
+[70/10464] NineSeparatedSubsetSums/PairPackedShard110Split.lean
+[71/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_0.lean
+[72/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_1.lean
+[73/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_2.lean
+[74/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_3.lean
+[75/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_4.lean
+[76/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_5.lean
+[77/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_6.lean
+[78/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_7.lean
+[79/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_8.lean
+[80/10464] NineSeparatedSubsetSums/PairPackedShard111Split.lean
+[81/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_0.lean
+[82/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_1.lean
+[83/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_2.lean
+[84/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_3.lean
+[85/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_4.lean
+[86/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_5.lean
+[87/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_6.lean
+[88/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_7.lean
+[89/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_8.lean
+[90/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_9.lean
+[91/10464] NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+[92/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+[93/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+[94/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+[95/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+[96/10464] NineSeparatedSubsetSums/PairPackedShard112Split.lean
+[97/10464] NineSeparatedSubsetSums/Cube.lean
+[98/10464] NineSeparatedSubsetSums/Weighted.lean
+[99/10464] NineSeparatedSubsetSums/ScoreRanking.lean
+[100/10464] NineSeparatedSubsetSums/CubeFinsetEncoding.lean
+[101/10464] NineSeparatedSubsetSums/ReindexWeights.lean
+[102/10464] NineSeparatedSubsetSums/FinsetDirection.lean
+[103/10464] NineSeparatedSubsetSums/ProjectionCount.lean
+[104/10464] NineSeparatedSubsetSums/ProjectionLift.lean
+[105/10464] NineSeparatedSubsetSums/FinsetSlab.lean
+NineSeparatedSubsetSums/FinsetSlab.lean:56:8: error: automatically included section variable(s) unused in theorem `_private.NineSeparatedSubsetSums.FinsetSlab.0.NineSeparatedSubsetSums.slabScore_mono`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'NineSeparatedSubsetSums.slab_constancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.weight_slab_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Replay segment 6 (RESUME=1 after the previous repair)
+start 2026-12-01T15:13:53Z
+2de8b54499c4e07477dfe0139c5805203daf6cca1f25e05d472a4ed75163eb5a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh
+82ac356cff4ad3527481c5949f07c5f9f27c262168ffbab39f92dfb1f56faa47  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+7516caa49be6614b6f55c34ed70fca67ef1098e310c5304c2946a64fae091044  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=1
+[1/10464] NineSeparatedSubsetSums/SignedMoment.lean
+[2/10464] NineSeparatedSubsetSums/PairPackingDual.lean
+[3/10464] NineSeparatedSubsetSums/FourPointPrinciple.lean
+[4/10464] NineSeparatedSubsetSums/SubsetMask.lean
+[5/10464] NineSeparatedSubsetSums/DifferenceMask.lean
+[6/10464] NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+[7/10464] NineSeparatedSubsetSums/PackingMoment.lean
+[8/10464] NineSeparatedSubsetSums/IntegerMomentBridge.lean
+[9/10464] NineSeparatedSubsetSums/SearchPruning.lean
+[10/10464] NineSeparatedSubsetSums/IntegerSearchSound.lean
+[11/10464] NineSeparatedSubsetSums/IntegerSearchInput.lean
+[12/10464] NineSeparatedSubsetSums/PairPackingWeights.lean
+[13/10464] NineSeparatedSubsetSums/FourPointActual.lean
+[14/10464] NineSeparatedSubsetSums/FourPointSymmetry.lean
+[15/10464] NineSeparatedSubsetSums/FourPoint113Tables.lean
+[16/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+[17/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+[18/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+[19/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+[20/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+[21/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+[22/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+[23/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+[24/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+[25/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+[26/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+[27/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+[28/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+[29/10464] NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+[30/10464] NineSeparatedSubsetSums/FourPointBudget.lean
+[31/10464] NineSeparatedSubsetSums/FourPoint113Budget0.lean
+[32/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+[33/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+[34/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+[35/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+[36/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+[37/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+[38/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+[39/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+[40/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+[41/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+[42/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+[43/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+[44/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+[45/10464] NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+[46/10464] NineSeparatedSubsetSums/FourPoint113Budget1.lean
+[47/10464] NineSeparatedSubsetSums/FourPoint113Checked.lean
+[48/10464] NineSeparatedSubsetSums/CapacityWindow.lean
+[49/10464] NineSeparatedSubsetSums/FinalTwoSearch.lean
+[50/10464] NineSeparatedSubsetSums/IntegerShards.lean
+[51/10464] NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean
+[52/10464] NineSeparatedSubsetSums/PairPackingWindowedCap.lean
+[53/10464] NineSeparatedSubsetSums/FourPoint113Shard.lean
+[54/10464] NineSeparatedSubsetSums/PairPackedShardsThrough103.lean
+[55/10464] NineSeparatedSubsetSums/PairPackedShard104.lean
+[56/10464] NineSeparatedSubsetSums/PairPackedShard105.lean
+[57/10464] NineSeparatedSubsetSums/PairPackedShard106.lean
+[58/10464] NineSeparatedSubsetSums/PairPackedShard107.lean
+[59/10464] NineSeparatedSubsetSums/PairPackedShard108.lean
+[60/10464] NineSeparatedSubsetSums/PairPackedShard109.lean
+[61/10464] NineSeparatedSubsetSums/PairPackingThirdSplit.lean
+[62/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_0.lean
+[63/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_1.lean
+[64/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_2.lean
+[65/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_3.lean
+[66/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_4.lean
+[67/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_5.lean
+[68/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_6.lean
+[69/10464] NineSeparatedSubsetSums/PairPackedThirdTest110_7.lean
+[70/10464] NineSeparatedSubsetSums/PairPackedShard110Split.lean
+[71/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_0.lean
+[72/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_1.lean
+[73/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_2.lean
+[74/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_3.lean
+[75/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_4.lean
+[76/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_5.lean
+[77/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_6.lean
+[78/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_7.lean
+[79/10464] NineSeparatedSubsetSums/PairPackedThirdTest111_8.lean
+[80/10464] NineSeparatedSubsetSums/PairPackedShard111Split.lean
+[81/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_0.lean
+[82/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_1.lean
+[83/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_2.lean
+[84/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_3.lean
+[85/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_4.lean
+[86/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_5.lean
+[87/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_6.lean
+[88/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_7.lean
+[89/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_8.lean
+[90/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_9.lean
+[91/10464] NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+[92/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+[93/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+[94/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+[95/10464] NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+[96/10464] NineSeparatedSubsetSums/PairPackedShard112Split.lean
+[97/10464] NineSeparatedSubsetSums/Cube.lean
+[98/10464] NineSeparatedSubsetSums/Weighted.lean
+[99/10464] NineSeparatedSubsetSums/ScoreRanking.lean
+[100/10464] NineSeparatedSubsetSums/CubeFinsetEncoding.lean
+[101/10464] NineSeparatedSubsetSums/ReindexWeights.lean
+[102/10464] NineSeparatedSubsetSums/FinsetDirection.lean
+[103/10464] NineSeparatedSubsetSums/ProjectionCount.lean
+[104/10464] NineSeparatedSubsetSums/ProjectionLift.lean
+[105/10464] NineSeparatedSubsetSums/FinsetSlab.lean
+[106/10464] NineSeparatedSubsetSums/CriticalProjection.lean
+[107/10464] NineSeparatedSubsetSums/GapBlock.lean
+NineSeparatedSubsetSums/GapBlock.lean:33:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FloorRing ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'NineSeparatedSubsetSums.rank_difference_is_floor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+## Repairs applied to the stage, in order
+--- apply-narrow-1.log
+d2d45f3c8262034e71a1a0c4127dc58390195373e8c81be3d0f7f2d9bd357b70  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-narrow-imports.py
+840d1655d748c6fcd6ce82e32b3f6b9a1b194a9d751c367ede360c9fa8fe2553  NineSeparatedSubsetSums/Cube.lean
+15bf6e70e1df6a52d131ac9af3f3fe0aafd56645d75f1fb81e27d297a69c341f  NineSeparatedSubsetSums/FractionReflect.lean
+fc83ef546d7e8177818f65567b0d26e087f460e17652e9381666d8dc60a6a6a8  NineSeparatedSubsetSums/CriticalLiftedStep.lean
+5179fa8f20d032403bebd859f8ba8970ed2dd1efd4302b6d5db8dab05fcb3862  NineSeparatedSubsetSums/FloorErrors.lean
+8b83fa1cf8ba39d2433ad5660b48248fdccb3c060da0b64ace768e20fb9e30c2  NineSeparatedSubsetSums/RealReduction.lean
+99366ace11f93d4bc404733de50b11fed3ac49e2be86879afb9d4ab56779dabb  SHA256SUMS
+99366ace11f93d4bc404733de50b11fed3ac49e2be86879afb9d4ab56779dabb  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+--- apply-lint-2.log
+9a911583d62a5dd915999d9b4844cea150620d6a1c23f913513ce8ad0c4c47b8  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-lint-fixes.py
+72bdbe5a92b967fb3544e36c580f3ef903fe08f2f4720016ece3dc4a02655e46  NineSeparatedSubsetSums/ProjectionLift.lean
+682b8254d5922c0fed3cc397b426bfe940299f98a08926df3aff09bae6a825e9  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+--- apply-lint-3.log
+15588a60f055997d51e9f8ede11c4d6bbce35ca60ac402957727c164b3ab9805  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-lint-fixes.py
+142f3fd7d845203bfc7babb6085a5d380b5fdef0ae8b202829d944d45e792e49  NineSeparatedSubsetSums/FinsetSlab.lean
+7516caa49be6614b6f55c34ed70fca67ef1098e310c5304c2946a64fae091044  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+--- apply-narrow-2.log
+f8064b02e463096998bfa2d3954f0397d5217b782671a324100442bc7dd8c58b  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-narrow-imports.py
+5cd99d607499dfe1d2590e220d2073ee2dc73a3a936f52e28d2feda638e2df7e  NineSeparatedSubsetSums/GapBlock.lean
+5bc5fa41df4d32cd514f5376d4e5078515e383d2749250c7fdcf92639ae3b492  SHA256SUMS
+5bc5fa41df4d32cd514f5376d4e5078515e383d2749250c7fdcf92639ae3b492  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+
+## Fresh-extraction pipeline check (fresh-pipeline.sh)
+#!/usr/bin/env bash
+# Reproduce the current derivative from the frozen archive; no Lean process.
+set -euo pipefail
+repo=/mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149
+S=/var/tmp/claude-nine-rebuild
+F=$S/fresh-check
+rm -rf "$F"; mkdir "$F"
+echo 'b8568fd129b38a382fe7da6fda19f9f8e399df93fe7ab6f46172e31ed7b5136f  lean-real-149-source.tar.gz' | (cd "$S" && sha256sum --strict -c -)
+tar -xzf "$S/lean-real-149-source.tar.gz" -C "$F"
+cd "$F"
+python3 -B "$repo/stage-lean436-ite-compat.py" "$PWD" >/dev/null
+python3 -B "$repo/stage-lean436-lint-fixes.py" "$PWD" >/dev/null
+python3 -B "$repo/stage-lean436-narrow-imports.py" "$PWD" >/dev/null
+for ap in '0 1' '0 3' '1 1' '1 3'; do set -- $ap; python3 -B "$repo/stage-split-fourpoint113.py" "$PWD" --anchor $1 --part $2 >/dev/null; done
+python3 -B "$repo/stage-split-pairpackedthird.py" "$PWD" --a 112 --t 10 >/dev/null
+sha256sum --strict --quiet -c SHA256SUMS
+python3 source-closure.py AuditLowMemoryRealAssembly147.lean | cmp - BUILD_ORDER.txt
+sha256sum "$repo"/stage-*.py SHA256SUMS BUILD_ORDER.txt
+cmp SHA256SUMS "$S/stage/SHA256SUMS" && echo 'Fresh pipeline reproduces the stage manifest byte for byte.'
+--- output
+lean-real-149-source.tar.gz: OK
+faf942ba04e922787e4c6a75b712d8c9d63ec7123ce68500483fe1cefa5e33e5  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-ite-compat.py
+15588a60f055997d51e9f8ede11c4d6bbce35ca60ac402957727c164b3ab9805  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-lint-fixes.py
+f8064b02e463096998bfa2d3954f0397d5217b782671a324100442bc7dd8c58b  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-lean436-narrow-imports.py
+82ac356cff4ad3527481c5949f07c5f9f27c262168ffbab39f92dfb1f56faa47  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+944725495c9518be5f132a3cc96ceb01ddc30f76089728d45ea63c6f1fc0d189  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-pairpackedthird.py
+5bc5fa41df4d32cd514f5376d4e5078515e383d2749250c7fdcf92639ae3b492  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+Fresh pipeline reproduces the stage manifest byte for byte.
+
+## Verified modules 97-107 in the strict replay
+5bc5fa41df4d32cd514f5376d4e5078515e383d2749250c7fdcf92639ae3b492  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+[97] NineSeparatedSubsetSums/Cube.lean
+840d1655d748c6fcd6ce82e32b3f6b9a1b194a9d751c367ede360c9fa8fe2553  NineSeparatedSubsetSums/Cube.lean
+cdebb946fab94432c6a23dbb03ea6bb78db6b968f68edc449d8393381f674ec1  NineSeparatedSubsetSums/Cube.olean
+[98] NineSeparatedSubsetSums/Weighted.lean
+df26e4547b4406a3def6860ddc6a606319bab1ff1773d4c28900ecd9f35ea9cb  NineSeparatedSubsetSums/Weighted.lean
+0e9316c560c3c9facc1401acddabda0559abe62983e463c9b9da491b13c4911f  NineSeparatedSubsetSums/Weighted.olean
+'NineSeparatedSubsetSums.near_weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.accumulate_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+[99] NineSeparatedSubsetSums/ScoreRanking.lean
+082644564fd7c7a3b5ef4c4d2f02f22cdfb959e5cda09244a96ffd619a5922a3  NineSeparatedSubsetSums/ScoreRanking.lean
+7cacec67917af8f4fa6bc661c91b2be1e1ddaf43a36da62c05e3c04b07d63d6d  NineSeparatedSubsetSums/ScoreRanking.olean
+'NineSeparatedSubsetSums.sortedScoreModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.weightedFinsetRankModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.exists_weighted_rank_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+[100] NineSeparatedSubsetSums/CubeFinsetEncoding.lean
+dcd567c4b08df5213a1fe4023985b7519eddce82bb168868a7ca98c421637c9a  NineSeparatedSubsetSums/CubeFinsetEncoding.lean
+b1ea14c9cb5f8ace456abacbb0ff6cc2ed4d0bb9f5d878cbd2d156c670cf7fff  NineSeparatedSubsetSums/CubeFinsetEncoding.olean
+'NineSeparatedSubsetSums.cubeFinsetEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.weighted_eq_sum_cubeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.weighted_cubeSlice_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.actualSubsetCubeRankModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.actualSubsetCubeRank_sliced' depends on axioms: [propext, Classical.choice, Quot.sound]
+[101] NineSeparatedSubsetSums/ReindexWeights.lean
+fc3cdd93c6f3ba9a936599f59574be3df424dde60c4c7235c6df329f433ba291  NineSeparatedSubsetSums/ReindexWeights.lean
+eee64d113f761fd9901ae2f9b5c49ccf41f28795eb6ba582e375d65c11c3ba0d  NineSeparatedSubsetSums/ReindexWeights.olean
+'NineSeparatedSubsetSums.subset_separation_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.reindex_max_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.earlier_le_last_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+[102] NineSeparatedSubsetSums/FinsetDirection.lean
+ddeb9c839793d6f38a0e7c42b7c4244388f4f95917ef9ea6b85f7c44cdba7023  NineSeparatedSubsetSums/FinsetDirection.lean
+f62b75888fba2180d875b8cfcc25c83672800ee823bb6b097fb2d8f356875cdf  NineSeparatedSubsetSums/FinsetDirection.olean
+'NineSeparatedSubsetSums.directionEdge_of_large_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+[103] NineSeparatedSubsetSums/ProjectionCount.lean
+0c368662b180ad09ce439f87f767badb6ed8ddc17d657e1932d797f1f6887dc3  NineSeparatedSubsetSums/ProjectionCount.lean
+a61ce43d8b52c69536a97f184e77cc0f65b47012a745afea101af8878cf7c532  NineSeparatedSubsetSums/ProjectionCount.olean
+'NineSeparatedSubsetSums.project_card_of_unique_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.large_product_has_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+[104] NineSeparatedSubsetSums/ProjectionLift.lean
+72bdbe5a92b967fb3544e36c580f3ef903fe08f2f4720016ece3dc4a02655e46  NineSeparatedSubsetSums/ProjectionLift.lean
+6b8204e45fb21014cef6c62c4a58bcd8ffbd2d8f8c886fecaf023e767d1cc3f3  NineSeparatedSubsetSums/ProjectionLift.olean
+'NineSeparatedSubsetSums.lift_exists_iff_in_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.two_lifts_only_at_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.projected_edge_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+[105] NineSeparatedSubsetSums/FinsetSlab.lean
+142f3fd7d845203bfc7babb6085a5d380b5fdef0ae8b202829d944d45e792e49  NineSeparatedSubsetSums/FinsetSlab.lean
+ebd1c061aad4fd33e33416eef7b317bcb2a0dc500a7bc82e838616ef7967b2de  NineSeparatedSubsetSums/FinsetSlab.olean
+'NineSeparatedSubsetSums.slab_constancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.weight_slab_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+[106] NineSeparatedSubsetSums/CriticalProjection.lean
+14740010278b48ca92232c48d26dfef57e2c215965019d7e7854787acd4603c3  NineSeparatedSubsetSums/CriticalProjection.lean
+77dd773953af9ee34135debed3ca67b95284ccd5a67de0157cd8ce9554c40b2a  NineSeparatedSubsetSums/CriticalProjection.olean
+'NineSeparatedSubsetSums.critical_projection_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.critical_projection_has_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+[107] NineSeparatedSubsetSums/GapBlock.lean
+5cd99d607499dfe1d2590e220d2073ee2dc73a3a936f52e28d2feda638e2df7e  NineSeparatedSubsetSums/GapBlock.lean
+5a4e41be641663c10d8a0657fb4fdb47aac840af86565951868b171c071620ec  NineSeparatedSubsetSums/GapBlock.olean
+'NineSeparatedSubsetSums.rank_difference_is_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

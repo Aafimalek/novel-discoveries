@@ -1,0 +1,431 @@
+# Claude fresh strict replay: PairPackedThirdTest112_10 split
+## Resumed run after the push_neg repair (RESUME=1), stopped at module 91
+start 2026-12-01T15:00:29Z
+2de8b54499c4e07477dfe0139c5805203daf6cca1f25e05d472a4ed75163eb5a  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/replay-clean-guarded.sh
+82ac356cff4ad3527481c5949f07c5f9f27c262168ffbab39f92dfb1f56faa47  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-fourpoint113.py
+replay-clean.sh: OK
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /var/tmp/codex-euler-lean-v436/verified/lean-4.36.0-linux/bin/lean
+d858a03ab1435df08c6ce56950e2b286b8a58db9fb40e351578fd54e79de025e  SHA256SUMS
+d612cce992ef3f583490e5ac26777292fc2e12cea35063780c39b47a3b0f55f2  BUILD_ORDER.txt
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib and dependency objects: /var/tmp/codex-euler-lean-v436/mathlib-libs/LeanSearchClient:/var/tmp/codex-euler-lean-v436/mathlib-libs/Qq:/var/tmp/codex-euler-lean-v436/mathlib-libs/aesop:/var/tmp/codex-euler-lean-v436/mathlib-libs/batteries:/var/tmp/codex-euler-lean-v436/mathlib-libs/importGraph:/var/tmp/codex-euler-lean-v436/mathlib-libs/mathlib:/var/tmp/codex-euler-lean-v436/mathlib-libs/plausible:/var/tmp/codex-euler-lean-v436/mathlib-libs/proofwidgets
+Strict frozen replay, Lean -j1 -M2450 -DwarningAsError=true, RESUME=1
+[1/10460] NineSeparatedSubsetSums/SignedMoment.lean
+[2/10460] NineSeparatedSubsetSums/PairPackingDual.lean
+[3/10460] NineSeparatedSubsetSums/FourPointPrinciple.lean
+[4/10460] NineSeparatedSubsetSums/SubsetMask.lean
+[5/10460] NineSeparatedSubsetSums/DifferenceMask.lean
+[6/10460] NineSeparatedSubsetSums/ConstructDifferenceMask.lean
+[7/10460] NineSeparatedSubsetSums/PackingMoment.lean
+[8/10460] NineSeparatedSubsetSums/IntegerMomentBridge.lean
+[9/10460] NineSeparatedSubsetSums/SearchPruning.lean
+[10/10460] NineSeparatedSubsetSums/IntegerSearchSound.lean
+[11/10460] NineSeparatedSubsetSums/IntegerSearchInput.lean
+[12/10460] NineSeparatedSubsetSums/PairPackingWeights.lean
+[13/10460] NineSeparatedSubsetSums/FourPointActual.lean
+[14/10460] NineSeparatedSubsetSums/FourPointSymmetry.lean
+[15/10460] NineSeparatedSubsetSums/FourPoint113Tables.lean
+[16/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part0.lean
+[17/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk0.lean
+[18/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk24.lean
+[19/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk48.lean
+[20/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk72.lean
+[21/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1Chunk96.lean
+[22/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part1.lean
+[23/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part2.lean
+[24/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk0.lean
+[25/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk24.lean
+[26/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk48.lean
+[27/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk72.lean
+[28/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3Chunk96.lean
+[29/10460] NineSeparatedSubsetSums/FourPoint113Anchor0Part3.lean
+[30/10460] NineSeparatedSubsetSums/FourPointBudget.lean
+[31/10460] NineSeparatedSubsetSums/FourPoint113Budget0.lean
+[32/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part0.lean
+[33/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk0.lean
+[34/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk24.lean
+[35/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk48.lean
+[36/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk72.lean
+[37/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1Chunk96.lean
+[38/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part1.lean
+[39/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part2.lean
+[40/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk0.lean
+[41/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk24.lean
+[42/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk48.lean
+[43/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk72.lean
+[44/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3Chunk96.lean
+[45/10460] NineSeparatedSubsetSums/FourPoint113Anchor1Part3.lean
+[46/10460] NineSeparatedSubsetSums/FourPoint113Budget1.lean
+[47/10460] NineSeparatedSubsetSums/FourPoint113Checked.lean
+[48/10460] NineSeparatedSubsetSums/CapacityWindow.lean
+[49/10460] NineSeparatedSubsetSums/FinalTwoSearch.lean
+[50/10460] NineSeparatedSubsetSums/IntegerShards.lean
+[51/10460] NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean
+[52/10460] NineSeparatedSubsetSums/PairPackingWindowedCap.lean
+[53/10460] NineSeparatedSubsetSums/FourPoint113Shard.lean
+[54/10460] NineSeparatedSubsetSums/PairPackedShardsThrough103.lean
+[55/10460] NineSeparatedSubsetSums/PairPackedShard104.lean
+[56/10460] NineSeparatedSubsetSums/PairPackedShard105.lean
+[57/10460] NineSeparatedSubsetSums/PairPackedShard106.lean
+[58/10460] NineSeparatedSubsetSums/PairPackedShard107.lean
+[59/10460] NineSeparatedSubsetSums/PairPackedShard108.lean
+[60/10460] NineSeparatedSubsetSums/PairPackedShard109.lean
+[61/10460] NineSeparatedSubsetSums/PairPackingThirdSplit.lean
+[62/10460] NineSeparatedSubsetSums/PairPackedThirdTest110_0.lean
+[63/10460] NineSeparatedSubsetSums/PairPackedThirdTest110_1.lean
+[64/10460] NineSeparatedSubsetSums/PairPackedThirdTest110_2.lean
+[65/10460] NineSeparatedSubsetSums/PairPackedThirdTest110_3.lean
+[66/10460] NineSeparatedSubsetSums/PairPackedThirdTest110_4.lean
+[67/10460] NineSeparatedSubsetSums/PairPackedThirdTest110_5.lean
+[68/10460] NineSeparatedSubsetSums/PairPackedThirdTest110_6.lean
+[69/10460] NineSeparatedSubsetSums/PairPackedThirdTest110_7.lean
+[70/10460] NineSeparatedSubsetSums/PairPackedShard110Split.lean
+[71/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_0.lean
+[72/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_1.lean
+[73/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_2.lean
+[74/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_3.lean
+[75/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_4.lean
+[76/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_5.lean
+[77/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_6.lean
+[78/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_7.lean
+[79/10460] NineSeparatedSubsetSums/PairPackedThirdTest111_8.lean
+[80/10460] NineSeparatedSubsetSums/PairPackedShard111Split.lean
+[81/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_0.lean
+[82/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_1.lean
+[83/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_2.lean
+[84/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_3.lean
+[85/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_4.lean
+[86/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_5.lean
+[87/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_6.lean
+[88/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_7.lean
+[89/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_8.lean
+[90/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_9.lean
+[91/10460] NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+replay-clean.sh: line 42: 579613 Aborted                    timeout --kill-after=10 "$TIMEOUT_SEC" "$LEAN" -j1 -M"$MEMORY_MB" -R "$PWD" -o "$partial" "$source" > "replay-logs/${source##*/}.log" 2>&1
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+
+## Per-branch probes of pairPackedFourthShard 112 10 u (overlay, strict, one Lean process)
+#!/usr/bin/env bash
+# usage: lean-test.sh ROOT MODULE_PATH [OUT]  -- strict, gated, single Lean process
+set -euo pipefail
+deps=/var/tmp/codex-euler-lean-v436
+lean=$deps/verified/lean-4.36.0-linux/bin/lean
+root=$1; src=$2; out=${3:-}
+export LEAN_PATH="$root:/var/tmp/claude-nine-rebuild/stage:$(cat $deps/native-lean-path)"
+while true; do
+  kb=$(/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoLogo -NoProfile -NonInteractive -Command '(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' </dev/null | tr -d '\r\n ')
+  [[ $kb =~ ^[0-9]+$ ]] || { echo 'Cannot read Windows FreePhysicalMemory' >&2; exit 3; }
+  (( kb >= 2500000 )) && break
+  echo "Windows FreePhysicalMemory $kb KB. Waiting 60 seconds."; sleep 60
+done
+echo "Windows FreePhysicalMemory $kb KB"
+cd "$root"
+args=(-j1 -M2450 -DwarningAsError=true -R "$root")
+[[ -n $out ]] && args+=(-o "$out")
+echo "timeout 600 nice -n 10 $lean ${args[*]} $src"
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M exit=%x' timeout 600 nice -n 10 "$lean" "${args[@]}" "$src" </dev/null
+u=0: theorem probe0 : pairPackedFourthShard 112 10 0 = false := by decide +kernel
+u=1: theorem probe1 : pairPackedFourthShard 112 10 1 = false := by decide +kernel
+u=2: theorem probe2 : pairPackedFourthShard 112 10 2 = false := by decide +kernel
+u=3: theorem probe3 : pairPackedFourthShard 112 10 3 = false := by decide +kernel
+u=4: theorem probe4 : pairPackedFourthShard 112 10 4 = false := by decide +kernel
+u=5: theorem probe5 : pairPackedFourthShard 112 10 5 = false := by decide +kernel
+u=6: theorem probe6 : pairPackedFourthShard 112 10 6 = false := by decide +kernel
+u=7: theorem probe7 : pairPackedFourthShard 112 10 7 = false := by decide +kernel
+u=8: theorem probe8 : pairPackedFourthShard 112 10 8 = false := by decide +kernel
+u=9: theorem probe9 : pairPackedFourthShard 112 10 9 = false := by decide +kernel
+u=10: theorem probe10 : pairPackedFourthShard 112 10 10 = false := by decide +kernel
+u=11: theorem probe11 : pairPackedFourthShard 112 10 11 = false := by decide +kernel
+(peak RSS KiB by u: 1763272 1765440 1767488 1771524 1778092 1788004 1796100 1814636 1840196 1871008 1891384 2064408)
+
+## Overlay check of the generated modules (LEAN_PATH = overlay : stage : Mathlib)
+'NineSeparatedSubsetSums.pairPackedThirdShard_false_of_fourth' depends on axioms: [propext, Quot.sound]
+elapsed_s=1.51 peak_rss_kib=1780064 exit=0
+8bd42c2fff214e96466c00cf7a539daff093dae2d11e45fd95b15e4b16020890  NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+366b578df1c5118522542995c11e459b9b386df803c658c06b62d21865c4798a  NineSeparatedSubsetSums/PairPackedFourthSplit.olean
+'pairPackedThirdTest112_10Chunk0' depends on axioms: [propext]
+elapsed_s=3.46 peak_rss_kib=1989856 exit=0
+8468328b2cd042f271570e12cbc8f489ccb6a766b985ad3f69b79eb79a1fa548  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+f66af06cbaf942ccf49b18b2dafaee4b3bdfdfe23b332abdd1a6be39cdcb1cc2  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.olean
+'pairPackedThirdTest112_10Chunk9' depends on axioms: [propext]
+elapsed_s=3.17 peak_rss_kib=2002460 exit=0
+6d053a433f51db8d6c86ad1888abb6f0cb0a81a84521b61ee74250a424d60cf7  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+c245842a8e995621cd5d99cc2567b998aa32149aa62c5dd36458542a8074143a  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.olean
+'pairPackedThirdTest112_10Chunk11' depends on axioms: [propext]
+elapsed_s=3.40 peak_rss_kib=2066164 exit=0
+89af16c727af28bbd7ae2850a454d4fa6b1c3cff7fb165c2aef5d4a6f3665836  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+edc52c3944d1065bbab47ba750630b1f0e807661c1467288107ef5a8e03fd168  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.olean
+'pairPackedThirdTest112_10' depends on axioms: [propext, Quot.sound]
+elapsed_s=1.33 peak_rss_kib=1777152 exit=0
+5ec89a4a87949c53ba6aca5a1e2d1ba345700c157e4b9f1a299f7633efaa8108  NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+c938178a1734f1f9a0175f1a1bd231ff1de34c6928aa079eabe2261a5bc1c259  NineSeparatedSubsetSums/PairPackedThirdTest112_10.olean
+
+## Statement check: original vs recomposed PairPackedThirdTest112_10 (diff touches only imports and proof)
+60d3b95658e8a771fd075ae4aca35fd83b0a31185d5edef3ceefdad108626d4e  /var/tmp/claude-nine-rebuild/orig/NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+1a2,6
+> import NineSeparatedSubsetSums.PairPackedFourthSplit
+> import Lean.Elab.Tactic.Omega
+> import NineSeparatedSubsetSums.PairPackedThirdTest112_10Chunk0
+> import NineSeparatedSubsetSums.PairPackedThirdTest112_10Chunk9
+> import NineSeparatedSubsetSums.PairPackedThirdTest112_10Chunk11
+5c10,36
+< theorem pairPackedThirdTest112_10 : pairPackedThirdShard 112 10 = false := by decide +kernel
+---
+> theorem pairPackedThirdTest112_10 : pairPackedThirdShard 112 10 = false := by
+>   apply pairPackedThirdShard_false_of_fourth
+>   intro u hu
+>   have hcount : pairPackedFourthCount 112 10 = 12 := by decide +kernel
+>   rw [hcount] at hu
+>   by_cases h0 : u < 9
+>   · let j : Fin 9 := ⟨u - 0, by omega⟩
+>     have hj : j.val + 0 = u := by
+>       change u - 0 + 0 = u
+>       omega
+>     rw [← hj]
+>     exact pairPackedThirdTest112_10Chunk0 j
+>   ·
+>     by_cases h1 : u < 11
+>     · let j : Fin 2 := ⟨u - 9, by omega⟩
+>       have hj : j.val + 9 = u := by
+>         change u - 9 + 9 = u
+>         omega
+>       rw [← hj]
+>       exact pairPackedThirdTest112_10Chunk9 j
+>     ·
+>       let j : Fin 1 := ⟨u - 11, by omega⟩
+>       have hj : j.val + 11 = u := by
+>         change u - 11 + 11 = u
+>         omega
+>       rw [← hj]
+>       exact pairPackedThirdTest112_10Chunk11 j
+
+## Stage update (apply-ppt.sh --a 112 --t 10), then RESUME=1
+#!/usr/bin/env bash
+# Apply a pinned PairPackedThirdTest split to the partially built Claude stage.
+set -euo pipefail
+repo=/mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149
+cd /var/tmp/claude-nine-rebuild/stage
+sha256sum --strict --quiet -c SHA256SUMS
+sha256sum "$repo/stage-split-pairpackedthird.py"
+python3 -B "$repo/stage-split-pairpackedthird.py" "$PWD" "$@"
+sha256sum --strict --quiet -c SHA256SUMS
+python3 source-closure.py AuditLowMemoryRealAssembly147.lean | cmp - BUILD_ORDER.txt
+sha256sum SHA256SUMS BUILD_ORDER.txt
+--- output
+944725495c9518be5f132a3cc96ceb01ddc30f76089728d45ea63c6f1fc0d189  /mnt/c/Users/aafim/Downloads/Novel-discoveries/nd-worktrees/nine-lean-rebuild/nine-separated-subset-sums/verification/lean-real-149/stage-split-pairpackedthird.py
+8bd42c2fff214e96466c00cf7a539daff093dae2d11e45fd95b15e4b16020890  NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+8468328b2cd042f271570e12cbc8f489ccb6a766b985ad3f69b79eb79a1fa548  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+6d053a433f51db8d6c86ad1888abb6f0cb0a81a84521b61ee74250a424d60cf7  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+89af16c727af28bbd7ae2850a454d4fa6b1c3cff7fb165c2aef5d4a6f3665836  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+5ec89a4a87949c53ba6aca5a1e2d1ba345700c157e4b9f1a299f7633efaa8108  NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+4 imports added, 10464 total Lean sources
+777149c31430f5a51a5dadd7638929f633d56433f2d01b3bbea2227a94f344e4  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+
+## Verified modules 50-96 in the strict replay
+777149c31430f5a51a5dadd7638929f633d56433f2d01b3bbea2227a94f344e4  SHA256SUMS
+b38148cd48db56b43073792e3ce29cc9bcea573b20b465e3bd947e4138f0cdcf  BUILD_ORDER.txt
+[50] NineSeparatedSubsetSums/IntegerShards.lean
+b48972d63c0bf06fd906ce55921b2f1146f1944181de2232bea5fe250be8118a  NineSeparatedSubsetSums/IntegerShards.lean
+9cdc0b80f6fbbeb52fa5de4f5e2a63cb507288d139cd4e33bdbb180199182ea3  NineSeparatedSubsetSums/IntegerShards.olean
+'NineSeparatedSubsetSums.integer_counterexample_hits_shard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineSeparatedSubsetSums.integer_max148_excluded_of_shards' depends on axioms: [propext, Classical.choice, Quot.sound]
+[51] NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean
+6227cee381a43e11316dfebfe8f2428bb9e25608522ba6f3ab8153a5147ff79c  NineSeparatedSubsetSums/IntegerSearchWindowedCap.lean
+dffbec9a7aa00e139dc5bd6136524cb978c23791e1d2c72178f19ed70ee52d4b  NineSeparatedSubsetSums/IntegerSearchWindowedCap.olean
+'NineSeparatedSubsetSums.counterexample_hits_windowed_cap_shard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NineSeparatedSubsetSums.integer_max148_excluded_of_windowed_cap_shards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NineSeparatedSubsetSums.searchWindowedCap_true_of_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[52] NineSeparatedSubsetSums/PairPackingWindowedCap.lean
+1ecf90690227a2bc374799d7baec5994367836e6e716e1ae4c16ff13213949bc  NineSeparatedSubsetSums/PairPackingWindowedCap.lean
+e1debd08dd3c793a3234379053a5704b3b4f4abf1d9fd42344c322915179cd46  NineSeparatedSubsetSums/PairPackingWindowedCap.olean
+'NineSeparatedSubsetSums.counterexample_hits_pair_packed_shard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NineSeparatedSubsetSums.integer_max148_excluded_of_pair_packed_shards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[53] NineSeparatedSubsetSums/FourPoint113Shard.lean
+814a355dcd49f323abe28a41985104c579219a4523151635b3e261174a4d8197  NineSeparatedSubsetSums/FourPoint113Shard.lean
+d969c78f089cabaf142d833e489035b101c0fe9fdad3be1f3a7f37e335c96c6b  NineSeparatedSubsetSums/FourPoint113Shard.olean
+'NineSeparatedSubsetSums.fourPointWindow113_false' depends on axioms: [propext]
+'NineSeparatedSubsetSums.fourPoint113_no_descending_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+[54] NineSeparatedSubsetSums/PairPackedShardsThrough103.lean
+dabe84c463e989f16da2ad1155079e7dddb649bdcf56ee402d092b517e737bf4  NineSeparatedSubsetSums/PairPackedShardsThrough103.lean
+f120bc5c51da71c1e681bdadc80efa5fb83a095c07cf95aa29a3fd6b171fad75  NineSeparatedSubsetSums/PairPackedShardsThrough103.olean
+'pairPackedShardsThrough103' depends on axioms: [propext]
+[55] NineSeparatedSubsetSums/PairPackedShard104.lean
+5910c5cea67be5ac582e2cef11a4d18a613f69da828f46db30cc5b2a0219c932  NineSeparatedSubsetSums/PairPackedShard104.lean
+ca63796f43babf0a02526b45be2a9941bb3b96d7d8aefd52ead6a68b220ae8ba  NineSeparatedSubsetSums/PairPackedShard104.olean
+'pairPackedShard104' depends on axioms: [propext]
+[56] NineSeparatedSubsetSums/PairPackedShard105.lean
+3544914b6a3a0d06490eb90679f523ca90b0ab1fc8b8bfc128675993d993ce21  NineSeparatedSubsetSums/PairPackedShard105.lean
+e42e37d188e5d568bcb3c6962b605ff7157f23e88ad29875d5c6c4f52fdfd7cc  NineSeparatedSubsetSums/PairPackedShard105.olean
+'pairPackedShard105' depends on axioms: [propext]
+[57] NineSeparatedSubsetSums/PairPackedShard106.lean
+013cf26dafdef3b8842a8640707d4f31316ae047250cb295727e3d10988066e8  NineSeparatedSubsetSums/PairPackedShard106.lean
+71099121262a78493a15567846b5cceacb69aa1590b90e5a5b0cf8ec52486e0d  NineSeparatedSubsetSums/PairPackedShard106.olean
+'pairPackedShard106' depends on axioms: [propext]
+[58] NineSeparatedSubsetSums/PairPackedShard107.lean
+19397797d57772b9c51e4f2e0de88e4d2386230bc83462f64602cd68336d7627  NineSeparatedSubsetSums/PairPackedShard107.lean
+9cae21aa86b01a780bb0f958de7c9ca874b55f0fa86729ba350d1689383dee2e  NineSeparatedSubsetSums/PairPackedShard107.olean
+'pairPackedShard107' depends on axioms: [propext]
+[59] NineSeparatedSubsetSums/PairPackedShard108.lean
+2e05a22ea34755756d0fb7acec05596fb9d682858453e39a302b2427d83678df  NineSeparatedSubsetSums/PairPackedShard108.lean
+95b97dc4e58ab2bb2bc9a440cf0fe6e415e7f9a2a6b631d7bee81afc61d3b1f3  NineSeparatedSubsetSums/PairPackedShard108.olean
+'pairPackedShard108' depends on axioms: [propext]
+[60] NineSeparatedSubsetSums/PairPackedShard109.lean
+b40e4a33b87ae7580975556f3a99a140441c87d20d67179f74bff6595dbba1dc  NineSeparatedSubsetSums/PairPackedShard109.lean
+fbbd148e3542cbc09d3a3f5866262b4d103fba249f413691325913f22770c904  NineSeparatedSubsetSums/PairPackedShard109.olean
+'pairPackedShard109' depends on axioms: [propext]
+[61] NineSeparatedSubsetSums/PairPackingThirdSplit.lean
+35ad22d213f5549026401bf55f9664c4a1328b2d10e48e040c291370165dc6a4  NineSeparatedSubsetSums/PairPackingThirdSplit.lean
+7083e80d04cdbe66577aaa2c429f40ac79d853d63a808d1b5d457baf5dc1683f  NineSeparatedSubsetSums/PairPackingThirdSplit.olean
+'NineSeparatedSubsetSums.pairPackedThirdShard_of_second_true' depends on axioms: [propext, Quot.sound]
+'NineSeparatedSubsetSums.pairPackedSecondFalse_of_third' depends on axioms: [propext, Quot.sound]
+[62] NineSeparatedSubsetSums/PairPackedThirdTest110_0.lean
+e4759d4b4eadcb1a0923eafb30c60375ed1918e1e31b49a5345574a7e542cd1c  NineSeparatedSubsetSums/PairPackedThirdTest110_0.lean
+8f2cdec3599304c277995e7dc37772b3c2503b836f032ddaa34e6711de9d1d9c  NineSeparatedSubsetSums/PairPackedThirdTest110_0.olean
+'pairPackedThirdTest110_0' depends on axioms: [propext]
+[63] NineSeparatedSubsetSums/PairPackedThirdTest110_1.lean
+e883385e58eb9a965b2d5cc1861677537ace5b1f6f375f6af6af8c4724b85fa7  NineSeparatedSubsetSums/PairPackedThirdTest110_1.lean
+e8be7dcd4e97060b068c3a8d02b90979be0ae9f5941fac01f828fe84f9dad3e7  NineSeparatedSubsetSums/PairPackedThirdTest110_1.olean
+'pairPackedThirdTest110_1' depends on axioms: [propext]
+[64] NineSeparatedSubsetSums/PairPackedThirdTest110_2.lean
+4d2bcb7ae7d42ff2a7725bffc0aa55c64967653360f7f597dc9e288056b2fe8a  NineSeparatedSubsetSums/PairPackedThirdTest110_2.lean
+517a0dde7dc1f3f1fa4d69f6cb43a818cafb5d6f48189481478a4ab22cdd63fc  NineSeparatedSubsetSums/PairPackedThirdTest110_2.olean
+'pairPackedThirdTest110_2' depends on axioms: [propext]
+[65] NineSeparatedSubsetSums/PairPackedThirdTest110_3.lean
+aeca92aa8e7a58c499043ad5c9ed0bba08bfb54fda171b1fb0b571d52dc1bb2f  NineSeparatedSubsetSums/PairPackedThirdTest110_3.lean
+ca6f7b95f261d07fb816f4e97ec11a63cad020ac9acaabb130305688ec2b9a30  NineSeparatedSubsetSums/PairPackedThirdTest110_3.olean
+'pairPackedThirdTest110_3' depends on axioms: [propext]
+[66] NineSeparatedSubsetSums/PairPackedThirdTest110_4.lean
+2a8c1b9136b2bffaf2883b9c55ebc5fb1f0857920e688ddd3621972ef6f7dac3  NineSeparatedSubsetSums/PairPackedThirdTest110_4.lean
+bca9b59c5194df47ee2fdd03a8ab8df24ab5c7ca1496bf4d34cbfd2060550d1c  NineSeparatedSubsetSums/PairPackedThirdTest110_4.olean
+'pairPackedThirdTest110_4' depends on axioms: [propext]
+[67] NineSeparatedSubsetSums/PairPackedThirdTest110_5.lean
+4b29fa7da163fe762987e88699f6263316e38936adbdf18f66f3a4aa2451322f  NineSeparatedSubsetSums/PairPackedThirdTest110_5.lean
+fa4a04a9c2ef209baff3a4fecc63e76c0669013978eb63a74700846d56b1fe0f  NineSeparatedSubsetSums/PairPackedThirdTest110_5.olean
+'pairPackedThirdTest110_5' depends on axioms: [propext]
+[68] NineSeparatedSubsetSums/PairPackedThirdTest110_6.lean
+b85e9b9a33a93307f21fefbd6d6ab236ce88c08bcb7abcf59690928468f72519  NineSeparatedSubsetSums/PairPackedThirdTest110_6.lean
+57fe026891cafbba0f48a1e43f84a9cd58138eeea855dbc9e8d141140a63c6d4  NineSeparatedSubsetSums/PairPackedThirdTest110_6.olean
+'pairPackedThirdTest110_6' depends on axioms: [propext]
+[69] NineSeparatedSubsetSums/PairPackedThirdTest110_7.lean
+7774523597819c1d05bbdb248ff8a57852b8ac5c962e70a314d09798bec61dc0  NineSeparatedSubsetSums/PairPackedThirdTest110_7.lean
+2797dc67c20ce85ff526b443be610f6a0daf77dbda900f4dad24ab25138bc334  NineSeparatedSubsetSums/PairPackedThirdTest110_7.olean
+'pairPackedThirdTest110_7' depends on axioms: [propext]
+[70] NineSeparatedSubsetSums/PairPackedShard110Split.lean
+d14311870b7fd3ae357807340d7c281050eef8b115c7c3caef2e840c7ea833e2  NineSeparatedSubsetSums/PairPackedShard110Split.lean
+1dd32d76f7d5f834a1a6a0aeef4ff654d1cf7d3860d190758db1e57295b7612e  NineSeparatedSubsetSums/PairPackedShard110Split.olean
+'pairPackedShard110' depends on axioms: [propext, Quot.sound]
+[71] NineSeparatedSubsetSums/PairPackedThirdTest111_0.lean
+5aef2c1c466ad1af4f977c9d873856500112e90822f22702c1b0a84035689c9b  NineSeparatedSubsetSums/PairPackedThirdTest111_0.lean
+d9d830eb21ffc4514c860af9c7baae97927a95b7b6870e41d0b7a3d5c3170fd2  NineSeparatedSubsetSums/PairPackedThirdTest111_0.olean
+'pairPackedThirdTest111_0' depends on axioms: [propext]
+[72] NineSeparatedSubsetSums/PairPackedThirdTest111_1.lean
+f276373e42e01846f96319056d44f9316ca2d53880f8c119deb58b37cdb7394f  NineSeparatedSubsetSums/PairPackedThirdTest111_1.lean
+42a23d7d2d6b87741778c6c8de032f0f6846f89648da2689fdd7cab6a7634e13  NineSeparatedSubsetSums/PairPackedThirdTest111_1.olean
+'pairPackedThirdTest111_1' depends on axioms: [propext]
+[73] NineSeparatedSubsetSums/PairPackedThirdTest111_2.lean
+3c22c05e93f2c2c1f32cf91bb11235ff53b473b2d7c82b106ba1edc10452bc1e  NineSeparatedSubsetSums/PairPackedThirdTest111_2.lean
+33da8bffdd23b9396d257d6aff06467f7b9eff085ad2aa7face11a1d99e38d29  NineSeparatedSubsetSums/PairPackedThirdTest111_2.olean
+'pairPackedThirdTest111_2' depends on axioms: [propext]
+[74] NineSeparatedSubsetSums/PairPackedThirdTest111_3.lean
+2aef6419fc50b42c5532bcf98c420cc24f82afe0021ec4988de0e3789dbd1181  NineSeparatedSubsetSums/PairPackedThirdTest111_3.lean
+4ce04b68aa3fc2086f88b31ba1a8d6f536ed6001891f90e7047cdc2a1c01c870  NineSeparatedSubsetSums/PairPackedThirdTest111_3.olean
+'pairPackedThirdTest111_3' depends on axioms: [propext]
+[75] NineSeparatedSubsetSums/PairPackedThirdTest111_4.lean
+001b8e56d5cd76591ef7c836b91c1fdb22dab8c531e979ca1d47106f6c4e5a28  NineSeparatedSubsetSums/PairPackedThirdTest111_4.lean
+c3008ccf424d30c1c1cf3e6c2ac9a635ebed1c71756819b37f22ea287c08a53d  NineSeparatedSubsetSums/PairPackedThirdTest111_4.olean
+'pairPackedThirdTest111_4' depends on axioms: [propext]
+[76] NineSeparatedSubsetSums/PairPackedThirdTest111_5.lean
+1bf7e258eed7ae2ee581ebbfbde584ec6a084cd3044a6e0bcc37d636d4776ed6  NineSeparatedSubsetSums/PairPackedThirdTest111_5.lean
+1e10ee4e71e639807d8e70a8a85dd35eebab3a6fc57d3efbff390a5660c79a26  NineSeparatedSubsetSums/PairPackedThirdTest111_5.olean
+'pairPackedThirdTest111_5' depends on axioms: [propext]
+[77] NineSeparatedSubsetSums/PairPackedThirdTest111_6.lean
+874c4c2deeffdc10bafd8dec04f12059dcec82161105256b29e83134584ffb01  NineSeparatedSubsetSums/PairPackedThirdTest111_6.lean
+3f16811fdfc8145b441ec30e2438e9274f6db0280316b89f91694ec6f2e825db  NineSeparatedSubsetSums/PairPackedThirdTest111_6.olean
+'pairPackedThirdTest111_6' depends on axioms: [propext]
+[78] NineSeparatedSubsetSums/PairPackedThirdTest111_7.lean
+b10170f6379941953f914f927f52467cff2e67888565e3c2fd7ac51a7e5ce580  NineSeparatedSubsetSums/PairPackedThirdTest111_7.lean
+7b1d5ab30ef63d13dfb9273a3c8750e018da1bcb53fa83d48d885ff60377c01b  NineSeparatedSubsetSums/PairPackedThirdTest111_7.olean
+'pairPackedThirdTest111_7' depends on axioms: [propext]
+[79] NineSeparatedSubsetSums/PairPackedThirdTest111_8.lean
+756983e318d2e14bd7e9b48fa311b8d6d4ede28d76b37b01b8110ed5284c7988  NineSeparatedSubsetSums/PairPackedThirdTest111_8.lean
+be40ec019393d0bc23601771c0f4b0299367a3b0942dfc7574bd70c5a426c8be  NineSeparatedSubsetSums/PairPackedThirdTest111_8.olean
+'pairPackedThirdTest111_8' depends on axioms: [propext]
+[80] NineSeparatedSubsetSums/PairPackedShard111Split.lean
+bde357326fba248838d8012252373d8ed372a73890d4b1bf51dd891b33dd1330  NineSeparatedSubsetSums/PairPackedShard111Split.lean
+dfa3fb10f9f6a4d96a8ff3487cc27ab6119cc653d67d83db45248c749214f53c  NineSeparatedSubsetSums/PairPackedShard111Split.olean
+'pairPackedShard111' depends on axioms: [propext, Quot.sound]
+[81] NineSeparatedSubsetSums/PairPackedThirdTest112_0.lean
+2efdddccef51bd68cc04ce2f221f675ac3d74da605beedd5d0f595c919099325  NineSeparatedSubsetSums/PairPackedThirdTest112_0.lean
+9de58ee1aa6569a4a5d77ca6c648489f838ab3b90a8b8d281b01aaf5bb93eb29  NineSeparatedSubsetSums/PairPackedThirdTest112_0.olean
+'pairPackedThirdTest112_0' depends on axioms: [propext]
+[82] NineSeparatedSubsetSums/PairPackedThirdTest112_1.lean
+1f7b7bfc9f41a1d956704a298419618ed325bb7792dea92344b9ece813b4dbd6  NineSeparatedSubsetSums/PairPackedThirdTest112_1.lean
+8558f8b3d554ec7485228705208b98b0cfa609ef4e7e201d27983f7f001c061a  NineSeparatedSubsetSums/PairPackedThirdTest112_1.olean
+'pairPackedThirdTest112_1' depends on axioms: [propext]
+[83] NineSeparatedSubsetSums/PairPackedThirdTest112_2.lean
+d5f2d586b1554f117a424ac561c6d52c6f423a9c883fe3f7499b6a948f7745db  NineSeparatedSubsetSums/PairPackedThirdTest112_2.lean
+c2d85aaf4c4e2481e0f2c050019b975b8289cb914c5c82ae91bee9b2c228d0a5  NineSeparatedSubsetSums/PairPackedThirdTest112_2.olean
+'pairPackedThirdTest112_2' depends on axioms: [propext]
+[84] NineSeparatedSubsetSums/PairPackedThirdTest112_3.lean
+fb3767447738e9855bb2ac1a6cc2019b97173639c3b076d4c67c150c7f400cbc  NineSeparatedSubsetSums/PairPackedThirdTest112_3.lean
+5197f820dfe1febf2e402afa5d612c83845576c79f8e4e947292f3e0497d2d88  NineSeparatedSubsetSums/PairPackedThirdTest112_3.olean
+'pairPackedThirdTest112_3' depends on axioms: [propext]
+[85] NineSeparatedSubsetSums/PairPackedThirdTest112_4.lean
+9884aff63e16cdda11c3956e66fc86ce8dbe11bc3174c5a8321dafe35c8a7626  NineSeparatedSubsetSums/PairPackedThirdTest112_4.lean
+c2290f557e095ff3c914a63cf205b370cc8c4e8567ef23f94085a7b00fb2612e  NineSeparatedSubsetSums/PairPackedThirdTest112_4.olean
+'pairPackedThirdTest112_4' depends on axioms: [propext]
+[86] NineSeparatedSubsetSums/PairPackedThirdTest112_5.lean
+ac63cba6046f395a5deb471edc0b0fd7ae7c5ae7cd8c4bf0d7a2b38330c48113  NineSeparatedSubsetSums/PairPackedThirdTest112_5.lean
+79d513485d235a2a9e6204463173f2d2dcdc264d74400e683170be0d774abec3  NineSeparatedSubsetSums/PairPackedThirdTest112_5.olean
+'pairPackedThirdTest112_5' depends on axioms: [propext]
+[87] NineSeparatedSubsetSums/PairPackedThirdTest112_6.lean
+625f067fb07acb2439c640ee9f363051faadb9bac741698929d44cfdb9150eb7  NineSeparatedSubsetSums/PairPackedThirdTest112_6.lean
+cb54da653daf3b30eacc7b9293f7ee9f6aed48563a16ddb02eb14eecf4a80b5f  NineSeparatedSubsetSums/PairPackedThirdTest112_6.olean
+'pairPackedThirdTest112_6' depends on axioms: [propext]
+[88] NineSeparatedSubsetSums/PairPackedThirdTest112_7.lean
+8b7aef31a812e85c68afea1bbe00342f2e323fe8f265962807eeb51f7fc5cc2f  NineSeparatedSubsetSums/PairPackedThirdTest112_7.lean
+a240d988489b423b1ea49d17145c67d52f72d459f25e5d0f37de24edc1de3779  NineSeparatedSubsetSums/PairPackedThirdTest112_7.olean
+'pairPackedThirdTest112_7' depends on axioms: [propext]
+[89] NineSeparatedSubsetSums/PairPackedThirdTest112_8.lean
+81c51c9587afbe286f09c86244e2041e8bc0c4f4ea6c622637cf04ead3020a85  NineSeparatedSubsetSums/PairPackedThirdTest112_8.lean
+265f8444bdad2dd5eb3555bb5f28dbf487dce26be63939c42ad1115eb0271657  NineSeparatedSubsetSums/PairPackedThirdTest112_8.olean
+'pairPackedThirdTest112_8' depends on axioms: [propext]
+[90] NineSeparatedSubsetSums/PairPackedThirdTest112_9.lean
+507dcc729e6f58ed15ae998371ebb62782f1a9126f3cd513d9b22b6f40b18a43  NineSeparatedSubsetSums/PairPackedThirdTest112_9.lean
+b8488725edc924b40bc5b69e726f0e90ad5495f9d422fdb4773c23eede4d6def  NineSeparatedSubsetSums/PairPackedThirdTest112_9.olean
+'pairPackedThirdTest112_9' depends on axioms: [propext]
+[91] NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+8bd42c2fff214e96466c00cf7a539daff093dae2d11e45fd95b15e4b16020890  NineSeparatedSubsetSums/PairPackedFourthSplit.lean
+366b578df1c5118522542995c11e459b9b386df803c658c06b62d21865c4798a  NineSeparatedSubsetSums/PairPackedFourthSplit.olean
+'NineSeparatedSubsetSums.pairPackedThirdShard_false_of_fourth' depends on axioms: [propext, Quot.sound]
+[92] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+8468328b2cd042f271570e12cbc8f489ccb6a766b985ad3f69b79eb79a1fa548  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.lean
+f66af06cbaf942ccf49b18b2dafaee4b3bdfdfe23b332abdd1a6be39cdcb1cc2  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk0.olean
+'pairPackedThirdTest112_10Chunk0' depends on axioms: [propext]
+[93] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+6d053a433f51db8d6c86ad1888abb6f0cb0a81a84521b61ee74250a424d60cf7  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.lean
+c245842a8e995621cd5d99cc2567b998aa32149aa62c5dd36458542a8074143a  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk9.olean
+'pairPackedThirdTest112_10Chunk9' depends on axioms: [propext]
+[94] NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+89af16c727af28bbd7ae2850a454d4fa6b1c3cff7fb165c2aef5d4a6f3665836  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.lean
+edc52c3944d1065bbab47ba750630b1f0e807661c1467288107ef5a8e03fd168  NineSeparatedSubsetSums/PairPackedThirdTest112_10Chunk11.olean
+'pairPackedThirdTest112_10Chunk11' depends on axioms: [propext]
+[95] NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+5ec89a4a87949c53ba6aca5a1e2d1ba345700c157e4b9f1a299f7633efaa8108  NineSeparatedSubsetSums/PairPackedThirdTest112_10.lean
+c938178a1734f1f9a0175f1a1bd231ff1de34c6928aa079eabe2261a5bc1c259  NineSeparatedSubsetSums/PairPackedThirdTest112_10.olean
+'pairPackedThirdTest112_10' depends on axioms: [propext, Quot.sound]
+[96] NineSeparatedSubsetSums/PairPackedShard112Split.lean
+75d8d35989809e8bd63df577062ddbe65ad282a321a146c9e18837bcc24ed931  NineSeparatedSubsetSums/PairPackedShard112Split.lean
+b65a6e4225d1052a548afb337cfba3da0b6ef3b313e141dfa677ad4a750bfc37  NineSeparatedSubsetSums/PairPackedShard112Split.olean
+'pairPackedShard112' depends on axioms: [propext, Quot.sound]

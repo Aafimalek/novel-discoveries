@@ -133,3 +133,135 @@ The resumed build also checked the unchanged `FourPoint113Anchor1Part2`.
 This brings the strict prefix to 39 modules. The next original part,
 `FourPoint113Anchor1Part3`, exceeded the interpreter cap. The final 149
 audit remains pending. [Part 2 receipt](clean149-fourpoint113-anchor1-part2.log)
+
+A separate fresh replay rebuilt the prefix from an empty extraction. It
+split `FourPoint113Anchor1Part3` (indices 351–468) into five checks of at
+most 24 indices and proved the unchanged statement by reindexing. On a
+fresh stage, run both staging scripts, then the four splits
+`--anchor 0 --part 1`, `--anchor 0 --part 3`, `--anchor 1 --part 1` and
+`--anchor 1 --part 3`. The chunks use only `propext`. The aggregate uses
+`propext` and `Quot.sound`. The objects for the shared prefix are
+byte-identical to the earlier receipts. The next module, `FinalTwoSearch`,
+failed on Lean 4.36's `push_neg` deprecation. `stage-lean436-lint-fixes.py`
+now replaces it with `push Not`, the replacement that Lean's deprecation
+message names. The repaired module passed.
+This strict prefix covers 49 of 10,460 modules. The terminal 149 audit
+remains pending. [Fresh replay receipt](clean149-claude-anchor1-part3.log)
+
+The resumed run then hit the interpreter cap in
+`PairPackedThirdTest112_10`. `stage-split-pairpackedthird.py` adds the
+module `PairPackedFourthSplit`. It proves that a third-weight shard is
+false when every branch over the fourth weight is false. Its axioms are
+`propext` and `Quot.sound`. The 12 branches of shard (112, 10) are checked
+in three `decide +kernel` chunks, and the original statement follows from
+them. On a fresh stage, run
+`python3 -B stage-split-pairpackedthird.py "$STAGE" --a 112 --t 10` after
+the FourPoint splits. All 28 `PairPackedThirdTest` modules and
+`PairPackedShard112Split` then passed. This strict prefix covers 96 of
+10,464 modules. The terminal 149 audit remains pending.
+[PairPackedThirdTest receipt](clean149-claude-pairpackedthird.log)
+
+`Cube` then exceeded the cap while loading imports. Under Lean 4.36 on
+Linux, `import Mathlib.Tactic` alone exceeds 2450 MiB. Every other
+Mathlib import of the closure loads together in about 1.8 GB. The new
+`stage-lean436-narrow-imports.py` replaces the umbrella in five modules
+with `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring` and
+`Mathlib.Tactic.NormNum`. `GapBlock` previously received `FloorRing ℝ`
+only through the umbrella, so it now imports `Mathlib.Data.Real.Archimedean`.
+The narrower environment made one `change` in `Cube` a no-op, and that
+line is removed. Theorem statements keep their bytes. The lint step
+also replaces the deprecated `if_true` and `if_false` in `ProjectionLift`.
+It omits an unused section instance from one private lemma in `FinsetSlab`.
+Run the narrowing script after the two compatibility steps. A fresh
+extraction staged this way reproduces the replay manifest byte for byte.
+This strict prefix covers 107 of 10,464 modules. A `sorryAx` line in the
+receipt belongs to the rejected first `GapBlock` attempt. The verified
+module uses only the three standard axioms. The terminal 149 audit
+remains pending. [Import narrowing receipt](clean149-claude-import-narrowing.log)
+
+`FractionReflect` and `Profile158` also lost a declaration that the
+umbrella had supplied. The narrowing step now gives the four unbuilt
+narrowed modules `Mathlib.Data.Real.Archimedean`. It imports
+`Mathlib.Tactic.IntervalCases` into `Profile158` and
+`Mathlib.Tactic.Tauto` into `RoundedNoCollision`. The lint step removes
+no-op `<;> ring` calls and one unused binder in `CriticalLiftedStep`. On a
+fresh extraction, run `stage-lean436-ite-compat.py`, then
+`stage-lean436-narrow-imports.py`, then `stage-lean436-lint-fixes.py`,
+then the splits. The strict serial replay passed 114 modules this way.
+`Profile158` then exceeded the frozen replayer's default per-module
+timeout of 300 s while CPU-bound.
+
+**Relaxed limits from module 115 on.** On 2026-12-01 the user relaxed
+the memory cap and the timeout for the rest of this rebuild. Lean, Mathlib,
+the theorem statements, the staged inputs and the accepted axioms stay
+pinned. `replay-parallel.py` checks each module as `replay-clean.sh`
+does, with `-j1` and warnings as errors. It produces the same object,
+log and `.ok` receipt. A module starts only after every project module
+it imports has a receipt. Up to four modules run at once. Each starts at
+`-M2450` and a 3600 s timeout. A module that exceeds the memory limit is
+retried once at `-M6000`. One that times out is retried once with 14400 s.
+The running `-M` values total at most 10,000 MiB. A process starts only
+when WSL MemAvailable exceeds its `-M` plus 1 GiB.
+`parallel-ledger.tsv` records the `-M`, timeout, time, peak RSS and
+hashes of every module checked after this change. Modules 1–114 passed
+in the strict serial replay at `-M2450` with the 300 s timeout.
+
+The parallel replay found the same strict-lint pattern in 494 generated
+packed certificates. They wrote `by dsimp [z] <;> omega` where `dsimp`
+leaves one goal. `stage-lean436-packed-lint.py` replaces `<;>` with `;`
+in exactly those modules. A digest pins the set of 494 inputs. Run it
+after `stage-lean436-lint-fixes.py`. Several generated shards stopped at
+about 2.5 GB with a stuck kernel reduction. `CachedThird117Part4` passes
+at `-M6000`. The replayer therefore retries any failure that peaked at 90%
+of its `-M` at `-M6000`.
+
+**Parallel checkpoint.** By 17:07 on 2026-12-01, 5,126 of the 10,464
+modules carried receipts. Modules 1–114 passed in the strict serial
+replay. Of the 4,998 ledger rows after that point, 4,968 modules passed
+at `-M2450` and 30 needed `-M6000`, all with a 3600 s timeout. The ledger
+lists every module with its `-M`, time and hashes. `Profile158` took
+734 s at `-M2450`. Further strict-lint repairs, all in
+`stage-lean436-lint-fixes.py`, cover two cached-shard reindexing proofs,
+one unused simp argument in `CachedSearchTree` and two no-op tactics in
+`RealReduction`. The axiom audit covers every `#print axioms` result in
+the verified logs. It finds only `propext`, `Classical.choice` and
+`Quot.sound`. The terminal 149 audit remains pending.
+[Parallel receipt](clean149-claude-parallel.log),
+[ledger](clean149-claude-parallel-ledger.tsv)
+
+### Fresh rebuild completed (2026-12-01)
+
+The fresh rebuild checked all 10,463 modules of the staged derivative and
+the terminal audit from an empty extraction. The audit's output matches
+the archived [audit.log](audit.log) byte for byte, except for that log's
+`EXIT` line. This covers the statement of
+`NineSeparatedSubsetSums.separated_nine_at_least_149`, its proof term and
+its axioms `[propext, Classical.choice, Quot.sound]`. The terminal audit
+ran at `-M2450`. The axiom audit covers 33,836 `#print axioms` results in
+the verified logs. It finds only those three axioms. The staged closure
+contains no `sorry`, `native_decide`, `implemented_by`, `extern` or
+`axiom` declaration.
+
+Limits: modules 1–114 passed at the strict `-M2450`, 300 s, serial
+setting. The other 10,349 modules passed under the user-approved relaxed
+replay. Of those, 10,300 passed at `-M2450` and 49 needed `-M6000`, all
+within 3600 s. Only `Profile158` took longer than 300 s (734 s). The
+ledger lists each module.
+
+Relative to the frozen archive, the derivative changes 25 hand-written
+modules and 494 generated packed certificates. It also adds 24 split
+modules and an updated build order. The changes are deprecated-name
+updates, strict-lint repairs, narrower Mathlib imports and memory splits.
+Each one is pinned by a staging script. The audit file,
+`LowMemoryRealAssembly147` and `GenericAssembly147` are unchanged. To
+reproduce it, extract the archive and run `stage-lean436-ite-compat.py`,
+`stage-lean436-narrow-imports.py`, `stage-lean436-lint-fixes.py` and
+`stage-lean436-packed-lint.py`. Then run the four `stage-split-fourpoint113.py`
+splits and `stage-split-pairpackedthird.py --a 112 --t 10`. Finish with
+`replay-parallel.py`.
+
+This rebuild independently checks the archived lower bound 149 under
+Lean 4.36. It does not touch the open range between 149 and the integer
+witness at 161. [Final receipt](clean149-claude-final.log),
+[parallel receipt](clean149-claude-parallel.log),
+[ledger](clean149-claude-parallel-ledger.tsv)
