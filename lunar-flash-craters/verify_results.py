@@ -1,0 +1,44 @@
+"""Verify the pinned artifacts, registration checks and retained candidate measurements."""
+from hashlib import sha256
+import json
+from math import hypot, isclose
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+for line in (ROOT / "SHA256SUMS.txt").read_text().splitlines():
+    expected, name = line.split("  ", 1)
+    assert sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+
+registration = json.loads((ROOT / "five-image-registration.json").read_bytes())["alignment"]
+assert set(registration) == {"M183589114LC.IMG", "M1300154425RC.IMG",
+                             "M1402336478RC.IMG", "M1489079523RC.IMG"}
+assert min(x["inliers"] for x in registration.values()) == 62
+assert 0.46 < registration["M1402336478RC.IMG"]["inlier_median_pixel"] < 0.47
+assert 0.91 < registration["M1489079523RC.IMG"]["inlier_median_pixel"] < 0.92
+screen = json.loads((ROOT / "registered-search.json").read_bytes())
+height, width = screen["shape"]
+assert screen["screened_pixels"] < screen["common_valid_pixels"] == 6653207
+assert isclose(screen["screened_pixels"] / 1e6, 5.376, abs_tol=.0005)
+for scale in screen["control"].values():
+    assert scale["target_max"] > 2 * scale["off_target_max"]
+locations = screen["ranked_locations"]
+assert len(locations) == 25
+for i, row in enumerate(locations):
+    assert 0 <= row["x"] < width and 0 <= row["y"] < height
+    assert row["score"] == min(row["score_2022"], row["score_2024"])
+    assert all(hypot(row["x"]-prev["x"], row["y"]-prev["y"]) >= 40 for prev in locations[:i])
+
+checks = json.loads((ROOT / "local-feature-checks.json").read_bytes())
+assert len(checks) == 10
+for row, ranked in zip(checks, locations):
+    assert (row["x"], row["y"]) == (ranked["x"], ranked["y"])
+products = ("M183589114LC", "M1300154425RC", "M1402336478RC", "M1489079523RC")
+for row, expected in zip(checks[:2], ((1.98, 5.84, 6.08, 6.81), (.17, 3.37, 3.36, 3.32))):
+    crops = row["registered_crops"]
+    for product, value in zip(products, expected):
+        assert isclose(crops[product]["core_delta_percent"][0], value, abs_tol=.005)
+    assert min(crops[p]["core_delta_percent"][0] for p in products[1:]) > crops[products[0]]["core_delta_percent"][0]
+early = json.loads((ROOT / "april-2017-registration.json").read_bytes())
+assert early["product"] == "M1247257683LC.IMG" and early["archive_incidence_deg"] == 89.3
+assert early["date"].startswith("2017-04-19") and early["alignment"] is None
+print("VERIFIED: artifact hashes, four registrations, known impact control, and two repeated brightness candidates")

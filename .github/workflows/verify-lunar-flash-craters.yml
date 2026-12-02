@@ -1,0 +1,17 @@
+name: Verify lunar flash crater search
+on:
+  push:
+    paths: ['lunar-flash-craters/**', '.github/workflows/verify-lunar-flash-craters.yml']
+  pull_request:
+    paths: ['lunar-flash-craters/**', '.github/workflows/verify-lunar-flash-craters.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python lunar-flash-craters/verify_results.py
