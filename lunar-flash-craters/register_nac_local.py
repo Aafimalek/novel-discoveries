@@ -34,16 +34,16 @@ def inspect_image(root,name):
     return raw, (float(attrs.get("scaling_factor","1")),float(attrs.get("value_offset","0")))
 
 
-def local_points(lon_lat):
+def local_points(lon_lat, target=TARGET):
     factor=np.pi/180*MOON_RADIUS_M
-    return (np.asarray(lon_lat)-TARGET)*[factor*np.cos(np.radians(TARGET[1])),factor]
+    return (np.asarray(lon_lat)-target)*[factor*np.cos(np.radians(target[1])),factor]
 
 
-def remap(root, row, xx, yy):
+def remap(root, row, xx, yy, target=TARGET):
     raw,cal=inspect_image(root,row["Product_name"])
     h,w=raw.shape
     nums=np.array([float(s) for s in re.findall(r"-?[\d.]+",row["Footprint_C0_geometry"])])
-    points=local_points(nums.reshape(-1,2)[:4]).astype("float32")
+    points=local_points(nums.reshape(-1,2)[:4], target).astype("float32")
     # Archive polygon runs from upper right down the right edge.
     source=np.array([[w-1,0],[w-1,h-1],[0,h-1],[0,0]],dtype="float32")
     transform=cv2.getPerspectiveTransform(points,source)

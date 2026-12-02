@@ -76,3 +76,18 @@ for example in seam["projected_right_samples_lines"]:
 for example in companion["projected_left_samples_lines"]:
     assert example[0][1] < 0 < example[1][1]
 print("VERIFIED: April companion detectors started together, and neither candidate falls inside the right strip")
+
+coverage = json.loads((ROOT / "flash-region-pair-ranking.json").read_bytes())
+assert sha256((ROOT / "flash-region-pds-footprints.json").read_bytes()).hexdigest() == coverage["source_sha256"]
+assert len(coverage["records"]["before"]) == 45 and len(coverage["records"]["after"]) == 80
+assert isclose(coverage["areas_km2"]["similar_lighting_and_viewing"], 552.235, abs_tol=.0005)
+assert isclose(coverage["areas_km2"]["within_one_year_each_side"], 136.31, abs_tol=.001)
+assert not any(p["within_one_year_each_side"] for p in coverage["ranked_similar_pairs"])
+outer = json.loads((ROOT / "outer-pair-shadow-results.json").read_bytes())
+assert outer["image_pair"] == coverage["ranked_similar_pairs"][0]
+assert outer["registration"]["inliers"] == 53
+assert len(outer["candidates"]) == len(outer["sunlit_candidates"]) == 10
+assert outer["original_candidates_remaining_after_shadow_mask"] == 0
+assert isclose(outer["screened_px"] * outer["pixel_spacing_m"]**2 / 1e6, 5.351, abs_tol=.001)
+assert isclose(outer["sunlit_screened_px"] * outer["pixel_spacing_m"]**2 / 1e6, .78642, abs_tol=.00001)
+print("VERIFIED: lunar archive-pair areas and the shadow-masked outer pixel search")

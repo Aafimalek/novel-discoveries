@@ -49,6 +49,24 @@ We downloaded two additional calibrated NAC strips, from September 2019 and July
 
 The ticks meet at the two candidate centers. Crops have independent display stretches, and gray marks unusable pixels. These panels use the global terrain alignment and the numerical crop checks also refine the local translation. The earliest interpretable post-flash observation for the first candidate remains December 2018. The date and origin of both features remain inconclusive.
 
+## Wider archive coverage and shadow masking
+
+We expanded the archive query to a 1° × 1° box centered on the flash, using footprint intersection. It returned 45 calibrated pre-flash and 80 post-flash NAC footprints. On a nominal 50 m map, at least one before-and-after pair intersects about 904 km². Under the additional lighting and viewing cuts the comparable area is 552 km². The date-only cut of one year on each side covers 136 km². No similar-lighting pair passing the 0.1 km² ranking minimum met that one-year condition. These areas use reported footprint corners rather than calibrated pixel overlap. [NASA PDS Orbital Data Explorer](https://ode.rsl.wustl.edu/moon/)
+
+The shortest comparable pair, M1215485335RC (April 2016) and M1335404406LC (February 2020), has approximately 12.05 km² of footprint overlap south of the central search. The local calibrated-pixel search registered 53 terrain tie points and screened 5.35 km² on a 1.5 m grid. The top unmasked peaks tracked edges of moving shadows or already visible terrain features.
+
+Discarding the lowest 20% of valid brightness separately in each image and requiring a 15 m buffer from the dark or invalid pixels left 0.786 km². All ten unmasked peak locations failed this sunlit criterion. The masked filter normalizes the Gaussian sums by the available illuminated weights. Visual review of its four highest-ranked crops found the same terrain shapes in the before-and-after frames and no clear new crater. The screened region supports a localized null result. Unsearched matched footprints, poorly illuminated terrain, and changes smaller than the image resolution remain open.
+
+[Highest-ranked unmasked locations](outer-pair-candidates.png) · [Highest-ranked sunlit locations](outer-pair-sunlit-review.png)
+
+```sh
+python fetch_inputs.py inputs flash-region-kernels.json outer-pair-inputs.json
+python rank_flash_region_pairs.py flash-region-pds-footprints.json flash-region-pair-ranking.replay.json inputs/naif0012.tls inputs/pck00011.tpc inputs/de440s.bsp
+python search_matched_outer_pair.py inputs flash-region-pds-footprints.json flash-region-pair-ranking.replay.json outer-pair-shadow.replay.json
+```
+
+The footprint snapshot is pinned. Run `python fetch_flash_coverage.py scratch.json` for the live catalog, which can return different records.
+
 ## Replay
 
 Verified with CPython 3.13.17 and the versions in `requirements.txt`. The public inputs use about 3.5 GB including the 2017 right detector and the two additional strips. Run from this directory.

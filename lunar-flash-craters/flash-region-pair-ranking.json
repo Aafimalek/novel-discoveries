@@ -1,0 +1,1634 @@
+{
+  "areas_km2": {
+    "any_after": 904.455,
+    "any_before": 904.455,
+    "any_before_and_after": 904.455,
+    "box": 904.455,
+    "similar_lighting_and_viewing": 552.235,
+    "within_one_year_each_side": 136.31
+  },
+  "grid_spacing_m": 50.0,
+  "ranked_similar_pairs": [
+    {
+      "after": "M1335404406LC.IMG",
+      "azimuth_delta_deg": 0.23214737870557656,
+      "before": "M1215485335RC.IMG",
+      "centroid_lonlat": [
+        -9.622200309381437,
+        -10.662673787258914
+      ],
+      "duration_days": 1387.9522896990743,
+      "incidence_delta_deg": 1.0435997777829442,
+      "overlap_km2": 12.05,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1394109545RC.IMG",
+      "azimuth_delta_deg": 1.5097638412842684,
+      "before": "M1215485335LC.IMG",
+      "centroid_lonlat": [
+        -9.459946629798276,
+        -10.665199037531996
+      ],
+      "duration_days": 2067.40976181713,
+      "incidence_delta_deg": 5.605609038890691,
+      "overlap_km2": 28.0875,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1394109545RC.IMG",
+      "azimuth_delta_deg": 1.5097638412842684,
+      "before": "M1215485335RC.IMG",
+      "centroid_lonlat": [
+        -9.527681295408021,
+        -10.667623160854934
+      ],
+      "duration_days": 2067.40976181713,
+      "incidence_delta_deg": 5.605609038890691,
+      "overlap_km2": 10.02,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1394109545LC.IMG",
+      "azimuth_delta_deg": 1.5097638412842684,
+      "before": "M1215485335LC.IMG",
+      "centroid_lonlat": [
+        -9.390161776690892,
+        -10.674374179534379
+      ],
+      "duration_days": 2067.40976181713,
+      "incidence_delta_deg": 5.605609038890691,
+      "overlap_km2": 6.3925,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1335404406LC.IMG",
+      "azimuth_delta_deg": 0.8488293550127537,
+      "before": "M193017601RC.IMG",
+      "centroid_lonlat": [
+        -9.562698169067012,
+        -9.994367878573849
+      ],
+      "duration_days": 2805.4028624189814,
+      "incidence_delta_deg": 0.22143400065505148,
+      "overlap_km2": 7.9225,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1489079523RC.IMG",
+      "azimuth_delta_deg": 9.55421688302232,
+      "before": "M1208424289LC.IMG",
+      "centroid_lonlat": [
+        -9.603468882636841,
+        -10.660138428991216
+      ],
+      "duration_days": 3248.3245015046296,
+      "incidence_delta_deg": 1.1780769189215885,
+      "overlap_km2": 0.28,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1489079523RC.IMG",
+      "azimuth_delta_deg": 5.714029626635352,
+      "before": "M1193134038LC.IMG",
+      "centroid_lonlat": [
+        -9.736908316432812,
+        -9.808892593901371
+      ],
+      "duration_days": 3425.295061168981,
+      "incidence_delta_deg": 3.001341128555909,
+      "overlap_km2": 1.42,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1394109545LC.IMG",
+      "azimuth_delta_deg": 0.4287871075659382,
+      "before": "M193017601LC.IMG",
+      "centroid_lonlat": [
+        -9.31779774838373,
+        -10.342964181167746
+      ],
+      "duration_days": 3484.8603345370375,
+      "incidence_delta_deg": 4.783443261762798,
+      "overlap_km2": 103.7775,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1394109545RC.IMG",
+      "azimuth_delta_deg": 0.4287871075659382,
+      "before": "M193017601RC.IMG",
+      "centroid_lonlat": [
+        -9.467548102415845,
+        -10.342360087112917
+      ],
+      "duration_days": 3484.8603345370375,
+      "incidence_delta_deg": 4.783443261762798,
+      "overlap_km2": 99.2325,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1394109545RC.IMG",
+      "azimuth_delta_deg": 0.4287871075659382,
+      "before": "M193017601LC.IMG",
+      "centroid_lonlat": [
+        -9.391641341870994,
+        -10.199323004183444
+      ],
+      "duration_days": 3484.8603345370375,
+      "incidence_delta_deg": 4.783443261762798,
+      "overlap_km2": 46.2075,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1402336478RC.IMG",
+      "azimuth_delta_deg": 11.37636208002067,
+      "before": "M185947993RC.IMG",
+      "centroid_lonlat": [
+        -9.723235004632727,
+        -10.351715736178077
+      ],
+      "duration_days": 3661.903698645833,
+      "incidence_delta_deg": 1.1719467524768135,
+      "overlap_km2": 82.775,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1402336478LC.IMG",
+      "azimuth_delta_deg": 11.37636208002067,
+      "before": "M185947993LC.IMG",
+      "centroid_lonlat": [
+        -9.860243294284093,
+        -10.348066533168026
+      ],
+      "duration_days": 3661.903698645833,
+      "incidence_delta_deg": 1.1719467524768135,
+      "overlap_km2": 65.4025,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1402336478LC.IMG",
+      "azimuth_delta_deg": 11.37636208002067,
+      "before": "M185947993RC.IMG",
+      "centroid_lonlat": [
+        -9.797389082071383,
+        -10.468149985746674
+      ],
+      "duration_days": 3661.903698645833,
+      "incidence_delta_deg": 1.1719467524768135,
+      "overlap_km2": 35.125,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1402336478RC.IMG",
+      "azimuth_delta_deg": 11.37636208002067,
+      "before": "M185947993LC.IMG",
+      "centroid_lonlat": [
+        -9.807966895785537,
+        -10.019220596455868
+      ],
+      "duration_days": 3661.903698645833,
+      "incidence_delta_deg": 1.1719467524768135,
+      "overlap_km2": 0.1475,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1473834731LC.IMG",
+      "azimuth_delta_deg": 10.52413503509996,
+      "before": "M1147210729RC.IMG",
+      "centroid_lonlat": [
+        -9.273291579022795,
+        -10.771020143839722
+      ],
+      "duration_days": 3780.3704433449075,
+      "incidence_delta_deg": 5.373650912247953,
+      "overlap_km2": 3.2525,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1441032420RC.IMG",
+      "azimuth_delta_deg": 0.4603993453162616,
+      "before": "M1111876346LC.IMG",
+      "centroid_lonlat": [
+        -10.08572693737263,
+        -10.578749334885869
+      ],
+      "duration_days": 3809.6770025347223,
+      "incidence_delta_deg": 2.0025446183891518,
+      "overlap_km2": 5.2075,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1452749371LC.IMG",
+      "azimuth_delta_deg": 0.09407015009210795,
+      "before": "M193017601RC.IMG",
+      "centroid_lonlat": [
+        -9.472916150249624,
+        -10.048359828494123
+      ],
+      "duration_days": 4163.5621462615745,
+      "incidence_delta_deg": 0.1877360354818478,
+      "overlap_km2": 57.81,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1452749371RC.IMG",
+      "azimuth_delta_deg": 0.09407015009210795,
+      "before": "M193017601RC.IMG",
+      "centroid_lonlat": [
+        -9.54946791653174,
+        -10.004822133676834
+      ],
+      "duration_days": 4163.5621462615745,
+      "incidence_delta_deg": 0.1877360354818478,
+      "overlap_km2": 18.935,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1452749371LC.IMG",
+      "azimuth_delta_deg": 0.09407015009210795,
+      "before": "M193017601LC.IMG",
+      "centroid_lonlat": [
+        -9.39963235657252,
+        -9.995337990834585
+      ],
+      "duration_days": 4163.5621462615745,
+      "incidence_delta_deg": 0.1877360354818478,
+      "overlap_km2": 13.0,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1412883958LC.IMG",
+      "azimuth_delta_deg": 0.5844671589716199,
+      "before": "M150585496RC.IMG",
+      "centroid_lonlat": [
+        -9.96950844329549,
+        -10.503089721268985
+      ],
+      "duration_days": 4193.2693003125005,
+      "incidence_delta_deg": 0.34807639892834175,
+      "overlap_km2": 21.8175,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1412883958LC.IMG",
+      "azimuth_delta_deg": 0.5844671589716199,
+      "before": "M150585496LC.IMG",
+      "centroid_lonlat": [
+        -10.022728230008022,
+        -10.52365582078332
+      ],
+      "duration_days": 4193.2693003125005,
+      "incidence_delta_deg": 0.34807639892834175,
+      "overlap_km2": 15.9675,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1412890987RC.IMG",
+      "azimuth_delta_deg": 0.3445720495698765,
+      "before": "M150585496LC.IMG",
+      "centroid_lonlat": [
+        -10.04599692973049,
+        -10.4780390427377
+      ],
+      "duration_days": 4193.350651134259,
+      "incidence_delta_deg": 1.3183233515272121,
+      "overlap_km2": 16.5975,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1458620412LC.IMG",
+      "azimuth_delta_deg": 3.2700815013758415,
+      "before": "M183589114RC.IMG",
+      "centroid_lonlat": [
+        -9.550534620800544,
+        -9.849368635031551
+      ],
+      "duration_days": 4340.639882905092,
+      "incidence_delta_deg": 3.7989287436258294,
+      "overlap_km2": 9.695,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1458620412RC.IMG",
+      "azimuth_delta_deg": 3.2700815013758415,
+      "before": "M183589114RC.IMG",
+      "centroid_lonlat": [
+        -9.467926680164327,
+        -9.838755706277945
+      ],
+      "duration_days": 4340.639882905092,
+      "incidence_delta_deg": 3.7989287436258294,
+      "overlap_km2": 3.9475,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1458620412LC.IMG",
+      "azimuth_delta_deg": 3.2700815013758415,
+      "before": "M183589114LC.IMG",
+      "centroid_lonlat": [
+        -9.607490839600967,
+        -9.844303700358129
+      ],
+      "duration_days": 4340.639882905092,
+      "incidence_delta_deg": 3.7989287436258294,
+      "overlap_km2": 1.45,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1489079523RC.IMG",
+      "azimuth_delta_deg": 15.884144675135303,
+      "before": "M185947993RC.IMG",
+      "centroid_lonlat": [
+        -9.715312518595024,
+        -10.195793800647365
+      ],
+      "duration_days": 4665.874157349537,
+      "incidence_delta_deg": 0.14498543009559484,
+      "overlap_km2": 82.6875,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1489079523LC.IMG",
+      "azimuth_delta_deg": 15.884144675135303,
+      "before": "M185947993RC.IMG",
+      "centroid_lonlat": [
+        -9.782944461151406,
+        -10.364788015963727
+      ],
+      "duration_days": 4665.874157349537,
+      "incidence_delta_deg": 0.14498543009559484,
+      "overlap_km2": 57.1925,
+      "within_one_year_each_side": false
+    },
+    {
+      "after": "M1489079523LC.IMG",
+      "azimuth_delta_deg": 15.884144675135303,
+      "before": "M185947993LC.IMG",
+      "centroid_lonlat": [
+        -9.847439054495132,
+        -10.134931276484988
+      ],
+      "duration_days": 4665.874157349537,
+      "incidence_delta_deg": 0.14498543009559484,
+      "overlap_km2": 53.055,
+      "within_one_year_each_side": false
+    }
+  ],
+  "records": {
+    "after": {
+      "M1247257683LC.IMG": {
+        "azimuth": 268.7771055283893,
+        "emission": 1.71,
+        "id": "M1247257683LC.IMG",
+        "incidence": 89.2925019805829,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1031/DATA/ESM3/2017109/NAC/M1247257683LC.xml",
+        "map_resolution": 1.41,
+        "relative_days": 48.96188783564815,
+        "utc": "2017-04-19T16:13:53.109Z"
+      },
+      "M1247257683RC.IMG": {
+        "azimuth": 268.7771055283893,
+        "emission": 1.15,
+        "id": "M1247257683RC.IMG",
+        "incidence": 89.2925019805829,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1031/DATA/ESM3/2017109/NAC/M1247257683RC.xml",
+        "map_resolution": 1.408,
+        "relative_days": 48.96188783564815,
+        "utc": "2017-04-19T16:13:53.109Z"
+      },
+      "M1248428233LC.IMG": {
+        "azimuth": 94.20340616406536,
+        "emission": 1.73,
+        "id": "M1248428233LC.IMG",
+        "incidence": 104.35427512720062,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1031/DATA/ESM3/2017123/NAC/M1248428233LC.xml",
+        "map_resolution": 0.717,
+        "relative_days": 62.509721793981484,
+        "utc": "2017-05-03T05:22:45.963Z"
+      },
+      "M1248428233RC.IMG": {
+        "azimuth": 94.20340616406536,
+        "emission": 1.17,
+        "id": "M1248428233RC.IMG",
+        "incidence": 104.35427512720062,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1031/DATA/ESM3/2017123/NAC/M1248428233RC.xml",
+        "map_resolution": 0.715,
+        "relative_days": 62.509721793981484,
+        "utc": "2017-05-03T05:22:45.963Z"
+      },
+      "M1251962932LC.IMG": {
+        "azimuth": 282.18810978698804,
+        "emission": 1.71,
+        "id": "M1251962932LC.IMG",
+        "incidence": 35.496361682548184,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1031/DATA/ESM3/2017164/NAC/M1251962932LC.xml",
+        "map_resolution": 0.737,
+        "relative_days": 103.42073943287038,
+        "utc": "2017-06-13T03:14:37.887Z"
+      },
+      "M1251962932RC.IMG": {
+        "azimuth": 282.18810978698804,
+        "emission": 1.15,
+        "id": "M1251962932RC.IMG",
+        "incidence": 35.496361682548184,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1031/DATA/ESM3/2017164/NAC/M1251962932RC.xml",
+        "map_resolution": 0.736,
+        "relative_days": 103.42073943287038,
+        "utc": "2017-06-13T03:14:37.887Z"
+      },
+      "M1260180746LC.IMG": {
+        "azimuth": 265.7782626962837,
+        "emission": 1.72,
+        "id": "M1260180746LC.IMG",
+        "incidence": 116.25725675350982,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1033/DATA/ESM3/2017259/NAC/M1260180746LC.xml",
+        "map_resolution": 0.682,
+        "relative_days": 198.53418116898146,
+        "utc": "2017-09-16T05:57:59.253Z"
+      },
+      "M1260180746RC.IMG": {
+        "azimuth": 265.7782626962837,
+        "emission": 1.16,
+        "id": "M1260180746RC.IMG",
+        "incidence": 116.25725675350982,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1033/DATA/ESM3/2017259/NAC/M1260180746RC.xml",
+        "map_resolution": 0.681,
+        "relative_days": 198.53418116898146,
+        "utc": "2017-09-16T05:57:59.253Z"
+      },
+      "M1260187780RC.IMG": {
+        "azimuth": 265.56554998940993,
+        "emission": 1.16,
+        "id": "M1260187780RC.IMG",
+        "incidence": 117.23378967483723,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1033/DATA/ESM3/2017259/NAC/M1260187780RC.xml",
+        "map_resolution": 1.338,
+        "relative_days": 198.6155986111111,
+        "utc": "2017-09-16T07:55:13.720Z"
+      },
+      "M1262536691RC.IMG": {
+        "azimuth": 271.4744711243455,
+        "emission": 4.08,
+        "id": "M1262536691RC.IMG",
+        "incidence": 89.28392989080925,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1033/DATA/ESM3/2017286/NAC/M1262536691RC.xml",
+        "map_resolution": 1.661,
+        "relative_days": 225.8023994791667,
+        "utc": "2017-10-13T12:24:13.315Z"
+      },
+      "M1274293153LC.IMG": {
+        "azimuth": 83.68262699887029,
+        "emission": 1.72,
+        "id": "M1274293153LC.IMG",
+        "incidence": 55.83569902684187,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1034/DATA/ESM3/2018057/NAC/M1274293153LC.xml",
+        "map_resolution": 0.788,
+        "relative_days": 361.87227304398147,
+        "utc": "2018-02-26T14:04:50.391Z"
+      },
+      "M1274293153RC.IMG": {
+        "azimuth": 83.68262699887029,
+        "emission": 1.15,
+        "id": "M1274293153RC.IMG",
+        "incidence": 55.83569902684187,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1034/DATA/ESM3/2018057/NAC/M1274293153RC.xml",
+        "map_resolution": 0.787,
+        "relative_days": 361.87227304398147,
+        "utc": "2018-02-26T14:04:50.391Z"
+      },
+      "M1300154425LC.IMG": {
+        "azimuth": 22.817054065543836,
+        "emission": 1.74,
+        "id": "M1300154425LC.IMG",
+        "incidence": 11.925066887801282,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038A/DATA/ESM3/2018356/NAC/M1300154425LC.xml",
+        "map_resolution": 0.926,
+        "relative_days": 661.1926893171296,
+        "utc": "2018-12-22T21:46:14.357Z"
+      },
+      "M1300154425RC.IMG": {
+        "azimuth": 22.817054065543836,
+        "emission": 1.15,
+        "id": "M1300154425RC.IMG",
+        "incidence": 11.925066887801282,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038A/DATA/ESM3/2018356/NAC/M1300154425RC.xml",
+        "map_resolution": 0.925,
+        "relative_days": 661.1926893171296,
+        "utc": "2018-12-22T21:46:14.357Z"
+      },
+      "M1302502644LC.IMG": {
+        "azimuth": 75.24466287859622,
+        "emission": 1.74,
+        "id": "M1302502644LC.IMG",
+        "incidence": 35.41378016913069,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038B/DATA/ESM3/2019019/NAC/M1302502644LC.xml",
+        "map_resolution": 0.937,
+        "relative_days": 688.3711456481482,
+        "utc": "2019-01-19T02:03:12.984Z"
+      },
+      "M1302502644RC.IMG": {
+        "azimuth": 75.24466287859622,
+        "emission": 1.16,
+        "id": "M1302502644RC.IMG",
+        "incidence": 35.41378016913069,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038B/DATA/ESM3/2019019/NAC/M1302502644RC.xml",
+        "map_resolution": 0.935,
+        "relative_days": 688.3711456481482,
+        "utc": "2019-01-19T02:03:12.984Z"
+      },
+      "M1302509682LC.IMG": {
+        "azimuth": 74.71229015389423,
+        "emission": 1.74,
+        "id": "M1302509682LC.IMG",
+        "incidence": 34.47397297849584,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038B/DATA/ESM3/2019019/NAC/M1302509682LC.xml",
+        "map_resolution": 0.94,
+        "relative_days": 688.4526065856481,
+        "utc": "2019-01-19T04:00:31.209Z"
+      },
+      "M1308395466RC.IMG": {
+        "azimuth": 271.06907518594636,
+        "emission": 1.15,
+        "id": "M1308395466RC.IMG",
+        "incidence": 75.7396696112409,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1039A/DATA/ESM3/2019087/NAC/M1308395466RC.xml",
+        "map_resolution": 1.292,
+        "relative_days": 756.5751834490741,
+        "utc": "2019-03-28T06:57:01.850Z"
+      },
+      "M1322492855LC.IMG": {
+        "azimuth": 88.90435053000179,
+        "emission": 1.71,
+        "id": "M1322492855LC.IMG",
+        "incidence": 91.50603693872718,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1040C/DATA/ESM3/2019250/NAC/M1322492855LC.xml",
+        "map_resolution": 1.483,
+        "relative_days": 919.7394440277778,
+        "utc": "2019-09-07T10:53:33.964Z"
+      },
+      "M1322492855RC.IMG": {
+        "azimuth": 88.90435053000179,
+        "emission": 1.16,
+        "id": "M1322492855RC.IMG",
+        "incidence": 91.50603693872718,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1040C/DATA/ESM3/2019250/NAC/M1322492855RC.xml",
+        "map_resolution": 1.48,
+        "relative_days": 919.7394440277778,
+        "utc": "2019-09-07T10:53:33.964Z"
+      },
+      "M1323656557LC.IMG": {
+        "azimuth": 274.69122030081724,
+        "emission": 1.73,
+        "id": "M1323656557LC.IMG",
+        "incidence": 73.36406995541591,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1041A/DATA/ESM4/2019263/NAC/M1323656557LC.xml",
+        "map_resolution": 1.855,
+        "relative_days": 933.2082986805556,
+        "utc": "2019-09-20T22:08:43.006Z"
+      },
+      "M1323656557RC.IMG": {
+        "azimuth": 274.69122030081724,
+        "emission": 1.16,
+        "id": "M1323656557RC.IMG",
+        "incidence": 73.36406995541591,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1041A/DATA/ESM4/2019263/NAC/M1323656557RC.xml",
+        "map_resolution": 1.852,
+        "relative_days": 933.2082986805556,
+        "utc": "2019-09-20T22:08:43.006Z"
+      },
+      "M1335404406LC.IMG": {
+        "azimuth": 87.65470647269112,
+        "emission": 1.72,
+        "id": "M1335404406LC.IMG",
+        "incidence": 72.26568199440852,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1042B/DATA/ESM4/2020034/NAC/M1335404406LC.xml",
+        "map_resolution": 1.704,
+        "relative_days": 1069.178734976852,
+        "utc": "2020-02-03T21:26:08.702Z"
+      },
+      "M1335404406RC.IMG": {
+        "azimuth": 87.65470647269112,
+        "emission": 1.17,
+        "id": "M1335404406RC.IMG",
+        "incidence": 72.26568199440852,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1042B/DATA/ESM4/2020034/NAC/M1335404406RC.xml",
+        "map_resolution": 1.702,
+        "relative_days": 1069.178734976852,
+        "utc": "2020-02-03T21:26:08.702Z"
+      },
+      "M1336590107LC.IMG": {
+        "azimuth": 267.96565043022053,
+        "emission": 1.72,
+        "id": "M1336590107LC.IMG",
+        "incidence": 94.2188739366367,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1042C/DATA/ESM4/2020048/NAC/M1336590107LC.xml",
+        "map_resolution": 1.637,
+        "relative_days": 1082.9021159837962,
+        "utc": "2020-02-17T14:47:48.821Z"
+      },
+      "M1336590107RC.IMG": {
+        "azimuth": 267.96565043022053,
+        "emission": 1.16,
+        "id": "M1336590107RC.IMG",
+        "incidence": 94.2188739366367,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1042C/DATA/ESM4/2020048/NAC/M1336590107RC.xml",
+        "map_resolution": 1.634,
+        "relative_days": 1082.9021159837962,
+        "utc": "2020-02-17T14:47:48.821Z"
+      },
+      "M1377681126LC.IMG": {
+        "azimuth": 260.81763006963786,
+        "emission": 1.74,
+        "id": "M1377681126LC.IMG",
+        "incidence": 132.03781903301783,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1047C/DATA/ESM4/2021158/NAC/M1377681126LC.xml",
+        "map_resolution": 0.744,
+        "relative_days": 1558.492276400463,
+        "utc": "2021-06-07T04:57:38.681Z"
+      },
+      "M1377681126RC.IMG": {
+        "azimuth": 260.81763006963786,
+        "emission": 1.16,
+        "id": "M1377681126RC.IMG",
+        "incidence": 132.03781903301783,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1047C/DATA/ESM4/2021158/NAC/M1377681126RC.xml",
+        "map_resolution": 0.743,
+        "relative_days": 1558.492276400463,
+        "utc": "2021-06-07T04:57:38.681Z"
+      },
+      "M1381217118LC.IMG": {
+        "azimuth": 88.32507811959147,
+        "emission": 1.71,
+        "id": "M1381217118LC.IMG",
+        "incidence": 86.98560191319339,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1048B/DATA/ESM4/2021199/NAC/M1381217118LC.xml",
+        "map_resolution": 1.411,
+        "relative_days": 1599.4184045717593,
+        "utc": "2021-07-18T03:11:16.155Z"
+      },
+      "M1381217118RC.IMG": {
+        "azimuth": 88.32507811959147,
+        "emission": 1.15,
+        "id": "M1381217118RC.IMG",
+        "incidence": 86.98560191319339,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1048B/DATA/ESM4/2021199/NAC/M1381217118RC.xml",
+        "map_resolution": 1.409,
+        "relative_days": 1599.4184045717593,
+        "utc": "2021-07-18T03:11:16.155Z"
+      },
+      "M1394109545LC.IMG": {
+        "azimuth": 86.37709001011241,
+        "emission": 1.73,
+        "id": "M1394109545LC.IMG",
+        "incidence": 67.70367273330078,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1049C/DATA/ESM4/2021348/NAC/M1394109545LC.xml",
+        "map_resolution": 0.913,
+        "relative_days": 1748.6362070949076,
+        "utc": "2021-12-14T08:24:54.293Z"
+      },
+      "M1394109545RC.IMG": {
+        "azimuth": 86.37709001011241,
+        "emission": 1.17,
+        "id": "M1394109545RC.IMG",
+        "incidence": 67.70367273330078,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1049C/DATA/ESM4/2021348/NAC/M1394109545RC.xml",
+        "map_resolution": 0.911,
+        "relative_days": 1748.6362070949076,
+        "utc": "2021-12-14T08:24:54.293Z"
+      },
+      "M1402336478LC.IMG": {
+        "azimuth": 309.5409508644891,
+        "emission": 1.72,
+        "id": "M1402336478LC.IMG",
+        "incidence": 13.925107571387889,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1051A/DATA/ESM4/2022078/NAC/M1402336478LC.xml",
+        "map_resolution": 0.811,
+        "relative_days": 1843.8552410995371,
+        "utc": "2022-03-19T13:40:18.831Z"
+      },
+      "M1402336478RC.IMG": {
+        "azimuth": 309.5409508644891,
+        "emission": 1.16,
+        "id": "M1402336478RC.IMG",
+        "incidence": 13.925107571387889,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1051A/DATA/ESM4/2022078/NAC/M1402336478RC.xml",
+        "map_resolution": 0.809,
+        "relative_days": 1843.8552410995371,
+        "utc": "2022-03-19T13:40:18.831Z"
+      },
+      "M1405848114RC.IMG": {
+        "azimuth": 254.42999174289946,
+        "emission": 1.16,
+        "id": "M1405848114RC.IMG",
+        "incidence": 144.79927156402445,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1051B/DATA/ESM4/2022119/NAC/M1405848114RC.xml",
+        "map_resolution": 0.663,
+        "relative_days": 1884.4990840046298,
+        "utc": "2022-04-29T05:07:26.858Z"
+      },
+      "M1412876929LC.IMG": {
+        "azimuth": 277.48723041486096,
+        "emission": 18.75,
+        "id": "M1412876929LC.IMG",
+        "incidence": 60.93069288516109,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1052B/DATA/ESM4/2022200/NAC/M1412876929LC.xml",
+        "map_resolution": 0.858,
+        "relative_days": 1965.8512775694444,
+        "utc": "2022-07-19T13:34:36.382Z"
+      },
+      "M1412876929RC.IMG": {
+        "azimuth": 277.48723041486096,
+        "emission": 15.86,
+        "id": "M1412876929RC.IMG",
+        "incidence": 60.93069288516109,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1052B/DATA/ESM4/2022200/NAC/M1412876929RC.xml",
+        "map_resolution": 0.85,
+        "relative_days": 1965.8512775694444,
+        "utc": "2022-07-19T13:34:36.382Z"
+      },
+      "M1412883958LC.IMG": {
+        "azimuth": 277.2424850213827,
+        "emission": 1.72,
+        "id": "M1412883958LC.IMG",
+        "incidence": 61.90039819213324,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1052B/DATA/ESM4/2022200/NAC/M1412883958LC.xml",
+        "map_resolution": 0.821,
+        "relative_days": 1965.9326299074075,
+        "utc": "2022-07-19T15:31:45.224Z"
+      },
+      "M1412883958RC.IMG": {
+        "azimuth": 277.2424850213827,
+        "emission": 1.16,
+        "id": "M1412883958RC.IMG",
+        "incidence": 61.90039819213324,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1052B/DATA/ESM4/2022200/NAC/M1412883958RC.xml",
+        "map_resolution": 0.82,
+        "relative_days": 1965.9326299074075,
+        "utc": "2022-07-19T15:31:45.224Z"
+      },
+      "M1412890987LC.IMG": {
+        "azimuth": 277.002589911981,
+        "emission": 15.43,
+        "id": "M1412890987LC.IMG",
+        "incidence": 62.87064514473211,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1052B/DATA/ESM4/2022200/NAC/M1412890987LC.xml",
+        "map_resolution": 0.854,
+        "relative_days": 1966.0139807291666,
+        "utc": "2022-07-19T17:28:53.935Z"
+      },
+      "M1412890987RC.IMG": {
+        "azimuth": 277.002589911981,
+        "emission": 18.31,
+        "id": "M1412890987RC.IMG",
+        "incidence": 62.87064514473211,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1052B/DATA/ESM4/2022200/NAC/M1412890987RC.xml",
+        "map_resolution": 0.859,
+        "relative_days": 1966.0139807291666,
+        "utc": "2022-07-19T17:28:53.935Z"
+      },
+      "M1438680363LC.IMG": {
+        "azimuth": 268.92602474596544,
+        "emission": 1.73,
+        "id": "M1438680363LC.IMG",
+        "incidence": 98.93162653771819,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1055B/DATA/ESM5/2023134/NAC/M1438680363LC.xml",
+        "map_resolution": 0.74,
+        "relative_days": 2264.5019709143517,
+        "utc": "2023-05-14T05:11:36.287Z"
+      },
+      "M1438687385LC.IMG": {
+        "azimuth": 268.7475393805523,
+        "emission": 1.73,
+        "id": "M1438687385LC.IMG",
+        "incidence": 99.90918234957417,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1055B/DATA/ESM5/2023134/NAC/M1438687385LC.xml",
+        "map_resolution": 1.458,
+        "relative_days": 2264.5832494444444,
+        "utc": "2023-05-14T07:08:38.752Z"
+      },
+      "M1438687385RC.IMG": {
+        "azimuth": 268.7475393805523,
+        "emission": 1.17,
+        "id": "M1438687385RC.IMG",
+        "incidence": 99.90918234957417,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1055B/DATA/ESM5/2023134/NAC/M1438687385RC.xml",
+        "map_resolution": 1.455,
+        "relative_days": 2264.5832494444444,
+        "utc": "2023-05-14T07:08:38.752Z"
+      },
+      "M1441025401LC.IMG": {
+        "azimuth": 274.79896699450717,
+        "emission": 1.74,
+        "id": "M1441025401LC.IMG",
+        "incidence": 71.078891544514,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1055C/DATA/ESM5/2023161/NAC/M1441025401LC.xml",
+        "map_resolution": 1.982,
+        "relative_days": 2291.6438310995372,
+        "utc": "2023-06-10T08:35:53.007Z"
+      },
+      "M1441025401RC.IMG": {
+        "azimuth": 274.79896699450717,
+        "emission": 1.17,
+        "id": "M1441025401RC.IMG",
+        "incidence": 71.078891544514,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1055C/DATA/ESM5/2023161/NAC/M1441025401RC.xml",
+        "map_resolution": 1.979,
+        "relative_days": 2291.6438310995372,
+        "utc": "2023-06-10T08:35:53.007Z"
+      },
+      "M1441032420LC.IMG": {
+        "azimuth": 274.5962889931555,
+        "emission": 1.74,
+        "id": "M1441032420LC.IMG",
+        "incidence": 72.05447005827567,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1055C/DATA/ESM5/2023161/NAC/M1441032420LC.xml",
+        "map_resolution": 1.985,
+        "relative_days": 2291.7252546180557,
+        "utc": "2023-06-10T10:33:07.999Z"
+      },
+      "M1441032420RC.IMG": {
+        "azimuth": 274.5962889931555,
+        "emission": 1.17,
+        "id": "M1441032420RC.IMG",
+        "incidence": 72.05447005827567,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1055C/DATA/ESM5/2023161/NAC/M1441032420RC.xml",
+        "map_resolution": 1.982,
+        "relative_days": 2291.7252546180557,
+        "utc": "2023-06-10T10:33:07.999Z"
+      },
+      "M1452749371LC.IMG": {
+        "azimuth": 86.89994726777047,
+        "emission": 1.74,
+        "id": "M1452749371LC.IMG",
+        "incidence": 72.67485203054542,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1057B/DATA/ESM5/2023297/NAC/M1452749371LC.xml",
+        "map_resolution": 1.883,
+        "relative_days": 2427.3380188194446,
+        "utc": "2023-10-24T01:15:30.826Z"
+      },
+      "M1452749371RC.IMG": {
+        "azimuth": 86.89994726777047,
+        "emission": 1.16,
+        "id": "M1452749371RC.IMG",
+        "incidence": 72.67485203054542,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1057B/DATA/ESM5/2023297/NAC/M1452749371RC.xml",
+        "map_resolution": 1.88,
+        "relative_days": 2427.3380188194446,
+        "utc": "2023-10-24T01:15:30.826Z"
+      },
+      "M1453932283LC.IMG": {
+        "azimuth": 268.7291476715981,
+        "emission": 1.71,
+        "id": "M1453932283LC.IMG",
+        "incidence": 93.87610529148178,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1057B/DATA/ESM5/2023310/NAC/M1453932283LC.xml",
+        "map_resolution": 1.477,
+        "relative_days": 2441.0291171875,
+        "utc": "2023-11-06T17:50:41.725Z"
+      },
+      "M1453932283RC.IMG": {
+        "azimuth": 268.7291476715981,
+        "emission": 1.15,
+        "id": "M1453932283RC.IMG",
+        "incidence": 93.87610529148178,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1057B/DATA/ESM5/2023310/NAC/M1453932283RC.xml",
+        "map_resolution": 1.474,
+        "relative_days": 2441.0291171875,
+        "utc": "2023-11-06T17:50:41.725Z"
+      },
+      "M1458620412LC.IMG": {
+        "azimuth": 282.22943360184667,
+        "emission": 1.71,
+        "id": "M1458620412LC.IMG",
+        "incidence": 34.9656784425472,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1058A/DATA/ESM5/2023365/NAC/M1458620412LC.xml",
+        "map_resolution": 0.637,
+        "relative_days": 2495.2896267708334,
+        "utc": "2023-12-31T00:05:49.753Z"
+      },
+      "M1458620412RC.IMG": {
+        "azimuth": 282.22943360184667,
+        "emission": 1.16,
+        "id": "M1458620412RC.IMG",
+        "incidence": 34.9656784425472,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1058A/DATA/ESM5/2023365/NAC/M1458620412RC.xml",
+        "map_resolution": 0.635,
+        "relative_days": 2495.2896267708334,
+        "utc": "2023-12-31T00:05:49.753Z"
+      },
+      "M1463305721LC.IMG": {
+        "azimuth": 72.30277844309119,
+        "emission": 1.71,
+        "id": "M1463305721LC.IMG",
+        "incidence": 27.711557926503986,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1058C/DATA/ESM5/2024054/NAC/M1463305721LC.xml",
+        "map_resolution": 0.79,
+        "relative_days": 2549.5178383912034,
+        "utc": "2024-02-23T05:34:27.237Z"
+      },
+      "M1463305721RC.IMG": {
+        "azimuth": 72.30277844309119,
+        "emission": 1.16,
+        "id": "M1463305721RC.IMG",
+        "incidence": 27.711557926503986,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1058C/DATA/ESM5/2024054/NAC/M1463305721RC.xml",
+        "map_resolution": 0.789,
+        "relative_days": 2549.5178383912034,
+        "utc": "2024-02-23T05:34:27.237Z"
+      },
+      "M1463312741LC.IMG": {
+        "azimuth": 71.53902018612978,
+        "emission": 1.71,
+        "id": "M1463312741LC.IMG",
+        "incidence": 26.790001892443456,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1058C/DATA/ESM5/2024054/NAC/M1463312741LC.xml",
+        "map_resolution": 0.787,
+        "relative_days": 2549.599028125,
+        "utc": "2024-02-23T07:31:22.030Z"
+      },
+      "M1467997235LC.IMG": {
+        "azimuth": 88.69648836534965,
+        "emission": 1.72,
+        "id": "M1467997235LC.IMG",
+        "incidence": 84.75063501646433,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1059B/DATA/ESM5/2024108/NAC/M1467997235LC.xml",
+        "map_resolution": 1.602,
+        "relative_days": 2603.8179474189815,
+        "utc": "2024-04-17T12:46:36.657Z"
+      },
+      "M1467997235RC.IMG": {
+        "azimuth": 88.69648836534965,
+        "emission": 1.16,
+        "id": "M1467997235RC.IMG",
+        "incidence": 84.75063501646433,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1059B/DATA/ESM5/2024108/NAC/M1467997235RC.xml",
+        "map_resolution": 1.6,
+        "relative_days": 2603.8179474189815,
+        "utc": "2024-04-17T12:46:36.657Z"
+      },
+      "M1473834731LC.IMG": {
+        "azimuth": 299.1539862709108,
+        "emission": 1.72,
+        "id": "M1473834731LC.IMG",
+        "incidence": 23.440059254170198,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1060A/DATA/ESM5/2024176/NAC/M1473834731LC.xml",
+        "map_resolution": 0.825,
+        "relative_days": 2671.3813954050925,
+        "utc": "2024-06-24T02:17:58.563Z"
+      },
+      "M1473841746LC.IMG": {
+        "azimuth": 297.9250343203667,
+        "emission": 1.72,
+        "id": "M1473841746LC.IMG",
+        "incidence": 24.295763693629738,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1060A/DATA/ESM5/2024176/NAC/M1473841746LC.xml",
+        "map_resolution": 0.831,
+        "relative_days": 2671.4625888541664,
+        "utc": "2024-06-24T04:14:53.677Z"
+      },
+      "M1473841746RC.IMG": {
+        "azimuth": 297.9250343203667,
+        "emission": 1.16,
+        "id": "M1473841746RC.IMG",
+        "incidence": 24.295763693629738,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1060A/DATA/ESM5/2024176/NAC/M1473841746RC.xml",
+        "map_resolution": 0.83,
+        "relative_days": 2671.4625888541664,
+        "utc": "2024-06-24T04:14:53.677Z"
+      },
+      "M1489079523LC.IMG": {
+        "azimuth": 305.03316826937447,
+        "emission": 1.71,
+        "id": "M1489079523LC.IMG",
+        "incidence": 14.952068893769107,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062A/DATA/ESM5/2024352/NAC/M1489079523LC.xml",
+        "map_resolution": 0.713,
+        "relative_days": 2847.8256998032407,
+        "utc": "2024-12-17T12:57:46.463Z"
+      },
+      "M1489079523RC.IMG": {
+        "azimuth": 305.03316826937447,
+        "emission": 1.15,
+        "id": "M1489079523RC.IMG",
+        "incidence": 14.952068893769107,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062A/DATA/ESM5/2024352/NAC/M1489079523RC.xml",
+        "map_resolution": 0.712,
+        "relative_days": 2847.8256998032407,
+        "utc": "2024-12-17T12:57:46.463Z"
+      },
+      "M1492594477LC.IMG": {
+        "azimuth": 252.6577722512998,
+        "emission": 46.28,
+        "id": "M1492594477LC.IMG",
+        "incidence": 145.02588134983174,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062B/DATA/ESM5/2025027/NAC/M1492594477LC.xml",
+        "map_resolution": 1.156,
+        "relative_days": 2888.507917372685,
+        "utc": "2025-01-27T05:20:10.061Z"
+      },
+      "M1492601487LC.IMG": {
+        "azimuth": 252.05448123507125,
+        "emission": 46.29,
+        "id": "M1492601487LC.IMG",
+        "incidence": 145.9537033287224,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062B/DATA/ESM5/2025027/NAC/M1492601487LC.xml",
+        "map_resolution": 2.296,
+        "relative_days": 2888.5890564351853,
+        "utc": "2025-01-27T07:17:00.476Z"
+      },
+      "M1492601487RC.IMG": {
+        "azimuth": 252.05448123507125,
+        "emission": 49.27,
+        "id": "M1492601487RC.IMG",
+        "incidence": 145.9537033287224,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062B/DATA/ESM5/2025027/NAC/M1492601487RC.xml",
+        "map_resolution": 2.385,
+        "relative_days": 2888.5890564351853,
+        "utc": "2025-01-27T07:17:00.476Z"
+      },
+      "M1492601497RC.IMG": {
+        "azimuth": 252.0535749767239,
+        "emission": 49.26,
+        "id": "M1492601497RC.IMG",
+        "incidence": 145.95506159225613,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062B/DATA/ESM5/2025027/NAC/M1492601497RC.xml",
+        "map_resolution": 2.391,
+        "relative_days": 2888.589175416667,
+        "utc": "2025-01-27T07:17:10.756Z"
+      },
+      "M1497263088LC.IMG": {
+        "azimuth": 271.1229255905888,
+        "emission": 1.73,
+        "id": "M1497263088LC.IMG",
+        "incidence": 84.51524459447785,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1063A/DATA/ESM5/2025081/NAC/M1497263088LC.xml",
+        "map_resolution": 1.905,
+        "relative_days": 2942.5431662731485,
+        "utc": "2025-03-22T06:10:55.566Z"
+      },
+      "M1497263088RC.IMG": {
+        "azimuth": 271.1229255905888,
+        "emission": 1.17,
+        "id": "M1497263088RC.IMG",
+        "incidence": 84.51524459447785,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1063A/DATA/ESM5/2025081/NAC/M1497263088RC.xml",
+        "map_resolution": 1.902,
+        "relative_days": 2942.5431662731485,
+        "utc": "2025-03-22T06:10:55.566Z"
+      },
+      "M1501945583LC.IMG": {
+        "azimuth": 293.16124207313544,
+        "emission": 1.73,
+        "id": "M1501945583LC.IMG",
+        "incidence": 28.011856583395094,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1063B/DATA/ESM5/2025135/NAC/M1501945583LC.xml",
+        "map_resolution": 0.966,
+        "relative_days": 2996.738510543981,
+        "utc": "2025-05-15T10:52:13.311Z"
+      },
+      "M1501945583RC.IMG": {
+        "azimuth": 293.16124207313544,
+        "emission": 1.17,
+        "id": "M1501945583RC.IMG",
+        "incidence": 28.011856583395094,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1063B/DATA/ESM5/2025135/NAC/M1501945583RC.xml",
+        "map_resolution": 0.965,
+        "relative_days": 2996.738510543981,
+        "utc": "2025-05-15T10:52:13.311Z"
+      },
+      "M1523010956LC.IMG": {
+        "azimuth": 263.0998967016835,
+        "emission": 1.72,
+        "id": "M1523010956LC.IMG",
+        "incidence": 118.10624442946077,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1066A/DATA/ESM6/2026014/NAC/M1523010956LC.xml",
+        "map_resolution": 0.692,
+        "relative_days": 3240.550495833333,
+        "utc": "2026-01-14T06:21:28.840Z"
+      },
+      "M1523010956RC.IMG": {
+        "azimuth": 263.0998967016835,
+        "emission": 1.16,
+        "id": "M1523010956RC.IMG",
+        "incidence": 118.10624442946077,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1066A/DATA/ESM6/2026014/NAC/M1523010956RC.xml",
+        "map_resolution": 0.691,
+        "relative_days": 3240.550495833333,
+        "utc": "2026-01-14T06:21:28.840Z"
+      },
+      "M1530030077LC.IMG": {
+        "azimuth": 290.6654486779506,
+        "emission": 1.72,
+        "id": "M1530030077LC.IMG",
+        "incidence": 29.822090803987688,
+        "label_url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-3-cdr/LROLRC_1067A/DATA/ESM6/2026095/NAC/M1530030077LC.xml",
+        "map_resolution": 0.84,
+        "relative_days": 3321.790473738426,
+        "utc": "2026-04-05T12:07:02.931Z"
+      },
+      "M1530030077RC.IMG": {
+        "azimuth": 290.6654486779506,
+        "emission": 1.17,
+        "id": "M1530030077RC.IMG",
+        "incidence": 29.822090803987688,
+        "label_url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-3-cdr/LROLRC_1067A/DATA/ESM6/2026095/NAC/M1530030077RC.xml",
+        "map_resolution": 0.839,
+        "relative_days": 3321.790473738426,
+        "utc": "2026-04-05T12:07:02.931Z"
+      },
+      "M1532365067LC.IMG": {
+        "azimuth": 12.153970996850473,
+        "emission": 1.72,
+        "id": "M1532365067LC.IMG",
+        "incidence": 12.02686708593539,
+        "label_url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-3-cdr/LROLRC_1067B/DATA/ESM6/2026122/NAC/M1532365067LC.xml",
+        "map_resolution": 0.836,
+        "relative_days": 3348.815835405093,
+        "utc": "2026-05-02T12:43:34.179Z"
+      },
+      "M1532365067RC.IMG": {
+        "azimuth": 12.153970996850473,
+        "emission": 1.16,
+        "id": "M1532365067RC.IMG",
+        "incidence": 12.02686708593539,
+        "label_url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-3-cdr/LROLRC_1067B/DATA/ESM6/2026122/NAC/M1532365067RC.xml",
+        "map_resolution": 0.835,
+        "relative_days": 3348.815835405093,
+        "utc": "2026-05-02T12:43:34.179Z"
+      },
+      "M1540573045LC.IMG": {
+        "azimuth": 272.62327793794145,
+        "emission": 1.72,
+        "id": "M1540573045LC.IMG",
+        "incidence": 78.37467801175896,
+        "label_url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-3-cdr/LROLRC_1068B/DATA/ESM6/2026217/NAC/M1540573045LC.xml",
+        "map_resolution": 1.631,
+        "relative_days": 3443.8157482291667,
+        "utc": "2026-08-05T12:43:26.647Z"
+      },
+      "M1540573045RC.IMG": {
+        "azimuth": 272.62327793794145,
+        "emission": 1.16,
+        "id": "M1540573045RC.IMG",
+        "incidence": 78.37467801175896,
+        "label_url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-3-cdr/LROLRC_1068B/DATA/ESM6/2026217/NAC/M1540573045RC.xml",
+        "map_resolution": 1.628,
+        "relative_days": 3443.8157482291667,
+        "utc": "2026-08-05T12:43:26.647Z"
+      }
+    },
+    "before": {
+      "M102215097LC.IMG": {
+        "azimuth": 272.6082501525933,
+        "emission": 1.74,
+        "id": "M102215097LC.IMG",
+        "incidence": 77.20954797460287,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/COM/2009195/NAC/M102215097LC.xml",
+        "map_resolution": 0.989,
+        "relative_days": -2787.179153460648,
+        "utc": "2009-07-14T12:50:47.141Z"
+      },
+      "M104577112LC.IMG": {
+        "azimuth": 277.601395115599,
+        "emission": 1.74,
+        "id": "M104577112LC.IMG",
+        "incidence": 51.6867429892097,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/COM/2009222/NAC/M104577112LC.xml",
+        "map_resolution": 1.003,
+        "relative_days": -2759.8410155439815,
+        "utc": "2009-08-10T20:57:42.257Z"
+      },
+      "M104577112RC.IMG": {
+        "azimuth": 277.601395115599,
+        "emission": 1.17,
+        "id": "M104577112RC.IMG",
+        "incidence": 51.6867429892097,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/COM/2009222/NAC/M104577112RC.xml",
+        "map_resolution": 1.001,
+        "relative_days": -2759.8410155439815,
+        "utc": "2009-08-10T20:57:42.257Z"
+      },
+      "M1111876346LC.IMG": {
+        "azimuth": 275.05668833847176,
+        "emission": 1.73,
+        "id": "M1111876346LC.IMG",
+        "incidence": 70.05192543988652,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1014/DATA/ESM/2013003/NAC/M1111876346LC.xml",
+        "map_resolution": 0.923,
+        "relative_days": -1517.9517479166666,
+        "utc": "2013-01-03T18:18:14.980Z"
+      },
+      "M1111876346RC.IMG": {
+        "azimuth": 275.05668833847176,
+        "emission": 1.16,
+        "id": "M1111876346RC.IMG",
+        "incidence": 70.05192543988652,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1014/DATA/ESM/2013003/NAC/M1111876346RC.xml",
+        "map_resolution": 0.921,
+        "relative_days": -1517.9517479166666,
+        "utc": "2013-01-03T18:18:14.980Z"
+      },
+      "M1147210729LC.IMG": {
+        "azimuth": 309.6781213060108,
+        "emission": 1.73,
+        "id": "M1147210729LC.IMG",
+        "incidence": 18.066408341922244,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1018/DATA/ESM/2014047/NAC/M1147210729LC.xml",
+        "map_resolution": 0.922,
+        "relative_days": -1108.9890479398148,
+        "utc": "2014-02-16T17:24:32.258Z"
+      },
+      "M1147210729RC.IMG": {
+        "azimuth": 309.6781213060108,
+        "emission": 1.16,
+        "id": "M1147210729RC.IMG",
+        "incidence": 18.066408341922244,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1018/DATA/ESM/2014047/NAC/M1147210729RC.xml",
+        "map_resolution": 0.921,
+        "relative_days": -1108.9890479398148,
+        "utc": "2014-02-16T17:24:32.258Z"
+      },
+      "M116378395LC.IMG": {
+        "azimuth": 89.50947294307907,
+        "emission": 1.69,
+        "id": "M116378395LC.IMG",
+        "incidence": 84.37096642172658,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/MAP/2009359/NAC/M116378395LC.xml",
+        "map_resolution": 0.986,
+        "relative_days": -2623.2520969097222,
+        "utc": "2009-12-25T11:05:44.827Z"
+      },
+      "M116378395RC.IMG": {
+        "azimuth": 89.50947294307907,
+        "emission": 1.14,
+        "id": "M116378395RC.IMG",
+        "incidence": 84.37096642172658,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/MAP/2009359/NAC/M116378395RC.xml",
+        "map_resolution": 0.985,
+        "relative_days": -2623.2520969097222,
+        "utc": "2009-12-25T11:05:44.827Z"
+      },
+      "M1168403330LC.IMG": {
+        "azimuth": 262.54059897995353,
+        "emission": 1.73,
+        "id": "M1168403330LC.IMG",
+        "incidence": 126.47289522054612,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1021/DATA/ESM2/2014293/NAC/M1168403330LC.xml",
+        "map_resolution": 0.728,
+        "relative_days": -863.7044379976852,
+        "utc": "2014-10-20T00:14:22.557Z"
+      },
+      "M1168410438RC.IMG": {
+        "azimuth": 262.26468524678035,
+        "emission": 1.17,
+        "id": "M1168410438RC.IMG",
+        "incidence": 127.45259127794847,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1021/DATA/ESM2/2014293/NAC/M1168410438RC.xml",
+        "map_resolution": 1.433,
+        "relative_days": -863.6221639814814,
+        "utc": "2014-10-20T02:12:51.032Z"
+      },
+      "M1169594253LC.IMG": {
+        "azimuth": 84.56558531354912,
+        "emission": 1.73,
+        "id": "M1169594253LC.IMG",
+        "incidence": 65.3273325400402,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1021/DATA/ESM2/2014306/NAC/M1169594253LC.xml",
+        "map_resolution": 0.898,
+        "relative_days": -849.920421412037,
+        "utc": "2014-11-02T19:03:21.590Z"
+      },
+      "M1169594253RC.IMG": {
+        "azimuth": 84.56558531354912,
+        "emission": 1.16,
+        "id": "M1169594253RC.IMG",
+        "incidence": 65.3273325400402,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1021/DATA/ESM2/2014306/NAC/M1169594253RC.xml",
+        "map_resolution": 0.897,
+        "relative_days": -849.920421412037,
+        "utc": "2014-11-02T19:03:21.590Z"
+      },
+      "M1175467363LC.IMG": {
+        "azimuth": 283.5207952652072,
+        "emission": 1.73,
+        "id": "M1175467363LC.IMG",
+        "incidence": 43.24577658712589,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1022/DATA/ESM2/2015009/NAC/M1175467363LC.xml",
+        "map_resolution": 0.948,
+        "relative_days": -781.9447600694444,
+        "utc": "2015-01-09T18:28:18.730Z"
+      },
+      "M1175467363RC.IMG": {
+        "azimuth": 283.5207952652072,
+        "emission": 1.17,
+        "id": "M1175467363RC.IMG",
+        "incidence": 43.24577658712589,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1022/DATA/ESM2/2015009/NAC/M1175467363RC.xml",
+        "map_resolution": 0.946,
+        "relative_days": -781.9447600694444,
+        "utc": "2015-01-09T18:28:18.730Z"
+      },
+      "M1193134038LC.IMG": {
+        "azimuth": 299.3191386427391,
+        "emission": 1.71,
+        "id": "M1193134038LC.IMG",
+        "incidence": 17.953410022325016,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1024/DATA/ESM2/2015214/NAC/M1193134038LC.xml",
+        "map_resolution": 0.76,
+        "relative_days": -577.4693613657407,
+        "utc": "2015-08-02T05:52:53.178Z"
+      },
+      "M1193134038RC.IMG": {
+        "azimuth": 299.3191386427391,
+        "emission": 1.15,
+        "id": "M1193134038RC.IMG",
+        "incidence": 17.953410022325016,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1024/DATA/ESM2/2015214/NAC/M1193134038RC.xml",
+        "map_resolution": 0.759,
+        "relative_days": -577.4693613657407,
+        "utc": "2015-08-02T05:52:53.178Z"
+      },
+      "M1199007487LC.IMG": {
+        "azimuth": 263.29964512746784,
+        "emission": 1.71,
+        "id": "M1199007487LC.IMG",
+        "incidence": 124.76391891948354,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1025/DATA/ESM2/2015282/NAC/M1199007487LC.xml",
+        "map_resolution": 0.646,
+        "relative_days": -509.4896471643519,
+        "utc": "2015-10-09T05:23:40.485Z"
+      },
+      "M1199014521LC.IMG": {
+        "azimuth": 263.0417615086929,
+        "emission": 1.71,
+        "id": "M1199014521LC.IMG",
+        "incidence": 125.73557500641643,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1025/DATA/ESM2/2015282/NAC/M1199014521LC.xml",
+        "map_resolution": 1.273,
+        "relative_days": -509.408229525463,
+        "utc": "2015-10-09T07:20:54.969Z"
+      },
+      "M1199014521RC.IMG": {
+        "azimuth": 263.0417615086929,
+        "emission": 1.16,
+        "id": "M1199014521RC.IMG",
+        "incidence": 125.73557500641643,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1025/DATA/ESM2/2015282/NAC/M1199014521RC.xml",
+        "map_resolution": 1.27,
+        "relative_days": -509.408229525463,
+        "utc": "2015-10-09T07:20:54.969Z"
+      },
+      "M1206068345LC.IMG": {
+        "azimuth": 284.30617516259724,
+        "emission": 1.72,
+        "id": "M1206068345LC.IMG",
+        "incidence": 41.3652205176454,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1026/DATA/ESM2/2015363/NAC/M1206068345LC.xml",
+        "map_resolution": 0.791,
+        "relative_days": -427.7666051388889,
+        "utc": "2015-12-29T22:44:51.316Z"
+      },
+      "M1208424289LC.IMG": {
+        "azimuth": 314.5873851523968,
+        "emission": 1.71,
+        "id": "M1208424289LC.IMG",
+        "incidence": 16.130145812690696,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1026/DATA/ESM2/2016026/NAC/M1208424289LC.xml",
+        "map_resolution": 0.799,
+        "relative_days": -400.4988017013889,
+        "utc": "2016-01-26T05:10:29.533Z"
+      },
+      "M1208424289RC.IMG": {
+        "azimuth": 314.5873851523968,
+        "emission": 1.16,
+        "id": "M1208424289RC.IMG",
+        "incidence": 16.130145812690696,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1026/DATA/ESM2/2016026/NAC/M1208424289RC.xml",
+        "map_resolution": 0.798,
+        "relative_days": -400.4988017013889,
+        "utc": "2016-01-26T05:10:29.533Z"
+      },
+      "M1215485335LC.IMG": {
+        "azimuth": 87.8868538513967,
+        "emission": 1.72,
+        "id": "M1215485335LC.IMG",
+        "incidence": 73.30928177219147,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1027/DATA/ESM2/2016107/NAC/M1215485335LC.xml",
+        "map_resolution": 1.636,
+        "relative_days": -318.77355472222223,
+        "utc": "2016-04-16T22:34:50.872Z"
+      },
+      "M1215485335RC.IMG": {
+        "azimuth": 87.8868538513967,
+        "emission": 1.16,
+        "id": "M1215485335RC.IMG",
+        "incidence": 73.30928177219147,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1027/DATA/ESM2/2016107/NAC/M1215485335RC.xml",
+        "map_resolution": 1.634,
+        "relative_days": -318.77355472222223,
+        "utc": "2016-04-16T22:34:50.872Z"
+      },
+      "M1217841509LC.IMG": {
+        "azimuth": 93.27547875707046,
+        "emission": 1.72,
+        "id": "M1217841509LC.IMG",
+        "incidence": 99.9207377925946,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1027/DATA/ESM2/2016135/NAC/M1217841509LC.xml",
+        "map_resolution": 0.676,
+        "relative_days": -291.50328646990744,
+        "utc": "2016-05-14T05:04:02.049Z"
+      },
+      "M1217841509RC.IMG": {
+        "azimuth": 93.27547875707046,
+        "emission": 1.16,
+        "id": "M1217841509RC.IMG",
+        "incidence": 99.9207377925946,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1027/DATA/ESM2/2016135/NAC/M1217841509RC.xml",
+        "map_resolution": 0.675,
+        "relative_days": -291.50328646990744,
+        "utc": "2016-05-14T05:04:02.049Z"
+      },
+      "M1230793690LC.IMG": {
+        "azimuth": 85.23023708119524,
+        "emission": 1.7,
+        "id": "M1230793690LC.IMG",
+        "incidence": 70.03532227142075,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1029/DATA/ESM3/2016285/NAC/M1230793690LC.xml",
+        "map_resolution": 1.333,
+        "relative_days": -141.5935091087963,
+        "utc": "2016-10-11T02:54:06.813Z"
+      },
+      "M1230793690RC.IMG": {
+        "azimuth": 85.23023708119524,
+        "emission": 1.15,
+        "id": "M1230793690RC.IMG",
+        "incidence": 70.03532227142075,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1029/DATA/ESM3/2016285/NAC/M1230793690RC.xml",
+        "map_resolution": 1.331,
+        "relative_days": -141.5935091087963,
+        "utc": "2016-10-11T02:54:06.813Z"
+      },
+      "M1231957107LC.IMG": {
+        "azimuth": 270.45064059639515,
+        "emission": 1.73,
+        "id": "M1231957107LC.IMG",
+        "incidence": 94.41728216123575,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1029/DATA/ESM3/2016298/NAC/M1231957107LC.xml",
+        "map_resolution": 1.825,
+        "relative_days": -128.12793427083332,
+        "utc": "2016-10-24T14:04:32.479Z"
+      },
+      "M1231957107RC.IMG": {
+        "azimuth": 270.45064059639515,
+        "emission": 1.16,
+        "id": "M1231957107RC.IMG",
+        "incidence": 94.41728216123575,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1029/DATA/ESM3/2016298/NAC/M1231957107RC.xml",
+        "map_resolution": 1.822,
+        "relative_days": -128.12793427083332,
+        "utc": "2016-10-24T14:04:32.479Z"
+      },
+      "M1236662059LC.IMG": {
+        "azimuth": 285.6098062565528,
+        "emission": 1.73,
+        "id": "M1236662059LC.IMG",
+        "incidence": 38.523335672838535,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1030/DATA/ESM3/2016353/NAC/M1236662059LC.xml",
+        "map_resolution": 0.929,
+        "relative_days": -73.67266452546296,
+        "utc": "2016-12-18T01:00:07.785Z"
+      },
+      "M1236662059RC.IMG": {
+        "azimuth": 285.6098062565528,
+        "emission": 1.17,
+        "id": "M1236662059RC.IMG",
+        "incidence": 38.523335672838535,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1030/DATA/ESM3/2016353/NAC/M1236662059RC.xml",
+        "map_resolution": 0.928,
+        "relative_days": -73.67266452546296,
+        "utc": "2016-12-18T01:00:07.785Z"
+      },
+      "M131711347LC.IMG": {
+        "azimuth": 88.16579299851935,
+        "emission": 1.68,
+        "id": "M131711347LC.IMG",
+        "incidence": 81.92727913300342,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1004/DATA/MAP/2010171/NAC/M131711347LC.xml",
+        "map_resolution": 0.83,
+        "relative_days": -2445.7874102083333,
+        "utc": "2010-06-20T22:14:53.758Z"
+      },
+      "M131711347RC.IMG": {
+        "azimuth": 88.16579299851935,
+        "emission": 1.13,
+        "id": "M131711347RC.IMG",
+        "incidence": 81.92727913300342,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1004/DATA/MAP/2010171/NAC/M131711347RC.xml",
+        "map_resolution": 0.829,
+        "relative_days": -2445.7874102083333,
+        "utc": "2010-06-20T22:14:53.758Z"
+      },
+      "M147048794LC.IMG": {
+        "azimuth": 87.85941219130612,
+        "emission": 1.69,
+        "id": "M147048794LC.IMG",
+        "incidence": 76.72327266538169,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1005/DATA/SCI/2010349/NAC/M147048794LC.xml",
+        "map_resolution": 0.94,
+        "relative_days": -2268.2706379166666,
+        "utc": "2010-12-15T10:39:02.884Z"
+      },
+      "M150585496LC.IMG": {
+        "azimuth": 276.6580178624111,
+        "emission": 1.68,
+        "id": "M150585496LC.IMG",
+        "incidence": 61.5523217932049,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1006/DATA/SCI/2011025/NAC/M150585496LC.xml",
+        "map_resolution": 0.472,
+        "relative_days": -2227.3366704050927,
+        "utc": "2011-01-25T09:03:57.677Z"
+      },
+      "M150585496RC.IMG": {
+        "azimuth": 276.6580178624111,
+        "emission": 1.13,
+        "id": "M150585496RC.IMG",
+        "incidence": 61.5523217932049,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1006/DATA/SCI/2011025/NAC/M150585496RC.xml",
+        "map_resolution": 0.471,
+        "relative_days": -2227.3366704050927,
+        "utc": "2011-01-25T09:03:57.677Z"
+      },
+      "M178878475RC.IMG": {
+        "azimuth": 269.59965831161367,
+        "emission": 1.17,
+        "id": "M178878475RC.IMG",
+        "incidence": 94.13891396331876,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2011352/NAC/M178878475RC.xml",
+        "map_resolution": 28.366,
+        "relative_days": -1899.8711089351852,
+        "utc": "2011-12-18T20:14:22.188Z"
+      },
+      "M183589114LC.IMG": {
+        "azimuth": 285.4995151032225,
+        "emission": 1.74,
+        "id": "M183589114LC.IMG",
+        "incidence": 38.76460718617303,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012042/NAC/M183589114LC.xml",
+        "map_resolution": 0.986,
+        "relative_days": -1845.350256134259,
+        "utc": "2012-02-11T08:44:23.870Z"
+      },
+      "M183589114RC.IMG": {
+        "azimuth": 285.4995151032225,
+        "emission": 1.17,
+        "id": "M183589114RC.IMG",
+        "incidence": 38.76460718617303,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012042/NAC/M183589114RC.xml",
+        "map_resolution": 0.985,
+        "relative_days": -1845.350256134259,
+        "utc": "2012-02-11T08:44:23.870Z"
+      },
+      "M185947993LC.IMG": {
+        "azimuth": 320.9173129445098,
+        "emission": 1.74,
+        "id": "M185947993LC.IMG",
+        "incidence": 15.097054323864702,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012069/NAC/M185947993LC.xml",
+        "map_resolution": 0.877,
+        "relative_days": -1818.0484575462963,
+        "utc": "2012-03-09T15:58:59.268Z"
+      },
+      "M185947993RC.IMG": {
+        "azimuth": 320.9173129445098,
+        "emission": 1.17,
+        "id": "M185947993RC.IMG",
+        "incidence": 15.097054323864702,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012069/NAC/M185947993RC.xml",
+        "map_resolution": 0.876,
+        "relative_days": -1818.0484575462963,
+        "utc": "2012-03-09T15:58:59.268Z"
+      },
+      "M193017601LC.IMG": {
+        "azimuth": 86.80587711767836,
+        "emission": 1.73,
+        "id": "M193017601LC.IMG",
+        "incidence": 72.48711599506358,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1011/DATA/SCI/2012151/NAC/M193017601LC.xml",
+        "map_resolution": 1.957,
+        "relative_days": -1736.2241274421297,
+        "utc": "2012-05-30T11:46:01.389Z"
+      },
+      "M193017601RC.IMG": {
+        "azimuth": 86.80587711767836,
+        "emission": 1.17,
+        "id": "M193017601RC.IMG",
+        "incidence": 72.48711599506358,
+        "label_url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1011/DATA/SCI/2012151/NAC/M193017601RC.xml",
+        "map_resolution": 1.954,
+        "relative_days": -1736.2241274421297,
+        "utc": "2012-05-30T11:46:01.389Z"
+      }
+    }
+  },
+  "source_sha256": "2f5ef2e01033da76404877e05ca2e03804f6575efd2953bc41d3115992a39ddf"
+}
