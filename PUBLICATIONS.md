@@ -12,6 +12,8 @@ The author of the preprints below is Aafi Khan Malek ([ORCID 0009-0008-3211-5028
 | *Balanced pairs in two-arm poset branches* | v2 · [10.5281/zenodo.24741704](https://doi.org/10.5281/zenodo.24741704) · [v1](https://doi.org/10.5281/zenodo.24725386) | [v2 PDF](https://github.com/Aafimalek/novel-discoveries/blob/45a4432a7df2b0ab42fa60a819c8a906ecb403d3/width-three-posets/paper/two-arm-balanced-pairs.pdf) |
 | *A Lean verification of Heule’s 510-vertex unit-distance graph* | v2 · [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) · [v1](https://doi.org/10.5281/zenodo.24725404) | [v2 PDF](https://github.com/Aafimalek/novel-discoveries/blob/45a4432a7df2b0ab42fa60a819c8a906ecb403d3/hadwiger-nelson/paper/g510-lean-verification.pdf) |
 
+| *Erdős Problems #385 and #430: the size of F(n) − n for almost all n* | v1 · [10.5281/zenodo.24743197](https://doi.org/10.5281/zenodo.24743197) | [Same PDF as aiXiv v1](https://aixiv.online/pdf/2612.00667v1) · Almost-all results; the Lean square-root proof retains a zeta hypothesis. The original pointwise problems remain open. |
+
 Euler’s earlier [v1](https://doi.org/10.5281/zenodo.24624423) remains citable. The [all-versions DOI](https://doi.org/10.5281/zenodo.24624422) identifies the work across versions; use the v2 DOI to cite the manuscript with the full Lean proof.
 
 An author preprint is not a peer-reviewed journal publication. This index lists verified publication identifiers only; submission IDs and working drafts are not DOIs.
@@ -25,7 +27,7 @@ All eight manuscripts were also posted on 2 December 2026 to [aiXiv](https://aix
 | The minimum size of a maximal partial arrangement of Euler's 36 officers (same manuscript as Zenodo v2) | [aiXiv:2612.00664](https://aixiv.online/abs/2612.00664) |
 | A proof of Fink's conjecture on recursive divisors | [aiXiv:2612.00665](https://aixiv.online/abs/2612.00665) |
 | A lower bound of 149 for nine separated subset sums | [aiXiv:2612.00666](https://aixiv.online/abs/2612.00666) |
-| Erdős Problems #385 and #430: the size of F(n)−n for almost all n ([PDF](erdos-385-430/paper/erdos-385-430.pdf); not on Zenodo) | [aiXiv:2612.00667](https://aixiv.online/abs/2612.00667) |
+| Erdős Problems #385 and #430: the size of F(n)−n for almost all n ([PDF](erdos-385-430/paper/erdos-385-430.pdf)) | [aiXiv:2612.00667](https://aixiv.online/abs/2612.00667) |
 | A gap above the n²/3 bound for maximal orthogonal partial Latin squares | [aiXiv:2612.00668](https://aixiv.online/abs/2612.00668) |
 | Pair-block closure in the one-isolate case | [aiXiv:2612.00669](https://aixiv.online/abs/2612.00669) |
 | Balanced pairs in two-arm poset branches | [aiXiv:2612.00670](https://aixiv.online/abs/2612.00670) |
