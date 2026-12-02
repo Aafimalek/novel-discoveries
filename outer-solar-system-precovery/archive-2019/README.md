@@ -76,3 +76,29 @@ Each setting uses the same Newtonian dynamics and paper weighting. The 2025 poin
 python test_catalog_season_holdout.py orbit-inputs mpc-2023-PZ4.json mpc-2023-PZ4.json archive-2019/decam-2019-candidate-astrometry.json september-astrometry-final.json pz4-2025-holdout.replay.json
 python verify_pz4_2025_holdout.py
 ```
+
+## Gaia-calibrated check of the four DECam images
+
+We remeasured the four sources on the same calibrated DECam images using field stars from the Gaia DR4 bulk archive. The star selection used 14.5–20 G magnitude, RUWE below 1.4, and catalog parallaxes within 5 mas of zero. Gaia proper motions were propagated linearly to each image date from the catalog reference epoch. The candidate neighborhood was excluded from the star registration. The affine plate and empirical PSF were recomputed with the Gaia star matches. The prior reductions use Legacy Surveys or Pan-STARRS reference imagery. [Gaia DR4 source catalog](https://gaia.aip.de/metadata/gaiadr4/gaia_source/)
+
+| Epoch | Reference stars | Plate cross-validation RMS per axis | Shift from previous centroid | Local PSF S/N |
+| --- | ---: | ---: | ---: | ---: |
+| 2019-06-03 | 12 | 0.044″ | 0.229″ | 4.52 |
+| 2019-06-09 | 13 | 0.042″ | 0.247″ | 5.09 |
+| 2019-10-01 | 16 | 0.064″ | 0.290″ | 4.44 |
+| 2022-09-15 | 11 | 0.028″ | 0.024″ | 4.10 |
+
+The data-quality masks had zero flagged pixels in the radius-five aperture around each new centroid. We retained the earlier conservative orbital weights and refit from the 21 MPC positions and the three Gaia-calibrated 2019 candidates. The prediction missed the Gaia-calibrated September centroid by **0.108″**, down from **0.383″** with the catalog alone. Dropping each 2019 night in turn gave a 0.048″ to 0.155″ error on its omitted position. A fresh MPC query again returned the same 21 records byte-for-byte. This is a repeat measurement on the original pixels using independent field-star coordinates. The September signal still comes from one exposure, and the candidates await independent identification.
+
+Run from this project's parent directory using the earlier image and orbit replays above. Install `pyarrow==22.0.0` for the separate Gaia shard reader. The four raw shards total about 795 MB. The replay checks the size and SHA-256 of each shard and all four science and data-quality products.
+
+```powershell
+New-Item -ItemType Directory -Force gaia-inputs | Out-Null
+Get-Content archive-2019/gaia-dr4-pz4-manifest.json -Raw | ConvertFrom-Json | ForEach-Object { curl.exe -fLSs $_.url -o "gaia-inputs/$($_.file)" }
+python recheck_pz4_gaia_plate.py archive-2019/gaia-dr4-pz4-manifest.json gaia-inputs archive-2019/decam-2019-candidate-astrometry.json archive-2019/decam-2019-manifest.json archive-2019/decam-2019-validation-manifest.json archive-2019 september-astrometry-final.json pz4-c4d_220915_043646_ooi_i_v1-neighbor.fits orbit-inputs/september-dq.fits gaia-plate.replay.json
+python -c "import json,pathlib; r=json.loads(pathlib.Path('gaia-plate.replay.json').read_bytes()); [pathlib.Path(f'gaia-{k}.replay.json').write_text(json.dumps(r[k],indent=2,sort_keys=True)+'\n',encoding='utf-8',newline='\n') for k in ('earlier','september')]"
+python fit_pz4_2019_crosscheck.py orbit-inputs mpc-2023-PZ4.json gaia-earlier.replay.json gaia-september.replay.json gaia-orbit.replay.json
+python verify_pz4_gaia_plate.py
+```
+
+We used observations from ESA's Gaia mission processed by the Gaia Data Processing and Analysis Consortium (DPAC), with funding from national institutions including the Gaia Multilateral Agreement participants.
