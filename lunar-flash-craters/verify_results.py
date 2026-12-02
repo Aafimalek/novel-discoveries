@@ -111,3 +111,24 @@ close_lighting = json.loads((ROOT / "close-lighting-pair-results.json").read_byt
 assert close_lighting["image_pair"] == coverage["ranked_similar_pairs"][4]
 assert close_lighting["registration"] is None and "candidates" not in close_lighting
 print("VERIFIED: wider lunar pixel search and the unregistered closest-lighting pair")
+
+
+broad_pair = coverage["ranked_similar_pairs"][8]
+expected_broad = {"": (0, 5798), "--11200": (-11200, 9211), "--5600": (-5600, 8737),
+                  "-5600": (5600, 266), "-11200": (11200, 0)}
+screen_area = sunlit_area = 0.
+for tag, (offset, inliers) in expected_broad.items():
+    tile = json.loads((ROOT / f"broad-pair-rank9{tag}.json").read_bytes())
+    assert tile["image_pair"] == broad_pair and tile.get("north_offset_m", 0) == offset
+    if inliers == 0:
+        assert tile["registration"] is None and "candidates" not in tile
+        continue
+    assert tile["registration"]["inliers"] == inliers
+    assert len(tile["candidates"]) == len(tile["sunlit_candidates"]) == 10
+    assert tile["original_candidates_remaining_after_shadow_mask"] == 0
+    unit_area = tile["pixel_spacing_m"] ** 2 / 1e6
+    screen_area += tile["screened_px"] * unit_area
+    sunlit_area += tile["sunlit_screened_px"] * unit_area
+assert isclose(screen_area, 50.6340405, abs_tol=1e-8)
+assert isclose(sunlit_area, 9.138879, abs_tol=1e-8)
+print("VERIFIED: four registered lunar tiles, 50.634 square kilometers screened, and one failed northern registration")

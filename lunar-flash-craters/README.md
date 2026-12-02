@@ -79,6 +79,21 @@ python search_matched_outer_pair.py inputs flash-region-pds-footprints.json flas
 python search_matched_outer_pair.py inputs flash-region-pds-footprints.json flash-region-pair-ranking.json close-lighting-pair.replay.json --pair-rank 5
 ```
 
+### Extended search with May 2012 and December 2021 observations
+
+The right strips M193017601RC and M1394109545RC have 99.23 km² of nominal overlap and 4.78° difference in nominal incidence. We tested the central local grid and four adjacent north–south offsets. Four tiles registered, giving **50.634 km²** of calibrated, screened pixels on the common 1.5 m grid. The illumination cut kept **9.139 km²**. All 40 top unmasked peaks fell outside the illuminated mask. The 16 highest ranked sunlit patches were inspected and none provided identifiable new-crater morphology. The highest-ranked northern patch has a depression in both years, with much stronger dark contrast in the finer December 2021 image. The northernmost tile failed the terrain match. These pixel areas are for this image pair, and overlap earlier searches where the frames coincide.
+
+[Central tile](broad-pair-rank9-sunlit.png) · [5.6 km south](broad-pair-rank9--5600-sunlit.png) · [11.2 km south](broad-pair-rank9--11200-sunlit.png) · [5.6 km north](broad-pair-rank9-5600-sunlit.png)
+
+Run after downloading `additional-outer-pair-inputs.json` as above. The replay saves a null registration for the unsuccessful tile.
+
+```sh
+for offset in -11200 -5600 0 5600 11200; do
+  python search_matched_outer_pair.py inputs flash-region-pds-footprints.json flash-region-pair-ranking.json "broad-$offset.replay.json" --pair-rank 9 --north-offset-m "$offset"
+done
+python verify_results.py
+```
+
 ## Replay
 
 Verified with CPython 3.13.17 and the versions in `requirements.txt`. The public inputs use about 3.5 GB including the 2017 right detector and the two additional strips. Run from this directory.

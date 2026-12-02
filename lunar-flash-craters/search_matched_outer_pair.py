@@ -78,11 +78,13 @@ def run(a):
     dated_products = [items[pair[role]] for role in ("before", "after")]
     dates = [datetime.fromisoformat(product["Observation_time"]).strftime("%B %Y") for product in dated_products]
     x, y = np.meshgrid(np.arange(-1800, 1800 + GRID_M, GRID_M, dtype="float32"),
-                       np.arange(2800, -2800, -GRID_M, dtype="float32"))
+                       np.arange(2800, -2800, -GRID_M, dtype="float32") + a.north_offset_m)
     first, second = [remap(a.root, product, x, y, target) for product in dated_products]
     result = match(first, second)
     if result is None:
         evidence = {"image_pair": pair, "pixel_spacing_m": GRID_M, "registration": None}
+        if a.north_offset_m:
+            evidence["north_offset_m"] = a.north_offset_m
         a.output.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(f"Comparable pair {a.pair_rank} did not meet the registration criterion", flush=True)
         return
@@ -100,6 +102,8 @@ def run(a):
             "sunlit_candidates": checked,
             "original_candidates_remaining_after_shadow_mask": int(sum(sunlit_core[row["y"], row["x"]]
                                                                       for row in selected))}
+    if a.north_offset_m:
+        data["north_offset_m"] = a.north_offset_m
     a.output.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(diagnosis, f"common {valid.sum()*GRID_M**2/1e6:.3f} screened {core.sum()*GRID_M**2/1e6:.3f} km2", selected[:4])
     if a.figure is not None:
@@ -117,4 +121,5 @@ if __name__ == "__main__":
     p.add_argument("--figure", type=Path)
     p.add_argument("--screened-figure", type=Path)
     p.add_argument("--pair-rank", type=int, default=1)
+    p.add_argument("--north-offset-m", type=int, default=0)
     run(p.parse_args())
