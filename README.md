@@ -14,14 +14,14 @@ Author preprints on [Zenodo](https://zenodo.org) and [aiXiv](https://aixiv.onlin
 
 | Paper | Version | Zenodo DOI | aiXiv |
 | --- | --- | --- | --- |
-| The minimum size of a maximal partial arrangement of Euler's 36 officers | v2 | [10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) | [2612.00664](https://aixiv.online/abs/2612.00664) · [PDF](https://aixiv.online/pdf/2612.00664v1) |
-| A proof of Fink's conjecture on recursive divisors | v1 | [10.5281/zenodo.24724144](https://doi.org/10.5281/zenodo.24724144) | [2612.00665](https://aixiv.online/abs/2612.00665) · [PDF](https://aixiv.online/pdf/2612.00665v1) |
-| A lower bound of 149 for nine separated subset sums | v1 | [10.5281/zenodo.24724220](https://doi.org/10.5281/zenodo.24724220) | [2612.00666](https://aixiv.online/abs/2612.00666) · [PDF](https://aixiv.online/pdf/2612.00666v1) |
-| A gap above the n²/3 bound for maximal orthogonal partial Latin squares | v1 | [10.5281/zenodo.24724193](https://doi.org/10.5281/zenodo.24724193) | [2612.00668](https://aixiv.online/abs/2612.00668) · [PDF](https://aixiv.online/pdf/2612.00668v1) |
-| Pair-block closure in the one-isolate case | v1 | [10.5281/zenodo.24724203](https://doi.org/10.5281/zenodo.24724203) | [2612.00669](https://aixiv.online/abs/2612.00669) · [PDF](https://aixiv.online/pdf/2612.00669v1) |
-| Balanced pairs in two-arm poset branches | v1 | [10.5281/zenodo.24725386](https://doi.org/10.5281/zenodo.24725386) | [2612.00670](https://aixiv.online/abs/2612.00670) · [PDF](https://aixiv.online/pdf/2612.00670v1) |
-| Heule’s 510-vertex unit-distance graph | v1 | [10.5281/zenodo.24725404](https://doi.org/10.5281/zenodo.24725404) | [2612.00671](https://aixiv.online/abs/2612.00671) · [PDF](https://aixiv.online/pdf/2612.00671v1) |
-| Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v1 | — | [2612.00667](https://aixiv.online/abs/2612.00667) · [PDF](https://aixiv.online/pdf/2612.00667v1) |
+| The minimum size of a maximal partial arrangement of Euler's 36 officers | v2 | [10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) | [2612.00664](https://aixiv.online/abs/2612.00664) · [PDF](https://aixiv.online/pdf/2612.00664) |
+| A proof of Fink's conjecture on recursive divisors | v1 | [10.5281/zenodo.24724144](https://doi.org/10.5281/zenodo.24724144) | [2612.00665](https://aixiv.online/abs/2612.00665) · [PDF](https://aixiv.online/pdf/2612.00665) |
+| A lower bound of 149 for nine separated subset sums | v1 | [10.5281/zenodo.24724220](https://doi.org/10.5281/zenodo.24724220) | [2612.00666](https://aixiv.online/abs/2612.00666) · [PDF](https://aixiv.online/pdf/2612.00666) |
+| A gap above the n²/3 bound for maximal orthogonal partial Latin squares | v1 | [10.5281/zenodo.24724193](https://doi.org/10.5281/zenodo.24724193) | [2612.00668](https://aixiv.online/abs/2612.00668) · [PDF](https://aixiv.online/pdf/2612.00668) |
+| Pair-block closure in the one-isolate case | v1 | [10.5281/zenodo.24724203](https://doi.org/10.5281/zenodo.24724203) | [2612.00669](https://aixiv.online/abs/2612.00669) · [PDF](https://aixiv.online/pdf/2612.00669) |
+| Balanced pairs in two-arm poset branches | v1 | [10.5281/zenodo.24725386](https://doi.org/10.5281/zenodo.24725386) | [2612.00670](https://aixiv.online/abs/2612.00670) · [PDF](https://aixiv.online/pdf/2612.00670) |
+| Heule’s 510-vertex unit-distance graph | v1 | [10.5281/zenodo.24725404](https://doi.org/10.5281/zenodo.24725404) | [2612.00671](https://aixiv.online/abs/2612.00671) · [PDF](https://aixiv.online/pdf/2612.00671) |
+| Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v1 | — | [2612.00667](https://aixiv.online/abs/2612.00667) · [PDF](https://aixiv.online/pdf/2612.00667) |
 
 ## Results
 
