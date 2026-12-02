@@ -1,0 +1,2440 @@
+{
+  "compounds": {
+    "AgI": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 1.37,
+          "wz_zz": 1.89,
+          "zb": 2.44
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 1.38,
+          "wz_zz": 1.78,
+          "zb": 2.01
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 1.38,
+          "wz_zz": 1.9,
+          "zb": 2.47
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 1.39,
+          "wz_zz": 1.78,
+          "zb": 2.02
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.6916619118821437,
+        "phonondb-no-nac": 0.7182137713526044,
+        "phonondb-wang": 0.7624776614694911
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.6325136612021858,
+          "natural_isotopes_RTA": 0.7529021558872306,
+          "no_isotopes_LBTE": 0.6288798920377868,
+          "no_isotopes_RTA": 0.7524752475247524
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.5614754098360656,
+          "natural_isotopes_RTA": 0.6865671641791045,
+          "no_isotopes_LBTE": 0.5587044534412955,
+          "no_isotopes_RTA": 0.6881188118811881
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.7745901639344263,
+          "natural_isotopes_RTA": 0.8855721393034827,
+          "no_isotopes_LBTE": 0.7692307692307692,
+          "no_isotopes_RTA": 0.8811881188118812
+        }
+      }
+    },
+    "AlAs": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 73.89999999999999,
+          "wz_zz": 71.0,
+          "zb": 86.8
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 72.30000000000001,
+          "wz_zz": 69.6,
+          "zb": 85.60000000000001
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 73.89999999999999,
+          "wz_zz": 71.0,
+          "zb": 86.8
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 72.30000000000001,
+          "wz_zz": 69.6,
+          "zb": 85.60000000000001
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8526723340332086,
+        "phonondb-no-nac": 0.8517431324157209,
+        "phonondb-wang": 0.8566762027316769
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8402457757296466,
+          "natural_isotopes_RTA": 0.8341121495327103,
+          "no_isotopes_LBTE": 0.8402457757296466,
+          "no_isotopes_RTA": 0.8341121495327103
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.8513824884792626,
+          "natural_isotopes_RTA": 0.8446261682242991,
+          "no_isotopes_LBTE": 0.8513824884792626,
+          "no_isotopes_RTA": 0.8446261682242991
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.8179723502304148,
+          "natural_isotopes_RTA": 0.8130841121495326,
+          "no_isotopes_LBTE": 0.8179723502304148,
+          "no_isotopes_RTA": 0.8130841121495326
+        }
+      }
+    },
+    "AlN": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 239.0,
+          "wz_zz": 212.0,
+          "zb": 235.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 224.00000000000003,
+          "wz_zz": 206.99999999999997,
+          "zb": 211.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 240.0,
+          "wz_zz": 212.0,
+          "zb": 235.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 224.00000000000003,
+          "wz_zz": 206.99999999999997,
+          "zb": 212.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "reversal",
+          "xx": "all_wurtzite",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_near_tie",
+          "xx": "margin_sensitive",
+          "zz": "margin_sensitive"
+        },
+        "1.1": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "margin_sensitive"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 1.1030023202001837,
+        "phonondb-no-nac": 1.0768183277666057,
+        "phonondb-wang": 1.0744558116579692
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.9787234042553191,
+          "natural_isotopes_RTA": 1.0347551342812007,
+          "no_isotopes_LBTE": 0.9815602836879432,
+          "no_isotopes_RTA": 1.029874213836478
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 1.0170212765957447,
+          "natural_isotopes_RTA": 1.061611374407583,
+          "no_isotopes_LBTE": 1.0212765957446808,
+          "no_isotopes_RTA": 1.0566037735849059
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.902127659574468,
+          "natural_isotopes_RTA": 0.9810426540284359,
+          "no_isotopes_LBTE": 0.902127659574468,
+          "no_isotopes_RTA": 0.9764150943396225
+        }
+      }
+    },
+    "AlP": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 74.6,
+          "wz_zz": 71.7,
+          "zb": 84.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 74.80000000000001,
+          "wz_zz": 71.39999999999999,
+          "zb": 83.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 74.6,
+          "wz_zz": 71.7,
+          "zb": 84.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 74.80000000000001,
+          "wz_zz": 71.39999999999999,
+          "zb": 83.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.9130960941460042,
+        "phonondb-no-nac": 0.9117607761461242,
+        "phonondb-wang": 0.9132626145131884
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8765873015873015,
+          "natural_isotopes_RTA": 0.8875502008032129,
+          "no_isotopes_LBTE": 0.8765873015873015,
+          "no_isotopes_RTA": 0.8875502008032129
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.888095238095238,
+          "natural_isotopes_RTA": 0.9012048192771086,
+          "no_isotopes_LBTE": 0.888095238095238,
+          "no_isotopes_RTA": 0.9012048192771086
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.8535714285714286,
+          "natural_isotopes_RTA": 0.8602409638554216,
+          "no_isotopes_LBTE": 0.8535714285714286,
+          "no_isotopes_RTA": 0.8602409638554216
+        }
+      }
+    },
+    "AlSb": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 58.2,
+          "wz_zz": 54.0,
+          "zb": 77.4
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 57.1,
+          "wz_zz": 54.400000000000006,
+          "zb": 75.1
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 63.5,
+          "wz_zz": 58.2,
+          "zb": 94.80000000000001
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 61.8,
+          "wz_zz": 58.4,
+          "zb": 89.2
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.7708430910017383,
+        "phonondb-no-nac": 0.7359759804083448,
+        "phonondb-wang": 0.7516405396964958
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7338501291989664,
+          "natural_isotopes_RTA": 0.7483355525965382,
+          "no_isotopes_LBTE": 0.651195499296765,
+          "no_isotopes_RTA": 0.680119581464873
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.751937984496124,
+          "natural_isotopes_RTA": 0.7603195739014648,
+          "no_isotopes_LBTE": 0.6698312236286919,
+          "no_isotopes_RTA": 0.6928251121076233
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.6976744186046511,
+          "natural_isotopes_RTA": 0.7243675099866845,
+          "no_isotopes_LBTE": 0.6139240506329113,
+          "no_isotopes_RTA": 0.6547085201793722
+        }
+      }
+    },
+    "BAs": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 1730.0,
+          "wz_zz": 994.0,
+          "zb": 2940.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 1150.0,
+          "wz_zz": 907.0,
+          "zb": 1230.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 2380.0,
+          "wz_zz": 1210.0,
+          "zb": 5610.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 1440.0,
+          "wz_zz": 1090.0,
+          "zb": 1590.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "margin_sensitive",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8789921500682036,
+        "phonondb-no-nac": 0.8768990225142437,
+        "phonondb-wang": 0.8771235373929216
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.5049886621315193,
+          "natural_isotopes_RTA": 0.8691056910569106,
+          "no_isotopes_LBTE": 0.35472370766488415,
+          "no_isotopes_RTA": 0.8322851153039832
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.5884353741496599,
+          "natural_isotopes_RTA": 0.9349593495934959,
+          "no_isotopes_LBTE": 0.42424242424242425,
+          "no_isotopes_RTA": 0.9056603773584906
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.3380952380952381,
+          "natural_isotopes_RTA": 0.7373983739837399,
+          "no_isotopes_LBTE": 0.21568627450980393,
+          "no_isotopes_RTA": 0.6855345911949685
+        }
+      }
+    },
+    "BN": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 602.0,
+          "wz_zz": 573.0,
+          "zb": 726.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 561.0,
+          "wz_zz": 542.0,
+          "zb": 648.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 1230.0,
+          "wz_zz": 1040.0,
+          "zb": 1800.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 930.0000000000001,
+          "wz_zz": 924.0,
+          "zb": 1170.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8553718912532394,
+        "phonondb-no-nac": 0.8683402812358,
+        "phonondb-wang": 0.8586541038890546
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8158861340679523,
+          "natural_isotopes_RTA": 0.8559670781893004,
+          "no_isotopes_LBTE": 0.6481481481481481,
+          "no_isotopes_RTA": 0.7931623931623931
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.8292011019283747,
+          "natural_isotopes_RTA": 0.8657407407407407,
+          "no_isotopes_LBTE": 0.6833333333333333,
+          "no_isotopes_RTA": 0.7948717948717949
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.7892561983471075,
+          "natural_isotopes_RTA": 0.8364197530864198,
+          "no_isotopes_LBTE": 0.5777777777777777,
+          "no_isotopes_RTA": 0.7897435897435897
+        }
+      }
+    },
+    "BP": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 395.0,
+          "wz_zz": 307.0,
+          "zb": 420.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 389.0,
+          "wz_zz": 301.0,
+          "zb": 396.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 430.99999999999994,
+          "wz_zz": 328.0,
+          "zb": 463.99999999999994
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 418.0,
+          "wz_zz": 319.0,
+          "zb": 426.99999999999994
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "margin_sensitive",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_near_tie",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.928506289657707,
+        "phonondb-no-nac": 0.9280589066322269,
+        "phonondb-wang": 0.9273112880344989
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8706349206349207,
+          "natural_isotopes_RTA": 0.9082491582491583,
+          "no_isotopes_LBTE": 0.8548850574712645,
+          "no_isotopes_RTA": 0.9016393442622952
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.9404761904761905,
+          "natural_isotopes_RTA": 0.9823232323232324,
+          "no_isotopes_LBTE": 0.9288793103448276,
+          "no_isotopes_RTA": 0.9789227166276347
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.7309523809523809,
+          "natural_isotopes_RTA": 0.76010101010101,
+          "no_isotopes_LBTE": 0.706896551724138,
+          "no_isotopes_RTA": 0.747072599531616
+        }
+      }
+    },
+    "BeO": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 327.0,
+          "wz_zz": 314.0,
+          "zb": 447.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 280.0,
+          "wz_zz": 293.0,
+          "zb": 350.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 336.0,
+          "wz_zz": 320.0,
+          "zb": 463.99999999999994
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 286.0,
+          "wz_zz": 298.0,
+          "zb": 358.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8386120897126766,
+        "phonondb-no-nac": 0.8173599284127097,
+        "phonondb-wang": 0.8199190094269362
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7218493661446682,
+          "natural_isotopes_RTA": 0.8123809523809523,
+          "no_isotopes_LBTE": 0.7126436781609197,
+          "no_isotopes_RTA": 0.8100558659217877
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7315436241610739,
+          "natural_isotopes_RTA": 0.8,
+          "no_isotopes_LBTE": 0.7241379310344829,
+          "no_isotopes_RTA": 0.7988826815642458
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.7024608501118568,
+          "natural_isotopes_RTA": 0.8371428571428572,
+          "no_isotopes_LBTE": 0.6896551724137931,
+          "no_isotopes_RTA": 0.8324022346368715
+        }
+      }
+    },
+    "BeS": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 126.0,
+          "wz_zz": 118.0,
+          "zb": 157.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 119.0,
+          "wz_zz": 112.00000000000001,
+          "zb": 143.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 137.0,
+          "wz_zz": 127.0,
+          "zb": 174.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 129.0,
+          "wz_zz": 121.0,
+          "zb": 157.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8393278550615784,
+        "phonondb-no-nac": 0.8342925666742026,
+        "phonondb-wang": 0.8229916771361869
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7855626326963906,
+          "natural_isotopes_RTA": 0.8158508158508159,
+          "no_isotopes_LBTE": 0.768199233716475,
+          "no_isotopes_RTA": 0.8046709129511677
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.802547770700637,
+          "natural_isotopes_RTA": 0.8321678321678322,
+          "no_isotopes_LBTE": 0.7873563218390804,
+          "no_isotopes_RTA": 0.821656050955414
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.7515923566878981,
+          "natural_isotopes_RTA": 0.7832167832167833,
+          "no_isotopes_LBTE": 0.7298850574712644,
+          "no_isotopes_RTA": 0.7707006369426752
+        }
+      }
+    },
+    "BeSe": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 81.89999999999999,
+          "wz_zz": 83.10000000000001,
+          "zb": 108.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 75.7,
+          "wz_zz": 80.19999999999999,
+          "zb": 95.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 408.0,
+          "wz_zz": 336.0,
+          "zb": 675.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 321.0,
+          "wz_zz": 312.0,
+          "zb": 389.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8224200839328825,
+        "phonondb-no-nac": 0.8277385463202618,
+        "phonondb-wang": 0.8250043319656645
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.762037037037037,
+          "natural_isotopes_RTA": 0.8126315789473685,
+          "no_isotopes_LBTE": 0.5688888888888889,
+          "no_isotopes_RTA": 0.8174807197943444
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7583333333333333,
+          "natural_isotopes_RTA": 0.7968421052631579,
+          "no_isotopes_LBTE": 0.6044444444444445,
+          "no_isotopes_RTA": 0.8251928020565553
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.7694444444444445,
+          "natural_isotopes_RTA": 0.8442105263157893,
+          "no_isotopes_LBTE": 0.49777777777777776,
+          "no_isotopes_RTA": 0.8020565552699229
+        }
+      }
+    },
+    "BeTe": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 71.0,
+          "wz_zz": 62.9,
+          "zb": 90.39999999999999
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 64.1,
+          "wz_zz": 60.7,
+          "zb": 77.5
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 236.0,
+          "wz_zz": 193.0,
+          "zb": 503.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 183.0,
+          "wz_zz": 182.0,
+          "zb": 286.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8213201360293696,
+        "phonondb-no-nac": 0.8028357728914768,
+        "phonondb-wang": 0.8194942352333158
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7555309734513275,
+          "natural_isotopes_RTA": 0.8124731182795698,
+          "no_isotopes_LBTE": 0.4406891981444665,
+          "no_isotopes_RTA": 0.6386946386946387
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7853982300884956,
+          "natural_isotopes_RTA": 0.8270967741935483,
+          "no_isotopes_LBTE": 0.4691848906560636,
+          "no_isotopes_RTA": 0.6398601398601399
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.6957964601769911,
+          "natural_isotopes_RTA": 0.783225806451613,
+          "no_isotopes_LBTE": 0.3836978131212724,
+          "no_isotopes_RTA": 0.6363636363636364
+        }
+      }
+    },
+    "CdS": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 16.599999999999998,
+          "wz_zz": 18.5,
+          "zb": 19.9
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 16.1,
+          "wz_zz": 18.3,
+          "zb": 19.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 18.799999999999997,
+          "wz_zz": 20.5,
+          "zb": 23.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 17.9,
+          "wz_zz": 20.099999999999998,
+          "zb": 21.299999999999997
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "margin_sensitive",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8723450185444906,
+        "phonondb-no-nac": 0.9016925426300468,
+        "phonondb-wang": 0.9337741418931732
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8659966499162478,
+          "natural_isotopes_RTA": 0.8859649122807017,
+          "no_isotopes_LBTE": 0.8420289855072463,
+          "no_isotopes_RTA": 0.8748043818466353
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.8341708542713567,
+          "natural_isotopes_RTA": 0.8473684210526317,
+          "no_isotopes_LBTE": 0.8173913043478259,
+          "no_isotopes_RTA": 0.8403755868544601
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.9296482412060302,
+          "natural_isotopes_RTA": 0.9631578947368421,
+          "no_isotopes_LBTE": 0.8913043478260869,
+          "no_isotopes_RTA": 0.943661971830986
+        }
+      }
+    },
+    "CdSe": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 8.37,
+          "wz_zz": 9.87,
+          "zb": 11.399999999999999
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 8.42,
+          "wz_zz": 9.16,
+          "zb": 10.3
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 8.81,
+          "wz_zz": 10.4,
+          "zb": 12.4
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 8.86,
+          "wz_zz": 9.58,
+          "zb": 11.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "all_zincblende",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8867319144586666,
+        "phonondb-no-nac": 0.9267836067160953,
+        "phonondb-wang": 0.9013614908292444
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7780701754385965,
+          "natural_isotopes_RTA": 0.8414239482200646,
+          "no_isotopes_LBTE": 0.753225806451613,
+          "no_isotopes_RTA": 0.8272727272727273
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7342105263157895,
+          "natural_isotopes_RTA": 0.8174757281553398,
+          "no_isotopes_LBTE": 0.7104838709677419,
+          "no_isotopes_RTA": 0.8054545454545454
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.8657894736842106,
+          "natural_isotopes_RTA": 0.8893203883495145,
+          "no_isotopes_LBTE": 0.8387096774193549,
+          "no_isotopes_RTA": 0.870909090909091
+        }
+      }
+    },
+    "CdTe": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 4.87,
+          "wz_zz": 5.71,
+          "zb": 6.67
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 4.9,
+          "wz_zz": 5.52,
+          "zb": 6.28
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 5.01,
+          "wz_zz": 5.87,
+          "zb": 6.95
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 5.03,
+          "wz_zz": 5.67,
+          "zb": 6.51
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8293641120254936,
+        "phonondb-no-nac": 0.8563320182903403,
+        "phonondb-wang": 0.8546568268450078
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7721139430284857,
+          "natural_isotopes_RTA": 0.8131634819532908,
+          "no_isotopes_LBTE": 0.7621103117505995,
+          "no_isotopes_RTA": 0.8054275473630312
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7301349325337332,
+          "natural_isotopes_RTA": 0.7802547770700637,
+          "no_isotopes_LBTE": 0.720863309352518,
+          "no_isotopes_RTA": 0.772657450076805
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.856071964017991,
+          "natural_isotopes_RTA": 0.8789808917197451,
+          "no_isotopes_LBTE": 0.8446043165467626,
+          "no_isotopes_RTA": 0.8709677419354839
+        }
+      }
+    },
+    "CuBr": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 1.74,
+          "wz_zz": 2.99,
+          "zb": 2.75
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 1.76,
+          "wz_zz": 2.83,
+          "zb": 2.52
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 1.75,
+          "wz_zz": 3.04,
+          "zb": 2.79
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 1.77,
+          "wz_zz": 2.88,
+          "zb": 2.55
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_wurtzite"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_wurtzite"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "all_zincblende",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8064343558777342,
+        "phonondb-no-nac": 0.835008355810833,
+        "phonondb-wang": 0.8318662458447604
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7842424242424243,
+          "natural_isotopes_RTA": 0.83994708994709,
+          "no_isotopes_LBTE": 0.7813620071684588,
+          "no_isotopes_RTA": 0.8392156862745099
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.6327272727272727,
+          "natural_isotopes_RTA": 0.6984126984126984,
+          "no_isotopes_LBTE": 0.6272401433691757,
+          "no_isotopes_RTA": 0.6941176470588236
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 1.0872727272727274,
+          "natural_isotopes_RTA": 1.123015873015873,
+          "no_isotopes_LBTE": 1.0896057347670252,
+          "no_isotopes_RTA": 1.1294117647058823
+        }
+      }
+    },
+    "CuCl": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 1.02,
+          "wz_zz": 1.97,
+          "zb": 1.26
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 0.995,
+          "wz_zz": 1.71,
+          "zb": 1.44
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 1.04,
+          "wz_zz": 2.02,
+          "zb": 1.11
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 1.01,
+          "wz_zz": 1.75,
+          "zb": 1.48
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "reversal",
+          "xx": "all_zincblende",
+          "zz": "all_wurtzite"
+        },
+        "1.05": {
+          "mean": "reversal",
+          "xx": "all_zincblende",
+          "zz": "all_wurtzite"
+        },
+        "1.1": {
+          "mean": "reversal",
+          "xx": "margin_sensitive",
+          "zz": "all_wurtzite"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8532444001708163,
+        "phonondb-no-nac": 0.8243510943065593,
+        "phonondb-wang": 0.8720646336116158
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 1.060846560846561,
+          "natural_isotopes_RTA": 0.8564814814814815,
+          "no_isotopes_LBTE": 1.231231231231231,
+          "no_isotopes_RTA": 0.8490990990990991
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.8095238095238095,
+          "natural_isotopes_RTA": 0.6909722222222222,
+          "no_isotopes_LBTE": 0.9369369369369369,
+          "no_isotopes_RTA": 0.6824324324324325
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 1.5634920634920635,
+          "natural_isotopes_RTA": 1.1875,
+          "no_isotopes_LBTE": 1.8198198198198197,
+          "no_isotopes_RTA": 1.1824324324324325
+        }
+      }
+    },
+    "CuH": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 8.22,
+          "wz_zz": 7.6,
+          "zb": 14.399999999999999
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 7.81,
+          "wz_zz": 6.16,
+          "zb": 13.899999999999999
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 8.62,
+          "wz_zz": 8.12,
+          "zb": 15.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 8.17,
+          "wz_zz": 6.47,
+          "zb": 14.399999999999999
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.5406143859386245,
+        "phonondb-no-nac": 0.5365242598689894,
+        "phonondb-wang": 0.5278626078733702
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.5564814814814816,
+          "natural_isotopes_RTA": 0.5223021582733814,
+          "no_isotopes_LBTE": 0.5635555555555556,
+          "no_isotopes_RTA": 0.5280092592592592
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.5708333333333334,
+          "natural_isotopes_RTA": 0.5618705035971223,
+          "no_isotopes_LBTE": 0.5746666666666667,
+          "no_isotopes_RTA": 0.5673611111111112
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.5277777777777778,
+          "natural_isotopes_RTA": 0.4431654676258993,
+          "no_isotopes_LBTE": 0.5413333333333333,
+          "no_isotopes_RTA": 0.44930555555555557
+        }
+      }
+    },
+    "CuI": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 5.99,
+          "wz_zz": 7.22,
+          "zb": 7.1
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 5.82,
+          "wz_zz": 6.85,
+          "zb": 6.45
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 6.07,
+          "wz_zz": 7.32,
+          "zb": 7.22
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 5.89,
+          "wz_zz": 6.94,
+          "zb": 6.53
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_wurtzite"
+        },
+        "1.05": {
+          "mean": "margin_sensitive",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        },
+        "1.1": {
+          "mean": "margin_sensitive",
+          "xx": "all_zincblende",
+          "zz": "all_near_tie"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.9679976412027606,
+        "phonondb-no-nac": 0.9551581838815085,
+        "phonondb-wang": 0.9662113880917568
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.9014084507042254,
+          "natural_isotopes_RTA": 0.9555555555555556,
+          "no_isotopes_LBTE": 0.8984302862419207,
+          "no_isotopes_RTA": 0.9555895865237365
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.843661971830986,
+          "natural_isotopes_RTA": 0.9023255813953489,
+          "no_isotopes_LBTE": 0.8407202216066483,
+          "no_isotopes_RTA": 0.9019908116385911
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 1.0169014084507042,
+          "natural_isotopes_RTA": 1.0620155038759689,
+          "no_isotopes_LBTE": 1.0138504155124655,
+          "no_isotopes_RTA": 1.0627871362940275
+        }
+      }
+    },
+    "GaAs": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 27.799999999999997,
+          "wz_zz": 25.9,
+          "zb": 32.1
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 27.799999999999997,
+          "wz_zz": 25.5,
+          "zb": 31.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 28.599999999999998,
+          "wz_zz": 26.6,
+          "zb": 33.1
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 28.5,
+          "wz_zz": 26.099999999999998,
+          "zb": 31.8
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.9043028777918302,
+        "phonondb-no-nac": 0.9040440366912844,
+        "phonondb-wang": 0.9043658468990148
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8463136033229491,
+          "natural_isotopes_RTA": 0.8720430107526881,
+          "no_isotopes_LBTE": 0.8439073514602216,
+          "no_isotopes_RTA": 0.871069182389937
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.866043613707165,
+          "natural_isotopes_RTA": 0.896774193548387,
+          "no_isotopes_LBTE": 0.86404833836858,
+          "no_isotopes_RTA": 0.8962264150943396
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.806853582554517,
+          "natural_isotopes_RTA": 0.8225806451612904,
+          "no_isotopes_LBTE": 0.8036253776435045,
+          "no_isotopes_RTA": 0.820754716981132
+        }
+      }
+    },
+    "GaN": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 171.0,
+          "wz_zz": 172.0,
+          "zb": 181.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 165.0,
+          "wz_zz": 166.0,
+          "zb": 154.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 273.0,
+          "wz_zz": 266.0,
+          "zb": 337.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 256.0,
+          "wz_zz": 238.0,
+          "zb": 231.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "reversal",
+          "xx": "reversal",
+          "zz": "reversal"
+        },
+        "1.05": {
+          "mean": "reversal",
+          "xx": "reversal",
+          "zz": "reversal"
+        },
+        "1.1": {
+          "mean": "margin_sensitive",
+          "xx": "reversal",
+          "zz": "margin_sensitive"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 1.1242181970060772,
+        "phonondb-no-nac": 1.1073702156531267,
+        "phonondb-wang": 1.1104026564253882
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.9465930018416207,
+          "natural_isotopes_RTA": 1.0735930735930737,
+          "no_isotopes_LBTE": 0.8031651829871415,
+          "no_isotopes_RTA": 1.0822510822510822
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.9447513812154696,
+          "natural_isotopes_RTA": 1.0714285714285714,
+          "no_isotopes_LBTE": 0.8100890207715133,
+          "no_isotopes_RTA": 1.1082251082251082
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.9502762430939227,
+          "natural_isotopes_RTA": 1.077922077922078,
+          "no_isotopes_LBTE": 0.7893175074183977,
+          "no_isotopes_RTA": 1.0303030303030303
+        }
+      }
+    },
+    "GaP": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 96.5,
+          "wz_zz": 85.39999999999999,
+          "zb": 104.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 91.89999999999999,
+          "wz_zz": 81.6,
+          "zb": 85.5
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 111.00000000000001,
+          "wz_zz": 96.30000000000001,
+          "zb": 122.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 104.0,
+          "wz_zz": 90.8,
+          "zb": 96.19999999999999
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "reversal",
+          "xx": "reversal",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "margin_sensitive",
+          "xx": "reversal",
+          "zz": "margin_sensitive"
+        },
+        "1.1": {
+          "mean": "margin_sensitive",
+          "xx": "all_near_tie",
+          "zz": "margin_sensitive"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 1.079957941637572,
+        "phonondb-no-nac": 1.0649500081395524,
+        "phonondb-wang": 1.0929604985888277
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8923076923076922,
+          "natural_isotopes_RTA": 1.0346978557504871,
+          "no_isotopes_LBTE": 0.8696721311475412,
+          "no_isotopes_RTA": 1.0353430353430355
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.9278846153846154,
+          "natural_isotopes_RTA": 1.0748538011695905,
+          "no_isotopes_LBTE": 0.9098360655737706,
+          "no_isotopes_RTA": 1.0810810810810811
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.8211538461538461,
+          "natural_isotopes_RTA": 0.9543859649122807,
+          "no_isotopes_LBTE": 0.789344262295082,
+          "no_isotopes_RTA": 0.9438669438669439
+        }
+      }
+    },
+    "GaSb": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 23.900000000000002,
+          "wz_zz": 19.6,
+          "zb": 32.5
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 23.4,
+          "wz_zz": 19.2,
+          "zb": 31.8
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 24.8,
+          "wz_zz": 20.2,
+          "zb": 33.9
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 24.2,
+          "wz_zz": 19.7,
+          "zb": 33.0
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.6808723550528353,
+        "phonondb-no-nac": 0.6746047189967577,
+        "phonondb-wang": 0.7017366657063122
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.6912820512820513,
+          "natural_isotopes_RTA": 0.6918238993710691,
+          "no_isotopes_LBTE": 0.6863323500491643,
+          "no_isotopes_RTA": 0.6878787878787879
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7353846153846154,
+          "natural_isotopes_RTA": 0.7358490566037735,
+          "no_isotopes_LBTE": 0.7315634218289087,
+          "no_isotopes_RTA": 0.7333333333333333
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.6030769230769231,
+          "natural_isotopes_RTA": 0.6037735849056604,
+          "no_isotopes_LBTE": 0.5958702064896755,
+          "no_isotopes_RTA": 0.5969696969696969
+        }
+      }
+    },
+    "InAs": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 18.5,
+          "wz_zz": 18.0,
+          "zb": 25.2
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 18.3,
+          "wz_zz": 17.0,
+          "zb": 20.4
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 18.6,
+          "wz_zz": 18.0,
+          "zb": 25.299999999999997
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 18.3,
+          "wz_zz": 17.1,
+          "zb": 20.5
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.9469071994665855,
+        "phonondb-no-nac": 0.9340238078244508,
+        "phonondb-wang": 0.9401428791165095
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7275132275132274,
+          "natural_isotopes_RTA": 0.8758169934640524,
+          "no_isotopes_LBTE": 0.7272727272727274,
+          "no_isotopes_RTA": 0.8731707317073172
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7341269841269842,
+          "natural_isotopes_RTA": 0.8970588235294119,
+          "no_isotopes_LBTE": 0.7351778656126483,
+          "no_isotopes_RTA": 0.8926829268292683
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.7142857142857143,
+          "natural_isotopes_RTA": 0.8333333333333334,
+          "no_isotopes_LBTE": 0.7114624505928855,
+          "no_isotopes_RTA": 0.8341463414634147
+        }
+      }
+    },
+    "InN": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 113.99999999999999,
+          "wz_zz": 115.99999999999999,
+          "zb": 105.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 106.0,
+          "wz_zz": 110.00000000000001,
+          "zb": 93.10000000000001
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 118.0,
+          "wz_zz": 119.0,
+          "zb": 108.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 110.00000000000001,
+          "wz_zz": 112.99999999999999,
+          "zb": 95.39999999999999
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_wurtzite",
+          "xx": "all_wurtzite",
+          "zz": "all_wurtzite"
+        },
+        "1.05": {
+          "mean": "all_wurtzite",
+          "xx": "all_wurtzite",
+          "zz": "all_wurtzite"
+        },
+        "1.1": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "all_wurtzite"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 1.1950145894017588,
+        "phonondb-no-nac": 1.1945334525294928,
+        "phonondb-wang": 1.2056023798305955
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 1.0920634920634917,
+          "natural_isotopes_RTA": 1.1528822055137844,
+          "no_isotopes_LBTE": 1.095679012345679,
+          "no_isotopes_RTA": 1.1635220125786165
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 1.0857142857142856,
+          "natural_isotopes_RTA": 1.1385606874328678,
+          "no_isotopes_LBTE": 1.0925925925925926,
+          "no_isotopes_RTA": 1.1530398322851156
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 1.1047619047619046,
+          "natural_isotopes_RTA": 1.1815252416756177,
+          "no_isotopes_LBTE": 1.1018518518518519,
+          "no_isotopes_RTA": 1.1844863731656183
+        }
+      }
+    },
+    "InP": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 69.3,
+          "wz_zz": 68.2,
+          "zb": 85.19999999999999
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 67.8,
+          "wz_zz": 64.9,
+          "zb": 73.8
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 70.19999999999999,
+          "wz_zz": 69.3,
+          "zb": 87.10000000000001
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 68.7,
+          "wz_zz": 65.7,
+          "zb": 75.1
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "margin_sensitive",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.9803829524590173,
+        "phonondb-no-nac": 0.9554062802885843,
+        "phonondb-wang": 0.9396799661456061
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8090766823161191,
+          "natural_isotopes_RTA": 0.9056007226738934,
+          "no_isotopes_LBTE": 0.8025258323765785,
+          "no_isotopes_RTA": 0.9014647137150467
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.8133802816901409,
+          "natural_isotopes_RTA": 0.9186991869918699,
+          "no_isotopes_LBTE": 0.8059701492537311,
+          "no_isotopes_RTA": 0.9147802929427431
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.8004694835680752,
+          "natural_isotopes_RTA": 0.8794037940379404,
+          "no_isotopes_LBTE": 0.7956371986222731,
+          "no_isotopes_RTA": 0.8748335552596539
+        }
+      }
+    },
+    "InSb": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 9.76,
+          "wz_zz": 9.86,
+          "zb": 13.799999999999999
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 9.64,
+          "wz_zz": 9.56,
+          "zb": 12.6
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 9.83,
+          "wz_zz": 9.93,
+          "zb": 14.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 9.71,
+          "wz_zz": 9.63,
+          "zb": 12.7
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.792254222944915,
+        "phonondb-no-nac": 0.7877117528949047,
+        "phonondb-wang": 0.7935180445123883
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7096618357487923,
+          "natural_isotopes_RTA": 0.7629629629629632,
+          "no_isotopes_LBTE": 0.7045238095238096,
+          "no_isotopes_RTA": 0.76246719160105
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7072463768115942,
+          "natural_isotopes_RTA": 0.7650793650793651,
+          "no_isotopes_LBTE": 0.7021428571428572,
+          "no_isotopes_RTA": 0.7645669291338584
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.7144927536231884,
+          "natural_isotopes_RTA": 0.7587301587301588,
+          "no_isotopes_LBTE": 0.7092857142857143,
+          "no_isotopes_RTA": 0.7582677165354331
+        }
+      }
+    },
+    "MgTe": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 11.6,
+          "wz_zz": 12.7,
+          "zb": 14.7
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 11.399999999999999,
+          "wz_zz": 12.7,
+          "zb": 14.8
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 12.4,
+          "wz_zz": 13.5,
+          "zb": 15.700000000000001
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 12.2,
+          "wz_zz": 13.600000000000001,
+          "zb": 15.700000000000001
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.7636195180178301,
+        "phonondb-no-nac": 0.8066353531604071,
+        "phonondb-wang": 0.8458625640663303
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8140589569160999,
+          "natural_isotopes_RTA": 0.7995495495495496,
+          "no_isotopes_LBTE": 0.8131634819532908,
+          "no_isotopes_RTA": 0.8067940552016984
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7891156462585034,
+          "natural_isotopes_RTA": 0.7702702702702702,
+          "no_isotopes_LBTE": 0.7898089171974522,
+          "no_isotopes_RTA": 0.7770700636942675
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.8639455782312925,
+          "natural_isotopes_RTA": 0.858108108108108,
+          "no_isotopes_LBTE": 0.8598726114649681,
+          "no_isotopes_RTA": 0.8662420382165605
+        }
+      }
+    },
+    "SiC": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 367.0,
+          "wz_zz": 314.0,
+          "zb": 372.0
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 355.0,
+          "wz_zz": 311.0,
+          "zb": 355.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 420.0,
+          "wz_zz": 348.0,
+          "zb": 442.0
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 405.0,
+          "wz_zz": 344.0,
+          "zb": 415.00000000000006
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "margin_sensitive",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "margin_sensitive",
+          "xx": "all_near_tie",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 1.022944280476647,
+        "phonondb-no-nac": 1.0236859878341769,
+        "phonondb-wang": 0.999947674965414
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.9390681003584229,
+          "natural_isotopes_RTA": 0.9586854460093897,
+          "no_isotopes_LBTE": 0.8959276018099548,
+          "no_isotopes_RTA": 0.9269076305220882
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.9865591397849462,
+          "natural_isotopes_RTA": 1.0,
+          "no_isotopes_LBTE": 0.9502262443438914,
+          "no_isotopes_RTA": 0.9759036144578311
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.8440860215053764,
+          "natural_isotopes_RTA": 0.8760563380281691,
+          "no_isotopes_LBTE": 0.7873303167420814,
+          "no_isotopes_RTA": 0.8289156626506023
+        }
+      }
+    },
+    "ZnO": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 41.3,
+          "wz_zz": 57.300000000000004,
+          "zb": 64.5
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 41.0,
+          "wz_zz": 55.599999999999994,
+          "zb": 50.4
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 46.6,
+          "wz_zz": 64.80000000000001,
+          "zb": 89.3
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 46.3,
+          "wz_zz": 62.400000000000006,
+          "zb": 58.2
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "reversal"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "reversal"
+        },
+        "1.1": {
+          "mean": "margin_sensitive",
+          "xx": "all_zincblende",
+          "zz": "reversal"
+        },
+        "1.2": {
+          "mean": "margin_sensitive",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.9070600569042352,
+        "phonondb-no-nac": 0.9622216503962358,
+        "phonondb-wang": 0.967754330805752
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7229974160206718,
+          "natural_isotopes_RTA": 0.9100529100529101,
+          "no_isotopes_LBTE": 0.589772303098171,
+          "no_isotopes_RTA": 0.8877434135166093
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.6403100775193798,
+          "natural_isotopes_RTA": 0.8134920634920635,
+          "no_isotopes_LBTE": 0.5218365061590146,
+          "no_isotopes_RTA": 0.7955326460481099
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.8883720930232559,
+          "natural_isotopes_RTA": 1.103174603174603,
+          "no_isotopes_LBTE": 0.7256438969764839,
+          "no_isotopes_RTA": 1.0721649484536082
+        }
+      }
+    },
+    "ZnS": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 32.400000000000006,
+          "wz_zz": 38.3,
+          "zb": 36.5
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 31.5,
+          "wz_zz": 34.0,
+          "zb": 31.0
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 38.9,
+          "wz_zz": 46.900000000000006,
+          "zb": 47.199999999999996
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 37.3,
+          "wz_zz": 40.300000000000004,
+          "zb": 37.2
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "reversal",
+          "xx": "reversal",
+          "zz": "reversal"
+        },
+        "1.05": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "margin_sensitive"
+        },
+        "1.1": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "all_near_tie"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "margin_sensitive",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 1.0607511559757592,
+        "phonondb-no-nac": 1.1090194451851796,
+        "phonondb-wang": 1.0945782935580652
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.9415525114155251,
+          "natural_isotopes_RTA": 1.0430107526881722,
+          "no_isotopes_LBTE": 0.8806497175141245,
+          "no_isotopes_RTA": 1.0295698924731183
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.8876712328767125,
+          "natural_isotopes_RTA": 1.0161290322580645,
+          "no_isotopes_LBTE": 0.8241525423728814,
+          "no_isotopes_RTA": 1.0026881720430105
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 1.0493150684931507,
+          "natural_isotopes_RTA": 1.096774193548387,
+          "no_isotopes_LBTE": 0.9936440677966104,
+          "no_isotopes_RTA": 1.0833333333333333
+        }
+      }
+    },
+    "ZnSe": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 13.799999999999999,
+          "wz_zz": 14.5,
+          "zb": 15.600000000000001
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 13.700000000000001,
+          "wz_zz": 14.2,
+          "zb": 14.9
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 15.1,
+          "wz_zz": 15.700000000000001,
+          "zb": 17.2
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 15.0,
+          "wz_zz": 15.3,
+          "zb": 16.299999999999997
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "margin_sensitive"
+        },
+        "1.1": {
+          "mean": "margin_sensitive",
+          "xx": "margin_sensitive",
+          "zz": "all_near_tie"
+        },
+        "1.2": {
+          "mean": "all_near_tie",
+          "xx": "all_near_tie",
+          "zz": "all_near_tie"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.9626359472190064,
+        "phonondb-no-nac": 0.9740038149899883,
+        "phonondb-wang": 0.9692207678201855
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.8995726495726494,
+          "natural_isotopes_RTA": 0.9306487695749441,
+          "no_isotopes_LBTE": 0.8895348837209303,
+          "no_isotopes_RTA": 0.9263803680981596
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.8846153846153845,
+          "natural_isotopes_RTA": 0.9194630872483222,
+          "no_isotopes_LBTE": 0.877906976744186,
+          "no_isotopes_RTA": 0.9202453987730063
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.9294871794871794,
+          "natural_isotopes_RTA": 0.9530201342281879,
+          "no_isotopes_LBTE": 0.9127906976744187,
+          "no_isotopes_RTA": 0.9386503067484665
+        }
+      }
+    },
+    "ZnTe": {
+      "conductivity_w_mk": {
+        "natural_isotopes_LBTE": {
+          "wz_xx": 13.799999999999999,
+          "wz_zz": 15.1,
+          "zb": 18.9
+        },
+        "natural_isotopes_RTA": {
+          "wz_xx": 13.799999999999999,
+          "wz_zz": 14.8,
+          "zb": 18.400000000000002
+        },
+        "no_isotopes_LBTE": {
+          "wz_xx": 14.5,
+          "wz_zz": 15.8,
+          "zb": 20.4
+        },
+        "no_isotopes_RTA": {
+          "wz_xx": 14.5,
+          "wz_zz": 15.5,
+          "zb": 19.6
+        }
+      },
+      "patterns": {
+        "1.0": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.05": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.1": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        },
+        "1.2": {
+          "mean": "all_zincblende",
+          "xx": "all_zincblende",
+          "zz": "all_zincblende"
+        }
+      },
+      "wigner_mean_ratios": {
+        "phonondb-gonze": 0.8248173093900064,
+        "phonondb-no-nac": 0.8548915468341157,
+        "phonondb-wang": 0.7993146814918791
+      },
+      "wz_to_zb_ratios": {
+        "mean": {
+          "natural_isotopes_LBTE": 0.7530864197530864,
+          "natural_isotopes_RTA": 0.7681159420289854,
+          "no_isotopes_LBTE": 0.7320261437908496,
+          "no_isotopes_RTA": 0.7568027210884354
+        },
+        "xx": {
+          "natural_isotopes_LBTE": 0.7301587301587301,
+          "natural_isotopes_RTA": 0.7499999999999999,
+          "no_isotopes_LBTE": 0.7107843137254902,
+          "no_isotopes_RTA": 0.7397959183673469
+        },
+        "zz": {
+          "natural_isotopes_LBTE": 0.798941798941799,
+          "natural_isotopes_RTA": 0.8043478260869564,
+          "no_isotopes_LBTE": 0.7745098039215688,
+          "no_isotopes_RTA": 0.7908163265306122
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "phonondb-gonze.json.gz": "f8f58d26e4a84fb0bc4e41e808bb483fedb28c3a31213d8d1bc69e2aee6fc253",
+    "phonondb-no-nac.json.gz": "442f651d3272e8a104baab3e53241220bf66afc90559f593fb3d7697874506ea",
+    "phonondb-wang.json.gz": "8de90b66430844e989cc02a2dad47ed1935270e7b966ce9c82f667a51964b765",
+    "togo-chaput-tanaka-1501.00691.html": "6555f9aa35e66c6a62a498b588550297244a19b1f91770d8239d0d27d66f238f",
+    "togo-original-source.tar.gz": "b162eaa65096424e2cac8fa3dce42adf7cfdce80c874d598a472f2b28eb733b3"
+  },
+  "latex_rows_matched": 66,
+  "meaning": "All values are published predictions at 300 K. Wigner comparison uses related PBE force inputs.",
+  "summary": {
+    "1.0": {
+      "mean": {
+        "all_wurtzite": 1,
+        "all_zincblende": 27,
+        "reversal": 5
+      },
+      "xx": {
+        "all_wurtzite": 2,
+        "all_zincblende": 27,
+        "margin_sensitive": 1,
+        "reversal": 3
+      },
+      "zz": {
+        "all_wurtzite": 4,
+        "all_zincblende": 26,
+        "reversal": 3
+      }
+    },
+    "1.05": {
+      "mean": {
+        "all_near_tie": 1,
+        "all_wurtzite": 1,
+        "all_zincblende": 25,
+        "margin_sensitive": 4,
+        "reversal": 2
+      },
+      "xx": {
+        "all_wurtzite": 1,
+        "all_zincblende": 26,
+        "margin_sensitive": 4,
+        "reversal": 2
+      },
+      "zz": {
+        "all_wurtzite": 3,
+        "all_zincblende": 22,
+        "margin_sensitive": 6,
+        "reversal": 2
+      }
+    },
+    "1.1": {
+      "mean": {
+        "all_near_tie": 1,
+        "all_zincblende": 23,
+        "margin_sensitive": 8,
+        "reversal": 1
+      },
+      "xx": {
+        "all_near_tie": 4,
+        "all_zincblende": 22,
+        "margin_sensitive": 6,
+        "reversal": 1
+      },
+      "zz": {
+        "all_near_tie": 3,
+        "all_wurtzite": 2,
+        "all_zincblende": 22,
+        "margin_sensitive": 5,
+        "reversal": 1
+      }
+    },
+    "1.2": {
+      "mean": {
+        "all_near_tie": 12,
+        "all_zincblende": 12,
+        "margin_sensitive": 9
+      },
+      "xx": {
+        "all_near_tie": 10,
+        "all_zincblende": 15,
+        "margin_sensitive": 8
+      },
+      "zz": {
+        "all_near_tie": 11,
+        "all_zincblende": 11,
+        "margin_sensitive": 11
+      }
+    }
+  },
+  "wigner_pairs": {
+    "phonondb-gonze": 33,
+    "phonondb-no-nac": 33,
+    "phonondb-wang": 33
+  }
+}
