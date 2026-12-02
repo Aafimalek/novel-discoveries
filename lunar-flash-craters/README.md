@@ -67,6 +67,18 @@ python search_matched_outer_pair.py inputs flash-region-pds-footprints.json flas
 
 The footprint snapshot is pinned. Run `python fetch_flash_coverage.py scratch.json` for the live catalog, which can return different records.
 
+### Two further calibrated pairs
+
+The April 2016 left strip, M1215485335LC, and December 2021 right strip, M1394109545RC, have 28.09 km² of nominal footprint overlap in the search box. On the local grid, we registered 8,043 terrain tie points with a median residual of 1.07 pixels and screened 15.76 km². The illumination screen retained 1.654 km², and all ten top unmasked peaks again failed it. The four strongest retained locations show recognizable terrain in both images. No new crater is identifiable in those reviewed crops. [Unmasked comparison](wide-outer-pair-review.png) · [Sunlit comparison](wide-outer-pair-sunlit-review.png)
+
+We also downloaded the May 2012 right strip M193017601RC and tested it against M1335404406LC from February 2020. This pair has a nominal 7.92 km² overlap and only 0.22° of nominal incidence-angle difference. It did not meet the 20-inlier registration criterion, so no pixel-level search result is available for that pair. The two localized searches leave other matched footprints and dark terrain open.
+
+```sh
+python fetch_inputs.py inputs outer-pair-inputs.json additional-outer-pair-inputs.json
+python search_matched_outer_pair.py inputs flash-region-pds-footprints.json flash-region-pair-ranking.json wide-outer-pair.replay.json --pair-rank 2
+python search_matched_outer_pair.py inputs flash-region-pds-footprints.json flash-region-pair-ranking.json close-lighting-pair.replay.json --pair-rank 5
+```
+
 ## Replay
 
 Verified with CPython 3.13.17 and the versions in `requirements.txt`. The public inputs use about 3.5 GB including the 2017 right detector and the two additional strips. Run from this directory.

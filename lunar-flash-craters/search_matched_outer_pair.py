@@ -1,5 +1,6 @@
-"""Perform a calibrated-pixel search on the shortest similar-lighting outer pair."""
+"""Perform a calibrated-pixel search on a ranked, similar-lighting image pair."""
 import argparse
+from datetime import datetime
 import json
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from search_registered_change import SCALES, contrast, core_mask, normalized
 GRID_M = 1.5
 
 
-def panel(before, after, choice, output):
+def panel(before, after, choice, output, dates):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -21,7 +22,7 @@ def panel(before, after, choice, output):
     fig, axes = plt.subplots(len(choice), 2, figsize=(5.8, 2.2 * len(choice)), layout="constrained")
     for number, (fields, row) in enumerate(zip(choice, axes), 1):
         x, y = fields["x"], fields["y"]
-        for axis, image, title in zip(row, (before, after), ("April 2016", "February 2020")):
+        for axis, image, title in zip(row, (before, after), dates):
             cut = image[y-35:y+36, x-35:x+36]
             lo, hi = np.percentile(cut, [2, 98])
             axis.imshow(cut, cmap="gray", vmin=lo, vmax=hi, interpolation="nearest")
@@ -69,15 +70,22 @@ def ranks_on(scales, region, scores):
 def run(a):
     footprints = json.loads(a.footprints.read_bytes())
     pairs = json.loads(a.ranking.read_bytes())["ranked_similar_pairs"]
-    pair = pairs[0]
+    if not 1 <= a.pair_rank <= len(pairs):
+        raise ValueError(f"Pair rank must be between 1 and {len(pairs)}")
+    pair = pairs[a.pair_rank - 1]
     target = pair["centroid_lonlat"]
     items = {row["Product_name"]: row for group in ("before", "after") for row in footprints[group]["products"]}
+    dated_products = [items[pair[role]] for role in ("before", "after")]
+    dates = [datetime.fromisoformat(product["Observation_time"]).strftime("%B %Y") for product in dated_products]
     x, y = np.meshgrid(np.arange(-1800, 1800 + GRID_M, GRID_M, dtype="float32"),
                        np.arange(2800, -2800, -GRID_M, dtype="float32"))
-    first, second = [remap(a.root, items[pair[role]], x, y, target) for role in ("before", "after")]
+    first, second = [remap(a.root, product, x, y, target) for product in dated_products]
     result = match(first, second)
     if result is None:
-        raise RuntimeError("Could not align the shortest comparable pair")
+        evidence = {"image_pair": pair, "pixel_spacing_m": GRID_M, "registration": None}
+        a.output.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"Comparable pair {a.pair_rank} did not meet the registration criterion", flush=True)
+        return
     matrix, diagnosis = result
     later = cv2.warpPerspective(second, matrix, first.shape[::-1], flags=cv2.INTER_LINEAR,
                                 borderMode=cv2.BORDER_CONSTANT, borderValue=float("nan"))
@@ -95,9 +103,9 @@ def run(a):
     a.output.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(diagnosis, f"common {valid.sum()*GRID_M**2/1e6:.3f} screened {core.sum()*GRID_M**2/1e6:.3f} km2", selected[:4])
     if a.figure is not None:
-        panel(first, later, selected[:4], a.figure)
+        panel(first, later, selected[:4], a.figure, dates)
     if a.screened_figure is not None:
-        panel(first, later, checked[:4], a.screened_figure)
+        panel(first, later, checked[:4], a.screened_figure, dates)
     print("Sunlit screen", data["sunlit_screened_px"], data["original_candidates_remaining_after_shadow_mask"],
           checked[:4], flush=True)
 
@@ -108,4 +116,5 @@ if __name__ == "__main__":
         p.add_argument(field, type=Path)
     p.add_argument("--figure", type=Path)
     p.add_argument("--screened-figure", type=Path)
+    p.add_argument("--pair-rank", type=int, default=1)
     run(p.parse_args())

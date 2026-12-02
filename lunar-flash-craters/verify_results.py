@@ -91,3 +91,23 @@ assert outer["original_candidates_remaining_after_shadow_mask"] == 0
 assert isclose(outer["screened_px"] * outer["pixel_spacing_m"]**2 / 1e6, 5.351, abs_tol=.001)
 assert isclose(outer["sunlit_screened_px"] * outer["pixel_spacing_m"]**2 / 1e6, .78642, abs_tol=.00001)
 print("VERIFIED: lunar archive-pair areas and the shadow-masked outer pixel search")
+
+manifest = json.loads((ROOT / "additional-outer-pair-inputs.json").read_bytes())
+for entry in manifest:
+    assert entry["url"].rsplit("/", 1)[-1].lower() == entry["file"].lower()
+    assert len(entry["sha256"]) == 64
+assert {row["file"] for row in manifest if row["file"].endswith(".IMG")} == {
+    "M1215485335LC.IMG", "M1394109545RC.IMG", "M193017601RC.IMG",
+}
+wide = json.loads((ROOT / "wide-outer-pair-results.json").read_bytes())
+assert wide["image_pair"] == coverage["ranked_similar_pairs"][1]
+assert wide["registration"]["inliers"] == 8043
+assert isclose(wide["registration"]["inlier_median_pixel"], 1.07055, abs_tol=.00001)
+assert len(wide["candidates"]) == len(wide["sunlit_candidates"]) == 10
+assert wide["original_candidates_remaining_after_shadow_mask"] == 0
+assert isclose(wide["screened_px"] * wide["pixel_spacing_m"]**2 / 1e6, 15.756, abs_tol=.001)
+assert isclose(wide["sunlit_screened_px"] * wide["pixel_spacing_m"]**2 / 1e6, 1.65363, abs_tol=.00001)
+close_lighting = json.loads((ROOT / "close-lighting-pair-results.json").read_bytes())
+assert close_lighting["image_pair"] == coverage["ranked_similar_pairs"][4]
+assert close_lighting["registration"] is None and "candidates" not in close_lighting
+print("VERIFIED: wider lunar pixel search and the unregistered closest-lighting pair")
