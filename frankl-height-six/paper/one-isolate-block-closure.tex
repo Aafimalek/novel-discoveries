@@ -7,6 +7,11 @@
 \setlength{\emergencystretch}{3em}
 \setcounter{secnumdepth}{-\maxdimen}
 \urlstyle{same}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\def\UrlBreaks{\do\_\do\.}
+\Urlmuskip=0mu
+\tolerance=1000
+\newcommand{\file}[1]{\texttt{#1}}
 \hypersetup{
   pdftitle={Pair-block closure in the one-isolate case},
   pdfauthor={Aafi Khan Malek},
@@ -15,7 +20,7 @@
 
 \title{Pair-block closure in the one-isolate case}
 \author{Aafi Khan Malek\\[-2pt]\small Independent researcher, Ahmedabad, India\\[-2pt]\small\href{mailto:aafimalek2032@gmail.com}{aafimalek2032@gmail.com}}
-\date{1 December 2026}
+\date{1 December 2026; revised 2 December 2026}
 
 \begin{document}
 \maketitle
@@ -53,53 +58,247 @@ five, expressed as height six when a bottom element is included
 \cite{aixiv26}. The theorem here concerns families with up to six
 nonempty members in a chain, subject to the forcing-graph hypotheses.
 
+\subsection{Preliminaries}\label{preliminaries}
+
+\textbf{Standing hypotheses.} Throughout, \(G\) satisfies the hypotheses
+of the theorem: \(G\) is a nonempty union-closed family of nonempty
+finite sets with no strict chain of seven members, every point lies in
+at most half the members, and the ground \(U=\bigcup G\) has minimum
+cardinality among all such families over the same ambient type. Put
+\(n=|U|\). In Lean these are \texttt{NoStrictMajority G} and
+\texttt{WeakMinimalGround G}, both defined in \file{FranklForcingFiber.lean}.
+Each checked declaration below is in namespace
+\lean{FranklForcingFiber} unless another namespace is shown. Each one is
+pinned at commit \texttt{e2ee55d} and lives in the directory
+\file{frankl-height-six/lean}.
+
+\textbf{Definitions.} For points \(x,y\), say \(x\) \emph{forces} \(y\),
+written \(x\to y\), if every member containing \(x\) contains \(y\)
+(\lean{Forces}); the forcing graph uses \(x\to y\) with \(x\ne y\). Two
+distinct points are \emph{twins} in a subfamily \(\mathcal{F}\subseteq G\)
+if every member of \(\mathcal{F}\) contains both or neither; for
+\(\mathcal{F}=G\) this means \(x\to y\) and \(y\to x\). A \emph{center} is
+a point with positive outdegree (the set \texttt{sources G}). A \emph{leaf}
+is a point \(x\) with a proper predecessor, that is, some \(p\ne x\) with
+\(p\to x\) (\texttt{leaves G}). An \emph{isolate} is a ground point that is
+neither a center nor a leaf (\texttt{isolated G}); these are the isolated
+vertices of the forcing graph. The \emph{outward star} of a center \(p\)
+consists of \(p\) and the points it forces. A star is \emph{twinned} in a
+subfamily if its center and each of its leaves are twins there;
+\emph{twinning} refers to this property. For \(x\in U\), let \(T_x\) be
+the union of the members avoiding \(x\) (\texttt{avoid G x}); we call it
+the \emph{one-point avoidance maximum} of \(x\). Since some member avoids
+\(x\) and \(G\) is union-closed, \(T_x\in G\) (\lean{avoid_mem_weak}).
+The \emph{canonical} members are \(U\) and the sets \(T_v\) for
+\(v\in U\); every other member is \emph{noncanonical}.
+
+\textbf{Lemma 1 (outward stars).} Under the standing hypotheses:
+(a) no two distinct points are twins in \(G\); (b) there is no forcing
+path \(p\to q\to r\) through three distinct points; (c) no point is
+forced by two distinct points other than itself. Consequently the
+forcing graph is a vertex-disjoint union of outward stars and isolated
+vertices: no center is a leaf, and every leaf has exactly one center.
+
+\emph{Checked declarations} (\file{FranklForcingFiber.lean}):
+(a) is \lean{weakMinimalGround_separated}, which gives
+\texttt{Separated G}; (b) is \lean{noThreeForcingChain_of_separated},
+applied with (a); (c) is
+\lean{weakMinimalGround_unique_proper_predecessor}. The predicate
+\texttt{OutwardStars G} is the conjunction of (b) and (c). The theorem
+\lean{exists_forcing_star_reduction} combines the three facts: every
+family \(G\) with \texttt{NoStrictMajority G} yields a family \(H\) with
+\texttt{NoStrictMajority H}, \texttt{Separated H} and
+\texttt{OutwardStars H}.
+
+\emph{Proof sketch, following the Lean proofs.} (a) If \(x\ne y\) were
+twins, deleting \(x\) from every member would be injective and would give
+a family satisfying all hypotheses on the smaller ground
+\(U\setminus\{x\}\). By (a), a proper arrow \(x\to y\) gives \(x\) smaller
+frequency than \(y\). Three facts are used next. (i) A point \(y\) lies
+outside \(T_x\) exactly when \(y\to x\) (\lean{notMem_avoid_iff_forces}).
+(ii) If \(T\subset D\subset E\subset F\subset H\) is a strict chain in
+\(G\), at most \(|T|+1\) members lie inside \(T\). Those members form a
+union-closed family of height at most two with top \(T\)
+(\lean{FranklFiberHeightSix.card_subsets_le_of_four_extensions}).
+(iii) Call a point \emph{terminal} if it forces no other point. For
+distinct terminal \(s,t\), the set \(U\) and the \(n-2\) distinct maxima
+\(T_v\), \(v\notin\{s,t\}\), contain both \(s\) and \(t\). Since \(s\) and
+\(t\) each lie in at most half the members, at least \(n-1\) members avoid
+both (\lean{terminal_pair_avoidance_card}).
+
+For (b), let \(p\to q\to r\) be distinct. Pick a terminal \(s\) with
+\(r\to s\), a point of largest frequency forced by \(r\). Then \(p\to s\)
+and \(q\to s\). Pick a terminal \(t\in T_s\), a point of largest frequency
+in \(T_s\). Let \(T\) be the union of the members avoiding \(s\) and \(t\).
+It omits \(s,t,p,q\), and \(T\subset T_s\subset T_q\subset T_p\subset U\)
+is strict, so (ii) allows at most \(n-3\) members inside \(T\). This
+contradicts (iii). For (c), let \(p\to s\) and \(q\to s\) with
+\(p,q,s\) distinct. Then \(s\) is terminal by (b). Minimality makes the
+deletion of \(s\) non-injective, which yields \(T_s\cup\{s\}\in G\)
+(\lean{weak_canonical_coordinate_edge}), and \(T_p=U\setminus\{p\}\) by (b)
+(\lean{coSingleton_of_outgoing}). With \(t\) and \(T\) as before, \(T\)
+omits \(s,t,p\), and
+\(T\subset T_s\subset T_s\cup\{s\}\subset U\setminus\{p\}\subset U\) is
+strict because \(q\notin T_s\cup\{s\}\). Now (ii) allows at most \(n-2\)
+members inside \(T\), again contradicting (iii)
+(\lean{terminal_avoider_noFourChain}).
+
+\textbf{Corollary 2 (one-point maxima).} For \(x\in U\),
+\(T_x=U\setminus(\{x\}\cup\{y: y\to x\})\). Hence \(T_x=U\setminus\{x\}\)
+when \(x\) is a center or an isolate, and \(T_x=U\setminus\{x,c\}\) when
+\(x\) is a leaf with center \(c\). Every one-point maximum omits at most
+two points, and distinct points have distinct maxima.
+
+\emph{Proof.} The formula is (i). A center or an isolate has no proper
+predecessor by Lemma 1(b) and by definition, respectively, and a leaf
+has exactly one by Lemma 1(c). Distinctness follows from (i) and Lemma
+1(a). \emph{Checked:} \lean{avoid_eq_coPair_of_edge} (the leaf case),
+\lean{coSingleton_of_outgoing} (the center case) and
+\lean{avoid_injOn_ground}, all in \file{FranklForcingFiber.lean};
+\lean{isolated_coSingleton_mem} (the isolate case) in
+\file{FranklTerminalPairGeometry.lean}.
+
+\subsection{Checked results used in the
+proof}\label{checked-results-used-in-the-proof}
+
+Each statement below assumes the standing hypotheses. Write
+\(F(s,t)\) for the subfamily of members avoiding both \(s\) and \(t\)
+(\texttt{avoidBoth G s t}), and \(T(s,t)\) for its union.
+
+\textbf{C1 (one isolate, at least nine centers).} If there is exactly one
+isolate and at least one center, then there are at least nine centers.
+\lean{one_isolate_nonzero_sources_ge_nine},
+\file{FranklOneIsolateSmallSources.lean}.
+
+\textbf{C2 (multi-leaf stars).} Let \(p\ne q\) be ground points, and
+suppose \(p\to s\), \(p\to u\) and \(q\to t\), where \(s\ne u\),
+\(p\notin\{s,u\}\) and \(q\ne t\). Then there are at least four isolates.
+\lean{multileaf_center_four_isolated}, \file{FranklWitnessMultiLeaf.lean}.
+
+\textbf{C3 (unit stars).} Let \(p\ne q\) be ground points with
+\(p\to s\), \(q\to t\), \(p\ne s\) and \(q\ne t\). Every member avoiding
+\(s\) contains \(q\) if and only if it contains \(t\).
+\lean{local_twins_across_stars}, \file{FranklForcingFiber.lean}.
+
+\textbf{C4 (pair exchange).} Let \(p,q,r\) be ground points with
+\(p\ne q\) and \(p\ne r\), and let \(p\to s\), \(q\to t\) and \(r\to v\)
+be proper arrows. If \(v\notin T(s,t)\), then \(T(s,t)=T(s,v)\).
+\lean{cross_pair_top_exchange}, \file{FranklTerminalPairGeometry.lean}.
+
+\textbf{C5 (pair design).} For a center \(a\), let \(\ell_a\) be its
+chosen leaf (\texttt{starLeaf G a}). For distinct centers \(a,b\), let
+\(B_{ab}\) be the set of centers \(c\) with \(\ell_c\notin
+T(\ell_a,\ell_b)\). The distinct sets
+\(B_{ab}\) form a pair design on the centers: every block is a set of at
+least two centers, and every two distinct centers lie in exactly one
+block. \lean{starBlocks_pairDesign}, \file{FranklOmittedStarBlocks.lean};
+the design predicate is \lean{FranklBlockIncidence.PairDesign} in
+\file{FranklBlockIncidence.lean}.
+
+\textbf{C6 (source--isolate witnesses).} If \(z\) is the unique isolate,
+then \(U\setminus\{p,z\}\in G\) for every center \(p\).
+\lean{source_isolate_coPair_of_unique_isolate},
+\file{FranklSharedIsolate.lean}. These \(k\) members are distinct. Each
+contains every leaf, and each differs from \(U\) and from every \(T_v\),
+so each is noncanonical. The theorem
+\lean{one_isolate_leaf_pair_avoidance_extra}
+(\file{FranklOneIsolateCounting.lean}) proves these properties. It
+concludes that \(n+k\le|F(s,t)|+1\) for distinct leaves \(s,t\). The
+general counting form is
+\lean{terminal_pair_avoidance_extra_noncanonical}
+(\file{FranklOneIsolateCounting.lean}). Let \(s\ne t\) be terminal, and
+let \(R\) be a set of noncanonical members containing \(s\) and \(t\).
+Then \(n+|R|\le|F(s,t)|+1\). In the checked chain, the lower bound in
+(1) below is \lean{leaf_pair_count_with_blocks}
+(\file{FranklBlockWitnesses.lean}). For distinct centers \(p,q\) it
+states \(n+k+W(p,q)\le|F(\ell_p,\ell_q)|+1\). It applies
+\lean{terminal_pair_avoidance_extra_noncanonical} to the source
+witnesses and to the block maxima. The source witnesses are
+\lean{sourceWitnessTop} with \lean{sourceWitnessTop_spec},
+\lean{sourceWitnessTop_injOn} and \lean{sourceWitnessTop_ne_avoid}, all
+in \file{FranklWitnessCounting.lean}. The witness for \(p\) is the union
+of the members avoiding both \(p\) and an isolate \(x\) chosen by
+\lean{source_has_isolated_witness} (\file{FranklSharedIsolate.lean}).
+With a unique isolate \(z\), necessarily \(x=z\), and the proof of
+\lean{source_isolate_coPair_of_unique_isolate} identifies this union as
+\(U\setminus\{p,z\}\).
+
+\textbf{C7 (upper bound, height and closure).} For distinct centers
+\(a,b\), \(|F(\ell_a,\ell_b)|\le 1+m+\binom m2\) with
+\(m=|\text{isolates}|+k-|B_{ab}|\). This is the theorem
+\lean{cross_pair_actual_upper_of_omitted} in the file
+\file{FranklOmittedStarBlocks.lean}. Its height step is the theorem
+\lean{cross_pair_noFourChain} in \file{FranklCrossStarPair.lean}, which
+also contains \lean{cross_pair_compress_noFourChain}. Its
+Sauer--Shelah step is \lean{FranklHeightThreeSauer.card_le} in
+\file{FranklHeightThreeSauer.lean}. The closure step below is
+formalized in \file{FranklBlockClosureEncoding.lean} by two theorems:
+\lean{compressed_pair_signatures_eq_of_blockLink} and
+\lean{pair_fiber_card_le_pow_block_signatures}.
+
 \subsection{Reduction to a design and a fiber
 bound}\label{reduction-to-a-design-and-a-fiber-bound}
 
 Let \(K\) be the set of star centers, \(k=|K|\), and \(z\) the isolated
-point. The checked one-isolate result gives \(k\ge 9\). Each star has
-one leaf: otherwise the checked multi-leaf theorem, using a different
-center, would give at least four isolates. Thus the ground has
-\(n=2k+1\) points.
+point. The checked one-isolate result C1 gives \(k\ge 9\). Each star has
+one leaf: otherwise the checked multi-leaf theorem C2, using a different
+center, would give at least four isolates. By Lemma 1 the ground splits
+into \(k\) centers, \(k\) leaves and \(z\), so it has \(n=2k+1\) points.
+In particular \(\ell_p\) is the unique leaf of the center \(p\).
 
-For distinct \(p,q\in K\), let \(T_{pq}\) be the largest family member
-avoiding the two corresponding leaves. In this fiber, every star is
-present or absent as a unit. Let \(B_{pq}\) be the set of centers whose
-stars are absent from \(T_{pq}\).
+For distinct \(p,q\in K\), let \(\mathcal{F}_{pq}=F(\ell_p,\ell_q)\) be
+the family avoiding the two leaves, and let \(T_{pq}=T(\ell_p,\ell_q)\) be
+its largest member. In this fiber, every star is present or absent as a
+unit. This is C3: each star other than those of \(p\) and \(q\) is
+twinned in \(\mathcal{F}_{pq}\). Applied with the roles of \(p\) and
+\(q\) exchanged, C3 also shows that \(p\) and \(q\) lie in no member of
+\(\mathcal{F}_{pq}\). Let \(B_{pq}\) be the set of centers whose stars are
+absent from \(T_{pq}\).
 
-The checked pair-exchange lemma gives \(T_{pq}=T_{pr}\) whenever
+The checked pair-exchange lemma C4 gives \(T_{pq}=T_{pr}\) whenever
 \(r\in B_{pq}\setminus\{p\}\). For any distinct \(r,s\in B_{pq}\), first
 exchange at \(p\) to use \(r\), then at \(r\) to use \(s\) (if either is
 \(p\), one exchange suffices). Therefore \(T_{rs}=T_{pq}\). The distinct
 sets \(B_{pq}\) form a collection \(\mathcal{B}\) of blocks: each pair
 appears in exactly one block, and distinct blocks meet in at most one
-center. Since equal blocks contain a common pair, different maxima have
-different blocks.
+center (C5). Since equal blocks contain a common pair, different maxima
+have different blocks.
 
 Let \(W(p,q)\) count blocks containing neither \(p\) nor \(q\), and put
 \(H(m)=1+m+\binom m2\). The following two-sided bound will be used:
 
 \[
- 3k+W(p,q) \le |\mathcal{F}_{pq}| \le H(k+1-|B_{pq}|),
+ 3k+W(p,q) \le |\mathcal{F}_{pq}| \le H(k+1-|B_{pq}|).
  \tag{1}
 \]
 
-where \(\mathcal{F}_{pq}\) is the family avoiding the two leaves. For
-the upper bound, compress each surviving star to one coordinate,
-retaining the isolate if present. The compressed family is union-closed
-of height at most three, with support of size at most
-\(k+1-|B_{pq}|\). It cannot shatter three coordinates because taking
-cumulative unions of witnesses for the empty trace and the three
-singleton traces would give a strict chain of four members. The
-Sauer--Shelah lemma \cite{sauer,shelah} gives the stated bound \(H\).
-For the lower bound, the full ground and all one-point
-avoidance maxima except those for the two prescribed leaves supply
-\(n-1=2k\) distinct both-containing members. A further \(k\) are the
-distinct complements of a center and \(z\). These are noncanonical by
-the checked source--isolate witness lemma. Finally each block disjoint
+For the upper bound, compress each surviving star to one coordinate,
+retaining the isolate if present. By C3, compression is injective on
+\(\mathcal{F}_{pq}\) and reflects inclusion, so a strict chain of
+compressed sets lifts to a strict chain in \(\mathcal{F}_{pq}\). The family
+\(\mathcal{F}_{pq}\) has height at most three. Indeed, let
+\(A_1\subset A_2\subset A_3\subset A_4\) be a strict chain in
+\(\mathcal{F}_{pq}\). The set \(A_4\) avoids \(\ell_q\) and therefore
+\(q\), and it misses \(\ell_p\in U\setminus\{q,\ell_q\}\). By Corollary 2,
+\(U\setminus\{q,\ell_q\}=T_{\ell_q}\) and \(U\setminus\{q\}=T_q\) are
+members, and
+\(A_4\subset U\setminus\{q,\ell_q\}\subset U\setminus\{q\}\subset U\)
+extends the chain to a strict chain of seven members of \(G\), which is
+impossible. Hence the compressed family is union-closed of height at
+most three, with support of size at most \(k+1-|B_{pq}|\). It cannot
+shatter three coordinates because taking cumulative unions of witnesses
+for the empty trace and the three singleton traces would give a strict
+chain of four members. The Sauer--Shelah lemma \cite{sauer,shelah} gives
+the stated bound \(H\). For the lower bound, the full ground and all
+one-point avoidance maxima except those for the two prescribed leaves
+supply \(n-1=2k\) distinct both-containing members. A leaf forces no
+other point, so by Corollary 2 these maxima contain both leaves, and they
+are distinct. A further \(k\) are the distinct complements
+\(U\setminus\{p,z\}\) of a center and \(z\). These are noncanonical by
+the checked source--isolate witness lemma C6. Finally each block disjoint
 from \(\{p,q\}\) gives its own both-containing maximum, omitting at
 least four points and hence distinct from those earlier members. The
-one-point maxima omit at most two points by the star structure. Each
+one-point maxima omit at most two points by Corollary 2. Each
 leaf has frequency at most half, so there are at least as many
 neither-containing as both-containing members.
 
@@ -128,7 +327,7 @@ of \(B\). Write \(L(A)\) for the stars it omits. In general if
 \(B_{rs}\subseteq L(A)\). In particular, if \(uv\) is a graph edge and
 \(u\in L(A)\), use the pair consisting of \(u\) and the unique point of
 \(B\) in \(B_{uv}\) to conclude \(v\in L(A)\). Thus \(L(A)\setminus B\)
-is a union of connected components. By twinning, \(A\) is determined by
+is a union of connected components. By twinning (C3), \(A\) is determined by
 these components and the isolate bit. If the graph has \(c\) components,
 \(|\mathcal{F}_{pq}|\le 2^{c+1}\) for any pair in \(B\). Whenever we use
 this closure bound below, \(3k>32\). It suffices to find a block with
@@ -237,23 +436,42 @@ The Lean theorem is in namespace \texttt{FranklForcingFiber}:
 
 \texttt{one\_isolate\_nonzero\_sources\_ge\_fourteen}
 
-The declaration is pinned at commit
+All cited Lean sources are pinned at commit
 \texttt{e2ee55d790778fe261480552c915b08ca0701bab}.
-Its archived \texttt{\#print axioms} output lists only
+The final declaration's archived \texttt{\#print axioms} output lists only
 \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 The replay guide pins the entire local Lean import closure, Lean and
 Mathlib versions, and the axiom transcript. It also gives commands for
-two independent arithmetic checks of the written argument.
+two independent arithmetic checks of the written argument. The guide
+was added after the pinned commit, so it is linked at commit
+\texttt{db7eb4644423e674888b7998de2c4da2bdf102d2}.
+
+The pinned sources do not pass the strict replay unmodified. The strict
+replay compiles each module with warnings treated as errors
+(\texttt{-DwarningAsError=true}). In \file{FranklFewIsolates.lean}, the
+declaration \lean{unique_source_all_nonisolates_present} has an unused
+hypothesis binder \texttt{hp}, and the linter reports it. The project
+notes at the pinned commit record this lint as a warning. The strict
+replay therefore compiles a staged copy of that one module, with
+\texttt{hp} renamed to \texttt{\_hp}. The proposition and proof body are
+unchanged, and the other 36 modules are compiled exactly as pinned. The
+recorded strict replay on Lean v4.36.0 then succeeds, and both final
+axiom reports list only the three standard axioms.
 
 \href{https://github.com/Aafimalek/novel-discoveries/blob/e2ee55d790778fe261480552c915b08ca0701bab/frankl-height-six/lean/FranklExcludeThirteenStars.lean}{Lean source}
 \(\cdot\)
+\href{https://github.com/Aafimalek/novel-discoveries/tree/e2ee55d790778fe261480552c915b08ca0701bab/frankl-height-six/lean}{All Lean sources}
+\(\cdot\)
 \href{https://github.com/Aafimalek/novel-discoveries/blob/e2ee55d790778fe261480552c915b08ca0701bab/frankl-height-six/logs/FranklExcludeThirteenStars.log}{Archived axiom audit}
 \(\cdot\)
-\href{https://github.com/Aafimalek/novel-discoveries/tree/research/codex-frankl-20261130/frankl-height-six/paper}{Replay guide}.
+\href{https://github.com/Aafimalek/novel-discoveries/tree/db7eb4644423e674888b7998de2c4da2bdf102d2/frankl-height-six/paper}{Replay guide}.
 
-ChatGPT assisted in proof development, drafting, and independent
-checking. Codex assisted with reproducibility and manuscript
-preparation for this revision.
+\textbf{AI authorship.} This note is AI-authored. AI systems (ChatGPT and
+OpenAI Codex) produced the mathematical argument, the Lean formalization
+and the text of the note. Claude (Anthropic) prepared the presentation
+changes in the revision of 2 December 2026: the preliminaries, the list
+of checked results and the height argument in (1). The author directed
+the project and checked the results.
 
 \begin{thebibliography}{9}
 \bibitem{sauer}
