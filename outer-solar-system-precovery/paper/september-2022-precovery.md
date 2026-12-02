@@ -52,7 +52,7 @@ python fit_pz4_orbit.py orbit-inputs mpc-2023-PZ4.json orbit-comparison-replay.j
 python fit_pz4_orbit.py orbit-inputs mpc-2023-PZ4.json orbit-fine-replay.json --archive archive-orbit-input-replay.json --fine --seed-distance 55
 python fit_pz4_orbit.py orbit-inputs mpc-2023-PZ4.json orbit-weight-replay.json --archive archive-orbit-input-replay.json --fallback 0.25 --nightly 0.08 --seed-distance 30
 python fit_pz4_orbit.py orbit-inputs mpc-2023-PZ4.json orbit-conservative-replay.json --archive archive-orbit-input-replay.json --september-error 0.4
-python verify_pz4_orbit.py mpc-2023-PZ4.json september-astrometry-replay.json orbit-comparison-replay.json orbit-fine-replay.json orbit-weight-replay.json
+python verify_pz4_orbit.py mpc-2023-PZ4.json september-astrometry-replay.json orbit-comparison-replay.json orbit-fine-replay.json orbit-weight-replay.json orbit-conservative-replay.json
 python plot_pz4_orbit_comparison.py orbit-comparison-replay.json 2023-PZ4-orbit-comparison.png
 ```
 

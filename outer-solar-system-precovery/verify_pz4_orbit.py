@@ -2,9 +2,8 @@
 import argparse
 from datetime import datetime
 import json
+from math import hypot
 from pathlib import Path
-
-import numpy as np
 
 
 def read(path):
@@ -17,6 +16,7 @@ def main(args):
     fit=read(args.comparison)
     fine=read(args.fine)
     weight=read(args.weights)
+    conservative=read(args.conservative)
     times=sorted(datetime.fromisoformat(row["obstime"]) for row in mpc)
     days=(times[0]-datetime.fromisoformat(sep["obstime"])).total_seconds()/86400
     arc=(times[-1]-times[0]).total_seconds()/86400
@@ -37,20 +37,25 @@ def main(args):
     assert .9<delta<1.03
     start=a["archive_predictions"][0]
     end=b["archive_predictions"][0]
-    oc=np.linalg.norm(start["observed_minus_predicted_arcsec_xy"])
-    plus=np.linalg.norm(end["observed_minus_predicted_arcsec_xy"])
+    oc=hypot(*start["observed_minus_predicted_arcsec_xy"])
+    plus=hypot(*end["observed_minus_predicted_arcsec_xy"])
     assert .395<oc<.410 and .11<plus<.13 and .95<start["predictive_distance_sigma"]<1.05
     for obj in (fit, fine, weight):
         base,added=(obj[key] for key in (key0,key1))
         assert added["elements_sigma"]["semimajor_au"]<base["elements_sigma"]["semimajor_au"]*.55
         assert added["archive_predictions"][-1]["principal_sigma_arcsec"][-1] < (
             base["archive_predictions"][-1]["principal_sigma_arcsec"][-1]*.6)
+    base,added=(conservative[key] for key in (key0,key1))
+    assert conservative["september_error_override_arcsec"]==.4
+    semimajor=added["elements_sigma"]["semimajor_au"]/base["elements_sigma"]["semimajor_au"]
+    sky=added["archive_predictions"][-1]["principal_sigma_arcsec"][-1]/base["archive_predictions"][-1]["principal_sigma_arcsec"][-1]
+    assert .71<semimajor<.75 and .72<sky<.77
     print(f"Verified 21/22-point orbit fits. September offset {oc:.3f} -> {plus:.3f} arcsec. Delta chi-square {delta:.3f}.")
     print(f"Verified {sep['plate_reference_count']}-star plate, unflagged pixels and {days:.2f}-day potential arc extension.")
 
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
-    for name in ("catalog","september","comparison","fine","weights"):
+    for name in ("catalog","september","comparison","fine","weights","conservative"):
         cli.add_argument(name,type=Path)
     main(cli.parse_args())

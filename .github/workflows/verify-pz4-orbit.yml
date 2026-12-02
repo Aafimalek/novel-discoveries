@@ -1,0 +1,28 @@
+name: Verify 2023 PZ4 orbit comparison
+
+on:
+  pull_request:
+    paths:
+      - outer-solar-system-precovery/**
+      - .github/workflows/verify-pz4-orbit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-recorded-results:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: outer-solar-system-precovery
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sha256sum --check --quiet SHA256SUMS.txt
+      - run: >-
+          python verify_pz4_orbit.py mpc-2023-PZ4.json september-astrometry-final.json
+          orbit-comparison-final.json orbit-fine-final.json orbit-weight-final.json
+          orbit-conservative-final.json
