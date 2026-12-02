@@ -11,9 +11,24 @@ real unit-distance identity for every listed edge. The checked theorem
 of the real plane. The logged strict build passed once, and a fresh
 repeat hit the memory cap.
 
-Build the paper with Tectonic `0.17.0+20260731`.
+An earlier Lean proof by Nesterov
+([vasnesterov/HadwigerNelson](https://github.com/vasnesterov/HadwigerNelson))
+also shows that the plane is not four-colourable using this graph. Its
+SAT step relies on `Lean.ofReduceBool`. Here the refutation is replayed
+in the kernel with only `propext`, `Classical.choice` and `Quot.sound`.
+
+The note is AI-authored. ChatGPT and OpenAI Codex built the Lean
+development and wrote the note. Aafi Khan Malek directed the project and
+checked the results. Claude (Anthropic) made the 2 December 2026
+revisions.
+
+The 2 December 2026 revision was built with MiKTeX pdfTeX 4.23
+(MiKTeX 25.12). The output is reproducible only with the same TeX
+distribution. Version 1 was built with Tectonic `0.17.0+20260731`.
 
 ```sh
-SOURCE_DATE_EPOCH=1796083200 tectonic g510-lean-verification.tex
+export SOURCE_DATE_EPOCH=1796169600 FORCE_SOURCE_DATE=1
+pdflatex g510-lean-verification.tex
+pdflatex g510-lean-verification.tex
 sha256sum -c SHA256SUMS
 ```

@@ -1,0 +1,497 @@
+G510RawBase.lean: OK
+G510RawBand00.lean: OK
+G510RawBand01.lean: OK
+G510RawBand02.lean: OK
+G510RawBand03.lean: OK
+G510RawBand04.lean: OK
+G510RawBand05.lean: OK
+G510RawBand06.lean: OK
+G510RawBand07.lean: OK
+G510RawBand08.lean: OK
+G510RawBand09.lean: OK
+G510RawBand10.lean: OK
+G510RawBand11.lean: OK
+G510RawBand12.lean: OK
+G510RawBand13.lean: OK
+G510RawBand14.lean: OK
+G510RawBand15.lean: OK
+G510RawBand16.lean: OK
+G510RawBand17.lean: OK
+G510RawBand18.lean: OK
+G510RawBand19.lean: OK
+G510RawBand20.lean: OK
+G510RawBand21.lean: OK
+G510RawBand22.lean: OK
+G510RawBand23.lean: OK
+G510RawBand24.lean: OK
+G510RawBand25.lean: OK
+G510RawBand26.lean: OK
+G510RawBand27.lean: OK
+G510RawBand28.lean: OK
+G510RawBand29.lean: OK
+G510RawBand30.lean: OK
+G510RawBand31.lean: OK
+G510RawBridge.lean: OK
+Windows FreePhysicalMemory 6591028 KB
+'HN.G510.no_four_colouring_of_coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.01 peak_rss_kib=1027616 exit=0
+6a8311006fbe34b6ad64604eea2c7b54eb66e294821fc6a799746947f871f78f  G510GraphBridge.lean
+486bda87d341b1456882f2589d95701bb08b4a7f40bc770ba5fa1d6aae773dd7  G510GraphBridge.olean
+G510RawBase.lean: OK
+G510RawBand00.lean: OK
+G510RawBand01.lean: OK
+G510RawBand02.lean: OK
+G510RawBand03.lean: OK
+G510RawBand04.lean: OK
+G510RawBand05.lean: OK
+G510RawBand06.lean: OK
+G510RawBand07.lean: OK
+G510RawBand08.lean: OK
+G510RawBand09.lean: OK
+G510RawBand10.lean: OK
+G510RawBand11.lean: OK
+G510RawBand12.lean: OK
+G510RawBand13.lean: OK
+G510RawBand14.lean: OK
+G510RawBand15.lean: OK
+G510RawBand16.lean: OK
+G510RawBand17.lean: OK
+G510RawBand18.lean: OK
+G510RawBand19.lean: OK
+G510RawBand20.lean: OK
+G510RawBand21.lean: OK
+G510RawBand22.lean: OK
+G510RawBand23.lean: OK
+G510RawBand24.lean: OK
+G510RawBand25.lean: OK
+G510RawBand26.lean: OK
+G510RawBand27.lean: OK
+G510RawBand28.lean: OK
+G510RawBand29.lean: OK
+G510RawBand30.lean: OK
+G510RawBand31.lean: OK
+G510RawBridge.lean: OK
+Windows FreePhysicalMemory 6519700 KB
+'HN.G510.RawBridge.bridge02' depends on axioms: [propext, Quot.sound]
+elapsed_s=4.58 peak_rss_kib=1046980 exit=0
+d37539003a93af81e6500cf145f77b3e9ca6c8d31bec6a4ca3083ea3791c5f2f  G510RawBand02.lean
+cfbe214a223c01a5d2266eaa56220c05c858c224f8c93c9784bfcd807db6b558  G510RawBand02.olean
+Windows FreePhysicalMemory 6495520 KB
+'HN.G510.RawBridge.bridge03' depends on axioms: [propext, Quot.sound]
+elapsed_s=8.33 peak_rss_kib=1054532 exit=0
+94d540536efc0b0f8972454f19d5f5124439ac3340f3dbde91f234034518503e  G510RawBand03.lean
+8c7f5b8b776e4dcb8921357a16fdc26eb979aa578426b9ea0c7f0f25b6d4bb9d  G510RawBand03.olean
+Windows FreePhysicalMemory 6497784 KB
+'HN.G510.RawBridge.bridge04' depends on axioms: [propext, Quot.sound]
+elapsed_s=7.16 peak_rss_kib=1049028 exit=0
+057d5d5835a3e617050dcb44185d0072e80b6673e4682f7b8f37a87c79530250  G510RawBand04.lean
+a6552475744479c6bd5ff94958e0c760e61aebbe158f59d297e2bc4c7e2b07cf  G510RawBand04.olean
+Windows FreePhysicalMemory 6461124 KB
+'HN.G510.RawBridge.bridge05' depends on axioms: [propext, Quot.sound]
+elapsed_s=4.49 peak_rss_kib=1045584 exit=0
+27bdefa6e959210458f107f9b29fd22a21026527063858b698b830965d8c60a1  G510RawBand05.lean
+d089750e7881f8896b89c83f2bc26c81e15a36c0e41f7df5eebadadd9ccd0a44  G510RawBand05.olean
+Windows FreePhysicalMemory 6449700 KB
+'HN.G510.RawBridge.bridge06' depends on axioms: [propext, Quot.sound]
+elapsed_s=8.59 peak_rss_kib=1056196 exit=0
+9f7422d0adcd3315c8df50bd5f72062f8c26f7d031533ff74877c0382eae4a07  G510RawBand06.lean
+c175c6d557db993b4eabbb847125bab5169e3a7a65435cccfe6ef42058d7f62a  G510RawBand06.olean
+Windows FreePhysicalMemory 6374740 KB
+G510: 65 build units
+FastRupDriver verified checkpoint
+G510ProofCore verified checkpoint
+Windows FreePhysicalMemory 6368784 KB
+G510Inputs00001: exit 0 (1.68s)
+Windows FreePhysicalMemory 6460456 KB
+G510Inputs01025: exit 0 (1.93s)
+Windows FreePhysicalMemory 6345160 KB
+G510Inputs02049: exit 0 (1.47s)
+Windows FreePhysicalMemory 6303904 KB
+G510Inputs03073: exit 0 (1.47s)
+Windows FreePhysicalMemory 6327048 KB
+G510Inputs04097: exit 0 (1.48s)
+Windows FreePhysicalMemory 6358112 KB
+G510Inputs05121: exit 0 (1.52s)
+Windows FreePhysicalMemory 6281916 KB
+G510Inputs06145: exit 0 (1.42s)
+Windows FreePhysicalMemory 6307960 KB
+G510Inputs07169: exit 0 (1.77s)
+Windows FreePhysicalMemory 6162280 KB
+G510Inputs08193: exit 0 (1.48s)
+Windows FreePhysicalMemory 6190912 KB
+G510Inputs09217: exit 0 (1.52s)
+Windows FreePhysicalMemory 6231236 KB
+G510Inputs10241: exit 0 (0.92s)
+Windows FreePhysicalMemory 6244524 KB
+G510KernelBand001: exit 0 (11.35s)
+'HN.G510.through14304' depends on axioms: [propext, Classical.choice, Quot.sound]
+G510RawBase.lean: OK
+G510RawBand00.lean: OK
+G510RawBand01.lean: OK
+G510RawBand02.lean: OK
+G510RawBand03.lean: OK
+G510RawBand04.lean: OK
+G510RawBand05.lean: OK
+G510RawBand06.lean: OK
+G510RawBand07.lean: OK
+G510RawBand08.lean: OK
+G510RawBand09.lean: OK
+G510RawBand10.lean: OK
+G510RawBand11.lean: OK
+G510RawBand12.lean: OK
+G510RawBand13.lean: OK
+G510RawBand14.lean: OK
+G510RawBand15.lean: OK
+G510RawBand16.lean: OK
+G510RawBand17.lean: OK
+G510RawBand18.lean: OK
+G510RawBand19.lean: OK
+G510RawBand20.lean: OK
+G510RawBand21.lean: OK
+G510RawBand22.lean: OK
+G510RawBand23.lean: OK
+G510RawBand24.lean: OK
+G510RawBand25.lean: OK
+G510RawBand26.lean: OK
+G510RawBand27.lean: OK
+G510RawBand28.lean: OK
+G510RawBand29.lean: OK
+G510RawBand30.lean: OK
+G510RawBand31.lean: OK
+G510RawBridge.lean: OK
+G510RawBase.lean: OK
+G510RawBase.olean: OK
+G510RawBand00.lean: OK
+G510RawBand00.olean: OK
+G510RawBand01.lean: OK
+G510RawBand01.olean: OK
+G510RawBand02.lean: OK
+G510RawBand02.olean: OK
+G510RawBand03.lean: OK
+G510RawBand03.olean: OK
+G510RawBand04.lean: OK
+G510RawBand04.olean: OK
+G510RawBand05.lean: OK
+G510RawBand05.olean: OK
+G510RawBand06.lean: OK
+G510RawBand06.olean: OK
+Windows FreePhysicalMemory 6240176 KB
+'HN.G510.RawBridge.bridge07' depends on axioms: [propext, Quot.sound]
+elapsed_s=8.02 peak_rss_kib=1046960 exit=0
+a77911b328a12073034738aabba6951ca81271f375dbabe5bf604a00cc5b1c0f  G510RawBand07.lean
+aca29f43b41ec834881acf90a1d7a6ef1cbf92ec6e7e0bfff2547f2d0f131f46  G510RawBand07.olean
+Windows FreePhysicalMemory 6247372 KB
+'HN.G510.RawBridge.bridge08' depends on axioms: [propext, Quot.sound]
+elapsed_s=4.90 peak_rss_kib=1042824 exit=0
+40abb7b7a7ce652eeb8fcda0817c1ac1f9de60c3ef69a6884d65239ba93424b9  G510RawBand08.lean
+8295f7eda1e519e7c87034742bab354a977a7175ed783449dc1c379f68052aeb  G510RawBand08.olean
+Windows FreePhysicalMemory 6242648 KB
+'HN.G510.RawBridge.bridge09' depends on axioms: [propext, Quot.sound]
+elapsed_s=9.22 peak_rss_kib=1053172 exit=0
+b6129fad9a62a488b0e6c4cecfdae70d8ee8cf5fb72edd875f65ac4b1e887025  G510RawBand09.lean
+5fb46e193f6c0bed8171eda39f80ca8621fbd6301754d6aa98b8492c15e6df9d  G510RawBand09.olean
+Windows FreePhysicalMemory 6245140 KB
+'HN.G510.RawBridge.bridge10' depends on axioms: [propext, Quot.sound]
+elapsed_s=9.03 peak_rss_kib=1047956 exit=0
+9222582c29faee2f52b134788dda16edc9fde08127d06f95a7f387a90cb05c71  G510RawBand10.lean
+29afda4cb68f812a4b3c98c51492306fb9d8866b9d6034f24617d89b10559d8a  G510RawBand10.olean
+Windows FreePhysicalMemory 6333956 KB
+'HN.G510.RawBridge.bridge11' depends on axioms: [propext, Quot.sound]
+elapsed_s=4.74 peak_rss_kib=1042856 exit=0
+94c0bd371dd4b6cfeb68ff01c6ab6a4be4b2bc2279c27cf8add300eb44f97291  G510RawBand11.lean
+39ff88da3902e26a37c77482f3d44959e1a41127046b6e4e8b7d5c5161178bab  G510RawBand11.olean
+Windows FreePhysicalMemory 6322400 KB
+'HN.G510.RawBridge.bridge12' depends on axioms: [propext, Quot.sound]
+elapsed_s=9.58 peak_rss_kib=1052416 exit=0
+c3b2c12674a3dca17fa8a7b832959d120924bbbc188142142d717156cf1cd477  G510RawBand12.lean
+bae2fca045b37fe5488703e3ca4262056991ab5415a5fe9de645f30eb3a2403f  G510RawBand12.olean
+Windows FreePhysicalMemory 6079496 KB
+'HN.G510.RawBridge.bridge13' depends on axioms: [propext, Quot.sound]
+elapsed_s=12.56 peak_rss_kib=1050492 exit=0
+9a31071a64a3c07026df5d9af72f83a2d3d91a76ce5da060dde0037c19f75d35  G510RawBand13.lean
+cde4fc49540e3ea9860c7e4bc24acca49322588a9afc3cea849fd059b1e22d85  G510RawBand13.olean
+Windows FreePhysicalMemory 5868692 KB
+'HN.G510.RawBridge.bridge14' depends on axioms: [propext, Quot.sound]
+elapsed_s=6.21 peak_rss_kib=1039816 exit=0
+404af49470c96a8ee7107970bb55db8751064699c2a2b5f630fde42a981360b2  G510RawBand14.lean
+a2c41ef53b0cde01e71753cdf306368a76545fc1d547be5bbf61a44486167eba  G510RawBand14.olean
+Windows FreePhysicalMemory 5821008 KB
+'HN.G510.RawBridge.bridge15' depends on axioms: [propext, Quot.sound]
+elapsed_s=11.50 peak_rss_kib=1050336 exit=0
+1965d519a17484833658e082f8dd1c5d992c6b88e5fbbb2c628ce7cae491388d  G510RawBand15.lean
+863eef6c7ce96636ad2ad4f9efd7983642afacdb1377e32c15df8991148086e5  G510RawBand15.olean
+Windows FreePhysicalMemory 5689776 KB
+'HN.G510.RawBridge.bridge16' depends on axioms: [propext, Quot.sound]
+elapsed_s=14.51 peak_rss_kib=1045952 exit=0
+af8dc8b80e939964edb0e864530f31f6134dd2cff195f50edbc4fa4629174954  G510RawBand16.lean
+829dcfd4ed21e9933a45bc01d23e3913793986ca4c7b0e6e51eeaaca9ae306be  G510RawBand16.olean
+Windows FreePhysicalMemory 5751440 KB
+'HN.G510.RawBridge.bridge17' depends on axioms: [propext, Quot.sound]
+elapsed_s=6.40 peak_rss_kib=1043428 exit=0
+3520e3e6cd745d1e884b429db28d8103be2dd3b015727fe2138b7ff072a77565  G510RawBand17.lean
+fc4c495d0b97e37151a315aff9bc3b02ad1fe9e9fcc6fdd57f6add3dbcfc76c6  G510RawBand17.olean
+Windows FreePhysicalMemory 5617396 KB
+'HN.G510.RawBridge.bridge18' depends on axioms: [propext, Quot.sound]
+elapsed_s=10.96 peak_rss_kib=1049740 exit=0
+3dcbb0c3c32bbc23c0309a24abef993d1ba130bb46e0325e946cbed4f1568796  G510RawBand18.lean
+a87e196e925fc3812fdfe385d62ba7a84d6b69febed669e02f4aa7042083154e  G510RawBand18.olean
+Windows FreePhysicalMemory 5951456 KB
+'HN.G510.RawBridge.bridge19' depends on axioms: [propext, Quot.sound]
+elapsed_s=10.17 peak_rss_kib=1047180 exit=0
+a79f133fd31b7792af79b3ef09ee0fc30181b7d65e64974176b6d4fb371bb177  G510RawBand19.lean
+86a766acd71914a3fd6763071751e69fe62182edfef0f4b3f338de320718e3e9  G510RawBand19.olean
+Windows FreePhysicalMemory 6356244 KB
+'HN.G510.RawBridge.bridge20' depends on axioms: [propext, Quot.sound]
+elapsed_s=4.18 peak_rss_kib=1039452 exit=0
+38fcfe32bd846da376c613aa9739aac313875684669b9cbb6aa0debe8862ab71  G510RawBand20.lean
+39def2ca61c17fbaa4a4224c3ed6394b12a05fcce9544cc92e9c48d8d6c06807  G510RawBand20.olean
+Windows FreePhysicalMemory 6361760 KB
+'HN.G510.RawBridge.bridge21' depends on axioms: [propext, Quot.sound]
+elapsed_s=8.35 peak_rss_kib=1049000 exit=0
+c348f21ef3ae7e9db8da25d492dc07fc04c3b637ddd1665e0ec896708ffa2942  G510RawBand21.lean
+a79537a8de5f74329d1183ce023bc13646fc90fc680f0309c37407585439c676  G510RawBand21.olean
+Windows FreePhysicalMemory 6214212 KB
+'HN.G510.RawBridge.bridge22' depends on axioms: [propext, Quot.sound]
+elapsed_s=10.58 peak_rss_kib=1046888 exit=0
+91b2d7debca9c2140d01b5b1cce2360acbaad90a0f94a0666b4788bb5b464dfd  G510RawBand22.lean
+b19d0f608bdbee37fcbf6166ba1c402d8c4f5bc969da69ede853eb1cb5583703  G510RawBand22.olean
+Windows FreePhysicalMemory 6483556 KB
+'HN.G510.RawBridge.bridge23' depends on axioms: [propext, Quot.sound]
+elapsed_s=3.99 peak_rss_kib=1044976 exit=0
+66092cf37fca2e2a03f65edc99b7399bb0c735a91ce7a4e7383d16d35418d6fe  G510RawBand23.lean
+2799562df169364c300877f1eedaba70f5fb6a9303291cd6c4d0570ef4779e1d  G510RawBand23.olean
+Windows FreePhysicalMemory 6383564 KB
+'HN.G510.RawBridge.bridge24' depends on axioms: [propext, Quot.sound]
+elapsed_s=8.33 peak_rss_kib=1046824 exit=0
+c293b16773de2dd40204753c5e59337dbdec4be372a23a83b9cbc97ab3474dc7  G510RawBand24.lean
+54f97b91a9877438af1b42f3b2f22b2bd3a426a626f5852a69e214c46c3dce54  G510RawBand24.olean
+Windows FreePhysicalMemory 6281092 KB
+'HN.G510.RawBridge.bridge25' depends on axioms: [propext, Quot.sound]
+elapsed_s=15.05 peak_rss_kib=1053268 exit=0
+d78ed8b4f634c26f0d4c0a055392b02ca8e61eacf2c395a4246c7b17d6b40150  G510RawBand25.lean
+8a5ff00f0520b7d534def55027cefb23e88e215a012beeed42c1940a7d85aab2  G510RawBand25.olean
+Windows FreePhysicalMemory 5936848 KB
+'HN.G510.RawBridge.bridge26' depends on axioms: [propext, Quot.sound]
+elapsed_s=5.07 peak_rss_kib=1041024 exit=0
+a73cb9f23ca5913c3d4ee49de8c14b07e925500fb4a5acaba667161469f5e56f  G510RawBand26.lean
+79426cbea925c24a69782b90563bc88684d6b0ee1a8d89e71471192e4b414011  G510RawBand26.olean
+Windows FreePhysicalMemory 5905220 KB
+'HN.G510.RawBridge.bridge27' depends on axioms: [propext, Quot.sound]
+elapsed_s=10.35 peak_rss_kib=1044824 exit=0
+ea1d60edb5d84613e9559f31a53dac32ea17156390a32b9aee8fe1e506c4f436  G510RawBand27.lean
+1caa9fc981ca5ede5c7c48e06fe8b04a3f63564f0bdcc7fefeef9203cc152a2c  G510RawBand27.olean
+Windows FreePhysicalMemory 5855724 KB
+'HN.G510.RawBridge.bridge28' depends on axioms: [propext, Quot.sound]
+elapsed_s=14.40 peak_rss_kib=1046328 exit=0
+efca092c14dc5145144a77eb96ef41ef12849d27828ff222ec3fd183b10d2f97  G510RawBand28.lean
+a8754704ed329e563e41d180e6e4a203b8ccd9760337b231b625bbe808ca6748  G510RawBand28.olean
+Windows FreePhysicalMemory 5906352 KB
+'HN.G510.RawBridge.bridge29' depends on axioms: [propext, Quot.sound]
+elapsed_s=5.13 peak_rss_kib=1045248 exit=0
+30cd7303726829afa46fd4b22250c5bfc81df01b0e5141b827b02b45dbb9b5db  G510RawBand29.lean
+996080e515d2ef7054bf35b70b3e61e19492afac2f29f0c16adc29afd659b9ad  G510RawBand29.olean
+Windows FreePhysicalMemory 5923700 KB
+'HN.G510.RawBridge.bridge30' depends on axioms: [propext, Quot.sound]
+elapsed_s=10.20 peak_rss_kib=1051760 exit=0
+21403147ce1b4098bbdcaf4c585ccefc831a5f62d4ac63c18a87934563475a85  G510RawBand30.lean
+08c23f50790aa8e7ce1b6daddf4b2fc7ae42da67bb9463d82e51afd372df7e98  G510RawBand30.olean
+G510RawBand31.lean: OK
+G510RawBand31.olean: OK
+Windows FreePhysicalMemory 5781948 KB
+'HN.G510.RawBridge.core_subsumed' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=0.94 peak_rss_kib=1013720 exit=0
+229ef6df0b34ebf9a0e11a2ac8ad5b1e3ffe79b343d5d318e9a743b45dcf68e5  G510RawBridge.lean
+2697c889e73a9443342650912337c2858cad99ce8a39187d6d571d02c46f2894  G510RawBridge.olean
+G510GraphBridge.lean: OK
+G510GraphBridge.olean: OK
+Windows FreePhysicalMemory 5766948 KB
+G510: 65 build units
+FastRupDriver verified checkpoint
+G510ProofCore verified checkpoint
+G510Inputs00001 verified checkpoint
+G510Inputs01025 verified checkpoint
+G510Inputs02049 verified checkpoint
+G510Inputs03073 verified checkpoint
+G510Inputs04097 verified checkpoint
+G510Inputs05121 verified checkpoint
+G510Inputs06145 verified checkpoint
+G510Inputs07169 verified checkpoint
+G510Inputs08193 verified checkpoint
+G510Inputs09217 verified checkpoint
+G510Inputs10241 verified checkpoint
+G510KernelBand001 verified checkpoint
+Windows FreePhysicalMemory 5864264 KB
+G510KernelBand002: exit 0 (12.21s)
+'HN.G510.through16058' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 6154468 KB
+G510KernelBand003: exit 0 (11.55s)
+'HN.G510.through18266' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 6089396 KB
+G510KernelBand004: exit 0 (12.26s)
+'HN.G510.through19609' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 6288096 KB
+G510KernelBand005: exit 0 (11.4s)
+'HN.G510.through22080' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 6040628 KB
+G510KernelBand006: exit 0 (12.16s)
+'HN.G510.through23933' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 6278440 KB
+G510KernelBand007: exit 0 (14.57s)
+'HN.G510.through25047' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 6192648 KB
+G510KernelBand008: exit 0 (11.25s)
+'HN.G510.through25781' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 6192976 KB
+G510KernelBand009: exit 0 (17.68s)
+'HN.G510.through33147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5812092 KB
+G510KernelBand010: exit 0 (20.19s)
+'HN.G510.through35075' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5360548 KB
+G510KernelBand011: exit 0 (17.28s)
+'HN.G510.through35969' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5217836 KB
+G510KernelBand012: exit 0 (14.51s)
+'HN.G510.through36838' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5159496 KB
+G510KernelBand013: exit 0 (16.17s)
+'HN.G510.through38011' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5037096 KB
+G510KernelBand014: exit 0 (16.57s)
+'HN.G510.through38996' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5131072 KB
+G510KernelBand015: exit 0 (19.68s)
+'HN.G510.through40286' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5179412 KB
+G510KernelBand016: exit 0 (14.26s)
+'HN.G510.through41196' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5126512 KB
+G510KernelBand017: exit 0 (11.5s)
+'HN.G510.through41802' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5180484 KB
+G510KernelBand018: exit 0 (13.56s)
+'HN.G510.through42539' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4896300 KB
+G510KernelBand019: exit 0 (12.31s)
+'HN.G510.through43492' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4900676 KB
+G510KernelBand020: exit 0 (13.66s)
+'HN.G510.through44354' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5544104 KB
+G510KernelBand021: exit 0 (11.91s)
+'HN.G510.through45973' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5396996 KB
+G510KernelBand022: exit 0 (13.31s)
+'HN.G510.through46899' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5387928 KB
+G510KernelBand023: exit 0 (12.36s)
+'HN.G510.through47756' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5324176 KB
+G510KernelBand024: exit 0 (11.66s)
+'HN.G510.through49981' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5399416 KB
+G510KernelBand025: exit 0 (12.31s)
+'HN.G510.through51414' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5332284 KB
+G510KernelBand026: exit 0 (12.41s)
+'HN.G510.through53780' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5279020 KB
+G510KernelBand027: exit 0 (13.01s)
+'HN.G510.through56162' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5023408 KB
+G510KernelBand028: exit 0 (13.01s)
+'HN.G510.through57986' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4995276 KB
+G510KernelBand029: exit 0 (12.31s)
+'HN.G510.through58547' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5106904 KB
+G510KernelBand030: exit 0 (17.87s)
+'HN.G510.through59201' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4941076 KB
+G510KernelBand031: exit 0 (20.38s)
+'HN.G510.through59820' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5006736 KB
+G510KernelBand032: exit 0 (16.07s)
+'HN.G510.through60593' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5035984 KB
+G510KernelBand033: exit 0 (12.31s)
+'HN.G510.through61351' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4938592 KB
+G510KernelBand034: exit 0 (12.56s)
+'HN.G510.through62069' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5048232 KB
+G510KernelBand035: exit 0 (12.41s)
+'HN.G510.through62799' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4958376 KB
+G510KernelBand036: exit 0 (12.76s)
+'HN.G510.through63281' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4993244 KB
+G510KernelBand037: exit 0 (12.16s)
+'HN.G510.through63954' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 5004124 KB
+G510KernelBand038: exit 0 (12.16s)
+'HN.G510.through64685' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4920372 KB
+G510KernelBand039: exit 0 (13.21s)
+'HN.G510.through65369' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4885408 KB
+G510KernelBand040: exit 0 (11.81s)
+'HN.G510.through67870' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4912808 KB
+G510KernelBand041: exit 0 (11.56s)
+'HN.G510.through69825' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4864992 KB
+G510KernelBand042: exit 0 (12.11s)
+'HN.G510.through71476' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4898296 KB
+G510KernelBand043: exit 0 (14.76s)
+'HN.G510.through72944' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4803908 KB
+G510KernelBand044: exit 0 (18.22s)
+'HN.G510.through74018' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4766800 KB
+G510KernelBand045: exit 0 (17.47s)
+'HN.G510.through74845' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4778320 KB
+G510KernelBand046: exit 0 (19.98s)
+'HN.G510.through75674' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4825160 KB
+G510KernelBand047: exit 0 (14.21s)
+'HN.G510.through76926' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4882636 KB
+G510KernelBand048: exit 0 (11.81s)
+'HN.G510.through77862' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4865412 KB
+G510KernelBand049: exit 0 (11.76s)
+'HN.G510.through78655' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4887496 KB
+G510KernelBand050: exit 0 (10.95s)
+'HN.G510.through79497' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4874280 KB
+G510KernelBand051: exit 0 (10.8s)
+'HN.G510.through80219' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows FreePhysicalMemory 4856068 KB
+G510KernelTerminal: exit 0 (2.88s)
+'HN.G510.coreUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Raw bridge receipts: 35/35.
+LRAT proof receipts: 65/65.
+Windows FreePhysicalMemory 4934076 KB
+'PlaneColouring.Tower.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneColouring.real_sq_dist_of_towerUnitTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=4.50 peak_rss_kib=2050976 exit=0
+1b6f18fc52c9e1f017dc3eec2d5371a89efa90e8eb856fc1a8e362ab58b548b6  RealTowerSoundness.lean
+cbebae6e69842a6be2feddb41d402ea2261b16dbf8e71c9b6cad9bbcfad66441  RealTowerSoundness.olean
+Windows FreePhysicalMemory 4670620 KB
+'HN.G510.real_edges_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.49 peak_rss_kib=2045352 exit=0
+c76d8917d54fef1e32166f3a225e901005456baa869a353f5df9079b4fc63903  G510RealEdges.lean
+aa02a89c97fbd124b60680885a7ac4ccf6fcaef21a6a44173bbafb3bb98160a8  G510RealEdges.olean
+Windows FreePhysicalMemory 4644284 KB
+'HN.G510.no_four_colour_plane_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed_s=1.40 peak_rss_kib=2042564 exit=0
+713939f4b43c934e36435a37da7ec56ddfeb23bce8efa43965780e56bdf02aea  G510PlaneBridge.lean
+aeabbdbcea1b315fc99833d27e033bf047dc4114d783e3d5e3ef1db70f42f75d  G510PlaneBridge.olean
+Windows FreePhysicalMemory 4649936 KB
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Command terminated by signal 6
+elapsed_s=1.01 peak_rss_kib=2635560 exit=0
