@@ -65,3 +65,15 @@ for readings in joint.values():
             assert isclose(mean(v*v for v in rows)**.5, model["test_rms_seconds"])
         assert models["offset_period"]["test_rms_seconds"] < models["offset_period_curvature"]["test_rms_seconds"]
 print("VERIFIED: 15 HARPS measurements, four night means, and both 2026 light-time shape comparisons")
+
+followup = json.loads((ROOT / "decay-gaia-scale-results.json").read_bytes())
+assert followup["distance_pc"] == 267.206
+for name, path in (("distance", "wasp4-exoplanet-archive-parallax.csv"), ("timings", "limb-darkened-results.json")):
+    assert sha256((ROOT / path).read_bytes()).hexdigest() == followup["sha256"][name]
+for block in followup["phase_readings"].values():
+    fit = block["all_120s"]
+    assert fit["rows"] == 120 and len(block["leave_one_sector_out"]) == 8
+    assert abs(fit["drift_ms_per_year"]) < fit["formal_error_ms_per_year"]
+    assert isclose(block["idealized_astrometry"]["minimum_sky_semimajor_axis_mas"], .33885, abs_tol=.00001)
+    assert all(row["detrended_rms_mas"] < .04 for row in block["idealized_astrometry"]["examples_by_inclination_degrees"].values())
+print("VERIFIED: free transit curvature and the expected Gaia scale for both outer phases")

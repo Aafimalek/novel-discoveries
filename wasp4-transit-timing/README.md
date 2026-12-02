@@ -37,6 +37,17 @@ python check_new_harps.py inputs/harre-2026-v1.html new-harps-results.replay.jso
 python check_joint_timing_shape.py limb-darkened-results.json joint-shape-results.replay.json
 ```
 
+## Conditional decay and the Gaia DR4 test
+
+Across all 120 transit times at 120-second cadence, adding a free quadratic term after subtracting the fixed published light-time trajectory gave an apparent period derivative of −3.77 ± 5.23 ms/yr for the printed phase, and +2.92 ± 5.23 ms/yr for the conjunction-phase reading. Both are consistent with zero under this fixed-shape fit. Dropping one entire sector moved the estimates substantially, including sign changes. The errors are formal fit errors and omit outer-orbit posterior uncertainty. [Harre et al. 2026](https://arxiv.org/html/2611.16782v1)
+
+The NASA archive distance of 267.206 pc and the published outer-orbit radial-velocity parameters imply a **minimum stellar reflex semimajor axis of 0.339 milliarcseconds**. Sampling uniformly across the Gaia DR4 window and removing position and proper motion leaves RMS excursions of roughly 0.005–0.035 milliarcseconds for the tested phases and inclinations. This calculation is a scale estimate. It uses no Gaia epochs, scanning law or parallax fit. The DR4 target query returned rate-limit and service errors during the release. The epoch product is documented publicly, with the next comparison requiring successful retrieval for the target. [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-4) · [Gaia DR4 epoch product](https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/)
+
+```sh
+python check_decay_and_gaia_scale.py limb-darkened-results.json wasp4-exoplanet-archive-parallax.csv decay-gaia-scale.replay.json
+python verify_results.py
+```
+
 ## Replay
 
 Verified with CPython 3.13.17 and the package versions in `requirements.txt`. Run from this directory.
