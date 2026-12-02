@@ -44,7 +44,9 @@ elapsed_s=1.01 peak_rss_kib=2635560 exit=0
 
 These lines do not come from the LRAT replay. The log is an excerpt
 of one serial run on the build host. The full transcript of that run,
-`/var/tmp/codex-hadwiger/g510-sequenced-after-set.log`, is not archived.
+`/var/tmp/codex-hadwiger/g510-sequenced-after-set.log`, is archived here as
+[g510-sequenced-after-set.log.txt](g510-sequenced-after-set.log.txt)
+(SHA-256 `73a6bc134bba34eda41498a0cf7607567c5fcae41cd830c9c6e38b62686a5747`, byte-identical to the host file).
 That run first finished the LRAT replay. The run then
 started `replay_raw_final.sh`, which printed `Raw bridge receipts: 35/35.`
 and `LRAT proof receipts: 65/65.` and built the real-metric modules. Its
