@@ -1,0 +1,80 @@
+[
+  {
+    "astrometric_rms_arcsec": 0.07467891038168402,
+    "catalog_minus_header_time_sec": -4.11248475273851e-06,
+    "centroid_sigma_arcsec": [
+      0.10988206857051884,
+      0.11164626662974668
+    ],
+    "dec": -12.47551602283255,
+    "fitted_snr": 4.859400466262486,
+    "fixed_at_screen_peak_snr": 4.690952209593576,
+    "image": "c4d_190603_073747_ooi_g_v1.fits.fz",
+    "mask_sha256": "1b7b2249390525ae44b6756d259f1d125dee97492617bbcbf13b571892738ecc",
+    "obstime": "2019-06-03T07:38:32.054Z",
+    "psf_stars": 21,
+    "quality_flags": {
+      "0": 81
+    },
+    "ra": 304.0169920447871,
+    "rmsdec": 0.3,
+    "rmsra": 0.3,
+    "science_sha256": "0d6380ba0005c1d3dc2a3cd8c0b239d18375ce19ed9203040ae24df1df24aa81",
+    "stars_on_plate": 21,
+    "static_reference_fixed_score": -0.2899806568263146,
+    "static_sha256": "df946df7bf53d093fbd930968800a8aa4b93424ba940fa885cb17ca0f77eeb5a",
+    "stn": "W84"
+  },
+  {
+    "astrometric_rms_arcsec": 0.06104522883079722,
+    "catalog_minus_header_time_sec": 2.1855877108123423e-06,
+    "centroid_sigma_arcsec": [
+      0.09179457687991371,
+      0.10301829038444933
+    ],
+    "dec": -12.478769537048008,
+    "fitted_snr": 4.987321025769464,
+    "fixed_at_screen_peak_snr": 4.236008697244866,
+    "image": "c4d_190609_083304_ooi_g_v1.fits.fz",
+    "mask_sha256": "cdf3e367281c3b4a08a9df684fa53bcdd939d5d1b19999524e87ef11ecb32f59",
+    "obstime": "2019-06-09T08:33:49.471Z",
+    "psf_stars": 29,
+    "quality_flags": {
+      "0": 81
+    },
+    "ra": 303.9390030818481,
+    "rmsdec": 0.3,
+    "rmsra": 0.3,
+    "science_sha256": "cd6284c24299cbee0db1688863978d9d8b56e7f0d60079923ce377116149c2e7",
+    "stars_on_plate": 30,
+    "static_reference_fixed_score": 0.6464719991563146,
+    "static_sha256": "6abf57dddb8205d5e835e0731f6939fa18288e48e6f449c1c193ee2a03f35801",
+    "stn": "W84"
+  },
+  {
+    "astrometric_rms_arcsec": 0.05704146887803121,
+    "catalog_minus_header_time_sec": -1.5905996519904875e-06,
+    "centroid_sigma_arcsec": [
+      0.13627971959563884,
+      0.14691693051960572
+    ],
+    "dec": -12.950774110152192,
+    "fitted_snr": 4.392319058599867,
+    "fixed_at_screen_peak_snr": 4.239881789034546,
+    "image": "c4d_191001_005820_ooi_i_v1.fits.fz",
+    "mask_sha256": "9cf6aafee375d932f3c5bc486d045b79e578618024f577b6f3ea36747b20b7d7",
+    "obstime": "2019-10-01T00:59:05.442Z",
+    "psf_stars": 46,
+    "quality_flags": {
+      "0": 81
+    },
+    "ra": 302.0418313762064,
+    "rmsdec": 0.3,
+    "rmsra": 0.3,
+    "science_sha256": "7edb9eb11f80e99b2adf38e527a609ec930b4967ae464ca7bde5ab20d3d5dd5d",
+    "stars_on_plate": 47,
+    "static_reference_fixed_score": -0.23690093087202554,
+    "static_sha256": "7baac0f2f9e79066452c276b653ef7ca1132736917c39367ed877a578b601a05",
+    "stn": "W84"
+  }
+]

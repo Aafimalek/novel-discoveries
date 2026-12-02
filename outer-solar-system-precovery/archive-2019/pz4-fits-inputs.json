@@ -1,0 +1,47 @@
+[
+  {
+    "sha256": "0d6380ba0005c1d3dc2a3cd8c0b239d18375ce19ed9203040ae24df1df24aa81",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/b905b0396f173c71ae2707a1823823e3/?hdus=0,5",
+    "file": "pz4-c4d_190603_073747_ooi_g_v1-hdu5.fits"
+  },
+  {
+    "sha256": "cd6284c24299cbee0db1688863978d9d8b56e7f0d60079923ce377116149c2e7",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/68aa3e903d13336e3b428028632e2dc0/?hdus=0,39",
+    "file": "pz4-c4d_190609_083304_ooi_g_v1-hdu39.fits"
+  },
+  {
+    "sha256": "7edb9eb11f80e99b2adf38e527a609ec930b4967ae464ca7bde5ab20d3d5dd5d",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/d747b2c8c11ab0950233130937a68983/?hdus=0,23",
+    "file": "pz4-c4d_191001_005820_ooi_i_v1-hdu23.fits"
+  },
+  {
+    "file": "c4d_190603_073747-ps1.fits",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=304.0164276865039&dec=-12.475662860415113&size=743&format=fits&red=%2Frings.v3.skycell%2F1040%2F081%2Frings.v3.skycell.1040.081.stk.g.unconv.fits",
+    "sha256": "df946df7bf53d093fbd930968800a8aa4b93424ba940fa885cb17ca0f77eeb5a"
+  },
+  {
+    "file": "c4d_190603_073747-mask.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/b440a41381307e2ad22133f4ff74dca9/?hdus=0,5",
+    "sha256": "1b7b2249390525ae44b6756d259f1d125dee97492617bbcbf13b571892738ecc"
+  },
+  {
+    "file": "c4d_190609_083304-ps1.fits",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=303.9384538835654&dec=-12.478951185571415&size=743&format=fits&red=%2Frings.v3.skycell%2F1040%2F082%2Frings.v3.skycell.1040.082.stk.g.unconv.fits",
+    "sha256": "6abf57dddb8205d5e835e0731f6939fa18288e48e6f449c1c193ee2a03f35801"
+  },
+  {
+    "file": "c4d_190609_083304-mask.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/3e1e446b5858a4b325bf4bdf7c37615b/?hdus=0,39",
+    "sha256": "cdf3e367281c3b4a08a9df684fa53bcdd939d5d1b19999524e87ef11ecb32f59"
+  },
+  {
+    "file": "c4d_191001_005820-ps1.fits",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=302.0410670860486&dec=-12.951038345914073&size=743&format=fits&red=%2Frings.v3.skycell%2F1040%2F076%2Frings.v3.skycell.1040.076.stk.i.unconv.fits",
+    "sha256": "7baac0f2f9e79066452c276b653ef7ca1132736917c39367ed877a578b601a05"
+  },
+  {
+    "file": "c4d_191001_005820-mask.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/7b8cc1d5d5ce2a4fa12d5191f25fa35f/?hdus=0,23",
+    "sha256": "9cf6aafee375d932f3c5bc486d045b79e578618024f577b6f3ea36747b20b7d7"
+  }
+]

@@ -67,3 +67,5 @@ python verify_pz4_fixed_track.py fixed-track-replay.json
 The checker prints `September offset 0.403 -> 0.120 arcsec. Delta chi-square 0.965` and `332.16-day potential arc extension`.
 
 OpenAI Codex developed the reduction and orbit fit, reviewed the scientific literature, checked the results, and drafted the note.
+
+A [2019 follow-up](../archive-2019/README.md) adds three candidate DECam measurements. An orbit fit that used those three candidates and the MPC catalog predicted the withheld September 2022 position to 0.172″.

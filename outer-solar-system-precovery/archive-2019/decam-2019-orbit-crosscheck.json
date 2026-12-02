@@ -1,0 +1,872 @@
+{
+  "arc_if_earliest_candidate_adopted_days": 2248.060190439815,
+  "catalog_only": {
+    "chi_square": 7.949823090260122,
+    "dof": 36,
+    "elements": {
+      "eccentricity": 0.2694135135679302,
+      "inclination_deg": 6.993309326360836,
+      "perihelion_au": 31.83205656175281,
+      "semimajor_au": 43.57055208782946
+    },
+    "elements_sigma": {
+      "eccentricity": 0.0009177918381432802,
+      "inclination_deg": 7.822015050803595e-05,
+      "perihelion_au": 0.026162666590624807,
+      "semimajor_au": 0.019703343444873737
+    },
+    "residuals": [
+      {
+        "obsid": "LnP2bV010000GklD010000001",
+        "obstime": "2023-08-13T08:27:15.264Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.049210355778084414,
+          0.09380305574784027
+        ],
+        "stn": "T09"
+      },
+      {
+        "obsid": "LnP2bV010000GklD010000002",
+        "obstime": "2023-08-13T11:50:57.408Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.06374198497225762,
+          -0.0337323343226026
+        ],
+        "stn": "T09"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000001",
+        "obstime": "2023-09-14T00:30:28.224Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.04299395092285032,
+          0.06175026314308468
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000002",
+        "obstime": "2023-09-15T00:30:37.728Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.023570786738152397,
+          0.029990880612143025
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000003",
+        "obstime": "2023-10-06T01:34:46.848Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.0580992807407331,
+          0.011952641415854986
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000004",
+        "obstime": "2023-10-07T01:08:53.376Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.02681653733639973,
+          -0.12793786414090844
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD030000001",
+        "obstime": "2024-10-03T05:30:14.976Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.03270825692772528,
+          -0.02959868177457859
+        ],
+        "stn": "G37"
+      },
+      {
+        "obsid": "LnP2bV010000GklD030000002",
+        "obstime": "2024-10-04T04:37:39.648Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.049134047438169404,
+          -0.07993327667781029
+        ],
+        "stn": "G37"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qM",
+        "obstime": "2025-06-21T06:06:08.244Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.05734158654325744,
+          0.06552228413154364
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qN",
+        "obstime": "2025-06-21T06:41:00.429Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.026487212512793384,
+          0.04399659797788893
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LskLgvA20000BmXZ0100000xd",
+        "obstime": "2025-07-18T02:52:53.306Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.01744939006700359,
+          -0.030361496291514026
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qQ",
+        "obstime": "2025-07-21T03:43:04.991Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.010713102825096892,
+          -0.052082636089853425
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qO",
+        "obstime": "2025-07-21T03:43:43.177Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.011978592405799295,
+          -0.010327419582279581
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qV",
+        "obstime": "2025-07-22T02:29:33.210Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.04633399381223944,
+          -0.03257050919322477
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qT",
+        "obstime": "2025-07-22T02:58:45.158Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.02167298930146669,
+          0.03391103911226528
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qS",
+        "obstime": "2025-07-23T03:31:18.286Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.05010104857395052,
+          -0.004953383940192335
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qR",
+        "obstime": "2025-07-23T03:32:00.425Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.1348940613613349,
+          0.03829192544254356
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qW",
+        "obstime": "2025-07-23T08:25:15.757Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.11834218227377802,
+          0.030205848870039638
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qX",
+        "obstime": "2025-07-23T08:27:13.154Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.00914182364221941,
+          0.03750459924751952
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qP",
+        "obstime": "2025-07-29T08:31:18.663Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.03943456557642875,
+          0.003039315474848853
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qU",
+        "obstime": "2025-07-29T09:05:12.508Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.05285930902089737,
+          0.04200259967221207
+        ],
+        "stn": "X05"
+      }
+    ],
+    "rms_arcsec_per_coordinate": 0.05322241858969059,
+    "state": [
+      26.25415537559031,
+      -30.58198909570553,
+      -7.882714453164473,
+      0.002512903496510827,
+      0.0010442899567508692,
+      0.0004898499487834553
+    ]
+  },
+  "catalog_only_predictions": [
+    {
+      "observed_minus_predicted_arcsec_xy": [
+        1.9837183890078807,
+        0.5286152972229744
+      ],
+      "obstime": "2019-06-03T07:38:32.054Z",
+      "prediction_ra_dec_deg": [
+        304.0164276865039,
+        -12.475662860415113
+      ],
+      "predictive_distance_sigma": 0.9276008670668768,
+      "principal_sigma_arcsec": [
+        0.23081356184072455,
+        2.258073519210738
+      ],
+      "sky_covariance_arcsec2": [
+        [
+          4.859980739492874,
+          1.071632150058169
+        ],
+        [
+          1.0716321500581636,
+          0.2921901789974951
+        ]
+      ],
+      "stn": "W84",
+      "timescale": "utc"
+    },
+    {
+      "observed_minus_predicted_arcsec_xy": [
+        1.9304067576139818,
+        0.6539346842659526
+      ],
+      "obstime": "2019-06-09T08:33:49.471Z",
+      "prediction_ra_dec_deg": [
+        303.9384538835654,
+        -12.478951185571415
+      ],
+      "predictive_distance_sigma": 1.0584411181442062,
+      "principal_sigma_arcsec": [
+        0.23071397932633692,
+        2.2922559150091755
+      ],
+      "sky_covariance_arcsec2": [
+        [
+          5.0151757807886534,
+          1.0895881530903295
+        ],
+        [
+          1.0895881530903295,
+          0.2924903393624923
+        ]
+      ],
+      "stn": "W84",
+      "timescale": "utc"
+    },
+    {
+      "observed_minus_predicted_arcsec_xy": [
+        2.6814559975186736,
+        0.9512487427667311
+      ],
+      "obstime": "2019-10-01T00:59:05.442Z",
+      "prediction_ra_dec_deg": [
+        302.0410670860486,
+        -12.951038345914073
+      ],
+      "predictive_distance_sigma": 1.3142893886893028,
+      "principal_sigma_arcsec": [
+        0.21598340548479394,
+        3.034344947898989
+      ],
+      "sky_covariance_arcsec2": [
+        [
+          8.77310428571345,
+          1.946418969181715
+        ],
+        [
+          1.9464189691817022,
+          0.4807938085714785
+        ]
+      ],
+      "stn": "W84",
+      "timescale": "utc"
+    },
+    {
+      "observed_minus_predicted_arcsec_xy": [
+        0.40263362136918834,
+        -0.018992453446447278
+      ],
+      "obstime": "2022-09-15T04:37:31.280Z",
+      "prediction_ra_dec_deg": [
+        306.5532376671227,
+        -11.920995668431246
+      ],
+      "predictive_distance_sigma": 0.9927379519328566,
+      "principal_sigma_arcsec": [
+        0.10032296042284543,
+        0.4039915600539422
+      ],
+      "sky_covariance_arcsec2": [
+        [
+          0.15509628916018062,
+          0.034301976134815684
+        ],
+        [
+          0.0343019761348119,
+          0.018177587822641162
+        ]
+      ],
+      "stn": "W84",
+      "timescale": "utc"
+    }
+  ],
+  "catalog_plus_three_2019": {
+    "chi_square": 9.815020984702592,
+    "dof": 42,
+    "elements": {
+      "eccentricity": 0.268573935888011,
+      "inclination_deg": 6.993372192992062,
+      "perihelion_au": 31.8558452062038,
+      "semimajor_au": 43.553062666531304
+    },
+    "elements_sigma": {
+      "eccentricity": 0.00011515798638854919,
+      "inclination_deg": 4.668949596004127e-05,
+      "perihelion_au": 0.0052327072066791274,
+      "semimajor_au": 0.002713083281227483
+    },
+    "residuals": [
+      {
+        "obsid": "LnP2bV010000GklD010000001",
+        "obstime": "2023-08-13T08:27:15.264Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.0007686968597321209,
+          0.11317268620848034
+        ],
+        "stn": "T09"
+      },
+      {
+        "obsid": "LnP2bV010000GklD010000002",
+        "obstime": "2023-08-13T11:50:57.408Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.11333959711673178,
+          -0.014259670538578536
+        ],
+        "stn": "T09"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000001",
+        "obstime": "2023-09-14T00:30:28.224Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.024443863555768386,
+          0.10295399228117036
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000002",
+        "obstime": "2023-09-15T00:30:37.728Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.04365881294584126,
+          0.07179653522033028
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000003",
+        "obstime": "2023-10-06T01:34:46.848Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.09964256505459447,
+          0.06425301694336844
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000004",
+        "obstime": "2023-10-07T01:08:53.376Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.01520262476047676,
+          -0.07526183122560956
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD030000001",
+        "obstime": "2024-10-03T05:30:14.976Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.10131968570742246,
+          -0.03240557524607753
+        ],
+        "stn": "G37"
+      },
+      {
+        "obsid": "LnP2bV010000GklD030000002",
+        "obstime": "2024-10-04T04:37:39.648Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.019003909740186346,
+          -0.08256658346243999
+        ],
+        "stn": "G37"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qM",
+        "obstime": "2025-06-21T06:06:08.244Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.07005386681697066,
+          0.056744393854291565
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qN",
+        "obstime": "2025-06-21T06:41:00.429Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.013792011428663643,
+          0.035221833721527755
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LskLgvA20000BmXZ0100000xd",
+        "obstime": "2025-07-18T02:52:53.306Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.02100755114356135,
+          -0.03631719505417142
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qQ",
+        "obstime": "2025-07-21T03:43:04.991Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.005694620178363651,
+          -0.05782397670769653
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qO",
+        "obstime": "2025-07-21T03:43:43.177Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.006959904710504212,
+          -0.01606873093965573
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qV",
+        "obstime": "2025-07-22T02:29:33.210Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.040875162544426996,
+          -0.038249941595956724
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qT",
+        "obstime": "2025-07-22T02:58:45.158Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.027141086444984697,
+          0.028232892635779914
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qS",
+        "obstime": "2025-07-23T03:31:18.286Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.05603452985374463,
+          -0.010567693449596611
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qR",
+        "obstime": "2025-07-23T03:32:00.425Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.14082776059264518,
+          0.032677645514206155
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qW",
+        "obstime": "2025-07-23T08:25:15.757Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.12436679008288534,
+          0.02460395524487318
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qX",
+        "obstime": "2025-07-23T08:27:13.154Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.015167037897812735,
+          0.031902788434455306
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qP",
+        "obstime": "2025-07-29T08:31:18.663Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.030868481054453924,
+          -0.0022506961057302036
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qU",
+        "obstime": "2025-07-29T09:05:12.508Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.044283914591060444,
+          0.03671362324004853
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": null,
+        "obstime": "2019-06-03T07:38:32.054Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.025226016952440453,
+          0.04726036072220434
+        ],
+        "stn": "W84"
+      },
+      {
+        "obsid": null,
+        "obstime": "2019-06-09T08:33:49.471Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.06178613710737316,
+          -0.07766623615957192
+        ],
+        "stn": "W84"
+      },
+      {
+        "obsid": null,
+        "obstime": "2019-10-01T00:59:05.442Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.0018994838995369146,
+          -0.22167839227460778
+        ],
+        "stn": "W84"
+      }
+    ],
+    "rms_arcsec_per_coordinate": 0.06611773167665783,
+    "state": [
+      26.25438886457741,
+      -30.582293624155092,
+      -7.882792575937527,
+      0.002511505456923551,
+      0.0010460552020862628,
+      0.0004902948083942328
+    ]
+  },
+  "earliest_candidate_days_before_catalog": 1532.033833449074,
+  "input_sha256": {
+    "catalog": "42d5b65dafd80d5627cc0c9d9f3c27028ca1742f23f1c9c3e6532b2709573c22",
+    "earlier": "c6f33278c2412e43e85f94f77f7365fa4969ca7a3d7c88d9413e4dc7891356f7",
+    "september": "57685e1bcb8684d6d7dea369dfe554153fffda6d155d126222c9a5d86fd15671"
+  },
+  "leave_each_2019_night_out": {
+    "2019-06-03T07:38:32.054Z": {
+      "withheld_2019": {
+        "observed_minus_predicted_arcsec_xy": [
+          0.03574096816408852,
+          -0.05943060260138254
+        ],
+        "obstime": "2019-06-03T07:38:32.054Z",
+        "prediction_ra_dec_deg": [
+          304.0169818766546,
+          -12.47549951433183
+        ],
+        "predictive_distance_sigma": 0.20240550389135015,
+        "principal_sigma_arcsec": [
+          0.15995155026467617,
+          0.22807536798602362
+        ],
+        "sky_covariance_arcsec2": [
+          [
+            0.05040663470785946,
+            0.006325092844511969
+          ],
+          [
+            0.006325092844511825,
+            0.02719623720617387
+          ]
+        ],
+        "stn": "W84",
+        "timescale": "utc"
+      },
+      "withheld_september": {
+        "observed_minus_predicted_arcsec_xy": [
+          0.06885335599446406,
+          -0.16481597393092715
+        ],
+        "obstime": "2022-09-15T04:37:31.280Z",
+        "prediction_ra_dec_deg": [
+          306.5533324275287,
+          -11.920955161897778
+        ],
+        "predictive_distance_sigma": 0.8422157710628847,
+        "principal_sigma_arcsec": [
+          0.07045288273655315,
+          0.0746602514392038
+        ],
+        "sky_covariance_arcsec2": [
+          [
+            0.005541506494732643,
+            0.00013735511506866583
+          ],
+          [
+            0.00013735511506817637,
+            0.004996255336122999
+          ]
+        ],
+        "stn": "W84",
+        "timescale": "utc"
+      }
+    },
+    "2019-06-09T08:33:49.471Z": {
+      "withheld_2019": {
+        "observed_minus_predicted_arcsec_xy": [
+          -0.08908698355366983,
+          0.0964739311858452
+        ],
+        "obstime": "2019-06-09T08:33:49.471Z",
+        "prediction_ra_dec_deg": [
+          303.93902842698236,
+          -12.478796335362226
+        ],
+        "predictive_distance_sigma": 0.3787449210902998,
+        "principal_sigma_arcsec": [
+          0.15982191205105617,
+          0.22299156023494515
+        ],
+        "sky_covariance_arcsec2": [
+          [
+            0.04821876139608157,
+            0.0058446891771267075
+          ],
+          [
+            0.005844689177126219,
+            0.027049518111589135
+          ]
+        ],
+        "stn": "W84",
+        "timescale": "utc"
+      },
+      "withheld_september": {
+        "observed_minus_predicted_arcsec_xy": [
+          0.059753294830051484,
+          -0.14982166301819524
+        ],
+        "obstime": "2022-09-15T04:37:31.280Z",
+        "prediction_ra_dec_deg": [
+          306.5533350110412,
+          -11.920959326984143
+        ],
+        "predictive_distance_sigma": 0.7605904809855957,
+        "principal_sigma_arcsec": [
+          0.07043841808137022,
+          0.07449197092462351
+        ],
+        "sky_covariance_arcsec2": [
+          [
+            0.00551679871385305,
+            0.00013382409515680198
+          ],
+          [
+            0.00013382409515676785,
+            0.004993825760187807
+          ]
+        ],
+        "stn": "W84",
+        "timescale": "utc"
+      }
+    },
+    "2019-10-01T00:59:05.442Z": {
+      "withheld_2019": {
+        "observed_minus_predicted_arcsec_xy": [
+          0.09243563397731633,
+          0.2940572782736942
+        ],
+        "obstime": "2019-10-01T00:59:05.442Z",
+        "prediction_ra_dec_deg": [
+          302.0418050294585,
+          -12.950855792729492
+        ],
+        "predictive_distance_sigma": 0.8492830184052633,
+        "principal_sigma_arcsec": [
+          0.14732946266404978,
+          0.4360692659740535
+        ],
+        "sky_covariance_arcsec2": [
+          [
+            0.1819707423493027,
+            0.03621979172851875
+          ],
+          [
+            0.036219791728518747,
+            0.029891632946724724
+          ]
+        ],
+        "stn": "W84",
+        "timescale": "utc"
+      },
+      "withheld_september": {
+        "observed_minus_predicted_arcsec_xy": [
+          0.06618017337867302,
+          -0.1351111155397534
+        ],
+        "obstime": "2022-09-15T04:37:31.280Z",
+        "prediction_ra_dec_deg": [
+          306.55333318644676,
+          -11.920963413247332
+        ],
+        "predictive_distance_sigma": 0.7104468540957853,
+        "principal_sigma_arcsec": [
+          0.06938412251906602,
+          0.07351910512824952
+        ],
+        "sky_covariance_arcsec2": [
+          [
+            0.005376028107744057,
+            0.0001277166142468837
+          ],
+          [
+            0.00012771661424693527,
+            0.004843187168855312
+          ]
+        ],
+        "stn": "W84",
+        "timescale": "utc"
+      }
+    }
+  },
+  "with_2019_predictions": [
+    {
+      "observed_minus_predicted_arcsec_xy": [
+        0.025226016952440453,
+        -0.04726036072220434
+      ],
+      "obstime": "2019-06-03T07:38:32.054Z",
+      "prediction_ra_dec_deg": [
+        304.0169848681074,
+        -12.475502894954573
+      ],
+      "predictive_distance_sigma": 0.16099915541524593,
+      "principal_sigma_arcsec": [
+        0.14156727193736462,
+        0.1824684063054659
+      ],
+      "sky_covariance_arcsec2": [
+        [
+          0.03248662387264253,
+          0.0031712797705357185
+        ],
+        [
+          0.00317127977053558,
+          0.020849387910801816
+        ]
+      ],
+      "stn": "W84",
+      "timescale": "utc"
+    },
+    {
+      "observed_minus_predicted_arcsec_xy": [
+        -0.06178613710737316,
+        0.07766623615957192
+      ],
+      "obstime": "2019-06-09T08:33:49.471Z",
+      "prediction_ra_dec_deg": [
+        303.93902065992603,
+        -12.478791111002497
+      ],
+      "predictive_distance_sigma": 0.29669977171767453,
+      "principal_sigma_arcsec": [
+        0.14147738947788122,
+        0.17983367254446292
+      ],
+      "sky_covariance_arcsec2": [
+        [
+          0.03157238547291495,
+          0.0029787067879110834
+        ],
+        [
+          0.0029787067879109832,
+          0.02078361604139026
+        ]
+      ],
+      "stn": "W84",
+      "timescale": "utc"
+    },
+    {
+      "observed_minus_predicted_arcsec_xy": [
+        0.0018994838995369146,
+        0.22167839227460778
+      ],
+      "obstime": "2019-10-01T00:59:05.442Z",
+      "prediction_ra_dec_deg": [
+        302.04183083480024,
+        -12.95083568748338
+      ],
+      "predictive_distance_sigma": 0.6706763070039445,
+      "principal_sigma_arcsec": [
+        0.13259140987547083,
+        0.24945720616755387
+      ],
+      "sky_covariance_arcsec2": [
+        [
+          0.06005927828602833,
+          0.009600146954207689
+        ],
+        [
+          0.009600146954207417,
+          0.01975010139565826
+        ]
+      ],
+      "stn": "W84",
+      "timescale": "utc"
+    },
+    {
+      "observed_minus_predicted_arcsec_xy": [
+        0.0661154474832993,
+        -0.15917144006520423
+      ],
+      "obstime": "2022-09-15T04:37:31.280Z",
+      "prediction_ra_dec_deg": [
+        306.5533332048225,
+        -11.920956729823851
+      ],
+      "predictive_distance_sigma": 0.821960418443972,
+      "principal_sigma_arcsec": [
+        0.06278139261331894,
+        0.0707534929810678
+      ],
+      "sky_covariance_arcsec2": [
+        [
+          0.004951616236595759,
+          0.00023450178749856462
+        ],
+        [
+          0.00023450178749842522,
+          0.0039959437908939485
+        ]
+      ],
+      "stn": "W84",
+      "timescale": "utc"
+    }
+  ]
+}

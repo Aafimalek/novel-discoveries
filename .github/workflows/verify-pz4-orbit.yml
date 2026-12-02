@@ -27,3 +27,4 @@ jobs:
           orbit-comparison-final.json orbit-fine-final.json orbit-weight-final.json
           orbit-conservative-final.json
       - run: python verify_pz4_fixed_track.py fixed-track-results.json
+      - run: python verify_pz4_2019.py

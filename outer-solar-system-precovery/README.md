@@ -2,7 +2,7 @@
 
 **Status.** Reproducible image measurements. Candidate identification and orbit improvement remain to be independently confirmed.
 
-The Minor Planet Center snapshot lists 21 observations of 2023 PZ4, from 2023-08-13 08:27:15 UTC to 2025-07-29 09:05:12 UTC. The earliest candidate appears in a DECam image on **2022-09-15 at 04:37:31.280 UTC**, **332.16 days earlier**. Its inclusion would extend the observation span from 716.03 to 1,048.19 days. This is a prediction about the span conditional on acceptance of that candidate. The reduction so far does not measure an improvement in the orbital uncertainty. [MPC observations API](https://docs.minorplanetcenter.net/tutorials/notebooks/mpc_tutorial_api_observations/)
+The Minor Planet Center snapshot lists 21 observations of 2023 PZ4, from 2023-08-13 08:27:15 UTC to 2025-07-29 09:05:12 UTC. The earliest candidate appears in a DECam image on **2022-09-15 at 04:37:31.280 UTC**, **332.16 days earlier**. Its inclusion would extend the observation span from 716.03 to 1,048.19 days. This is a prediction about the span conditional on acceptance of that candidate. The independent orbit-fit note below compares the formal orbital uncertainties with and without this source. [MPC observations API](https://docs.minorplanetcenter.net/tutorials/notebooks/mpc_tutorial_api_observations/)
 
 | UTC date | Band | Approximate S/N at predicted position | Fitted offset from Horizons | Static reference S/N at fitted position |
 | --- | --- | ---: | ---: | ---: |
@@ -32,8 +32,10 @@ python check_pz4_star_registration.py .
 python plot_pz4_precovery.py . 2023-PZ4-candidate-images.png
 ```
 
-The image fit printed `PSF S/N 5.76, fit offset 0.34 arcsec` for September 2022 and `PSF S/N 5.52, fit offset 0.34 arcsec` for June 2023. The input list includes images used in the positive measurements and static checks. The original screen also records why three unusable products were omitted. An orbit fit with and without the archival positions is still needed. A confirmed result would most naturally be an MPC astrometry contribution. A research note would be stronger if it documents what the extra apparition changes about the orbit. [MPC archival astrometry guidance](https://docs.minorplanetcenter.net/mpc-ops-docs/astrometry/reporting-observations/)
+The image fit printed `PSF S/N 5.76, fit offset 0.34 arcsec` for September 2022 and `PSF S/N 5.52, fit offset 0.34 arcsec` for June 2023. The input list includes images used in the positive measurements and static checks. The original screen also records why three unusable products were omitted. The linked orbit notes report the catalog-only and archival fits. A confirmed result would most naturally be an MPC astrometry contribution. A research note would be stronger if it documents what the extra apparition changes about the orbit. [MPC archival astrometry guidance](https://docs.minorplanetcenter.net/mpc-ops-docs/astrometry/reporting-observations/)
 
 OpenAI Codex screened the archive, measured the images, checked the public reference stacks, and drafted this note.
 
 The [independent orbit-fit research note](paper/september-2022-precovery.md) gives the revised September astrometry, orbit with and without the point, sensitivity tests, and replay instructions.
+
+The [2019 archival follow-up](archive-2019/README.md) reports three earlier candidates and checks their orbit prediction against the withheld September 2022 position.
