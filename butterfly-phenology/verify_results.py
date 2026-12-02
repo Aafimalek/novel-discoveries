@@ -46,3 +46,17 @@ for name, result in effort["outcomes"].items():
     lo, hi = clustered["site_bootstrap_95_interval_days"]
     assert 0 < lo < hi if first_shifts else lo == hi == 0.
 print("VERIFIED: artifact hashes, three paired trends, and 568 visit-removal site-years")
+
+sensitivity = json.loads((ROOT / "trend-sensitivity-results.json").read_bytes())
+assert sensitivity["source_sha256"] == trends["input_sha256"]
+for species, values in sensitivity["species"].items():
+    sites = values["sites"]
+    saved = trends["species"][species]["long_sites"]
+    assert [(r["site"], r["ols"]) for r in sites] == [(r["site"], r["lag"]) for r in saved]
+    for label, fit in values["fits"].items():
+        estimator = label.rsplit("_", 1)[0]
+        assert isclose(median(r[estimator] for r in sites), fit["median"])
+        lo, hi = fit["interval"]
+        expected = species == "Anthocharis cardamines" or (species == "Callophrys rubi" and estimator == "theil_sen")
+        assert fit["within_one_day_per_decade"] == expected == (-1 < lo < hi < 1)
+print("VERIFIED: matched sites and trend sensitivity in each species")

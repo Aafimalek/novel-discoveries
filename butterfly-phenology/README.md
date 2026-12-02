@@ -26,6 +26,14 @@ The unit is a site and the input is the 1976–2024 UKBMS phenology release. Bot
 
 Slopes use days per decade. Site medians and the median paired difference are calculated separately. The first two columns with slopes come from the pilot check. The follow-up pairs sites before and after the 1994 split, requiring eight paired years spanning at least 10 in the early window and 15 spanning at least 18 in the late window. For Orange-tip, the median change in the first-minus-peak slope was +0.38 [−1.54, +4.22] across 49 sites. The other same-site sets had 17 and 15 sites respectively, and both intervals also included zero. [UKBMS phenology release](https://doi.org/10.5285/b9d237fc-5a79-4449-bcee-34c52d87608f)
 
+## Sensitivity to slope estimator and spatial block size
+
+Using the same sites and paired years, we recalculated site slopes using the Theil–Sen median of all pairwise slopes. We repeated the bootstrap using 100 km and 200 km spatial blocks. Orange-tip stays within the ±1 day/decade margin for both estimators and both block sizes. Its Theil–Sen interval at 200 km is [−0.73, +0.38]. Green Hairstreak meets the margin with Theil–Sen [−0.72, +0.38] but crosses it with ordinary least squares. Dingy Skipper remains unresolved at the stated margin. The manuscript reports these qualifications.
+
+```sh
+python check_trend_sensitivity.py inputs/ukbms-2024.zip matched-phenology-results.json trend-sensitivity.replay.json
+```
+
 ## Survey-effort experiment
 
 We joined counts to confirmed visits in the Natural England LTMN006 workbooks. We selected April–June site-years with at least nine distinct confirmed visit dates, a first visit within the first 12 days of April, a visit at day 80 or later, and at least three dates with positive counts. A missing count on a confirmed visit was treated as zero. The peak is the earliest date with the maximum count. Three Orange-tip positive count keys had no matching confirmed visit and were excluded from the calculation.

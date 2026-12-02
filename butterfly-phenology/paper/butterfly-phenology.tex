@@ -28,7 +28,7 @@ We compared their long-term trends in three spring species using matched site-ye
 1976--2024 UK Butterfly Monitoring Scheme release. For Orange-tip, the median within-site
 first-minus-peak trend was \OrangeLag{} days per decade across \OrangeSites{} sites
 (95\% spatial-block interval \OrangeInterval), within an exploratory tolerance of one day per decade.
-Intervals for Green Hairstreak and Dingy Skipper crossed this tolerance.
+The primary intervals for Green Hairstreak and Dingy Skipper crossed this tolerance.
 In a separate visit-level dataset, dropping the first two spring visits delayed Orange-tip first
 sightings by \OrangeEffortContrast{} days more than peak dates on average across \OrangeSeasons{}
 site-years (95\% site-bootstrap interval \OrangeEffortInterval). Similar long-term Orange-tip trends
@@ -87,6 +87,13 @@ inside the working margin (Figure~\ref{fig:trends}). Both other intervals extend
 \OrangePairedSites{} Orange-tip sites usable in both periods, the change in the paired trend
 difference was \OrangePairedDelta{} days per decade (95\% interval \OrangePairedInterval).
 The same-site period comparisons included zero for all three species.
+
+On the same site-years, we repeated the trend calculation using Theil--Sen slopes
+(medians of pairwise annual slopes) and 10,000 bootstrap draws at each of two spatial block
+sizes, 100 and 200\,km. Orange-tip stayed within the margin under either estimator or block
+size, including Theil--Sen at 200\,km (\OrangeRobustInterval). Green Hairstreak met the
+margin only under Theil--Sen (\GreenRobustInterval{} at 200\,km). Dingy Skipper stayed
+inconclusive at the working margin.
 
 \begin{table}[htbp]
 \centering
@@ -154,8 +161,8 @@ For Orange-tip, the observed trends agree at the scale of the chosen margin in t
 long-running sites. Survey effort can still alter those two estimators differently. The
 visit-removal experiment quantifies that difference under a specific gap in coverage.
 It does not estimate the occurrence or direction of historical changes in survey effort.
-The same-site contrasts and the wider intervals for the other species leave open
-how well the agreement transfers across species, periods or shorter-running sites.
+The estimator sensitivity for Green Hairstreak and the same-site period contrasts
+limit how broadly the Orange-tip finding can be applied.
 
 The trends describe recorded flight dates. They do not identify the first actual emergence
 of butterflies or attribute the advances to a particular environmental driver. In the
