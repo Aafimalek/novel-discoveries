@@ -132,3 +132,19 @@ for tag, (offset, inliers) in expected_broad.items():
 assert isclose(screen_area, 50.6340405, abs_tol=1e-8)
 assert isclose(sunlit_area, 9.138879, abs_tol=1e-8)
 print("VERIFIED: four registered lunar tiles, 50.634 square kilometers screened, and one failed northern registration")
+
+
+local = json.loads((ROOT / "north-peak-recheck.json").read_bytes())
+assert local["broad_tile_sha256"] == sha256((ROOT / "broad-pair-rank9-5600.json").read_bytes()).hexdigest()
+assert local["half_width_m"] == 1600
+lon, lat = local["location_lon_lat_deg"]
+assert isclose(lon, -9.49405, abs_tol=.000005) and isclose(lat, -10.23650, abs_tol=.000005)
+source = {row["file"]: row["sha256"] for row in json.loads((ROOT / "north-peak-inputs.json").read_bytes())}
+for name in ("M104577112LC.IMG", "M183589114RC.IMG"):
+    candidate = local["images"][name]
+    assert candidate["image_sha256"] == source[name]
+    assert candidate["label_sha256"] == source[name.replace(".IMG", ".xml").lower()]
+    assert candidate["scale_m_px"] < 1.01 and candidate["registration"] is None
+registration = local["images"]["M1394109545RC.IMG"]["registration"]
+assert registration["inliers"] == 653 and isclose(registration["inlier_median_pixel"], 1.20771, abs_tol=.00001)
+print("VERIFIED: local northern comparison and both unsuccessful sharper pre-flash registrations")

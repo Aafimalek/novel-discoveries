@@ -1,0 +1,22 @@
+[
+  {
+    "file": "M104577112LC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/COM/2009222/NAC/M104577112LC.IMG",
+    "sha256": "88e2577de4e646b2eff4ce1804cd13539e54c256f341eb4b7fefdae775b19324"
+  },
+  {
+    "file": "m104577112lc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1001/DATA/COM/2009222/NAC/M104577112LC.xml",
+    "sha256": "f09e836b75f22dd86ece97b254e42fbd9bbf33bdd31dfcf1ab1a8cf5ee18d7af"
+  },
+  {
+    "file": "M183589114RC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012042/NAC/M183589114RC.IMG",
+    "sha256": "7930c0d9609f921f75b892b669d22b251fe8035ab9aaed6260feccad2136364d"
+  },
+  {
+    "file": "m183589114rc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012042/NAC/M183589114RC.xml",
+    "sha256": "16e87f412abe0257dc3733b0dfa356da8759c8a4bcafb6b964fb9e4687e577ac"
+  }
+]

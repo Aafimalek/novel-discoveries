@@ -1,0 +1,52 @@
+{
+  "broad_tile_sha256": "556f6a044f5d493f20839e23b7efd7adcbb43299494c6a9db4be12825d24f190",
+  "half_width_m": 1600,
+  "images": {
+    "M104577112LC.IMG": {
+      "date": "2009-08-10T20:57:42.257Z",
+      "image_sha256": "88e2577de4e646b2eff4ce1804cd13539e54c256f341eb4b7fefdae775b19324",
+      "incidence_deg": 51.89,
+      "label_sha256": "f09e836b75f22dd86ece97b254e42fbd9bbf33bdd31dfcf1ab1a8cf5ee18d7af",
+      "registration": null,
+      "scale_m_px": 1.003
+    },
+    "M1394109545RC.IMG": {
+      "date": "2021-12-14T08:24:54.293Z",
+      "image_sha256": "aaa4e5aa73a295969f930e3d72849d713707ae1480c7799cc04f66728f7c9021",
+      "incidence_deg": 67.44,
+      "label_sha256": "9239b9f29381cfec65741bbeb19160e631e876529acf5319120c022f575302a6",
+      "registration": {
+        "inlier_coverage_pixels": [
+          1550.144287109375,
+          2686.15380859375
+        ],
+        "inlier_median_pixel": 1.2077096700668335,
+        "inliers": 653,
+        "reciprocal_features": 824
+      },
+      "scale_m_px": 0.911
+    },
+    "M183589114RC.IMG": {
+      "date": "2012-02-11T08:44:23.870Z",
+      "image_sha256": "7930c0d9609f921f75b892b669d22b251fe8035ab9aaed6260feccad2136364d",
+      "incidence_deg": 38.87,
+      "label_sha256": "16e87f412abe0257dc3733b0dfa356da8759c8a4bcafb6b964fb9e4687e577ac",
+      "registration": null,
+      "scale_m_px": 0.985
+    },
+    "M193017601RC.IMG": {
+      "date": "2012-05-30T11:46:01.389Z",
+      "image_sha256": "10d96aaf41005ebb1938357aa5d83741f90de67a689f12c5994f14205561f65d",
+      "incidence_deg": 72.26,
+      "label_sha256": "be754f33de2ead637b7db62e186897b5bcc936590fe42906c3746cc286e9693e",
+      "registration": {
+        "reference": true
+      },
+      "scale_m_px": 1.954
+    }
+  },
+  "location_lon_lat_deg": [
+    -9.494047671187642,
+    -10.236501072356964
+  ]
+}

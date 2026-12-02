@@ -94,6 +94,20 @@ done
 python verify_results.py
 ```
 
+### Local check of the strongest northern patch
+
+The nominal mapped location of the top sunlit peak in the north tile is 10.23650° S, 9.49405° W. At this location, a local calibration gave 653 inliers and a median residual of 1.21 pixels on a 1 m grid for the May 2012 and December 2021 images. Comparing the aligned 81 m crops shows a dim depression with a similar shape and a small bright mark in both years. The later image resolves the shadow more clearly. This comparison does not establish a fresh depression at the selected peak.
+
+Two earlier calibrated strips with finer native sampling, M104577112LC from August 2009 and M183589114RC from February 2012, have nominal coverage of the patch. Neither could be registered to the May 2012 grid directly or through December 2021 under the 20-inlier criterion. Their incidence angles differ substantially from the May 2012 observation. This limits independent confirmation at this exact location.
+
+[Aligned crop comparison](north-peak-recheck.png) · [Recorded registration tests](north-peak-recheck.json)
+
+```sh
+python fetch_inputs.py inputs additional-outer-pair-inputs.json north-peak-inputs.json
+python recheck_lunar_north_peak.py inputs flash-region-pds-footprints.json broad-pair-rank9-5600.json north-peak.replay.json --half-width-m 1600 --figure north-peak.replay.png
+python verify_results.py
+```
+
 ## Replay
 
 Verified with CPython 3.13.17 and the versions in `requirements.txt`. The public inputs use about 3.5 GB including the 2017 right detector and the two additional strips. Run from this directory.
