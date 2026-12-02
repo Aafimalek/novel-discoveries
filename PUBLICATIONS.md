@@ -26,7 +26,7 @@ All eight manuscripts were also posted on 2 December 2026 to [aiXiv](https://aix
 | The minimum size of a maximal partial arrangement of Euler's 36 officers (same manuscript as Zenodo v2) | [aiXiv:2612.00664](https://aixiv.online/abs/2612.00664) |
 | A proof of Fink's conjecture on recursive divisors | [aiXiv:2612.00665](https://aixiv.online/abs/2612.00665) |
 | A lower bound of 149 for nine separated subset sums | [aiXiv:2612.00666](https://aixiv.online/abs/2612.00666) |
-| Erdős Problems #385 and #430: the size of F(n)−n for almost all n ([PDF](erdos-385-430/paper/erdos-385-430.pdf)) | [aiXiv:2612.00667](https://aixiv.online/abs/2612.00667) |
+| Erdős Problems #385 and #430: the size of F(n)−n for almost all n (original version) | [aiXiv:2612.00667v1](https://aixiv.online/abs/2612.00667v1) |
 | A gap above the n²/3 bound for maximal orthogonal partial Latin squares | [aiXiv:2612.00668](https://aixiv.online/abs/2612.00668) |
 | Pair-block closure in the one-isolate case | [aiXiv:2612.00669](https://aixiv.online/abs/2612.00669) |
 | Balanced pairs in two-arm poset branches | [aiXiv:2612.00670](https://aixiv.online/abs/2612.00670) |
