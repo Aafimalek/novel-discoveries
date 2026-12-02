@@ -24,7 +24,7 @@ Aafi Khan Malek\\
 Independent researcher\\
 \href{mailto:aafimalek2032@gmail.com}{\texttt{aafimalek2032@gmail.com}}\par
 \smallskip
-26 November 2026; revised 1 December 2026
+26 November 2026; revised 2 December 2026
 \end{center}
 
 \begin{abstract}
@@ -37,9 +37,9 @@ result, the elementary reductions, and a variance bound for reduced residues
 in intervals are formally verified in Lean~4. Using the Vinogradov--Korobov
 zero-free region, we then show that $F(n)=n+(1-o(1))\sqrt n$ for almost all
 $n$, which is the strongest form of the question for almost all $n$, since
-$F(n)<n+\sqrt n$ always. The original Lean route takes three explicit analytic inputs as
-hypotheses. A later checked route takes one eventual fixed-strip
-nonvanishing hypothesis for $\zeta$; it does not prove that hypothesis. We compute $F(n)$ exactly for all $n<5\times10^{11}$ and
+$F(n)<n+\sqrt n$ always. The density-zero statement is also verified in Lean without analytic
+hypotheses, using the pinned formal zero-free theorem of Cureton and
+Thorner \cite{curetonthorner}. We compute $F(n)$ exactly for all $n<5\times10^{11}$ and
 support a heuristic prediction for the minimum of $(F(n)-n)/\sqrt n$.
 \end{abstract}
 
@@ -100,7 +100,7 @@ Statement & Holds for & Status \\
 \midrule
 $F(n)>n+T$, any fixed $T$ & almost all $n$ & Lean (Theorem~\ref{thm:lean}) \\
 $F(n)>n+T(X)$ for $n<X$, any $T(X)=o(\log X)$ & almost all $n<X$ & Lean (Theorem~\ref{thm:lean}) \\
-$F(n)\ge n+(1-\varepsilon)\sqrt n$, any fixed $\varepsilon>0$ & almost all $n$ & Lean, conditional on analytic inputs (Theorem~\ref{thm:sqrt}) \\
+$F(n)\ge n+(1-\varepsilon)\sqrt n$, any fixed $\varepsilon>0$ & almost all $n$ & Lean, no analytic hypotheses (Theorem~\ref{thm:sqrt}, density zero) \\
 $F(n)>n$ & all large $n$ & open; parity barrier \\
 \bottomrule
 \end{tabular}
@@ -414,24 +414,24 @@ proof uses its own parameters and proves density zero, not the rate in the
 previous remark.
 \end{remark}
 
-\paragraph{Later Lean route: one explicit hypothesis.}
-A separate
-\href{https://github.com/Aafimalek/erdos-385-almost-all/blob/18b3970887bd34ff6eecb142c39e40544cf51792/research/strong-pnt/SqrtFixedStrip.lean}{pinned Lean development}
-proves the same density-zero conclusion from the single input
-\[
- \exists T\in\mathbb R\ \forall z\in\mathbb C,\qquad
- |\operatorname{Im} z|\ge T \quad\text{and}\quad
- \operatorname{Re} z\ge 63/64
- \quad\Longrightarrow\quad \zeta(z)\ne0 .
-\]
-The theorem is \texttt{Erdos385.erdos\_385.variants.}\allowbreak
-\texttt{lb\_almost\_all\_of\_fixed\_strip}. The hypothesis is needed
-only at sufficiently large heights. This fixed-width strip is an
-alternative formal input, not an assertion supplied by the classical
-Vinogradov--Korobov strip, whose width decreases with height.
-Neither this formal reduction nor the analytic almost-all theorem
-proves the pointwise conjectures. An axiom audit using the standard
-Lean axioms does not remove a theorem's explicit hypotheses.
+\paragraph{Unconditional Lean route.}
+A separate formalization first proves the density-zero conclusion from eventual
+nonvanishing of $\zeta(z)$ for $\operatorname{Re} z\ge 63/64$. This fixed-width
+region is not the classical Vinogradov--Korobov region. Theorem~1.1 of
+Cureton and Thorner \cite{curetonthorner}, formalized by AxiomProver, supplies a
+larger half-plane, $\operatorname{Re} z>31/32$, for Dedekind zeta functions.
+We specialize their theorem to $\mathbb Q$. Lean verifies the rational
+Dedekind Dirichlet-series identity and uses uniqueness of analytic
+continuation to identify the resulting function with mathlib's
+\texttt{riemannZeta} in the upper and lower half-planes. Thus the eventual
+nonvanishing premise disappears from
+\texttt{Erdos385.erdos\_385.variants.}\allowbreak
+\texttt{lb\_almost\_all\_unconditional}. The terminal axiom audit lists
+exactly \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The assertion checked here is density zero for each fixed $\varepsilon>0$;
+it does not formalize the written quantitative error rate or prove the
+pointwise conjectures. The exact source, dependency pins, and replay instructions are in the
+\href{https://github.com/Aafimalek/erdos-385-almost-all/tree/30445bf4b495fb57cc6c35ca349878d9cb95bff5/research/dedekind-audit}{archived Lean proof}.
 
 \section{A heuristic for the worst case, and the data}
 
@@ -527,7 +527,7 @@ The Lean kernel checks Proposition~\ref{prop:red}, Lemma~\ref{lem:var} and
 Theorem~\ref{thm:lean} independently of how they were produced. It also checks
 the deduction of Theorem~\ref{thm:sqrt} from the three analytic inputs listed in
 Remark~\ref{rem:leansqrt}. Those inputs are classical theorems, but they are
-hypotheses of the formal proof and are not themselves machine-checked. ChatGPT assisted with the later Lean route and this literature and verification-status update. The author takes full
+hypotheses in that earlier Lean route. The unconditional density-zero theorem uses the separate route described above. ChatGPT assisted with that route, including the bridge to the cited AxiomProver formalization, and with the literature and verification-status update. The author takes full
 responsibility for the content.
 
 \begin{thebibliography}{11}
@@ -566,5 +566,10 @@ Siegel zeroes}, blog post and comments, 19 August 2024,
 \url{https://terrytao.wordpress.com/2024/08/19/erdos-problem-385-the-parity-problem-and-siegel-zeroes/}.
 \bibitem{tong} M.~Tong, \emph{Erd\H{o}s problems \#385 and \#463 for
 almost all integers}, preprint (2026), \href{https://hexagonmath.org/2611.01517v1}{hexagon:2611.01517v1}.
+\bibitem{curetonthorner} D.~Cureton and J.~Thorner, \emph{A quasi-Riemann
+hypothesis for Dedekind zeta functions}, preprint (2026),
+\href{https://hexagonmath.org/2610.00200v2}{hexagon:2610.00200v2},
+Theorem~1.1. Lean formalization generated by AxiomProver.
 \end{thebibliography}
 \end{document}
+

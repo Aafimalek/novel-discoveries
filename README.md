@@ -30,7 +30,7 @@ Author preprints on [Zenodo](https://zenodo.org) and [aiXiv](https://aixiv.onlin
 | [Euler's 36 officers: the smallest maximal arrangement has 18 officers](euler-36-officers-disconnected/) | Combinatorics | **Solved.** Complete Lean 4 proof (kernel-checked, standard axioms only) and independently replayed SAT certificates. [Citable preprint (v2)](https://doi.org/10.5281/zenodo.24724081) |
 | [Nine separated subset sums: lower bound of 149](nine-separated-subset-sums/) | Additive combinatorics | Lower bound 149 proved and checked in Lean. The exact value between 149 and 161 is **open** |
 | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
-| [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the $\sqrt n$ result checked in Lean from three classical hypotheses; exact computation. Still **open** for all $n$ |
+| [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
 | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
 
 ## Open problems in progress

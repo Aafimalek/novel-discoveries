@@ -21,13 +21,17 @@ These questions are [Erdős Problem #385](https://www.erdosproblems.com/385). [P
 | Problem #430 is equivalent to #385(i). A witness criterion for $F(n) > n$. Every exception $n \ge 7$ is even, has $n - 1$ prime and has $F(n) = n$. | Lean 4 ([`lean/Erdos430.lean`](lean/Erdos430.lean)) |
 | For every fixed $T$, the $n$ with $F(n) \le n + T$ have density zero. | Lean 4 ([`lean/Erdos430Density.lean`](lean/Erdos430Density.lean)) |
 | If $T(X) = o(\log X)$, then $F(n) > n + T(X)$ for all but $o(X)$ integers $n < X$. | Lean 4, same file |
-| **$F(n) = n + (1 - o(1))\sqrt n$ for almost all $n$.** For each $\varepsilon > 0$ the exceptions below $X$ number $O(X / (\log X)^A)$. | Written proof in the [note](paper/erdos-385-430.pdf). Lean 4 checks the deduction (density zero) from three classical inputs taken as hypotheses ([`lean/Erdos430Sqrt/`](lean/Erdos430Sqrt/), see below). |
+| **$F(n) = n + (1 - o(1))\sqrt n$ for almost all $n$.** For each $\varepsilon > 0$ the exceptions below $X$ number $O(X / (\log X)^A)$. | Written proof in the [note](paper/erdos-385-430.pdf). [Lean 4 verifies the density-zero result with no extra hypothesis](https://github.com/Aafimalek/erdos-385-almost-all/tree/30445bf4b495fb57cc6c35ca349878d9cb95bff5/research/dedekind-audit); the quantitative rate is written only. |
 | Heuristic: $\min_{X \le n < 2X} (F(n)-n)/\sqrt n = 1 - (\tfrac12 + o(1))(\log X)^{3/2} X^{-1/4}$ | Matches exact data. The empirical constant stays near $\tfrac12$. |
 | Exact values of $F(n)$ for every $n$ below the bound stated in the note | Independent replication of earlier searches |
 
 The Lean files prove everything from the definitions. Lean reports only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The one analytic input, $\pi(x) = o(x)$, comes from Chebyshev's bound in mathlib.
 
-### The $\sqrt n$ theorem in Lean, conditionally
+### Unconditional Lean verification of the almost-all bound
+
+The [pinned Lean proof and replay](https://github.com/Aafimalek/erdos-385-almost-all/tree/30445bf4b495fb57cc6c35ca349878d9cb95bff5/research/dedekind-audit) prove that for every fixed $\varepsilon>0$, the set of $n$ with $F(n)<n+(1-\varepsilon)\sqrt n$ has natural density zero. The final theorem uses only the three standard Lean axioms. It imports the pinned formal zero-free theorem of Cureton and Thorner (formalized by AxiomProver) via a checked bridge over $\mathbb{Q}$. The stronger written exception rate is not formalized, and the pointwise conjectures remain open.
+
+### Earlier conditional Lean route
 
 Mathlib does not yet contain three classical results that the $\sqrt n$ proof uses, so the Lean theorem `Erdos430Sqrt.sqrt_almost_all` takes them as hypotheses (stated in [`Hypotheses.lean`](lean/Erdos430Sqrt/Hypotheses.lean)):
 
@@ -37,15 +41,15 @@ Mathlib does not yet contain three classical results that the $\sqrt n$ proof us
 
 From these, Lean proves that for every $\varepsilon > 0$ the $n < X$ with $F(n) < n + (1-\varepsilon)\sqrt n$ number $o(X)$. `F_le_add_sqrt` proves $F(n) \le n + \sqrt n$ for every $n$ with no hypotheses. Everything between the inputs and the conclusion is checked: Plancherel for the smoothed counts, the factorization into Dirichlet polynomials, the dyadic mean-square bound, the long-average lower bound, the count of exceptions in a block and the covering argument. Lean reports only the standard axioms.
 
-So the hypotheses are the only unchecked part. They are standard theorems, but they are not machine-checked here. The rate $O(X/(\log X)^A)$ is only in the written proof. Neither proof has been refereed.
+This earlier route takes those hypotheses as inputs; the separate proof above discharges the assumptions for the density-zero result. The rate $O(X/(\log X)^A)$ is only in the written proof. Neither proof has been refereed.
 
 ## What was already known
 
 - Every $n$ with $F(n) \le n$ is one more than a prime, so such $n$ have density zero. A commenter on Tao's post noted this.
 - The exceptions are OEIS [A322293](https://oeis.org/A322293): 100 values, the largest 267680.
 - Searches on the problem's forum found no further exceptions up to $10^{11}$ and $1.0011 \times 10^{12}$.
-- Tao remarked that an almost-all version should be within reach. As far as we know, no proof had been written down.
-- Gafni and Tao ([arXiv:2508.06463](https://arxiv.org/abs/2508.06463)) proved that almost every prime gap $(p_k, p_{k+1})$ contains an $m$ with $p(m) \ge p_{k+1} - p_k$. This is a related question of Erdős; it does not imply the results here.
+- Gafni and Tao ([arXiv:2508.06463](https://arxiv.org/abs/2508.06463)) already imply the almost-all form of #385(i)/#430 by a reduction explained in the paper.
+- Meng Tong's [preprint](https://hexagonmath.org/2611.01517v1) gives an overlapping almost-all square-root estimate with a shrinking margin. The update here is an end-to-end Lean verification of the fixed-margin density-zero statement.
 
 ## Files
 
