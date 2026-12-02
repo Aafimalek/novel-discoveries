@@ -1,5 +1,6 @@
 name: Verify WASP-4 b transit timing
 on:
+  workflow_dispatch:
   push:
     paths: ['wasp4-transit-timing/**', '.github/workflows/verify-wasp4-transit-timing.yml']
   pull_request:
