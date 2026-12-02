@@ -58,3 +58,21 @@ From the parent directory, after replaying the downloads above:
 python test_pz4_heldout_pair.py archive-2019/decam-2019-orbit-crosscheck.json archive-2019/pz4-two-withheld-epochs.json --october archive-2019/pz4-c4d_191001_005820_ooi_i_v1-hdu23.fits archive-2019/c4d_191001_005820-ps1.fits archive-2019/c4d_191001_005820-mask.fits --september pz4-c4d_220915_043646_ooi_i_v1-neighbor.fits orbit-inputs/september-dr10-wide.fits orbit-inputs/september-dq.fits
 python verify_pz4_heldout_pair.py
 ```
+
+## Forecast check on the 2025 catalog season
+
+A fresh MPC lookup returned the same 21 ADES observations, byte-for-byte. We trained on only the eight catalog observations from 2023–2024 and withheld all 13 published positions on six 2025 nights from each refit.
+
+| Archival positions allowed into the fit | 2025 RMS sky offset |
+| --- | ---: |
+| None | 2.501″ |
+| September 2022 only | 0.696″ |
+| Three 2019 candidates only | 0.379″ |
+| All four archival candidates | 0.274″ |
+
+Each setting uses the same Newtonian dynamics and paper weighting. The 2025 points were available to the original candidate selection, so this is a retrospective forecast check, with 2025 excluded from each new fit. The improvement supports the trajectory and leaves independent image identification open. [MPC observations API](https://docs.minorplanetcenter.net/tutorials/notebooks/mpc_tutorial_api_observations/)
+
+```powershell
+python test_catalog_season_holdout.py orbit-inputs mpc-2023-PZ4.json mpc-2023-PZ4.json archive-2019/decam-2019-candidate-astrometry.json september-astrometry-final.json pz4-2025-holdout.replay.json
+python verify_pz4_2025_holdout.py
+```
