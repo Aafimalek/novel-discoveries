@@ -61,3 +61,19 @@ python check_cucl_force_sets.py
 ```
 
 The lightweight checker reconstructs the mean from the conductivity tensor in every row and verifies the phase ordering at each mesh tier. The full replay recalculates the phonon transport from the published inputs.
+
+### Axial mesh control on the finest PBEsol tier
+
+The original finest PBEsol wurtzite mesh used 13 axial points, whereas the published-input PBE replay used 12. We recomputed PBEsol wurtzite on **21×21×12**, with the same archived forces, non-analytic corrections, natural-isotope scattering, 300 K, Rust backend and relaxation-time approximation. The cubic 21³ calculation is unchanged.
+
+| Hexagonal mesh | Wurtzite mean | Wurtzite c-axis | Zincblende mean and axial | Mean advantage of zincblende | Axial advantage of wurtzite |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 21×21×12 | 1.7273 | 2.3653 | 2.2103 | 28.0% | 7.0% |
+| 21×21×13 | 1.7453 | 2.4056 | 2.2103 | 26.6% | 8.8% |
+
+Conductivities are in W/(m K). Changing the axial count by one shifts the mean by about 1% and preserves both orderings. This controls one sampling choice at fixed in-plane density. Broader reciprocal-space convergence and comparable higher-order scattering remain open.
+
+```powershell
+python cucl_transport_replay.py wurtzite wurtzite-pbesol.yaml.xz wurtzite-pbesol-21x21x12.json --mesh 21 21 12 --isotopes natural --force-set PBEsol
+python verify_cucl_pbesol_axial_control.py
+```

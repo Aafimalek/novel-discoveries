@@ -46,3 +46,5 @@ See the [CuCl conductivity replay](cucl-conductivity-replay.md) for the addition
 The [validation research note](paper/cucl-thermal-transport.md) compares the mesh calculations and audits the independent higher-order structure archive.
 
 The [PBEsol force-data comparison](cucl-conductivity-replay.md#force-dataset-comparison-for-cucl) favors wurtzite on two coarser mesh tiers and zincblende on the finest completed tier. The calculated ranking is sensitive to mesh size.
+
+A [one-axis mesh check](cucl-conductivity-replay.md#axial-mesh-control-on-the-finest-pbesol-tier) confirms the trace-average lead for zincblende and the c-axis lead for wurtzite in both variants of the finest PBEsol calculation.
