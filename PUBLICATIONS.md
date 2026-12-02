@@ -1,16 +1,16 @@
 # Publications and citations
 
-The author of the preprints below is Aafi Khan Malek ([ORCID 0009-0008-3211-5028](https://orcid.org/0009-0008-3211-5028)). All seven versions listed were published on Zenodo on 1 December 2026.
+The author of the preprints below is Aafi Khan Malek ([ORCID 0009-0008-3211-5028](https://orcid.org/0009-0008-3211-5028)). The seven preprints first appeared on Zenodo on 1 December 2026. Six v2 releases followed on 2 December 2026. Frankl, the two-arm poset paper, and G510 include revised PDFs and reproducibility ZIPs; Fink, nine subset sums, and the Latin-square gap retain their original PDFs and add reproducibility ZIPs.
 
 | Paper | Version and DOI | Manuscript and scope |
 | --- | --- | --- |
 | *The minimum size of a maximal partial arrangement of Euler's 36 officers* | v2 · [10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) | [PDF](euler-36-officers-disconnected/paper/euler-36-officers-exact.pdf) · The exact minimum is 18; full Lean kernel proof. |
-| *A proof of Fink's conjecture on recursive divisors* | v1 · [10.5281/zenodo.24724144](https://doi.org/10.5281/zenodo.24724144) | [PDF](fink-conjecture-on-recursive-divisors/paper/fink-conjecture.pdf) · Proof of Fink’s Conjecture 1; Lean-checked power-series proof. |
-| *A lower bound of 149 for nine separated subset sums* | v1 · [10.5281/zenodo.24724220](https://doi.org/10.5281/zenodo.24724220) | [PDF](nine-separated-subset-sums/paper/nine-separated-subset-sums.pdf) · Lean-checked lower bound; exact real optimum still open. |
-| *A gap above the n²/3 bound for maximal orthogonal partial Latin squares* | v1 · [10.5281/zenodo.24724193](https://doi.org/10.5281/zenodo.24724193) | [PDF](orthogonal-latin-square-gap/paper/orthogonal-latin-square-gap.pdf) · General gap and classification with companion Lean source. |
-| *Pair-block closure in the one-isolate case* | v1 · [10.5281/zenodo.24724203](https://doi.org/10.5281/zenodo.24724203) | [PDF](frankl-height-six/paper/one-isolate-block-closure.pdf) · Lean-checked partial result for Frankl at height six. |
-| *Balanced pairs in two-arm poset branches* | v1 · [10.5281/zenodo.24725386](https://doi.org/10.5281/zenodo.24725386) | [PDF](width-three-posets/paper/two-arm-balanced-pairs.pdf) |
-| *A Lean verification of Heule’s 510-vertex unit-distance graph* | v1 · [10.5281/zenodo.24725404](https://doi.org/10.5281/zenodo.24725404) | [PDF](hadwiger-nelson/paper/g510-lean-verification.pdf) |
+| *A proof of Fink's conjecture on recursive divisors* | v2 · [10.5281/zenodo.24741727](https://doi.org/10.5281/zenodo.24741727) · [v1](https://doi.org/10.5281/zenodo.24724144) | [PDF](fink-conjecture-on-recursive-divisors/paper/fink-conjecture.pdf) · Proof of Fink’s Conjecture 1; Lean-checked power-series proof. |
+| *A lower bound of 149 for nine separated subset sums* | v2 · [10.5281/zenodo.24741752](https://doi.org/10.5281/zenodo.24741752) · [v1](https://doi.org/10.5281/zenodo.24724220) | [PDF](nine-separated-subset-sums/paper/nine-separated-subset-sums.pdf) · Lean-checked lower bound; exact real optimum still open. |
+| *A gap above the n²/3 bound for maximal orthogonal partial Latin squares* | v2 · [10.5281/zenodo.24741786](https://doi.org/10.5281/zenodo.24741786) · [v1](https://doi.org/10.5281/zenodo.24724193) | [PDF](orthogonal-latin-square-gap/paper/orthogonal-latin-square-gap.pdf) · General gap and classification with companion Lean source. |
+| *Pair-block closure in the one-isolate case* | v2 · [10.5281/zenodo.24741675](https://doi.org/10.5281/zenodo.24741675) · [v1](https://doi.org/10.5281/zenodo.24724203) | [v2 PDF](https://github.com/Aafimalek/novel-discoveries/blob/45a4432a7df2b0ab42fa60a819c8a906ecb403d3/frankl-height-six/paper/one-isolate-block-closure.pdf) · Lean-checked partial result for Frankl at height six. |
+| *Balanced pairs in two-arm poset branches* | v2 · [10.5281/zenodo.24741704](https://doi.org/10.5281/zenodo.24741704) · [v1](https://doi.org/10.5281/zenodo.24725386) | [v2 PDF](https://github.com/Aafimalek/novel-discoveries/blob/45a4432a7df2b0ab42fa60a819c8a906ecb403d3/width-three-posets/paper/two-arm-balanced-pairs.pdf) |
+| *A Lean verification of Heule’s 510-vertex unit-distance graph* | v2 · [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) · [v1](https://doi.org/10.5281/zenodo.24725404) | [v2 PDF](https://github.com/Aafimalek/novel-discoveries/blob/45a4432a7df2b0ab42fa60a819c8a906ecb403d3/hadwiger-nelson/paper/g510-lean-verification.pdf) |
 
 Euler’s earlier [v1](https://doi.org/10.5281/zenodo.24624423) remains citable. The [all-versions DOI](https://doi.org/10.5281/zenodo.24624422) identifies the work across versions; use the v2 DOI to cite the manuscript with the full Lean proof.
 
