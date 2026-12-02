@@ -15,3 +15,4 @@ jobs:
         with:
           python-version: '3.13'
       - run: python butterfly-phenology/verify_results.py
+      - run: python butterfly-phenology/paper/generate_results.py --check

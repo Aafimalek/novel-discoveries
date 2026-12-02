@@ -1,0 +1,198 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={First sightings and peak flight dates in three spring butterflies},
+  pdfauthor={Aafi Khan Malek}}
+
+\input{butterfly-results.tex}
+\title{First sightings and peak flight dates\\in three spring butterflies}
+\author{Aafi Khan Malek\\
+  \small Independent researcher\\
+  \small \href{mailto:aafimalek2032@gmail.com}{aafimalek2032@gmail.com}
+  \quad \href{https://orcid.org/0009-0008-3211-5028}{ORCID 0009-0008-3211-5028}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The first sighting and peak count of a butterfly can respond differently to changes in survey effort.
+We compared their long-term trends in three spring species using matched site-years in the
+1976--2024 UK Butterfly Monitoring Scheme release. For Orange-tip, the median within-site
+first-minus-peak trend was \OrangeLag{} days per decade across \OrangeSites{} sites
+(95\% spatial-block interval \OrangeInterval), within an exploratory tolerance of one day per decade.
+Intervals for Green Hairstreak and Dingy Skipper crossed this tolerance.
+In a separate visit-level dataset, dropping the first two spring visits delayed Orange-tip first
+sightings by \OrangeEffortContrast{} days more than peak dates on average across \OrangeSeasons{}
+site-years (95\% site-bootstrap interval \OrangeEffortInterval). Similar long-term Orange-tip trends
+can therefore coexist with different sensitivities to missing early visits.
+\end{abstract}
+
+\noindent\textbf{Keywords} \enspace butterfly monitoring, phenology, observation effort, spatial bootstrap
+
+\section{Introduction}
+
+First appearance and peak abundance are established butterfly phenology measures
+\citep{roy2000}. An observer can miss the onset of flight because surveys start late, butterflies
+are scarce, or visits are infrequent \citep{vanstrien2008}. How much this affects a comparison depends
+on the quantity being estimated. We asked whether first sightings and peaks yield similar
+\emph{within-site trends} for three early-flying butterflies, then tested how simulated loss of early
+visits changes the dates inferred from observed counts.
+
+\section{Methods}
+\subsection{Paired long-term trends}
+
+We used the UK Butterfly Monitoring Scheme (UKBMS) 2024 phenology release
+\citep{botham2025} for Orange-tip (\textit{Anthocharis cardamines}), Green Hairstreak
+(\textit{Callophrys rubi}) and Dingy Skipper (\textit{Erynnis tages}). A retained site had at
+least 20 paired annual first and peak dates spanning at least 25 years. We fit separate
+ordinary-least-squares slopes at each site, using the same years for both dates, and summarized
+the paired difference between the slopes by its median across sites. Negative slopes denote
+earlier flight dates. We used 5,000 bootstrap draws of whole 100\,km British National Grid
+squares for percentile intervals. A 95\% interval wholly within \(\pm\Tolerance\) day per decade
+was our exploratory criterion for practical agreement. We chose the tolerance during the
+follow-up analysis.
+
+We also compared trends up to 1994 with trends from 1995 onwards using a fixed set of sites.
+These sites had at least eight paired years spanning at least ten years in the earlier period
+and 15 paired years spanning at least 18 years in the later period.
+
+\subsection{Sensitivity to losing early visits}
+
+In the Natural England LTMN006 workbooks \citep{ltmn}, we joined counts to confirmed visits
+using site, date and start time. We treated a missing species count on a confirmed visit as zero
+and used the largest count on dates with multiple visits. We excluded three Orange-tip count keys
+without a matching confirmed visit. We retained April--June site-years with at least nine
+distinct visit dates, a visit by 12 April, a visit on or after 19 June, and at least three positive
+dates. The first date had the first positive count. The peak was the earliest date with a maximum count.
+
+For each site-year we compared full data with the first two visit dates removed, and separately
+with two dates removed uniformly at random in 99 draws. For the early-removal comparison we
+formed percentile intervals for the mean first-minus-peak delay from 10,000 resamples of whole
+sites. The calculation weights each retained site-year equally, and the bootstrap keeps
+observations from the same site together. All resampling used seed 20261202.
+
+\section{Results}
+
+The estimated first and peak trends for Orange-tip were both about three days earlier per decade
+(Table~\ref{tab:trends}). Its spatial-block interval for the median paired difference stayed
+inside the working margin (Figure~\ref{fig:trends}). Both other intervals extended beyond that margin. For the
+\OrangePairedSites{} Orange-tip sites usable in both periods, the change in the paired trend
+difference was \OrangePairedDelta{} days per decade (95\% interval \OrangePairedInterval).
+The same-site period comparisons included zero for all three species.
+
+\begin{table}[htbp]
+\centering
+\caption{Trends in recorded flight dates. Units are days per decade. First and peak
+  columns are separate medians. The paired column is the median of within-site differences.}
+\label{tab:trends}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Species & Sites & First & Peak & Paired & 95\% block interval\\
+\midrule
+\TrendRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dropping the earliest two visits shifted Orange-tip first dates more often and by more days than
+peak dates (Table~\ref{tab:effort}). Random removals produced smaller mean delays
+for Orange-tip, at \OrangeRandomFirst{} days for first sightings and \OrangeRandomPeak{} days for peaks.
+Green Hairstreak first dates also moved more than its peaks in the early-removal experiment.
+Neither date moved for Dingy Skipper in the selected site-years.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Effect of removing the first two visits. The moved columns count delayed site-years.
+  The interval is for the mean first-date delay minus the mean peak-date delay, in days.}
+\label{tab:effort}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+& & & \multicolumn{2}{c}{Moved} & \multicolumn{2}{c}{Mean delay} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Species & Sites & Site-years & First & Peak & First & Peak & 95\% interval\\
+\midrule
+\VisitRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.91\linewidth,height=2.02in,
+  xmin=-1.46,xmax=1.46,ymin=0.5,ymax=3.5,
+  ytick={1,2,3},yticklabels={Dingy Skipper,Green Hairstreak,Orange-tip},
+  xtick={-1.0,-0.5,0,0.5,1.0},
+  axis x line*=bottom,axis y line*=left,ytick style={draw=none},
+  xlabel={First-minus-peak trend (days per decade)},tick label style={font=\small},
+  xlabel style={font=\small}]
+\addplot[gray!13, fill=gray!13, mark=none] coordinates
+  {(-\Tolerance,0.51) (\Tolerance,0.51) (\Tolerance,3.49) (-\Tolerance,3.49)} \closedcycle;
+\addplot[gray!70, densely dashed, mark=none] coordinates {(0,0.51) (0,3.49)};
+\PlotIntervals
+\end{axis}
+\end{tikzpicture}
+\caption{Median within-site trend differences and 95\% spatial-block intervals.
+  The shaded band shows the exploratory margin of \(\pm\Tolerance\) day per decade.}
+\label{fig:trends}
+\end{figure}
+
+\section{Discussion}
+
+For Orange-tip, the observed trends agree at the scale of the chosen margin in the
+long-running sites. Survey effort can still alter those two estimators differently. The
+visit-removal experiment quantifies that difference under a specific gap in coverage.
+It does not estimate the occurrence or direction of historical changes in survey effort.
+The same-site contrasts and the wider intervals for the other species leave open
+how well the agreement transfers across species, periods or shorter-running sites.
+
+The trends describe recorded flight dates. They do not identify the first actual emergence
+of butterflies or attribute the advances to a particular environmental driver. In the
+visit-level experiment, a missed count on a visit could behave differently from a true zero.
+The visit coverage and detections required for inclusion also constrain the populations
+to which the experiment applies.
+
+\section*{Data, code and acknowledgements}
+
+The public input URLs, SHA-256 checksums, scripts, and the commands needed to regenerate
+the paper tables are in the \href{https://github.com/Aafimalek/novel-discoveries/pull/7}{research repository}.
+The UKBMS data carry copyright and database right of Butterfly Conservation, the Centre for
+Ecology \& Hydrology, the British Trust for Ornithology and the Joint Nature Conservation
+Committee. We thank the survey recorders and data stewards. OpenAI Codex assisted with data
+retrieval, analysis code, verification and manuscript drafting under the author's direction.
+
+\begin{thebibliography}{9}
+\small
+\bibitem[Botham et~al.(2025)Botham, Middlebrook, Heywood, Harrower, Milborrow, and Roy]{botham2025}
+Botham, M.~S., Middlebrook, I., Heywood, J., Harrower, C.~A., Milborrow, J., \& Roy, D.~B. (2025).
+United Kingdom Butterfly Monitoring Scheme: phenology 2024.
+NERC Environmental Information Data Centre.
+\href{https://doi.org/10.5285/b9d237fc-5a79-4449-bcee-34c52d87608f}{Dataset DOI}.
+
+\bibitem[Natural England(2025)]{ltmn}
+Natural England. (2025). Long Term Monitoring Network (LTMN) butterfly data (LTMN006).
+\href{https://publications.naturalengland.org.uk/publication/5692468885979136}{Survey workbooks}.
+
+\bibitem[Roy and Sparks(2000)]{roy2000}
+Roy, D.~B., \& Sparks, T.~H. (2000). Phenology of British butterflies and climate change.
+\textit{Global Change Biology}, \textit{6}, 407--416.
+\href{https://doi.org/10.1046/j.1365-2486.2000.00322.x}{Article DOI}.
+
+\bibitem[van Strien et~al.(2008)]{vanstrien2008}
+van Strien, A.~J., Plantenga, W.~F., Soldaat, L.~L., van Swaay, C.~A.~M., \& WallisDeVries, M.~F. (2008).
+Bias in phenology assessments based on first appearance data of butterflies.
+\textit{Oecologia}, \textit{156}, 227--235.
+\href{https://doi.org/10.1007/s00442-008-0959-4}{Article DOI}.
+\end{thebibliography}
+\end{document}

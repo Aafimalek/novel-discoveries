@@ -2,6 +2,18 @@
 
 **Status: reproducible computation.** For Orange-tip, the long-running UK Butterfly Monitoring Scheme sites support agreement within a working tolerance of one day per decade. Green Hairstreak and Dingy Skipper remain inconclusive at that tolerance. Removing the first two spring visits in a separate visit-level dataset shifted reported Orange-tip first sightings more often than peak dates.
 
+## Short paper
+
+The [three-page PDF](paper/butterfly-phenology.pdf) and [LaTeX source](paper/butterfly-phenology.tex) report the long-term trends and visit-removal experiment. The abstract's numerical claims, tables and figure are generated from the saved analysis. The command below checks that the committed results still match. Run it from this directory.
+
+```sh
+python paper/generate_results.py --check
+cd paper
+SOURCE_DATE_EPOCH=1796169600 tectonic -X compile butterfly-phenology.tex
+```
+
+The PDF was built with Tectonic 0.17.0+20260731. A second build from the PR sources matched the inspected PDF byte-for-byte. The PDF and its LaTeX inputs are included in `SHA256SUMS.txt`.
+
 ## Long-term trends
 
 The unit is a site and the input is the 1976–2024 UKBMS phenology release. Both measures use the same site-years. We fit straight lines to recorded first and peak days separately at each site, restricted to at least 20 years of paired observations spanning at least 25 years. The estimate is the median of the site-level differences, with a 95% percentile interval from 5,000 resamples of 100 km British National Grid squares. The one-day tolerance is an exploratory choice made during this follow-up.
@@ -28,7 +40,7 @@ The table drops the first two visits. Resampling whole monitoring sites 10,000 t
 
 ## Replay
 
-Verified with CPython 3.13.17, NumPy 2.5.5, pandas 3.1.2 and xlrd 2.0.2. Both resampling procedures use seed 20261202. Run from this directory.
+Verified with CPython 3.13.17, NumPy 2.5.5, pandas 3.1.2 and xlrd 2.0.2. The resampling and visit-removal runs use seed 20261202. Run from this directory.
 
 ```sh
 python -m pip install -r requirements.txt
