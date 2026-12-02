@@ -1,0 +1,444 @@
+{
+  "input_sha256": "a1df84dbc484574d1cea3ea9ca42f530ba3b4f13d9216b391185479f60e5d8c1",
+  "primary_minimum_years": 20,
+  "primary_year_span": 25,
+  "results": {
+    "Anthocharis cardamines": {
+      "1995_onward": {
+        "grid_blocks": 31,
+        "median_paired_first_minus_peak_days_per_decade": -0.4070258079443325,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -2.3451613345927305,
+          "MEAN_FLIGHT_DATE": -1.7219556309254065,
+          "PEAKDAY": -2.0067856688421193
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -0.7212353273490368,
+          -0.007042253521126751
+        ],
+        "site_years": 7727,
+        "sites": 336,
+        "used_site_counts_by_grid": {
+          "J2": 1,
+          "NH": 2,
+          "NN": 1,
+          "NO": 1,
+          "NS": 4,
+          "NT": 2,
+          "NX": 1,
+          "NY": 1,
+          "NZ": 8,
+          "SD": 20,
+          "SE": 2,
+          "SH": 2,
+          "SJ": 2,
+          "SK": 7,
+          "SM": 1,
+          "SN": 2,
+          "SO": 17,
+          "SP": 27,
+          "SS": 2,
+          "ST": 31,
+          "SU": 73,
+          "SW": 2,
+          "SX": 4,
+          "SY": 12,
+          "SZ": 12,
+          "TF": 8,
+          "TG": 2,
+          "TL": 29,
+          "TM": 3,
+          "TQ": 53,
+          "TR": 4
+        }
+      },
+      "exclude_first_week": {
+        "grid_blocks": 23,
+        "median_paired_first_minus_peak_days_per_decade": 0.019069556213414773,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -3.2261361866426848,
+          "MEAN_FLIGHT_DATE": -2.9887791509487496,
+          "PEAKDAY": -3.1748635580138864
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -0.4393564356437025,
+          0.7485613966643953
+        ],
+        "site_years": 5887,
+        "sites": 204,
+        "used_site_counts_by_grid": {
+          "NH": 2,
+          "NX": 1,
+          "NY": 1,
+          "NZ": 3,
+          "SD": 11,
+          "SJ": 1,
+          "SK": 7,
+          "SN": 2,
+          "SO": 10,
+          "SP": 15,
+          "SS": 2,
+          "ST": 21,
+          "SU": 45,
+          "SW": 1,
+          "SX": 4,
+          "SY": 7,
+          "SZ": 9,
+          "TF": 7,
+          "TG": 1,
+          "TL": 20,
+          "TM": 3,
+          "TQ": 27,
+          "TR": 4
+        }
+      },
+      "fraction_first_date_in_april_1_to_7": 0.0576324586006839,
+      "peak_at_least_3": {
+        "grid_blocks": 21,
+        "median_paired_first_minus_peak_days_per_decade": -0.26546743773810677,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -3.412474307996775,
+          "MEAN_FLIGHT_DATE": -2.8108661110031656,
+          "PEAKDAY": -3.391649037396437
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -1.0690003933245804,
+          0.6258368922841469
+        ],
+        "site_years": 3434,
+        "sites": 121,
+        "used_site_counts_by_grid": {
+          "NH": 2,
+          "NX": 1,
+          "NZ": 1,
+          "SD": 7,
+          "SJ": 1,
+          "SK": 5,
+          "SN": 2,
+          "SO": 8,
+          "SP": 8,
+          "SS": 2,
+          "ST": 16,
+          "SU": 28,
+          "SW": 1,
+          "SX": 1,
+          "SY": 3,
+          "SZ": 2,
+          "TF": 6,
+          "TG": 1,
+          "TL": 13,
+          "TQ": 12,
+          "TR": 1
+        }
+      },
+      "primary": {
+        "grid_blocks": 23,
+        "median_paired_first_minus_peak_days_per_decade": -0.17993616692388703,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -3.135461871826185,
+          "MEAN_FLIGHT_DATE": -2.7358136956872228,
+          "PEAKDAY": -3.0886913739783743
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -0.5879235810903691,
+          0.38705320033260726
+        ],
+        "site_years": 6626,
+        "sites": 218,
+        "used_site_counts_by_grid": {
+          "NH": 2,
+          "NX": 1,
+          "NY": 1,
+          "NZ": 3,
+          "SD": 11,
+          "SJ": 1,
+          "SK": 7,
+          "SN": 2,
+          "SO": 12,
+          "SP": 16,
+          "SS": 2,
+          "ST": 22,
+          "SU": 47,
+          "SW": 1,
+          "SX": 4,
+          "SY": 8,
+          "SZ": 9,
+          "TF": 7,
+          "TG": 1,
+          "TL": 20,
+          "TM": 3,
+          "TQ": 33,
+          "TR": 5
+        }
+      },
+      "rows_with_paired_dates": 26027
+    },
+    "Callophrys rubi": {
+      "1995_onward": {
+        "grid_blocks": 18,
+        "median_paired_first_minus_peak_days_per_decade": 1.1524649036892902,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -0.5460750853242321,
+          "MEAN_FLIGHT_DATE": -1.7982663642258978,
+          "PEAKDAY": -2.0970038380592024
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          0.25873031399783564,
+          2.317557061032755
+        ],
+        "site_years": 2226,
+        "sites": 101,
+        "used_site_counts_by_grid": {
+          "NH": 2,
+          "NM": 1,
+          "SD": 7,
+          "SK": 3,
+          "SN": 1,
+          "SO": 3,
+          "SP": 6,
+          "SS": 1,
+          "ST": 12,
+          "SU": 25,
+          "SX": 2,
+          "SY": 4,
+          "SZ": 6,
+          "TF": 5,
+          "TG": 1,
+          "TL": 3,
+          "TQ": 15,
+          "TR": 4
+        }
+      },
+      "exclude_first_week": {
+        "grid_blocks": 16,
+        "median_paired_first_minus_peak_days_per_decade": 0.09585048355693693,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -1.8714587827800602,
+          "MEAN_FLIGHT_DATE": -2.9597904626042832,
+          "PEAKDAY": -2.3677966691870127
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -0.6098329656476524,
+          0.6914124378859067
+        ],
+        "site_years": 1842,
+        "sites": 62,
+        "used_site_counts_by_grid": {
+          "NH": 2,
+          "NM": 1,
+          "SD": 4,
+          "SK": 1,
+          "SN": 2,
+          "SO": 2,
+          "SP": 2,
+          "ST": 3,
+          "SU": 23,
+          "SX": 3,
+          "SY": 1,
+          "SZ": 5,
+          "TF": 3,
+          "TL": 1,
+          "TQ": 6,
+          "TR": 3
+        }
+      },
+      "fraction_first_date_in_april_1_to_7": 0.005546240165097382,
+      "peak_at_least_3": {
+        "grid_blocks": 11,
+        "median_paired_first_minus_peak_days_per_decade": 0.34864828270973147,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -2.4868548253992118,
+          "MEAN_FLIGHT_DATE": -3.1368912758946994,
+          "PEAKDAY": -3.4761607328755346
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -0.9895833333333333,
+          1.6800502567461404
+        ],
+        "site_years": 676,
+        "sites": 27,
+        "used_site_counts_by_grid": {
+          "NH": 2,
+          "SD": 3,
+          "SK": 1,
+          "SO": 1,
+          "ST": 1,
+          "SU": 10,
+          "SZ": 2,
+          "TF": 2,
+          "TL": 1,
+          "TQ": 2,
+          "TR": 2
+        }
+      },
+      "primary": {
+        "grid_blocks": 16,
+        "median_paired_first_minus_peak_days_per_decade": 0.2058445867986628,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -1.8714587827800602,
+          "MEAN_FLIGHT_DATE": -2.983965379088849,
+          "PEAKDAY": -2.3797152385748097
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -0.44120843294942286,
+          1.1106216070261112
+        ],
+        "site_years": 1864,
+        "sites": 62,
+        "used_site_counts_by_grid": {
+          "NH": 2,
+          "NM": 1,
+          "SD": 4,
+          "SK": 1,
+          "SN": 2,
+          "SO": 2,
+          "SP": 2,
+          "ST": 3,
+          "SU": 23,
+          "SX": 3,
+          "SY": 1,
+          "SZ": 5,
+          "TF": 3,
+          "TL": 1,
+          "TQ": 6,
+          "TR": 3
+        }
+      },
+      "rows_with_paired_dates": 7753
+    },
+    "Erynnis tages": {
+      "1995_onward": {
+        "grid_blocks": 17,
+        "median_paired_first_minus_peak_days_per_decade": 0.2909537890307292,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -0.35033372180010425,
+          "MEAN_FLIGHT_DATE": -0.6361873210288849,
+          "PEAKDAY": -0.1610122878910078
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -0.47191049662277296,
+          0.9919072615920921
+        ],
+        "site_years": 2823,
+        "sites": 120,
+        "used_site_counts_by_grid": {
+          "NJ": 1,
+          "NY": 1,
+          "NZ": 4,
+          "SD": 14,
+          "SH": 1,
+          "SK": 5,
+          "SO": 4,
+          "SP": 9,
+          "SS": 2,
+          "ST": 19,
+          "SU": 23,
+          "SY": 5,
+          "SZ": 6,
+          "TF": 1,
+          "TL": 2,
+          "TQ": 19,
+          "TR": 4
+        }
+      },
+      "exclude_first_week": {
+        "grid_blocks": 15,
+        "median_paired_first_minus_peak_days_per_decade": -0.08279363142672214,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -1.5922150139013032,
+          "MEAN_FLIGHT_DATE": -1.503238279362773,
+          "PEAKDAY": -1.492769744160178
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -1.005114850695265,
+          1.2580943570768424
+        ],
+        "site_years": 2429,
+        "sites": 81,
+        "used_site_counts_by_grid": {
+          "NJ": 1,
+          "NY": 1,
+          "NZ": 2,
+          "SD": 8,
+          "SK": 4,
+          "SO": 2,
+          "SP": 2,
+          "SS": 2,
+          "ST": 11,
+          "SU": 21,
+          "SY": 4,
+          "SZ": 6,
+          "TL": 1,
+          "TQ": 12,
+          "TR": 4
+        }
+      },
+      "fraction_first_date_in_april_1_to_7": 0.0006108735491753207,
+      "peak_at_least_3": {
+        "grid_blocks": 14,
+        "median_paired_first_minus_peak_days_per_decade": 0.09671554025294471,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -1.995277449822297,
+          "MEAN_FLIGHT_DATE": -1.8881360105045963,
+          "PEAKDAY": -1.520542649928449
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -1.1046312178388167,
+          0.9176342401851301
+        ],
+        "site_years": 1755,
+        "sites": 61,
+        "used_site_counts_by_grid": {
+          "NY": 1,
+          "NZ": 1,
+          "SD": 5,
+          "SK": 3,
+          "SO": 2,
+          "SP": 1,
+          "SS": 1,
+          "ST": 8,
+          "SU": 17,
+          "SY": 3,
+          "SZ": 6,
+          "TL": 1,
+          "TQ": 9,
+          "TR": 3
+        }
+      },
+      "primary": {
+        "grid_blocks": 15,
+        "median_paired_first_minus_peak_days_per_decade": -0.08279363142672214,
+        "median_site_slopes_days_per_decade": {
+          "FIRSTDAY": -1.5921824004650287,
+          "MEAN_FLIGHT_DATE": -1.643180478603719,
+          "PEAKDAY": -1.492769744160178
+        },
+        "paired_difference_block_bootstrap_95_interval": [
+          -1.005114850695265,
+          1.2580943570768424
+        ],
+        "site_years": 2441,
+        "sites": 81,
+        "used_site_counts_by_grid": {
+          "NJ": 1,
+          "NY": 1,
+          "NZ": 2,
+          "SD": 8,
+          "SK": 4,
+          "SO": 2,
+          "SP": 2,
+          "SS": 2,
+          "ST": 11,
+          "SU": 21,
+          "SY": 4,
+          "SZ": 6,
+          "TL": 1,
+          "TQ": 12,
+          "TR": 4
+        }
+      },
+      "rows_with_paired_dates": 8185
+    }
+  },
+  "source": "https://doi.org/10.5285/b9d237fc-5a79-4449-bcee-34c52d87608f"
+}
