@@ -29,4 +29,4 @@ jobs:
       - run: python verify_pz4_fixed_track.py fixed-track-results.json
       - run: python verify_pz4_2019.py
       - run: python verify_pz4_heldout_pair.py
-      - run: python outer-solar-system-precovery/verify_pz4_2025_holdout.py
+      - run: python verify_pz4_2025_holdout.py
