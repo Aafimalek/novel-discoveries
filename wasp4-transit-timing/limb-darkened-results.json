@@ -1,0 +1,1920 @@
+{
+  "comparisons": {
+    "120": {
+      "heldout_limb_median_abs": 1.1738483882273507,
+      "published_96_count": 15,
+      "published_96_residuals": [
+        6.654910641373135,
+        -2.0765565801411867,
+        -12.53542426857166,
+        -4.851427901303396,
+        -16.020008723717183,
+        13.352668353763875,
+        -21.110317879356444,
+        -4.913796293840278,
+        1.4155398414004594,
+        -4.572246482712217,
+        -10.112212158855982,
+        1.9733535591512918,
+        -0.22952257131692022,
+        -1.8900493596447632,
+        -9.496222859888803
+      ],
+      "published_96_rms": 9.51091250288129,
+      "trends": {
+        "constant": {
+          "center_epoch": 856.2179487179487,
+          "frozen_coefficients": [
+            -42.51290058461921,
+            -27.3649136299798
+          ],
+          "mean": 5.794479914582865,
+          "median_by_sector": {
+            "103": 4.704795284575212,
+            "105": 5.537450512424357,
+            "106": 23.68607927756689
+          },
+          "rms": 37.44391317182953
+        },
+        "quadratic": {
+          "center_epoch": 856.2179487179487,
+          "frozen_coefficients": [
+            -11.496444351203948,
+            -40.079980914896765,
+            -21.755467389317644
+          ],
+          "mean": 15.775541560020603,
+          "median_by_sector": {
+            "103": 13.645669249036189,
+            "105": 15.846854689562626,
+            "106": 34.36430888664124
+          },
+          "rms": 40.289560607780466
+        }
+      }
+    },
+    "20": {
+      "heldout_limb_median_abs": 1.3859607530868219,
+      "published_96_count": 15,
+      "published_96_residuals": [
+        -30.315510465879925,
+        10.247922177950386,
+        8.845686970744282,
+        32.81144200300332,
+        -11.53233299846761,
+        3.269517248554621,
+        33.184379278100096,
+        -20.657812349963933,
+        14.102006214670837,
+        -30.631090377573855,
+        -13.057464364101179,
+        -12.316731915052515,
+        0.3114894119789824,
+        -2.496477159729693,
+        -29.48861930781277
+      ],
+      "published_96_rms": 20.307235664309413,
+      "trends": {
+        "constant": {
+          "center_epoch": 856.2179487179487,
+          "frozen_coefficients": [
+            -42.51290058461921,
+            -27.3649136299798
+          ],
+          "mean": 6.920087006272002,
+          "median_by_sector": {
+            "103": 0.600108124577801,
+            "105": 9.43235948091305,
+            "106": 14.677057800608011
+          },
+          "rms": 39.83120985053841
+        },
+        "quadratic": {
+          "center_epoch": 856.2179487179487,
+          "frozen_coefficients": [
+            -11.496444351203948,
+            -40.079980914896765,
+            -21.755467389317644
+          ],
+          "mean": 16.909732689953582,
+          "median_by_sector": {
+            "103": 9.540982089038778,
+            "105": 19.43087893616952,
+            "106": 25.35528740968236
+          },
+          "rms": 42.82354423419916
+        }
+      }
+    }
+  },
+  "fast_minus_slow_holdout_seconds": [
+    -4.104687159997411,
+    0.34917567973025143,
+    11.355591428582557,
+    -2.9623046895721927,
+    -18.18226093892008,
+    -25.920134189072996,
+    -6.490563155966811,
+    17.471001500962302,
+    0.7376777561148629,
+    15.532513489597477,
+    -14.100446001975797,
+    19.22945416881703,
+    -20.192613266408443,
+    6.98236828611698,
+    -30.666638709953986,
+    -7.254937561810948,
+    -5.856752424733713,
+    42.07915758888703,
+    -21.739202173193917,
+    -0.30933709640521556,
+    22.48001442058012,
+    -6.005377712426707,
+    4.316462046699598,
+    4.067416425095871,
+    -2.490734390448779,
+    -16.03095158643555,
+    55.268229960347526,
+    33.87383078515995,
+    -37.67788731493056,
+    8.040218267706223,
+    -38.07296067243442,
+    -2.8136391687439755,
+    13.51977986341808,
+    -18.9863601437537,
+    -9.009021476958878,
+    -6.255231690010987,
+    -18.439910872257315,
+    13.974392131785862,
+    0.3357413486810401,
+    40.76559546520002,
+    18.86414790933486,
+    -24.52061397198122
+  ],
+  "input_pilot_sha256": "8852d63a975bc64fe93542c5d6fe8bf2de216d458f74ae48eb94978669920a04",
+  "manifests": {
+    "20": [
+      {
+        "file": "tess2020212050318-s0028-0000000402026209-0190-a_fast-lc.fits",
+        "sector": 28,
+        "sha256": "7686fccfa6767a8ce4155f83c742a1de29d017460fff481131cd4be9b2443645",
+        "uri": "mast:TESS/product/tess2020212050318-s0028-0000000402026209-0190-a_fast-lc.fits"
+      },
+      {
+        "file": "tess2020238165205-s0029-0000000402026209-0193-a_fast-lc.fits",
+        "sector": 29,
+        "sha256": "9cee5fbc48d12550745db4a9ac4e25e03c5b8379775bc4159b3f27a9d3505d94",
+        "uri": "mast:TESS/product/tess2020238165205-s0029-0000000402026209-0193-a_fast-lc.fits"
+      },
+      {
+        "file": "tess2025232030459-s0096-0000000402026209-0293-a_fast-lc.fits",
+        "sector": 96,
+        "sha256": "ca27aeb77fe0149d27ea76315d8c4bf53978ac282d9947020ddddc75d9450cb8",
+        "uri": "mast:TESS/product/tess2025232030459-s0096-0000000402026209-0293-a_fast-lc.fits"
+      },
+      {
+        "file": "tess2026111101500-s0103-0000000402026209-0305-a_fast-lc.fits",
+        "sector": 103,
+        "sha256": "6a788a7ddbd6c2d8a0468e3d5e1b3eb06ec99d29b84e5a45ce8447b3bf830a99",
+        "uri": "mast:TESS/product/tess2026111101500-s0103-0000000402026209-0305-a_fast-lc.fits"
+      },
+      {
+        "file": "tess2026164183000-s0105-0000000402026209-0307-a_fast-lc.fits",
+        "sector": 105,
+        "sha256": "cdd3da8630f7c1a47c9f77b1c49c40af0445d46dfeb7605e429e42f93c44d766",
+        "uri": "mast:TESS/product/tess2026164183000-s0105-0000000402026209-0307-a_fast-lc.fits"
+      },
+      {
+        "file": "tess2026192185000-s0106-0000000402026209-0308-a_fast-lc.fits",
+        "sector": 106,
+        "sha256": "d76067ff1729fa32f5c64d8d27edb86266c08897f4caae63e1c1296d5988628a",
+        "uri": "mast:TESS/product/tess2026192185000-s0106-0000000402026209-0308-a_fast-lc.fits"
+      }
+    ],
+    "120": [
+      {
+        "file": "tess2020212050318-s0028-0000000402026209-0190-s_lc.fits",
+        "sector": 28,
+        "sha256": "38d6cc7826e61450ddb7c1f9330d398c6910a11d2647fc6bf529aea0ea731fc4",
+        "uri": "mast:TESS/product/tess2020212050318-s0028-0000000402026209-0190-s_lc.fits"
+      },
+      {
+        "file": "tess2020238165205-s0029-0000000402026209-0193-s_lc.fits",
+        "sector": 29,
+        "sha256": "96b0306bd6ffdc043882633da1a21d0d9f425d13eacda32cb0dd86cf0662fc53",
+        "uri": "mast:TESS/product/tess2020238165205-s0029-0000000402026209-0193-s_lc.fits"
+      },
+      {
+        "file": "tess2018234235059-s0002-0000000402026209-0121-s_lc.fits",
+        "sector": 2,
+        "sha256": "5fa487ee43dba32c196901277234570f781e3d6ff82b8b1cab777617e3f6a783",
+        "uri": "mast:TESS/product/tess2018234235059-s0002-0000000402026209-0121-s_lc.fits"
+      },
+      {
+        "file": "tess2023237165326-s0069-0000000402026209-0264-s_lc.fits",
+        "sector": 69,
+        "sha256": "c04a54544fecca077af3d2b7ce68c9e9fa2b5c3a57e792dfd2200dc3ee2608f9",
+        "uri": "mast:TESS/product/tess2023237165326-s0069-0000000402026209-0264-s_lc.fits"
+      },
+      {
+        "file": "tess2025232030459-s0096-0000000402026209-0293-s_lc.fits",
+        "sector": 96,
+        "sha256": "d1ace67edeacd6e2f75bea99a6604851ebf33513ddbc63fa2913503a048ef0d6",
+        "uri": "mast:TESS/product/tess2025232030459-s0096-0000000402026209-0293-s_lc.fits"
+      },
+      {
+        "file": "tess2026111101500-s0103-0000000402026209-0305-s_lc.fits",
+        "sector": 103,
+        "sha256": "3d2f855cc85f3ef1b60a9d9860e749007dad46541e776371d25153cf0ccae9aa",
+        "uri": "mast:TESS/product/tess2026111101500-s0103-0000000402026209-0305-s_lc.fits"
+      },
+      {
+        "file": "tess2026164183000-s0105-0000000402026209-0307-s_lc.fits",
+        "sector": 105,
+        "sha256": "c1ad79c747756e8eeb90cc1682ecdb32d1b9d59e4e8d3a4b8010538122dd834f",
+        "uri": "mast:TESS/product/tess2026164183000-s0105-0000000402026209-0307-s_lc.fits"
+      },
+      {
+        "file": "tess2026192185000-s0106-0000000402026209-0308-s_lc.fits",
+        "sector": 106,
+        "sha256": "7a35968af4a63777a4e74aecbbb63ba986a0347f9d9d9ab84c1d52e7f8aa8f80",
+        "uri": "mast:TESS/product/tess2026192185000-s0106-0000000402026209-0308-s_lc.fits"
+      }
+    ]
+  },
+  "shape": {
+    "alternate": [
+      0.14973168840802925,
+      5.447277154482108,
+      0.0010000041951329695
+    ],
+    "order": [
+      "planet_radius_over_star",
+      "a_over_star",
+      "impact"
+    ],
+    "primary": [
+      0.1512212685542036,
+      5.492130937347324,
+      0.003248113078243452
+    ]
+  },
+  "times": [
+    {
+      "btjd": 2063.1088170185913,
+      "cadence": 20,
+      "epoch": 529,
+      "formal_seconds": 43.7907151943997,
+      "limb_sensitivity_seconds": -0.18275955597965224,
+      "sector": 28
+    },
+    {
+      "btjd": 2064.4476830981307,
+      "cadence": 20,
+      "epoch": 530,
+      "formal_seconds": 45.56671212419129,
+      "limb_sensitivity_seconds": 4.7766067726468595,
+      "sector": 28
+    },
+    {
+      "btjd": 2065.785157337568,
+      "cadence": 20,
+      "epoch": 531,
+      "formal_seconds": 48.2877931059532,
+      "limb_sensitivity_seconds": -1.6808984048933768,
+      "sector": 28
+    },
+    {
+      "btjd": 2067.1245652075504,
+      "cadence": 20,
+      "epoch": 532,
+      "formal_seconds": 49.17856671153475,
+      "limb_sensitivity_seconds": 0.09529385523849646,
+      "sector": 28
+    },
+    {
+      "btjd": 2068.461603762794,
+      "cadence": 20,
+      "epoch": 533,
+      "formal_seconds": 50.98949681044202,
+      "limb_sensitivity_seconds": -4.601953818996169,
+      "sector": 28
+    },
+    {
+      "btjd": 2069.799964146119,
+      "cadence": 20,
+      "epoch": 534,
+      "formal_seconds": 53.69946820571431,
+      "limb_sensitivity_seconds": 4.858359428234327,
+      "sector": 28
+    },
+    {
+      "btjd": 2071.137981855692,
+      "cadence": 20,
+      "epoch": 535,
+      "formal_seconds": 53.162994922787,
+      "limb_sensitivity_seconds": 0.5182294585678676,
+      "sector": 28
+    },
+    {
+      "btjd": 2076.491165612645,
+      "cadence": 20,
+      "epoch": 539,
+      "formal_seconds": 47.990196400631966,
+      "limb_sensitivity_seconds": 1.9807132432834036,
+      "sector": 28
+    },
+    {
+      "btjd": 2077.8293632790533,
+      "cadence": 20,
+      "epoch": 540,
+      "formal_seconds": 50.6942515773508,
+      "limb_sensitivity_seconds": 0.20671031600294795,
+      "sector": 28
+    },
+    {
+      "btjd": 2079.1674194496672,
+      "cadence": 20,
+      "epoch": 541,
+      "formal_seconds": 51.5517426450577,
+      "limb_sensitivity_seconds": 1.8269669477374595,
+      "sector": 28
+    },
+    {
+      "btjd": 2080.505531675157,
+      "cadence": 20,
+      "epoch": 542,
+      "formal_seconds": 49.52285598733208,
+      "limb_sensitivity_seconds": 0.24739497840254016,
+      "sector": 28
+    },
+    {
+      "btjd": 2081.844161894709,
+      "cadence": 20,
+      "epoch": 543,
+      "formal_seconds": 50.65411582713997,
+      "limb_sensitivity_seconds": -0.9942729021082044,
+      "sector": 28
+    },
+    {
+      "btjd": 2083.1817741453724,
+      "cadence": 20,
+      "epoch": 544,
+      "formal_seconds": 51.16489439292932,
+      "limb_sensitivity_seconds": -2.0145064824695287,
+      "sector": 28
+    },
+    {
+      "btjd": 2084.520394222507,
+      "cadence": 20,
+      "epoch": 545,
+      "formal_seconds": 49.26380970472567,
+      "limb_sensitivity_seconds": 1.7856378187414428,
+      "sector": 28
+    },
+    {
+      "btjd": 2088.53494661415,
+      "cadence": 20,
+      "epoch": 548,
+      "formal_seconds": 39.01244193614048,
+      "limb_sensitivity_seconds": -0.1344213010937635,
+      "sector": 29
+    },
+    {
+      "btjd": 2089.8734794237885,
+      "cadence": 20,
+      "epoch": 549,
+      "formal_seconds": 40.79777197210614,
+      "limb_sensitivity_seconds": -1.7506869435659993,
+      "sector": 29
+    },
+    {
+      "btjd": 2091.211744321341,
+      "cadence": 20,
+      "epoch": 550,
+      "formal_seconds": 39.5178515307065,
+      "limb_sensitivity_seconds": 1.4049529213309775,
+      "sector": 29
+    },
+    {
+      "btjd": 2092.5496811353596,
+      "cadence": 20,
+      "epoch": 551,
+      "formal_seconds": 39.74214627132976,
+      "limb_sensitivity_seconds": 3.480661128434791,
+      "sector": 29
+    },
+    {
+      "btjd": 2093.8875614604253,
+      "cadence": 20,
+      "epoch": 552,
+      "formal_seconds": 43.16776463821377,
+      "limb_sensitivity_seconds": 0.5362517304973144,
+      "sector": 29
+    },
+    {
+      "btjd": 2095.2263895080077,
+      "cadence": 20,
+      "epoch": 553,
+      "formal_seconds": 41.44725695343579,
+      "limb_sensitivity_seconds": 1.7399416178057994,
+      "sector": 29
+    },
+    {
+      "btjd": 2096.5645466456763,
+      "cadence": 20,
+      "epoch": 554,
+      "formal_seconds": 42.159617294663114,
+      "limb_sensitivity_seconds": 1.547142163710889,
+      "sector": 29
+    },
+    {
+      "btjd": 2097.9027088766247,
+      "cadence": 20,
+      "epoch": 555,
+      "formal_seconds": 41.53567512514127,
+      "limb_sensitivity_seconds": -2.5812161156151774,
+      "sector": 29
+    },
+    {
+      "btjd": 2103.2551235403407,
+      "cadence": 20,
+      "epoch": 559,
+      "formal_seconds": 41.90927816251044,
+      "limb_sensitivity_seconds": -2.9932201010515143,
+      "sector": 29
+    },
+    {
+      "btjd": 2104.593987931293,
+      "cadence": 20,
+      "epoch": 560,
+      "formal_seconds": 40.27933324389964,
+      "limb_sensitivity_seconds": -1.6627317903726664,
+      "sector": 29
+    },
+    {
+      "btjd": 2105.9324511013315,
+      "cadence": 20,
+      "epoch": 561,
+      "formal_seconds": 42.99706283430514,
+      "limb_sensitivity_seconds": 1.5843777490930468,
+      "sector": 29
+    },
+    {
+      "btjd": 2107.270842160097,
+      "cadence": 20,
+      "epoch": 562,
+      "formal_seconds": 39.580227712067064,
+      "limb_sensitivity_seconds": 0.753908395321846,
+      "sector": 29
+    },
+    {
+      "btjd": 2108.6088724876577,
+      "cadence": 20,
+      "epoch": 563,
+      "formal_seconds": 42.8057625414513,
+      "limb_sensitivity_seconds": 1.4599753767839332,
+      "sector": 29
+    },
+    {
+      "btjd": 2109.94666006455,
+      "cadence": 20,
+      "epoch": 564,
+      "formal_seconds": 40.63721651547825,
+      "limb_sensitivity_seconds": -1.829085030258704,
+      "sector": 29
+    },
+    {
+      "btjd": 2111.285093089025,
+      "cadence": 20,
+      "epoch": 565,
+      "formal_seconds": 43.964504740723655,
+      "limb_sensitivity_seconds": -0.09913222362497075,
+      "sector": 29
+    },
+    {
+      "btjd": 3909.8667191261893,
+      "cadence": 20,
+      "epoch": 1909,
+      "formal_seconds": 39.13357224271501,
+      "limb_sensitivity_seconds": 1.734965441561171,
+      "sector": 96
+    },
+    {
+      "btjd": 3911.2059886103902,
+      "cadence": 20,
+      "epoch": 1910,
+      "formal_seconds": 39.203671960964336,
+      "limb_sensitivity_seconds": -1.3967385506722656,
+      "sector": 96
+    },
+    {
+      "btjd": 3912.5439923804915,
+      "cadence": 20,
+      "epoch": 1911,
+      "formal_seconds": 38.3218180975934,
+      "limb_sensitivity_seconds": -1.7098276108907489,
+      "sector": 96
+    },
+    {
+      "btjd": 3913.8822297620654,
+      "cadence": 20,
+      "epoch": 1912,
+      "formal_seconds": 37.580910988838475,
+      "limb_sensitivity_seconds": 1.1471053787170444,
+      "sector": 96
+    },
+    {
+      "btjd": 3915.2207665239966,
+      "cadence": 20,
+      "epoch": 1913,
+      "formal_seconds": 35.42431337203947,
+      "limb_sensitivity_seconds": -0.08792403170407616,
+      "sector": 96
+    },
+    {
+      "btjd": 3916.558857841553,
+      "cadence": 20,
+      "epoch": 1914,
+      "formal_seconds": 38.74027981847941,
+      "limb_sensitivity_seconds": 0.5521052457499311,
+      "sector": 96
+    },
+    {
+      "btjd": 3917.8975440786317,
+      "cadence": 20,
+      "epoch": 1915,
+      "formal_seconds": 41.780299831102425,
+      "limb_sensitivity_seconds": -2.2797070374096022,
+      "sector": 96
+    },
+    {
+      "btjd": 3919.2352709049774,
+      "cadence": 20,
+      "epoch": 1916,
+      "formal_seconds": 36.99604988276827,
+      "limb_sensitivity_seconds": 0.19578115570337873,
+      "sector": 96
+    },
+    {
+      "btjd": 3923.249983217691,
+      "cadence": 20,
+      "epoch": 1919,
+      "formal_seconds": 40.91228725319415,
+      "limb_sensitivity_seconds": -0.11496279435825839,
+      "sector": 96
+    },
+    {
+      "btjd": 3924.5875754734125,
+      "cadence": 20,
+      "epoch": 1920,
+      "formal_seconds": 39.368214351172746,
+      "limb_sensitivity_seconds": -0.2056353846811819,
+      "sector": 96
+    },
+    {
+      "btjd": 3925.92673887171,
+      "cadence": 20,
+      "epoch": 1921,
+      "formal_seconds": 37.79184854657975,
+      "limb_sensitivity_seconds": -0.3859125177815474,
+      "sector": 96
+    },
+    {
+      "btjd": 3928.602517445091,
+      "cadence": 20,
+      "epoch": 1923,
+      "formal_seconds": 36.59195960661787,
+      "limb_sensitivity_seconds": 0.08167880285739199,
+      "sector": 96
+    },
+    {
+      "btjd": 3929.940903605014,
+      "cadence": 20,
+      "epoch": 1924,
+      "formal_seconds": 37.87609941808686,
+      "limb_sensitivity_seconds": -2.4864823593964904,
+      "sector": 96
+    },
+    {
+      "btjd": 3931.279491105454,
+      "cadence": 20,
+      "epoch": 1925,
+      "formal_seconds": 40.500479060861544,
+      "limb_sensitivity_seconds": 0.5057675748909616,
+      "sector": 96
+    },
+    {
+      "btjd": 3932.6167686965277,
+      "cadence": 20,
+      "epoch": 1926,
+      "formal_seconds": 41.98968092958612,
+      "limb_sensitivity_seconds": -4.167685240532306,
+      "sector": 96
+    },
+    {
+      "btjd": 4154.7637973987385,
+      "cadence": 20,
+      "epoch": 2092,
+      "formal_seconds": 42.58570625009244,
+      "limb_sensitivity_seconds": 1.9013314469407323,
+      "sector": 103
+    },
+    {
+      "btjd": 4156.102127565048,
+      "cadence": 20,
+      "epoch": 2093,
+      "formal_seconds": 40.00733330164791,
+      "limb_sensitivity_seconds": 0.6900629039522553,
+      "sector": 103
+    },
+    {
+      "btjd": 4157.4398132738825,
+      "cadence": 20,
+      "epoch": 2094,
+      "formal_seconds": 41.56308022489466,
+      "limb_sensitivity_seconds": -1.5598509459246706,
+      "sector": 103
+    },
+    {
+      "btjd": 4158.778030270647,
+      "cadence": 20,
+      "epoch": 2095,
+      "formal_seconds": 43.59226207336666,
+      "limb_sensitivity_seconds": 1.967490829178966,
+      "sector": 103
+    },
+    {
+      "btjd": 4160.116714098822,
+      "cadence": 20,
+      "epoch": 2096,
+      "formal_seconds": 42.359387391135805,
+      "limb_sensitivity_seconds": -3.9249697052360832,
+      "sector": 103
+    },
+    {
+      "btjd": 4161.454685536302,
+      "cadence": 20,
+      "epoch": 2097,
+      "formal_seconds": 41.763214919053276,
+      "limb_sensitivity_seconds": -0.1334822405094846,
+      "sector": 103
+    },
+    {
+      "btjd": 4162.792621097849,
+      "cadence": 20,
+      "epoch": 2098,
+      "formal_seconds": 42.87761764345184,
+      "limb_sensitivity_seconds": 2.109687077841761,
+      "sector": 103
+    },
+    {
+      "btjd": 4164.131785417085,
+      "cadence": 20,
+      "epoch": 2099,
+      "formal_seconds": 40.821198123460576,
+      "limb_sensitivity_seconds": 2.347713055076875,
+      "sector": 103
+    },
+    {
+      "btjd": 4166.808956063675,
+      "cadence": 20,
+      "epoch": 2101,
+      "formal_seconds": 39.36628962230514,
+      "limb_sensitivity_seconds": -1.3859607530868219,
+      "sector": 103
+    },
+    {
+      "btjd": 4168.145832887881,
+      "cadence": 20,
+      "epoch": 2102,
+      "formal_seconds": 39.428077999849286,
+      "limb_sensitivity_seconds": 1.2639021983675447,
+      "sector": 103
+    },
+    {
+      "btjd": 4169.484564861584,
+      "cadence": 20,
+      "epoch": 2103,
+      "formal_seconds": 41.25716099004349,
+      "limb_sensitivity_seconds": 3.432061218336958,
+      "sector": 103
+    },
+    {
+      "btjd": 4170.822732280445,
+      "cadence": 20,
+      "epoch": 2104,
+      "formal_seconds": 42.497866821887165,
+      "limb_sensitivity_seconds": -5.055446935213578,
+      "sector": 103
+    },
+    {
+      "btjd": 4173.4991370425105,
+      "cadence": 20,
+      "epoch": 2106,
+      "formal_seconds": 38.63171851570713,
+      "limb_sensitivity_seconds": -1.2151899363999303,
+      "sector": 103
+    },
+    {
+      "btjd": 4174.837563151474,
+      "cadence": 20,
+      "epoch": 2107,
+      "formal_seconds": 46.402558802969274,
+      "limb_sensitivity_seconds": 1.5690874686004652,
+      "sector": 103
+    },
+    {
+      "btjd": 4176.174848470738,
+      "cadence": 20,
+      "epoch": 2108,
+      "formal_seconds": 40.94998735019792,
+      "limb_sensitivity_seconds": -5.9302753525772,
+      "sector": 103
+    },
+    {
+      "btjd": 4206.955006302462,
+      "cadence": 20,
+      "epoch": 2131,
+      "formal_seconds": 43.69690727639997,
+      "limb_sensitivity_seconds": 1.1664134795745427,
+      "sector": 105
+    },
+    {
+      "btjd": 4208.293138741971,
+      "cadence": 20,
+      "epoch": 2132,
+      "formal_seconds": 44.07272488640556,
+      "limb_sensitivity_seconds": -0.17343827821920121,
+      "sector": 105
+    },
+    {
+      "btjd": 4209.631689773579,
+      "cadence": 20,
+      "epoch": 2133,
+      "formal_seconds": 42.83245197981886,
+      "limb_sensitivity_seconds": 1.2698901003280825,
+      "sector": 105
+    },
+    {
+      "btjd": 4210.96927193076,
+      "cadence": 20,
+      "epoch": 2134,
+      "formal_seconds": 45.748360948316424,
+      "limb_sensitivity_seconds": -0.7625595151257394,
+      "sector": 105
+    },
+    {
+      "btjd": 4212.308575749824,
+      "cadence": 20,
+      "epoch": 2135,
+      "formal_seconds": 43.12267803827886,
+      "limb_sensitivity_seconds": 0.7485594921573185,
+      "sector": 105
+    },
+    {
+      "btjd": 4213.64600011996,
+      "cadence": 20,
+      "epoch": 2136,
+      "formal_seconds": 43.99652178436461,
+      "limb_sensitivity_seconds": 1.302100392770883,
+      "sector": 105
+    },
+    {
+      "btjd": 4214.98394777803,
+      "cadence": 20,
+      "epoch": 2137,
+      "formal_seconds": 48.21352832463688,
+      "limb_sensitivity_seconds": 1.7818835402911384,
+      "sector": 105
+    },
+    {
+      "btjd": 4216.322999072088,
+      "cadence": 20,
+      "epoch": 2138,
+      "formal_seconds": 45.09567885064765,
+      "limb_sensitivity_seconds": 0.12394144567927559,
+      "sector": 105
+    },
+    {
+      "btjd": 4217.660575273139,
+      "cadence": 20,
+      "epoch": 2139,
+      "formal_seconds": 44.70374933632768,
+      "limb_sensitivity_seconds": -1.2943014552283951,
+      "sector": 105
+    },
+    {
+      "btjd": 4221.675547348202,
+      "cadence": 20,
+      "epoch": 2142,
+      "formal_seconds": 46.47592808650911,
+      "limb_sensitivity_seconds": 0.9122524971771961,
+      "sector": 105
+    },
+    {
+      "btjd": 4223.0134555192435,
+      "cadence": 20,
+      "epoch": 2143,
+      "formal_seconds": 44.97425901556065,
+      "limb_sensitivity_seconds": 1.541628021965217,
+      "sector": 105
+    },
+    {
+      "btjd": 4224.352498432844,
+      "cadence": 20,
+      "epoch": 2144,
+      "formal_seconds": 45.46078219146098,
+      "limb_sensitivity_seconds": -2.440449630404015,
+      "sector": 105
+    },
+    {
+      "btjd": 4225.690761860716,
+      "cadence": 20,
+      "epoch": 2145,
+      "formal_seconds": 49.98302221617076,
+      "limb_sensitivity_seconds": 2.1614826795198,
+      "sector": 105
+    },
+    {
+      "btjd": 4227.028190817197,
+      "cadence": 20,
+      "epoch": 2146,
+      "formal_seconds": 48.54360823729385,
+      "limb_sensitivity_seconds": -0.9930858373104263,
+      "sector": 105
+    },
+    {
+      "btjd": 4228.366298774552,
+      "cadence": 20,
+      "epoch": 2147,
+      "formal_seconds": 46.86772887934923,
+      "limb_sensitivity_seconds": 1.2619813189911906,
+      "sector": 105
+    },
+    {
+      "btjd": 4229.7043049987515,
+      "cadence": 20,
+      "epoch": 2148,
+      "formal_seconds": 48.35037555416241,
+      "limb_sensitivity_seconds": 2.663909429981875,
+      "sector": 105
+    },
+    {
+      "btjd": 4231.043306791168,
+      "cadence": 20,
+      "epoch": 2149,
+      "formal_seconds": 48.71240985050113,
+      "limb_sensitivity_seconds": 2.0641604097145283,
+      "sector": 105
+    },
+    {
+      "btjd": 4236.3950023581,
+      "cadence": 20,
+      "epoch": 2153,
+      "formal_seconds": 41.20748218446891,
+      "limb_sensitivity_seconds": 0.8702619306791066,
+      "sector": 106
+    },
+    {
+      "btjd": 4237.73360914347,
+      "cadence": 20,
+      "epoch": 2154,
+      "formal_seconds": 40.527810146069186,
+      "limb_sensitivity_seconds": -1.3638291991307074,
+      "sector": 106
+    },
+    {
+      "btjd": 4240.410880801347,
+      "cadence": 20,
+      "epoch": 2156,
+      "formal_seconds": 45.75963836603589,
+      "limb_sensitivity_seconds": 3.599422740578967,
+      "sector": 106
+    },
+    {
+      "btjd": 4241.748973893312,
+      "cadence": 20,
+      "epoch": 2157,
+      "formal_seconds": 40.71772370940513,
+      "limb_sensitivity_seconds": 1.9395991364297909,
+      "sector": 106
+    },
+    {
+      "btjd": 4243.086590632782,
+      "cadence": 20,
+      "epoch": 2158,
+      "formal_seconds": 43.13500363723771,
+      "limb_sensitivity_seconds": 0.0818127770578693,
+      "sector": 106
+    },
+    {
+      "btjd": 4245.763277760371,
+      "cadence": 20,
+      "epoch": 2160,
+      "formal_seconds": 41.54162788082628,
+      "limb_sensitivity_seconds": -0.1400527376473483,
+      "sector": 106
+    },
+    {
+      "btjd": 4251.116365302827,
+      "cadence": 20,
+      "epoch": 2164,
+      "formal_seconds": 41.203823828863605,
+      "limb_sensitivity_seconds": -0.6013693022412531,
+      "sector": 106
+    },
+    {
+      "btjd": 4255.131477534536,
+      "cadence": 20,
+      "epoch": 2167,
+      "formal_seconds": 41.666721408805905,
+      "limb_sensitivity_seconds": 2.931116362893881,
+      "sector": 106
+    },
+    {
+      "btjd": 4256.470644283118,
+      "cadence": 20,
+      "epoch": 2168,
+      "formal_seconds": 44.987839662310314,
+      "limb_sensitivity_seconds": -0.3399296580227862,
+      "sector": 106
+    },
+    {
+      "btjd": 4257.8080861661565,
+      "cadence": 20,
+      "epoch": 2169,
+      "formal_seconds": 43.361209046328256,
+      "limb_sensitivity_seconds": -3.4106281092290747,
+      "sector": 106
+    },
+    {
+      "btjd": 4259.1460235800205,
+      "cadence": 20,
+      "epoch": 2170,
+      "formal_seconds": 43.905099437136435,
+      "limb_sensitivity_seconds": -2.3822786086647345,
+      "sector": 106
+    },
+    {
+      "btjd": 1355.1849452540107,
+      "cadence": 120,
+      "epoch": 0,
+      "formal_seconds": 36.87872400293127,
+      "limb_sensitivity_seconds": -2.349191339745357,
+      "sector": 2
+    },
+    {
+      "btjd": 1356.52244451608,
+      "cadence": 120,
+      "epoch": 1,
+      "formal_seconds": 46.903922688746434,
+      "limb_sensitivity_seconds": 3.713968058418238,
+      "sector": 2
+    },
+    {
+      "btjd": 1357.8608528084726,
+      "cadence": 120,
+      "epoch": 2,
+      "formal_seconds": 42.271042490181436,
+      "limb_sensitivity_seconds": 2.4392133918378653,
+      "sector": 2
+    },
+    {
+      "btjd": 1359.199367174579,
+      "cadence": 120,
+      "epoch": 3,
+      "formal_seconds": 39.03948311387992,
+      "limb_sensitivity_seconds": -1.3620128487030478,
+      "sector": 2
+    },
+    {
+      "btjd": 1360.5370229467771,
+      "cadence": 120,
+      "epoch": 4,
+      "formal_seconds": 43.8720237624546,
+      "limb_sensitivity_seconds": 1.9462772949786347,
+      "sector": 2
+    },
+    {
+      "btjd": 1361.8754923295091,
+      "cadence": 120,
+      "epoch": 5,
+      "formal_seconds": 37.25376140347577,
+      "limb_sensitivity_seconds": 0.9971962436744802,
+      "sector": 2
+    },
+    {
+      "btjd": 1363.2141533052325,
+      "cadence": 120,
+      "epoch": 6,
+      "formal_seconds": 40.44413274001433,
+      "limb_sensitivity_seconds": -1.8571314934802359,
+      "sector": 2
+    },
+    {
+      "btjd": 1364.551892950441,
+      "cadence": 120,
+      "epoch": 7,
+      "formal_seconds": 46.231084849029195,
+      "limb_sensitivity_seconds": 0.10910525326114874,
+      "sector": 2
+    },
+    {
+      "btjd": 1365.890450315031,
+      "cadence": 120,
+      "epoch": 8,
+      "formal_seconds": 43.369548061255614,
+      "limb_sensitivity_seconds": -1.359767201923751,
+      "sector": 2
+    },
+    {
+      "btjd": 1369.9051264922182,
+      "cadence": 120,
+      "epoch": 11,
+      "formal_seconds": 40.4666650647205,
+      "limb_sensitivity_seconds": 0.6092471014296651,
+      "sector": 2
+    },
+    {
+      "btjd": 1371.2430376064262,
+      "cadence": 120,
+      "epoch": 12,
+      "formal_seconds": 37.90705660655107,
+      "limb_sensitivity_seconds": -3.5942506759524093,
+      "sector": 2
+    },
+    {
+      "btjd": 1372.5811725627836,
+      "cadence": 120,
+      "epoch": 13,
+      "formal_seconds": 44.59591202592608,
+      "limb_sensitivity_seconds": 0.4479758281142349,
+      "sector": 2
+    },
+    {
+      "btjd": 1373.9196443915912,
+      "cadence": 120,
+      "epoch": 14,
+      "formal_seconds": 41.91291111275046,
+      "limb_sensitivity_seconds": -0.430114109933719,
+      "sector": 2
+    },
+    {
+      "btjd": 1375.257970769303,
+      "cadence": 120,
+      "epoch": 15,
+      "formal_seconds": 45.26188596266743,
+      "limb_sensitivity_seconds": -4.831034440454277,
+      "sector": 2
+    },
+    {
+      "btjd": 1376.596179358176,
+      "cadence": 120,
+      "epoch": 16,
+      "formal_seconds": 40.67478649640823,
+      "limb_sensitivity_seconds": -2.1930315023094926,
+      "sector": 2
+    },
+    {
+      "btjd": 1377.9345946450687,
+      "cadence": 120,
+      "epoch": 17,
+      "formal_seconds": 45.38914829359501,
+      "limb_sensitivity_seconds": -0.10433148795892973,
+      "sector": 2
+    },
+    {
+      "btjd": 1379.2728418734844,
+      "cadence": 120,
+      "epoch": 18,
+      "formal_seconds": 42.96422769203077,
+      "limb_sensitivity_seconds": 3.084132177310999,
+      "sector": 2
+    },
+    {
+      "btjd": 1380.6109371120167,
+      "cadence": 120,
+      "epoch": 19,
+      "formal_seconds": 42.157357866801725,
+      "limb_sensitivity_seconds": -1.476118374921549,
+      "sector": 2
+    },
+    {
+      "btjd": 2063.108722145763,
+      "cadence": 120,
+      "epoch": 529,
+      "formal_seconds": 47.12036550701321,
+      "limb_sensitivity_seconds": 0.6279392816034185,
+      "sector": 28
+    },
+    {
+      "btjd": 2064.447434597099,
+      "cadence": 120,
+      "epoch": 530,
+      "formal_seconds": 43.18143342184044,
+      "limb_sensitivity_seconds": 0.7337088550196833,
+      "sector": 28
+    },
+    {
+      "btjd": 2065.7854892036307,
+      "cadence": 120,
+      "epoch": 531,
+      "formal_seconds": 47.37613975158642,
+      "limb_sensitivity_seconds": -0.1291690201135025,
+      "sector": 28
+    },
+    {
+      "btjd": 2067.124136194573,
+      "cadence": 120,
+      "epoch": 532,
+      "formal_seconds": 46.44046730263279,
+      "limb_sensitivity_seconds": -1.9167373061852364,
+      "sector": 28
+    },
+    {
+      "btjd": 2068.4617922185307,
+      "cadence": 120,
+      "epoch": 533,
+      "formal_seconds": 54.15312160214801,
+      "limb_sensitivity_seconds": -3.5284463601310305,
+      "sector": 28
+    },
+    {
+      "btjd": 2069.8004827047957,
+      "cadence": 120,
+      "epoch": 534,
+      "formal_seconds": 48.52963913049774,
+      "limb_sensitivity_seconds": 2.4326355504905433,
+      "sector": 28
+    },
+    {
+      "btjd": 2071.1376398256093,
+      "cadence": 120,
+      "epoch": 535,
+      "formal_seconds": 53.264533731961805,
+      "limb_sensitivity_seconds": 1.266818786678268,
+      "sector": 28
+    },
+    {
+      "btjd": 2076.490825807388,
+      "cadence": 120,
+      "epoch": 539,
+      "formal_seconds": 49.2368999147511,
+      "limb_sensitivity_seconds": -1.0726316556673312,
+      "sector": 28
+    },
+    {
+      "btjd": 2077.829386387338,
+      "cadence": 120,
+      "epoch": 540,
+      "formal_seconds": 45.75676871725466,
+      "limb_sensitivity_seconds": 0.36630681586753505,
+      "sector": 28
+    },
+    {
+      "btjd": 2079.1679367399956,
+      "cadence": 120,
+      "epoch": 541,
+      "formal_seconds": 47.706375105642024,
+      "limb_sensitivity_seconds": -1.2271294378214872,
+      "sector": 28
+    },
+    {
+      "btjd": 2080.506364785643,
+      "cadence": 120,
+      "epoch": 542,
+      "formal_seconds": 49.195030177758525,
+      "limb_sensitivity_seconds": -2.5143544254505836,
+      "sector": 28
+    },
+    {
+      "btjd": 2081.8448645280546,
+      "cadence": 120,
+      "epoch": 543,
+      "formal_seconds": 57.60759773734951,
+      "limb_sensitivity_seconds": 0.6075522453863471,
+      "sector": 28
+    },
+    {
+      "btjd": 2083.1814748289976,
+      "cadence": 120,
+      "epoch": 544,
+      "formal_seconds": 52.47896259252548,
+      "limb_sensitivity_seconds": -1.2800736499589862,
+      "sector": 28
+    },
+    {
+      "btjd": 2084.520308442382,
+      "cadence": 120,
+      "epoch": 545,
+      "formal_seconds": 54.29657374683872,
+      "limb_sensitivity_seconds": -1.7611753608788452,
+      "sector": 28
+    },
+    {
+      "btjd": 2088.5348843815373,
+      "cadence": 120,
+      "epoch": 548,
+      "formal_seconds": 48.17984349678549,
+      "limb_sensitivity_seconds": 1.4999093146891724,
+      "sector": 29
+    },
+    {
+      "btjd": 2089.8735746619254,
+      "cadence": 120,
+      "epoch": 549,
+      "formal_seconds": 42.165680293826405,
+      "limb_sensitivity_seconds": 1.0103365169171024,
+      "sector": 29
+    },
+    {
+      "btjd": 2091.211683048216,
+      "cadence": 120,
+      "epoch": 550,
+      "formal_seconds": 43.162896911947904,
+      "limb_sensitivity_seconds": 2.6689675603820917,
+      "sector": 29
+    },
+    {
+      "btjd": 2092.549879352597,
+      "cadence": 120,
+      "epoch": 551,
+      "formal_seconds": 41.5241270641941,
+      "limb_sensitivity_seconds": 4.077018178400802,
+      "sector": 29
+    },
+    {
+      "btjd": 2093.8878768260474,
+      "cadence": 120,
+      "epoch": 552,
+      "formal_seconds": 42.554642362944236,
+      "limb_sensitivity_seconds": 0.7026855052728362,
+      "sector": 29
+    },
+    {
+      "btjd": 2095.226657210592,
+      "cadence": 120,
+      "epoch": 553,
+      "formal_seconds": 46.02675871404501,
+      "limb_sensitivity_seconds": 2.7811983334109827,
+      "sector": 29
+    },
+    {
+      "btjd": 2096.564955355867,
+      "cadence": 120,
+      "epoch": 554,
+      "formal_seconds": 43.706272944512456,
+      "limb_sensitivity_seconds": 0.9772872219700939,
+      "sector": 29
+    },
+    {
+      "btjd": 2097.9030258171915,
+      "cadence": 120,
+      "epoch": 555,
+      "formal_seconds": 42.26719394834647,
+      "limb_sensitivity_seconds": 3.083575118216649,
+      "sector": 29
+    },
+    {
+      "btjd": 2103.2551514205725,
+      "cadence": 120,
+      "epoch": 559,
+      "formal_seconds": 47.60905050662763,
+      "limb_sensitivity_seconds": -2.484084664665655,
+      "sector": 29
+    },
+    {
+      "btjd": 2104.5937899770734,
+      "cadence": 120,
+      "epoch": 560,
+      "formal_seconds": 36.51897094441223,
+      "limb_sensitivity_seconds": -1.6333636893168408,
+      "sector": 29
+    },
+    {
+      "btjd": 2105.9325413005026,
+      "cadence": 120,
+      "epoch": 561,
+      "formal_seconds": 41.87348686997522,
+      "limb_sensitivity_seconds": -0.21158188771440772,
+      "sector": 29
+    },
+    {
+      "btjd": 2107.270764869939,
+      "cadence": 120,
+      "epoch": 562,
+      "formal_seconds": 36.714793499015116,
+      "limb_sensitivity_seconds": 1.747023250869554,
+      "sector": 29
+    },
+    {
+      "btjd": 2108.609015116129,
+      "cadence": 120,
+      "epoch": 563,
+      "formal_seconds": 40.10907236897516,
+      "limb_sensitivity_seconds": 1.870422565106913,
+      "sector": 29
+    },
+    {
+      "btjd": 2109.9466416240093,
+      "cadence": 120,
+      "epoch": 564,
+      "formal_seconds": 39.58693607134797,
+      "limb_sensitivity_seconds": 1.733498039603881,
+      "sector": 29
+    },
+    {
+      "btjd": 2111.2847144185744,
+      "cadence": 120,
+      "epoch": 565,
+      "formal_seconds": 48.393061542350125,
+      "limb_sensitivity_seconds": -2.3669195156162646,
+      "sector": 29
+    },
+    {
+      "btjd": 3183.2078866292586,
+      "cadence": 120,
+      "epoch": 1366,
+      "formal_seconds": 39.403629910464055,
+      "limb_sensitivity_seconds": 1.5487582215120537,
+      "sector": 69
+    },
+    {
+      "btjd": 3184.5468995369224,
+      "cadence": 120,
+      "epoch": 1367,
+      "formal_seconds": 37.7969714112863,
+      "limb_sensitivity_seconds": -0.256346528068635,
+      "sector": 69
+    },
+    {
+      "btjd": 3185.884319363673,
+      "cadence": 120,
+      "epoch": 1368,
+      "formal_seconds": 47.64100379784386,
+      "limb_sensitivity_seconds": 3.7776242087242102,
+      "sector": 69
+    },
+    {
+      "btjd": 3187.2232890939,
+      "cadence": 120,
+      "epoch": 1369,
+      "formal_seconds": 47.09766466676572,
+      "limb_sensitivity_seconds": -6.423847803173845,
+      "sector": 69
+    },
+    {
+      "btjd": 3188.5604877626743,
+      "cadence": 120,
+      "epoch": 1370,
+      "formal_seconds": 40.90025345132504,
+      "limb_sensitivity_seconds": -0.7072166367284354,
+      "sector": 69
+    },
+    {
+      "btjd": 3189.8998082864414,
+      "cadence": 120,
+      "epoch": 1371,
+      "formal_seconds": 43.13433323166909,
+      "limb_sensitivity_seconds": -0.8322552289115482,
+      "sector": 69
+    },
+    {
+      "btjd": 3191.23652553491,
+      "cadence": 120,
+      "epoch": 1372,
+      "formal_seconds": 39.30678127694468,
+      "limb_sensitivity_seconds": -0.9854617795504685,
+      "sector": 69
+    },
+    {
+      "btjd": 3192.5749051203816,
+      "cadence": 120,
+      "epoch": 1373,
+      "formal_seconds": 41.39543887515741,
+      "limb_sensitivity_seconds": -1.8266649271353803,
+      "sector": 69
+    },
+    {
+      "btjd": 3196.5906015643154,
+      "cadence": 120,
+      "epoch": 1376,
+      "formal_seconds": 39.24421457951966,
+      "limb_sensitivity_seconds": -2.605806967791311,
+      "sector": 69
+    },
+    {
+      "btjd": 3197.92875150774,
+      "cadence": 120,
+      "epoch": 1377,
+      "formal_seconds": 40.444523202198255,
+      "limb_sensitivity_seconds": -0.19974802436867456,
+      "sector": 69
+    },
+    {
+      "btjd": 3199.266637275251,
+      "cadence": 120,
+      "epoch": 1378,
+      "formal_seconds": 40.10878628625817,
+      "limb_sensitivity_seconds": -0.21378772810332103,
+      "sector": 69
+    },
+    {
+      "btjd": 3200.6055210963823,
+      "cadence": 120,
+      "epoch": 1379,
+      "formal_seconds": 39.00775013259538,
+      "limb_sensitivity_seconds": -1.9329707238576188,
+      "sector": 69
+    },
+    {
+      "btjd": 3201.943507830099,
+      "cadence": 120,
+      "epoch": 1380,
+      "formal_seconds": 41.0619524210141,
+      "limb_sensitivity_seconds": 2.362534968493992,
+      "sector": 69
+    },
+    {
+      "btjd": 3203.2815070027473,
+      "cadence": 120,
+      "epoch": 1381,
+      "formal_seconds": 37.867925363798484,
+      "limb_sensitivity_seconds": 3.1340947410948328,
+      "sector": 69
+    },
+    {
+      "btjd": 3204.6195262857805,
+      "cadence": 120,
+      "epoch": 1382,
+      "formal_seconds": 45.27641891808985,
+      "limb_sensitivity_seconds": 2.5949374368281553,
+      "sector": 69
+    },
+    {
+      "btjd": 3205.958089883516,
+      "cadence": 120,
+      "epoch": 1383,
+      "formal_seconds": 43.52529676472634,
+      "limb_sensitivity_seconds": 2.608678810087363,
+      "sector": 69
+    },
+    {
+      "btjd": 3909.8671470245818,
+      "cadence": 120,
+      "epoch": 1909,
+      "formal_seconds": 38.485451192788695,
+      "limb_sensitivity_seconds": 0.3143955383036315,
+      "sector": 96
+    },
+    {
+      "btjd": 3911.20584596596,
+      "cadence": 120,
+      "epoch": 1910,
+      "formal_seconds": 40.779869264720695,
+      "limb_sensitivity_seconds": 1.4795551668224292,
+      "sector": 96
+    },
+    {
+      "btjd": 3912.5437449139263,
+      "cadence": 120,
+      "epoch": 1911,
+      "formal_seconds": 43.39930637309172,
+      "limb_sensitivity_seconds": -2.263440050526936,
+      "sector": 96
+    },
+    {
+      "btjd": 3913.8817938492193,
+      "cadence": 120,
+      "epoch": 1912,
+      "formal_seconds": 38.91397504395695,
+      "limb_sensitivity_seconds": -0.6259386913555369,
+      "sector": 96
+    },
+    {
+      "btjd": 3915.2207145833054,
+      "cadence": 120,
+      "epoch": 1913,
+      "formal_seconds": 38.1930468524698,
+      "limb_sensitivity_seconds": 1.3978352513144534,
+      "sector": 96
+    },
+    {
+      "btjd": 3916.558974544691,
+      "cadence": 120,
+      "epoch": 1914,
+      "formal_seconds": 47.448330778079395,
+      "limb_sensitivity_seconds": -1.5994654924632683,
+      "sector": 96
+    },
+    {
+      "btjd": 3917.896915667785,
+      "cadence": 120,
+      "epoch": 1915,
+      "formal_seconds": 44.405410989684945,
+      "limb_sensitivity_seconds": -5.947785008595622,
+      "sector": 96
+    },
+    {
+      "btjd": 3919.2354531273854,
+      "cadence": 120,
+      "epoch": 1916,
+      "formal_seconds": 43.59151568247445,
+      "limb_sensitivity_seconds": 4.7639075781609,
+      "sector": 96
+    },
+    {
+      "btjd": 3923.2498363835894,
+      "cadence": 120,
+      "epoch": 1919,
+      "formal_seconds": 42.18141227547366,
+      "limb_sensitivity_seconds": -0.007763831193182205,
+      "sector": 96
+    },
+    {
+      "btjd": 3924.587877080402,
+      "cadence": 120,
+      "epoch": 1920,
+      "formal_seconds": 41.289780061762904,
+      "limb_sensitivity_seconds": 0.2831811748607069,
+      "sector": 96
+    },
+    {
+      "btjd": 3925.926772960277,
+      "cadence": 120,
+      "epoch": 1921,
+      "formal_seconds": 42.49827146664315,
+      "limb_sensitivity_seconds": 0.3050118195363853,
+      "sector": 96
+    },
+    {
+      "btjd": 3928.602682839599,
+      "cadence": 120,
+      "epoch": 1923,
+      "formal_seconds": 39.691874967183594,
+      "limb_sensitivity_seconds": 3.2836812093883196,
+      "sector": 96
+    },
+    {
+      "btjd": 3929.940897343301,
+      "cadence": 120,
+      "epoch": 1924,
+      "formal_seconds": 41.36714071410806,
+      "limb_sensitivity_seconds": -0.2768792694871979,
+      "sector": 96
+    },
+    {
+      "btjd": 3931.279498124294,
+      "cadence": 120,
+      "epoch": 1925,
+      "formal_seconds": 42.02707253300462,
+      "limb_sensitivity_seconds": -0.7596962231887116,
+      "sector": 96
+    },
+    {
+      "btjd": 3932.617000090005,
+      "cadence": 120,
+      "epoch": 1926,
+      "formal_seconds": 47.03954867777009,
+      "limb_sensitivity_seconds": -4.627582158945237,
+      "sector": 96
+    },
+    {
+      "btjd": 4154.763844906692,
+      "cadence": 120,
+      "epoch": 2092,
+      "formal_seconds": 45.115278930985134,
+      "limb_sensitivity_seconds": 0.641062920474858,
+      "sector": 103
+    },
+    {
+      "btjd": 4156.102123523663,
+      "cadence": 120,
+      "epoch": 2093,
+      "formal_seconds": 40.88169894419982,
+      "limb_sensitivity_seconds": -0.482331164420003,
+      "sector": 103
+    },
+    {
+      "btjd": 4157.439681843426,
+      "cadence": 120,
+      "epoch": 2094,
+      "formal_seconds": 45.460317242125,
+      "limb_sensitivity_seconds": -2.109418902853539,
+      "sector": 103
+    },
+    {
+      "btjd": 4158.778064556581,
+      "cadence": 120,
+      "epoch": 2095,
+      "formal_seconds": 42.98827560292417,
+      "limb_sensitivity_seconds": 3.90267059272823,
+      "sector": 103
+    },
+    {
+      "btjd": 4160.116924541657,
+      "cadence": 120,
+      "epoch": 2096,
+      "formal_seconds": 47.12268162533515,
+      "limb_sensitivity_seconds": -0.4626748510644846,
+      "sector": 103
+    },
+    {
+      "btjd": 4161.4549855378555,
+      "cadence": 120,
+      "epoch": 2097,
+      "formal_seconds": 40.86917204292853,
+      "limb_sensitivity_seconds": 1.0952390655676183,
+      "sector": 103
+    },
+    {
+      "btjd": 4162.792696220108,
+      "cadence": 120,
+      "epoch": 2098,
+      "formal_seconds": 42.76637350571622,
+      "limb_sensitivity_seconds": -0.38046022507357974,
+      "sector": 103
+    },
+    {
+      "btjd": 4164.131583206419,
+      "cadence": 120,
+      "epoch": 2099,
+      "formal_seconds": 52.612260903113075,
+      "limb_sensitivity_seconds": 1.945777037540623,
+      "sector": 103
+    },
+    {
+      "btjd": 4166.808947525738,
+      "cadence": 120,
+      "epoch": 2101,
+      "formal_seconds": 41.930015781868775,
+      "limb_sensitivity_seconds": -1.1172610158340186,
+      "sector": 103
+    },
+    {
+      "btjd": 4168.145653113419,
+      "cadence": 120,
+      "epoch": 2102,
+      "formal_seconds": 39.9024555382773,
+      "limb_sensitivity_seconds": -0.4867071229381341,
+      "sector": 103
+    },
+    {
+      "btjd": 4169.48472806119,
+      "cadence": 120,
+      "epoch": 2103,
+      "formal_seconds": 41.68362234615177,
+      "limb_sensitivity_seconds": -0.4643965348574731,
+      "sector": 103
+    },
+    {
+      "btjd": 4170.822509717318,
+      "cadence": 120,
+      "epoch": 2104,
+      "formal_seconds": 51.46337906817711,
+      "limb_sensitivity_seconds": -2.97568378565318,
+      "sector": 103
+    },
+    {
+      "btjd": 4173.499370753312,
+      "cadence": 120,
+      "epoch": 2106,
+      "formal_seconds": 38.26165848774197,
+      "limb_sensitivity_seconds": 3.044326832484147,
+      "sector": 103
+    },
+    {
+      "btjd": 4174.837482337026,
+      "cadence": 120,
+      "epoch": 2107,
+      "formal_seconds": 41.25979302067555,
+      "limb_sensitivity_seconds": -0.6165203067936949,
+      "sector": 103
+    },
+    {
+      "btjd": 4176.175203408686,
+      "cadence": 120,
+      "epoch": 2108,
+      "formal_seconds": 46.05832810573335,
+      "limb_sensitivity_seconds": -5.818800119463317,
+      "sector": 103
+    },
+    {
+      "btjd": 4206.955090271646,
+      "cadence": 120,
+      "epoch": 2131,
+      "formal_seconds": 42.2649628553503,
+      "limb_sensitivity_seconds": 0.6343911301822553,
+      "sector": 105
+    },
+    {
+      "btjd": 4208.293206528458,
+      "cadence": 120,
+      "epoch": 2132,
+      "formal_seconds": 47.004343848709546,
+      "limb_sensitivity_seconds": 0.8951064565234677,
+      "sector": 105
+    },
+    {
+      "btjd": 4209.631202746292,
+      "cadence": 120,
+      "epoch": 2133,
+      "formal_seconds": 43.468645546604506,
+      "limb_sensitivity_seconds": 1.7909330078218002,
+      "sector": 105
+    },
+    {
+      "btjd": 4210.969523541897,
+      "cadence": 120,
+      "epoch": 2134,
+      "formal_seconds": 44.17421316529732,
+      "limb_sensitivity_seconds": -2.123700541943396,
+      "sector": 105
+    },
+    {
+      "btjd": 4212.308579330114,
+      "cadence": 120,
+      "epoch": 2135,
+      "formal_seconds": 48.758671653747044,
+      "limb_sensitivity_seconds": -2.660300391837443,
+      "sector": 105
+    },
+    {
+      "btjd": 4213.645739934608,
+      "cadence": 120,
+      "epoch": 2136,
+      "formal_seconds": 43.54238702661134,
+      "limb_sensitivity_seconds": -1.0032987539654925,
+      "sector": 105
+    },
+    {
+      "btjd": 4214.984017284716,
+      "cadence": 120,
+      "epoch": 2137,
+      "formal_seconds": 48.06305746607754,
+      "limb_sensitivity_seconds": 0.06459552581509348,
+      "sector": 105
+    },
+    {
+      "btjd": 4216.322949113037,
+      "cadence": 120,
+      "epoch": 2138,
+      "formal_seconds": 42.89970913869061,
+      "limb_sensitivity_seconds": 0.7605425704447398,
+      "sector": 105
+    },
+    {
+      "btjd": 4217.66052819656,
+      "cadence": 120,
+      "epoch": 2139,
+      "formal_seconds": 45.39339101077654,
+      "limb_sensitivity_seconds": -1.230435760620683,
+      "sector": 105
+    },
+    {
+      "btjd": 4221.675576176146,
+      "cadence": 120,
+      "epoch": 2142,
+      "formal_seconds": 49.11401548776263,
+      "limb_sensitivity_seconds": 3.054987750627935,
+      "sector": 105
+    },
+    {
+      "btjd": 4223.013641062665,
+      "cadence": 120,
+      "epoch": 2143,
+      "formal_seconds": 45.541223065862624,
+      "limb_sensitivity_seconds": 0.34988946309454094,
+      "sector": 105
+    },
+    {
+      "btjd": 4224.351858754257,
+      "cadence": 120,
+      "epoch": 2144,
+      "formal_seconds": 69.02204763265863,
+      "limb_sensitivity_seconds": -9.189690181549587,
+      "sector": 105
+    },
+    {
+      "btjd": 4227.027798758971,
+      "cadence": 120,
+      "epoch": 2146,
+      "formal_seconds": 47.98961574510955,
+      "limb_sensitivity_seconds": -0.7466923492157246,
+      "sector": 105
+    },
+    {
+      "btjd": 4228.366734861211,
+      "cadence": 120,
+      "epoch": 2147,
+      "formal_seconds": 47.95436715073843,
+      "limb_sensitivity_seconds": 3.89468798977564,
+      "sector": 105
+    },
+    {
+      "btjd": 4229.70421194067,
+      "cadence": 120,
+      "epoch": 2148,
+      "formal_seconds": 51.68123147921564,
+      "limb_sensitivity_seconds": -0.09029611851414932,
+      "sector": 105
+    },
+    {
+      "btjd": 4231.043747450435,
+      "cadence": 120,
+      "epoch": 2149,
+      "formal_seconds": 62.37712627913714,
+      "limb_sensitivity_seconds": 0.29289958083052015,
+      "sector": 105
+    },
+    {
+      "btjd": 4236.395034923368,
+      "cadence": 120,
+      "epoch": 2153,
+      "formal_seconds": 46.94101706846642,
+      "limb_sensitivity_seconds": 1.4448989856717658,
+      "sector": 106
+    },
+    {
+      "btjd": 4237.733452664536,
+      "cadence": 120,
+      "epoch": 2154,
+      "formal_seconds": 42.97619947357689,
+      "limb_sensitivity_seconds": -1.59908869998115,
+      "sector": 106
+    },
+    {
+      "btjd": 4240.411100550886,
+      "cadence": 120,
+      "epoch": 2156,
+      "formal_seconds": 41.688381911622145,
+      "limb_sensitivity_seconds": 2.754264798550757,
+      "sector": 106
+    },
+    {
+      "btjd": 4241.749078164394,
+      "cadence": 120,
+      "epoch": 2157,
+      "formal_seconds": 45.26120169161411,
+      "limb_sensitivity_seconds": 1.481230034247701,
+      "sector": 106
+    },
+    {
+      "btjd": 4243.086663031297,
+      "cadence": 120,
+      "epoch": 2158,
+      "formal_seconds": 45.31766473528103,
+      "limb_sensitivity_seconds": -0.24357145946617836,
+      "sector": 106
+    },
+    {
+      "btjd": 4245.763491185266,
+      "cadence": 120,
+      "epoch": 2160,
+      "formal_seconds": 41.61930257618048,
+      "limb_sensitivity_seconds": -1.736681983295337,
+      "sector": 106
+    },
+    {
+      "btjd": 4251.116203562177,
+      "cadence": 120,
+      "epoch": 2164,
+      "formal_seconds": 42.1766319860933,
+      "limb_sensitivity_seconds": -0.2042377999523108,
+      "sector": 106
+    },
+    {
+      "btjd": 4255.131473648641,
+      "cadence": 120,
+      "epoch": 2167,
+      "formal_seconds": 44.83497679049657,
+      "limb_sensitivity_seconds": 5.776629610372018,
+      "sector": 106
+    },
+    {
+      "btjd": 4256.470172459097,
+      "cadence": 120,
+      "epoch": 2168,
+      "formal_seconds": 48.85784360596259,
+      "limb_sensitivity_seconds": 1.683161727830111,
+      "sector": 106
+    },
+    {
+      "btjd": 4257.807867831111,
+      "cadence": 120,
+      "epoch": 2169,
+      "formal_seconds": 38.93092097144675,
+      "limb_sensitivity_seconds": -2.1386435452017523,
+      "sector": 106
+    },
+    {
+      "btjd": 4259.146307383423,
+      "cadence": 120,
+      "epoch": 2170,
+      "formal_seconds": 42.04547839772811,
+      "limb_sensitivity_seconds": -0.7651536883967653,
+      "sector": 106
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+name: Verify WASP-4 b transit timing
+on:
+  push:
+    paths: ['wasp4-transit-timing/**', '.github/workflows/verify-wasp4-transit-timing.yml']
+  pull_request:
+    paths: ['wasp4-transit-timing/**', '.github/workflows/verify-wasp4-transit-timing.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python wasp4-transit-timing/verify_results.py

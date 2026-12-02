@@ -1,0 +1,41 @@
+# Out-of-sample transit timing of WASP-4 b
+
+**Status: reproducible computation for the timing forecast. Inconclusive for the physical cause.** The published light-travel-time and orbital-decay ephemerides both predict the 2026 TESS transit times to 38–41 seconds RMS, with less than 0.53 seconds difference between their RMS errors at either cadence.
+
+## Measurements
+
+We used the public SPOC light curves for TIC 402026209 and measured individual mid-transit times in BJD(TDB). We used only quality-zero cadences with finite flux and errors, and required out-of-transit baseline coverage on either side. The model integrates a quadratic limb-darkened transit profile over the actual cadence. A fit to the five archival 120-second sectors through Sector 96 sets the shared transit geometry. Each transit has its own fitted midpoint, depth scale and linear baseline. The new Sectors 103, 105 and 106 supplied 42 acceptable 120-second and 43 acceptable 20-second measurements. [TESS products](https://heasarc.gsfc.nasa.gov/docs/tess/data-products.html) · [MAST archive](https://archive.stsci.edu/missions-and-data/tess)
+
+As an external numerical check, we recovered all 15 published Sector 96 times with differences of 9.51 seconds RMS at 120-second cadence and 20.31 seconds at 20-second cadence. Sector 96 was available during model training. On 42 matched 2026 events, the median absolute change between cadence products was 14.04 seconds. They are observations from the same instrument. Refitting the profile with a second fixed pair of limb-darkening coefficients shifted the median absolute 2026 timing by 1.17 and 1.39 seconds at the respective cadences. This sensitivity check covers that specific pair of coefficients. The pilot's 19.8-second sensitivity came from changing a different assumption, its fixed transit duration. [Winn & Stefánsson, Table 3](https://doi.org/10.3847/PSJ/ae21db)
+
+## Forecast comparison
+
+| Forecast | 42 transits at 120 s, RMS error | 43 transits at 20 s, RMS error |
+| --- | ---: | ---: |
+| TESS-only constant period | 37.44 s | 39.83 s |
+| TESS-only quadratic | 40.29 s | 42.82 s |
+| Published light-travel-time model | 37.60 s | 39.99 s |
+| Published orbital-decay ephemeris | 38.04 s | 40.51 s |
+
+The TESS-only fits use the same 78 older 120-second midpoints with a 25-second minimum formal uncertainty. We evaluated both published ephemerides with their printed parameters and no fit to the 2026 sectors. The light-time model uses Equations 10 and 14 and the version-of-record Table 1, with the polynomial time measured in Julian years from BJD(TDB) 2457000. The quadratic timing law uses Equation 3 of Baştürk et al. Across the 15 external Sector 96 timestamps, these ephemerides give residual RMS values of 26.78 and 26.03 seconds respectively. [Winn & Stefánsson, light-travel time](https://doi.org/10.3847/PSJ/ae21db) · [Baştürk et al., orbital decay](https://doi.org/10.1093/mnras/staf1009)
+
+The local constant-period fit narrowly leads on both cadences. The spread across forecasts is small compared with the timing scatter, and the two published interpretations make nearly the same 2026 predictions. These are fixed point forecasts without propagated ephemeris uncertainty. Three sectors of new transit photometry do not measure the stellar radial-velocity drift or determine its contribution to the apparent period change.
+
+## Replay
+
+Verified with CPython 3.13.17 and the package versions in `requirements.txt`. Run from this directory.
+
+```sh
+python -m pip install -r requirements.txt
+python fetch_inputs.py inputs fits-manifest.json fast-fits-manifest.json
+python measure_wasp4_transits.py inputs wasp4-timing-pilot.replay.json
+python fit_limb_darkened.py inputs limb-darkened-results.replay.json --pilot wasp4-timing-pilot.replay.json
+python score_published_forecasts.py limb-darkened-results.replay.json published-forecast-results.replay.json
+python verify_results.py
+```
+
+Compare the replay JSONs with their saved equivalents. Depending on the BLAS library, floating-point quantities may differ slightly. The verifier uses the Python standard library to check file hashes and aggregate the saved rows independently.
+
+The light-time paper PDF has SHA-256 `5fa657b78fb96924c50fffdb06ea07d23985a4edf01e08c8d684e3cb5aad825c`. The orbital-decay paper PDF has SHA-256 `1c23eaf7fb0c616573f1801f0be27cc72f7fbe586be3f4432f26d10ea4fa3554`. [Light-time paper PDF](https://pure.uva.nl/ws/files/297612497/Orbital_Decay_Candidates_Reconsidered.pdf) · [Orbital-decay paper PDF](https://eprints.whiterose.ac.uk/id/eprint/227983/8/staf1009.pdf)
+
+OpenAI Codex assisted with archive retrieval, numerical fitting, verification and drafting under Aafimalek's direction.

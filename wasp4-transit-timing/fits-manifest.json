@@ -1,0 +1,50 @@
+[
+  {
+    "sector": 28,
+    "file": "tess2020212050318-s0028-0000000402026209-0190-s_lc.fits",
+    "sha256": "38d6cc7826e61450ddb7c1f9330d398c6910a11d2647fc6bf529aea0ea731fc4",
+    "uri": "mast:TESS/product/tess2020212050318-s0028-0000000402026209-0190-s_lc.fits"
+  },
+  {
+    "sector": 29,
+    "file": "tess2020238165205-s0029-0000000402026209-0193-s_lc.fits",
+    "sha256": "96b0306bd6ffdc043882633da1a21d0d9f425d13eacda32cb0dd86cf0662fc53",
+    "uri": "mast:TESS/product/tess2020238165205-s0029-0000000402026209-0193-s_lc.fits"
+  },
+  {
+    "sector": 2,
+    "file": "tess2018234235059-s0002-0000000402026209-0121-s_lc.fits",
+    "sha256": "5fa487ee43dba32c196901277234570f781e3d6ff82b8b1cab777617e3f6a783",
+    "uri": "mast:TESS/product/tess2018234235059-s0002-0000000402026209-0121-s_lc.fits"
+  },
+  {
+    "sector": 69,
+    "file": "tess2023237165326-s0069-0000000402026209-0264-s_lc.fits",
+    "sha256": "c04a54544fecca077af3d2b7ce68c9e9fa2b5c3a57e792dfd2200dc3ee2608f9",
+    "uri": "mast:TESS/product/tess2023237165326-s0069-0000000402026209-0264-s_lc.fits"
+  },
+  {
+    "sector": 96,
+    "file": "tess2025232030459-s0096-0000000402026209-0293-s_lc.fits",
+    "sha256": "d1ace67edeacd6e2f75bea99a6604851ebf33513ddbc63fa2913503a048ef0d6",
+    "uri": "mast:TESS/product/tess2025232030459-s0096-0000000402026209-0293-s_lc.fits"
+  },
+  {
+    "sector": 103,
+    "file": "tess2026111101500-s0103-0000000402026209-0305-s_lc.fits",
+    "sha256": "3d2f855cc85f3ef1b60a9d9860e749007dad46541e776371d25153cf0ccae9aa",
+    "uri": "mast:TESS/product/tess2026111101500-s0103-0000000402026209-0305-s_lc.fits"
+  },
+  {
+    "sector": 105,
+    "file": "tess2026164183000-s0105-0000000402026209-0307-s_lc.fits",
+    "sha256": "c1ad79c747756e8eeb90cc1682ecdb32d1b9d59e4e8d3a4b8010538122dd834f",
+    "uri": "mast:TESS/product/tess2026164183000-s0105-0000000402026209-0307-s_lc.fits"
+  },
+  {
+    "sector": 106,
+    "file": "tess2026192185000-s0106-0000000402026209-0308-s_lc.fits",
+    "sha256": "7a35968af4a63777a4e74aecbbb63ba986a0347f9d9d9ab84c1d52e7f8aa8f80",
+    "uri": "mast:TESS/product/tess2026192185000-s0106-0000000402026209-0308-s_lc.fits"
+  }
+]

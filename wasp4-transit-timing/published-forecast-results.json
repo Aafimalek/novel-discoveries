@@ -1,0 +1,996 @@
+{
+  "decay": {
+    "heldout": {
+      "120": {
+        "all": {
+          "count": 42,
+          "mean_seconds": 8.57416625429843,
+          "median_seconds": 8.620581950526685,
+          "rms_seconds": 38.04463207770809
+        },
+        "by_sector": {
+          "103": {
+            "count": 15,
+            "mean_seconds": 4.194058799184859,
+            "median_seconds": 6.524667417397723,
+            "rms_seconds": 36.14851617267928
+          },
+          "105": {
+            "count": 16,
+            "mean_seconds": 12.455719588979264,
+            "median_seconds": 8.620581950526685,
+            "rms_seconds": 34.78070559003059
+          },
+          "106": {
+            "count": 11,
+            "mean_seconds": 8.901144297190264,
+            "median_seconds": 27.10778365144506,
+            "rms_seconds": 44.552993199355875
+          }
+        },
+        "rows": [
+          {
+            "epoch": 2092,
+            "residual_seconds": 6.524667417397723,
+            "sector": 103
+          },
+          {
+            "epoch": 2093,
+            "residual_seconds": 10.66478032444138,
+            "sector": 103
+          },
+          {
+            "epoch": 2094,
+            "residual_seconds": -47.42876867239829,
+            "sector": 103
+          },
+          {
+            "epoch": 2095,
+            "residual_seconds": -34.29471165582072,
+            "sector": 103
+          },
+          {
+            "epoch": 2096,
+            "residual_seconds": 20.075656328117475,
+            "sector": 103
+          },
+          {
+            "epoch": 2097,
+            "residual_seconds": 5.413402133854106,
+            "sector": 103
+          },
+          {
+            "epoch": 2098,
+            "residual_seconds": -39.51596002152655,
+            "sector": 103
+          },
+          {
+            "epoch": 2099,
+            "residual_seconds": 17.18736551993061,
+            "sector": 103
+          },
+          {
+            "epoch": 2101,
+            "residual_seconds": 95.20002182980534,
+            "sector": 103
+          },
+          {
+            "epoch": 2102,
+            "residual_seconds": -36.56944361573551,
+            "sector": 103
+          },
+          {
+            "epoch": 2103,
+            "residual_seconds": 36.37381981825456,
+            "sector": 103
+          },
+          {
+            "epoch": 2104,
+            "residual_seconds": -2.4232979194493964,
+            "sector": 103
+          },
+          {
+            "epoch": 2106,
+            "residual_seconds": 32.105848522041924,
+            "sector": 103
+          },
+          {
+            "epoch": 2107,
+            "residual_seconds": 21.81452496733982,
+            "sector": 103
+          },
+          {
+            "epoch": 2108,
+            "residual_seconds": -22.217022988479584,
+            "sector": 103
+          },
+          {
+            "epoch": 2131,
+            "residual_seconds": 27.97340419201646,
+            "sector": 105
+          },
+          {
+            "epoch": 2132,
+            "residual_seconds": 18.086259727715515,
+            "sector": 105
+          },
+          {
+            "epoch": 2133,
+            "residual_seconds": -2.1722354547819123,
+            "sector": 105
+          },
+          {
+            "epoch": 2134,
+            "residual_seconds": 5.61280564579647,
+            "sector": 105
+          },
+          {
+            "epoch": 2135,
+            "residual_seconds": 76.90122553613037,
+            "sector": 105
+          },
+          {
+            "epoch": 2136,
+            "residual_seconds": -15.554211486596614,
+            "sector": 105
+          },
+          {
+            "epoch": 2137,
+            "residual_seconds": -11.522810475435108,
+            "sector": 105
+          },
+          {
+            "epoch": 2138,
+            "residual_seconds": 49.05552508716937,
+            "sector": 105
+          },
+          {
+            "epoch": 2139,
+            "residual_seconds": -7.24327293864917,
+            "sector": 105
+          },
+          {
+            "epoch": 2142,
+            "residual_seconds": 23.507421513204463,
+            "sector": 105
+          },
+          {
+            "epoch": 2143,
+            "residual_seconds": 9.18207008508034,
+            "sector": 105
+          },
+          {
+            "epoch": 2144,
+            "residual_seconds": 8.059093815973029,
+            "sector": 105
+          },
+          {
+            "epoch": 2146,
+            "residual_seconds": -36.98750761686824,
+            "sector": 105
+          },
+          {
+            "epoch": 2147,
+            "residual_seconds": 23.960246943170205,
+            "sector": 105
+          },
+          {
+            "epoch": 2148,
+            "residual_seconds": -41.15154988830909,
+            "sector": 105
+          },
+          {
+            "epoch": 2149,
+            "residual_seconds": 71.58504873805214,
+            "sector": 105
+          },
+          {
+            "epoch": 2153,
+            "residual_seconds": -69.7029007889796,
+            "sector": 106
+          },
+          {
+            "epoch": 2154,
+            "residual_seconds": -53.54142434662208,
+            "sector": 106
+          },
+          {
+            "epoch": 2156,
+            "residual_seconds": 48.973286122782156,
+            "sector": 106
+          },
+          {
+            "epoch": 2157,
+            "residual_seconds": 27.10778365144506,
+            "sector": 106
+          },
+          {
+            "epoch": 2158,
+            "residual_seconds": -28.691008599707857,
+            "sector": 106
+          },
+          {
+            "epoch": 2160,
+            "residual_seconds": 2.9989596689119935,
+            "sector": 106
+          },
+          {
+            "epoch": 2164,
+            "residual_seconds": -15.176541003165767,
+            "sector": 106
+          },
+          {
+            "epoch": 2167,
+            "residual_seconds": 34.76545772573445,
+            "sector": 106
+          },
+          {
+            "epoch": 2168,
+            "residual_seconds": 75.21155777794775,
+            "sector": 106
+          },
+          {
+            "epoch": 2169,
+            "residual_seconds": 28.96059339400381,
+            "sector": 106
+          },
+          {
+            "epoch": 2170,
+            "residual_seconds": 47.006823666743,
+            "sector": 106
+          }
+        ]
+      },
+      "20": {
+        "all": {
+          "count": 43,
+          "mean_seconds": 9.707701484994898,
+          "median_seconds": 11.013956004171632,
+          "rms_seconds": 40.51408724187175
+        },
+        "by_sector": {
+          "103": {
+            "count": 15,
+            "mean_seconds": 0.7966010790551081,
+            "median_seconds": 2.4199802574003115,
+            "rms_seconds": 37.194488041288004
+          },
+          "105": {
+            "count": 17,
+            "mean_seconds": 17.6549812355969,
+            "median_seconds": 12.229507302981801,
+            "rms_seconds": 36.62567097649054
+          },
+          "106": {
+            "count": 11,
+            "mean_seconds": 9.577042423982427,
+            "median_seconds": 18.098762174486183,
+            "rms_seconds": 49.565291302459784
+          }
+        },
+        "rows": [
+          {
+            "epoch": 2092,
+            "residual_seconds": 2.4199802574003115,
+            "sector": 103
+          },
+          {
+            "epoch": 2093,
+            "residual_seconds": 11.013956004171632,
+            "sector": 103
+          },
+          {
+            "epoch": 2094,
+            "residual_seconds": -36.073177243815735,
+            "sector": 103
+          },
+          {
+            "epoch": 2095,
+            "residual_seconds": -37.25701634539291,
+            "sector": 103
+          },
+          {
+            "epoch": 2096,
+            "residual_seconds": 1.8933953891973943,
+            "sector": 103
+          },
+          {
+            "epoch": 2097,
+            "residual_seconds": -20.50673205521889,
+            "sector": 103
+          },
+          {
+            "epoch": 2098,
+            "residual_seconds": -46.006523177493364,
+            "sector": 103
+          },
+          {
+            "epoch": 2099,
+            "residual_seconds": 34.65836702089291,
+            "sector": 103
+          },
+          {
+            "epoch": 2101,
+            "residual_seconds": 95.9376995859202,
+            "sector": 103
+          },
+          {
+            "epoch": 2102,
+            "residual_seconds": -21.03693012613803,
+            "sector": 103
+          },
+          {
+            "epoch": 2103,
+            "residual_seconds": 22.273373816278763,
+            "sector": 103
+          },
+          {
+            "epoch": 2104,
+            "residual_seconds": 16.806156249367632,
+            "sector": 103
+          },
+          {
+            "epoch": 2106,
+            "residual_seconds": 11.91323525563348,
+            "sector": 103
+          },
+          {
+            "epoch": 2107,
+            "residual_seconds": 28.7968932534568,
+            "sector": 103
+          },
+          {
+            "epoch": 2108,
+            "residual_seconds": -52.88366169843357,
+            "sector": 103
+          },
+          {
+            "epoch": 2131,
+            "residual_seconds": 20.718466630205512,
+            "sector": 105
+          },
+          {
+            "epoch": 2132,
+            "residual_seconds": 12.229507302981801,
+            "sector": 105
+          },
+          {
+            "epoch": 2133,
+            "residual_seconds": 39.906922134105116,
+            "sector": 105
+          },
+          {
+            "epoch": 2134,
+            "residual_seconds": -16.126396527397446,
+            "sector": 105
+          },
+          {
+            "epoch": 2135,
+            "residual_seconds": 76.59188843972515,
+            "sector": 105
+          },
+          {
+            "epoch": 2136,
+            "residual_seconds": 6.925802933983505,
+            "sector": 105
+          },
+          {
+            "epoch": 2137,
+            "residual_seconds": -17.528188187861815,
+            "sector": 105
+          },
+          {
+            "epoch": 2138,
+            "residual_seconds": 53.37198713386897,
+            "sector": 105
+          },
+          {
+            "epoch": 2139,
+            "residual_seconds": -3.175856513553299,
+            "sector": 105
+          },
+          {
+            "epoch": 2142,
+            "residual_seconds": 21.016687122755684,
+            "sector": 105
+          },
+          {
+            "epoch": 2143,
+            "residual_seconds": -6.8488815013552085,
+            "sector": 105
+          },
+          {
+            "epoch": 2144,
+            "residual_seconds": 63.327323776320554,
+            "sector": 105
+          },
+          {
+            "epoch": 2145,
+            "residual_seconds": 66.15597901982255,
+            "sector": 105
+          },
+          {
+            "epoch": 2146,
+            "residual_seconds": -3.1136768317082897,
+            "sector": 105
+          },
+          {
+            "epoch": 2147,
+            "residual_seconds": -13.717640371760353,
+            "sector": 105
+          },
+          {
+            "epoch": 2148,
+            "residual_seconds": -33.11133162060287,
+            "sector": 105
+          },
+          {
+            "epoch": 2149,
+            "residual_seconds": 33.51208806561772,
+            "sector": 105
+          },
+          {
+            "epoch": 2153,
+            "residual_seconds": -72.51653995772358,
+            "sector": 106
+          },
+          {
+            "epoch": 2154,
+            "residual_seconds": -40.021644483204,
+            "sector": 106
+          },
+          {
+            "epoch": 2156,
+            "residual_seconds": 29.986925979028456,
+            "sector": 106
+          },
+          {
+            "epoch": 2157,
+            "residual_seconds": 18.098762174486183,
+            "sector": 106
+          },
+          {
+            "epoch": 2158,
+            "residual_seconds": -34.946240289718844,
+            "sector": 106
+          },
+          {
+            "epoch": 2160,
+            "residual_seconds": -15.440951203345321,
+            "sector": 106
+          },
+          {
+            "epoch": 2164,
+            "residual_seconds": -1.2021488713799044,
+            "sector": 106
+          },
+          {
+            "epoch": 2167,
+            "residual_seconds": 35.10119907441549,
+            "sector": 106
+          },
+          {
+            "epoch": 2168,
+            "residual_seconds": 115.97715324314777,
+            "sector": 106
+          },
+          {
+            "epoch": 2169,
+            "residual_seconds": 47.82474130333867,
+            "sector": 106
+          },
+          {
+            "epoch": 2170,
+            "residual_seconds": 22.486209694761783,
+            "sector": 106
+          }
+        ]
+      }
+    },
+    "published_sector_96": {
+      "count": 15,
+      "mean_seconds": 1.711554877110757,
+      "median_seconds": -3.0683258766657673,
+      "rms_seconds": 26.03457894287703
+    },
+    "source": "https://doi.org/10.1093/mnras/staf1009",
+    "version": "equation 3"
+  },
+  "light_time": {
+    "heldout": {
+      "120": {
+        "all": {
+          "count": 42,
+          "mean_seconds": 6.89889648035335,
+          "median_seconds": 6.667467387160286,
+          "rms_seconds": 37.60009563459114
+        },
+        "by_sector": {
+          "103": {
+            "count": 15,
+            "mean_seconds": 3.6527609353652224,
+            "median_seconds": 6.247533723944798,
+            "rms_seconds": 36.0515827831606
+          },
+          "105": {
+            "count": 16,
+            "mean_seconds": 10.485103655992134,
+            "median_seconds": 6.507316563511267,
+            "rms_seconds": 34.14897516911765
+          },
+          "106": {
+            "count": 11,
+            "mean_seconds": 6.109143604408018,
+            "median_seconds": 24.486867879750207,
+            "rms_seconds": 43.925590650030344
+          }
+        },
+        "rows": [
+          {
+            "epoch": 2092,
+            "residual_seconds": 6.247533723944798,
+            "sector": 103
+          },
+          {
+            "epoch": 2093,
+            "residual_seconds": 10.35348099831026,
+            "sector": 103
+          },
+          {
+            "epoch": 2094,
+            "residual_seconds": -47.77429170208052,
+            "sector": 103
+          },
+          {
+            "epoch": 2095,
+            "residual_seconds": -34.67451638134662,
+            "sector": 103
+          },
+          {
+            "epoch": 2096,
+            "residual_seconds": 19.661511678714305,
+            "sector": 103
+          },
+          {
+            "epoch": 2097,
+            "residual_seconds": 4.964859489700757,
+            "sector": 103
+          },
+          {
+            "epoch": 2098,
+            "residual_seconds": -39.998958888463676,
+            "sector": 103
+          },
+          {
+            "epoch": 2099,
+            "residual_seconds": 16.66985196643509,
+            "sector": 103
+          },
+          {
+            "epoch": 2101,
+            "residual_seconds": 94.61330398335122,
+            "sector": 103
+          },
+          {
+            "epoch": 2102,
+            "residual_seconds": -37.190851068589836,
+            "sector": 103
+          },
+          {
+            "epoch": 2103,
+            "residual_seconds": 35.717663980904035,
+            "sector": 103
+          },
+          {
+            "epoch": 2104,
+            "residual_seconds": -3.1142605264903978,
+            "sector": 103
+          },
+          {
+            "epoch": 2106,
+            "residual_seconds": 31.345096277073026,
+            "sector": 103
+          },
+          {
+            "epoch": 2107,
+            "residual_seconds": 21.018790011294186,
+            "sector": 103
+          },
+          {
+            "epoch": 2108,
+            "residual_seconds": -23.04779951227829,
+            "sector": 103
+          },
+          {
+            "epoch": 2131,
+            "residual_seconds": 26.3203295704443,
+            "sector": 105
+          },
+          {
+            "epoch": 2132,
+            "residual_seconds": 16.396717069437727,
+            "sector": 105
+          },
+          {
+            "epoch": 2133,
+            "residual_seconds": -3.8983061065664515,
+            "sector": 105
+          },
+          {
+            "epoch": 2134,
+            "residual_seconds": 3.8501468079630286,
+            "sector": 105
+          },
+          {
+            "epoch": 2135,
+            "residual_seconds": 75.10191816254519,
+            "sector": 105
+          },
+          {
+            "epoch": 2136,
+            "residual_seconds": -17.39022750989534,
+            "sector": 105
+          },
+          {
+            "epoch": 2137,
+            "residual_seconds": -13.395595576730557,
+            "sector": 105
+          },
+          {
+            "epoch": 2138,
+            "residual_seconds": 47.145910558174364,
+            "sector": 105
+          },
+          {
+            "epoch": 2139,
+            "residual_seconds": -9.189777245046571,
+            "sector": 105
+          },
+          {
+            "epoch": 2142,
+            "residual_seconds": 21.449884597677737,
+            "sector": 105
+          },
+          {
+            "epoch": 2143,
+            "residual_seconds": 7.0874010503757745,
+            "sector": 105
+          },
+          {
+            "epoch": 2144,
+            "residual_seconds": 5.92723207664676,
+            "sector": 105
+          },
+          {
+            "epoch": 2146,
+            "residual_seconds": -39.19393722899258,
+            "sector": 105
+          },
+          {
+            "epoch": 2147,
+            "residual_seconds": 21.716442162869498,
+            "sector": 105
+          },
+          {
+            "epoch": 2148,
+            "residual_seconds": -43.4327907365514,
+            "sector": 105
+          },
+          {
+            "epoch": 2149,
+            "residual_seconds": 69.26631084352266,
+            "sector": 105
+          },
+          {
+            "epoch": 2153,
+            "residual_seconds": -72.17223775223829,
+            "sector": 106
+          },
+          {
+            "epoch": 2154,
+            "residual_seconds": -56.04856395511888,
+            "sector": 106
+          },
+          {
+            "epoch": 2156,
+            "residual_seconds": 46.39035718864761,
+            "sector": 106
+          },
+          {
+            "epoch": 2157,
+            "residual_seconds": 24.486867879750207,
+            "sector": 106
+          },
+          {
+            "epoch": 2158,
+            "residual_seconds": -31.349972501629964,
+            "sector": 106
+          },
+          {
+            "epoch": 2160,
+            "residual_seconds": 0.2637148427311331,
+            "sector": 106
+          },
+          {
+            "epoch": 2164,
+            "residual_seconds": -18.065087668946944,
+            "sector": 106
+          },
+          {
+            "epoch": 2167,
+            "residual_seconds": 31.761285665561445,
+            "sector": 106
+          },
+          {
+            "epoch": 2168,
+            "residual_seconds": 72.16871994605754,
+            "sector": 106
+          },
+          {
+            "epoch": 2169,
+            "residual_seconds": 25.87902779050637,
+            "sector": 106
+          },
+          {
+            "epoch": 2170,
+            "residual_seconds": 43.88646821316797,
+            "sector": 106
+          }
+        ]
+      },
+      "20": {
+        "all": {
+          "count": 43,
+          "mean_seconds": 8.020946934012436,
+          "median_seconds": 10.539964644704014,
+          "rms_seconds": 39.990434574023055
+        },
+        "by_sector": {
+          "103": {
+            "count": 15,
+            "mean_seconds": 0.2553032152354717,
+            "median_seconds": 2.142846563947387,
+            "rms_seconds": 37.15889883428795
+          },
+          "105": {
+            "count": 17,
+            "mean_seconds": 15.672688875929452,
+            "median_seconds": 10.539964644704014,
+            "rms_seconds": 35.7364489628009
+          },
+          "106": {
+            "count": 11,
+            "mean_seconds": 6.785041731200181,
+            "median_seconds": 15.477846402791329,
+            "rms_seconds": 48.938503241191164
+          }
+        },
+        "rows": [
+          {
+            "epoch": 2092,
+            "residual_seconds": 2.142846563947387,
+            "sector": 103
+          },
+          {
+            "epoch": 2093,
+            "residual_seconds": 10.702656678040512,
+            "sector": 103
+          },
+          {
+            "epoch": 2094,
+            "residual_seconds": -36.41870027349796,
+            "sector": 103
+          },
+          {
+            "epoch": 2095,
+            "residual_seconds": -37.63682107091881,
+            "sector": 103
+          },
+          {
+            "epoch": 2096,
+            "residual_seconds": 1.4792507397942245,
+            "sector": 103
+          },
+          {
+            "epoch": 2097,
+            "residual_seconds": -20.95527469937224,
+            "sector": 103
+          },
+          {
+            "epoch": 2098,
+            "residual_seconds": -46.48952204443049,
+            "sector": 103
+          },
+          {
+            "epoch": 2099,
+            "residual_seconds": 34.14085346739739,
+            "sector": 103
+          },
+          {
+            "epoch": 2101,
+            "residual_seconds": 95.35098173946608,
+            "sector": 103
+          },
+          {
+            "epoch": 2102,
+            "residual_seconds": -21.65833757899236,
+            "sector": 103
+          },
+          {
+            "epoch": 2103,
+            "residual_seconds": 21.617217978928238,
+            "sector": 103
+          },
+          {
+            "epoch": 2104,
+            "residual_seconds": 16.11519364232663,
+            "sector": 103
+          },
+          {
+            "epoch": 2106,
+            "residual_seconds": 11.152483010664582,
+            "sector": 103
+          },
+          {
+            "epoch": 2107,
+            "residual_seconds": 28.001158297411166,
+            "sector": 103
+          },
+          {
+            "epoch": 2108,
+            "residual_seconds": -53.714438222232275,
+            "sector": 103
+          },
+          {
+            "epoch": 2131,
+            "residual_seconds": 19.065392008633353,
+            "sector": 105
+          },
+          {
+            "epoch": 2132,
+            "residual_seconds": 10.539964644704014,
+            "sector": 105
+          },
+          {
+            "epoch": 2133,
+            "residual_seconds": 38.18085148232058,
+            "sector": 105
+          },
+          {
+            "epoch": 2134,
+            "residual_seconds": -17.889055365230888,
+            "sector": 105
+          },
+          {
+            "epoch": 2135,
+            "residual_seconds": 74.79258106613997,
+            "sector": 105
+          },
+          {
+            "epoch": 2136,
+            "residual_seconds": 5.089786910684779,
+            "sector": 105
+          },
+          {
+            "epoch": 2137,
+            "residual_seconds": -19.400973289157264,
+            "sector": 105
+          },
+          {
+            "epoch": 2138,
+            "residual_seconds": 51.46237260487396,
+            "sector": 105
+          },
+          {
+            "epoch": 2139,
+            "residual_seconds": -5.1223608199507,
+            "sector": 105
+          },
+          {
+            "epoch": 2142,
+            "residual_seconds": 18.95915020722896,
+            "sector": 105
+          },
+          {
+            "epoch": 2143,
+            "residual_seconds": -8.943550536059774,
+            "sector": 105
+          },
+          {
+            "epoch": 2144,
+            "residual_seconds": 61.195462036994286,
+            "sector": 105
+          },
+          {
+            "epoch": 2145,
+            "residual_seconds": 63.986863833270036,
+            "sector": 105
+          },
+          {
+            "epoch": 2146,
+            "residual_seconds": -5.320106443832628,
+            "sector": 105
+          },
+          {
+            "epoch": 2147,
+            "residual_seconds": -15.96144515206106,
+            "sector": 105
+          },
+          {
+            "epoch": 2148,
+            "residual_seconds": -35.392572468845174,
+            "sector": 105
+          },
+          {
+            "epoch": 2149,
+            "residual_seconds": 31.19335017108824,
+            "sector": 105
+          },
+          {
+            "epoch": 2153,
+            "residual_seconds": -74.98587692098226,
+            "sector": 106
+          },
+          {
+            "epoch": 2154,
+            "residual_seconds": -42.5287840917008,
+            "sector": 106
+          },
+          {
+            "epoch": 2156,
+            "residual_seconds": 27.403997044893913,
+            "sector": 106
+          },
+          {
+            "epoch": 2157,
+            "residual_seconds": 15.477846402791329,
+            "sector": 106
+          },
+          {
+            "epoch": 2158,
+            "residual_seconds": -37.60520419164095,
+            "sector": 106
+          },
+          {
+            "epoch": 2160,
+            "residual_seconds": -18.17619602952618,
+            "sector": 106
+          },
+          {
+            "epoch": 2164,
+            "residual_seconds": -4.090695537161082,
+            "sector": 106
+          },
+          {
+            "epoch": 2167,
+            "residual_seconds": 32.097027014242485,
+            "sector": 106
+          },
+          {
+            "epoch": 2168,
+            "residual_seconds": 112.93431541125756,
+            "sector": 106
+          },
+          {
+            "epoch": 2169,
+            "residual_seconds": 44.74317569984123,
+            "sector": 106
+          },
+          {
+            "epoch": 2170,
+            "residual_seconds": 19.365854241186753,
+            "sector": 106
+          }
+        ]
+      }
+    },
+    "published_sector_96": {
+      "count": 15,
+      "mean_seconds": 6.561447342101019,
+      "median_seconds": 1.7376135539961979,
+      "rms_seconds": 26.78299302554055
+    },
+    "source": "https://doi.org/10.3847/PSJ/ae21db",
+    "version": "equations 10 and 14, rounded Table 1"
+  }
+}
