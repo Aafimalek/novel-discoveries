@@ -34,6 +34,14 @@ Using the same sites and paired years, we recalculated site slopes using the The
 python check_trend_sensitivity.py inputs/ukbms-2024.zip matched-phenology-results.json trend-sensitivity.replay.json
 ```
 
+## Sensitivity to a common calendar window
+
+We also fit the same paired dates over 1990–2024, requiring data in the first and last five years of that window. Requiring at least 25 or 30 paired years retained 113 or 79 Orange-tip sites. Four of the eight window combinations of coverage threshold, slope estimator and spatial block size stayed within the exploratory ±1 day/decade margin. For the 30-year subset the Theil–Sen estimate was −0.55 days/decade. Its interval was [−1.14, −0.01] with 100 km blocks and [−0.93, −0.01] with 200 km blocks. Fitting the full time series on these same sites kept all four ordinary-least-squares intervals inside the margin. Neither of the other species met the margin on the restricted calendar window. This check qualifies the full-record Orange-tip finding and shares the same UKBMS data.
+
+```sh
+python check_butterfly_calendar_window.py inputs/ukbms-2024.zip matched-phenology-results.json calendar-window.replay.json
+```
+
 ## Survey-effort experiment
 
 We joined counts to confirmed visits in the Natural England LTMN006 workbooks. We selected April–June site-years with at least nine distinct confirmed visit dates, a first visit within the first 12 days of April, a visit at day 80 or later, and at least three dates with positive counts. A missing count on a confirmed visit was treated as zero. The peak is the earliest date with the maximum count. Three Orange-tip positive count keys had no matching confirmed visit and were excluded from the calculation.

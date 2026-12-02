@@ -1,6 +1,7 @@
 """Check artifact hashes and recompute reported summaries from the saved site rows."""
 from hashlib import sha256
 import json
+from statistics import median
 from math import isclose
 from pathlib import Path
 from statistics import mean, median
@@ -60,3 +61,29 @@ for species, values in sensitivity["species"].items():
         expected = species == "Anthocharis cardamines" or (species == "Callophrys rubi" and estimator == "theil_sen")
         assert fit["within_one_day_per_decade"] == expected == (-1 < lo < hi < 1)
 print("VERIFIED: matched sites and trend sensitivity in each species")
+
+
+window = json.loads((ROOT / "calendar-window-results.json").read_bytes())
+assert window["years"] == [1990, 2024]
+assert window["draws"] == 10000 and window["seed"] == 20261202
+
+for name, expected in (("Anthocharis cardamines", (113, 79)), ("Callophrys rubi", (29, 18)), ("Erynnis tages", (38, 29))):
+    result = window["species"][name]
+    assert len({row["site"] for row in result["sites"]}) == expected[0]
+    for row in result["sites"]:
+        assert 1990 <= row["first_year"] <= 1994 and 2020 <= row["last_year"] <= 2024
+    for minimum, count in zip((25, 30), expected):
+        chosen = [row for row in result["sites"] if row["n"] >= minimum]
+        fit = result["fits"][str(minimum)]
+        assert len(chosen) == fit["sites"] == count
+        for key, record in fit["intervals"].items():
+            assert median(row[key.rsplit("_", 1)[0]] for row in chosen) == record["median"]
+            lo, hi = record["interval"]
+            assert record["within_one_day_per_decade"] == (-1 < lo < hi < 1)
+        passing = {key for key, record in fit["intervals"].items() if record["within_one_day_per_decade"]}
+        if name == "Anthocharis cardamines":
+            assert sum("_window_" in key for key in passing) == 2
+            assert {"ols_full_100km", "ols_full_200km"} <= passing
+        else:
+            assert not any("_window_" in key for key in passing)
+print("VERIFIED: fixed-window site cohorts and the sensitivity of the one-day margin")

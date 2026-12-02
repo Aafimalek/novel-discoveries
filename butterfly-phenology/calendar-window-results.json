@@ -1,0 +1,2183 @@
+{
+  "draws": 10000,
+  "seed": 20261202,
+  "source_sha256": "a1df84dbc484574d1cea3ea9ca42f530ba3b4f13d9216b391185479f60e5d8c1",
+  "species": {
+    "Anthocharis cardamines": {
+      "fits": {
+        "25": {
+          "intervals": {
+            "ols_full_100km": {
+              "blocks": 18,
+              "interval": [
+                -0.8173630122570241,
+                0.4829138044417265
+              ],
+              "median": -0.2536747273589386,
+              "within_one_day_per_decade": true
+            },
+            "ols_full_200km": {
+              "blocks": 8,
+              "interval": [
+                -0.797464991247832,
+                0.8894659634090005
+              ],
+              "median": -0.2536747273589386,
+              "within_one_day_per_decade": true
+            },
+            "ols_window_100km": {
+              "blocks": 18,
+              "interval": [
+                -1.036226131283199,
+                0.6134453781512605
+              ],
+              "median": -0.23395721925133683,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_200km": {
+              "blocks": 8,
+              "interval": [
+                -0.9010674745012941,
+                0.848708570693199
+              ],
+              "median": -0.23395721925133683,
+              "within_one_day_per_decade": true
+            },
+            "theil_sen_window_100km": {
+              "blocks": 18,
+              "interval": [
+                -1.1363636363636365,
+                -0.023529411764705854
+              ],
+              "median": -0.5882352941176471,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_200km": {
+              "blocks": 8,
+              "interval": [
+                -0.9028939056112972,
+                -0.014285714285714457
+              ],
+              "median": -0.5882352941176471,
+              "within_one_day_per_decade": true
+            }
+          },
+          "sites": 113
+        },
+        "30": {
+          "intervals": {
+            "ols_full_100km": {
+              "blocks": 17,
+              "interval": [
+                -0.7497924928526314,
+                0.6754900739720474
+              ],
+              "median": -0.23395721925133683,
+              "within_one_day_per_decade": true
+            },
+            "ols_full_200km": {
+              "blocks": 8,
+              "interval": [
+                -0.5798319327731092,
+                0.9029441286770483
+              ],
+              "median": -0.23395721925133683,
+              "within_one_day_per_decade": true
+            },
+            "ols_window_100km": {
+              "blocks": 17,
+              "interval": [
+                -0.9606986899563319,
+                0.7375347697928343
+              ],
+              "median": -0.036245051911951265,
+              "within_one_day_per_decade": true
+            },
+            "ols_window_200km": {
+              "blocks": 8,
+              "interval": [
+                -0.8366014777395209,
+                1.0128248493531835
+              ],
+              "median": -0.036245051911951265,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_100km": {
+              "blocks": 17,
+              "interval": [
+                -1.1363636363636365,
+                -0.014285714285714457
+              ],
+              "median": -0.5462962962962964,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_200km": {
+              "blocks": 8,
+              "interval": [
+                -0.927536231884058,
+                -0.014285714285714457
+              ],
+              "median": -0.5462962962962964,
+              "within_one_day_per_decade": true
+            }
+          },
+          "sites": 79
+        }
+      },
+      "sites": [
+        {
+          "first_year": 1990,
+          "grid": "TL",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -2.63311333172656,
+          "ols_window": -4.234828949630509,
+          "site": 1,
+          "theil_sen_window": -5.371428571428572
+        },
+        {
+          "first_year": 1990,
+          "grid": "TF",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 2.0053370866793543,
+          "ols_window": 1.7542012382596974,
+          "site": 3,
+          "theil_sen_window": -0.41511387163561064
+        },
+        {
+          "first_year": 1990,
+          "grid": "TL",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -1.4377994997036225,
+          "ols_window": -4.865917352609327,
+          "site": 4,
+          "theil_sen_window": -4.75
+        },
+        {
+          "first_year": 1990,
+          "grid": "SX",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": -2.0252872599177763,
+          "ols_window": 2.0454647693021593,
+          "site": 6,
+          "theil_sen_window": 1.9117647058823528
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -0.11713378967941512,
+          "ols_window": -2.5522023129640723,
+          "site": 8,
+          "theil_sen_window": -2.1428571428571432
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2021,
+          "n": 29,
+          "ols_full": -1.3963519590701106,
+          "ols_window": 2.657731958762961,
+          "site": 9,
+          "theil_sen_window": 0.9523809523809523
+        },
+        {
+          "first_year": 1990,
+          "grid": "SS",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -1.9802125424659716,
+          "ols_window": 0.5156130184521901,
+          "site": 10,
+          "theil_sen_window": -1.2547892720306515
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": -0.10909245395809553,
+          "ols_window": -0.9903213047624875,
+          "site": 12,
+          "theil_sen_window": 0.7065217391304346
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -0.8649043866424262,
+          "ols_window": -3.081883316274347,
+          "site": 14,
+          "theil_sen_window": -4.137931034482759
+        },
+        {
+          "first_year": 1990,
+          "grid": "SP",
+          "last_year": 2022,
+          "n": 31,
+          "ols_full": 0.9029441286770483,
+          "ols_window": -0.8317666964327854,
+          "site": 15,
+          "theil_sen_window": -1.1363636363636365
+        },
+        {
+          "first_year": 1990,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -1.4220701804335185,
+          "ols_window": -1.6182173990392794,
+          "site": 16,
+          "theil_sen_window": -1.2169312169312168
+        },
+        {
+          "first_year": 1990,
+          "grid": "TF",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": -2.9074652175588955,
+          "ols_window": -1.936917072740596,
+          "site": 21,
+          "theil_sen_window": -2.7543859649122804
+        },
+        {
+          "first_year": 1990,
+          "grid": "TL",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -1.8521767279638173,
+          "ols_window": -1.890129920857087,
+          "site": 25,
+          "theil_sen_window": -2.270238095238095
+        },
+        {
+          "first_year": 1990,
+          "grid": "TL",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 2.56022464029923,
+          "ols_window": 0.8214293432454454,
+          "site": 27,
+          "theil_sen_window": 0.47619047619047616
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -1.2889774547024735,
+          "ols_window": -1.036226131283199,
+          "site": 29,
+          "theil_sen_window": -0.30364372469635637
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 27,
+          "ols_full": -1.5271893122898028,
+          "ols_window": -1.5099586621570946,
+          "site": 30,
+          "theil_sen_window": -1.9377990430622007
+        },
+        {
+          "first_year": 1990,
+          "grid": "SP",
+          "last_year": 2022,
+          "n": 27,
+          "ols_full": -2.93779916488437,
+          "ols_window": -2.589393517228541,
+          "site": 31,
+          "theil_sen_window": -3.214285714285714
+        },
+        {
+          "first_year": 1990,
+          "grid": "TR",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": 2.2108813660559,
+          "ols_window": 3.6976661321931723,
+          "site": 32,
+          "theil_sen_window": 2.8787878787878785
+        },
+        {
+          "first_year": 1990,
+          "grid": "TL",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 1.7762651332710684,
+          "ols_window": 2.78486010830339,
+          "site": 34,
+          "theil_sen_window": 3.137254901960784
+        },
+        {
+          "first_year": 1990,
+          "grid": "TG",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -0.5886935730852683,
+          "ols_window": 0.21288515406162478,
+          "site": 36,
+          "theil_sen_window": -0.014285714285714457
+        },
+        {
+          "first_year": 1990,
+          "grid": "TF",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -0.797464991247832,
+          "ols_window": -1.0575775656324582,
+          "site": 39,
+          "theil_sen_window": -1.85267094017094
+        },
+        {
+          "first_year": 1990,
+          "grid": "TF",
+          "last_year": 2023,
+          "n": 31,
+          "ols_full": -2.640808720888673,
+          "ols_window": -1.7132732999514309,
+          "site": 45,
+          "theil_sen_window": -0.5882352941176471
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -1.3795349627573525,
+          "ols_window": -1.0642489917802975,
+          "site": 48,
+          "theil_sen_window": -0.927536231884058
+        },
+        {
+          "first_year": 1990,
+          "grid": "NH",
+          "last_year": 2024,
+          "n": 27,
+          "ols_full": 1.2122167774489458,
+          "ols_window": -0.6771077041645146,
+          "site": 51,
+          "theil_sen_window": -0.7142857142857142
+        },
+        {
+          "first_year": 1990,
+          "grid": "NH",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": 1.2268446009440654,
+          "ols_window": -0.9606986899563319,
+          "site": 61,
+          "theil_sen_window": -0.39772727272727293
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 25,
+          "ols_full": -1.5850189633375464,
+          "ols_window": -0.8910847347804198,
+          "site": 62,
+          "theil_sen_window": -1.4850427350427353
+        },
+        {
+          "first_year": 1990,
+          "grid": "TL",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -0.8372610332662163,
+          "ols_window": -1.6837128819949223,
+          "site": 65,
+          "theil_sen_window": -0.4629629629629628
+        },
+        {
+          "first_year": 1990,
+          "grid": "SD",
+          "last_year": 2023,
+          "n": 34,
+          "ols_full": 1.419673142152328,
+          "ols_window": 1.440794499618029,
+          "site": 72,
+          "theil_sen_window": -0.326797385620915
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": -0.5108534169693382,
+          "ols_window": -3.514485413290169,
+          "site": 83,
+          "theil_sen_window": -2.384615384615385
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 0.5910777985875342,
+          "ols_window": 1.0107842758300798,
+          "site": 84,
+          "theil_sen_window": 1.2082566556250762
+        },
+        {
+          "first_year": 1992,
+          "grid": "SK",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 1.8512358691692077,
+          "ols_window": 1.3701330704780683,
+          "site": 85,
+          "theil_sen_window": 0.8080808080808077
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -3.031144002466852,
+          "ols_window": -2.484593837535014,
+          "site": 86,
+          "theil_sen_window": -2.6
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2022,
+          "n": 29,
+          "ols_full": 1.9275333695419172,
+          "ols_window": 7.018404907975368,
+          "site": 89,
+          "theil_sen_window": 6.875
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": 4.15755375593399,
+          "ols_window": 4.07369789550668,
+          "site": 91,
+          "theil_sen_window": 3.723076923076923
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 25,
+          "ols_full": 0.4829138044417265,
+          "ols_window": -4.198956562518345,
+          "site": 93,
+          "theil_sen_window": -4.083333333333333
+        },
+        {
+          "first_year": 1990,
+          "grid": "SO",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -1.6847757561138281,
+          "ols_window": -1.9170829170828334,
+          "site": 95,
+          "theil_sen_window": -3.4226190476190474
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": 3.643291650295981,
+          "ols_window": 0.8959498274895648,
+          "site": 102,
+          "theil_sen_window": 0.2700534759358289
+        },
+        {
+          "first_year": 1990,
+          "grid": "TF",
+          "last_year": 2024,
+          "n": 27,
+          "ols_full": -3.071703649367386,
+          "ols_window": -0.3011221441833398,
+          "site": 104,
+          "theil_sen_window": -1.0714285714285716
+        },
+        {
+          "first_year": 1990,
+          "grid": "TR",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": 0.2428002450980351,
+          "ols_window": 1.2005816991187714,
+          "site": 106,
+          "theil_sen_window": 1.0166666666666668
+        },
+        {
+          "first_year": 1990,
+          "grid": "TM",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 1.7687264965951868,
+          "ols_window": 2.0110557733743066,
+          "site": 113,
+          "theil_sen_window": 2.264957264957265
+        },
+        {
+          "first_year": 1990,
+          "grid": "SP",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": -0.9835747542679769,
+          "ols_window": -1.386138613861386,
+          "site": 115,
+          "theil_sen_window": -0.8858695652173915
+        },
+        {
+          "first_year": 1990,
+          "grid": "SP",
+          "last_year": 2022,
+          "n": 33,
+          "ols_full": -0.4385964912280702,
+          "ols_window": 1.5307486631016043,
+          "site": 117,
+          "theil_sen_window": 1.0679374389051808
+        },
+        {
+          "first_year": 1990,
+          "grid": "TR",
+          "last_year": 2023,
+          "n": 29,
+          "ols_full": -2.3808845378870043,
+          "ols_window": -1.9370309155444259,
+          "site": 119,
+          "theil_sen_window": -2.578134009918118
+        },
+        {
+          "first_year": 1990,
+          "grid": "NY",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": 4.672618445796976,
+          "ols_window": 5.402390620010082,
+          "site": 128,
+          "theil_sen_window": 5.156862745098039
+        },
+        {
+          "first_year": 1991,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 25,
+          "ols_full": -4.584775086505193,
+          "ols_window": -4.584775086505193,
+          "site": 129,
+          "theil_sen_window": -5.31818181818182
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 3.5456768170705164,
+          "ols_window": 4.360909938562672,
+          "site": 130,
+          "theil_sen_window": 4.533416875522139
+        },
+        {
+          "first_year": 1990,
+          "grid": "SY",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -1.2458734757124876,
+          "ols_window": -1.4336284874623786,
+          "site": 133,
+          "theil_sen_window": -1.9072881141846656
+        },
+        {
+          "first_year": 1990,
+          "grid": "SX",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": 2.485703100412233,
+          "ols_window": 3.0052588162507865,
+          "site": 134,
+          "theil_sen_window": 3.1828703703703702
+        },
+        {
+          "first_year": 1991,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -1.7709963770099333,
+          "ols_window": -1.7709963770099333,
+          "site": 136,
+          "theil_sen_window": -1.575757575757576
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -0.37592089032461296,
+          "ols_window": -1.0449919889144814,
+          "site": 158,
+          "theil_sen_window": -2.0
+        },
+        {
+          "first_year": 1993,
+          "grid": "SP",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -1.5178152224945851,
+          "ols_window": -1.5178152224945851,
+          "site": 994,
+          "theil_sen_window": -2.272727272727273
+        },
+        {
+          "first_year": 1993,
+          "grid": "SX",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": 1.2804634438673856,
+          "ols_window": 1.2804634438673856,
+          "site": 995,
+          "theil_sen_window": 1.3025210084033612
+        },
+        {
+          "first_year": 1994,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 3.6188235294118067,
+          "ols_window": 3.6188235294118067,
+          "site": 999,
+          "theil_sen_window": 4.085858585858586
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 0.31224339859104777,
+          "ols_window": 3.6275696436570186,
+          "site": 1005,
+          "theil_sen_window": 3.75
+        },
+        {
+          "first_year": 1991,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": 1.7983193277310927,
+          "ols_window": 1.7983193277310927,
+          "site": 1014,
+          "theil_sen_window": 1.5952380952380951
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": 1.3893557422969187,
+          "ols_window": 1.3893557422969187,
+          "site": 1016,
+          "theil_sen_window": 0.3619047619047616
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -0.686575512362944,
+          "ols_window": -0.036245051911951265,
+          "site": 1018,
+          "theil_sen_window": -0.7929841897233203
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -2.1316526610644257,
+          "ols_window": -2.1316526610644257,
+          "site": 1024,
+          "theil_sen_window": -1.5238095238095237
+        },
+        {
+          "first_year": 1992,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -0.23395721925133683,
+          "ols_window": -0.23395721925133683,
+          "site": 1032,
+          "theil_sen_window": -1.2205513784461153
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -1.8087257436599034,
+          "ols_window": -1.8087257436599034,
+          "site": 1040,
+          "theil_sen_window": -2.8157349896480333
+        },
+        {
+          "first_year": 1990,
+          "grid": "SD",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 1.4997605981363487,
+          "ols_window": 1.4997605981363487,
+          "site": 1113,
+          "theil_sen_window": 1.3766788766788767
+        },
+        {
+          "first_year": 1993,
+          "grid": "SD",
+          "last_year": 2023,
+          "n": 31,
+          "ols_full": 3.181451612903226,
+          "ols_window": 3.181451612903226,
+          "site": 1147,
+          "theil_sen_window": 2.57703081232493
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": 4.475839044104639,
+          "ols_window": 2.4916263490882375,
+          "site": 1311,
+          "theil_sen_window": 2.8747349142085987
+        },
+        {
+          "first_year": 1993,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": -1.7598585939054336,
+          "ols_window": -1.7598585939054336,
+          "site": 1312,
+          "theil_sen_window": -3.75
+        },
+        {
+          "first_year": 1991,
+          "grid": "SP",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -1.5508021390374331,
+          "ols_window": -1.5508021390374331,
+          "site": 1315,
+          "theil_sen_window": -2.6190476190476195
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": 1.2492997198879552,
+          "ols_window": 1.2492997198879552,
+          "site": 1404,
+          "theil_sen_window": 0.14035087719298248
+        },
+        {
+          "first_year": 1991,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 0.7375347697928343,
+          "ols_window": 0.7375347697928343,
+          "site": 1419,
+          "theil_sen_window": 0.6666666666666665
+        },
+        {
+          "first_year": 1992,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": 1.8975119644005825,
+          "ols_window": 1.8975119644005825,
+          "site": 1524,
+          "theil_sen_window": -0.023529411764705854
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": 3.0208407048334127,
+          "ols_window": 3.0330999363463,
+          "site": 1525,
+          "theil_sen_window": 4.166666666666666
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": -0.5828845002992136,
+          "ols_window": -0.9284047183498665,
+          "site": 1526,
+          "theil_sen_window": -0.9523809523809523
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2023,
+          "n": 30,
+          "ols_full": 1.729029289986165,
+          "ols_window": 1.5155545463391766,
+          "site": 1542,
+          "theil_sen_window": 2.1710526315789473
+        },
+        {
+          "first_year": 1990,
+          "grid": "TF",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -3.947583947583873,
+          "ols_window": -3.531862222032449,
+          "site": 1607,
+          "theil_sen_window": -4.157894736842104
+        },
+        {
+          "first_year": 1993,
+          "grid": "TL",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": -3.2938977890978482,
+          "ols_window": -3.2938977890978482,
+          "site": 1901,
+          "theil_sen_window": -3.861892583120205
+        },
+        {
+          "first_year": 1991,
+          "grid": "TQ",
+          "last_year": 2023,
+          "n": 31,
+          "ols_full": -0.7561160684269677,
+          "ols_window": -0.526890015428747,
+          "site": 1905,
+          "theil_sen_window": -0.5555555555555558
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 0.9837188683807856,
+          "ols_window": 1.990018714909545,
+          "site": 1922,
+          "theil_sen_window": 1.428571428571429
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 2.96734708507321,
+          "ols_window": 3.2573529411764706,
+          "site": 2001,
+          "theil_sen_window": 3.3578431372549025
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -0.22969187675070024,
+          "ols_window": -0.22969187675070024,
+          "site": 2008,
+          "theil_sen_window": -1.25
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 2.879800483721506,
+          "ols_window": 3.643504531722055,
+          "site": 2010,
+          "theil_sen_window": 4.030214424951267
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 2.3191196071953692,
+          "ols_window": 2.3191196071953692,
+          "site": 2013,
+          "theil_sen_window": 3.3079365079365077
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -4.597953138200582,
+          "ols_window": -4.597953138200582,
+          "site": 2015,
+          "theil_sen_window": -4.11764705882353
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 1.3543334783534355,
+          "ols_window": 1.3543334783534355,
+          "site": 2019,
+          "theil_sen_window": 1.6695804195804198
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": 0.6134453781512605,
+          "ols_window": 0.6134453781512605,
+          "site": 2028,
+          "theil_sen_window": -0.8235294117647061
+        },
+        {
+          "first_year": 1992,
+          "grid": "SP",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": 0.8759877981409527,
+          "ols_window": 0.8759877981409527,
+          "site": 2105,
+          "theil_sen_window": 1.25
+        },
+        {
+          "first_year": 1990,
+          "grid": "SP",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": -3.1922560717766393,
+          "ols_window": -3.1922560717766393,
+          "site": 2131,
+          "theil_sen_window": -4.327586206896551
+        },
+        {
+          "first_year": 1992,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 0.08233488756415763,
+          "ols_window": 0.08233488756415763,
+          "site": 2202,
+          "theil_sen_window": -0.9028939056112972
+        },
+        {
+          "first_year": 1991,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -0.8414362590462563,
+          "ols_window": -0.8414362590462563,
+          "site": 2207,
+          "theil_sen_window": -1.485294117647059
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -0.028755291401140637,
+          "ols_window": 0.6401931401932353,
+          "site": 2211,
+          "theil_sen_window": 0.7692307692307693
+        },
+        {
+          "first_year": 1992,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": -1.9152900811902356,
+          "ols_window": -1.9152900811902356,
+          "site": 2212,
+          "theil_sen_window": -2.9147485080988917
+        },
+        {
+          "first_year": 1991,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -0.5827824352771795,
+          "ols_window": -2.5390362847299897,
+          "site": 2214,
+          "theil_sen_window": -2.158385093167702
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -1.3117235290408025,
+          "ols_window": -1.3117235290408025,
+          "site": 2225,
+          "theil_sen_window": -1.2387177093059443
+        },
+        {
+          "first_year": 1990,
+          "grid": "SY",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -3.9058752997601918,
+          "ols_window": -3.476358154552154,
+          "site": 2227,
+          "theil_sen_window": -5.402298850574713
+        },
+        {
+          "first_year": 1990,
+          "grid": "SY",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": -0.6651606425703598,
+          "ols_window": -0.3979280926263947,
+          "site": 2228,
+          "theil_sen_window": -2.0363704922528454
+        },
+        {
+          "first_year": 1991,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": -2.1064583700396304,
+          "ols_window": -2.1064583700396304,
+          "site": 2234,
+          "theil_sen_window": -5.0
+        },
+        {
+          "first_year": 1992,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": -0.7497924928526314,
+          "ols_window": -0.7497924928526314,
+          "site": 2235,
+          "theil_sen_window": -1.134453781512605
+        },
+        {
+          "first_year": 1993,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 5.1158882692692575,
+          "ols_window": 5.1158882692692575,
+          "site": 2238,
+          "theil_sen_window": 4.5
+        },
+        {
+          "first_year": 1992,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": -1.5402527524698875,
+          "ols_window": -1.5402527524698875,
+          "site": 2239,
+          "theil_sen_window": -1.666666666666667
+        },
+        {
+          "first_year": 1991,
+          "grid": "SY",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": -0.19116067740605613,
+          "ols_window": -0.19116067740605613,
+          "site": 2244,
+          "theil_sen_window": 0.6666666666666671
+        },
+        {
+          "first_year": 1990,
+          "grid": "SY",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -0.14990584426312026,
+          "ols_window": -0.004370995191905536,
+          "site": 2245,
+          "theil_sen_window": 0.07692307692307665
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -3.2488146877836144,
+          "ols_window": -4.149482527172884,
+          "site": 2249,
+          "theil_sen_window": -3.4632034632034636
+        },
+        {
+          "first_year": 1994,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": 4.375,
+          "ols_window": 4.375,
+          "site": 2250,
+          "theil_sen_window": 3.0
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -0.5798319327731092,
+          "ols_window": -0.5798319327731092,
+          "site": 2251,
+          "theil_sen_window": -1.4166666666666665
+        },
+        {
+          "first_year": 1993,
+          "grid": "SO",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": -1.467354533152898,
+          "ols_window": -1.467354533152898,
+          "site": 2310,
+          "theil_sen_window": -3.308270676691729
+        },
+        {
+          "first_year": 1991,
+          "grid": "SO",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -1.3685525918903778,
+          "ols_window": -1.3685525918903778,
+          "site": 2322,
+          "theil_sen_window": -0.5462962962962964
+        },
+        {
+          "first_year": 1991,
+          "grid": "SO",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": 1.0148654228762872,
+          "ols_window": 1.0148654228762872,
+          "site": 2328,
+          "theil_sen_window": 0.9999999999999998
+        },
+        {
+          "first_year": 1990,
+          "grid": "SO",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": 3.398674375969539,
+          "ols_window": 4.769270621322653,
+          "site": 2333,
+          "theil_sen_window": 4.5
+        },
+        {
+          "first_year": 1990,
+          "grid": "SP",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": 0.2531015310568643,
+          "ols_window": 0.2531015310568643,
+          "site": 2341,
+          "theil_sen_window": -0.6818181818181818
+        },
+        {
+          "first_year": 1991,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": 1.596638655462185,
+          "ols_window": 1.596638655462185,
+          "site": 2411,
+          "theil_sen_window": 1.2121212121212122
+        },
+        {
+          "first_year": 1994,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 27,
+          "ols_full": -1.7362617498192634,
+          "ols_window": -1.7362617498192634,
+          "site": 2415,
+          "theil_sen_window": -2.451923076923077
+        },
+        {
+          "first_year": 1992,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 25,
+          "ols_full": 5.590608788187804,
+          "ols_window": 5.590608788187804,
+          "site": 2527,
+          "theil_sen_window": 5.622222222222222
+        },
+        {
+          "first_year": 1990,
+          "grid": "SK",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": 2.0201217296512484,
+          "ols_window": 3.3522528815926282,
+          "site": 2800,
+          "theil_sen_window": 3.692307692307692
+        },
+        {
+          "first_year": 1990,
+          "grid": "SK",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -0.2536747273589386,
+          "ols_window": 0.20728291316526581,
+          "site": 2802,
+          "theil_sen_window": -0.23809523809523836
+        },
+        {
+          "first_year": 1994,
+          "grid": "SK",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": 0.2951209500490153,
+          "ols_window": 0.2951209500490153,
+          "site": 2805,
+          "theil_sen_window": -0.21164021164021163
+        },
+        {
+          "first_year": 1990,
+          "grid": "TM",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": -4.061089507673106,
+          "ols_window": -3.8153804261500044,
+          "site": 3101,
+          "theil_sen_window": -3.6099634514539956
+        }
+      ]
+    },
+    "Callophrys rubi": {
+      "fits": {
+        "25": {
+          "intervals": {
+            "ols_full_100km": {
+              "blocks": 11,
+              "interval": [
+                -0.49002571817724594,
+                1.5494109599950818
+              ],
+              "median": 0.6207165784679731,
+              "within_one_day_per_decade": false
+            },
+            "ols_full_200km": {
+              "blocks": 6,
+              "interval": [
+                -0.49002571817724594,
+                1.2907828402929256
+              ],
+              "median": 0.6207165784679731,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_100km": {
+              "blocks": 11,
+              "interval": [
+                -1.408160215214581,
+                1.6942657542623154
+              ],
+              "median": 0.20167368868613078,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_200km": {
+              "blocks": 6,
+              "interval": [
+                -1.709840898077701,
+                2.452884615384541
+              ],
+              "median": 0.20167368868613078,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_100km": {
+              "blocks": 11,
+              "interval": [
+                -1.5000000000000002,
+                1.248578906473644
+              ],
+              "median": 0.4028520499108735,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_200km": {
+              "blocks": 6,
+              "interval": [
+                -2.403846153846154,
+                2.727272727272727
+              ],
+              "median": 0.4028520499108735,
+              "within_one_day_per_decade": false
+            }
+          },
+          "sites": 29
+        },
+        "30": {
+          "intervals": {
+            "ols_full_100km": {
+              "blocks": 7,
+              "interval": [
+                -0.7450747264896262,
+                1.8387322846908243
+              ],
+              "median": 0.03995271003783418,
+              "within_one_day_per_decade": false
+            },
+            "ols_full_200km": {
+              "blocks": 5,
+              "interval": [
+                -0.7450747264896262,
+                1.8387322846908243
+              ],
+              "median": 0.03995271003783418,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_100km": {
+              "blocks": 7,
+              "interval": [
+                -1.709840898077701,
+                2.288513244373741
+              ],
+              "median": 0.43360796605218876,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_200km": {
+              "blocks": 5,
+              "interval": [
+                -1.709840898077701,
+                2.452884615384541
+              ],
+              "median": 0.43360796605218876,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_100km": {
+              "blocks": 7,
+              "interval": [
+                -2.403846153846154,
+                0.9714673913043481
+              ],
+              "median": 0.527512981477176,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_200km": {
+              "blocks": 5,
+              "interval": [
+                -2.403846153846154,
+                2.727272727272727
+              ],
+              "median": 0.527512981477176,
+              "within_one_day_per_decade": false
+            }
+          },
+          "sites": 18
+        }
+      },
+      "sites": [
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 1.1106216070261112,
+          "ols_window": 2.0582799208811164,
+          "site": 8,
+          "theil_sen_window": 0.9714673913043481
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2021,
+          "n": 29,
+          "ols_full": 2.3781743981477934,
+          "ols_window": -1.408160215214581,
+          "site": 9,
+          "theil_sen_window": -1.6889483065953659
+        },
+        {
+          "first_year": 1990,
+          "grid": "SZ",
+          "last_year": 2023,
+          "n": 33,
+          "ols_full": 2.134703885781978,
+          "ols_window": 0.15387081263025482,
+          "site": 16,
+          "theil_sen_window": -0.36154649947753387
+        },
+        {
+          "first_year": 1990,
+          "grid": "SZ",
+          "last_year": 2023,
+          "n": 26,
+          "ols_full": 4.755094111961515,
+          "ols_window": 5.739139493697305,
+          "site": 19,
+          "theil_sen_window": 5.6935817805383016
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": -2.715128130460086,
+          "ols_window": -3.872285504535067,
+          "site": 30,
+          "theil_sen_window": -3.1176470588235294
+        },
+        {
+          "first_year": 1990,
+          "grid": "TR",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -0.08510603905343772,
+          "ols_window": 2.452884615384541,
+          "site": 32,
+          "theil_sen_window": 2.727272727272727
+        },
+        {
+          "first_year": 1990,
+          "grid": "TF",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -0.23497670986486563,
+          "ols_window": -2.8408908399807027,
+          "site": 39,
+          "theil_sen_window": -3.431286549707603
+        },
+        {
+          "first_year": 1990,
+          "grid": "TF",
+          "last_year": 2023,
+          "n": 31,
+          "ols_full": -2.0221142415961433,
+          "ols_window": -1.709840898077701,
+          "site": 45,
+          "theil_sen_window": -2.403846153846154
+        },
+        {
+          "first_year": 1990,
+          "grid": "NH",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 0.6207165784679731,
+          "ols_window": 3.427932576539388,
+          "site": 51,
+          "theil_sen_window": 2.803030303030303
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": 0.9972629397586257,
+          "ols_window": -2.4110433558935704,
+          "site": 83,
+          "theil_sen_window": -1.6666666666666665
+        },
+        {
+          "first_year": 1992,
+          "grid": "SK",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": -1.5659907136817495,
+          "ols_window": -4.4349183901950555,
+          "site": 85,
+          "theil_sen_window": -3.7822765469824295
+        },
+        {
+          "first_year": 1991,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -0.6613772348246103,
+          "ols_window": -2.107366048560617,
+          "site": 93,
+          "theil_sen_window": -1.6666666666666665
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -3.379065354233444,
+          "ols_window": -4.177537929294796,
+          "site": 97,
+          "theil_sen_window": -4.472500591809359
+        },
+        {
+          "first_year": 1990,
+          "grid": "TR",
+          "last_year": 2023,
+          "n": 28,
+          "ols_full": 0.5352586721675618,
+          "ols_window": 1.686210479441856,
+          "site": 119,
+          "theil_sen_window": 1.683760683760684
+        },
+        {
+          "first_year": 1990,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": -0.1113525258011947,
+          "ols_window": 0.20167368868613078,
+          "site": 129,
+          "theil_sen_window": 0.8133971291866038
+        },
+        {
+          "first_year": 1991,
+          "grid": "SX",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 0.1943813336218838,
+          "ols_window": 0.1943813336218838,
+          "site": 134,
+          "theil_sen_window": 0.4600492100492115
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -0.7450747264896262,
+          "ols_window": 0.6655422434182467,
+          "site": 158,
+          "theil_sen_window": 0.4028520499108735
+        },
+        {
+          "first_year": 1994,
+          "grid": "SU",
+          "last_year": 2023,
+          "n": 28,
+          "ols_full": 4.904202027852811,
+          "ols_window": 4.904202027852811,
+          "site": 991,
+          "theil_sen_window": 4.888888888888888
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": 2.244171913196655,
+          "ols_window": 4.573247348386922,
+          "site": 1005,
+          "theil_sen_window": 3.9338235294117645
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": 3.924369747899159,
+          "ols_window": 3.924369747899159,
+          "site": 1016,
+          "theil_sen_window": 3.0357142857142856
+        },
+        {
+          "first_year": 1990,
+          "grid": "SZ",
+          "last_year": 2023,
+          "n": 27,
+          "ols_full": 1.2907828402929256,
+          "ols_window": -0.09772782799900392,
+          "site": 1034,
+          "theil_sen_window": 0.34055727554179543
+        },
+        {
+          "first_year": 1990,
+          "grid": "SD",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 3.5174555747759086,
+          "ols_window": 3.5174555747759086,
+          "site": 1113,
+          "theil_sen_window": 2.870915032679738
+        },
+        {
+          "first_year": 1993,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 2.288513244373741,
+          "ols_window": 2.288513244373741,
+          "site": 1312,
+          "theil_sen_window": 0.6521739130434784
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2023,
+          "n": 34,
+          "ols_full": 0.1650114591291061,
+          "ols_window": 0.1650114591291061,
+          "site": 1404,
+          "theil_sen_window": -1.5000000000000002
+        },
+        {
+          "first_year": 1991,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": 2.5863671951457596,
+          "ols_window": 3.683010262257628,
+          "site": 2001,
+          "theil_sen_window": 3.333333333333334
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 1.8387322846908243,
+          "ols_window": 1.702321029082775,
+          "site": 2010,
+          "theil_sen_window": 0.8333333333333333
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": -1.6651829775704814,
+          "ols_window": -1.6651829775704814,
+          "site": 2015,
+          "theil_sen_window": -1.2857142857142858
+        },
+        {
+          "first_year": 1992,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -2.9946524064171123,
+          "ols_window": -2.9946524064171123,
+          "site": 2207,
+          "theil_sen_window": -3.3074737762237767
+        },
+        {
+          "first_year": 1990,
+          "grid": "SY",
+          "last_year": 2022,
+          "n": 25,
+          "ols_full": 1.808039079697238,
+          "ols_window": 1.5048861188058207,
+          "site": 2245,
+          "theil_sen_window": 0.3994708994708994
+        }
+      ]
+    },
+    "Erynnis tages": {
+      "fits": {
+        "25": {
+          "intervals": {
+            "ols_full_100km": {
+              "blocks": 10,
+              "interval": [
+                -1.6337285902503296,
+                0.6288288288288113
+              ],
+              "median": -0.7955379432940324,
+              "within_one_day_per_decade": false
+            },
+            "ols_full_200km": {
+              "blocks": 5,
+              "interval": [
+                -1.6375203106496041,
+                0.7121274852667836
+              ],
+              "median": -0.7955379432940324,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_100km": {
+              "blocks": 10,
+              "interval": [
+                -1.27328716257878,
+                0.925733507841822
+              ],
+              "median": -0.6632687216088264,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_200km": {
+              "blocks": 5,
+              "interval": [
+                -1.0312641969189436,
+                1.021691759112467
+              ],
+              "median": -0.6632687216088264,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_100km": {
+              "blocks": 10,
+              "interval": [
+                -1.2132822477650067,
+                0.8543149060390441
+              ],
+              "median": -0.7746794871794873,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_200km": {
+              "blocks": 5,
+              "interval": [
+                -0.8999999999999999,
+                1.0999999999999999
+              ],
+              "median": -0.7746794871794873,
+              "within_one_day_per_decade": false
+            }
+          },
+          "sites": 38
+        },
+        "30": {
+          "intervals": {
+            "ols_full_100km": {
+              "blocks": 8,
+              "interval": [
+                -1.0578432980992685,
+                1.2055092450418479
+              ],
+              "median": -0.6386554621848741,
+              "within_one_day_per_decade": false
+            },
+            "ols_full_200km": {
+              "blocks": 5,
+              "interval": [
+                -1.0578432980992685,
+                2.890484589087629
+              ],
+              "median": -0.6386554621848741,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_100km": {
+              "blocks": 8,
+              "interval": [
+                -1.5153101282386165,
+                1.5742296918767509
+              ],
+              "median": -0.929666998461773,
+              "within_one_day_per_decade": false
+            },
+            "ols_window_200km": {
+              "blocks": 5,
+              "interval": [
+                -1.1036414565826331,
+                3.357892255098335
+              ],
+              "median": -0.929666998461773,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_100km": {
+              "blocks": 8,
+              "interval": [
+                -1.3920817369093235,
+                1.4001683501683502
+              ],
+              "median": -0.7916666666666666,
+              "within_one_day_per_decade": false
+            },
+            "theil_sen_window_200km": {
+              "blocks": 5,
+              "interval": [
+                -0.8999999999999999,
+                3.9152568922305764
+              ],
+              "median": -0.7916666666666666,
+              "within_one_day_per_decade": false
+            }
+          },
+          "sites": 29
+        }
+      },
+      "sites": [
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -0.6265306122448979,
+          "ols_window": 1.5742296918767509,
+          "site": 8,
+          "theil_sen_window": 0.3448275862068966
+        },
+        {
+          "first_year": 1990,
+          "grid": "SS",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 0.6288288288288113,
+          "ols_window": 0.45912984766007314,
+          "site": 10,
+          "theil_sen_window": -0.30952380952380953
+        },
+        {
+          "first_year": 1990,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -3.452191359123158,
+          "ols_window": -3.543853406867059,
+          "site": 16,
+          "theil_sen_window": -3.506944444444444
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": -0.08279363142672214,
+          "ols_window": 1.4487734487734483,
+          "site": 29,
+          "theil_sen_window": 2.0310963013968126
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -1.925510204081633,
+          "ols_window": -1.1036414565826331,
+          "site": 30,
+          "theil_sen_window": -0.8999999999999999
+        },
+        {
+          "first_year": 1990,
+          "grid": "TR",
+          "last_year": 2023,
+          "n": 28,
+          "ols_full": -2.8492530998796504,
+          "ols_window": -0.2621248107903176,
+          "site": 32,
+          "theil_sen_window": 0.6438149972632734
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": -1.7724984520210054,
+          "ols_window": -2.5098836098061503,
+          "site": 71,
+          "theil_sen_window": -2.0
+        },
+        {
+          "first_year": 1990,
+          "grid": "SD",
+          "last_year": 2020,
+          "n": 27,
+          "ols_full": -1.8265606554112286,
+          "ols_window": -0.6878819810327788,
+          "site": 72,
+          "theil_sen_window": -2.25
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 0.3590809035583753,
+          "ols_window": -0.3800204801456366,
+          "site": 83,
+          "theil_sen_window": -0.18253968253968245
+        },
+        {
+          "first_year": 1992,
+          "grid": "SK",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -0.16387682887041954,
+          "ols_window": -1.5153101282386165,
+          "site": 85,
+          "theil_sen_window": -1.3920817369093235
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -1.7713767561265596,
+          "ols_window": -1.5430777819128816,
+          "site": 93,
+          "theil_sen_window": -1.3095238095238095
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -1.0578432980992685,
+          "ols_window": -1.8477242423150693,
+          "site": 97,
+          "theil_sen_window": -3.555279845602426
+        },
+        {
+          "first_year": 1990,
+          "grid": "TR",
+          "last_year": 2023,
+          "n": 31,
+          "ols_full": -2.713000542676413,
+          "ols_window": -0.929666998461773,
+          "site": 119,
+          "theil_sen_window": -0.7916666666666666
+        },
+        {
+          "first_year": 1990,
+          "grid": "NY",
+          "last_year": 2024,
+          "n": 28,
+          "ols_full": 4.591268128857919,
+          "ols_window": 5.331554355507333,
+          "site": 128,
+          "theil_sen_window": 4.749811356347858
+        },
+        {
+          "first_year": 1990,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -3.4607742834690227,
+          "ols_window": -3.0431235431234476,
+          "site": 129,
+          "theil_sen_window": -3.3999999999999995
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -1.6337285902503296,
+          "ols_window": -1.8375350140056022,
+          "site": 158,
+          "theil_sen_window": -1.0344827586206897
+        },
+        {
+          "first_year": 1994,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": 0.34806465964717637,
+          "ols_window": 0.34806465964717637,
+          "site": 991,
+          "theil_sen_window": -0.7576923076923079
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": 0.45561774086788387,
+          "ols_window": 2.1337658457466153,
+          "site": 1005,
+          "theil_sen_window": 0.13175230566534912
+        },
+        {
+          "first_year": 1993,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 5.0516650342800435,
+          "ols_window": 5.0516650342800435,
+          "site": 1007,
+          "theil_sen_window": 3.2900432900432897
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": 0.8968118695688982,
+          "ols_window": 0.8297752565711769,
+          "site": 1018,
+          "theil_sen_window": 1.1904761904761905
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -1.8380566801619431,
+          "ols_window": -2.028011204481793,
+          "site": 1019,
+          "theil_sen_window": -1.3333333333333335
+        },
+        {
+          "first_year": 1990,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -1.0054503182529175,
+          "ols_window": -1.2218855910445807,
+          "site": 1034,
+          "theil_sen_window": -1.6883116883116882
+        },
+        {
+          "first_year": 1990,
+          "grid": "SD",
+          "last_year": 2023,
+          "n": 33,
+          "ols_full": 3.357892255098335,
+          "ols_window": 3.357892255098335,
+          "site": 1113,
+          "theil_sen_window": 3.9152568922305764
+        },
+        {
+          "first_year": 1993,
+          "grid": "SD",
+          "last_year": 2023,
+          "n": 30,
+          "ols_full": 7.278262396815114,
+          "ols_window": 7.278262396815114,
+          "site": 1147,
+          "theil_sen_window": 5.0
+        },
+        {
+          "first_year": 1993,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 1.1950146627565985,
+          "ols_window": 1.1950146627565985,
+          "site": 1312,
+          "theil_sen_window": 1.2386204481792717
+        },
+        {
+          "first_year": 1990,
+          "grid": "SU",
+          "last_year": 2024,
+          "n": 33,
+          "ols_full": -1.806734818638813,
+          "ols_window": -1.806734818638813,
+          "site": 1404,
+          "theil_sen_window": -2.5
+        },
+        {
+          "first_year": 1994,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 26,
+          "ols_full": -1.8208606411623913,
+          "ols_window": -1.8208606411623913,
+          "site": 2004,
+          "theil_sen_window": -3.214285714285714
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -1.0578092769873393,
+          "ols_window": -1.0312641969189436,
+          "site": 2010,
+          "theil_sen_window": -0.625
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 25,
+          "ols_full": -0.9524204244031905,
+          "ols_window": -0.7982249641475264,
+          "site": 2014,
+          "theil_sen_window": -0.9545454545454546
+        },
+        {
+          "first_year": 1990,
+          "grid": "TQ",
+          "last_year": 2024,
+          "n": 30,
+          "ols_full": -4.233048658177024,
+          "ols_window": -4.233048658177024,
+          "site": 2015,
+          "theil_sen_window": -3.125
+        },
+        {
+          "first_year": 1992,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 29,
+          "ols_full": -1.6375203106496041,
+          "ols_window": -1.6375203106496041,
+          "site": 2202,
+          "theil_sen_window": -3.75
+        },
+        {
+          "first_year": 1994,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 0.2338709677419355,
+          "ols_window": 0.2338709677419355,
+          "site": 2206,
+          "theil_sen_window": 1.0999999999999999
+        },
+        {
+          "first_year": 1991,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 34,
+          "ols_full": -5.815126050420168,
+          "ols_window": -5.815126050420168,
+          "site": 2207,
+          "theil_sen_window": -6.351851851851852
+        },
+        {
+          "first_year": 1992,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 31,
+          "ols_full": 1.6988910048169124,
+          "ols_window": 1.6988910048169124,
+          "site": 2212,
+          "theil_sen_window": 1.7003367003367003
+        },
+        {
+          "first_year": 1992,
+          "grid": "SZ",
+          "last_year": 2024,
+          "n": 32,
+          "ols_full": 2.946890008703033,
+          "ols_window": 2.946890008703033,
+          "site": 2213,
+          "theil_sen_window": 4.069264069264069
+        },
+        {
+          "first_year": 1990,
+          "grid": "SY",
+          "last_year": 2023,
+          "n": 34,
+          "ols_full": 2.423076923076923,
+          "ols_window": 3.998472116119175,
+          "site": 2245,
+          "theil_sen_window": 4.257871064467766
+        },
+        {
+          "first_year": 1990,
+          "grid": "ST",
+          "last_year": 2024,
+          "n": 35,
+          "ols_full": -0.6386554621848741,
+          "ols_window": -0.6386554621848741,
+          "site": 2409,
+          "theil_sen_window": -0.8888888888888891
+        },
+        {
+          "first_year": 1990,
+          "grid": "SK",
+          "last_year": 2023,
+          "n": 31,
+          "ols_full": 0.7121274852667836,
+          "ols_window": 1.021691759112467,
+          "site": 2802,
+          "theil_sen_window": 1.0648148148148149
+        }
+      ]
+    }
+  },
+  "years": [
+    1990,
+    2024
+  ]
+}
