@@ -22,6 +22,8 @@ The panels are lightly smoothed for display. The blue circles are centered on th
 
 We refit the Newtonian orbit from 21 archived MPC observations and the three 2019 positions. The September 2022 measurement was never given to the fitter. It was **0.172″** from this prediction versus **0.403″** from the catalog-only solution. Omitting each 2019 night in turn gave residuals of 0.069″ to 0.308″ on the omitted source. That check measures consistency among selected candidates and the catalog. The formal semimajor-axis uncertainty fell from 0.0197 to 0.00271 au under the fitted error model. All four archival candidates still require independent review. The earliest 2019 point would add **1,532 days** and extend the arc from **716 to 2,248 days** if accepted.
 
+A separate fixed-position test used the same 30-star plate, empirical PSF, pixel aperture and 116 local blank-sky stamps at both September predictions. The forced September S/N rose from **2.96** for the catalog-only prediction to **3.80** for the prediction using the 2019 candidates. Neither measurement searched or refit the centroid. Both measurements use the same single 2022 image. [Recorded fixed-position fluxes](decam-2019-september-forced-flux.json)
+
 We also checked the August–November 2022 exposure list directly with NOIRLab. Two October 26 pointings fell within 1.15° of the computed position. Inspecting neighboring detector HDUs showed the earlier pointing missed the silicon. The later pointing has no matching image detector in the position query. We found no second usable exposure of the September 2022 position in that search. Earlier Subaru/HSC archive metadata provide additional leads in 2014 and 2015. The calibrated images require an HSCLA account and were excluded from the pixel analysis. [CADC Solar System Image Search](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/ssois/documentation.html) · [NOIRLab archive API](https://docs.astropy.org/projects/astroquery/en/stable/noirlab/noirlab.html) · [Pan-STARRS on MAST](https://archive.stsci.edu/missions-and-data/pan-starrs) · [Subaru HSCLA access](https://hscla.mtk.nao.ac.jp/doc/data-access/)
 
 ## Replay
@@ -29,12 +31,14 @@ We also checked the August–November 2022 exposure list directly with NOIRLab. 
 Run from the parent project directory using the Python dependencies listed in the [September 2022 note](../paper/september-2022-precovery.md). The archive lists are saved here. The FITS download scripts check the pinned files against SHA-256. The optional live archive searches can return updated metadata. Replay into scratch copies of the JSON files when checking the published SHA-256 manifest.
 
 ```powershell
+python fetch_pz4_replay_inputs.py .
 python fetch_pz4_replay_inputs.py orbit-inputs
 python fetch_pz4_replay_inputs.py archive-2019
 python score_pz4_2019.py mpc-2023-PZ4.json orbit-inputs archive-2019/decam-2019-manifest.json archive-2019 archive-2019/decam-2019-screen.json
 python remeasure_pz4_2019.py archive-2019
 python fit_pz4_2019_crosscheck.py orbit-inputs mpc-2023-PZ4.json archive-2019/decam-2019-candidate-astrometry.json september-astrometry-final.json archive-2019/decam-2019-orbit-crosscheck.json
 python plot_pz4_2019.py archive-2019 archive-2019/2019-DECam-candidates.png
+python check_pz4_withheld_flux.py archive-2019/decam-2019-orbit-crosscheck.json pz4-c4d_220915_043646_ooi_i_v1-neighbor.fits orbit-inputs/september-dr10-wide.fits archive-2019/decam-2019-september-forced-flux.json
 python verify_pz4_2019.py
 ```
 

@@ -45,4 +45,21 @@ if __name__ == "__main__":
     assert set(omitted) == {row["obstime"] for row in astrometry}
     assert all(0 < distance(result["withheld_2019"]) < .31 for result in omitted.values())
     assert isclose(orbit["arc_if_earliest_candidate_adopted_days"], 2248.0602, abs_tol=.001)
+    flux = read(ARCHIVE / "decam-2019-september-forced-flux.json")
+    assert flux["input_sha256"]["orbit"] == sha256(
+        (ARCHIVE / "decam-2019-orbit-crosscheck.json").read_bytes()
+    ).hexdigest()
+    for kind, manifest, filename in (
+        ("science", ROOT / "pz4-fits-inputs.json", "pz4-c4d_220915_043646_ooi_i_v1-neighbor.fits"),
+        ("reference", ROOT / "orbit-inputs" / "pz4-fits-inputs.json", "september-dr10-wide.fits"),
+    ):
+        pinned, = [row["sha256"] for row in read(manifest) if row["file"] == filename]
+        assert flux["input_sha256"][kind] == pinned
+    assert flux["local_noise_stamps"] == 116
+    for key, rounded in (("catalog_only_predictions", 2.96), ("with_2019_predictions", 3.80)):
+        result = flux["solutions"][key]
+        assert result["fixed_ra_dec_deg"] == orbit[key][-1]["prediction_ra_dec_deg"]
+        derived = (result["fixed_amplitude"] - flux["sky_median"]) / flux["sky_mad_scale"]
+        assert isclose(derived, result["fixed_snr"], rel_tol=1e-12)
+        assert isclose(derived, rounded, abs_tol=.005)
     print("Verified three 2019 candidates and the withheld September 2022 distance: 0.403 to 0.172 arcsec")
