@@ -25,3 +25,6 @@ jobs:
       - run: >-
           python check_cucl_phase_comparison.py zincblende-rta.json wurtzite-rta.json
           zincblende-21-natural.json wurtzite-21-natural.json kundu-cucl-phase-audit.json
+      - run: >-
+          python compare_cucl_axial_sampling.py zincblende-rta.json wurtzite-rta.json
+          wurtzite-17x17x10-natural-repeat.json wurtzite-17x17x12-natural.json

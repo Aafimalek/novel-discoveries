@@ -21,6 +21,10 @@ At the finest pair, zincblende's trace mean is **30.0% higher** and wurtzite's a
 
 The finer grids extend the published-force replay. The original 2015 table's isotope-free change between RTA and a direct solution does not transfer to a robust phase reversal in this check. [2015 transport comparison](https://arxiv.org/html/1501.00691) · [NIMS zincblende inputs](https://mdr.nims.go.jp/datasets/60a364ab-7f09-415e-8fc6-dfa77c9a7136) · [NIMS wurtzite inputs](https://mdr.nims.go.jp/datasets/2e9f0bce-0a6d-42d0-8e0e-54bcb8e9ec97?locale=en)
 
+## Isolating one mesh direction
+
+Holding the first two mesh dimensions fixed at 17, we increased wurtzite's sampling along the third reciprocal direction from 10 to 12. A fresh natural-isotope-only repeat of the 17×17×10 case gave 1.6469 W/(m·K) along the c-axis, a 0.032% change from the original run. The 17×17×12 case gave 1.8258 W/(m·K), an increase of 10.9% from the repeat. Both calculations use the same force data, approximation, backend, isotope treatment and 300 K temperature. The worker-thread settings differed between the runs. The change is about eight times the 1.3% directional margin at the finest matched pair. This additional comparison identifies the direction along which changing mesh sampling substantially affects the result.
+
 ## Independent validation evidence
 
 Kundu, Knoop, and Abrikosov report substantial four-phonon corrections for cubic CuCl. Their Table I reports 4.75 W/(m·K) using three-phonon scattering and 0.76 W/(m·K) with four-phonon scattering at 300 K in their setup. The corrected value with thermal expansion is 0.88 W/(m·K). Their force model, exchange-correlation functional, and transport workflow differ from the present replay, so these numbers establish the scale of the model dependence.
@@ -42,6 +46,13 @@ python cucl_transport_replay.py wurtzite wurtzite.yaml.xz wurtzite-21-natural.js
 curl.exe -fLSs https://zenodo.org/records/17601091/files/CuCl_data.tar.gz -o kundu-cucl-data.tar.gz
 python audit_cucl_validation_archive.py kundu-cucl-data.tar.gz kundu-cucl-phase-audit.json
 python check_cucl_phase_comparison.py zincblende-rta.json wurtzite-rta.json zincblende-21-natural.json wurtzite-21-natural.json kundu-cucl-phase-audit.json --output cucl-mesh-comparison.json
+$env:OMP_NUM_THREADS = '1'
+$env:RAYON_NUM_THREADS = '2'
+python cucl_transport_replay.py wurtzite wurtzite.yaml.xz wurtzite-17x17x10-natural-repeat.json --mesh 17 17 10 --isotopes natural
+$env:OMP_NUM_THREADS = '2'
+$env:RAYON_NUM_THREADS = '5'
+python cucl_transport_replay.py wurtzite wurtzite.yaml.xz wurtzite-17x17x12-natural.json --mesh 17 17 12 --isotopes natural
+python compare_cucl_axial_sampling.py zincblende-rta.json wurtzite-rta.json wurtzite-17x17x10-natural-repeat.json wurtzite-17x17x12-natural.json --output cucl-axial-sampling.json
 ```
 
 The final checker verifies tensor trace arithmetic, crystal symmetry, and seven matched calculation settings. It also prints the finest natural-isotope trace averages and wurtzite c-axis component.
