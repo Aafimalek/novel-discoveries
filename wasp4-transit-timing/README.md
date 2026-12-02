@@ -21,6 +21,22 @@ The TESS-only fits use the same 78 older 120-second midpoints with a 25-second m
 
 The local constant-period fit narrowly leads on both cadences. The two published point forecasts are separated by a median of 1.85 seconds and a maximum of 3.12 seconds over the 42 events at 120-second cadence. These are fixed point forecasts without propagated ephemeris uncertainty. Three sectors of new transit photometry do not measure the stellar radial-velocity drift or determine its contribution to the apparent period change.
 
+## November 2026 radial-velocity follow-up
+
+Harre, Nielsen & Smith published 15 new usable HARPS radial velocities from 2024–2025 across four nights in Table 3 of their November 2026 paper, accepted by *Astronomy & Astrophysics*. Their full joint analysis of radial velocities and transit times favored the outer companion's light-travel-time effect without an additional tidal-decay term. They reported a difference of about 10 in BIC and 6 in log evidence, and a decay rate consistent with zero at one standard deviation. The companion's roughly 29-year period and 9.3 Jupiter-mass minimum mass are their estimates. Their Gaia section uses simulated observations. [Harre et al. 2026, Sections 2 and 4](https://arxiv.org/html/2611.16782v1)
+
+**Check of the newly published measurements.** We removed the 1.338-day stellar reflex signal with the frozen Winn & Stefánsson period, phase and semi-amplitude. The remainder was averaged within each observing night. The first-to-last change was −10.13 m/s over roughly one year. The older rounded light-time polynomial predicted +17.84 m/s over those same endpoints. Adding a 14 m/s floor per night gives a fitted local drift of −10.0 ± 16.1 m/s per year and chi-square of 2.99 for a flat baseline versus 5.75 for the older fixed light-time velocity shape, with one fitted offset each. A 14 m/s floor is a sensitivity assumption comparable to the published HARPS20 jitter scale used in the RV-only fit. The four nights alone yield a weak comparison and are a small subset of the data in the updated joint fit.
+
+**Check on the 2026 TESS reserve.** We reconstructed the timing shape from the new paper's Equation 1 and rounded Table 2 values. We tested both Equation 3 as printed and the phase obtained by converting the stated inferior-conjunction time to periastron for an edge-on orbit. For each shape we fit the reference offset and linear period correction using only the 78 older TESS times. With the literal phase, the held-out RMS was 36.95 s at 120 s cadence and 39.19 s at 20 s cadence. Adding free quadratic curvature on the older data increased the held-out RMS to 39.31 s and 41.82 s. The conjunction-phase reading gave 38.72 s and 41.20 s without additional curvature, and 39.30 s and 41.80 s with it. These comparisons hold the outer orbital shape fixed and use published marginal summaries. The full posterior and the intrinsic decay rate are outside this calculation.
+
+To replay the published-table extraction and timing-shape check from this directory:
+
+```sh
+python fetch_inputs.py inputs harps-inputs.json
+python check_new_harps.py inputs/harre-2026-v1.html new-harps-results.replay.json
+python check_joint_timing_shape.py limb-darkened-results.json joint-shape-results.replay.json
+```
+
 ## Replay
 
 Verified with CPython 3.13.17 and the package versions in `requirements.txt`. Run from this directory.

@@ -6,6 +6,8 @@ from math import isclose
 from pathlib import Path
 from statistics import mean, median
 
+from check_new_harps import comparison, night_means
+
 ROOT = Path(__file__).resolve().parent
 for line in (ROOT / "SHA256SUMS.txt").read_text().splitlines():
     expected, name = line.split("  ", 1)
@@ -40,3 +42,26 @@ assert isclose(median(gap), 1.85, abs_tol=.005) and isclose(max(gap), 3.12, abs_
 diffs = fits["fast_minus_slow_holdout_seconds"]
 assert len(diffs) == 42 and isclose(median(abs(d) for d in diffs), 14.04, abs_tol=.005)
 print("VERIFIED: artifact hashes, 15 published reference times, 42/43 held-out fits, and both published forecasts")
+
+harps = json.loads((ROOT / "new-harps-results.json").read_bytes())
+assert len(harps["measurements"]) == 15
+assert [row["exposures"] for row in harps["night_means"]] == [3, 3, 3, 6]
+nights = night_means(harps["measurements"], 237.6)
+for expected_night, observed_night in zip(harps["night_means"], nights):
+    assert expected_night.keys() == observed_night.keys()
+    for key, value in expected_night.items():
+        assert isclose(observed_night[key], value, rel_tol=0, abs_tol=1e-8)
+fit = comparison(nights, 14)
+assert isclose(fit["observed_first_to_last_change_m_s"], -10.13, abs_tol=.005)
+assert isclose(fit["predicted_first_to_last_change_m_s"], 17.84, abs_tol=.005)
+assert isclose(fit["drift_m_s_per_year"], -10.0, abs_tol=.05)
+joint = json.loads((ROOT / "joint-shape-results.json").read_bytes())["phase_readings"]
+for readings in joint.values():
+    for cadence, (n, _, _, _) in expected.items():
+        models = readings[str(cadence)]
+        for model in models.values():
+            rows = model["test_residual_seconds"]
+            assert len(rows) == n
+            assert isclose(mean(v*v for v in rows)**.5, model["test_rms_seconds"])
+        assert models["offset_period"]["test_rms_seconds"] < models["offset_period_curvature"]["test_rms_seconds"]
+print("VERIFIED: 15 HARPS measurements, four night means, and both 2026 light-time shape comparisons")
