@@ -21,7 +21,7 @@ Author preprints on [Zenodo](https://zenodo.org) and [aiXiv](https://aixiv.onlin
 | Pair-block closure in the one-isolate case | v2 | [10.5281/zenodo.24741675](https://doi.org/10.5281/zenodo.24741675) | [2612.00669](https://aixiv.online/abs/2612.00669) · [PDF](https://aixiv.online/pdf/2612.00669) |
 | Balanced pairs in two-arm poset branches | v2 | [10.5281/zenodo.24741704](https://doi.org/10.5281/zenodo.24741704) | [2612.00670](https://aixiv.online/abs/2612.00670) · [PDF](https://aixiv.online/pdf/2612.00670) |
 | Heule’s 510-vertex unit-distance graph | v2 | [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) | [2612.00671](https://aixiv.online/abs/2612.00671) · [PDF](https://aixiv.online/pdf/2612.00671) |
-| Erdős Problems #385 and #430: the size of F(n)−n for almost all n | Zenodo v2 / aiXiv v1 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667](https://aixiv.online/abs/2612.00667v1) · [PDF](https://aixiv.online/pdf/2612.00667v1) |
+| Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v2 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667](https://aixiv.online/abs/2612.00667) · [PDF](https://aixiv.online/pdf/2612.00667) |
 
 ## Results
 
