@@ -37,6 +37,12 @@ The date, pixel flags, plate reduction, and orbit consistency are reproducible. 
 
 ![Orbit covariance comparison](../2023-PZ4-orbit-comparison.png)
 
+## Check at fixed catalog-only positions
+
+We tested forced photometry at the predicted positions in all seven usable frames. The identical Gaussian amplitude fit was applied to 80 trajectories offset by a fixed sky displacement of up to 10″. We standardized amplitudes separately on each detector using the median and median absolute deviation of those controls. The two July 28 images were averaged before combining nights. Both the predictions and the image positions in this check were fixed by the orbit fitted solely to the MPC catalog. The candidate positions were never re-centered.
+
+Across all five later nights, the mean score at the predicted position was 4.33, above the strongest shifted control at 1.72. In September alone it was 2.61, above the strongest shifted control at 2.04. This strengthens the case that the later frames track 2023 PZ4. The September frame still contains a faint single-epoch signal. The 80 local controls give a descriptive rank for the data already inspected. Neighboring positions can be correlated, and the comparison does not estimate a survey-wide false-alarm probability.
+
 ## Reproduction
 
 Run from the project directory. The earlier screen can be replayed as described in the project README. The orbit input manifest pins the ephemeris, gravity kernel, wide reference and quality mask. The accompanying SHA-256 manifest pins the catalog, station records, scripts and results. On this Windows run, Python was 3.13.17, NumPy 2.5.5, SciPy 1.18.1, Astropy 8.0.3, astropy-iers-data 0.2026.11.30.0.36.9, PyERFA 2.0.1.5, jplephem 2.24, Requests 2.34.2 and Matplotlib 3.11.2.
@@ -54,6 +60,8 @@ python fit_pz4_orbit.py orbit-inputs mpc-2023-PZ4.json orbit-weight-replay.json 
 python fit_pz4_orbit.py orbit-inputs mpc-2023-PZ4.json orbit-conservative-replay.json --archive archive-orbit-input-replay.json --september-error 0.4
 python verify_pz4_orbit.py mpc-2023-PZ4.json september-astrometry-replay.json orbit-comparison-replay.json orbit-fine-replay.json orbit-weight-replay.json orbit-conservative-replay.json
 python plot_pz4_orbit_comparison.py orbit-comparison-replay.json 2023-PZ4-orbit-comparison.png
+python score_pz4_fixed_track.py mpc-2023-PZ4.json orbit-baseline-final.json orbit-inputs pz4-image-screen.json . fixed-track-replay.json
+python verify_pz4_fixed_track.py fixed-track-replay.json
 ```
 
 The checker prints `September offset 0.403 -> 0.120 arcsec. Delta chi-square 0.965` and `332.16-day potential arc extension`.
