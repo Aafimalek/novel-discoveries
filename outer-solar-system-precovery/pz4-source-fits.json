@@ -1,0 +1,174 @@
+[
+  {
+    "nominal_snr": 5.7626618871897755,
+    "recentered_snr": 6.886748637713322,
+    "nominal_psf_amplitude_counts": 23.401533837907934,
+    "fitted_psf_amplitude_counts": 28.74991511860628,
+    "fitted_local_xy": [
+      26.017888934038066,
+      26.804979798694283
+    ],
+    "approximate_reduced_chi2": 1.0072843862125564,
+    "fit_at_search_boundary": false,
+    "fwhm_pixels": 4.587957,
+    "ra": 306.5533444994551,
+    "dec": -11.920988526151957,
+    "residual_arcsec": 0.33541421012245726,
+    "nominal_ra": 306.55325,
+    "nominal_dec": -11.921,
+    "image": "c4d_220915_043646_ooi_i_v1.fits.fz",
+    "archive_mjd": 59837.1927231496,
+    "band": "i",
+    "science_sha256": "f04cd3ee804a902c7023a45ba371cd0603cbee332d117743a9afd5606ec4dbab",
+    "dr10_at_fitted_position": {
+      "nominal_snr": 0.9267441731639099,
+      "nominal_psf_amplitude_nanomaggy_per_pixel": 0.0047235896450222884,
+      "sha256": "332b83f87aa3a6ee7b4f74aa46dcf67abe4918ede6b0a1ba637253d42089768f"
+    }
+  },
+  {
+    "nominal_snr": 3.3795339498768917,
+    "recentered_snr": 3.9689880706696754,
+    "nominal_psf_amplitude_counts": 57.050898954892496,
+    "fitted_psf_amplitude_counts": 67.17586919960424,
+    "fitted_local_xy": [
+      26.233784193908264,
+      24.39645316990341
+    ],
+    "approximate_reduced_chi2": 0.8755537042679671,
+    "fit_at_search_boundary": false,
+    "fwhm_pixels": 3.282558,
+    "ra": 309.8483362895506,
+    "dec": -11.174308678166696,
+    "residual_arcsec": 0.3131524880899865,
+    "nominal_ra": 309.84842,
+    "nominal_dec": -11.17428,
+    "image": "c4d_230520_091528_ooi_z_v1.fits.fz",
+    "archive_mjd": 60084.3871928547,
+    "band": "z",
+    "science_sha256": "a52b932a51f6cc3e6c363aa9f2a087699db6ae92715322c7bdb699a447728da6",
+    "dr10_at_fitted_position": {
+      "nominal_snr": 0.22853995167944346,
+      "nominal_psf_amplitude_nanomaggy_per_pixel": -0.00018320019284307756,
+      "sha256": "646e1de02f6bede4ac8000ab041a4381db3f8d5c9cb495c48366803fdd054398"
+    }
+  },
+  {
+    "nominal_snr": 5.516050847158982,
+    "recentered_snr": 6.3590501912654895,
+    "nominal_psf_amplitude_counts": 16.424942361961435,
+    "fitted_psf_amplitude_counts": 19.064387599345036,
+    "fitted_local_xy": [
+      26.352588416288178,
+      24.638991495139624
+    ],
+    "approximate_reduced_chi2": 0.8984429731919841,
+    "fit_at_search_boundary": false,
+    "fwhm_pixels": 4.048906,
+    "ra": 309.6090043242589,
+    "dec": -11.17134373264789,
+    "residual_arcsec": 0.3381735012363146,
+    "nominal_ra": 309.6091,
+    "nominal_dec": -11.17134,
+    "image": "c4d_230615_064056_ooi_r_v1.fits.fz",
+    "archive_mjd": 60110.2788393977,
+    "band": "r",
+    "science_sha256": "2970f994efcd2d10c95d611d1f2ffebc25b0fccc97a64a97132f741326e41bf9",
+    "dr10_at_fitted_position": {
+      "nominal_snr": -0.9439502378365979,
+      "nominal_psf_amplitude_nanomaggy_per_pixel": 9.520069794243659e-05,
+      "sha256": "5996d3ae7000ffcf1d232a33599db8945624230386c5ad7ea6233384caf8cc8c"
+    }
+  },
+  {
+    "nominal_snr": 1.2688936558006967,
+    "recentered_snr": 1.9914606533538899,
+    "nominal_psf_amplitude_counts": 2.413668184133022,
+    "fitted_psf_amplitude_counts": 4.26274742607981,
+    "fitted_local_xy": [
+      24.74502850453173,
+      27.984791301659392
+    ],
+    "approximate_reduced_chi2": 0.8470508982124071,
+    "fit_at_search_boundary": false,
+    "fwhm_pixels": 5.159134,
+    "ra": 309.55442339823884,
+    "dec": -11.177338849423638,
+    "residual_arcsec": 0.6181196706910067,
+    "nominal_ra": 309.55429,
+    "nominal_dec": -11.17745,
+    "image": "c4d_230619_044108_ooi_g_v1.fits.fz",
+    "archive_mjd": 60114.1963952881,
+    "band": "g",
+    "science_sha256": "70a803b0d601193fcd563b884a509f4b9c317cf21981ed0b680493ad35d92c89"
+  },
+  {
+    "nominal_snr": 8.478601165690309,
+    "recentered_snr": 8.707937634184198,
+    "nominal_psf_amplitude_counts": 12.866625300959502,
+    "fitted_psf_amplitude_counts": 13.221156277650406,
+    "fitted_local_xy": [
+      26.380370747187133,
+      25.158716481890846
+    ],
+    "approximate_reduced_chi2": 1.1515663233786788,
+    "fit_at_search_boundary": false,
+    "fwhm_pixels": 4.39115,
+    "ra": 309.0844504027845,
+    "dec": -11.260698013373291,
+    "residual_arcsec": 0.15411334517903155,
+    "nominal_ra": 309.08449,
+    "nominal_dec": -11.26068,
+    "image": "c4d_230716_032642_ooi_g_v1.fits.fz",
+    "archive_mjd": 60141.1440714253,
+    "band": "g",
+    "science_sha256": "3fad23c9117ad86e15e869356641690c42a2f8e3c1f71b257ac11204857dabc5",
+    "dr10_error": "Insufficient valid pixel coverage"
+  },
+  {
+    "nominal_snr": 6.148605304839682,
+    "recentered_snr": 6.17621508784967,
+    "nominal_psf_amplitude_counts": 54.622354402093016,
+    "fitted_psf_amplitude_counts": 54.85615025413138,
+    "fitted_local_xy": [
+      26.298973538403292,
+      26.16215093360254
+    ],
+    "approximate_reduced_chi2": 0.9973127828389885,
+    "fit_at_search_boundary": false,
+    "fwhm_pixels": 3.173355,
+    "ra": 308.842681557465,
+    "dec": -11.317171865415673,
+    "residual_arcsec": 0.04178218257552101,
+    "nominal_ra": 308.84269,
+    "nominal_dec": -11.31718,
+    "image": "c4d_230728_051113_ooi_z_ls11.fits.fz",
+    "archive_mjd": 60153.216594818,
+    "band": "z",
+    "science_sha256": "11e0be344b3a88d6246f296f5134a68ed14b9e750f26e9dd97a5cac52e80156a",
+    "dr10_error": "Insufficient valid pixel coverage"
+  },
+  {
+    "nominal_snr": 6.2263594444953005,
+    "recentered_snr": 7.302791967391076,
+    "nominal_psf_amplitude_counts": 52.62906962187715,
+    "fitted_psf_amplitude_counts": 61.606467173763015,
+    "fitted_local_xy": [
+      25.48449049133904,
+      24.90190147047499
+    ],
+    "approximate_reduced_chi2": 0.9754371848488295,
+    "fit_at_search_boundary": false,
+    "fwhm_pixels": 3.109953,
+    "ra": 308.84246114100637,
+    "dec": -11.317200542799794,
+    "residual_arcsec": 0.2529635799857753,
+    "nominal_ra": 308.84253,
+    "nominal_dec": -11.31722,
+    "image": "c4d_230728_052211_ooi_z_ls11.fits.fz",
+    "archive_mjd": 60153.2242117019,
+    "band": "z",
+    "science_sha256": "609e122b6c3fb953fa7895e2a2d8cee883838ebe9492d188737d52c3d4246119",
+    "dr10_error": "Insufficient valid pixel coverage"
+  }
+]

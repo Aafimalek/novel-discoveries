@@ -1,0 +1,18 @@
+{
+  "created_at": "Fri, 30 Sep 2022 00:51:18 GMT",
+  "firstdate": null,
+  "lastdate": null,
+  "longitude": "289.25058",
+  "name": "Simonyi Survey Telescope, Rubin Observatory",
+  "name_latex": "Simonyi Survey Telescope, Rubin Observatory",
+  "name_utf8": "Simonyi Survey Telescope, Rubin Observatory",
+  "obscode": "X05",
+  "observations_type": "optical",
+  "old_names": null,
+  "rhocosphi": "0.864981",
+  "rhosinphi": "-0.500958",
+  "short_name": "Simonyi Survey Telescope, Rubin Observatory",
+  "updated_at": "Tue, 26 May 2026 20:34:56 GMT",
+  "uses_two_line_observations": false,
+  "web_link": "https://rubinobservatory.org/"
+}

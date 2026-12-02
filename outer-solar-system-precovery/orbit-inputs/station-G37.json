@@ -1,0 +1,18 @@
+{
+  "created_at": "Sat, 25 May 2019 00:11:26 GMT",
+  "firstdate": "2012-10-11",
+  "lastdate": null,
+  "longitude": "248.57779",
+  "name": "Lowell Discovery Telescope",
+  "name_latex": "Lowell Discovery Telescope",
+  "name_utf8": "Lowell Discovery Telescope",
+  "obscode": "G37",
+  "observations_type": "optical",
+  "old_names": null,
+  "rhocosphi": "0.822900",
+  "rhosinphi": "0.566927",
+  "short_name": "Lowell Discovery Telescope",
+  "updated_at": "Wed, 17 Sep 2025 18:08:55 GMT",
+  "uses_two_line_observations": false,
+  "web_link": null
+}

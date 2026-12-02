@@ -1,0 +1,22 @@
+[
+  {
+    "file": "de440s.bsp",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+  },
+  {
+    "file": "gm_de440.tpc",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/gm_de440.tpc",
+    "sha256": "924ddf4fb9ead9fe8a1aa55780bcabde40b09d00065d58226e24b68d8092f140"
+  },
+  {
+    "file": "september-dr10-wide.fits",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=306.55325&dec=-11.921&layer=ls-dr10&pixscale=0.262&bands=i&size=501",
+    "sha256": "8ef58cd0fd2c7af2a04f4fc704cc3635d305b97285c3032912fb08f30021f8f2"
+  },
+  {
+    "file": "september-dq.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/a7d5d7889dad48fbc82335cd736fd3bf/?hdus=0,34",
+    "sha256": "81f3ba081f4526333166f3ad78bdfa570e45755f10e58657f9a3a24ecc77cf31"
+  }
+]
