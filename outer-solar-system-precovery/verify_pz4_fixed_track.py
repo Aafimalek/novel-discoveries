@@ -23,6 +23,12 @@ def main(path):
         assert summary["control_count"] == len(grid)-1
         print(f"{name}: target {combined[0]:.3f}, strongest control {max(combined[1:]):.3f}, "
               f"{rank}/{len(grid)-1} surrounding controls as high as target.")
+    later = data["combined"]["later_nights"]["epochs"]
+    for omit in later:
+        remaining = [data["night_scores"][date] for date in later if date != omit]
+        combined = [mean(values) for values in zip(*remaining)]
+        assert combined[0] > max(combined[1:]), omit
+    print("The later track ranks first after leaving out any one of the five nights.")
 
 
 if __name__ == "__main__":
