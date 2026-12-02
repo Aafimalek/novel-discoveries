@@ -61,6 +61,8 @@ def read_senis(path, atlas_genes):
 
 
 def main(args):
+    if args.paired_calls and not args.by_donor:
+        raise ValueError("Paired call counts require donor-level output")
     names = ("atlas", "aorta", "tabula_labels", "droplet", "facs")
     digests = {name: sha(getattr(args, name)) for name in names}
     if any(digests[name] != expected for name, expected in EXPECTED.items()):
@@ -85,7 +87,8 @@ def main(args):
         if aorta_donors.intersection(mice):
             raise ValueError("Test cohort shares an aorta training donor")
         metrics = test(assay, matrix, matches, truth, LABEL, aorta, aorta_match,
-                       erythrocytes, raw, training_labels, donors=mice if args.by_donor else None)
+                       erythrocytes, raw, training_labels, donors=mice if args.by_donor else None,
+                       paired_calls=args.paired_calls)
         results[assay] = {"reference_labels": dict(Counter(truth)), "cells_by_donor": dict(Counter(mice)),
                           "cells_by_age": dict(Counter(ages)), "excluded_younger_cells": excluded,
                           "metrics": metrics}
@@ -99,4 +102,5 @@ if __name__ == "__main__":
     for name in ("atlas", "aorta", "tabula_labels", "droplet", "facs", "output"):
         p.add_argument(name, type=Path)
     p.add_argument("--by-donor", action="store_true", help="Record donor-level confusion counts")
+    p.add_argument("--paired-calls", action="store_true", help="Record individual acinar calls gained and lost")
     main(p.parse_args())

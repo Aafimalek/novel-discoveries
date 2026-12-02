@@ -24,7 +24,7 @@ def scoring(truth, prediction, annotation):
             "erythroid_predictions_by_reference_label":dict(Counter(truth[prediction=="erythrocyte"]))}
 
 
-def test(name, matrix, match, truth, label, aorta, aorta_match, target, raw, labels, *, donors=None):
+def test(name, matrix, match, truth, label, aorta, aorta_match, target, raw, labels, *, donors=None, paired_calls=False):
     shared=np.intersect1d(match,aorta_match)
     target_map={int(gene):i for i,gene in enumerate(match)}
     aorta_map={int(gene):i for i,gene in enumerate(aorta_match)}
@@ -57,6 +57,19 @@ def test(name, matrix, match, truth, label, aorta, aorta_match, target, raw, lab
                 counts[scheme] = {key: int(mask.sum()) for key, mask in
                                   (("tp", reference & called), ("fp", ~reference & called),
                                    ("fn", reference & ~called), ("tn", ~reference & ~called))}
+            if paired_calls:
+                old_call = baseline[block] == LABEL
+                new_call = revised[block] == LABEL
+                gained = ~old_call & new_call
+                lost = old_call & ~new_call
+                counts["paired_call_changes"] = {
+                    "reference_acinar_gained": int((reference & gained).sum()),
+                    "reference_acinar_lost": int((reference & lost).sum()),
+                    "other_reference_gained": int((~reference & gained).sum()),
+                    "other_reference_lost": int((~reference & lost).sum()),
+                    "non_acinar_labels_gained": dict(Counter(truth[block][~reference & gained])),
+                    "non_acinar_labels_lost": dict(Counter(truth[block][~reference & lost])),
+                }
             summary["by_donor"][str(donor)] = counts
     print(name,summary,flush=True)
     return summary

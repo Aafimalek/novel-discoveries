@@ -69,7 +69,7 @@ def macros():
                               for key in ("baseline", "expanded")]
     assert (drop_before[:3], drop_after[:3]) == ((2141, 184, 0), (2141, 185, 0))
     assert (facs_before[:3], facs_after[:3]) == ((376, 12, 9), (365, 9, 20))
-    new = read("senis-donor-results.json")
+    new = read("senis-paired-calls.json")
     assert new["input_sha256"] == read("senis-acinar-results.json")["input_sha256"]
     for assay, cohort in new["cohorts"].items():
         donors = cohort["metrics"]["by_donor"]
@@ -78,7 +78,10 @@ def macros():
             for key in ("tp", "fp", "fn", "tn"):
                 assert sum(row[method][key] for row in donors.values()) == senis[assay]["metrics"][method][key]
     facs = new["cohorts"]["facs"]["metrics"]["by_donor"]
-    losses = [row["baseline"]["tp"] - row["expanded"]["tp"] for row in facs.values()]
+    paired = [row["paired_call_changes"] for row in facs.values()]
+    gains = sum(row["reference_acinar_gained"] for row in paired)
+    losses = [row["reference_acinar_lost"] for row in paired]
+    assert gains == 0
     assert sorted(losses) == [0, 0, 0, facs_before[0]-facs_after[0]]
     fixed = read("standardized-prevalence-results.json")["cohorts"]
     mca_fixed = fixed["mouse_cell_atlas"]["methods"]
@@ -100,7 +103,7 @@ def macros():
             f"{facs_before[0]} to {facs_after[0]} out of {facs_after[0]+facs_after[2]}."
         ),
         "DonorAndPrevalence": (
-            f"The net loss of {max(losses)} correct FACS calls was confined to one of {len(facs)} older mice. "
+            f"All {max(losses)} lost correct FACS calls came from one of {len(facs)} older mice and changed to erythrocyte. No labeled acinar cell was newly recovered. "
             r"Applying the measured rates to a common reference prevalence of 1\%, predicted MCA "
             f"precision rose from {pct(mca_fixed['baseline']['precision_by_prevalence']['1/100'])} "
             f"to {pct(mca_fixed['expanded']['precision_by_prevalence']['1/100'])}. "

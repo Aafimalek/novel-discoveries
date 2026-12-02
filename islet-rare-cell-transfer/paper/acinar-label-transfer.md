@@ -127,3 +127,10 @@ python standardize_acinar_prevalence.py targeted-veto-results.json centroid-four
 python verify_prevalence_and_donors.py
 python paper/build_acinar_results.py --check
 ```
+
+Individual-cell transitions were replayed across the same older donors. The 11 FACS acinar cells lost from the correct class all changed to erythrocyte and all came from mouse `24_60_M`. No previously missed acinar cell was recovered. The same mouse had four endothelial cells stop receiving the acinar label. A second mouse gained one false acinar call with a leukocyte reference label. The droplet models agreed on every annotated acinar cell, and differed by one extra call with a ductal reference label. The paired changes are in [the recorded results](../senis-paired-calls.json).
+
+```sh
+python islet_senis_check.py mouse-islets.h5ad aorta-tabula-member.bin tabula-muris-annotations.csv senis-droplet-pancreas.h5ad senis-facs-pancreas.h5ad senis-paired.replay.json --by-donor --paired-calls
+python verify_prevalence_and_donors.py
+```
