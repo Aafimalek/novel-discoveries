@@ -29,24 +29,37 @@ The first two locations retained compact positive changes in all three after ima
 
 The brightness contrast is repeatable under the tested image comparisons. The bright cores are small and the images do not establish fresh-crater morphology. Different illumination can change the measured contrast. The primary searches share one March 2012 reference and the archive query returned only the same two February/March 2012 pre-flash images at the two nominal locations. The useful positive observations so far bracket any putative change between March 2012 and December 2018. The published flash position has an estimated uncertainty of about 0.5° and the search covers only the central overlap described above. The observations leave the cause and date of each brightening open. [NELIOTA search and location methods](https://doi.org/10.1051/0004-6361/201936709) · [Prior flash-to-crater matching](https://doi.org/10.1051/0004-6361/202555481)
 
-We also tested the 19 April 2017 product M1247257683LC, taken 49 days after the flash. Archive footprints overlap both nominal locations. The archive incidence angle is 89.3° and the frame failed the same terrain registration criterion of at least 20 inliers. It supplies no usable brightness measurement in this analysis.
+We also tested the 19 April 2017 product M1247257683LC, taken 49 days after the flash. Archive footprints overlap both nominal locations. The archive incidence angle is 89.3° and the frame failed direct alignment to March 2012 under the same terrain registration criterion of at least 20 inliers. It supplies no usable brightness measurement in this analysis.
 
 The panels show both locations on the common grid. Display limits are set separately for each grayscale crop. The last column shows the smaller of the two locally median-normalized late-image ratios against March 2012.
 
 ![Two repeat-brightening candidates and their pre-flash comparisons](two-location-review.png)
 
+## Registration through more similar lighting
+
+We downloaded two additional calibrated NAC strips, from September 2019 and July 2022. Both registered directly to the February 2012 before image, with 240 and 251 terrain tie-point inliers. The September 2019 strip also registered the near-terminator April 2017 image, with 447 inliers and a median residual of 0.95 grid pixels. A second path via July 2022 reached the same April 2017 frame. This let us test the candidate footprints 49 days after the flash. [LROC archive](https://pds-geosciences.wustl.edu/missions/lro/default.htm)
+
+- **First candidate.** On both registration paths, its entire two-pixel-radius aperture falls beyond the recorded April 2017 raster. The visible strip reaches the edge of the candidate's surrounding patch.
+- **Second candidate.** Its April 2017 aperture is covered on both paths. Compared with February 2012, the core is about 5% brighter at radius two pixels and 11–12% darker at radius four. Local alignment correlations are around 0.58 in the highly oblique illumination. This image does not establish a new crater at that position.
+- **Lighting sensitivity.** Relative to the same February 2012 reference, both locations still brighten in the original three high-Sun post-flash frames. Both darken in the two additional post-flash frames taken under lower Sun. The first location changes by about −12.0% and −13.4% in the new frames, while the second changes by about −5.8% in each. This sign reversal makes brightness alone an unreliable discriminator of crater formation here.
+
+![April 2017 coverage and later illumination across both candidates](lighting-bridge-review.png)
+
+The ticks meet at the two candidate centers. Crops have independent display stretches, and gray marks unusable pixels. These panels use the global terrain alignment and the numerical crop checks also refine the local translation. The earliest interpretable post-flash observation for the first candidate remains December 2018. The date and origin of both features remain inconclusive.
+
 ## Replay
 
-Verified with CPython 3.13.17 and the versions in `requirements.txt`. The public inputs use about 2.4 GB. Run from this directory.
+Verified with CPython 3.13.17 and the versions in `requirements.txt`. The public inputs use about 3.3 GB including the two additional strips. Run from this directory.
 
 ```sh
 python -m pip install -r requirements.txt
-python fetch_inputs.py inputs inputs.json
+python fetch_inputs.py inputs inputs.json lighting-bridge-inputs.json
 python register_nac_local.py inputs five-image-registration.replay.json --additional-before
 python search_registered_change.py five-image-registration.replay.npz inputs/september-2013-control.gif registered-search.replay.json
 python check_top_locations.py five-image-registration.replay.npz registered-search.replay.json local-feature-checks.replay.json
 python check_early_after.py inputs neliota-002-ode.json five-image-registration.replay.npz registered-search.replay.json april-2017-registration.replay.json
 python render_review.py five-image-registration.replay.npz registered-search.replay.json two-location-review.replay.png 0 2
+python check_lighting_bridge.py inputs neliota-002-ode.json five-image-registration.replay.npz registered-search.replay.json lighting-bridge.replay.json --figure lighting-bridge-review.replay.png
 python verify_results.py
 ```
 

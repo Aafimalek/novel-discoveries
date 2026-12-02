@@ -42,3 +42,26 @@ early = json.loads((ROOT / "april-2017-registration.json").read_bytes())
 assert early["product"] == "M1247257683LC.IMG" and early["archive_incidence_deg"] == 89.3
 assert early["date"].startswith("2017-04-19") and early["alignment"] is None
 print("VERIFIED: artifact hashes, four registrations, known impact control, and two repeated brightness candidates")
+
+bridge = json.loads((ROOT / "lighting-bridge-reviewed.json").read_bytes())
+pairs = {(row["target"], row["source"]): row for row in bridge["pair_tests"]}
+april = "M1247257683LC.IMG"
+september = "M1323656557LC.IMG"
+july = "M1412876929LC.IMG"
+assert pairs[september, april]["inliers"] == 447
+assert .95 < pairs[september, april]["inlier_median_pixel"] < .96
+paths = [path for path in bridge["candidate_rechecks"] if path["route"][-1] == april]
+assert len(paths) == 2
+for path in paths:
+    first, second = path["candidate_crops"]
+    assert first["aperture_coverage_on_global_alignment"]["core2"]["finite"] == 0
+    assert second["aperture_coverage_on_global_alignment"]["core2"]["positive"] == 13
+    inner, middle, _ = second["registered_crops"][april]["core_delta_percent"]
+    assert 4 < inner < 6 and -13 < middle < -10
+for name in (july, september):
+    path = next(p for p in bridge["candidate_rechecks"] if p["route"] == ["february_2012", name])
+    assert all(c["registered_crops"][name]["core_delta_percent"][0] < 0 for c in path["candidate_crops"])
+for candidate in bridge["original_after_against_february"]:
+    after = candidate["registered_crops"]
+    assert all(row["core_delta_percent"][0] > 0 for key, row in after.items() if key != "before")
+print("VERIFIED: two separate April alignment paths, aperture coverage, and the illumination-dependent sign reversal")

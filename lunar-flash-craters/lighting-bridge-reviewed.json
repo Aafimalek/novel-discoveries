@@ -1,0 +1,762 @@
+{
+  "candidate_rechecks": [
+    {
+      "candidate_crops": [
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 5356,
+              "pixels": 5356,
+              "positive": 5356
+            },
+            "core2": {
+              "finite": 13,
+              "pixels": 13,
+              "positive": 13
+            },
+            "core4": {
+              "finite": 49,
+              "pixels": 49,
+              "positive": 49
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 1,
+          "registered_crops": {
+            "M1412876929LC.IMG": {
+              "core_delta_percent": [
+                -13.417926788330078,
+                -10.006612777709961,
+                -6.887497901916504
+              ],
+              "registration_ecc": 0.7512436833347771,
+              "registration_shift_xy": [
+                1.3224464654922485,
+                1.04494309425354
+              ]
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 1578,
+          "y": 1358
+        },
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 5356,
+              "pixels": 5356,
+              "positive": 5356
+            },
+            "core2": {
+              "finite": 13,
+              "pixels": 13,
+              "positive": 13
+            },
+            "core4": {
+              "finite": 49,
+              "pixels": 49,
+              "positive": 49
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 2,
+          "registered_crops": {
+            "M1412876929LC.IMG": {
+              "core_delta_percent": [
+                -5.786742687225342,
+                -5.956960678100586,
+                -4.14532995223999
+              ],
+              "registration_ecc": 0.8166686267403619,
+              "registration_shift_xy": [
+                -0.0035443687811493874,
+                -0.5202038884162903
+              ]
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 212,
+          "y": 1735
+        }
+      ],
+      "route": [
+        "february_2012",
+        "M1412876929LC.IMG"
+      ]
+    },
+    {
+      "candidate_crops": [
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 5356,
+              "pixels": 5356,
+              "positive": 5356
+            },
+            "core2": {
+              "finite": 13,
+              "pixels": 13,
+              "positive": 13
+            },
+            "core4": {
+              "finite": 49,
+              "pixels": 49,
+              "positive": 49
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 1,
+          "registered_crops": {
+            "M1323656557LC.IMG": {
+              "core_delta_percent": [
+                -12.027335166931152,
+                -9.224571228027344,
+                -6.448274612426758
+              ],
+              "registration_ecc": 0.7478511123781697,
+              "registration_shift_xy": [
+                0.39656680822372437,
+                0.45229580998420715
+              ]
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 1578,
+          "y": 1358
+        },
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 5356,
+              "pixels": 5356,
+              "positive": 5356
+            },
+            "core2": {
+              "finite": 13,
+              "pixels": 13,
+              "positive": 13
+            },
+            "core4": {
+              "finite": 49,
+              "pixels": 49,
+              "positive": 49
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 2,
+          "registered_crops": {
+            "M1323656557LC.IMG": {
+              "core_delta_percent": [
+                -5.80357551574707,
+                -5.245461940765381,
+                -4.16525936126709
+              ],
+              "registration_ecc": 0.8402473282366089,
+              "registration_shift_xy": [
+                -0.5121210813522339,
+                -0.046576790511608124
+              ]
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 212,
+          "y": 1735
+        }
+      ],
+      "route": [
+        "february_2012",
+        "M1323656557LC.IMG"
+      ]
+    },
+    {
+      "candidate_crops": [
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 5356,
+              "pixels": 5356,
+              "positive": 5356
+            },
+            "core2": {
+              "finite": 13,
+              "pixels": 13,
+              "positive": 13
+            },
+            "core4": {
+              "finite": 49,
+              "pixels": 49,
+              "positive": 49
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 1,
+          "registered_crops": {
+            "M1323656557LC.IMG": {
+              "core_delta_percent": [
+                -12.184976577758789,
+                -9.224836349487305,
+                -6.469353199005127
+              ],
+              "registration_ecc": 0.7500064764217806,
+              "registration_shift_xy": [
+                -1.2569130659103394,
+                0.19205693900585175
+              ]
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 1578,
+          "y": 1358
+        },
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 5356,
+              "pixels": 5356,
+              "positive": 5356
+            },
+            "core2": {
+              "finite": 13,
+              "pixels": 13,
+              "positive": 13
+            },
+            "core4": {
+              "finite": 49,
+              "pixels": 49,
+              "positive": 49
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 2,
+          "registered_crops": {
+            "M1323656557LC.IMG": {
+              "core_delta_percent": [
+                -5.725070476531982,
+                -5.228570938110352,
+                -4.096372604370117
+              ],
+              "registration_ecc": 0.8394202057252739,
+              "registration_shift_xy": [
+                -1.270813226699829,
+                -0.22044670581817627
+              ]
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 212,
+          "y": 1735
+        }
+      ],
+      "route": [
+        "february_2012",
+        "M1412876929LC.IMG",
+        "M1323656557LC.IMG"
+      ]
+    },
+    {
+      "candidate_crops": [
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 2474,
+              "pixels": 5356,
+              "positive": 2447
+            },
+            "core2": {
+              "finite": 0,
+              "pixels": 13,
+              "positive": 0
+            },
+            "core4": {
+              "finite": 1,
+              "pixels": 49,
+              "positive": 1
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 1,
+          "registered_crops": {
+            "M1247257683LC.IMG": {
+              "status": "no fully usable local tile"
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 1578,
+          "y": 1358
+        },
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 5356,
+              "pixels": 5356,
+              "positive": 5356
+            },
+            "core2": {
+              "finite": 13,
+              "pixels": 13,
+              "positive": 13
+            },
+            "core4": {
+              "finite": 49,
+              "pixels": 49,
+              "positive": 49
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 2,
+          "registered_crops": {
+            "M1247257683LC.IMG": {
+              "core_delta_percent": [
+                5.34166145324707,
+                -11.846051216125488,
+                3.000507354736328
+              ],
+              "registration_ecc": 0.5828448248738209,
+              "registration_shift_xy": [
+                0.18565987050533295,
+                -0.7622001767158508
+              ]
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 212,
+          "y": 1735
+        }
+      ],
+      "route": [
+        "february_2012",
+        "M1323656557LC.IMG",
+        "M1247257683LC.IMG"
+      ]
+    },
+    {
+      "candidate_crops": [
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 2498,
+              "pixels": 5356,
+              "positive": 2472
+            },
+            "core2": {
+              "finite": 0,
+              "pixels": 13,
+              "positive": 0
+            },
+            "core4": {
+              "finite": 1,
+              "pixels": 49,
+              "positive": 1
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 1,
+          "registered_crops": {
+            "M1247257683LC.IMG": {
+              "status": "no fully usable local tile"
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 1578,
+          "y": 1358
+        },
+        {
+          "aperture_coverage_on_global_alignment": {
+            "annulus": {
+              "finite": 5356,
+              "pixels": 5356,
+              "positive": 5356
+            },
+            "core2": {
+              "finite": 13,
+              "pixels": 13,
+              "positive": 13
+            },
+            "core4": {
+              "finite": 49,
+              "pixels": 49,
+              "positive": 49
+            }
+          },
+          "other_before": "M183589114LC",
+          "rank": 2,
+          "registered_crops": {
+            "M1247257683LC.IMG": {
+              "core_delta_percent": [
+                4.72877836227417,
+                -10.815489768981934,
+                4.175468444824219
+              ],
+              "registration_ecc": 0.5765941979281293,
+              "registration_shift_xy": [
+                -0.5896614789962769,
+                -0.9092488884925842
+              ]
+            },
+            "before": {
+              "core_delta_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "registration_ecc": 1.0,
+              "registration_shift_xy": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "x": 212,
+          "y": 1735
+        }
+      ],
+      "route": [
+        "february_2012",
+        "M1412876929LC.IMG",
+        "M1323656557LC.IMG",
+        "M1247257683LC.IMG"
+      ]
+    }
+  ],
+  "original_after_against_february": [
+    {
+      "other_before": "M183589114LC",
+      "rank": 1,
+      "registered_crops": {
+        "M1300154425RC": {
+          "core_delta_percent": [
+            3.418611764907837,
+            1.496324062347412,
+            0.2642754316329956
+          ],
+          "registration_ecc": 0.48902117648921745,
+          "registration_shift_xy": [
+            1.6882379055023193,
+            -0.7201569080352783
+          ]
+        },
+        "M1402336478RC": {
+          "core_delta_percent": [
+            3.8077492713928223,
+            1.6705244779586792,
+            0.48003122210502625
+          ],
+          "registration_ecc": 0.6991131532563687,
+          "registration_shift_xy": [
+            0.29354235529899597,
+            0.4273459315299988
+          ]
+        },
+        "M1489079523RC": {
+          "core_delta_percent": [
+            4.9502854347229,
+            2.4782044887542725,
+            0.9177749752998352
+          ],
+          "registration_ecc": 0.7267885522765453,
+          "registration_shift_xy": [
+            0.5373998880386353,
+            0.12281697243452072
+          ]
+        },
+        "before": {
+          "core_delta_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "registration_ecc": 1.0,
+          "registration_shift_xy": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "x": 1578,
+      "y": 1358
+    },
+    {
+      "other_before": "M183589114LC",
+      "rank": 2,
+      "registered_crops": {
+        "M1300154425RC": {
+          "core_delta_percent": [
+            4.361088752746582,
+            2.255408763885498,
+            0.603118360042572
+          ],
+          "registration_ecc": 0.6173402238091289,
+          "registration_shift_xy": [
+            -0.8472109436988831,
+            -1.1934586763381958
+          ]
+        },
+        "M1402336478RC": {
+          "core_delta_percent": [
+            4.873434543609619,
+            2.353987216949463,
+            0.4127452075481415
+          ],
+          "registration_ecc": 0.7673901308797387,
+          "registration_shift_xy": [
+            1.040183186531067,
+            -1.036441683769226
+          ]
+        },
+        "M1489079523RC": {
+          "core_delta_percent": [
+            3.9345808029174805,
+            2.1201534271240234,
+            0.32897821068763733
+          ],
+          "registration_ecc": 0.7587109229156183,
+          "registration_shift_xy": [
+            0.1782161146402359,
+            -0.261262983083725
+          ]
+        },
+        "before": {
+          "core_delta_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "registration_ecc": 1.0,
+          "registration_shift_xy": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "x": 212,
+      "y": 1735
+    }
+  ],
+  "pair_tests": [
+    {
+      "source": "M1412876929LC.IMG",
+      "status": "registration criterion failed",
+      "target": "before"
+    },
+    {
+      "source": "M1323656557LC.IMG",
+      "status": "registration criterion failed",
+      "target": "before"
+    },
+    {
+      "inlier_coverage_pixels": [
+        1913.8150634765625,
+        3520.675537109375
+      ],
+      "inlier_median_pixel": 1.2023531198501587,
+      "inliers": 3670,
+      "matrix": [
+        [
+          1.0036728832771007,
+          -0.0030890399109402477,
+          458.57572411870774
+        ],
+        [
+          -0.02219351414471127,
+          0.9955423538941807,
+          70.60228221693745
+        ],
+        [
+          -1.2064630087646313e-06,
+          -3.0603923935631997e-07,
+          1.0
+        ]
+      ],
+      "reciprocal_features": 5674,
+      "source": "M1323656557LC.IMG",
+      "status": "registered",
+      "target": "M1412876929LC.IMG"
+    },
+    {
+      "inlier_coverage_pixels": [
+        1749.107177734375,
+        2674.78369140625
+      ],
+      "inlier_median_pixel": 0.9543386697769165,
+      "inliers": 447,
+      "matrix": [
+        [
+          1.0355111142612592,
+          -0.004516344031167323,
+          63.7628221445873
+        ],
+        [
+          -0.055134031881103246,
+          1.0094303493857486,
+          -110.80974110808486
+        ],
+        [
+          2.054691902598507e-07,
+          1.6471239165027692e-07,
+          1.0
+        ]
+      ],
+      "reciprocal_features": 526,
+      "source": "M1247257683LC.IMG",
+      "status": "registered",
+      "target": "M1323656557LC.IMG"
+    },
+    {
+      "inlier_coverage_pixels": [
+        1768.30419921875,
+        2678.397216796875
+      ],
+      "inlier_median_pixel": 1.0884274244308472,
+      "inliers": 251,
+      "matrix": [
+        [
+          1.0159361225446029,
+          0.0006692451105548328,
+          -642.3563504798148
+        ],
+        [
+          0.011289906926920158,
+          1.000677822498553,
+          607.6417727745013
+        ],
+        [
+          4.575158272554069e-07,
+          9.250119866725708e-07,
+          1.0
+        ]
+      ],
+      "reciprocal_features": 364,
+      "source": "M1412876929LC.IMG",
+      "status": "registered",
+      "target": "february_2012"
+    },
+    {
+      "inlier_coverage_pixels": [
+        2252.697265625,
+        2651.62451171875
+      ],
+      "inlier_median_pixel": 0.6052231192588806,
+      "inliers": 240,
+      "matrix": [
+        [
+          1.0178470774192951,
+          -0.002806143648137067,
+          -174.23731285779414
+        ],
+        [
+          -0.013998295332683151,
+          0.9952735870495074,
+          684.6255133266329
+        ],
+        [
+          -2.364038836201329e-06,
+          1.0646667068788412e-06,
+          1.0
+        ]
+      ],
+      "reciprocal_features": 260,
+      "source": "M1323656557LC.IMG",
+      "status": "registered",
+      "target": "february_2012"
+    }
+  ]
+}
