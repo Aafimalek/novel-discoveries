@@ -108,3 +108,11 @@ assert isclose(1000 / source["parallax"], 275.17, abs_tol=.005)
 projected_au = followup["phase_readings"]["edge_on_conjunction"]["idealized_astrometry"]["minimum_projected_stellar_axis_au"]
 assert isclose(projected_au * source["parallax"], .329, abs_tol=.0005)
 print("VERIFIED: Gaia DR4 source match, both non-single-star table queries, and updated reflex scale")
+
+
+flags, = gaia["catalogs"]["AllSourceFlags"]["matches"]
+assert flags["source_id"] == sid and flags["has_epoch_astrometry"] is True
+assert flags["has_epoch_photometry"] is True and flags["has_epoch_rv"] is True
+assert flags["non_single_star"] == 0
+assert gaia["catalogs"]["AllSourceFlags"]["partition_rows"] == 3292550
+print("VERIFIED: the published Gaia DR4 flags explicitly mark WASP-4 as having epoch astrometry")

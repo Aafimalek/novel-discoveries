@@ -1,4 +1,4 @@
-"""Extract the WASP-4 summary and two non-single-star tables from Gaia DR4."""
+"""Extract the WASP-4 summary, data flags and non-single-star records from Gaia DR4."""
 import argparse
 import json
 from math import cos, hypot, radians
@@ -31,7 +31,11 @@ def extract(manifest, directory):
         if path.stat().st_size != entry["bytes"] or digest(path) != entry["sha256"]:
             raise ValueError(f"Released data file does not match the pinned bytes: {path}")
         dataset = parquet.ParquetFile(path)
-        columns = SUMMARY_FIELDS if catalog == "GaiaSource" else ("source_id", "solution_type")
+        columns = {
+            "GaiaSource": SUMMARY_FIELDS,
+            "AllSourceFlags": ("source_id", "has_epoch_astrometry", "has_epoch_image",
+                               "has_epoch_photometry", "has_epoch_rv", "non_single_star"),
+        }.get(catalog, ("source_id", "solution_type"))
         metadata = dataset.metadata
         source_col = next(i for i in range(metadata.num_columns) if dataset.schema.column(i).path == "source_id")
         limits = [metadata.row_group(i).column(source_col).statistics for i in range(metadata.num_row_groups)]

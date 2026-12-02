@@ -1,5 +1,20 @@
 {
   "catalogs": {
+    "AllSourceFlags": {
+      "matches": [
+        {
+          "has_epoch_astrometry": true,
+          "has_epoch_image": true,
+          "has_epoch_photometry": true,
+          "has_epoch_rv": true,
+          "non_single_star": 0,
+          "source_id": "6535499658122055552"
+        }
+      ],
+      "partition_rows": 3292550,
+      "source_id_max": "6557241027388264320",
+      "source_id_min": "6521212260432484608"
+    },
     "GaiaSource": {
       "matches": [
         {
