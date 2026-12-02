@@ -87,3 +87,5 @@ tectonic acinar-transfer.tex
 ```
 
 The [Tabula Muris Senis validation](paper/acinar-label-transfer.md#older-mouse-validation-of-the-added-class) found a cohort-specific trade-off. Adding the class kept all 2,141 acinar matches in the older droplet cohort and reduced the number of correct FACS acinar calls from 376 to 365.
+
+A [matched classifier comparison](paper/acinar-label-transfer.md#matched-comparison-with-a-narrower-erythroid-safeguard-and-a-cosine-centroid) measures the precision–recall trade-off on the same features and records the outcome of a narrower safeguard.

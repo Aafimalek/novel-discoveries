@@ -83,3 +83,27 @@ curl.exe -fLSs https://ndownloader.figshare.com/files/23872643 -o senis-facs-pan
 python islet_senis_check.py mouse-islets.h5ad aorta-tabula-member.bin tabula-muris-annotations.csv senis-droplet-pancreas.h5ad senis-facs-pancreas.h5ad senis-acinar-results.json
 python verify_senis_check.py
 ```
+
+## Matched comparison with a narrower erythroid safeguard and a cosine centroid
+
+A targeted rule kept the baseline atlas predictions and withheld only a baseline acinar call whose normalized expression was closer to the aorta erythrocyte mean than to the atlas acinar mean. We also required the score to exceed the 99th percentile of atlas acinar margins computed by holding out each acinar cell's study from the acinar centroid. The original feature panel selection used all source training studies. Evaluation labels from the four external cohorts played no role in choosing the rule. The cutoff was zero in all four tests, and the rule withheld no acinar calls.
+
+A second comparison classified cells by cosine similarity to the original atlas class centroids, without adding the erythrocyte class. Within each row below, all models used the same 700 training-selected features from the genes shared by the atlas, aorta and evaluation assay.
+
+| Cohort | Atlas logistic correct / called | Expanded logistic correct / called | Atlas centroid correct / called | Reference acinar |
+| --- | ---: | ---: | ---: | ---: |
+| Mouse Cell Atlas | 258 / 471 | 258 / 393 | 258 / 404 | 260 |
+| Tabula Muris | 179 / 190 | 179 / 188 | 179 / 195 | 182 |
+| Senis droplet | 2,141 / 2,325 | 2,141 / 2,326 | 2,141 / 2,343 | 2,141 |
+| Senis FACS | 376 / 388 | 365 / 374 | 377 / 395 | 385 |
+
+In MCA the matched-panel centroid had 63.9% precision compared with 65.6% for expanded logistic. The previously reported centroid precision of 70.5% came from the broader 15,753-gene intersection, before the restriction to the 13,442 genes also present in the aorta data. Both analyses selected 700 features from their eligible genes. In Senis FACS, centroid recovered 12 more true acinar calls and made nine more extra calls than expanded logistic. The baseline logistic fit recovered one fewer true cell than centroid and made six fewer extra calls. Model choice depends on the assay and the cost of extra versus missed calls. These retrospective tests still include one Mouse Cell Atlas pancreas sample.
+
+The supplementary scripts use the downloads described above and save the source file hashes alongside each result. From the project root:
+
+```powershell
+$files = @('mouse-islets.h5ad','GSM2906458_Pancreas_dge.txt.gz','MCA_CellAssignments.csv','tabula-pancreas-member.bin','aorta-tabula-member.bin','tabula-muris-annotations.csv','senis-droplet-pancreas.h5ad','senis-facs-pancreas.h5ad')
+python islet_acinar_targeted_veto.py @files targeted-veto-results.json
+python islet_acinar_centroid_fallback.py @files centroid-four-cohorts-results.json
+python verify_islet_targeted_veto.py
+```
