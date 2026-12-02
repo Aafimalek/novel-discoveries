@@ -1,0 +1,27 @@
+name: Verify acinar transfer comparison
+
+on:
+  pull_request:
+    paths:
+      - islet-rare-cell-transfer/**
+      - .github/workflows/verify-acinar-transfer.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-recorded-results:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: islet-rare-cell-transfer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sha256sum --check --quiet SHA256SUMS.txt
+      - run: >-
+          python compare_islet_cohorts.py islet-acinar-full-holdout.json
+          islet-tabula-muris-results.json islet-mca-results.json
