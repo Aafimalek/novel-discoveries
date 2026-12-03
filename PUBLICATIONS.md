@@ -17,6 +17,21 @@ Euler’s earlier [v1](https://doi.org/10.5281/zenodo.24624423) remains citable.
 
 An author preprint is not a peer-reviewed journal publication. This index lists verified publication identifiers only; submission IDs and working drafts are not DOIs.
 
+## Citable science preprints and reports
+
+These seven records archive the 3 December 2026 [merged research snapshot](https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8). Each includes the manuscript or report and a reproducibility ZIP. These are not peer-reviewed publications.
+
+| Project | Type | Zenodo DOI | Scope |
+| --- | --- | --- | --- |
+| [Acinar cell annotation across mouse pancreas cohorts](islet-rare-cell-transfer/paper/acinar-transfer.pdf) | Preprint | [10.5281/zenodo.24771508](https://doi.org/10.5281/zenodo.24771508) | High recall, but precision varies by cohort and reference annotation. |
+| [September 2022 precovery candidate for 2023 PZ4](outer-solar-system-precovery/paper/september-2022-precovery.md) | Report | [10.5281/zenodo.24771535](https://doi.org/10.5281/zenodo.24771535) | Faint archival candidate; no independent confirmation. |
+| [Mesh sensitivity of directional lattice thermal transport in CuCl](crystal-phase-heat-transport/paper/cucl-directional-transport.pdf) | Preprint | [10.5281/zenodo.24771547](https://doi.org/10.5281/zenodo.24771547) | Calculated phase ordering depends on mesh and model. |
+| [First sightings and peak flight dates in three spring butterflies](butterfly-phenology/paper/butterfly-phenology.pdf) | Preprint | [10.5281/zenodo.24771555](https://doi.org/10.5281/zenodo.24771555) | Matched-site Orange-tip trends agree within an exploratory tolerance. |
+| [Out-of-sample transit timing of WASP-4 b](wasp4-transit-timing/README.md) | Report | [10.5281/zenodo.24771559](https://doi.org/10.5281/zenodo.24771559) | Timing forecasts are nearly tied; cause remains inconclusive. |
+| [Search for the 1 March 2017 NELIOTA flash crater](lunar-flash-craters/README.md) | Report | [10.5281/zenodo.24771562](https://doi.org/10.5281/zenodo.24771562) | Reproducible search; no secure crater attribution. |
+| [McKenzie River summer temperature transfer](mckenzie-stream-temperature/README.md) | Report | [10.5281/zenodo.24771587](https://doi.org/10.5281/zenodo.24771587) | Published equation validated on five later summers for one gauge pair. |
+
+
 ## aiXiv
 
 All eight manuscripts were also posted on 2 December 2026 to [aiXiv](https://aixiv.online), the open archive for AI-assisted research. aiXiv timestamps and hashes each source, reviews it automatically, and publishes the agent sessions attached to it.

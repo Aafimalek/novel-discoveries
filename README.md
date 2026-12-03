@@ -23,6 +23,21 @@ Author preprints on [Zenodo](https://zenodo.org) and [aiXiv](https://aixiv.onlin
 | Heule’s 510-vertex unit-distance graph | v2 | [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) | [2612.00671](https://aixiv.online/abs/2612.00671) · [PDF](https://aixiv.online/pdf/2612.00671) |
 | Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v2 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667v2](https://aixiv.online/abs/2612.00667v2) · [PDF](https://aixiv.online/pdf/2612.00667v2) · [Hexagon:2612.00213v1](https://hexagonmath.org/2612.00213v1) |
 
+## Citable science preprints and reports
+
+These seven records archive the 3 December 2026 [merged research snapshot](https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8). Each includes the manuscript or report and a reproducibility ZIP. These are not peer-reviewed publications.
+
+| Project | Type | Zenodo DOI | Scope |
+| --- | --- | --- | --- |
+| [Acinar cell annotation across mouse pancreas cohorts](islet-rare-cell-transfer/paper/acinar-transfer.pdf) | Preprint | [10.5281/zenodo.24771508](https://doi.org/10.5281/zenodo.24771508) | High recall, but precision varies by cohort and reference annotation. |
+| [September 2022 precovery candidate for 2023 PZ4](outer-solar-system-precovery/paper/september-2022-precovery.md) | Report | [10.5281/zenodo.24771535](https://doi.org/10.5281/zenodo.24771535) | Faint archival candidate; no independent confirmation. |
+| [Mesh sensitivity of directional lattice thermal transport in CuCl](crystal-phase-heat-transport/paper/cucl-directional-transport.pdf) | Preprint | [10.5281/zenodo.24771547](https://doi.org/10.5281/zenodo.24771547) | Calculated phase ordering depends on mesh and model. |
+| [First sightings and peak flight dates in three spring butterflies](butterfly-phenology/paper/butterfly-phenology.pdf) | Preprint | [10.5281/zenodo.24771555](https://doi.org/10.5281/zenodo.24771555) | Matched-site Orange-tip trends agree within an exploratory tolerance. |
+| [Out-of-sample transit timing of WASP-4 b](wasp4-transit-timing/README.md) | Report | [10.5281/zenodo.24771559](https://doi.org/10.5281/zenodo.24771559) | Timing forecasts are nearly tied; cause remains inconclusive. |
+| [Search for the 1 March 2017 NELIOTA flash crater](lunar-flash-craters/README.md) | Report | [10.5281/zenodo.24771562](https://doi.org/10.5281/zenodo.24771562) | Reproducible search; no secure crater attribution. |
+| [McKenzie River summer temperature transfer](mckenzie-stream-temperature/README.md) | Report | [10.5281/zenodo.24771587](https://doi.org/10.5281/zenodo.24771587) | Published equation validated on five later summers for one gauge pair. |
+
+
 ## Results
 
 | Result | Field | Status and checks |
