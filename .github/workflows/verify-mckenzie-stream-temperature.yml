@@ -1,0 +1,22 @@
+name: Verify McKenzie River temperature transfer
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['mckenzie-stream-temperature/**', '.github/workflows/verify-mckenzie-stream-temperature.yml']
+  push:
+    paths: ['mckenzie-stream-temperature/**', '.github/workflows/verify-mckenzie-stream-temperature.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mckenzie-stream-temperature
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python analyze.py usgs-daily-means.rdb "${RUNNER_TEMP}/mckenzie-replay.json"
+      - run: python verify_results.py --replay "${RUNNER_TEMP}/mckenzie-replay.json"

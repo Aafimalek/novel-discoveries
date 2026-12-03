@@ -1,0 +1,680 @@
+{
+  "approval_counts": {
+    "14162500:A": 3251,
+    "14162500:A:[4]": 12,
+    "14162500:P": 22,
+    "14163150:A": 3039,
+    "14163150:A:[4]": 3,
+    "14163150:P": 28
+  },
+  "archive": "https://waterservices.usgs.gov/nwis/dv/?format=rdb&sites=14162500,14163150&parameterCd=00010&statCd=00003&startDT=2017-01-01&endDT=2025-12-31&siteStatus=all",
+  "archive_sha256": "875054e185c5b47f0e384c377c80ffd20b0ae51e82b7e0dbecfff5a80ff19213",
+  "models": {
+    "published": {
+      "by_test_year": {
+        "2021": {
+          "bias_c": 0.12134426229508084,
+          "mae_c": 0.2181639344262291,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 0,
+              "false_positive": 4,
+              "true_negative": 84,
+              "true_positive": 34
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2022": {
+          "bias_c": 0.05580327868852345,
+          "mae_c": 0.16095081967213118,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 117,
+              "true_positive": 5
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2023": {
+          "bias_c": 0.09626446280991624,
+          "mae_c": 0.3530909090909091,
+          "n": 121,
+          "thresholds": {
+            "16": {
+              "false_negative": 1,
+              "false_positive": 2,
+              "true_negative": 118,
+              "true_positive": 0
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 121,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 121,
+              "true_positive": 0
+            }
+          }
+        },
+        "2024": {
+          "bias_c": 0.06967213114753999,
+          "mae_c": 0.2234426229508196,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 6,
+              "false_positive": 0,
+              "true_negative": 110,
+              "true_positive": 6
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2025": {
+          "bias_c": 0.018442622950818506,
+          "mae_c": 0.25136065573770505,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 1,
+              "false_positive": 6,
+              "true_negative": 113,
+              "true_positive": 2
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        }
+      },
+      "july_august_2021_2025": {
+        "bias_c": 0.024252427184464787,
+        "mae_c": 0.24504207119741103,
+        "n": 309,
+        "thresholds": {
+          "16": {
+            "false_negative": 7,
+            "false_positive": 7,
+            "true_negative": 250,
+            "true_positive": 45
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 309,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 309,
+            "true_positive": 0
+          }
+        }
+      },
+      "offset_c": -0.75,
+      "slope": 1.14,
+      "summer_2017_2020": {
+        "bias_c": -0.07274245939675296,
+        "mae_c": 0.2430440835266824,
+        "n": 431,
+        "thresholds": {
+          "16": {
+            "false_negative": 2,
+            "false_positive": 1,
+            "true_negative": 425,
+            "true_positive": 3
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 431,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 431,
+            "true_positive": 0
+          }
+        }
+      },
+      "summer_2021_2025": {
+        "bias_c": 0.07226600985221564,
+        "mae_c": 0.24121839080459764,
+        "n": 609,
+        "thresholds": {
+          "16": {
+            "false_negative": 8,
+            "false_positive": 12,
+            "true_negative": 542,
+            "true_positive": 47
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 609,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 609,
+            "true_positive": 0
+          }
+        }
+      }
+    },
+    "refit_through_2020": {
+      "by_test_year": {
+        "2021": {
+          "bias_c": 0.14171763693159273,
+          "mae_c": 0.22578732605977364,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 0,
+              "false_positive": 4,
+              "true_negative": 84,
+              "true_positive": 34
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2022": {
+          "bias_c": 0.07609425143112021,
+          "mae_c": 0.16435761965290252,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 117,
+              "true_positive": 5
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2023": {
+          "bias_c": 0.11660526326465338,
+          "mae_c": 0.35456293934408667,
+          "n": 121,
+          "thresholds": {
+            "16": {
+              "false_negative": 1,
+              "false_positive": 2,
+              "true_negative": 118,
+              "true_positive": 0
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 121,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 121,
+              "true_positive": 0
+            }
+          }
+        },
+        "2024": {
+          "bias_c": 0.09002632743398861,
+          "mae_c": 0.22704002447329924,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 6,
+              "false_positive": 0,
+              "true_negative": 110,
+              "true_positive": 6
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2025": {
+          "bias_c": 0.038831356520219816,
+          "mae_c": 0.2503083978217317,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 1,
+              "false_positive": 6,
+              "true_negative": 113,
+              "true_positive": 2
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        }
+      },
+      "july_august_2021_2025": {
+        "bias_c": 0.0446957542505824,
+        "mae_c": 0.2449265951299578,
+        "n": 309,
+        "thresholds": {
+          "16": {
+            "false_negative": 7,
+            "false_positive": 7,
+            "true_negative": 250,
+            "true_positive": 45
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 309,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 309,
+            "true_positive": 0
+          }
+        }
+      },
+      "offset_c": -0.7309297779974351,
+      "slope": 1.1400991423181226,
+      "summer_2017_2020": {
+        "bias_c": -0.05245867561293558,
+        "mae_c": 0.23863587156176266,
+        "n": 431,
+        "thresholds": {
+          "16": {
+            "false_negative": 2,
+            "false_positive": 1,
+            "true_negative": 425,
+            "true_positive": 3
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 431,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 431,
+            "true_positive": 0
+          }
+        }
+      },
+      "summer_2021_2025": {
+        "bias_c": 0.09261563986483985,
+        "mae_c": 0.24423038843608336,
+        "n": 609,
+        "thresholds": {
+          "16": {
+            "false_negative": 8,
+            "false_positive": 12,
+            "true_negative": 542,
+            "true_positive": 47
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 609,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 609,
+            "true_positive": 0
+          }
+        }
+      }
+    },
+    "vida": {
+      "by_test_year": {
+        "2021": {
+          "bias_c": -0.9688524590163935,
+          "mae_c": 0.9688524590163935,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 34,
+              "false_positive": 0,
+              "true_negative": 88,
+              "true_positive": 0
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2022": {
+          "bias_c": -0.9180327868852459,
+          "mae_c": 0.9180327868852459,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 5,
+              "false_positive": 0,
+              "true_negative": 117,
+              "true_positive": 0
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2023": {
+          "bias_c": -0.9479338842975207,
+          "mae_c": 0.9479338842975207,
+          "n": 121,
+          "thresholds": {
+            "16": {
+              "false_negative": 1,
+              "false_positive": 0,
+              "true_negative": 120,
+              "true_positive": 0
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 121,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 121,
+              "true_positive": 0
+            }
+          }
+        },
+        "2024": {
+          "bias_c": -0.9934426229508195,
+          "mae_c": 0.9934426229508195,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 12,
+              "false_positive": 0,
+              "true_negative": 110,
+              "true_positive": 0
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        },
+        "2025": {
+          "bias_c": -1.0934426229508196,
+          "mae_c": 1.0934426229508196,
+          "n": 122,
+          "thresholds": {
+            "16": {
+              "false_negative": 3,
+              "false_positive": 0,
+              "true_negative": 119,
+              "true_positive": 0
+            },
+            "18": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            },
+            "20": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "true_negative": 122,
+              "true_positive": 0
+            }
+          }
+        }
+      },
+      "july_august_2021_2025": {
+        "bias_c": -1.1647249190938511,
+        "mae_c": 1.1647249190938511,
+        "n": 309,
+        "thresholds": {
+          "16": {
+            "false_negative": 52,
+            "false_positive": 0,
+            "true_negative": 257,
+            "true_positive": 0
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 309,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 309,
+            "true_positive": 0
+          }
+        }
+      },
+      "offset_c": 0.0,
+      "slope": 1.0,
+      "summer_2017_2020": {
+        "bias_c": -1.0364269141531324,
+        "mae_c": 1.0364269141531324,
+        "n": 431,
+        "thresholds": {
+          "16": {
+            "false_negative": 5,
+            "false_positive": 0,
+            "true_negative": 426,
+            "true_positive": 0
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 431,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 431,
+            "true_positive": 0
+          }
+        }
+      },
+      "summer_2021_2025": {
+        "bias_c": -0.9844006568144499,
+        "mae_c": 0.9844006568144499,
+        "n": 609,
+        "thresholds": {
+          "16": {
+            "false_negative": 55,
+            "false_positive": 0,
+            "true_negative": 554,
+            "true_positive": 0
+          },
+          "18": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 609,
+            "true_positive": 0
+          },
+          "20": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 609,
+            "true_positive": 0
+          }
+        }
+      }
+    }
+  },
+  "summer_coverage": {
+    "2017": {
+      "14162500": 122,
+      "14163150": 80,
+      "paired": 80
+    },
+    "2018": {
+      "14162500": 122,
+      "14163150": 120,
+      "paired": 120
+    },
+    "2019": {
+      "14162500": 122,
+      "14163150": 122,
+      "paired": 122
+    },
+    "2020": {
+      "14162500": 113,
+      "14163150": 117,
+      "paired": 109
+    },
+    "2021": {
+      "14162500": 122,
+      "14163150": 122,
+      "paired": 122
+    },
+    "2022": {
+      "14162500": 122,
+      "14163150": 122,
+      "paired": 122
+    },
+    "2023": {
+      "14162500": 121,
+      "14163150": 122,
+      "paired": 121
+    },
+    "2024": {
+      "14162500": 122,
+      "14163150": 122,
+      "paired": 122
+    },
+    "2025": {
+      "14162500": 122,
+      "14163150": 122,
+      "paired": 122
+    }
+  },
+  "training_days": 1234
+}
