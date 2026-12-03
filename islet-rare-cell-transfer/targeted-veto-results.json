@@ -1,0 +1,347 @@
+{
+  "aorta_erythrocyte_cells": 91,
+  "calibration_role": "atlas acinar scores leave one study out",
+  "cohorts": {
+    "mouse_cell_atlas": {
+      "baseline": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "B cell(Pancreas)": 1,
+          "Ductal cell(Pancreas)": 6,
+          "Endothelial cell_Fabp4 high(Pancreas)": 1,
+          "Erythroblast_Hbb-bt high(Pancreas)": 9,
+          "Erythroblast_Igkc high(Pancreas)": 194,
+          "Macrophage(Pancreas)": 2
+        },
+        "fn": 2,
+        "fp": 213,
+        "precision": 0.5477707006369427,
+        "recall": 0.9923076923076923,
+        "tn": 3137,
+        "tp": 258
+      },
+      "cutoff": 0.0,
+      "expanded": {
+        "erythroid_predictions_by_reference_label": {
+          "Acinar cell(Pancreas)": 2,
+          "B cell(Pancreas)": 2,
+          "Dendrtic cell(Pancreas)": 1,
+          "Ductal cell(Pancreas)": 6,
+          "Endocrine cell(Pancreas)": 2,
+          "Endothelial cell_Fabp4 high(Pancreas)": 4,
+          "Endothelial cell_Tm4sf1 high(Pancreas)": 2,
+          "Erythroblast_Hbb-bt high(Pancreas)": 32,
+          "Erythroblast_Igkc high(Pancreas)": 514,
+          "Granulocyte(Pancreas)": 7,
+          "Macrophage(Pancreas)": 36,
+          "Smooth muscle cell_Rgs5 high(Pancreas)": 8,
+          "Stromal cell_Fn1 high(Pancreas)": 3,
+          "Stromal cell_Smoc2 high(Pancreas)": 8,
+          "T cell(Pancreas)": 2
+        },
+        "extra_calls_by_reference_label": {
+          "Ductal cell(Pancreas)": 4,
+          "Endothelial cell_Fabp4 high(Pancreas)": 1,
+          "Erythroblast_Hbb-bt high(Pancreas)": 3,
+          "Erythroblast_Igkc high(Pancreas)": 124,
+          "Macrophage(Pancreas)": 2,
+          "T cell(Pancreas)": 1
+        },
+        "fn": 2,
+        "fp": 135,
+        "precision": 0.6564885496183206,
+        "recall": 0.9923076923076923,
+        "tn": 3215,
+        "tp": 258
+      },
+      "oof_acinar_cells": 410,
+      "oof_studies": [
+        "8-16wNOD",
+        "P16",
+        "aged",
+        "chem",
+        "db/db",
+        "mSTZ"
+      ],
+      "reference_labels": {
+        "Acinar cell(Pancreas)": 260,
+        "B cell(Pancreas)": 16,
+        "Dendrtic cell(Pancreas)": 34,
+        "Dividing cell(Pancreas)": 12,
+        "Ductal cell(Pancreas)": 381,
+        "Endocrine cell(Pancreas)": 82,
+        "Endothelial cell_Fabp4 high(Pancreas)": 562,
+        "Endothelial cell_Lrg1 high(Pancreas)": 21,
+        "Endothelial cell_Tm4sf1 high(Pancreas)": 136,
+        "Erythroblast_Hbb-bt high(Pancreas)": 49,
+        "Erythroblast_Igkc high(Pancreas)": 768,
+        "Glial cell(Pancreas)": 11,
+        "Granulocyte(Pancreas)": 13,
+        "Macrophage(Pancreas)": 265,
+        "Macrophage_Ly6c2 high(Pancreas)": 13,
+        "Smooth muscle cell_Acta2 high(Pancreas)": 21,
+        "Smooth muscle cell_Rgs5 high(Pancreas)": 24,
+        "Stromal cell_Fn1 high(Pancreas)": 188,
+        "Stromal cell_Mfap4 high(Pancreas)": 71,
+        "Stromal cell_Smoc2 high(Pancreas)": 519,
+        "T cell(Pancreas)": 39,
+        "\u03b2-cell(Pancreas)": 125
+      },
+      "shared_gene_count": 13442,
+      "targeted_veto": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "B cell(Pancreas)": 1,
+          "Ductal cell(Pancreas)": 6,
+          "Endothelial cell_Fabp4 high(Pancreas)": 1,
+          "Erythroblast_Hbb-bt high(Pancreas)": 9,
+          "Erythroblast_Igkc high(Pancreas)": 194,
+          "Macrophage(Pancreas)": 2
+        },
+        "fn": 2,
+        "fp": 213,
+        "precision": 0.5477707006369427,
+        "recall": 0.9923076923076923,
+        "tn": 3137,
+        "tp": 258
+      },
+      "training_selected_gene_sha256": "c4c8323c4f75d7b6391c58a3f7aaecf739252451ac333b4bb1de477763e5215a",
+      "vetoes_by_reference_label": {}
+    },
+    "senis_droplet": {
+      "baseline": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "endothelial cell": 8,
+          "leukocyte": 22,
+          "pancreatic A cell": 2,
+          "pancreatic B cell": 18,
+          "pancreatic ductal cel": 128,
+          "pancreatic stellate cell": 6
+        },
+        "fn": 0,
+        "fp": 184,
+        "precision": 0.9208602150537635,
+        "recall": 1.0,
+        "tn": 3876,
+        "tp": 2141
+      },
+      "cutoff": 0.0,
+      "expanded": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "endothelial cell": 8,
+          "leukocyte": 22,
+          "pancreatic A cell": 2,
+          "pancreatic B cell": 18,
+          "pancreatic ductal cel": 129,
+          "pancreatic stellate cell": 6
+        },
+        "fn": 0,
+        "fp": 185,
+        "precision": 0.9204643164230438,
+        "recall": 1.0,
+        "tn": 3875,
+        "tp": 2141
+      },
+      "oof_acinar_cells": 410,
+      "oof_studies": [
+        "8-16wNOD",
+        "P16",
+        "aged",
+        "chem",
+        "db/db",
+        "mSTZ"
+      ],
+      "reference_labels": {
+        "endothelial cell": 108,
+        "leukocyte": 180,
+        "pancreatic A cell": 310,
+        "pancreatic B cell": 2674,
+        "pancreatic D cell": 272,
+        "pancreatic PP cell": 157,
+        "pancreatic acinar cell": 2141,
+        "pancreatic ductal cel": 338,
+        "pancreatic stellate cell": 21
+      },
+      "shared_gene_count": 16608,
+      "targeted_veto": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "endothelial cell": 8,
+          "leukocyte": 22,
+          "pancreatic A cell": 2,
+          "pancreatic B cell": 18,
+          "pancreatic ductal cel": 128,
+          "pancreatic stellate cell": 6
+        },
+        "fn": 0,
+        "fp": 184,
+        "precision": 0.9208602150537635,
+        "recall": 1.0,
+        "tn": 3876,
+        "tp": 2141
+      },
+      "training_selected_gene_sha256": "43f5cc8c370435cd611d32b14dde58e48d4626712f85603e7b5b2e3a4751eadb",
+      "vetoes_by_reference_label": {}
+    },
+    "senis_facs": {
+      "baseline": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "endothelial cell": 10,
+          "pancreatic ductal cell": 2
+        },
+        "fn": 9,
+        "fp": 12,
+        "precision": 0.9690721649484536,
+        "recall": 0.9766233766233766,
+        "tn": 1399,
+        "tp": 376
+      },
+      "cutoff": 0.0,
+      "expanded": {
+        "erythroid_predictions_by_reference_label": {
+          "endothelial cell": 12,
+          "pancreatic acinar cell": 14,
+          "pancreatic ductal cell": 2
+        },
+        "extra_calls_by_reference_label": {
+          "endothelial cell": 6,
+          "leukocyte": 1,
+          "pancreatic ductal cell": 2
+        },
+        "fn": 20,
+        "fp": 9,
+        "precision": 0.9759358288770054,
+        "recall": 0.948051948051948,
+        "tn": 1402,
+        "tp": 365
+      },
+      "oof_acinar_cells": 410,
+      "oof_studies": [
+        "8-16wNOD",
+        "P16",
+        "aged",
+        "chem",
+        "db/db",
+        "mSTZ"
+      ],
+      "reference_labels": {
+        "endothelial cell": 116,
+        "leukocyte": 66,
+        "pancreatic A cell": 157,
+        "pancreatic B cell": 820,
+        "pancreatic D cell": 68,
+        "pancreatic PP cell": 17,
+        "pancreatic acinar cell": 385,
+        "pancreatic ductal cell": 150,
+        "pancreatic stellate cell": 17
+      },
+      "shared_gene_count": 17531,
+      "targeted_veto": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "endothelial cell": 10,
+          "pancreatic ductal cell": 2
+        },
+        "fn": 9,
+        "fp": 12,
+        "precision": 0.9690721649484536,
+        "recall": 0.9766233766233766,
+        "tn": 1399,
+        "tp": 376
+      },
+      "training_selected_gene_sha256": "43f5cc8c370435cd611d32b14dde58e48d4626712f85603e7b5b2e3a4751eadb",
+      "vetoes_by_reference_label": {}
+    },
+    "tabula_muris": {
+      "baseline": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "hematopoietic cell": 4,
+          "pancreatic D cell": 1,
+          "pancreatic ductal cell": 5,
+          "pancreatic stellate cell": 1
+        },
+        "fn": 3,
+        "fp": 11,
+        "precision": 0.9421052631578948,
+        "recall": 0.9835164835164835,
+        "tn": 1371,
+        "tp": 179
+      },
+      "cutoff": 0.0,
+      "expanded": {
+        "erythroid_predictions_by_reference_label": {
+          "hematopoietic cell": 1,
+          "pancreatic acinar cell": 1,
+          "pancreatic ductal cell": 1,
+          "pancreatic stellate cell": 2
+        },
+        "extra_calls_by_reference_label": {
+          "hematopoietic cell": 3,
+          "pancreatic D cell": 1,
+          "pancreatic ductal cell": 4,
+          "pancreatic stellate cell": 1
+        },
+        "fn": 3,
+        "fp": 9,
+        "precision": 0.9521276595744681,
+        "recall": 0.9835164835164835,
+        "tn": 1373,
+        "tp": 179
+      },
+      "oof_acinar_cells": 410,
+      "oof_studies": [
+        "8-16wNOD",
+        "P16",
+        "aged",
+        "chem",
+        "db/db",
+        "mSTZ"
+      ],
+      "reference_labels": {
+        "endothelial cell": 66,
+        "hematopoietic cell": 54,
+        "pancreatic A cell": 390,
+        "pancreatic D cell": 140,
+        "pancreatic PP cell": 73,
+        "pancreatic acinar cell": 182,
+        "pancreatic ductal cell": 161,
+        "pancreatic stellate cell": 49,
+        "type B pancreatic cell": 449
+      },
+      "shared_gene_count": 17629,
+      "targeted_veto": {
+        "erythroid_predictions_by_reference_label": {},
+        "extra_calls_by_reference_label": {
+          "hematopoietic cell": 4,
+          "pancreatic D cell": 1,
+          "pancreatic ductal cell": 5,
+          "pancreatic stellate cell": 1
+        },
+        "fn": 3,
+        "fp": 11,
+        "precision": 0.9421052631578948,
+        "recall": 0.9835164835164835,
+        "tn": 1371,
+        "tp": 179
+      },
+      "training_selected_gene_sha256": "43f5cc8c370435cd611d32b14dde58e48d4626712f85603e7b5b2e3a4751eadb",
+      "vetoes_by_reference_label": {}
+    }
+  },
+  "input_sha256": {
+    "aorta": "6fefc93e97c39d3ce7a9c141dc4f54a18b481dacad96b0101a7284b3ce3daeca",
+    "atlas": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+    "droplet": "0dec88ca26ebf50b5e65071ce4bb257806cddab210579850f737ecf2bdb795b1",
+    "facs": "4f5581d3c655a65b0f833ebf7a344c90b7996732ab4cd50f18b2a7316eea81d9",
+    "mca_counts": "83c5980e5689a15ff3e74243fcaf7d505857610d03c2d6fae55c45bed4e785d1",
+    "mca_labels": "b0f4e456c28864b61fdd32863f4adca06cd988151f72f8cc66e5615ececa0cd5",
+    "pancreas": "7376288b1b76bc2ef17b48b11acf8a31c6541b91bca10d3b3d8f2ae7c85eef5c",
+    "tabula_labels": "1819d87f3754e99348e1cfa351d250970d1afe550fb054f29d48113ddc15c69b"
+  },
+  "oof_quantile": 0.99,
+  "training_atlas_cells": 15116
+}

@@ -1,0 +1,50 @@
+{
+  "balanced_logistic": {
+    "mouse_cell_atlas": {
+      "false_positive_rate": 0.06567164179104477,
+      "fn": 2,
+      "fp": 220,
+      "precision": 0.5397489539748954,
+      "precision_at_one_percent_if_rates_held": 0.13241715310015167,
+      "prevalence": 0.07202216066481995,
+      "recall": 0.9923076923076923,
+      "tn": 3130,
+      "tp": 258
+    },
+    "mouse_cell_atlas_excluding_reference_erythroblasts": {
+      "false_positive_rate": 0.0035530990919857876,
+      "fn": 2,
+      "fp": 9,
+      "precision": 0.9662921348314607,
+      "precision_at_one_percent_if_rates_held": 0.7382887432301446,
+      "prevalence": 0.09308986752595776,
+      "recall": 0.9923076923076923,
+      "tn": 2524,
+      "tp": 258
+    },
+    "nod": {
+      "false_positive_rate": 0.0015477855477855477,
+      "fn": 1,
+      "fp": 83,
+      "precision": 0.43537414965986393,
+      "precision_at_one_percent_if_rates_held": 0.8653326122228232,
+      "prevalence": 0.0012106537530266344,
+      "recall": 0.9846153846153847,
+      "tn": 53542,
+      "tp": 64
+    },
+    "tabula_muris": {
+      "false_positive_rate": 0.007959479015918957,
+      "fn": 3.0,
+      "fp": 11.0,
+      "precision": 0.9421052631578948,
+      "precision_at_one_percent_if_rates_held": 0.5551869939134962,
+      "prevalence": 0.11636828644501279,
+      "recall": 0.9835164835164835,
+      "tn": 1371.0,
+      "tp": 179.0
+    }
+  },
+  "mouse_cell_atlas_erythroblast_false_positives": 211,
+  "mouse_cell_atlas_reference_erythroblasts": 817
+}

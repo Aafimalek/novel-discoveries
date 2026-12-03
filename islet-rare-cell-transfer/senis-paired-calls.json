@@ -1,0 +1,419 @@
+{
+  "aorta_erythrocytes": 91,
+  "cohorts": {
+    "droplet": {
+      "cells_by_age": {
+        "18m": 2071,
+        "21m": 1437,
+        "24m": 51,
+        "30m": 2642
+      },
+      "cells_by_donor": {
+        "18-F-50": 935,
+        "18-M-52": 1136,
+        "21-F-54": 135,
+        "21-F-55": 1302,
+        "24-M-60": 51,
+        "30-M-2": 2133,
+        "30-M-4": 64,
+        "30-M-5": 445
+      },
+      "excluded_younger_cells": 0,
+      "metrics": {
+        "baseline": {
+          "erythroid_predictions_by_reference_label": {},
+          "extra_calls_by_reference_label": {
+            "endothelial cell": 8,
+            "leukocyte": 22,
+            "pancreatic A cell": 2,
+            "pancreatic B cell": 18,
+            "pancreatic ductal cel": 128,
+            "pancreatic stellate cell": 6
+          },
+          "fn": 0,
+          "fp": 184,
+          "precision": 0.9208602150537635,
+          "recall": 1.0,
+          "tn": 3876,
+          "tp": 2141
+        },
+        "by_donor": {
+          "18-F-50": {
+            "baseline": {
+              "fn": 0,
+              "fp": 1,
+              "tn": 921,
+              "tp": 13
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 1,
+              "tn": 921,
+              "tp": 13
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "18-M-52": {
+            "baseline": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 1130,
+              "tp": 6
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 1130,
+              "tp": 6
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "21-F-54": {
+            "baseline": {
+              "fn": 0,
+              "fp": 5,
+              "tn": 11,
+              "tp": 119
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 5,
+              "tn": 11,
+              "tp": 119
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "21-F-55": {
+            "baseline": {
+              "fn": 0,
+              "fp": 4,
+              "tn": 1266,
+              "tp": 32
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 4,
+              "tn": 1266,
+              "tp": 32
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "24-M-60": {
+            "baseline": {
+              "fn": 0,
+              "fp": 1,
+              "tn": 32,
+              "tp": 18
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 1,
+              "tn": 32,
+              "tp": 18
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "30-M-2": {
+            "baseline": {
+              "fn": 0,
+              "fp": 163,
+              "tn": 99,
+              "tp": 1871
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 164,
+              "tn": 98,
+              "tp": 1871
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {
+                "pancreatic ductal cel": 1
+              },
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 1,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "30-M-4": {
+            "baseline": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 56,
+              "tp": 8
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 56,
+              "tp": 8
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "30-M-5": {
+            "baseline": {
+              "fn": 0,
+              "fp": 10,
+              "tn": 361,
+              "tp": 74
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 10,
+              "tn": 361,
+              "tp": 74
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          }
+        },
+        "expanded": {
+          "erythroid_predictions_by_reference_label": {},
+          "extra_calls_by_reference_label": {
+            "endothelial cell": 8,
+            "leukocyte": 22,
+            "pancreatic A cell": 2,
+            "pancreatic B cell": 18,
+            "pancreatic ductal cel": 129,
+            "pancreatic stellate cell": 6
+          },
+          "fn": 0,
+          "fp": 185,
+          "precision": 0.9204643164230438,
+          "recall": 1.0,
+          "tn": 3875,
+          "tp": 2141
+        },
+        "feature_count": 700,
+        "old_acinar_to_new_erythroid_by_reference_label": {},
+        "shared_gene_count": 16608
+      },
+      "reference_labels": {
+        "endothelial cell": 108,
+        "leukocyte": 180,
+        "pancreatic A cell": 310,
+        "pancreatic B cell": 2674,
+        "pancreatic D cell": 272,
+        "pancreatic PP cell": 157,
+        "pancreatic acinar cell": 2141,
+        "pancreatic ductal cel": 338,
+        "pancreatic stellate cell": 21
+      }
+    },
+    "facs": {
+      "cells_by_age": {
+        "18m": 833,
+        "24m": 963
+      },
+      "cells_by_donor": {
+        "18_45_M": 404,
+        "18_47_F": 429,
+        "24_60_M": 525,
+        "24_61_M": 438
+      },
+      "excluded_younger_cells": 1588,
+      "metrics": {
+        "baseline": {
+          "erythroid_predictions_by_reference_label": {},
+          "extra_calls_by_reference_label": {
+            "endothelial cell": 10,
+            "pancreatic ductal cell": 2
+          },
+          "fn": 9,
+          "fp": 12,
+          "precision": 0.9690721649484536,
+          "recall": 0.9766233766233766,
+          "tn": 1399,
+          "tp": 376
+        },
+        "by_donor": {
+          "18_45_M": {
+            "baseline": {
+              "fn": 4,
+              "fp": 2,
+              "tn": 349,
+              "tp": 49
+            },
+            "expanded": {
+              "fn": 4,
+              "fp": 2,
+              "tn": 349,
+              "tp": 49
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "18_47_F": {
+            "baseline": {
+              "fn": 0,
+              "fp": 2,
+              "tn": 309,
+              "tp": 118
+            },
+            "expanded": {
+              "fn": 0,
+              "fp": 3,
+              "tn": 308,
+              "tp": 118
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {
+                "leukocyte": 1
+              },
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 1,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          },
+          "24_60_M": {
+            "baseline": {
+              "fn": 3,
+              "fp": 8,
+              "tn": 407,
+              "tp": 107
+            },
+            "expanded": {
+              "fn": 14,
+              "fp": 4,
+              "tn": 411,
+              "tp": 96
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {
+                "endothelial cell": 4
+              },
+              "other_reference_gained": 0,
+              "other_reference_lost": 4,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 11
+            }
+          },
+          "24_61_M": {
+            "baseline": {
+              "fn": 2,
+              "fp": 0,
+              "tn": 334,
+              "tp": 102
+            },
+            "expanded": {
+              "fn": 2,
+              "fp": 0,
+              "tn": 334,
+              "tp": 102
+            },
+            "paired_call_changes": {
+              "non_acinar_labels_gained": {},
+              "non_acinar_labels_lost": {},
+              "other_reference_gained": 0,
+              "other_reference_lost": 0,
+              "reference_acinar_gained": 0,
+              "reference_acinar_lost": 0
+            }
+          }
+        },
+        "expanded": {
+          "erythroid_predictions_by_reference_label": {
+            "endothelial cell": 12,
+            "pancreatic acinar cell": 14,
+            "pancreatic ductal cell": 2
+          },
+          "extra_calls_by_reference_label": {
+            "endothelial cell": 6,
+            "leukocyte": 1,
+            "pancreatic ductal cell": 2
+          },
+          "fn": 20,
+          "fp": 9,
+          "precision": 0.9759358288770054,
+          "recall": 0.948051948051948,
+          "tn": 1402,
+          "tp": 365
+        },
+        "feature_count": 700,
+        "old_acinar_to_new_erythroid_by_reference_label": {
+          "endothelial cell": 4,
+          "pancreatic acinar cell": 11
+        },
+        "shared_gene_count": 17531
+      },
+      "reference_labels": {
+        "endothelial cell": 116,
+        "leukocyte": 66,
+        "pancreatic A cell": 157,
+        "pancreatic B cell": 820,
+        "pancreatic D cell": 68,
+        "pancreatic PP cell": 17,
+        "pancreatic acinar cell": 385,
+        "pancreatic ductal cell": 150,
+        "pancreatic stellate cell": 17
+      }
+    }
+  },
+  "input_sha256": {
+    "aorta": "6fefc93e97c39d3ce7a9c141dc4f54a18b481dacad96b0101a7284b3ce3daeca",
+    "atlas": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+    "droplet": "0dec88ca26ebf50b5e65071ce4bb257806cddab210579850f737ecf2bdb795b1",
+    "facs": "4f5581d3c655a65b0f833ebf7a344c90b7996732ab4cd50f18b2a7316eea81d9",
+    "tabula_labels": "1819d87f3754e99348e1cfa351d250970d1afe550fb054f29d48113ddc15c69b"
+  },
+  "islet_training_cells": 15116
+}

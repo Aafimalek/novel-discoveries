@@ -1,0 +1,86 @@
+{
+  "cohorts": {
+    "mouse_cell_atlas": {
+      "erythroid_predictions_by_reference_label": {},
+      "extra_calls_by_reference_label": {
+        "Ductal cell(Pancreas)": 4,
+        "Endocrine cell(Pancreas)": 1,
+        "Endothelial cell_Fabp4 high(Pancreas)": 1,
+        "Erythroblast_Hbb-bt high(Pancreas)": 8,
+        "Erythroblast_Igkc high(Pancreas)": 130,
+        "Macrophage(Pancreas)": 2
+      },
+      "fn": 2,
+      "fp": 146,
+      "precision": 0.6386138613861386,
+      "recall": 0.9923076923076923,
+      "shared_genes": 13442,
+      "tn": 3204,
+      "tp": 258
+    },
+    "senis_droplet": {
+      "erythroid_predictions_by_reference_label": {},
+      "extra_calls_by_reference_label": {
+        "endothelial cell": 8,
+        "leukocyte": 26,
+        "pancreatic A cell": 2,
+        "pancreatic B cell": 18,
+        "pancreatic D cell": 1,
+        "pancreatic ductal cel": 141,
+        "pancreatic stellate cell": 6
+      },
+      "fn": 0,
+      "fp": 202,
+      "precision": 0.9137857447716603,
+      "recall": 1.0,
+      "shared_genes": 16608,
+      "tn": 3858,
+      "tp": 2141
+    },
+    "senis_facs": {
+      "erythroid_predictions_by_reference_label": {},
+      "extra_calls_by_reference_label": {
+        "endothelial cell": 10,
+        "leukocyte": 3,
+        "pancreatic B cell": 2,
+        "pancreatic ductal cell": 3
+      },
+      "fn": 8,
+      "fp": 18,
+      "precision": 0.9544303797468354,
+      "recall": 0.9792207792207792,
+      "shared_genes": 17531,
+      "tn": 1393,
+      "tp": 377
+    },
+    "tabula_muris": {
+      "erythroid_predictions_by_reference_label": {},
+      "extra_calls_by_reference_label": {
+        "hematopoietic cell": 4,
+        "pancreatic D cell": 1,
+        "pancreatic ductal cell": 9,
+        "pancreatic stellate cell": 1,
+        "type B pancreatic cell": 1
+      },
+      "fn": 3,
+      "fp": 16,
+      "precision": 0.9179487179487179,
+      "recall": 0.9835164835164835,
+      "shared_genes": 17629,
+      "tn": 1366,
+      "tp": 179
+    }
+  },
+  "features": 700,
+  "input_sha256": {
+    "aorta": "6fefc93e97c39d3ce7a9c141dc4f54a18b481dacad96b0101a7284b3ce3daeca",
+    "atlas": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+    "droplet": "0dec88ca26ebf50b5e65071ce4bb257806cddab210579850f737ecf2bdb795b1",
+    "facs": "4f5581d3c655a65b0f833ebf7a344c90b7996732ab4cd50f18b2a7316eea81d9",
+    "mca_counts": "83c5980e5689a15ff3e74243fcaf7d505857610d03c2d6fae55c45bed4e785d1",
+    "mca_labels": "b0f4e456c28864b61fdd32863f4adca06cd988151f72f8cc66e5615ececa0cd5",
+    "pancreas": "7376288b1b76bc2ef17b48b11acf8a31c6541b91bca10d3b3d8f2ae7c85eef5c",
+    "tabula_labels": "1819d87f3754e99348e1cfa351d250970d1afe550fb054f29d48113ddc15c69b"
+  },
+  "training_cells": 15116
+}

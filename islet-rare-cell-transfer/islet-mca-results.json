@@ -1,0 +1,80 @@
+{
+  "author_label_counts": {
+    "Acinar cell(Pancreas)": 260,
+    "B cell(Pancreas)": 16,
+    "Dendrtic cell(Pancreas)": 34,
+    "Dividing cell(Pancreas)": 12,
+    "Ductal cell(Pancreas)": 381,
+    "Endocrine cell(Pancreas)": 82,
+    "Endothelial cell_Fabp4 high(Pancreas)": 562,
+    "Endothelial cell_Lrg1 high(Pancreas)": 21,
+    "Endothelial cell_Tm4sf1 high(Pancreas)": 136,
+    "Erythroblast_Hbb-bt high(Pancreas)": 49,
+    "Erythroblast_Igkc high(Pancreas)": 768,
+    "Glial cell(Pancreas)": 11,
+    "Granulocyte(Pancreas)": 13,
+    "Macrophage(Pancreas)": 265,
+    "Macrophage_Ly6c2 high(Pancreas)": 13,
+    "Smooth muscle cell_Acta2 high(Pancreas)": 21,
+    "Smooth muscle cell_Rgs5 high(Pancreas)": 24,
+    "Stromal cell_Fn1 high(Pancreas)": 188,
+    "Stromal cell_Mfap4 high(Pancreas)": 71,
+    "Stromal cell_Smoc2 high(Pancreas)": 519,
+    "T cell(Pancreas)": 39,
+    "\u03b2-cell(Pancreas)": 125
+  },
+  "counts_matrix_cells": 4405,
+  "gene_intersection": 15753,
+  "logistic_iterations": 85,
+  "models": {
+    "centroid": {
+      "false_positive_rate": 0.032238805970149255,
+      "false_positive_reference_labels": {
+        "Ductal cell(Pancreas)": 3,
+        "Endocrine cell(Pancreas)": 1,
+        "Endothelial cell_Fabp4 high(Pancreas)": 1,
+        "Erythroblast_Hbb-bt high(Pancreas)": 4,
+        "Erythroblast_Igkc high(Pancreas)": 96,
+        "Macrophage(Pancreas)": 3
+      },
+      "fn": 2,
+      "fp": 108,
+      "missed_acinar_predictions": {
+        "pancreatic ductal cell": 1,
+        "pancreatic stellate cell": 1
+      },
+      "precision": 0.7049180327868853,
+      "recall": 0.9923076923076923,
+      "tn": 3242,
+      "tp": 258
+    },
+    "logistic": {
+      "false_positive_rate": 0.06567164179104477,
+      "false_positive_reference_labels": {
+        "Ductal cell(Pancreas)": 6,
+        "Endothelial cell_Fabp4 high(Pancreas)": 1,
+        "Erythroblast_Hbb-bt high(Pancreas)": 9,
+        "Erythroblast_Igkc high(Pancreas)": 202,
+        "Macrophage(Pancreas)": 2
+      },
+      "fn": 2,
+      "fp": 220,
+      "missed_acinar_predictions": {
+        "pancreatic stellate cell": 2
+      },
+      "precision": 0.5397489539748954,
+      "recall": 0.9923076923076923,
+      "tn": 3130,
+      "tp": 258
+    }
+  },
+  "paired_cells": 3610,
+  "sha256": {
+    "annotations": "b0f4e456c28864b61fdd32863f4adca06cd988151f72f8cc66e5615ececa0cd5",
+    "atlas": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+    "earlier_atlas_results": "961cc1115887cf5c0a6430beafdfec3159e87088364e8042e179eebebf1bda90",
+    "raw_counts": "83c5980e5689a15ff3e74243fcaf7d505857610d03c2d6fae55c45bed4e785d1"
+  },
+  "training_cells": 15116,
+  "training_feature_count": 700
+}

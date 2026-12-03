@@ -1,0 +1,142 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=0.90in,vmargin=0.68in]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+\hypersetup{pdftitle={Cohort-dependent precision of acinar cell annotation in mouse pancreas},
+pdfauthor={Aafi Khan Malek}}
+
+\input{acinar-results.tex}
+
+\title{Cohort-dependent precision of acinar cell annotation in mouse pancreas}
+\author{Aafi Khan Malek\\
+\small Independent researcher\\
+\small \href{mailto:aafimalek2032@gmail.com}{\texttt{aafimalek2032@gmail.com}}\\
+\small \href{https://orcid.org/0009-0008-3211-5028}{ORCID 0009-0008-3211-5028}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Rare-cell classifiers can recover most annotated target cells and still overcount their
+abundance. We evaluated acinar label transfer from the mouse islet atlas in one
+held-out islet study and two independently annotated pancreas datasets. Recall
+exceeded 98\% in all three evaluations, while precision ranged from 43.5\% to 94.2\%.
+In Mouse Cell Atlas pancreas, 211 of 220 extra acinar calls had published
+erythroblast labels. A fixed non-globin marker rule caught only two of those calls.
+\ExpansionAbstract
+\end{abstract}
+
+\section*{Introduction}
+Acinar cells secrete digestive enzymes, and their prevalence varies across mouse
+pancreatic preparations. A classifier trained on one study can encounter both a
+different target prevalence and cell populations absent from its label set
+\cite{hrovatin,tm,mca}. We asked how well the same atlas-trained workflow
+recovers published acinar labels and which reference cell populations receive
+the extra calls.
+
+\section*{Methods}
+We used raw counts from the integrated mouse islet atlas \cite{hrovatin}.
+For the 8-16wNOD evaluation, the model was trained on the other atlas studies
+and evaluated on all 53,690 cells in the held-out study with supported labels.
+The external datasets were the Tabula Muris FACS pancreas, representing four
+mice, and the adult Mouse Cell Atlas (MCA) pancreas (GSM2906458)
+\cite{tm,mca}. MCA author annotations matched 3,610 of 4,405 measured cell
+barcodes. The external models used 15,116 deterministically sampled training cells
+from the islet atlas.
+
+The workflow used library-size normalization, log transformation, row normalization,
+700 features selected in the training set, and class-balanced logistic regression.
+Each external model used genes shared with the test assay. Precision is the
+fraction of acinar calls with an acinar reference label. Recall is the fraction
+of reference acinar cells recovered. False-positive rates use non-acinar
+reference cells as the denominator.
+\SenisMethods
+
+\section*{Results}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Acinar label transfer in the three original evaluations.}
+\label{tab:baseline}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cohort & Reference / total & Correct / called & Precision & Recall\\
+\midrule
+\BaselineRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+In NOD the false-positive rate was 0.155\%, with 65 reference acinar cells.
+In MCA it was 6.57\%. Excluding the 817 reference erythroblasts retrospectively
+raised acinar precision to 96.6\%.
+
+A fixed marker rule withheld an acinar call when at least two non-globin
+erythroid markers were detected \cite{erythroid}. MCA had all five markers
+(Alas2, Gypa, Slc4a1, Epb42, Klf1). Tabula Muris had four because Epb42 was
+absent from that matrix. The rule withheld two extra MCA calls, kept all
+258 correct calls, and changed MCA precision from 54.0\% to 54.2\%.
+It withheld none of the 190 Tabula Muris acinar calls.
+
+\subsection*{Adding an erythrocyte training class}
+\ExpansionMethods
+
+\ExpansionResult
+
+\SenisResult Neither Senis assay had a separate erythroid reference label.
+
+\DonorAndPrevalence
+
+\section*{Discussion}
+In this evaluation, high recall coexisted with markedly different precision.
+The NOD result illustrates the effect of class prevalence. The MCA result shows
+that one reference population can drive most of the errors. Reporting the
+actual confusion counts alongside precision and recall makes those cases visible.
+These results compare to published annotations, which can be imperfect. The
+integrated atlas may share annotation information across studies. The external
+cohorts differ in tissue preparation, sequencing assay, and donor representation.
+MCA contributed one adult pancreas sample. The cause of its erythroid disagreement
+remains open.
+
+\section*{Data and code availability}
+The \href{https://github.com/Aafimalek/novel-discoveries/pull/4}{companion
+GitHub pull request} contains versioned source links, raw data identifiers,
+replay commands, scripts, recorded results, SHA-256 checksums, and continuous
+integration checks. The underlying matrices remain with their original archives.
+
+\paragraph{AI assistance.} OpenAI Codex assisted with data retrieval, analysis, verification, manuscript drafting, and LaTeX preparation.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{hrovatin}
+Hrovatin K, Bastidas-Ponce A, Bakhti M, et al.
+Delineating mouse $\beta$-cell identity during lifetime and in diabetes with a single cell atlas.
+\textit{Nat Metab}. 2023;5:1615--1637.
+\href{https://doi.org/10.1038/s42255-023-00876-x}{doi:10.1038/s42255-023-00876-x}.
+\bibitem{tm}
+Tabula Muris Consortium.
+Single-cell transcriptomics of 20 mouse organs creates a Tabula Muris.
+\textit{Nature}. 2018;562:367--372.
+\href{https://doi.org/10.1038/s41586-018-0590-4}{doi:10.1038/s41586-018-0590-4}.
+\bibitem{mca}
+Han X, Wang R, Zhou Y, et al.
+Mapping the Mouse Cell Atlas by Microwell-Seq.
+\textit{Cell}. 2018;172:1091--1107.e17.
+\href{https://doi.org/10.1016/j.cell.2018.02.001}{doi:10.1016/j.cell.2018.02.001}.
+\bibitem{senis}
+The Tabula Muris Consortium.
+A single-cell transcriptomic atlas characterizes ageing tissues in the mouse.
+\textit{Nature}. 2020;583:590--595.
+\href{https://doi.org/10.1038/s41586-020-2496-1}{doi:10.1038/s41586-020-2496-1}.
+\bibitem{erythroid}
+Pishesha N, Thiru P, Shi J, et al.
+Transcriptional divergence and conservation of human and mouse erythropoiesis.
+\textit{Proc Natl Acad Sci USA}. 2014;111:4103--4108.
+\href{https://doi.org/10.1073/pnas.1401598111}{doi:10.1073/pnas.1401598111}.
+\end{thebibliography}
+\end{document}

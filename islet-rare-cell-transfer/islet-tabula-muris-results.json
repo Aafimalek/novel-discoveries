@@ -1,0 +1,2641 @@
+{
+  "logistic_fit_iterations": 83,
+  "matching_genes": 17629,
+  "models": {
+    "balanced_logistic": {
+      "3_10_M": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "endothelial cell",
+            "n_test_estimated": 24.0,
+            "n_test_sampled": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_10_M": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9545454545454546,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 23.0,
+            "n_test_sampled": 23,
+            "precision": 1.0,
+            "recall": 0.9130434782608695,
+            "sample_recall": {
+              "3_10_M": 0.9130434782608695
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.970954356846473,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 122.0,
+            "n_test_sampled": 122,
+            "precision": 0.9831932773109243,
+            "recall": 0.9590163934426229,
+            "sample_recall": {
+              "3_10_M": 0.9590163934426229
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9367088607594937,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 41.0,
+            "n_test_sampled": 41,
+            "precision": 0.9736842105263158,
+            "recall": 0.9024390243902439,
+            "sample_recall": {
+              "3_10_M": 0.9024390243902439
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.7586206896551724,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 11.0,
+            "n_test_sampled": 11,
+            "precision": 0.6111111111111112,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_10_M": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9210526315789473,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 36.0,
+            "n_test_sampled": 36,
+            "precision": 0.875,
+            "recall": 0.9722222222222222,
+            "sample_recall": {
+              "3_10_M": 0.9722222222222222
+            },
+            "top_confusion": "pancreatic D cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9734513274336283,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 58.0,
+            "n_test_sampled": 58,
+            "precision": 1.0,
+            "recall": 0.9482758620689655,
+            "sample_recall": {
+              "3_10_M": 0.9482758620689655
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 12.0,
+            "n_test_sampled": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_10_M": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9857142857142858,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 70.0,
+            "n_test_sampled": 70,
+            "precision": 0.9857142857142858,
+            "recall": 0.9857142857142858,
+            "sample_recall": {
+              "3_10_M": 0.9857142857142858
+            },
+            "top_confusion": "pancreatic PP cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            24.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            21.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            117.0,
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            37.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            11.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            35.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            55.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            12.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            69.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9445608451703839
+      },
+      "3_38_F": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "endothelial cell",
+            "n_test_estimated": 8.0,
+            "n_test_sampled": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 3.0,
+            "n_test_sampled": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9850746268656716,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 100.0,
+            "n_test_sampled": 100,
+            "precision": 0.9801980198019802,
+            "recall": 0.99,
+            "sample_recall": {
+              "3_38_F": 0.99
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9411764705882353,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 25.0,
+            "n_test_sampled": 25,
+            "precision": 0.9230769230769231,
+            "recall": 0.96,
+            "sample_recall": {
+              "3_38_F": 0.96
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.8333333333333334,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 11.0,
+            "n_test_sampled": 11,
+            "precision": 0.7692307692307693,
+            "recall": 0.9090909090909091,
+            "sample_recall": {
+              "3_38_F": 0.9090909090909091
+            },
+            "top_confusion": "pancreatic D cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 64.0,
+            "n_test_sampled": 64,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 27.0,
+            "n_test_sampled": 27,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 5.0,
+            "n_test_sampled": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9848484848484849,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 134.0,
+            "n_test_sampled": 134,
+            "precision": 1.0,
+            "recall": 0.9701492537313433,
+            "sample_recall": {
+              "3_38_F": 0.9701492537313433
+            },
+            "top_confusion": "pancreatic PP cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            99.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            24.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            10.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            64.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            27.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            130.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9716036572928584
+      },
+      "3_39_F": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9411764705882353,
+            "label": "endothelial cell",
+            "n_test_estimated": 9.0,
+            "n_test_sampled": 9,
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "sample_recall": {
+              "3_39_F": 0.8888888888888888
+            },
+            "top_confusion": "type B pancreatic cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 13.0,
+            "n_test_sampled": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_39_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9941520467836257,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 85.0,
+            "n_test_sampled": 85,
+            "precision": 0.9883720930232558,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_39_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9047619047619048,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 21.0,
+            "n_test_sampled": 21,
+            "precision": 0.9047619047619048,
+            "recall": 0.9047619047619048,
+            "sample_recall": {
+              "3_39_F": 0.9047619047619048
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9767441860465116,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 21.0,
+            "n_test_sampled": 21,
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_39_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9523809523809523,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 31.0,
+            "n_test_sampled": 31,
+            "precision": 0.9375,
+            "recall": 0.967741935483871,
+            "sample_recall": {
+              "3_39_F": 0.967741935483871
+            },
+            "top_confusion": "type B pancreatic cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9824561403508771,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 29.0,
+            "n_test_sampled": 29,
+            "precision": 1.0,
+            "recall": 0.9655172413793104,
+            "sample_recall": {
+              "3_39_F": 0.9655172413793104
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9230769230769231,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 7.0,
+            "n_test_sampled": 7,
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "sample_recall": {
+              "3_39_F": 0.8571428571428571
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9761904761904762,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 126.0,
+            "n_test_sampled": 126,
+            "precision": 0.9761904761904762,
+            "recall": 0.9761904761904762,
+            "sample_recall": {
+              "3_39_F": 0.9761904761904762
+            },
+            "top_confusion": "pancreatic D cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            13.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            85.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            19.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            21.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            30.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            28.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            6.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            123.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9612154555755007
+      },
+      "3_8_M": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "endothelial cell",
+            "n_test_estimated": 25.0,
+            "n_test_sampled": 25,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_8_M": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9285714285714286,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 15.0,
+            "n_test_sampled": 15,
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "sample_recall": {
+              "3_8_M": 0.8666666666666667
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9642857142857143,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 83.0,
+            "n_test_sampled": 83,
+            "precision": 0.9529411764705882,
+            "recall": 0.9759036144578314,
+            "sample_recall": {
+              "3_8_M": 0.9759036144578314
+            },
+            "top_confusion": "pancreatic D cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9320388349514563,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 53.0,
+            "n_test_sampled": 53,
+            "precision": 0.96,
+            "recall": 0.9056603773584906,
+            "sample_recall": {
+              "3_8_M": 0.9056603773584906
+            },
+            "top_confusion": "type B pancreatic cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.8524590163934426,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 30.0,
+            "n_test_sampled": 30,
+            "precision": 0.8387096774193549,
+            "recall": 0.8666666666666667,
+            "sample_recall": {
+              "3_8_M": 0.8666666666666667
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9523809523809523,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 51.0,
+            "n_test_sampled": 51,
+            "precision": 0.9259259259259259,
+            "recall": 0.9803921568627451,
+            "sample_recall": {
+              "3_8_M": 0.9803921568627451
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9787234042553191,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 47.0,
+            "n_test_sampled": 47,
+            "precision": 0.9787234042553191,
+            "recall": 0.9787234042553191,
+            "sample_recall": {
+              "3_8_M": 0.9787234042553191
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9795918367346939,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 25.0,
+            "n_test_sampled": 25,
+            "precision": 1.0,
+            "recall": 0.96,
+            "sample_recall": {
+              "3_8_M": 0.96
+            },
+            "top_confusion": "pancreatic ductal cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9747899159663865,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 119.0,
+            "n_test_sampled": 119,
+            "precision": 0.9747899159663865,
+            "recall": 0.9747899159663865,
+            "sample_recall": {
+              "3_8_M": 0.9747899159663865
+            },
+            "top_confusion": "pancreatic PP cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            25.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            13.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            81.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            48.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            1.0,
+            26.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            50.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            46.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            24.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            116.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9514267892821547
+      },
+      "pooled": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9923664122137404,
+            "label": "endothelial cell",
+            "n_test_estimated": 66.0,
+            "n_test_sampled": 66,
+            "precision": 1.0,
+            "recall": 0.9848484848484849,
+            "sample_recall": {
+              "3_10_M": 1.0,
+              "3_38_F": 1.0,
+              "3_39_F": 0.8888888888888888,
+              "3_8_M": 1.0
+            },
+            "top_confusion": "type B pancreatic cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9615384615384616,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 54.0,
+            "n_test_sampled": 54,
+            "precision": 1.0,
+            "recall": 0.9259259259259259,
+            "sample_recall": {
+              "3_10_M": 0.9130434782608695,
+              "3_38_F": 1.0,
+              "3_39_F": 1.0,
+              "3_8_M": 0.8666666666666667
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9782330345710627,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 390.0,
+            "n_test_sampled": 390,
+            "precision": 0.9769820971867008,
+            "recall": 0.9794871794871794,
+            "sample_recall": {
+              "3_10_M": 0.9590163934426229,
+              "3_38_F": 0.99,
+              "3_39_F": 1.0,
+              "3_8_M": 0.9759036144578314
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9309090909090909,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 140.0,
+            "n_test_sampled": 140,
+            "precision": 0.9481481481481482,
+            "recall": 0.9142857142857143,
+            "sample_recall": {
+              "3_10_M": 0.9024390243902439,
+              "3_38_F": 0.96,
+              "3_39_F": 0.9047619047619048,
+              "3_8_M": 0.9056603773584906
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.8662420382165605,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 73.0,
+            "n_test_sampled": 73,
+            "precision": 0.8095238095238095,
+            "recall": 0.9315068493150684,
+            "sample_recall": {
+              "3_10_M": 1.0,
+              "3_38_F": 0.9090909090909091,
+              "3_39_F": 1.0,
+              "3_8_M": 0.8666666666666667
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9623655913978495,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 182.0,
+            "n_test_sampled": 182,
+            "precision": 0.9421052631578948,
+            "recall": 0.9835164835164835,
+            "sample_recall": {
+              "3_10_M": 0.9722222222222222,
+              "3_38_F": 1.0,
+              "3_39_F": 0.967741935483871,
+              "3_8_M": 0.9803921568627451
+            },
+            "top_confusion": "pancreatic D cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9811320754716981,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 161.0,
+            "n_test_sampled": 161,
+            "precision": 0.9936305732484076,
+            "recall": 0.968944099378882,
+            "sample_recall": {
+              "3_10_M": 0.9482758620689655,
+              "3_38_F": 1.0,
+              "3_39_F": 0.9655172413793104,
+              "3_8_M": 0.9787234042553191
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9791666666666666,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 49.0,
+            "n_test_sampled": 49,
+            "precision": 1.0,
+            "recall": 0.9591836734693877,
+            "sample_recall": {
+              "3_10_M": 1.0,
+              "3_38_F": 1.0,
+              "3_39_F": 0.8571428571428571,
+              "3_8_M": 0.96
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9798657718120806,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 449.0,
+            "n_test_sampled": 449,
+            "precision": 0.9842696629213483,
+            "recall": 0.9755011135857461,
+            "sample_recall": {
+              "3_10_M": 0.9857142857142858,
+              "3_38_F": 0.9701492537313433,
+              "3_39_F": 0.9761904761904762,
+              "3_8_M": 0.9747899159663865
+            },
+            "top_confusion": "pancreatic PP cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            65.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            382.0,
+            1.0,
+            7.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            128.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            2.0,
+            68.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            179.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            156.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            47.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            3.0,
+            7.0,
+            0.0,
+            0.0,
+            0.0,
+            438.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9590910158663567
+      }
+    },
+    "cosine_centroid": {
+      "3_10_M": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "endothelial cell",
+            "n_test_estimated": 24.0,
+            "n_test_sampled": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_10_M": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9545454545454546,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 23.0,
+            "n_test_sampled": 23,
+            "precision": 1.0,
+            "recall": 0.9130434782608695,
+            "sample_recall": {
+              "3_10_M": 0.9130434782608695
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9669421487603306,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 122.0,
+            "n_test_sampled": 122,
+            "precision": 0.975,
+            "recall": 0.9590163934426229,
+            "sample_recall": {
+              "3_10_M": 0.9590163934426229
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.935064935064935,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 41.0,
+            "n_test_sampled": 41,
+            "precision": 1.0,
+            "recall": 0.8780487804878049,
+            "sample_recall": {
+              "3_10_M": 0.8780487804878049
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.7333333333333333,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 11.0,
+            "n_test_sampled": 11,
+            "precision": 0.5789473684210527,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_10_M": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.8974358974358975,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 36.0,
+            "n_test_sampled": 36,
+            "precision": 0.8333333333333334,
+            "recall": 0.9722222222222222,
+            "sample_recall": {
+              "3_10_M": 0.9722222222222222
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.954954954954955,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 58.0,
+            "n_test_sampled": 58,
+            "precision": 1.0,
+            "recall": 0.9137931034482759,
+            "sample_recall": {
+              "3_10_M": 0.9137931034482759
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 12.0,
+            "n_test_sampled": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_10_M": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9857142857142858,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 70.0,
+            "n_test_sampled": 70,
+            "precision": 0.9857142857142858,
+            "recall": 0.9857142857142858,
+            "sample_recall": {
+              "3_10_M": 0.9857142857142858
+            },
+            "top_confusion": "pancreatic PP cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            24.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            21.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            117.0,
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            36.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            11.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            35.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            53.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            12.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            69.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9364434455343547
+      },
+      "3_38_F": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "endothelial cell",
+            "n_test_estimated": 8.0,
+            "n_test_sampled": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 3.0,
+            "n_test_sampled": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.99,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 100.0,
+            "n_test_sampled": 100,
+            "precision": 0.99,
+            "recall": 0.99,
+            "sample_recall": {
+              "3_38_F": 0.99
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.96,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 25.0,
+            "n_test_sampled": 25,
+            "precision": 0.96,
+            "recall": 0.96,
+            "sample_recall": {
+              "3_38_F": 0.96
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.8333333333333334,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 11.0,
+            "n_test_sampled": 11,
+            "precision": 0.7692307692307693,
+            "recall": 0.9090909090909091,
+            "sample_recall": {
+              "3_38_F": 0.9090909090909091
+            },
+            "top_confusion": "pancreatic D cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9846153846153847,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 64.0,
+            "n_test_sampled": 64,
+            "precision": 0.9696969696969697,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9811320754716981,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 27.0,
+            "n_test_sampled": 27,
+            "precision": 1.0,
+            "recall": 0.9629629629629629,
+            "sample_recall": {
+              "3_38_F": 0.9629629629629629
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 5.0,
+            "n_test_sampled": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_38_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9886792452830189,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 134.0,
+            "n_test_sampled": 134,
+            "precision": 1.0,
+            "recall": 0.9776119402985075,
+            "sample_recall": {
+              "3_38_F": 0.9776119402985075
+            },
+            "top_confusion": "pancreatic PP cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            99.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            24.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            10.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            64.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            26.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            131.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9708622265226039
+      },
+      "3_39_F": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9411764705882353,
+            "label": "endothelial cell",
+            "n_test_estimated": 9.0,
+            "n_test_sampled": 9,
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "sample_recall": {
+              "3_39_F": 0.8888888888888888
+            },
+            "top_confusion": "type B pancreatic cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 13.0,
+            "n_test_sampled": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_39_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9941520467836257,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 85.0,
+            "n_test_sampled": 85,
+            "precision": 0.9883720930232558,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_39_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.926829268292683,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 21.0,
+            "n_test_sampled": 21,
+            "precision": 0.95,
+            "recall": 0.9047619047619048,
+            "sample_recall": {
+              "3_39_F": 0.9047619047619048
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 21.0,
+            "n_test_sampled": 21,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_39_F": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9523809523809523,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 31.0,
+            "n_test_sampled": 31,
+            "precision": 0.9375,
+            "recall": 0.967741935483871,
+            "sample_recall": {
+              "3_39_F": 0.967741935483871
+            },
+            "top_confusion": "type B pancreatic cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9824561403508771,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 29.0,
+            "n_test_sampled": 29,
+            "precision": 1.0,
+            "recall": 0.9655172413793104,
+            "sample_recall": {
+              "3_39_F": 0.9655172413793104
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9230769230769231,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 7.0,
+            "n_test_sampled": 7,
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "sample_recall": {
+              "3_39_F": 0.8571428571428571
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.984251968503937,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 126.0,
+            "n_test_sampled": 126,
+            "precision": 0.9765625,
+            "recall": 0.9920634920634921,
+            "sample_recall": {
+              "3_39_F": 0.9920634920634921
+            },
+            "top_confusion": "pancreatic D cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            13.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            85.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            19.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            21.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            30.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            28.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            6.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            125.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9671470855530259
+      },
+      "3_8_M": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 1.0,
+            "label": "endothelial cell",
+            "n_test_estimated": 25.0,
+            "n_test_sampled": 25,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_recall": {
+              "3_8_M": 1.0
+            },
+            "top_confusion": null
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9285714285714286,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 15.0,
+            "n_test_sampled": 15,
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "sample_recall": {
+              "3_8_M": 0.8666666666666667
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9585798816568047,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 83.0,
+            "n_test_sampled": 83,
+            "precision": 0.9418604651162791,
+            "recall": 0.9759036144578314,
+            "sample_recall": {
+              "3_8_M": 0.9759036144578314
+            },
+            "top_confusion": "pancreatic D cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9215686274509803,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 53.0,
+            "n_test_sampled": 53,
+            "precision": 0.9591836734693877,
+            "recall": 0.8867924528301887,
+            "sample_recall": {
+              "3_8_M": 0.8867924528301887
+            },
+            "top_confusion": "type B pancreatic cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.8524590163934426,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 30.0,
+            "n_test_sampled": 30,
+            "precision": 0.8387096774193549,
+            "recall": 0.8666666666666667,
+            "sample_recall": {
+              "3_8_M": 0.8666666666666667
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9433962264150944,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 51.0,
+            "n_test_sampled": 51,
+            "precision": 0.9090909090909091,
+            "recall": 0.9803921568627451,
+            "sample_recall": {
+              "3_8_M": 0.9803921568627451
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.967741935483871,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 47.0,
+            "n_test_sampled": 47,
+            "precision": 0.9782608695652174,
+            "recall": 0.9574468085106383,
+            "sample_recall": {
+              "3_8_M": 0.9574468085106383
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9795918367346939,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 25.0,
+            "n_test_sampled": 25,
+            "precision": 1.0,
+            "recall": 0.96,
+            "sample_recall": {
+              "3_8_M": 0.96
+            },
+            "top_confusion": "pancreatic ductal cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9747899159663865,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 119.0,
+            "n_test_sampled": 119,
+            "precision": 0.9747899159663865,
+            "recall": 0.9747899159663865,
+            "sample_recall": {
+              "3_8_M": 0.9747899159663865
+            },
+            "top_confusion": "pancreatic PP cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            25.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            13.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            81.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            47.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            1.0,
+            26.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            50.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            45.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            24.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            116.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9474109854080779
+      },
+      "pooled": {
+        "label_order": [
+          "Schwann cell",
+          "endothelial cell",
+          "hematopoietic cell",
+          "pancreatic A cell",
+          "pancreatic D cell",
+          "pancreatic PP cell",
+          "pancreatic acinar cell",
+          "pancreatic ductal cell",
+          "pancreatic stellate cell",
+          "type B pancreatic cell"
+        ],
+        "labels": [
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9923664122137404,
+            "label": "endothelial cell",
+            "n_test_estimated": 66.0,
+            "n_test_sampled": 66,
+            "precision": 1.0,
+            "recall": 0.9848484848484849,
+            "sample_recall": {
+              "3_10_M": 1.0,
+              "3_38_F": 1.0,
+              "3_39_F": 0.8888888888888888,
+              "3_8_M": 1.0
+            },
+            "top_confusion": "type B pancreatic cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9615384615384616,
+            "label": "hematopoietic cell",
+            "n_test_estimated": 54.0,
+            "n_test_sampled": 54,
+            "precision": 1.0,
+            "recall": 0.9259259259259259,
+            "sample_recall": {
+              "3_10_M": 0.9130434782608695,
+              "3_38_F": 1.0,
+              "3_39_F": 1.0,
+              "3_8_M": 0.8666666666666667
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9769820971867008,
+            "label": "pancreatic A cell",
+            "n_test_estimated": 390.0,
+            "n_test_sampled": 390,
+            "precision": 0.9744897959183674,
+            "recall": 0.9794871794871794,
+            "sample_recall": {
+              "3_10_M": 0.9590163934426229,
+              "3_38_F": 0.99,
+              "3_39_F": 1.0,
+              "3_8_M": 0.9759036144578314
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9333333333333333,
+            "label": "pancreatic D cell",
+            "n_test_estimated": 140.0,
+            "n_test_sampled": 140,
+            "precision": 0.9692307692307692,
+            "recall": 0.9,
+            "sample_recall": {
+              "3_10_M": 0.8780487804878049,
+              "3_38_F": 0.96,
+              "3_39_F": 0.9047619047619048,
+              "3_8_M": 0.8867924528301887
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.8662420382165605,
+            "label": "pancreatic PP cell",
+            "n_test_estimated": 73.0,
+            "n_test_sampled": 73,
+            "precision": 0.8095238095238095,
+            "recall": 0.9315068493150684,
+            "sample_recall": {
+              "3_10_M": 1.0,
+              "3_38_F": 0.9090909090909091,
+              "3_39_F": 1.0,
+              "3_8_M": 0.8666666666666667
+            },
+            "top_confusion": "pancreatic A cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9496021220159151,
+            "label": "pancreatic acinar cell",
+            "n_test_estimated": 182.0,
+            "n_test_sampled": 182,
+            "precision": 0.9179487179487179,
+            "recall": 0.9835164835164835,
+            "sample_recall": {
+              "3_10_M": 0.9722222222222222,
+              "3_38_F": 1.0,
+              "3_39_F": 0.967741935483871,
+              "3_8_M": 0.9803921568627451
+            },
+            "top_confusion": "pancreatic PP cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9681528662420382,
+            "label": "pancreatic ductal cell",
+            "n_test_estimated": 161.0,
+            "n_test_sampled": 161,
+            "precision": 0.9934640522875817,
+            "recall": 0.9440993788819876,
+            "sample_recall": {
+              "3_10_M": 0.9137931034482759,
+              "3_38_F": 0.9629629629629629,
+              "3_39_F": 0.9655172413793104,
+              "3_8_M": 0.9574468085106383
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9791666666666666,
+            "label": "pancreatic stellate cell",
+            "n_test_estimated": 49.0,
+            "n_test_sampled": 49,
+            "precision": 1.0,
+            "recall": 0.9591836734693877,
+            "sample_recall": {
+              "3_10_M": 1.0,
+              "3_38_F": 1.0,
+              "3_39_F": 0.8571428571428571,
+              "3_8_M": 0.96
+            },
+            "top_confusion": "pancreatic acinar cell"
+          },
+          {
+            "eligible_rare_fold": false,
+            "f1": 0.9832775919732442,
+            "label": "type B pancreatic cell",
+            "n_test_estimated": 449.0,
+            "n_test_sampled": 449,
+            "precision": 0.984375,
+            "recall": 0.9821826280623608,
+            "sample_recall": {
+              "3_10_M": 0.9857142857142858,
+              "3_38_F": 0.9776119402985075,
+              "3_39_F": 0.9920634920634921,
+              "3_8_M": 0.9747899159663865
+            },
+            "top_confusion": "pancreatic PP cell"
+          }
+        ],
+        "weighted_confusion": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            65.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            382.0,
+            1.0,
+            7.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            7.0,
+            126.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            2.0,
+            68.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            179.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.0,
+            152.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            47.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            6.0,
+            1.0,
+            0.0,
+            0.0,
+            441.0
+          ]
+        ],
+        "weighted_macro_f1": 0.9567401765985178
+      }
+    }
+  },
+  "sha256": {
+    "annotations": "1819d87f3754e99348e1cfa351d250970d1afe550fb054f29d48113ddc15c69b",
+    "atlas": "e7a080698bfbd7a7ddfd01d4e400c1fbd7da4b022a731e38a5bd0e25055cf7ad",
+    "zip_member": "7376288b1b76bc2ef17b48b11acf8a31c6541b91bca10d3b3d8f2ae7c85eef5c"
+  },
+  "source_label_counts": {
+    "endothelial cell": 66,
+    "hematopoietic cell": 54,
+    "pancreatic A cell": 390,
+    "pancreatic D cell": 140,
+    "pancreatic PP cell": 73,
+    "pancreatic acinar cell": 182,
+    "pancreatic ductal cell": 161,
+    "pancreatic stellate cell": 49,
+    "type B pancreatic cell": 449
+  },
+  "zip_crc32": "c6b14c9f"
+}

@@ -1,0 +1,236 @@
+{
+  "cohorts": {
+    "mouse_cell_atlas": {
+      "methods": {
+        "baseline": {
+          "false_positive_rate": 0.0635820895522388,
+          "fn": 2,
+          "fp": 213,
+          "precision_by_prevalence": {
+            "1/10": 0.6342462134554421,
+            "1/100": 0.13617628708097787,
+            "1/20": 0.4509736397219961
+          },
+          "sensitivity": 0.9923076923076923,
+          "tn": 3137,
+          "tp": 258
+        },
+        "centroid": {
+          "false_positive_rate": 0.04358208955223881,
+          "fn": 2,
+          "fp": 146,
+          "precision_by_prevalence": {
+            "1/10": 0.7167023234986816,
+            "1/100": 0.18698321629304637,
+            "1/20": 0.5451139674811105
+          },
+          "sensitivity": 0.9923076923076923,
+          "tn": 3204,
+          "tp": 258
+        },
+        "expanded": {
+          "false_positive_rate": 0.04029850746268657,
+          "fn": 2,
+          "fp": 135,
+          "precision_by_prevalence": {
+            "1/10": 0.7323335027961363,
+            "1/100": 0.1991841814159292,
+            "1/20": 0.5644592476489029
+          },
+          "sensitivity": 0.9923076923076923,
+          "tn": 3215,
+          "tp": 258
+        }
+      },
+      "pairwise": {
+        "baseline_vs_centroid": {
+          "higher_precision_all_common_prevalences": "centroid",
+          "sensitivity_fpr_dominance": "centroid"
+        },
+        "baseline_vs_expanded": {
+          "higher_precision_all_common_prevalences": "expanded",
+          "sensitivity_fpr_dominance": "expanded"
+        },
+        "expanded_vs_centroid": {
+          "higher_precision_all_common_prevalences": "expanded",
+          "sensitivity_fpr_dominance": "expanded"
+        }
+      }
+    },
+    "senis_droplet": {
+      "methods": {
+        "baseline": {
+          "false_positive_rate": 0.04532019704433497,
+          "fn": 0,
+          "fp": 184,
+          "precision_by_prevalence": {
+            "1/10": 0.7102869139258222,
+            "1/100": 0.18225893338121746,
+            "1/20": 0.5373213340391741
+          },
+          "sensitivity": 1.0,
+          "tn": 3876,
+          "tp": 2141
+        },
+        "centroid": {
+          "false_positive_rate": 0.04975369458128079,
+          "fn": 0,
+          "fp": 202,
+          "precision_by_prevalence": {
+            "1/10": 0.6907111262334127,
+            "1/100": 0.16875883282068335,
+            "1/20": 0.5140541909344137
+          },
+          "sensitivity": 1.0,
+          "tn": 3858,
+          "tp": 2141
+        },
+        "expanded": {
+          "false_positive_rate": 0.04556650246305419,
+          "fn": 0,
+          "fp": 185,
+          "precision_by_prevalence": {
+            "1/10": 0.7091703056768559,
+            "1/100": 0.18145251396648043,
+            "1/20": 0.5359735973597359
+          },
+          "sensitivity": 1.0,
+          "tn": 3875,
+          "tp": 2141
+        }
+      },
+      "pairwise": {
+        "baseline_vs_centroid": {
+          "higher_precision_all_common_prevalences": "baseline",
+          "sensitivity_fpr_dominance": "baseline"
+        },
+        "baseline_vs_expanded": {
+          "higher_precision_all_common_prevalences": "baseline",
+          "sensitivity_fpr_dominance": "baseline"
+        },
+        "expanded_vs_centroid": {
+          "higher_precision_all_common_prevalences": "expanded",
+          "sensitivity_fpr_dominance": "expanded"
+        }
+      }
+    },
+    "senis_facs": {
+      "methods": {
+        "baseline": {
+          "false_positive_rate": 0.008504606661941885,
+          "fn": 9,
+          "fp": 12,
+          "precision_by_prevalence": {
+            "1/10": 0.9273224311153682,
+            "1/100": 0.5370254151162649,
+            "1/20": 0.8580337562023302
+          },
+          "sensitivity": 0.9766233766233766,
+          "tn": 1399,
+          "tp": 376
+        },
+        "centroid": {
+          "false_positive_rate": 0.012756909992912827,
+          "fn": 8,
+          "fp": 18,
+          "precision_by_prevalence": {
+            "1/10": 0.8950560054650969,
+            "1/100": 0.43673199963547304,
+            "1/20": 0.8015873613846541
+          },
+          "sensitivity": 0.9792207792207792,
+          "tn": 1393,
+          "tp": 377
+        },
+        "expanded": {
+          "false_positive_rate": 0.0063784549964564135,
+          "fn": 20,
+          "fp": 9,
+          "precision_by_prevalence": {
+            "1/10": 0.9429055291102161,
+            "1/100": 0.600215605151215,
+            "1/20": 0.886657484720668
+          },
+          "sensitivity": 0.948051948051948,
+          "tn": 1402,
+          "tp": 365
+        }
+      },
+      "pairwise": {
+        "baseline_vs_centroid": {
+          "higher_precision_all_common_prevalences": "baseline",
+          "sensitivity_fpr_dominance": null
+        },
+        "baseline_vs_expanded": {
+          "higher_precision_all_common_prevalences": "expanded",
+          "sensitivity_fpr_dominance": null
+        },
+        "expanded_vs_centroid": {
+          "higher_precision_all_common_prevalences": "expanded",
+          "sensitivity_fpr_dominance": null
+        }
+      }
+    },
+    "tabula_muris": {
+      "methods": {
+        "baseline": {
+          "false_positive_rate": 0.007959479015918957,
+          "fn": 3,
+          "fp": 11,
+          "precision_by_prevalence": {
+            "1/10": 0.9321089993820555,
+            "1/100": 0.5551869939134962,
+            "1/20": 0.8667278638899011
+          },
+          "sensitivity": 0.9835164835164835,
+          "tn": 1371,
+          "tp": 179
+        },
+        "centroid": {
+          "false_positive_rate": 0.011577424023154847,
+          "fn": 3,
+          "fp": 16,
+          "precision_by_prevalence": {
+            "1/10": 0.9042056245568121,
+            "1/100": 0.46181389149208646,
+            "1/20": 0.8172219909747411
+          },
+          "sensitivity": 0.9835164835164835,
+          "tn": 1366,
+          "tp": 179
+        },
+        "expanded": {
+          "false_positive_rate": 0.006512301013024602,
+          "fn": 3,
+          "fp": 9,
+          "precision_by_prevalence": {
+            "1/10": 0.943758583854723,
+            "1/100": 0.6040386775406553,
+            "1/20": 0.8882513464991023
+          },
+          "sensitivity": 0.9835164835164835,
+          "tn": 1373,
+          "tp": 179
+        }
+      },
+      "pairwise": {
+        "baseline_vs_centroid": {
+          "higher_precision_all_common_prevalences": "baseline",
+          "sensitivity_fpr_dominance": "baseline"
+        },
+        "baseline_vs_expanded": {
+          "higher_precision_all_common_prevalences": "expanded",
+          "sensitivity_fpr_dominance": "expanded"
+        },
+        "expanded_vs_centroid": {
+          "higher_precision_all_common_prevalences": "expanded",
+          "sensitivity_fpr_dominance": "expanded"
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "centroid-four-cohorts-results.json": "767ea4818074d0faf4fc367fb283ec7e47a36ae49cc21faa1eabd8284e944c2b",
+    "targeted-veto-results.json": "85e533cc3489e1b29a8ae0de4ea533387f0d5cbca634c1f32b2884a100d33d3b"
+  }
+}
