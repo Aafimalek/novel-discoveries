@@ -1,0 +1,23 @@
+name: Verify the HIP 66074 mass analysis
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['hip66074-mass/**', '.github/workflows/verify-hip66074-mass.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: hip66074-mass
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: sha256sum -c SHA256SUMS.txt
+      - run: python verify.py
