@@ -25,7 +25,7 @@ Author preprints on [Zenodo](https://zenodo.org) and [aiXiv](https://aixiv.onlin
 
 ## Citable science preprints and reports
 
-These seven records archive the 3 December 2026 [merged research snapshot](https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8). Each includes the manuscript or report and a reproducibility ZIP. These are not peer-reviewed publications.
+The first seven records archive the 3 December 2026 [merged research snapshot](https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8). Each record includes the manuscript or report and a reproducibility ZIP. These are not peer-reviewed publications.
 
 | Project | Type | Zenodo DOI | Scope |
 | --- | --- | --- | --- |
@@ -36,6 +36,10 @@ These seven records archive the 3 December 2026 [merged research snapshot](https
 | [Out-of-sample transit timing of WASP-4 b](wasp4-transit-timing/paper/wasp4-transit-timing.pdf) · [LaTeX](wasp4-transit-timing/paper/wasp4-transit-timing.tex) · [Report source](wasp4-transit-timing/README.md) | Report | [10.5281/zenodo.24771559](https://doi.org/10.5281/zenodo.24771559) | Timing forecasts are nearly tied; cause remains inconclusive. |
 | [Search for the 1 March 2017 NELIOTA flash crater](lunar-flash-craters/paper/lunar-flash-craters.pdf) · [LaTeX](lunar-flash-craters/paper/lunar-flash-craters.tex) · [Report source](lunar-flash-craters/README.md) | Report | [10.5281/zenodo.24771562](https://doi.org/10.5281/zenodo.24771562) | Reproducible search; no secure crater attribution. |
 | [McKenzie River summer temperature transfer](mckenzie-stream-temperature/paper/mckenzie-stream-temperature.pdf) · [LaTeX](mckenzie-stream-temperature/paper/mckenzie-stream-temperature.tex) · [Report source](mckenzie-stream-temperature/README.md) | Report | [10.5281/zenodo.24771587](https://doi.org/10.5281/zenodo.24771587) | Published equation validated on five later summers for one gauge pair. |
+| [A 1223/1239 Upper Bound for Pairwise Maximin Share](pmms-approximation-barrier/paper/pmms-approximation-barrier.pdf) | Preprint | [10.5281/zenodo.24774473](https://doi.org/10.5281/zenodo.24774473) | Certified exhaustive bound for one explicit three-agent instance; improves Gölz’s numerical construction. |
+| [Testing Orbital Fits on Held-Out Gaia DR4 Astrometry of HD 111232 and HD 175167](gaia-orbit-disagreements/paper/gaia-orbits.pdf) | Preprint | [10.5281/zenodo.24774582](https://doi.org/10.5281/zenodo.24774582) | Held-out Gaia fits; the long outer period of HD 111232 remains poorly constrained. |
+| [A 41.084421-day eclipse ephemeris for HD 42730 from TESS](hd-42730-eclipsing-binary/paper/hd-42730.pdf) | Preprint | [10.5281/zenodo.24774705](https://doi.org/10.5281/zenodo.24774705) | Five TESS eclipses yield the ephemeris; the orbital interpretation is model-dependent. |
+| [Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry](hip66074-mass/paper/hip66074.pdf) | Preprint | [10.5281/zenodo.24774733](https://doi.org/10.5281/zenodo.24774733) | Under the tested models, the data disfavor 3–7 Jupiter masses; precise mass remains uncertain. |
 
 
 ## Results
