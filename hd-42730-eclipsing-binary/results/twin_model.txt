@@ -1,0 +1,21 @@
+twin-model fit to 5 eclipses: tau = R/v_c = 4.5329 +/- 0.0023 h, b = 1.6181 +/- 0.0001 R, model depth = 4.313 %, reduced chi2 = 1.19
+   with u1 = 0.26: tau = 4.5366 h, b = 1.6251
+   with u1 = 0.46: tau = 4.5343 h, b = 1.6106
+
+radius implied by the eclipse duration for a CIRCULAR orbit, vs. radius from the luminosity:
+ Teff   R_lum   M_each  P_orb    a/Rsun   R_implied(circular)
+ 5600  2.76   1.1    82.169  103.5   1.49
+ 5600  2.76   1.1    41.084  65.2   1.88
+ 5600  2.76   1.6    82.169  117.2   1.69
+ 5600  2.76   1.6    41.084  73.8   2.13
+ 5850  2.53   1.1    82.169  103.5   1.49
+ 5850  2.53   1.1    41.084  65.2   1.88
+ 5850  2.53   1.6    82.169  117.2   1.69
+ 5850  2.53   1.6    41.084  73.8   2.13
+
+(B) P = 41.084 d with a single eclipse per orbit requires e*sin(omega) > 0.106 (separation ratio of the two conjunctions > 2/b = 1.236).
+   Teff 5600, M_each 1.1: v_c / v_circ = (1 + e sin w)/sqrt(1-e^2) = 1.468
+   Teff 5600, M_each 1.6: v_c / v_circ = (1 + e sin w)/sqrt(1-e^2) = 1.296
+   Teff 5850, M_each 1.1: v_c / v_circ = (1 + e sin w)/sqrt(1-e^2) = 1.345
+   Teff 5850, M_each 1.6: v_c / v_circ = (1 + e sin w)/sqrt(1-e^2) = 1.187
+   => eccentricity between 0.17 and 0.66 over Teff 5600-5850 K and 1.1-1.6 Msun per star (e*sin(omega) >= 0.106); the Gaia DR3 value e = 0.873 would need (1+e sin w)/sqrt(1-e^2) >= 2.27, outside the allowed 1.19-1.47.

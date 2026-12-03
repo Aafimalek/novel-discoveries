@@ -1,7 +1,7 @@
 # HD 42730 is a 41-day eclipsing binary
 
 **Field:** astronomy (stellar astrophysics, eclipsing binaries).
-**Status:** reproducible computation from public NASA TESS data. Data files are pinned by SHA-256, and one command reproduces every number below. Spectroscopic follow-up is still needed to determine the orbit and the stellar masses.
+**Status:** reproducible computation from public NASA TESS data. Data files are pinned by SHA-256, and one command reproduces every number below. A physical eclipse model fixes the orbital period at 41.08 d and shows the orbit is eccentric. Masses await radial velocities.
 
 ## The finding
 
@@ -33,10 +33,40 @@ Exact values and uncertainties are in [`results/eclipse_times.csv`](results/ecli
 4. **No second eclipse within the 41.08-day cycle.** 99.5% of the 41.08-day phase is covered. The deepest 10-hour dip anywhere outside the primary eclipse is 0.021%, and it is not repeated from sector to sector: it ranges from +0.018% to −0.019% at the same phase ([`results/secondary_search.txt`](results/secondary_search.txt)).
 5. **The eclipse is grazing.** The profile is V-shaped, with ingress taking about 39% of the total duration. The SPOC fit gives an impact parameter of 0.99.
 
+### The orbit: 41.08 days and eccentric (physical model)
+
+[`twin_model.py`](twin_model.py) fits all five eclipses with **two identical, limb-darkened spherical stars**. Two observations motivate the identical-star model: the five eclipses are indistinguishable, and Gaia DR3 measures near-equal velocity amplitudes for the two stars (K₁ ≈ K₂). Results are in [`results/twin_model.txt`](results/twin_model.txt).
+
+- **The model fits.** The reduced χ² is 1.19, against 1.80 for the trapezoid, with no structure in the residuals ([figure](figures/twin_model.png)).
+- **The eclipse is grazing.** The closest approach of the two star centres is b = 1.618 R, where R is one star's radius. A full eclipse would need b < 1.
+- **The crossing speed is measured.** The two stars move one stellar radius relative to each other in τ = R/v = 4.53 h. Shifting the limb-darkening coefficients by ±0.1 changes this by less than 0.1%.
+
+**How big the stars must be.** The TIC luminosity of the unresolved pair is 13.5 ± 0.5 L☉, and the temperature is 5600 to 5850 K. Split between two identical stars, that gives each a radius of **R = 2.5 to 2.8 R☉**.
+
+**Testing a circular 82.17-day orbit.** If the eclipses alternated between the two stars, the even-cycle and odd-cycle eclipses would be the two eclipses of an 82.17-day orbit. Their timing agrees to within half a minute and their durations agree within 0.5%, which forces the orbit to be essentially circular: e cos ω < 10⁻⁴ and e sin ω < 0.003. A circular orbit fixes the crossing speed, and with 1.1 to 1.6 M☉ per star the measured τ then implies **R = 1.5 to 1.7 R☉**. That is too small by a factor of about 1.6. Reconciling it would need either at least about 5 M☉ per star, or a temperature of 7100 to 7600 K, which contradicts the G1 spectral type and the Gaia colour (BP−RP = 0.83). **The 82-day alternative is ruled out.** A circular 41.08-day orbit fails the same way (R = 1.9 to 2.1 R☉), and it is also excluded because no second eclipse appears at phase 0.5.
+
+**What a 41.08-day orbit requires.** Two conditions follow:
+- The eclipse is faster than a circular orbit allows, so it happens closer to periastron: (1 + e sin ω)/√(1 − e²) = 1.19 to 1.47.
+- The stars must miss each other at the other conjunction, so e sin ω > 0.106.
+
+Together these give **0.17 ≲ e ≲ 0.66**.
+
+**Conclusion.** The orbital period is the eclipse period, **41.0844 days**, and the orbit is moderately eccentric. This also rules out the Gaia DR3 eccentricity of 0.873, which would need (1 + e sin ω)/√(1 − e²) of at least 2.27.
+
+This conclusion assumes the system has no significant third light, meaning nearly all the light comes from the eclipsing pair. If a third luminous star were present, the eclipsing stars could be smaller, and the 82-day case would have to be re-examined. The near-equal K₁ ≈ K₂ of a double-lined Gaia solution argues for two similar stars dominating the light.
+
+### Archival photometry (weak support, before TESS)
+
+At the TESS ephemeris propagated 80–150 cycles back:
+- **ASAS-3 (2000–2009).** 9 points fall inside predicted eclipses. A matched filter on them gives 0.69 ± 0.16 of the TESS depth, peaking within ±0.5 h of the predicted times. A random-phase test, which is robust to ASAS outliers, gives only p ≈ 0.03 to 0.06, and 0.23 for the noisiest aperture.
+- **SuperWASP (2006–2008).** Two nights cover predicted mid-eclipse, but neither has same-night out-of-eclipse data. With 0.02 to 0.03 mag night-to-night zero-point offsets, the result is inconclusive (+0.007 and +0.067 mag, against about +0.045 expected).
+
+So the 2000–2009 data are consistent with the ephemeris but do not independently confirm it ([`results/archival.txt`](results/archival.txt); scripts and hashes in [`archival/`](archival/)).
+
 ### What remains open
 
-- **Orbital period, 41.084 d or 82.169 d.** Either one eclipse occurs per orbit, or two practically identical eclipses each occur every 82.169 days. The two-eclipse case would need two very similar stars in a near-circular orbit. The single odd-cycle eclipse (E = 69) matches the even-cycle ones within the uncertainties, so photometry cannot tell these apart.
-- **Gaia DR3 orbit.** Gaia DR3 lists HD 42730 as a double-lined spectroscopic binary with P = 8.5714 d, e = 0.873 and K₁ ≈ K₂ ≈ 77 km/s. That period cannot be the eclipsing orbit, because an 8.57-day orbit would put an eclipse in observed, flat data. The near-equal semi-amplitudes do suggest two similar stars. Either the Gaia solution is an alias of the true orbit, or the system has more than two stars. New radial velocities would settle this and give dynamical masses.
+- **Masses and the exact eccentricity.** Radial velocities would give dynamical masses and pin down e and ω. Gaia DR4, with epoch radial velocities from 2014 to 2020, is expected in December 2026 and should provide epoch radial velocities for a star this bright (G = 8.7).
+- **The Gaia DR3 orbit.** The DR3 SB2 solution (P = 8.5714 d, e = 0.873, K₁ ≈ K₂ ≈ 77 km/s) is inconsistent with the eclipses in both period and eccentricity. It is most likely an alias. A hierarchical triple is not excluded.
 
 ## Novelty
 
@@ -71,6 +101,8 @@ sh fetch_data.sh                 # downloads 6 SPOC light curves (12 MB) from MA
 python3 analyze.py               # eclipse times, ephemeris, alias test, secondary search, centroids, figures
 python3 check_catalogs.py        # live catalog queries (results change as catalogs are updated)
 python3 check_spoc_tce.py        # SPOC DV threshold-crossing-event parameters from MAST
+python3 twin_model.py            # physical two-star eclipse model and orbit tests
+sh archival/fetch_archival.sh && cd archival && python3 asas_test.py asas3.txt 4 && python3 wasp_check.py wasp1.csv
 ```
 
 The data are the SPOC PDCSAP light curves for sectors 6, 33, 87, 98, 107 and 108, listed with their SHA-256 hashes in [`data_sha256.txt`](data_sha256.txt). Only cadences with QUALITY = 0 are used.

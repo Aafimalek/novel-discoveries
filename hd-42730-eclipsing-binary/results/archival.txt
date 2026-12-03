@@ -1,0 +1,35 @@
+== ASAS-3, all five photometric apertures (aperture 4 is the largest, the natural choice for a V = 8.8 star; all are shown)
+ASAS-3 aperture 4: 801 A/B-grade points, HJD span 2451868.7-2455168.7, robust scatter 0.0148 mag
+points inside predicted eclipses: 9, from cycles [-153, -152, -131, -117, -115, -106, -96, -91]
+matched-filter eclipse amplitude at the TESS ephemeris: 0.69 x TESS depth (+/- 0.16 from scatter)
+random-phase null: mean +0.023, sd 0.312; fraction of 20000 random shifts with amplitude >= observed: p = 0.03970
+timing: best shift of the predicted eclipses = -0.1 h (Delta chi2 = 1 range -0.5 to +0.1 h); chi2(no eclipse) - chi2(TESS ephemeris) = 15.6
+
+ASAS-3 aperture 0: 801 A/B-grade points, HJD span 2451868.7-2455168.7, robust scatter 0.0133 mag
+points inside predicted eclipses: 9, from cycles [-153, -152, -131, -117, -115, -106, -96, -91]
+matched-filter eclipse amplitude at the TESS ephemeris: 0.84 x TESS depth (+/- 0.14 from scatter)
+random-phase null: mean +0.042, sd 0.321; fraction of 20000 random shifts with amplitude >= observed: p = 0.03390
+timing: best shift of the predicted eclipses = +0.0 h (Delta chi2 = 1 range -0.2 to +0.2 h); chi2(no eclipse) - chi2(TESS ephemeris) = 33.3
+
+ASAS-3 aperture 1: 801 A/B-grade points, HJD span 2451868.7-2455168.7, robust scatter 0.0311 mag
+points inside predicted eclipses: 9, from cycles [-153, -152, -131, -117, -115, -106, -96, -91]
+matched-filter eclipse amplitude at the TESS ephemeris: 0.36 x TESS depth (+/- 0.33 from scatter)
+random-phase null: mean +0.159, sd 0.883; fraction of 20000 random shifts with amplitude >= observed: p = 0.23425
+timing: best shift of the predicted eclipses = -14.4 h (Delta chi2 = 1 range -14.4 to -14.0 h); chi2(no eclipse) - chi2(TESS ephemeris) = -2.6
+
+ASAS-3 aperture 2: 801 A/B-grade points, HJD span 2451868.7-2455168.7, robust scatter 0.0208 mag
+points inside predicted eclipses: 9, from cycles [-153, -152, -131, -117, -115, -106, -96, -91]
+matched-filter eclipse amplitude at the TESS ephemeris: 0.95 x TESS depth (+/- 0.22 from scatter)
+random-phase null: mean +0.150, sd 0.579; fraction of 20000 random shifts with amplitude >= observed: p = 0.06225
+timing: best shift of the predicted eclipses = +0.0 h (Delta chi2 = 1 range -0.2 to +0.5 h); chi2(no eclipse) - chi2(TESS ephemeris) = 18.7
+
+ASAS-3 aperture 3: 801 A/B-grade points, HJD span 2451868.7-2455168.7, robust scatter 0.0133 mag
+points inside predicted eclipses: 9, from cycles [-153, -152, -131, -117, -115, -106, -96, -91]
+matched-filter eclipse amplitude at the TESS ephemeris: 0.89 x TESS depth (+/- 0.14 from scatter)
+random-phase null: mean +0.092, sd 0.383; fraction of 20000 random shifts with amplitude >= observed: p = 0.05260
+timing: best shift of the predicted eclipses = +0.0 h (Delta chi2 = 1 range -0.1 to +0.2 h); chi2(no eclipse) - chi2(TESS ephemeris) = 39.3
+
+== SuperWASP
+4958 points, HJD 2453860.2-2454537.4, robust scatter 0.0178 mag
+cycle -97: 14 points in predicted eclipse (dt -0.8 to +0.9 h); same-night out-of-eclipse points: 0; in-eclipse minus +-3-day out-of-eclipse median: +0.007 mag (expected about +0.045)
+cycle -96: 3 points in predicted eclipse (dt -0.7 to -0.4 h); same-night out-of-eclipse points: 0; in-eclipse minus +-3-day out-of-eclipse median: +0.067 mag (expected about +0.045)
