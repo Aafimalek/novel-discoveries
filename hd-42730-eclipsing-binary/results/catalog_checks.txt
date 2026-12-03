@@ -1,0 +1,45 @@
+query date (UTC): 2026-12-03T07:24:27+00:00
+target: HD 42730 = TIC 37500943 = Gaia DR3 2897640406834644736, RA 92.77275, Dec -28.80532
+
+== variability / eclipsing-binary catalogs, cone radius 60 arcsec
+B/vsx/vsx                    AAVSO VSX variable star index: 0 row(s)
+I/358/vclassre               Gaia DR3 variability classifications: 0 row(s)
+I/358/veb                    Gaia DR3 eclipsing binaries: 0 row(s)
+J/ApJS/258/16/tess-ebs       TESS EB catalog, sectors 1-26 (Prsa+ 2022): 0 row(s)
+J/ApJS/279/50/table3         TESS Ten Thousand EB catalog, new EBs (Kostov+ 2025): 0 row(s)
+J/ApJS/279/50/table4         TESS Ten Thousand EB catalog, known EBs (Kostov+ 2025): 0 row(s)
+J/ApJS/279/50/table5         TESS Ten Thousand EB catalog, table 5 (Kostov+ 2025): 0 row(s)
+J/ApJS/279/50/table2         TESS Ten Thousand: ~900k unvetted eclipse-like targets (Kostov+ 2025): 1 row(s)
+    58.563 | 37500942 | 092.754247 | -28.806644 | 14.87
+II/366/catv2021              ASAS-SN variable stars (Jayasinghe+ 2018-2021): 0 row(s)
+J/ApJS/249/18/table2         ZTF periodic variables (Chen+ 2020): 0 row(s)
+J/AJ/156/241/table4          ATLAS variables (Heinze+ 2018): 0 row(s)
+
+== Gaia DR3 non-single-star orbit for this source (I/357/tbosb2)
+    2897640406834644736 | SB2 | 92.77274975257 | -28.80532294448 | 8.57137799424611302 | -2.472094559532843e-01 | 8.72539693518122e-01 | 76.805023946685977876 | 76.734423434894637 | 77.373964365250131 | 21.51996056772847155 | 25165824
+
+== Gaia DR3 sources within 126 arcsec (6 TESS pixels) with G < 17
+    0.011 | 2897640406834644736 | 8.657728 | 8.156211 | 4.4462 | 1.016
+    15.767 | 2897640509913859328 | 16.234632 | 15.692597 | 0.7331 | 1.031
+    22.241 | 2897640509913858944 | 15.935078 | 15.301744 | 0.9632 | 1.011
+    37.651 | 2897640338115168896 | 16.782402 | 15.837462 | 1.4250 | 0.991
+    39.467 | 2897640441194382976 | 16.728190 | 16.224693 | 0.3253 | 0.959
+    58.436 | 2897640612993077504 | 15.816087 | 14.763490 | 2.4420 | 2.437
+    84.637 | 2897640784791764864 | 16.667770 | 16.097889 | 0.6216 | 1.008
+    87.491 | 2897640750432023808 | 16.012457 | 15.388375 | 0.6735 | 1.039
+    93.277 | 2897637383178821248 | 16.986902 | 16.254360 | 0.8366 | 1.056
+    97.640 | 2897640784791763968 | 16.574245 | 16.023628 | 0.5102 | 1.052
+    99.154 | 2897640784791764608 | 16.509403 | 15.947356 | 0.6386 | 1.020
+    102.090 | 2897640578633341568 | 16.735990 | 15.972292 | 1.1403 | 1.034
+    107.905 | 2897640784791764480 | 14.816588 | 14.119598 | 0.1769 | 0.981
+    119.355 | 2897637520616618752 | 13.575657 | 12.922949 | 0.6345 | 0.975
+
+== SIMBAD (CfA mirror) basic record
+    Object HD 42730  ---  SB*  ---  OID=@865656   (@@13358,22)  ---  coobox=7713
+    Parallax: 4.4462 [0.0122] A 2020yCat.1350....0G
+    Flux V : 8.82 [0.01] D 2000A&A...355L..27H
+    Spectral type: G1V C 1982MSS...C03....0H
+
+== ExoFOP-TESS TOI and CTOI lists (by TIC ID)
+    TOI: 0 entries for TIC 37500943 (list has 8175 rows)
+    CTOI: 0 entries for TIC 37500943 (list has 5139 rows)

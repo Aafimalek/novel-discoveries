@@ -1,0 +1,6 @@
+cycles n = [0, 18, 62, 68, 69]
+T0 = 1480.51010 +/- 0.00022 BTJD (BJD_TDB - 2457000)
+P  = 41.084421 +/- 0.000004 d
+O-C (minutes) = [-0.38, 0.51, 0.01, 0.07, -0.21]
+chi2 = 12.33 for 3 dof (errors scaled by 2.03)
+common shape: depth = 4.186 +/- 0.003 %, T14 = 9.97 +/- 0.01 h, ingress = 3.89 +/- 0.01 h, reduced chi2 = 1.80

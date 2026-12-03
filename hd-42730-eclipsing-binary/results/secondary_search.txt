@@ -1,0 +1,10 @@
+phase coverage (fraction of 400 phase bins with >10 points): 0.995
+point-to-point scatter (robust, 10-min bins): 215 ppm
+strongest box dip of primary duration at phases 0.05-0.95: SNR = 16.7 at phase 0.751, depth = 208 ppm, n = 297
+per-epoch checks (quadratic local baseline):
+S6 phase 0.751: t = 1470.280, mean depth in a 10.0-h window = +125 ppm
+S33 phase 0.751: t = 2209.800, mean depth in a 10.0-h window = +59 ppm
+S87 phase 0.751: t = 3688.839, mean depth in a 10.0-h window = +11 ppm
+S98 phase 0.751: t = 4017.514, mean depth in a 10.0-h window = +184 ppm
+S108 phase 0.5: t = 4294.793, mean depth in a 10.0-h window = +166 ppm
+S108 phase 0.751: t = 4305.105, mean depth in a 10.0-h window = -190 ppm

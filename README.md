@@ -47,6 +47,7 @@ These seven records archive the 3 December 2026 [merged research snapshot](https
 | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
 | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
+| [HD 42730 is a 41-day eclipsing binary](hd-42730-eclipsing-binary/) | Astronomy | Reproducible computation from public NASA TESS data: five eclipses from 2018 to 2026 give P = 41.084421 d, and centroid and contamination checks place them on the star. The orbit needs radial velocities: 41.08 d or 82.17 d, plus a conflicting Gaia DR3 orbit |
 
 ## Open problems in progress
 
