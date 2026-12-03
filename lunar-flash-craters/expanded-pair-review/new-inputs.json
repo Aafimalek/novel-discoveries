@@ -1,0 +1,12 @@
+[
+  {
+    "file": "m1452749371lc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1057B/DATA/ESM5/2023297/NAC/M1452749371LC.xml",
+    "sha256": "24213d6ef9b933c7956376575ae882438f0f5fb4a762d110fb128bdab789b8d3"
+  },
+  {
+    "file": "M1452749371LC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1057B/DATA/ESM5/2023297/NAC/M1452749371LC.IMG",
+    "sha256": "4e7c10ce7ffad1d833cc1f870a841d100a98e24a45df160be53ffc0bf3375ba7"
+  }
+]

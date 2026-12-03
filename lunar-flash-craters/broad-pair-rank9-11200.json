@@ -1,0 +1,18 @@
+{
+  "image_pair": {
+    "after": "M1394109545RC.IMG",
+    "azimuth_delta_deg": 0.4287871075659382,
+    "before": "M193017601RC.IMG",
+    "centroid_lonlat": [
+      -9.467548102415845,
+      -10.342360087112917
+    ],
+    "duration_days": 3484.8603345370375,
+    "incidence_delta_deg": 4.783443261762798,
+    "overlap_km2": 99.2325,
+    "within_one_year_each_side": false
+  },
+  "north_offset_m": 11200,
+  "pixel_spacing_m": 1.5,
+  "registration": null
+}

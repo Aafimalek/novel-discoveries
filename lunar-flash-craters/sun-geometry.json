@@ -1,0 +1,62 @@
+{
+  "candidate_pairs": [
+    {
+      "after": "M1489079523RC.IMG",
+      "azimuth_delta_deg": 15.884144675135303,
+      "before": "M185947993RC.IMG",
+      "flash": "neliota-002",
+      "sun_after": {
+        "incidence_deg": 14.952068893769107,
+        "sun_azimuth_east_of_north_deg": 305.03316826937447
+      },
+      "sun_before": {
+        "incidence_deg": 15.097054323864702,
+        "sun_azimuth_east_of_north_deg": 320.9173129445098
+      }
+    },
+    {
+      "after": "M1402336478RC.IMG",
+      "azimuth_delta_deg": 11.37636208002067,
+      "before": "M185947993RC.IMG",
+      "flash": "neliota-002",
+      "sun_after": {
+        "incidence_deg": 13.925107571387889,
+        "sun_azimuth_east_of_north_deg": 309.5409508644891
+      },
+      "sun_before": {
+        "incidence_deg": 15.097054323864702,
+        "sun_azimuth_east_of_north_deg": 320.9173129445098
+      }
+    },
+    {
+      "after": "M1300154425RC.IMG",
+      "azimuth_delta_deg": 61.89974112103408,
+      "before": "M185947993RC.IMG",
+      "flash": "neliota-002",
+      "sun_after": {
+        "incidence_deg": 11.925066887801282,
+        "sun_azimuth_east_of_north_deg": 22.817054065543836
+      },
+      "sun_before": {
+        "incidence_deg": 15.097054323864702,
+        "sun_azimuth_east_of_north_deg": 320.9173129445098
+      }
+    }
+  ],
+  "kernel_hashes": {
+    "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1"
+  },
+  "known_control": [
+    {
+      "incidence_deg": 23.951311983760863,
+      "sun_azimuth_east_of_north_deg": 41.99155257524718
+    },
+    {
+      "incidence_deg": 23.307280822096615,
+      "sun_azimuth_east_of_north_deg": 40.627993161690085
+    }
+  ],
+  "known_control_azimuth_delta_deg": 1.363559413557084
+}

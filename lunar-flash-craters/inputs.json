@@ -1,0 +1,67 @@
+[
+  {
+    "file": "m185947993rc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012069/NAC/M185947993RC.xml",
+    "sha256": "be9c1513ce0de801199110be87c2579c041eb73537fdf8d36dfc97f3a7ed5352"
+  },
+  {
+    "file": "M185947993RC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012069/NAC/M185947993RC.IMG",
+    "sha256": "419fa2ecdcfa6ea2a71b156f2c118555f665cc314724830500b5ce64c0680a41"
+  },
+  {
+    "file": "m183589114lc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012042/NAC/M183589114LC.xml",
+    "sha256": "62137e784cee7145d9e6695a528798e783486d511dcdc7a12edc09f8b528cf63"
+  },
+  {
+    "file": "M183589114LC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1010/DATA/SCI/2012042/NAC/M183589114LC.IMG",
+    "sha256": "853ca655d9ded99c8cd07d7b94b41a245885c5ab1412dad6262e8fec6813574c"
+  },
+  {
+    "file": "m1247257683lc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1031/DATA/ESM3/2017109/NAC/M1247257683LC.xml",
+    "sha256": "412c38fe430e4d715c87b6eb99f47e6b1934cc16e15fa9bbce323997b30c4fc1"
+  },
+  {
+    "file": "M1247257683LC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1031/DATA/ESM3/2017109/NAC/M1247257683LC.IMG",
+    "sha256": "7e4c052c365342d1e8ce57466ebcb3a55c1ea4da4ab497020fef56bd049316a0"
+  },
+  {
+    "file": "m1300154425rc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038A/DATA/ESM3/2018356/NAC/M1300154425RC.xml",
+    "sha256": "4d0d19a3f07113cdf2b06441d95007de9ed9b7a55ed4181956293afa382be422"
+  },
+  {
+    "file": "M1300154425RC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1038A/DATA/ESM3/2018356/NAC/M1300154425RC.IMG",
+    "sha256": "f6e7260d41b0c407e573212653be9c8c3e98277287072068bd25db6ae7de6f3a"
+  },
+  {
+    "file": "m1402336478rc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1051A/DATA/ESM4/2022078/NAC/M1402336478RC.xml",
+    "sha256": "2be12a3fccf8d1847a9cedf07774f3e4be13b93cf2c05289d24c8945a39ffd53"
+  },
+  {
+    "file": "M1402336478RC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1051A/DATA/ESM4/2022078/NAC/M1402336478RC.IMG",
+    "sha256": "3abe96ba989a2a0ed0c0993affc87633af71a495d332dd95a8b1b1310017b7f7"
+  },
+  {
+    "file": "m1489079523rc.xml",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062A/DATA/ESM5/2024352/NAC/M1489079523RC.xml",
+    "sha256": "d5cc36050f15d45938e58d6ba267e3f60e2d77a6b8d1b7117b3cc66cf896c23d"
+  },
+  {
+    "file": "M1489079523RC.IMG",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/LROLRC_1062A/DATA/ESM5/2024352/NAC/M1489079523RC.IMG",
+    "sha256": "b8e29d4d5a09e510b2c0233544896111b944028b2512cc29e3910e450291d0da"
+  },
+  {
+    "file": "september-2013-control.gif",
+    "url": "https://lroc.im-ldi.com/ckeditor_assets/pictures/138/content_sept11_blink.gif",
+    "sha256": "8bee228083bc8f0a3db244f03a8c3e14a2ab182d41378a0fe9f07b1ff06ece4d"
+  }
+]
