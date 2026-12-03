@@ -40,6 +40,7 @@ The first seven records archive the 3 December 2026 [merged research snapshot](h
 | [Testing Orbital Fits on Held-Out Gaia DR4 Astrometry of HD 111232 and HD 175167](gaia-orbit-disagreements/paper/gaia-orbits.pdf) | Preprint | [10.5281/zenodo.24774582](https://doi.org/10.5281/zenodo.24774582) | Held-out Gaia fits; the long outer period of HD 111232 remains poorly constrained. |
 | [A 41.084421-day eclipse ephemeris for HD 42730 from TESS](hd-42730-eclipsing-binary/paper/hd-42730.pdf) | Preprint | [10.5281/zenodo.24774705](https://doi.org/10.5281/zenodo.24774705) | Five TESS eclipses yield the ephemeris; the orbital interpretation is model-dependent. |
 | [Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry](hip66074-mass/paper/hip66074.pdf) | Preprint | [10.5281/zenodo.24774733](https://doi.org/10.5281/zenodo.24774733) | Under the tested models, the data disfavor 3–7 Jupiter masses; precise mass remains uncertain. |
+| [Independent Eclipse-Timing Evidence for a Tertiary Orbit around ASAS J051837−5803.2](asas-j051837-tertiary/paper/asas-tertiary.pdf) | Preprint | [10.5281/zenodo.24778633](https://doi.org/10.5281/zenodo.24778633) | TESS timings support the Gaia tertiary orbit; the outer body's mass remains uncertain. |
 
 
 ## Results
@@ -51,7 +52,7 @@ The first seven records archive the 3 December 2026 [merged research snapshot](h
 | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
 | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
-| [Eclipse timing supports an outer companion to ASAS J051837-5803.2](asas-j051837-tertiary/) | Astronomy | Reproducible computation from 130 TESS eclipses in 34 sectors. The 984-day Gaia orbit improves prediction in three of four withheld TESS campaigns. The outer body is a tertiary candidate with an uncertain mass. |
+| [Eclipse timing supports an outer companion to ASAS J051837-5803.2](asas-j051837-tertiary/) · [Zenodo](https://doi.org/10.5281/zenodo.24778633) | Astronomy | Reproducible computation from 130 TESS eclipses in 34 sectors. The 984-day Gaia orbit improves prediction in three of four withheld TESS campaigns. The outer body is a tertiary candidate with an uncertain mass. |
 | [HD 42730 is a 41-day eclipsing binary](hd-42730-eclipsing-binary/) | Astronomy | Reproducible computation from public NASA TESS data. Five eclipses from 2018 to 2026 give P = 41.084421 d, and centroid and contamination checks place them on the star. Under the stated identical-star and negligible-third-light assumptions, the model disfavors the tested circular 82-day alternative and gives 0.17 ≲ e ≲ 0.66 for a 41-day orbit. The eclipse ephemeris is distinct from the prior Gaia SB2 orbit and automated SPOC detections; masses await radial velocities. |
 
 ## Open problems in progress
