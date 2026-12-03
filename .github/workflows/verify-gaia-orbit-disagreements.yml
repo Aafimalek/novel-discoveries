@@ -1,0 +1,25 @@
+name: Verify held-out Gaia orbit results
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['gaia-orbit-disagreements/**', '.github/workflows/verify-gaia-orbit-disagreements.yml']
+  push:
+    paths: ['gaia-orbit-disagreements/**', '.github/workflows/verify-gaia-orbit-disagreements.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+    defaults:
+      run:
+        working-directory: gaia-orbit-disagreements
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: python fit_gaia.py data "${RUNNER_TEMP}/gaia-replay.json"
+      - run: python verify_results.py --replay "${RUNNER_TEMP}/gaia-replay.json"

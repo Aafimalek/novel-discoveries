@@ -1,0 +1,98 @@
+\documentclass[twocolumn]{aastex701}
+\usepackage{booktabs}
+\shorttitle{Held-out Gaia astrometry of two planetary systems}
+\shortauthors{Malek}
+\begin{document}
+\title{Testing Orbital Fits on Held-Out Gaia DR4 Astrometry of HD 111232 and HD 175167}
+\author[0009-0008-3211-5028]{Aafi Khan Malek}
+\affiliation{Independent researcher}
+\email[show]{aafimalek2032@gmail.com}
+\begin{abstract}
+Gaia Data Release 4 provides individual along-scan astrometric observations that permit prediction tests of previously published orbital fits.
+For HD~111232, we fit the known inner orbit on the 60 field-of-view visits used in both Gaia DR4 catalogue solutions.
+On 26 visits absent from both fits, adding constant sky-plane acceleration lowers the prediction RMS from 0.099 to 0.060 mas.
+The acceleration is recovered from 766 individual CCD measurements and its direction differs from the prediction obtained by imposing the published median orbital elements of the outer companion.
+For HD~175167, fits with periods of 898 and 1275.8 days give 0.0560 and 0.0563 mas RMS within the earlier Gaia date window.
+The same fits predict 66 later visits with RMS residuals of 0.283 and 0.107 mas, respectively.
+\end{abstract}
+\keywords{Astrometry (80) --- Exoplanet dynamics (490) --- Radial velocity (1332)}
+
+\section{Introduction}
+Gaia DR3 gave orbital periods of 882 days for HD~111232~b and 898 days for HD~175167~b, shorter than the periods inferred from spectroscopy \citep{winn2022,nasa}.
+\citet{feng2022} reported a long-period companion to HD~111232.
+Gaia DR4 gives two relevant fits to the same 503 CCD measurements for that source, with periods of 1295.6 days for a single orbit and 1137.6 days for an orbit with constant acceleration \citep{gaia2026}.
+For HD~175167, a joint Doppler and Gaia DR3 analysis found a period of 1275.8 days \citep{gan2023}.
+Here we test the predictions of differing models on held-out astrometry.
+
+\section{Observations and fits}
+We retrieved the epoch astrometry and non-single-star masks for Gaia DR4 sources 5855730584310531200 and 6421118739093252224.
+The main astrometric masks retain 766 CCD measurements in 86 visits and 1211 measurements in 137 visits, respectively.
+Two archive downloads gave identical numerical inputs.
+Within each visit we average the along-scan position and projection coefficients using inverse formal variance.
+In addition to orbital motion, the linear model includes position, proper motion, parallax and a colour coefficient.
+We use the published parallax factors and define coefficients at J2017.5 in TCB.
+For orbital motion we fit four Thiele--Innes coefficients to the projected Keplerian basis.
+The baseline noise model adds 0.025 mas in quadrature to the visit error.
+Repeats use 0.015 and 0.050 mas and a CCD-level generalized least-squares fit with a common error per visit.
+
+For HD~111232, the first prediction test uses the published Doppler ephemeris, with period 1169.132 days and eccentricity 0.214.
+We fit the astrometric and reflex coefficients to the intersection of the main and catalogue masks, exactly 503 CCD measurements in 60 visits.
+The accelerated model adds two projected quadratic coefficients.
+The 26 wholly absent visits, containing 228 observations accepted by the main pipeline, are reserved for scoring.
+On all visits we also searched free period, eccentricity and phase with and without acceleration.
+
+For HD~175167, the training data end at the DR3 observation cutoff of 2017 May 28.
+We fit phase and projection coefficients for three fixed period and eccentricity pairs.
+The 898-day model uses the DR3 eccentricity 0.19.
+The two longer models use $P=1290$ days and $e=0.54$ \citep{arriagada2010}, or $P=1275.8$ days and $e=0.529$ \citep{gan2023}.
+The DR3-era split uses reprocessed DR4 positions.
+
+\section{Results}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{gaia-holdouts.png}
+\caption{Left: HD~111232 residuals on Gaia visits absent from both catalogue fits. Right: the acceleration measured from all visits and the prediction from the published median outer orbit. Bars are marginal 95\% intervals from sign flips of residuals in 30-day blocks.}
+\label{fig:holdout}
+\end{figure*}
+\subsection{HD 111232}
+On the 26 held-out visits, adding acceleration lowers RMS from 0.0991 to 0.0600 mas and weighted $\chi^2$ from 90.3 to 34.0 (Figure~\ref{fig:holdout}).
+The RMS stays below 0.061 mas under both alternate noise choices.
+Across all 86 visits the free-period fit moves from 1270.8 to 1162.1 days when acceleration is allowed.
+With the inner ephemeris fixed, the acceleration is $(-0.116,-0.059)$ mas\,yr$^{-2}$ in east and north.
+The CCD-level fit gives $(-0.1157,-0.0589)$ mas\,yr$^{-2}$.
+A block sign test under the inner-orbit model produces no comparable improvement in 8192 draws for each of two block lengths, 30 and 60 days.
+The perspective acceleration implied by the systemic velocity has magnitude below 0.001 mas\,yr$^{-2}$.
+
+We projected the median outer elements of \citet{feng2022}, with period 26472 days, eccentricity 0.558 and tabulated node $323.462^\circ$.
+Imposing this orbit increases all-visit RMS from 0.104 to 0.205 mas.
+The opposite node gives 0.164 mas.
+Allowing the template to rotate and rescale at fixed remaining elements gives 0.060 mas RMS, a node of $64.3^\circ$ and a scale of 0.615.
+This fit relaxes the radial-velocity amplitude.
+Its conditional 95\% intervals from 30-day sign resampling are $59.7^\circ$--$69.2^\circ$ and 0.561--0.671.
+The published node uncertainty is broad, and testing the median prediction leaves the full joint posterior of the outer orbit open.
+
+\subsection{HD 175167}
+The 898-, 1290- and 1275.8-day fits give 0.0560, 0.0563 and 0.0563 mas RMS on the 71 early visits.
+Their respective RMS errors on the 66 later visits are 0.283, 0.112 and 0.107 mas.
+Our Gaia-only free-period fit is 1258.6 days.
+The Gaia DR4 catalogue gives 1272.0 days.
+The eccentricity and a joint fit with radial velocities remain separate questions.
+
+\section{Data and code availability}
+The input snapshots, queries, results and replay commands accompany the \href{https://github.com/Aafimalek/novel-discoveries}{novel-discoveries repository}.
+The derived astrometry snapshots retain the original Gaia data licence.
+OpenAI Codex assisted with archive retrieval, computation, figures, verification and drafting under the author's direction.
+
+\begin{acknowledgments}
+We used data from ESA's \textit{Gaia} mission, processed by the Data Processing and Analysis Consortium (DPAC).
+National institutions, particularly participants in the Gaia Multilateral Agreement, funded DPAC.
+\end{acknowledgments}
+\begin{thebibliography}{}
+\bibitem[Arriagada et al.(2010)]{arriagada2010} Arriagada, P., Butler, R. P., Minniti, D., et al. 2010, ApJ, 711, 1229, \doi{10.1088/0004-637X/711/2/1229}
+\bibitem[Feng et al.(2022)]{feng2022} Feng, F., Butler, R. P., Vogt, S. S., et al. 2022, ApJS, 262, 21, \doi{10.3847/1538-4365/ac7e57}
+\bibitem[Gaia Collaboration(2026)]{gaia2026} Gaia Collaboration. 2026, Gaia DR4, \doi{10.17876/gaia/dr.4}
+\bibitem[Gan(2023)]{gan2023} Gan, T. 2023, RNAAS, 7, 226, \doi{10.3847/2515-5172/ad0643}
+\bibitem[NASA Exoplanet Archive(2026)]{nasa} NASA Exoplanet Archive. 2026, Planetary Systems table, accessed 2026 December 3, \url{https://exoplanetarchive.ipac.caltech.edu/}
+\bibitem[Winn(2022)]{winn2022} Winn, J. N. 2022, AJ, 164, 196, \doi{10.3847/1538-3881/ac9126}
+\end{thebibliography}
+\end{document}
