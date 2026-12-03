@@ -22,3 +22,4 @@ jobs:
       - run: sha256sum -c SHA256SUMS.txt
       - run: python verify.py
       - run: python verify_ffi.py
+      - run: python rv_followup.py

@@ -1,0 +1,11 @@
+{
+  "twomass_id": "05183755-5803118",
+  "twomass_ks_mag": 8.418,
+  "twomass_ks_error_mag": 0.024,
+  "point_source_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F246%2Fout&-c=79.656557%20-58.053296&-c.rs=4",
+  "dwarf_sequence_url": "https://github.com/emamajek/SpectralType/blob/master/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+  "dwarf_absolute_ks_mag": {
+    "K4V": 4.247,
+    "K7V": 4.81
+  }
+}

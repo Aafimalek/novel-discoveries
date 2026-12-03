@@ -1,0 +1,91 @@
+{
+  "gaia_rv": {
+    "all_as_published": {
+      "transits": 19,
+      "nights": 18,
+      "k_outer_signed_km_s": 3.5857268660666923,
+      "conditional_profile_interval_km_s": [
+        -15.471504967627062,
+        22.065560801305086
+      ],
+      "twice_log_likelihood_gain": 0.15044566775691237,
+      "jitter_km_s": 34.023525730393565,
+      "leave_one_night_km_s": [
+        0.5750989486531517,
+        13.22412666228845
+      ]
+    },
+    "quadrature_as_published": {
+      "transits": 15,
+      "nights": 14,
+      "k_outer_signed_km_s": 3.743055795774358,
+      "conditional_profile_interval_km_s": [
+        -9.791960219964576,
+        17.85615328535295
+      ],
+      "twice_log_likelihood_gain": 0.31733000839921033,
+      "jitter_km_s": 20.876815405166617,
+      "leave_one_night_km_s": [
+        1.225854978249071,
+        12.785530536564568
+      ]
+    },
+    "quadrature_phase_ordered": {
+      "transits": 15,
+      "nights": 14,
+      "k_outer_signed_km_s": 2.6972309668030414,
+      "conditional_profile_interval_km_s": [
+        -8.03704883966039,
+        12.846410369054112
+      ],
+      "twice_log_likelihood_gain": 0.27071488673038857,
+      "jitter_km_s": 16.33162651076075,
+      "leave_one_night_km_s": [
+        -1.4845448506683516,
+        9.505272761935412
+      ]
+    }
+  },
+  "mass_scenarios": {
+    "timing_scale_seconds": 201.82724482810752,
+    "photocenter_au": 0.5612293031522695,
+    "timing_barycenter_axis_au": 0.4046288631607609,
+    "dark_mass_floor_zero_host_jupiter": 25.533171859757694,
+    "dark_floor_jupiter_with_three_sigma_shifts": 22.285398369621102,
+    "planet_13_jupiter_1p3_host_photocenter_mas": 0.06858041463907773,
+    "planet_13_jupiter_1p3_host_light_travel_seconds": 9.9955020392476,
+    "inner_mass_for_13_jupiter_at_90_seconds_solar": 0.03616525086598132,
+    "inner_1p3_timing_range_90_to_main_seconds_solar": [
+      0.11763313371324668,
+      0.2840565686248304
+    ],
+    "example_masses": [
+      {
+        "inner_binary_mass_solar": 0.8,
+        "timing_mass_solar": 0.21049802460328831,
+        "dark_astrometric_mass_solar": 0.3110206979156748,
+        "third_light_fraction_required": 0.49724342938583044
+      },
+      {
+        "inner_binary_mass_solar": 1.3,
+        "timing_mass_solar": 0.2840565686248304,
+        "dark_astrometric_mass_solar": 0.4154969329835673,
+        "third_light_fraction_required": 0.4280462011272163
+      },
+      {
+        "inner_binary_mass_solar": 2.0,
+        "timing_mass_solar": 0.3717684879557115,
+        "dark_astrometric_mass_solar": 0.539715037718744,
+        "third_light_fraction_required": 0.3741595010744656
+      },
+      {
+        "inner_binary_mass_solar": 3.0,
+        "timing_mass_solar": 0.48004378430711914,
+        "dark_astrometric_mass_solar": 0.6926854558979856,
+        "third_light_fraction_required": 0.3292703611137235
+      }
+    ],
+    "system_absolute_ks_without_extinction": 1.089592136268438,
+    "normal_k4v_k7v_pair_absolute_ks": 3.739834269293978
+  }
+}

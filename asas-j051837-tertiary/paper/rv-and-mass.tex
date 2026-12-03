@@ -1,0 +1,75 @@
+\section{Spectroscopic tests}
+RAVE DR6 lists two independent ground-based visits for J051837.6$-$580312,
+on 2004 November 30 and 2011 January 20. The catalog gives single-template
+heliocentric velocities of $-45.33\pm7.03$ and
+$-10.68\pm10.07\,\mathrm{km\,s^{-1}}$ \citep{steinmetz2020}.
+A single-template velocity can change over the inner orbit as lines
+from the two stars move past each other. We retrieved both reduced
+spectra and compared one- and two-template fits using broadened
+PHOENIX models at 4500 and 3600 K \citep{husser2013}.
+With all fitted wavelengths the two-template model reduces $\chi^2$
+by 164 and 321 at the narrower of two tested broadenings. Masking the
+three Ca II triplet cores reduces those improvements to 11 and 6.
+The inferred velocities change by tens of kilometers per second
+between masks. The two spectra provide no reliable measurement of
+the binary's changing systemic velocity.
+
+We also checked 19 Gaia DR4 double-lined RVS transits, grouped into
+18 sets by gaps greater than half a day. This is a separate measurement
+from the Gaia photocenter orbit, which used no velocities. Gaia flags
+the component ordering as undefined for these visits. We fit a
+circular inner velocity wave phased with the TESS eclipses, with
+separate component amplitudes and a shared systemic velocity.
+The alternative model adds a signed common term proportional to
+$\cos(\nu+\omega)+e\cos\omega$, with $\nu$ the true anomaly of the
+published Gaia orbit. We used a Student-$t$ likelihood with four
+degrees of freedom and an extra scatter term. With the published line
+assignments the fitted common term is $+3.6\,\mathrm{km\,s^{-1}}$.
+Its conditional likelihood-profile interval is $-15.5$ to
+$+22.1\,\mathrm{km\,s^{-1}}$ ($\Delta[-2\ln L]=3.84$).
+The extra scatter scale is $34\,\mathrm{km\,s^{-1}}$. Restricting the
+data to phases where the absolute value of the inner velocity sine
+exceeds 0.6 and ordering the velocities by the predicted inner phase
+yields $+2.7\,\mathrm{km\,s^{-1}}$ with an interval of $-8.0$ to
+$+12.8\,\mathrm{km\,s^{-1}}$. Both fits admit zero and either sign of
+the $4.7\,\mathrm{km\,s^{-1}}$ semi-amplitude predicted by the
+preferred timing model. The RV evidence for the outer orbit remains
+inconclusive.
+
+\section{Companion mass and nature}
+The preferred timing scale corresponds to $a_{\rm AB}\sin i=0.404$ au
+in a pure light-travel model. Combining the implied mass function
+($0.0091\,M_\odot$) with the Gaia inclination gives illustrative
+outer masses of 0.210, 0.284, and $0.372\,M_\odot$ for inner-pair
+masses of 0.8, 1.3, and $2.0\,M_\odot$, respectively.
+Using the roughly 90-second ramp timing scale gives
+$0.118\,M_\odot$ for a $1.3\,M_\odot$ inner binary.
+These values illustrate the dependence on the model and assumed inner mass.
+
+For an optically dark companion Gaia's $0.561$ au photocenter
+orbit is the reflex orbit of the inner pair. It gives
+$M_3=0.415\,M_\odot$ at $M_{\rm AB}=1.3\,M_\odot$. In the limit
+of zero inner mass, the same orbit requires $25.5\,M_{\rm Jup}$.
+Shifting the semimajor axis, parallax, and period by three formal
+catalog errors in the directions that lower the mass leaves the
+floor above $22\,M_{\rm Jup}$.
+For a $1.3\,M_\odot$ inner pair, a $13\,M_{\rm Jup}$ companion with
+negligible Gaia-band light would yield 0.069 mas and a 10-second
+timing scale. The measured orbit and timing scales are much larger,
+which rules out an ordinary planet as the cause of the 984-day
+signal \citep{iauplanet2022}.
+
+With third light fraction $\beta=F_3/(F_{\rm AB}+F_3)$ and mass
+fraction $B=M_3/(M_{\rm AB}+M_3)$, the photocenter semimajor axis is
+$a_{\rm rel}|B-\beta|$ \citep{per2024}. Taking both preferred
+amplitudes at face value and adopting $1.3\,M_\odot$ for the inner
+pair gives $\beta=0.43$, with the photocenter and the tertiary
+on the same side of the barycenter. An ordinary $0.28\,M_\odot$
+dwarf would be much fainter. At the Gaia parallax the observed
+2MASS $K_s=8.418$ gives $M_{K_s}=1.09$ before extinction, 2.66 mag
+brighter than the combined flux of a normal K4 V and K7 V pair
+on the dwarf sequence \citep{skrutskie2006,pecaut2013}. The original
+color-based types \citep{parihar2009} therefore provide no secure
+mass prior. The inferred mass scale favors a stellar companion.
+The amplitude discrepancy and RV precision leave its exact mass,
+luminosity, and spectral type unresolved.
