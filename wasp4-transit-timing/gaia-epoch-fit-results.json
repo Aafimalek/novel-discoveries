@@ -1,0 +1,1068 @@
+{
+  "ccds_all": 1210,
+  "ccds_used": 1018,
+  "data_dates_tcb": [
+    "2014-10-19T19:24:38.479",
+    "2019-12-20T08:30:38.767"
+  ],
+  "error_quantiles_mas": [
+    0.0695332184433937,
+    0.08007905259728432,
+    0.09693231359124185
+  ],
+  "fits": {
+    "5p_independent": {
+      "chi2_without_orbit": 1031.7365839355737,
+      "common_noise_floor_mas": 0.0,
+      "injected_amplitude_difference": 1.0000000000000002,
+      "max_delta_chi2": 3.431352343653222,
+      "max_statistic_signflip_p": 0.2804491091042226,
+      "maximum_inclination_deg": 90,
+      "maximum_node_deg": 306,
+      "maximum_phase": "printed_eq3",
+      "parameters": [
+        0.0003879846302813981,
+        0.00016930165661612027,
+        3.6341031859248196,
+        9.937723596959678,
+        -87.50110999298121
+      ],
+      "phase_readings": {
+        "edge_on_conjunction": [
+          {
+            "best_delta_chi2": -341.1666825214289,
+            "best_node_deg": 20,
+            "expected_snr_range": [
+              19.58746973049802,
+              26.391048585908926
+            ],
+            "inclination_deg": 10
+          },
+          {
+            "best_delta_chi2": -68.87361312402483,
+            "best_node_deg": 26,
+            "expected_snr_range": [
+              9.519896071377289,
+              12.814916083084995
+            ],
+            "inclination_deg": 20
+          },
+          {
+            "best_delta_chi2": -22.142550860220204,
+            "best_node_deg": 32,
+            "expected_snr_range": [
+              6.0403137582602175,
+              8.11525847288175
+            ],
+            "inclination_deg": 30
+          },
+          {
+            "best_delta_chi2": -3.964166254631156,
+            "best_node_deg": 42,
+            "expected_snr_range": [
+              3.5606584868007363,
+              4.7554243902040785
+            ],
+            "inclination_deg": 45
+          },
+          {
+            "best_delta_chi2": 0.4025863991043668,
+            "best_node_deg": 56,
+            "expected_snr_range": [
+              2.1791301208552505,
+              2.8641007347744902
+            ],
+            "inclination_deg": 60
+          },
+          {
+            "best_delta_chi2": 0.6856410023660255,
+            "best_node_deg": 86,
+            "expected_snr_range": [
+              1.2829744793898825,
+              1.5985856543548675
+            ],
+            "inclination_deg": 75
+          },
+          {
+            "best_delta_chi2": 1.3159074565417765,
+            "best_node_deg": 192,
+            "expected_snr_range": [
+              0.9089832447677534,
+              0.999165842164519
+            ],
+            "inclination_deg": 90
+          },
+          {
+            "best_delta_chi2": 3.210385714779717,
+            "best_node_deg": 216,
+            "expected_snr_range": [
+              1.3084177385778897,
+              1.6035714576416098
+            ],
+            "inclination_deg": 105
+          },
+          {
+            "best_delta_chi2": 3.135808889611906,
+            "best_node_deg": 212,
+            "expected_snr_range": [
+              2.2098917943985623,
+              2.8748709763418394
+            ],
+            "inclination_deg": 120
+          },
+          {
+            "best_delta_chi2": -1.0532590194086904,
+            "best_node_deg": 204,
+            "expected_snr_range": [
+              3.5992891195227843,
+              4.770219501678625
+            ],
+            "inclination_deg": 135
+          },
+          {
+            "best_delta_chi2": -18.85177057692963,
+            "best_node_deg": 196,
+            "expected_snr_range": [
+              6.095329613550679,
+              8.137105971821338
+            ],
+            "inclination_deg": 150
+          },
+          {
+            "best_delta_chi2": -65.19395012147255,
+            "best_node_deg": 192,
+            "expected_snr_range": [
+              9.601595938294764,
+              12.846458829221604
+            ],
+            "inclination_deg": 160
+          },
+          {
+            "best_delta_chi2": -338.3162960892095,
+            "best_node_deg": 186,
+            "expected_snr_range": [
+              19.747078337782334,
+              26.454708362216845
+            ],
+            "inclination_deg": 170
+          }
+        ],
+        "printed_eq3": [
+          {
+            "best_delta_chi2": -377.6046689000163,
+            "best_node_deg": 328,
+            "expected_snr_range": [
+              20.533083229080997,
+              27.626668836425655
+            ],
+            "inclination_deg": 10
+          },
+          {
+            "best_delta_chi2": -79.53591509457463,
+            "best_node_deg": 330,
+            "expected_snr_range": [
+              10.140604733883912,
+              13.672245361650797
+            ],
+            "inclination_deg": 20
+          },
+          {
+            "best_delta_chi2": -27.61436413465301,
+            "best_node_deg": 332,
+            "expected_snr_range": [
+              6.626122518164332,
+              8.969723070035288
+            ],
+            "inclination_deg": 30
+          },
+          {
+            "best_delta_chi2": -6.390303596354418,
+            "best_node_deg": 332,
+            "expected_snr_range": [
+              4.243741249090757,
+              5.7994351148980545
+            ],
+            "inclination_deg": 45
+          },
+          {
+            "best_delta_chi2": 0.047135095592835796,
+            "best_node_deg": 328,
+            "expected_snr_range": [
+              3.0627828899643466,
+              4.246566461455229
+            ],
+            "inclination_deg": 60
+          },
+          {
+            "best_delta_chi2": 2.4940278795498987,
+            "best_node_deg": 318,
+            "expected_snr_range": [
+              2.4507619400373604,
+              3.4523432667705403
+            ],
+            "inclination_deg": 75
+          },
+          {
+            "best_delta_chi2": 3.431352343653222,
+            "best_node_deg": 306,
+            "expected_snr_range": [
+              2.257210006771327,
+              3.2021016327608747
+            ],
+            "inclination_deg": 90
+          },
+          {
+            "best_delta_chi2": 3.3616608179210274,
+            "best_node_deg": 292,
+            "expected_snr_range": [
+              2.4612174258950286,
+              3.4583143764133135
+            ],
+            "inclination_deg": 105
+          },
+          {
+            "best_delta_chi2": 1.701111819871862,
+            "best_node_deg": 278,
+            "expected_snr_range": [
+              3.0836190369165717,
+              4.257681574505351
+            ],
+            "inclination_deg": 120
+          },
+          {
+            "best_delta_chi2": -4.0120549791937385,
+            "best_node_deg": 264,
+            "expected_snr_range": [
+              4.276361668043775,
+              5.8161593350026894
+            ],
+            "inclination_deg": 135
+          },
+          {
+            "best_delta_chi2": -24.450523408835064,
+            "best_node_deg": 254,
+            "expected_snr_range": [
+              6.679751169648985,
+              8.994386199709899
+            ],
+            "inclination_deg": 150
+          },
+          {
+            "best_delta_chi2": -75.77575379613788,
+            "best_node_deg": 246,
+            "expected_snr_range": [
+              10.222148080301436,
+              13.70955906023337
+            ],
+            "inclination_deg": 160
+          },
+          {
+            "best_delta_chi2": -374.82814144170607,
+            "best_node_deg": 240,
+            "expected_snr_range": [
+              20.70183520433768,
+              27.697997375682238
+            ],
+            "inclination_deg": 170
+          }
+        ]
+      },
+      "rms_residual_mas": 0.08425215958030251
+    },
+    "6p_floor_0.00": {
+      "chi2_without_orbit": 1029.9453393950905,
+      "common_noise_floor_mas": 0.0,
+      "injected_amplitude_difference": 1.0000000000000002,
+      "max_delta_chi2": 3.250400562817423,
+      "max_statistic_signflip_p": 0.30119599707102757,
+      "maximum_inclination_deg": 90,
+      "maximum_node_deg": 308,
+      "maximum_phase": "printed_eq3",
+      "parameters": [
+        6.413870039303309e-06,
+        4.991486724042285e-05,
+        3.634172645977379,
+        9.93788113632983,
+        -87.50123136330046,
+        -0.001115048242263262
+      ],
+      "phase_readings": {
+        "edge_on_conjunction": [
+          {
+            "best_delta_chi2": -342.95244443256195,
+            "best_node_deg": 20,
+            "expected_snr_range": [
+              19.538945548968417,
+              26.3437201540579
+            ],
+            "inclination_deg": 10
+          },
+          {
+            "best_delta_chi2": -70.00923100094938,
+            "best_node_deg": 26,
+            "expected_snr_range": [
+              9.496204698290434,
+              12.792233154629534
+            ],
+            "inclination_deg": 20
+          },
+          {
+            "best_delta_chi2": -22.812574451162103,
+            "best_node_deg": 32,
+            "expected_snr_range": [
+              6.025170404304309,
+              8.101246146528347
+            ],
+            "inclination_deg": 30
+          },
+          {
+            "best_delta_chi2": -4.239586916780683,
+            "best_node_deg": 44,
+            "expected_snr_range": [
+              3.552262341559579,
+              4.747310847166896
+            ],
+            "inclination_deg": 45
+          },
+          {
+            "best_delta_chi2": 0.3464455100814856,
+            "best_node_deg": 58,
+            "expected_snr_range": [
+              2.1747344492836604,
+              2.8594147015020415
+            ],
+            "inclination_deg": 60
+          },
+          {
+            "best_delta_chi2": 0.7641449710911572,
+            "best_node_deg": 92,
+            "expected_snr_range": [
+              1.2814929581577044,
+              1.596464275721153
+            ],
+            "inclination_deg": 75
+          },
+          {
+            "best_delta_chi2": 1.3877131386868937,
+            "best_node_deg": 194,
+            "expected_snr_range": [
+              0.9085126264269947,
+              0.9989261281637093
+            ],
+            "inclination_deg": 90
+          },
+          {
+            "best_delta_chi2": 3.2432311002177054,
+            "best_node_deg": 220,
+            "expected_snr_range": [
+              1.3055913889683466,
+              1.602099657523533
+            ],
+            "inclination_deg": 105
+          },
+          {
+            "best_delta_chi2": 3.0696188451739213,
+            "best_node_deg": 216,
+            "expected_snr_range": [
+              2.2035819645995036,
+              2.871079606779483
+            ],
+            "inclination_deg": 120
+          },
+          {
+            "best_delta_chi2": -1.3499431100524717,
+            "best_node_deg": 206,
+            "expected_snr_range": [
+              3.5883178511145606,
+              4.7633217819691005
+            ],
+            "inclination_deg": 135
+          },
+          {
+            "best_delta_chi2": -19.559726233415173,
+            "best_node_deg": 198,
+            "expected_snr_range": [
+              6.076479564875046,
+              8.124832086190334
+            ],
+            "inclination_deg": 150
+          },
+          {
+            "best_delta_chi2": -66.39817436938606,
+            "best_node_deg": 192,
+            "expected_snr_range": [
+              9.571857993733788,
+              12.826770596949281
+            ],
+            "inclination_deg": 160
+          },
+          {
+            "best_delta_chi2": -340.1066852079784,
+            "best_node_deg": 186,
+            "expected_snr_range": [
+              19.6875602633654,
+              26.412576987955628
+            ],
+            "inclination_deg": 170
+          }
+        ],
+        "printed_eq3": [
+          {
+            "best_delta_chi2": -379.39246795616293,
+            "best_node_deg": 328,
+            "expected_snr_range": [
+              20.481227326146,
+              27.578359538082054
+            ],
+            "inclination_deg": 10
+          },
+          {
+            "best_delta_chi2": -80.7574149620092,
+            "best_node_deg": 330,
+            "expected_snr_range": [
+              10.11398122441308,
+              13.648583024037976
+            ],
+            "inclination_deg": 20
+          },
+          {
+            "best_delta_chi2": -28.396251913718892,
+            "best_node_deg": 334,
+            "expected_snr_range": [
+              6.608520987577086,
+              8.953761412885749
+            ],
+            "inclination_deg": 30
+          },
+          {
+            "best_delta_chi2": -6.829945913460016,
+            "best_node_deg": 334,
+            "expected_snr_range": [
+              4.231674685889396,
+              5.788756082431955
+            ],
+            "inclination_deg": 45
+          },
+          {
+            "best_delta_chi2": -0.22781761940795597,
+            "best_node_deg": 330,
+            "expected_snr_range": [
+              3.0533904157681055,
+              4.238188456634209
+            ],
+            "inclination_deg": 60
+          },
+          {
+            "best_delta_chi2": 2.2910301164145785,
+            "best_node_deg": 320,
+            "expected_snr_range": [
+              2.442322827845654,
+              3.445200385536768
+            ],
+            "inclination_deg": 75
+          },
+          {
+            "best_delta_chi2": 3.250400562817423,
+            "best_node_deg": 308,
+            "expected_snr_range": [
+              2.2488975109358473,
+              3.195353531450183
+            ],
+            "inclination_deg": 90
+          },
+          {
+            "best_delta_chi2": 3.1575087409046185,
+            "best_node_deg": 294,
+            "expected_snr_range": [
+              2.4516481404328845,
+              3.451781717514048
+            ],
+            "inclination_deg": 105
+          },
+          {
+            "best_delta_chi2": 1.415103555234813,
+            "best_node_deg": 280,
+            "expected_snr_range": [
+              3.0723546520767555,
+              4.250275009291698
+            ],
+            "inclination_deg": 120
+          },
+          {
+            "best_delta_chi2": -4.474243389491022,
+            "best_node_deg": 266,
+            "expected_snr_range": [
+              4.262103642750806,
+              5.80648892620828
+            ],
+            "inclination_deg": 135
+          },
+          {
+            "best_delta_chi2": -25.270695254660282,
+            "best_node_deg": 254,
+            "expected_snr_range": [
+              6.65832525211405,
+              8.980302954511671
+            ],
+            "inclination_deg": 150
+          },
+          {
+            "best_delta_chi2": -77.06281167290325,
+            "best_node_deg": 246,
+            "expected_snr_range": [
+              10.190417266808206,
+              13.688238896716959
+            ],
+            "inclination_deg": 160
+          },
+          {
+            "best_delta_chi2": -376.6142962414089,
+            "best_node_deg": 240,
+            "expected_snr_range": [
+              20.637026008643844,
+              27.656409386143178
+            ],
+            "inclination_deg": 170
+          }
+        ]
+      },
+      "rms_residual_mas": 0.084164454380403
+    },
+    "6p_floor_0.03": {
+      "chi2_without_orbit": 962.7687496240297,
+      "common_noise_floor_mas": 0.03,
+      "injected_amplitude_difference": 1.0000000000000016,
+      "max_delta_chi2": 1.433584950307933,
+      "max_statistic_signflip_p": 0.3182816695142787,
+      "maximum_inclination_deg": 90,
+      "maximum_node_deg": 308,
+      "maximum_phase": "printed_eq3",
+      "parameters": [
+        -0.0002600222025945509,
+        -0.000189836157926844,
+        3.6336482615961385,
+        9.937569045377158,
+        -87.50106713326541,
+        -0.0014973536049996746
+      ],
+      "phase_readings": {
+        "edge_on_conjunction": [
+          {
+            "best_delta_chi2": -153.94902452082567,
+            "best_node_deg": 20,
+            "expected_snr_range": [
+              13.078860796662369,
+              17.770626793718634
+            ],
+            "inclination_deg": 10
+          },
+          {
+            "best_delta_chi2": -31.478769746272224,
+            "best_node_deg": 26,
+            "expected_snr_range": [
+              6.3566793200806755,
+              8.62891245860932
+            ],
+            "inclination_deg": 20
+          },
+          {
+            "best_delta_chi2": -10.265002288428384,
+            "best_node_deg": 32,
+            "expected_snr_range": [
+              4.032327430868508,
+              5.465045352181513
+            ],
+            "inclination_deg": 30
+          },
+          {
+            "best_delta_chi2": -1.898688633805829,
+            "best_node_deg": 42,
+            "expected_snr_range": [
+              2.376187012925262,
+              3.202915439533496
+            ],
+            "inclination_deg": 45
+          },
+          {
+            "best_delta_chi2": 0.1807868042964933,
+            "best_node_deg": 58,
+            "expected_snr_range": [
+              1.4531928224620712,
+              1.9296298743524312
+            ],
+            "inclination_deg": 60
+          },
+          {
+            "best_delta_chi2": 0.3689793192145179,
+            "best_node_deg": 92,
+            "expected_snr_range": [
+              0.854613297908075,
+              1.0773364578908833
+            ],
+            "inclination_deg": 75
+          },
+          {
+            "best_delta_chi2": 0.6083049516109462,
+            "best_node_deg": 194,
+            "expected_snr_range": [
+              0.6068763463223407,
+              0.6714964254737262
+            ],
+            "inclination_deg": 90
+          },
+          {
+            "best_delta_chi2": 1.433156492533116,
+            "best_node_deg": 220,
+            "expected_snr_range": [
+              0.878170805064246,
+              1.0749260811077952
+            ],
+            "inclination_deg": 105
+          },
+          {
+            "best_delta_chi2": 1.323681714573488,
+            "best_node_deg": 216,
+            "expected_snr_range": [
+              1.4818160792784276,
+              1.930050649082066
+            ],
+            "inclination_deg": 120
+          },
+          {
+            "best_delta_chi2": -0.7331347403849744,
+            "best_node_deg": 206,
+            "expected_snr_range": [
+              2.412003961507323,
+              3.204500765503832
+            ],
+            "inclination_deg": 135
+          },
+          {
+            "best_delta_chi2": -9.07086933814397,
+            "best_node_deg": 198,
+            "expected_snr_range": [
+              4.083392535365189,
+              5.467838301678774
+            ],
+            "inclination_deg": 150
+          },
+          {
+            "best_delta_chi2": -30.377331629763418,
+            "best_node_deg": 192,
+            "expected_snr_range": [
+              6.43061433898445,
+              8.633918822663313
+            ],
+            "inclination_deg": 160
+          },
+          {
+            "best_delta_chi2": -154.41211052893328,
+            "best_node_deg": 186,
+            "expected_snr_range": [
+              13.225453022503778,
+              17.780166119922725
+            ],
+            "inclination_deg": 170
+          }
+        ],
+        "printed_eq3": [
+          {
+            "best_delta_chi2": -170.27909253449576,
+            "best_node_deg": 326,
+            "expected_snr_range": [
+              13.710373712688252,
+              18.602022799345978
+            ],
+            "inclination_deg": 10
+          },
+          {
+            "best_delta_chi2": -36.302562804454055,
+            "best_node_deg": 330,
+            "expected_snr_range": [
+              6.76977546758281,
+              9.207009998073652
+            ],
+            "inclination_deg": 20
+          },
+          {
+            "best_delta_chi2": -12.792177535154922,
+            "best_node_deg": 332,
+            "expected_snr_range": [
+              4.423964353870023,
+              6.039989227952797
+            ],
+            "inclination_deg": 30
+          },
+          {
+            "best_delta_chi2": -3.093062847240824,
+            "best_node_deg": 334,
+            "expected_snr_range": [
+              2.8332385709795687,
+              3.9052987066471205
+            ],
+            "inclination_deg": 45
+          },
+          {
+            "best_delta_chi2": -0.11768970283352509,
+            "best_node_deg": 330,
+            "expected_snr_range": [
+              2.045580247080611,
+              2.8590377156634226
+            ],
+            "inclination_deg": 60
+          },
+          {
+            "best_delta_chi2": 1.0131453395525876,
+            "best_node_deg": 320,
+            "expected_snr_range": [
+              1.6376603819385425,
+              2.323690417855138
+            ],
+            "inclination_deg": 75
+          },
+          {
+            "best_delta_chi2": 1.433584950307933,
+            "best_node_deg": 308,
+            "expected_snr_range": [
+              1.5093843135954679,
+              2.1544158474332202
+            ],
+            "inclination_deg": 90
+          },
+          {
+            "best_delta_chi2": 1.3707966450955205,
+            "best_node_deg": 294,
+            "expected_snr_range": [
+              1.6469104289972107,
+              2.3258356399902764
+            ],
+            "inclination_deg": 105
+          },
+          {
+            "best_delta_chi2": 0.5501327033969137,
+            "best_node_deg": 280,
+            "expected_snr_range": [
+              2.0645672063553295,
+              2.8623495502078202
+            ],
+            "inclination_deg": 120
+          },
+          {
+            "best_delta_chi2": -2.166870333331987,
+            "best_node_deg": 266,
+            "expected_snr_range": [
+              2.864297383839813,
+              3.9089820697209174
+            ],
+            "inclination_deg": 135
+          },
+          {
+            "best_delta_chi2": -11.672490294068277,
+            "best_node_deg": 254,
+            "expected_snr_range": [
+              4.4741534622137245,
+              6.044736806293258
+            ],
+            "inclination_deg": 150
+          },
+          {
+            "best_delta_chi2": -35.21776806712806,
+            "best_node_deg": 246,
+            "expected_snr_range": [
+              6.847163723226561,
+              9.213246186436693
+            ],
+            "inclination_deg": 160
+          },
+          {
+            "best_delta_chi2": -170.8703266526527,
+            "best_node_deg": 238,
+            "expected_snr_range": [
+              13.86496088662662,
+              18.61515027184894
+            ],
+            "inclination_deg": 170
+          }
+        ]
+      },
+      "rms_residual_mas": 0.08416858875602873
+    },
+    "6p_floor_0.06": {
+      "chi2_without_orbit": 928.0030779762839,
+      "common_noise_floor_mas": 0.06,
+      "injected_amplitude_difference": 1.0,
+      "max_delta_chi2": 0.5364949967746575,
+      "max_statistic_signflip_p": 0.3275567488406151,
+      "maximum_inclination_deg": 105,
+      "maximum_node_deg": 222,
+      "maximum_phase": "edge_on_conjunction",
+      "parameters": [
+        -0.0004520475323340293,
+        -0.0003247430892957891,
+        3.6333702948554536,
+        9.9374368067783,
+        -87.50099016910707,
+        -0.0018310587024685861
+      ],
+      "phase_readings": {
+        "edge_on_conjunction": [
+          {
+            "best_delta_chi2": -58.29714236743308,
+            "best_node_deg": 20,
+            "expected_snr_range": [
+              8.038654463459755,
+              10.966146963443059
+            ],
+            "inclination_deg": 10
+          },
+          {
+            "best_delta_chi2": -11.94943196658557,
+            "best_node_deg": 26,
+            "expected_snr_range": [
+              3.90666056998678,
+              5.325042531558214
+            ],
+            "inclination_deg": 20
+          },
+          {
+            "best_delta_chi2": -3.9067226305898175,
+            "best_node_deg": 32,
+            "expected_snr_range": [
+              2.4782331975865066,
+              3.3724477968907944
+            ],
+            "inclination_deg": 30
+          },
+          {
+            "best_delta_chi2": -0.7260031696971634,
+            "best_node_deg": 42,
+            "expected_snr_range": [
+              1.459989508747256,
+              1.976653815629628
+            ],
+            "inclination_deg": 45
+          },
+          {
+            "best_delta_chi2": 0.06980755994920584,
+            "best_node_deg": 58,
+            "expected_snr_range": [
+              0.8923611115689545,
+              1.1910273117175525
+            ],
+            "inclination_deg": 60
+          },
+          {
+            "best_delta_chi2": 0.1450198642193205,
+            "best_node_deg": 92,
+            "expected_snr_range": [
+              0.5242103572825986,
+              0.6650324605346568
+            ],
+            "inclination_deg": 75
+          },
+          {
+            "best_delta_chi2": 0.2279897731734067,
+            "best_node_deg": 194,
+            "expected_snr_range": [
+              0.3725252462388176,
+              0.41384294307209424
+            ],
+            "inclination_deg": 90
+          },
+          {
+            "best_delta_chi2": 0.5364949967746575,
+            "best_node_deg": 222,
+            "expected_snr_range": [
+              0.5412459417261614,
+              0.6615227789404111
+            ],
+            "inclination_deg": 105
+          },
+          {
+            "best_delta_chi2": 0.48555684281045863,
+            "best_node_deg": 216,
+            "expected_snr_range": [
+              0.9130515527989581,
+              1.188958761479857
+            ],
+            "inclination_deg": 120
+          },
+          {
+            "best_delta_chi2": -0.31331589027956097,
+            "best_node_deg": 206,
+            "expected_snr_range": [
+              1.4858436941426492,
+              1.9747901502225271
+            ],
+            "inclination_deg": 135
+          },
+          {
+            "best_delta_chi2": -3.511090225751776,
+            "best_node_deg": 198,
+            "expected_snr_range": [
+              2.5150679958570348,
+              3.3701627214991654
+            ],
+            "inclination_deg": 150
+          },
+          {
+            "best_delta_chi2": -11.643173822170807,
+            "best_node_deg": 192,
+            "expected_snr_range": [
+              3.960856508759267,
+              5.3216989800396215
+            ],
+            "inclination_deg": 160
+          },
+          {
+            "best_delta_chi2": -58.82680496232566,
+            "best_node_deg": 184,
+            "expected_snr_range": [
+              8.145418934896398,
+              10.9598039872534
+            ],
+            "inclination_deg": 170
+          }
+        ],
+        "printed_eq3": [
+          {
+            "best_delta_chi2": -64.45858782842492,
+            "best_node_deg": 326,
+            "expected_snr_range": [
+              8.426373840305255,
+              11.479264938167887
+            ],
+            "inclination_deg": 10
+          },
+          {
+            "best_delta_chi2": -13.776634606160396,
+            "best_node_deg": 330,
+            "expected_snr_range": [
+              4.161007304839422,
+              5.681484264289828
+            ],
+            "inclination_deg": 20
+          },
+          {
+            "best_delta_chi2": -4.869142931732828,
+            "best_node_deg": 332,
+            "expected_snr_range": [
+              2.7193449328529287,
+              3.727149081969471
+            ],
+            "inclination_deg": 30
+          },
+          {
+            "best_delta_chi2": -1.1884535748962524,
+            "best_node_deg": 334,
+            "expected_snr_range": [
+              1.7416886924504515,
+              2.409947790264936
+            ],
+            "inclination_deg": 45
+          },
+          {
+            "best_delta_chi2": -0.05671822278213745,
+            "best_node_deg": 330,
+            "expected_snr_range": [
+              1.2578773417909954,
+              1.764216337183801
+            ],
+            "inclination_deg": 60
+          },
+          {
+            "best_delta_chi2": 0.3728487258402924,
+            "best_node_deg": 322,
+            "expected_snr_range": [
+              1.0074841895179028,
+              1.4337358094848462
+            ],
+            "inclination_deg": 75
+          },
+          {
+            "best_delta_chi2": 0.5301708773619722,
+            "best_node_deg": 308,
+            "expected_snr_range": [
+              0.9291026477097075,
+              1.3290014229443905
+            ],
+            "inclination_deg": 90
+          },
+          {
+            "best_delta_chi2": 0.5015590122703548,
+            "best_node_deg": 294,
+            "expected_snr_range": [
+              1.0143097550815636,
+              1.4342530371928603
+            ],
+            "inclination_deg": 105
+          },
+          {
+            "best_delta_chi2": 0.18128770864770782,
+            "best_node_deg": 280,
+            "expected_snr_range": [
+              1.2717938152069672,
+              1.7646486463420528
+            ],
+            "inclination_deg": 120
+          },
+          {
+            "best_delta_chi2": -0.8660444168504364,
+            "best_node_deg": 266,
+            "expected_snr_range": [
+              1.764196399061269,
+              2.409741541760829
+            ],
+            "inclination_deg": 135
+          },
+          {
+            "best_delta_chi2": -4.5060993979191695,
+            "best_node_deg": 254,
+            "expected_snr_range": [
+              2.755758924754324,
+              3.7260062820913475
+            ],
+            "inclination_deg": 150
+          },
+          {
+            "best_delta_chi2": -13.48808588417775,
+            "best_node_deg": 246,
+            "expected_snr_range": [
+              4.216953271985913,
+              5.679183847226288
+            ],
+            "inclination_deg": 160
+          },
+          {
+            "best_delta_chi2": -65.08822718157879,
+            "best_node_deg": 238,
+            "expected_snr_range": [
+              8.54010223631967,
+              11.473592205006664
+            ],
+            "inclination_deg": 170
+          }
+        ]
+      },
+      "rms_residual_mas": 0.08418786532362235
+    }
+  },
+  "input_sha256": "faf8ff8aaa8551cd95675d971bf9ea043ff1cd0873f68488bf075f2485b8a003",
+  "node_step_deg": 2,
+  "parameter_order": [
+    "east_mas",
+    "north_mas",
+    "parallax_mas",
+    "pm_east_masyr",
+    "pm_north_masyr",
+    "color_nuisance"
+  ],
+  "projected_semimajor_mas": 0.32904471759767634,
+  "reference_epoch_jyear_tcb": 2017.5,
+  "signflip_trials": 4096,
+  "source": "ESA Gaia DR4 DataLink EPOCH_ASTROMETRY, VALID_DATA=false",
+  "source_id": "6535499658122055552",
+  "trials_seed": 20261203,
+  "visits_all": 121,
+  "visits_used": 116
+}

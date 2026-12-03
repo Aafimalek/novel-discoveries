@@ -52,7 +52,7 @@ python verify_results.py
 
 We retrieved the newly released Gaia DR4 catalog on 2 December 2026 from ESA's bulk archive. Source `6535499658122055552` agrees with the SIMBAD identification and with its J2000 position within 0.002 arcseconds after correction for proper motion. The DR4 row gives parallax **3.63417 ± 0.00611 mas** (catalog formal error), RUWE **0.991**, zero reported excess noise and **1,018 good along-scan measurements** with 116 matched field-of-view transits. No entry with this source ID appears in either `NssAccelerationAstro` or `NssTwoBodyOrbit`. We searched the complete `B11` partition of each table. [GaiaSource columns](https://gaia.aip.de/metadata/gaiadr4/gaia_source/) · [ESA bulk archive](https://cdn.gea.esac.esa.int/Gaia/gdr4/) · [SIMBAD source](https://simbad.cds.unistra.fr/simbad/sim-id?Ident=WASP-4)
 
-Using the DR4 parallax directly, the inverse parallax is about 275.17 pc and the radial-velocity-based minimum angular reflex axis becomes **0.329 mas**. This scale is about 3% smaller than the one based on the NASA archive distance. The catalog goodness of fit and lack of a published acceleration or two-body solution leave a long-period companion possible. Directly testing the predicted wobble requires the individual observations with their scan angles and uncertainties. The DR4 `AllSourceFlags` entry sets `has_epoch_astrometry=true` and `non_single_star=0` for this exact source. This confirms that the release includes an epoch product for WASP-4. The documented ESA `EPOCH_ASTROMETRY` request with `DATA_STRUCTURE=DATAMODEL_GAIA` timed out in both VOTable and FITS attempts. An AIP DataLink request with the DR4 designation returned an empty links table. The catalog flags establish availability in the release. Direct retrieval of the individual measurements remains open. [Gaia DR4 epoch astrometry](https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/) · [Gaia DR4 source flags](https://gaia.aip.de/metadata/gaiadr4/all_source_flags/) · [ESA retrieval tutorial](https://github.com/esa/gaia-jupyter-notebooks/blob/main/data-release-4-tutorials/Gaia-DR4_Epoch_Astrometry.ipynb)
+Using the DR4 parallax directly, the inverse parallax is about 275.17 pc and the radial-velocity-based minimum angular reflex axis becomes **0.329 mas**. The `AllSourceFlags` entry sets `has_epoch_astrometry=true` and `non_single_star=0` for this exact source. [Gaia DR4 epoch astrometry](https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/) · [Gaia DR4 source flags](https://gaia.aip.de/metadata/gaiadr4/all_source_flags/)
 
 ```sh
 python -m pip install pyarrow==22.0.0
@@ -61,9 +61,31 @@ python extract_gaia_dr4.py gaia-dr4-inputs.json inputs gaia-dr4-summary.replay.j
 python verify_results.py
 ```
 
-We also ran the ESA tutorial's `Gaia.load_data` call for source `6535499658122055552`, release `Gaia DR4`, retrieval type `EPOCH_ASTROMETRY` and data structure `DATAMODEL_GAIA`. Its POST request reached the archive connection and timed out while waiting for the response. The separate AIP DataLink lookup returned HTTP 200 with a [valid VOTable containing zero rows](gaia-aip-datalink-response.vot). AIP's current instructions serve the epoch table through its Data Delivery Service. Scripted delivery requires an AIP API token and a TAP job containing `source_id`. [AIP data delivery instructions](https://gaia.aip.de/files/cms/services/data-delivery-service/)
-
 The four bulk archive files total approximately 354 MB. The extractor checks their sizes and SHA-256 hashes. We used data from ESA's Gaia mission, processed by the Gaia Data Processing and Analysis Consortium (DPAC), with funding from national institutions, particularly Gaia Multilateral Agreement participants. [Gaia](https://www.cosmos.esa.int/gaia) · [DPAC](https://www.cosmos.esa.int/web/gaia/dpac/consortium)
+
+### Direct test on the Gaia DR4 measurements
+
+The ESA DataLink FITS request succeeded on 3 December 2026. The file contains **1,210 along-scan CCD records in 121 visits** from October 2014 through December 2019. Applying Gaia's `used_by_agis_al` mask recovers the published counts of **1,018 CCD measurements in 116 visits**. A fit with position, proper motion, parallax and a colour nuisance term reproduces the catalog parallax and both proper-motion components to within **0.00002 mas or mas/year**. The median individual CCD uncertainty is **0.080 mas**. [ESA epoch tutorial](https://github.com/esa/gaia-jupyter-notebooks/blob/main/data-release-4-tutorials/Gaia-DR4_Epoch_Astrometry.ipynb) · [DPAC source update equations](https://esa.github.io/gaia-supdate/_modules/gaiasupdate/epoch_astrometry.html)
+
+We fixed the proposed orbit's published period (10,600 days), eccentricity (0.04), radial-velocity amplitude (93 m/s) and argument of periastron. We projected the implied stellar motion onto each Gaia scan direction, refitting the ordinary astrometry at each of 13 inclinations, 180 sky orientations and the two phase conventions tested in the timing analysis. Positive Δχ² means the fixed wobble improved the fit. The empirical tail fractions use 4,096 sign flips of the residuals with one sign per Gaia visit and the same full template scan on every draw.
+
+| Along-scan model | Best Δχ² | Sign-flip tail fraction |
+| --- | ---: | ---: |
+| Five astrometric parameters | 3.43 | 0.280 |
+| Plus colour term | 3.25 | 0.301 |
+| Plus 0.03 mas common error per visit | 1.43 | 0.318 |
+| Plus 0.06 mas common error per visit | 0.54 | 0.328 |
+
+Gaia gives **no significant detection** of the proposed wobble in these tests. For the edge-on conjunction phase, the expected signal-to-noise after fitting ordinary motion is only **0.91–1.00** with the colour term and independent errors. The 10° and 170° templates predict larger motion and fit substantially worse than a single star at every tested sky orientation under both phase conventions (Δχ² at most **−58.3** even with the 0.06 mas common error). These comparisons condition on the stated radial-velocity orbit and covariance models. A freely varying companion orbit, calibration correlations between visits and uncertainty in the radial-velocity orbit remain outside this test. [Published radial-velocity and timing model](https://arxiv.org/html/2611.16782v1) · [Numerical evidence](gaia-epoch-fit-results.json)
+
+Replay from the direct ESA product. The input SHA-256 is recorded in the numerical evidence. ESA's source astrometry has its own [Gaia data-use terms](https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/).
+
+```sh
+python -m pip install -r requirements.txt
+curl --fail --max-time 120 -o wasp4-gaia-epoch.fits 'https://gea.esac.esa.int/data-server/data?ID=6535499658122055552&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=FITS&VALID_DATA=false'
+python fit_gaia_epoch_wasp4.py wasp4-gaia-epoch.fits gaia-epoch-fit.replay.json
+python verify_results.py gaia-epoch-fit.replay.json
+```
 
 ## Replay
 

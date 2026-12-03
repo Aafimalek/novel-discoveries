@@ -124,3 +124,50 @@ votable = {"v": "http://www.ivoa.net/xml/VOTable/v1.3"}
 assert release_lookup.find(".//v:TABLEDATA", votable) is not None
 assert release_lookup.findall(".//v:TABLEDATA/v:TR", votable) == []
 print("VERIFIED: the saved AIP lookup is a valid DataLink table with zero rows")
+
+
+epochs = json.loads((ROOT / "gaia-epoch-fit-results.json").read_bytes())
+assert epochs["source_id"] == sid and len(epochs["input_sha256"]) == 64
+assert (epochs["ccds_all"], epochs["visits_all"]) == (1210, 121)
+assert epochs["ccds_used"] == source["astrometric_n_good_obs_al"]
+assert epochs["visits_used"] == source["astrometric_matched_transits"]
+assert isclose(epochs["projected_semimajor_mas"], projected_au*source["parallax"], abs_tol=1e-12)
+assert epochs["data_dates_tcb"][0].startswith("2014-10-19")
+assert epochs["data_dates_tcb"][1].startswith("2019-12-20")
+expected = {"5p_independent": (3.43135, .28045), "6p_floor_0.00": (3.25040, .30120),
+            "6p_floor_0.03": (1.43358, .31828), "6p_floor_0.06": (.53649, .32756)}
+assert set(epochs["fits"]) == set(expected)
+for name, (delta, probability) in expected.items():
+    fit = epochs["fits"][name]
+    assert len(fit["phase_readings"]) == 2
+    assert isclose(fit["max_delta_chi2"], delta, abs_tol=1e-5)
+    assert isclose(fit["max_statistic_signflip_p"], probability, abs_tol=1e-5)
+    assert isclose(fit["injected_amplitude_difference"], 1, abs_tol=1e-10)
+    for choices in fit["phase_readings"].values():
+        for inc in (10, 170):
+            assert next(row for row in choices if row["inclination_deg"] == inc)["best_delta_chi2"] < -58
+solution = epochs["fits"]["6p_floor_0.00"]["parameters"]
+for estimate, field in zip(solution[2:], ("parallax", "pmra", "pmdec")):
+    assert isclose(estimate, source[field], abs_tol=2e-5, rel_tol=0)
+print("VERIFIED: Gaia DR4 counts, catalog reconstruction, reflex-orbit fit metrics and noise sensitivities")
+
+if __name__ == "__main__":
+    import sys
+
+    def compare_replay(saved, replay):
+        if isinstance(saved, dict):
+            assert set(saved) == set(replay)
+            for key in saved:
+                compare_replay(saved[key], replay[key])
+        elif isinstance(saved, list):
+            assert len(saved) == len(replay)
+            for left, right in zip(saved, replay):
+                compare_replay(left, right)
+        elif isinstance(saved, float):
+            assert isclose(saved, replay, abs_tol=1e-8, rel_tol=1e-8)
+        else:
+            assert saved == replay
+
+    if len(sys.argv) > 1:
+        compare_replay(epochs, json.loads(Path(sys.argv[1]).read_bytes()))
+        print("VERIFIED: full replay matches the pinned Gaia epoch fit")
