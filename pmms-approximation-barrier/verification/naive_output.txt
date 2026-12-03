@@ -1,0 +1,9 @@
+agents=3 goods=9 allocations checked=19683
+max over allocations of min pairwise ratio = 1223/1239 (= 0.987086360)
+attained by allocation (good -> agent): (0, 0, 2, 2, 0, 1, 2, 1, 0)
+no PMMS allocation exists
+best < 78/79: True
+
+real	0m14.458s
+user	0m13.546s
+sys	0m0.008s
