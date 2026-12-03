@@ -1,0 +1,190 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+\definecolor{navy}{HTML}{192D48}
+\definecolor{muted}{HTML}{4E5E73}
+\hypersetup{pdftitle={A 41.084421-day eclipse ephemeris for HD 42730 from TESS},
+  pdfauthor={Aafi Khan Malek},pdfsubject={Research report on stellar eclipses in public TESS data}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{HD 42730 \enspace / \enspace TESS ECLIPSE TIMING}}
+\fancyhead[R]{\small\textcolor{muted}{RESEARCH REPORT}}
+\fancyfoot[R]{\small\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\dref}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\srclink}{\href{https://github.com/Aafimalek/novel-discoveries/tree/2a7130dd966ff11581a3bd50dfd556572f3608eb/hd-42730-eclipsing-binary}{pinned GitHub source and results}}
+\newcommand{\sol}{\ensuremath{\odot}}
+\begin{document}
+{\color{navy}\LARGE\bfseries A 41.084421-day eclipse ephemeris\\[2pt]
+for HD 42730 from TESS\par}
+\vspace{6pt}
+{\large Aafi Khan Malek}\par
+Independent researcher \enspace\textbullet\enspace
+\href{https://orcid.org/0009-0008-3211-5028}{ORCID 0009-0008-3211-5028}
+\hfill 3 December 2026
+
+\vspace{5pt}
+\textbf{Abstract.}
+Five events in TESS two-minute photometry of the known spectroscopic binary HD 42730 recur every
+$41.084421\pm0.000004$ d, with mid-eclipse residuals below 0.6 min. A shared fit gives
+a depth of $4.186\pm0.003$\% and a total duration of $9.97\pm0.01$ h. Crowding and centroid
+checks support an on-target origin. The tested shorter aliases are inconsistent with the light curves,
+and no repeatable secondary is found at the trial period. A model with similar stellar components
+and negligible third light favors an eccentric 41-day orbit; the eccentricity range is
+model-dependent. Gaia DR3 lists a different spectroscopic orbit, and earlier automated SPOC
+reports flagged events at other trial periods. Neither issue is treated as resolved by this photometry.
+
+\section{Photometry and the ephemeris}
+HD 42730 is also HIP 29337, TIC 37500943 and Gaia DR3 2897640406834644736.
+The target is a bright G-type star ($V\simeq8.8$; parallax $4.446\pm0.012$ mas).
+An eclipse-like dip was selected in a blind search of sector-108 light curves. The timing analysis
+uses quality-zero cadences in six public SPOC PDCSAP two-minute light curves (TESS sectors
+6, 33, 87, 98, 107 and 108) from MAST \cite{tess,spoc,mast}. Sector 87 supplied coverage but not
+an eclipse in its observing window. A joint least-squares fit estimates a common trapezoid and
+a separate mid-time and local linear baseline for each event. The weighted linear fit to the
+five mid-times has $\chi^2=12.33$ for three degrees of freedom; ephemeris uncertainties
+are multiplied by $\sqrt{12.33/3}$. The resulting ephemeris is
+\[
+ T_{\mathrm{min}}(E)=2458480.51010(22)+41.084421(4)\,E\qquad (\mathrm{BJD}_{\mathrm{TDB}}).
+\]
+The fit is a timing description over these observations, not a bound on long-term period evolution.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The five TESS mid-eclipse times. BTJD is $\mathrm{BJD}_{\mathrm{TDB}}-2457000$.
+Residuals use the fitted linear ephemeris.}
+\begin{tabular}{rrrrr}
+\toprule
+Sector & Cycle $E$ & Mid-time (BTJD) & Timing error (d) & $O-C$ (min) \\
+\midrule
+6   &  0 & 1480.509834 & 0.000132 & $-0.38$ \\
+33  & 18 & 2220.030030 & 0.000133 & $+0.51$ \\
+98  & 62 & 4027.744209 & 0.000138 & $+0.01$ \\
+107 & 68 & 4274.250782 & 0.000134 & $+0.07$ \\
+108 & 69 & 4315.335009 & 0.000133 & $-0.21$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\section{Alias, source and secondary checks}
+\textbf{Shorter periods.} Each tested integer submultiple $P/k$, $k=2,\ldots,20$, predicts one or
+more eclipses in well-covered data where none with the observed depth and duration occur.
+For example, the half-period model predicts an event at BTJD 4294.79. The mean dip at that
+location is only 166 ppm; the recurring eclipses are about 41,860 ppm deep.
+These checks address the listed aliases and the assumed repeating event shape.
+
+\textbf{Which source dims?} SPOC crowding estimates imply that the aperture receives only
+0.48--0.65\% of its light from other sources. Under those estimates even complete removal of
+the contaminating flux cannot explain a 4.186\% dip. Catalogued Gaia sources within
+$126''$ are at least 4.9 magnitudes fainter in $G$. The in-minus-out centroids shift by
+less than 1 millipixel in each coordinate, with no repeatable direction across sectors.
+The three checks support the target as the source of the deep dips; they do not eliminate all
+possible unresolved third light.
+
+\textbf{Secondary search.} At the trial 41.08-day period, 398 of 400 phase bins contain
+more than ten quality-zero points. The strongest duration-matched box outside the main eclipse
+has a depth of approximately 208 ppm at phase 0.751, but individual windows do not reproduce it
+(the measured local depths change sign). No repeatable secondary is detected. The coverage
+statistic is not a sensitivity guarantee for arbitrary eclipse depths or durations.
+
+\section{An orbit interpretation, conditional on similar stars}
+The observed eclipses have closely similar shapes, and the Gaia DR3 SB2 solution has nearly
+equal velocity semiamplitudes \cite{gaia,dr3row}. These observations motivate an exploratory
+model of two identical, limb-darkened spherical stars. The fitted crossing time is
+$\tau=R/v_\perp=4.5329\pm0.0023$ h, and the projected centre separation at conjunction
+is $(1.6181\pm0.0001)R$ (formal errors conditional on the profile); the reduced
+$\chi^2$ is 1.19. In this geometry an eclipse is grazing. If the catalogued system
+luminosity is attributed to the eclipsing pair, dividing it equally and taking
+$5600$--$5850$ K gives $R\simeq2.5$--$2.8\,R_{\sol}$ per star.
+
+A circular orbit would give a different crossing speed. For $1.1$--$1.6\,M_{\sol}$
+per star, $v_\perp\tau$ would imply $R=1.49$--$1.69\,R_{\sol}$ at twice the
+observed recurrence period if the events alternate between stars, and
+$1.88$--$2.13\,R_{\sol}$ at the recurrence period. The near-identical even/odd
+timing and durations motivate using a nearly circular orbit for that alternating-eclipse
+alternative. Neither circular interpretation matches the adopted luminosity-radius interval.
+
+At the 41.08-day period, the twin model requires an eclipse speed larger than the circular
+speed, and that the opposite conjunction miss. In the approximate conjunction geometry,
+with the sign of $\omega$ chosen for the observed eclipse, the reported bounds are
+\[
+   \frac{1+e\sin\omega}{\sqrt{1-e^2}}\simeq 1.19\text{--}1.47,
+   \qquad e\sin\omega>0.106 .
+\]
+These yield the illustrative envelope $e\simeq0.17\text{--}0.66$ for the tested masses,
+temperatures and light budget. It is a conditional model range, not a confidence interval
+from a full photometric and spectroscopic orbit fit. The Gaia DR3 SB2 solution
+($P=8.5714$ d, $e=0.8725$) does not describe this photometric ephemeris as a simple
+two-star orbit. The data here do not determine why the two solutions disagree. Significant
+third light or a hierarchical system would require a new fit, and the masses and exact orbit
+need radial-velocity follow-up.
+
+\newpage
+\section{Prior detections and scope}
+The dated catalogue checks in the source archive found no eclipsing or variable classification
+for HD 42730 in the named variability catalogues and no target entry in the TESS eclipsing-binary
+or vetted TESS Ten Thousand catalogues consulted \cite{prsa,kostov}. SIMBAD classified it as a
+spectroscopic binary; the Gaia DR3 SB2 entry is existing evidence of multiplicity.
+The unvetted TESS Ten Thousand list includes TIC 37500942, a faint source about $58''$ away
+whose photometric aperture is not independent of the target pixels. The SPOC Data Validation
+archive had already flagged threshold-crossing events at 739.52, 9.8412 and 10.754 d;
+the longest is close to 18 times the recurrence interval. Those earlier automated detections
+are not the ephemeris measured here. The result is an on-target eclipse interpretation and a
+well-sampled timing fit, with catalogue scope restricted to the documented searches;
+no absolute priority claim is made.
+
+Archival ASAS-3 photometry is consistent with the backward extrapolation but is not an
+independent confirmation. For one aperture, nine points falling in predicted eclipses give
+a matched-filter depth $0.69\pm0.16$ times that in TESS with a random-phase tail fraction of
+0.040. Other apertures are weaker in some cases, and the selection is exploratory.
+Two potentially relevant SuperWASP nights lack same-night out-of-eclipse baselines, so
+they do not establish the proposed period.
+
+\section*{Data, reproducibility and credit}
+Start from the \srclink. Its \texttt{data\_sha256.txt} pins six SPOC FITS inputs
+downloaded by \texttt{fetch\_data.sh}. The commands below replay the photometry
+and the conditional orbit model; \texttt{check\_catalogs.py} and
+\texttt{check\_spoc\_tce.py} run live source queries, whose output can change.
+The saved outputs and project sources are checked against \texttt{SHA256SUMS}.
+\begin{quote}
+\ttfamily\small
+sh fetch\_data.sh\\
+python3 analyze.py\\
+python3 twin\_model.py
+\end{quote}
+The data come from NASA's TESS mission, using the SPOC pipeline and MAST archive. Catalogue
+cross-checks use Gaia DR3, VizieR, SIMBAD and ExoFOP-TESS.
+Claude Opus 5.5 (Anthropic), directed by Aafi Khan Malek, assisted with target selection,
+the survey search, analysis, verification scripts and the original report. ChatGPT prepared
+this LaTeX manuscript from the recorded analysis and helped with presentation and checks.
+This author research report is not a peer-reviewed publication.
+
+\begin{thebibliography}{7}\setlength{\itemsep}{1pt}
+\small
+\bibitem{tess} Ricker, G. R., et al. 2015, \emph{J. Astron. Telesc. Instrum. Syst.}, 1, 014003.
+\dref{10.1117/1.JATIS.1.1.014003}{DOI}.
+\bibitem{spoc} Jenkins, J. M., et al. 2016, \emph{Proc. SPIE}, 9913, 99133E.
+\dref{10.1117/12.2233418}{DOI}.
+\bibitem{mast} Mikulski Archive for Space Telescopes,
+\href{https://archive.stsci.edu/missions-and-data/tess}{TESS mission archive}.
+\bibitem{gaia} Gaia Collaboration, Arenou, F., et al. 2023, \emph{A\&A}, 674, A34.
+\dref{10.1051/0004-6361/202243782}{DOI}.
+\bibitem{dr3row} Gaia DR3 two-body spectroscopic (SB2) orbits,
+\href{https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=I/357/tbosb2}{VizieR I/357/tbosb2};
+source 2897640406834644736.
+\bibitem{prsa} Pr\v{s}a, A., et al. 2022, \emph{ApJS}, 258, 16.
+\dref{10.3847/1538-4365/ac324a}{DOI}.
+\bibitem{kostov} Kostov, V. B., et al. 2025, \emph{ApJS}, 279, 50.
+\href{https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/ApJS/279/50}{Tables and record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.84in,headheight=13pt]{geometry}
+\usepackage{amsmath,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{inkblue}{HTML}{194C68}
+\usepackage[colorlinks=true,linkcolor=inkblue,urlcolor=inkblue,citecolor=inkblue]{hyperref}
+\hypersetup{pdftitle={A 1223/1239 Upper Bound for Pairwise Maximin Share},pdfauthor={Aafi Khan Malek},pdfsubject={An exact computational certificate for additive fair division}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{inkblue} RESEARCH NOTE}
+\fancyhead[R]{\footnotesize\sffamily FAIR DIVISION OF INDIVISIBLE GOODS}
+\fancyfoot[L]{\footnotesize\sffamily Aafi Khan Malek}
+\fancyfoot[R]{\footnotesize\sffamily\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\source}{\href{https://github.com/Aafimalek/novel-discoveries/tree/2a7130dd966ff11581a3bd50dfd556572f3608eb/pmms-approximation-barrier}{pinned GitHub source and replay files}}
+\begin{document}
+\vspace*{.1in}
+{\sffamily\bfseries\LARGE A $1223/1239$ Upper Bound for\\[3pt] Pairwise Maximin Share\par}
+\vspace{6pt}
+{\large Aafi Khan Malek}\quad{\small Independent researcher}\par
+{\small \href{https://orcid.org/0009-0008-3211-5028}{ORCID 0009-0008-3211-5028}\hfill 3 December 2026}\par
+\vspace{8pt}
+{\sffamily\bfseries\color{inkblue} Abstract}\par
+We give a strictly positive additive instance of three agents and nine indivisible goods whose best pairwise maximin share (PMMS) approximation factor is exactly $1223/1239$. This is smaller than G\"olz's $78/79$ benchmark by $25/97881$. Two exhaustive checkers agree on the optimum over all $3^9=19{,}683$ allocations. A checkable witness for each allocation certifies the upper bound, and an explicit allocation attains it. The result is an exact computation for this instance, not an optimality result over all instances or a Lean formalization.
+
+\section{Setting and prior work}
+Let $X=(X_1,X_2,X_3)$ be a complete allocation of $G=\{g_1,\ldots,g_9\}$, and let $v_i$ be the additive valuation of agent $i$. For $S\subseteq G$, write
+\[
+  \mu_i(S)=\max_{T\subseteq S}\min\bigl(v_i(T),v_i(S\setminus T)\bigr).
+\]
+An allocation is $\alpha$-PMMS if $v_i(X_i)\geq\alpha\,\mu_i(X_i\cup X_j)$ for every ordered pair $i\ne j$. For a fixed instance, the best factor is the maximum, over allocations, of the minimum directed ratio $v_i(X_i)/\mu_i(X_i\cup X_j)$ over positive denominators. Pairs with zero denominator impose no constraint.
+
+The existence question appears in the survey by Amanatidis et al.~\cite{survey}. Aziz gave a four-agent additive counterexample in an arXiv preprint posted on 5 September 2026~\cite{aziz}. G\"olz's preprint of 8 September gives a three-agent counterexample, and a separate instance with best factor $78/79$~\cite{golz}. Bei et al. give another three-agent, nine-good instance with factor $226/227$~\cite{bei}. The construction here refines the valuations in G\"olz's $78/79$ instance.
+
+\section{The instance and an attaining allocation}
+\begin{center}
+\begin{tabular}{@{}crrrrrrrrr@{}}
+\toprule
+Agent & $g_1$ & $g_2$ & $g_3$ & $g_4$ & $g_5$ & $g_6$ & $g_7$ & $g_8$ & $g_9$ \\
+\midrule
+1 & 2 & 3 & 4 & 6 & 9 & 16 & 18 & 20 & 26 \\
+2 & 10 & 2 & 15 & 6 & 8 & 22 & 31 & 30 & 33 \\
+3 & 222 & 32 & 349 & 206 & 238 & 429 & 668 & 604 & 763 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The recipient vector $(1,1,3,3,1,2,3,2,1)$ gives own-bundle values $(40,52,1223)$. Its directed PMMS benchmarks are
+\[
+\begin{array}{c|rrr}
+ i\backslash j & 1 & 2 & 3 \\ \hline
+ 1 & - & 38 & 34 \\
+ 2 & 52 & - & 52 \\
+ 3 & 1239 & 1097 & -
+\end{array}
+\]
+so the smallest ratio is $1223/1239$, at $(i,j)=(3,1)$. For this pair, the split $\{g_2,g_4,g_5,g_9\}\mid\{g_1,g_3,g_7\}$ has value $1239$ on each side, exactly half the pooled value to agent 3.
+
+\newpage
+\section{Certificate of the upper bound}
+Every allocation has a witness consisting of an ordered pair $(i,j)$ and a split $T\subseteq S=X_i\cup X_j$ with
+\[
+  1239\,v_i(X_i)\;\leq\;1223\min\bigl(v_i(T),v_i(S\setminus T)\bigr),
+\]
+where both sides of the split have positive value. Since the minimum on the right is at most $\mu_i(S)$, this certifies that the allocation fails to meet every factor strictly above $1223/1239$. The attaining allocation in Section 2 shows that this bound on the best factor is exact.
+
+The verification uses two implementations. The first enumerates every allocation and every two-way split of each pooled bundle, then evaluates each factor with exact fractions. The second precomputes $\mu_i(S)$ for all $512$ pool masks per agent: the smaller side of a split has value at most $v_i(S)/2$, so the required benchmark is the largest subset sum not above this threshold. The checker compares ratios by integer cross-multiplication. It generates one witness per allocation and then checks the pooled mask, split containment, and inequality against the original singleton values. The recorded table is supplied as a machine-readable CSV file.
+
+\subsection*{Reproduction}
+The \source{} fixes the valuation table, both standard-library Python checkers, witness CSV, and recorded outputs. From the project directory, run:
+\begin{verbatim}
+sha256sum -c SHA256SUMS
+python3 verification/verify_naive.py verification/instance.txt
+python3 verification/verify_tables.py verification/instance.txt /tmp/pmms.csv
+cmp /tmp/pmms.csv verification/witnesses.csv
+\end{verbatim}
+The two scripts report $19{,}683$ allocations and the exact value $1223/1239$. In the CSV, the base-3 digits of an allocation code give zero-based recipients, and bit $g$ of a mask refers to good $g+1$. The base-3 least significant digit represents $g_1$.
+
+\section{Search and scope}
+The search started from G\"olz's $78/79$ valuations. Alternate rounds chose a witness for each allocation and then used linear programming to adjust the valuations with witnesses fixed. A subsequent CP-SAT search found the positive-integer instance displayed above. The floating-point search aids construction only; the stated factor rests on the exact checks. This establishes a counterexample for every factor above $1223/1239$ and improves the stated benchmark, but it provides no new lower guarantee, no global optimality result, and no conclusion about epistemic PMMS.
+
+\paragraph{AI disclosure.}
+Claude Opus 5.5 (Anthropic), directed by Aafi Khan Malek, selected the problem, searched the literature, designed and ran the instance search, developed the checkers, and drafted the repository note. ChatGPT assisted in preparing this manuscript and rerunning the exact enumeration checks.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{survey}
+G. Amanatidis et al.,
+\emph{Fair Division of Indivisible Goods: Recent Progress and Open Questions}.
+Artificial Intelligence, 2023. \href{https://doi.org/10.1016/j.artint.2023.103965}{doi:10.1016/j.artint.2023.103965}.
+\bibitem{aziz}
+H. Aziz, \emph{Pairwise Maximin Share Allocations Need Not Exist}.
+\href{https://arxiv.org/abs/2609.06282v1}{arXiv:2609.06282v1}, 5 September 2026.
+\bibitem{golz}
+P. G\"olz, \emph{PMMS Allocations Need Not Exist for 3 Agents with Additive Valuations}.
+\href{https://arxiv.org/abs/2609.08954v1}{arXiv:2609.08954v1}, 8 September 2026.
+\bibitem{bei}
+X. Bei, Z. Lin, S. Liu, R. Luan, and B. Tao,
+\emph{Non-Existence of PMMS Allocations and a $4/3$-PMMS Guarantee for Additive Chores}.
+\href{https://arxiv.org/abs/2609.10493v1}{arXiv:2609.10493v1}, 9 September 2026.
+\end{thebibliography}
+\end{document}

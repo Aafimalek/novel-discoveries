@@ -11,7 +11,7 @@ $$v_i(X_i) \ \ge\ \mu_i(X_i\cup X_j), \qquad \mu_i(S)=\max_{T\subseteq S}\min\{v
 
 This is the value $i$ could secure by cutting $X_i\cup X_j$ into two parts and taking the worse one. An allocation is *$\alpha$-PMMS* if $v_i(X_i)\ge \alpha\,\mu_i(X_i\cup X_j)$ for all $i\ne j$.
 
-Whether PMMS allocations always exist was a listed open problem. It appears as Open Problem 8 of Amanatidis et al. and in the [econcs-bench](https://github.com/aieconcs/econcs-bench/tree/main/existence-of-pmms-and-epistemic-pmms-for-additive-valuations) collection (contributed by Michal Feldman). In September 2026, Paul Gölz showed that PMMS allocations need not exist, using 3 agents and 9 goods ([arXiv:2609.08954](https://arxiv.org/abs/2609.08954)). A second instance in that note shows that $\alpha$-PMMS cannot be guaranteed for any $\alpha > 78/79 \approx 0.98734$. The best known positive guarantee is $(\sqrt{17}-1)/4 \approx 0.781$ (Kurokawa, cited there).
+Whether PMMS allocations always exist was a listed open problem. It appears as Open Problem 8 of Amanatidis et al. and in the [econcs-bench](https://github.com/aieconcs/econcs-bench/tree/main/existence-of-pmms-and-epistemic-pmms-for-additive-valuations) collection (contributed by Michal Feldman). Haris Aziz posted a four-agent additive counterexample on 5 September 2026 ([arXiv:2609.06282v1](https://arxiv.org/abs/2609.06282v1)). On 8 September, Paul Gölz posted a three-agent, nine-good counterexample ([arXiv:2609.08954v1](https://arxiv.org/abs/2609.08954v1)). A second instance in that note shows that $\alpha$-PMMS cannot be guaranteed for any $\alpha > 78/79 \approx 0.98734$. The best known positive guarantee is $(\sqrt{17}-1)/4 \approx 0.781$ (Kurokawa, cited there).
 
 ## The result
 
