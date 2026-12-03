@@ -17,7 +17,8 @@ time model fitted to the TESS timings reduces the scatter of sector medians
 from 87 to 34 seconds relative to a constant orbital period.
 It lowers prediction error in three of four observing campaigns left out
 of the timing fit, including a reduction from 163 to 45 seconds for the
-latest eight sectors. Fits to the eclipse edges also improve prediction
+latest eight sectors. In a separate full-frame test for the next sector,
+median absolute error falls from 145 to 64 seconds. Fits to the eclipse edges also improve prediction
 for those eight sectors. The main timing fit has a projected light-travel
 scale of 202 seconds, with appreciable dependence on eclipse modeling.
 The agreement in orbital phase between astrometry and eclipse timing
@@ -119,6 +120,18 @@ The error-function and ramp edge fits to corrected data give 199.3 and
 better when the Gaia term is included, with RMS changing from
 179.0 to 49.1 seconds and from 83.4 to 52.4 seconds. The amplitude
 is more sensitive to the timing method than the improvement in prediction.
+
+We also measured two sectors omitted from all preceding fits using 200-second
+full-frame image cutouts. We extracted aperture flux, fitted the same eclipse
+model, and predicted the times using only the separate short-cadence aperture
+light curves. The cutout timestamps were corrected to the target direction
+using the geocenter position after removing the original CCD-center
+correction. Approximating the spacecraft by the geocenter contributes
+at most about two seconds to the times. In a 1.35-pixel aperture the
+median absolute error improves from 84.7 to 27.3 seconds for five eclipses
+in sector 62, and from 145.2 to 64.1 seconds for ten eclipses in the
+subsequent sector 98. Two larger apertures give the same direction of
+improvement. This test used no sector 62 or 98 timings in training.
 
 The preferred scale corresponds to $a_{\rm AB}\sin i=0.404$ au in a
 pure light-travel model, with a conditional mass function of
