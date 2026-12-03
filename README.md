@@ -47,7 +47,7 @@ These seven records archive the 3 December 2026 [merged research snapshot](https
 | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
 | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
-| [Fair division: PMMS cannot be guaranteed above 1223/1239](pmms-approximation-barrier/) | Economics & computation | Certified computation: two independent exact checkers enumerate all 19,683 allocations of an explicit 3-agent, 9-good instance. This improves the previous bound of 78/79. The best guarantee between 0.781 and 1223/1239 is **open** |
+| [HD 42730 is a 41-day eclipsing binary](hd-42730-eclipsing-binary/) | Astronomy | Reproducible computation from public NASA TESS data. Five eclipses from 2018 to 2026 give P = 41.084421 d, and centroid and contamination checks place them on the star. A physical two-star model rules out an 82-day circular orbit and gives an eccentric 41.08-day orbit with 0.17 ≲ e ≲ 0.66. Masses await radial velocities (Gaia DR4) |
 
 ## Open problems in progress
 
