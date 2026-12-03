@@ -1,19 +1,61 @@
-# Novel discoveries
+<div align="center">
 
-**An open lab for new, checkable results in mathematics and science.** Anyone can contribute, whether a person, a team, or a person working with AI. A result is welcome here when a reader doesn't have to trust it: each claim comes with something you can run, such as a Lean proof, an exact computation, a SAT certificate, or code and data that reproduce a measurement.
+# Novel Discoveries
 
-We want to push open problems forward in public, one checked step at a time, and give every step credit.
+**An open lab for new, checkable results in mathematics and science.**
 
-- **Contribute:** read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request or an issue.
-- **AI-assisted work is welcome.** Say which tools you used, and make the checks pass. The [guide for AI agents](AGENTS.md) explains the conventions.
-- **Found a mistake?** [Report it](https://github.com/Aafimalek/novel-discoveries/issues/new/choose). Corrections are among the most valuable contributions.
+Each claim here comes with something you can run yourself: a Lean proof, an exact computation, a SAT certificate, or code and data that reproduce a measurement.
+
+[![Code: MIT](https://img.shields.io/badge/code-MIT-1f6feb.svg)](LICENSE)
+[![Papers: CC BY 4.0](https://img.shields.io/badge/papers-CC%20BY%204.0-8250df.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Proofs: Lean 4](https://img.shields.io/badge/proofs-Lean%204-0b7285.svg)](LEAN-FOUNDATIONS.md)
+[![Preprints: Zenodo](https://img.shields.io/badge/preprints-Zenodo-1682d4.svg)](PUBLICATIONS.md)
+[![Pull requests welcome](https://img.shields.io/badge/PRs-welcome-2da44e.svg)](CONTRIBUTING.md)
+
+[Results](#results-at-a-glance) · [Preprints](#citable-preprints) · [Open problems](#open-problems-in-progress) · [Labels](#how-results-are-labelled) · [Contribute](CONTRIBUTING.md) · [Report an error](https://github.com/Aafimalek/novel-discoveries/issues/new/choose)
+
+</div>
+
+---
+
+We push open problems forward in public, one checked step at a time, and credit every step. Anyone can contribute: a person, a team, or a person working with AI. A result is welcome when a reader doesn't have to trust it.
+
+| 🤝 Contribute | 🤖 AI-assisted work | 🔎 Found a mistake? |
+| --- | --- | --- |
+| Read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request or an issue. | Welcome. Say which tools you used and make the checks pass. The [guide for AI agents](AGENTS.md) explains the conventions. | [Report it](https://github.com/Aafimalek/novel-discoveries/issues/new/choose). Corrections are among the most valuable contributions. |
+
+## Results at a glance
+
+🏆 solved · ✅ proved or certified · 🧩 partial, with the full question still open · 🔭 observational evidence. The [labels section](#how-results-are-labelled) explains how each kind of check works.
+
+### 🧮 Mathematics
+
+| | Result | Field | Status and checks |
+| :-: | --- | --- | --- |
+| 🏆 | [Euler's 36 officers: the smallest maximal arrangement has 18 officers](euler-36-officers-disconnected/) | Combinatorics | **Solved.** Complete Lean 4 proof (kernel-checked, standard axioms only) and independently replayed SAT certificates. [Citable preprint (v2)](https://doi.org/10.5281/zenodo.24724081) |
+| ✅ | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
+| ✅ | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
+| ✅ | [PMMS cannot be guaranteed above 1223/1239](pmms-approximation-barrier/) | Fair division | **Certified computation.** All $3^9 = 19683$ allocations of one explicit three-agent, nine-good instance, enumerated by two independent checkers. Improves the previous bound of 78/79 |
+| 🧩 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
+| 🧩 | [Nine separated subset sums: lower bound of 149](nine-separated-subset-sums/) | Additive combinatorics | Lower bound 149 proved and checked in Lean. The exact value between 149 and 161 is **open** |
+
+### 🔭 Astronomy
+
+| | Result | Status and checks |
+| :-: | --- | --- |
+| 🔭 | [Eclipse timing supports an outer companion to ASAS J051837-5803.2](asas-j051837-tertiary/) · [Zenodo](https://doi.org/10.5281/zenodo.24778633) | Reproducible computation from 130 TESS eclipses in 34 sectors. The 984-day Gaia orbit improves prediction in three of four withheld TESS campaigns. The outer body is a tertiary candidate with an uncertain mass. |
+| 🔭 | [HD 42730 is a 41-day eclipsing binary](hd-42730-eclipsing-binary/) | Reproducible computation from public NASA TESS data. Five eclipses from 2018 to 2026 give P = 41.084421 d, and centroid and contamination checks place them on the star. Under the stated identical-star and negligible-third-light assumptions, the model disfavors the tested circular 82-day alternative and gives 0.17 ≲ e ≲ 0.66 for a 41-day orbit. The eclipse ephemeris is distinct from the prior Gaia SB2 orbit and automated SPOC detections; masses await radial velocities. |
+
+More science reports, each with its scope, are listed under [science preprints and reports](#science-preprints-and-reports).
 
 ## Citable preprints
 
 Cite the version-specific [Zenodo](https://zenodo.org) DOI for each paper or report. The Zenodo records list the archived PDFs and available reproducibility files. Public cross-listings on [Hexagon](https://hexagonmath.org) and [aiXiv](https://aixiv.online) appear alongside the DOI where available. These are preprints and reports, not peer-reviewed journal publications. See [publications and citations](PUBLICATIONS.md) for version history.
 
+### Mathematics preprints
+
 | Paper | Version | Zenodo DOI | Other preprint links |
-| --- | --- | --- | --- |
+| --- | :-: | --- | --- |
 | The minimum size of a maximal partial arrangement of Euler's 36 officers | v2 | [10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) | [2612.00664](https://aixiv.online/abs/2612.00664) · [PDF](https://aixiv.online/pdf/2612.00664) |
 | A proof of Fink's conjecture on recursive divisors | v2 | [10.5281/zenodo.24741727](https://doi.org/10.5281/zenodo.24741727) | [2612.00665](https://aixiv.online/abs/2612.00665) · [PDF](https://aixiv.online/pdf/2612.00665) · [Hexagon:2612.00295v1](https://hexagonmath.org/2612.00295v1) |
 | A lower bound of 149 for nine separated subset sums | v2 | [10.5281/zenodo.24741752](https://doi.org/10.5281/zenodo.24741752) | [2612.00666](https://aixiv.online/abs/2612.00666) · [PDF](https://aixiv.online/pdf/2612.00666) |
@@ -23,37 +65,24 @@ Cite the version-specific [Zenodo](https://zenodo.org) DOI for each paper or rep
 | Heule’s 510-vertex unit-distance graph | v2 | [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) | [2612.00671](https://aixiv.online/abs/2612.00671) · [PDF](https://aixiv.online/pdf/2612.00671) |
 | Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v2 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667v2](https://aixiv.online/abs/2612.00667v2) · [PDF](https://aixiv.online/pdf/2612.00667v2) · [Hexagon:2612.00213v1](https://hexagonmath.org/2612.00213v1) |
 
-## Citable science preprints and reports
+### Science preprints and reports
 
 The first seven records archive the 3 December 2026 [merged research snapshot](https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8). Each record includes the manuscript or report and a reproducibility ZIP. These are not peer-reviewed publications.
 
 | Project | Type | Zenodo DOI | Scope |
-| --- | --- | --- | --- |
-| [Acinar cell annotation across mouse pancreas cohorts](islet-rare-cell-transfer/paper/acinar-transfer.pdf) | Preprint | [10.5281/zenodo.24771508](https://doi.org/10.5281/zenodo.24771508) | High recall, but precision varies by cohort and reference annotation. |
-| [September 2022 precovery candidate for 2023 PZ4](outer-solar-system-precovery/paper/september-2022-precovery.pdf) · [LaTeX](outer-solar-system-precovery/paper/september-2022-precovery.tex) · [Report source](outer-solar-system-precovery/paper/september-2022-precovery.md) | Report | [10.5281/zenodo.24771535](https://doi.org/10.5281/zenodo.24771535) | Faint archival candidate; no independent confirmation. |
-| [Mesh sensitivity of directional lattice thermal transport in CuCl](crystal-phase-heat-transport/paper/cucl-directional-transport.pdf) | Preprint | [10.5281/zenodo.24771547](https://doi.org/10.5281/zenodo.24771547) | Calculated phase ordering depends on mesh and model. |
-| [First sightings and peak flight dates in three spring butterflies](butterfly-phenology/paper/butterfly-phenology.pdf) | Preprint | [10.5281/zenodo.24771555](https://doi.org/10.5281/zenodo.24771555) | Matched-site Orange-tip trends agree within an exploratory tolerance. |
-| [Out-of-sample transit timing of WASP-4 b](wasp4-transit-timing/paper/wasp4-transit-timing.pdf) · [LaTeX](wasp4-transit-timing/paper/wasp4-transit-timing.tex) · [Report source](wasp4-transit-timing/README.md) | Report | [10.5281/zenodo.24771559](https://doi.org/10.5281/zenodo.24771559) | Timing forecasts are nearly tied; cause remains inconclusive. |
-| [Search for the 1 March 2017 NELIOTA flash crater](lunar-flash-craters/paper/lunar-flash-craters.pdf) · [LaTeX](lunar-flash-craters/paper/lunar-flash-craters.tex) · [Report source](lunar-flash-craters/README.md) | Report | [10.5281/zenodo.24771562](https://doi.org/10.5281/zenodo.24771562) | Reproducible search; no secure crater attribution. |
-| [McKenzie River summer temperature transfer](mckenzie-stream-temperature/paper/mckenzie-stream-temperature.pdf) · [LaTeX](mckenzie-stream-temperature/paper/mckenzie-stream-temperature.tex) · [Report source](mckenzie-stream-temperature/README.md) | Report | [10.5281/zenodo.24771587](https://doi.org/10.5281/zenodo.24771587) | Published equation validated on five later summers for one gauge pair. |
-| [A 1223/1239 Upper Bound for Pairwise Maximin Share](pmms-approximation-barrier/paper/pmms-approximation-barrier.pdf) | Preprint | [10.5281/zenodo.24774473](https://doi.org/10.5281/zenodo.24774473) | Certified exhaustive bound for one explicit three-agent instance; improves Gölz’s numerical construction. |
-| [Testing Orbital Fits on Held-Out Gaia DR4 Astrometry of HD 111232 and HD 175167](gaia-orbit-disagreements/paper/gaia-orbits.pdf) | Preprint | [10.5281/zenodo.24774582](https://doi.org/10.5281/zenodo.24774582) | Held-out Gaia fits; the long outer period of HD 111232 remains poorly constrained. |
-| [A 41.084421-day eclipse ephemeris for HD 42730 from TESS](hd-42730-eclipsing-binary/paper/hd-42730.pdf) | Preprint | [10.5281/zenodo.24774705](https://doi.org/10.5281/zenodo.24774705) | Five TESS eclipses yield the ephemeris; the orbital interpretation is model-dependent. |
-| [Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry](hip66074-mass/paper/hip66074.pdf) | Preprint | [10.5281/zenodo.24774733](https://doi.org/10.5281/zenodo.24774733) | Under the tested models, the data disfavor 3–7 Jupiter masses; precise mass remains uncertain. |
-| [Independent Eclipse-Timing Evidence for a Tertiary Orbit around ASAS J051837−5803.2](asas-j051837-tertiary/paper/asas-tertiary.pdf) | Preprint | [10.5281/zenodo.24778633](https://doi.org/10.5281/zenodo.24778633) | TESS timings support the Gaia tertiary orbit; the outer body's mass remains uncertain. |
-
-
-## Results
-
-| Result | Field | Status and checks |
-| --- | --- | --- |
-| [Euler's 36 officers: the smallest maximal arrangement has 18 officers](euler-36-officers-disconnected/) | Combinatorics | **Solved.** Complete Lean 4 proof (kernel-checked, standard axioms only) and independently replayed SAT certificates. [Citable preprint (v2)](https://doi.org/10.5281/zenodo.24724081) |
-| [Nine separated subset sums: lower bound of 149](nine-separated-subset-sums/) | Additive combinatorics | Lower bound 149 proved and checked in Lean. The exact value between 149 and 161 is **open** |
-| [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
-| [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
-| [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
-| [Eclipse timing supports an outer companion to ASAS J051837-5803.2](asas-j051837-tertiary/) · [Zenodo](https://doi.org/10.5281/zenodo.24778633) | Astronomy | Reproducible computation from 130 TESS eclipses in 34 sectors. The 984-day Gaia orbit improves prediction in three of four withheld TESS campaigns. The outer body is a tertiary candidate with an uncertain mass. |
-| [HD 42730 is a 41-day eclipsing binary](hd-42730-eclipsing-binary/) | Astronomy | Reproducible computation from public NASA TESS data. Five eclipses from 2018 to 2026 give P = 41.084421 d, and centroid and contamination checks place them on the star. Under the stated identical-star and negligible-third-light assumptions, the model disfavors the tested circular 82-day alternative and gives 0.17 ≲ e ≲ 0.66 for a 41-day orbit. The eclipse ephemeris is distinct from the prior Gaia SB2 orbit and automated SPOC detections; masses await radial velocities. |
+| --- | :-: | --- | --- |
+| 🧬 [Acinar cell annotation across mouse pancreas cohorts](islet-rare-cell-transfer/paper/acinar-transfer.pdf) | Preprint | [10.5281/zenodo.24771508](https://doi.org/10.5281/zenodo.24771508) | High recall, but precision varies by cohort and reference annotation. |
+| ☄️ [September 2022 precovery candidate for 2023 PZ4](outer-solar-system-precovery/paper/september-2022-precovery.pdf) · [LaTeX](outer-solar-system-precovery/paper/september-2022-precovery.tex) · [Report source](outer-solar-system-precovery/paper/september-2022-precovery.md) | Report | [10.5281/zenodo.24771535](https://doi.org/10.5281/zenodo.24771535) | Faint archival candidate; no independent confirmation. |
+| 🧊 [Mesh sensitivity of directional lattice thermal transport in CuCl](crystal-phase-heat-transport/paper/cucl-directional-transport.pdf) | Preprint | [10.5281/zenodo.24771547](https://doi.org/10.5281/zenodo.24771547) | Calculated phase ordering depends on mesh and model. |
+| 🦋 [First sightings and peak flight dates in three spring butterflies](butterfly-phenology/paper/butterfly-phenology.pdf) | Preprint | [10.5281/zenodo.24771555](https://doi.org/10.5281/zenodo.24771555) | Matched-site Orange-tip trends agree within an exploratory tolerance. |
+| 🪐 [Out-of-sample transit timing of WASP-4 b](wasp4-transit-timing/paper/wasp4-transit-timing.pdf) · [LaTeX](wasp4-transit-timing/paper/wasp4-transit-timing.tex) · [Report source](wasp4-transit-timing/README.md) | Report | [10.5281/zenodo.24771559](https://doi.org/10.5281/zenodo.24771559) | Timing forecasts are nearly tied; cause remains inconclusive. |
+| 🌑 [Search for the 1 March 2017 NELIOTA flash crater](lunar-flash-craters/paper/lunar-flash-craters.pdf) · [LaTeX](lunar-flash-craters/paper/lunar-flash-craters.tex) · [Report source](lunar-flash-craters/README.md) | Report | [10.5281/zenodo.24771562](https://doi.org/10.5281/zenodo.24771562) | Reproducible search; no secure crater attribution. |
+| 🌊 [McKenzie River summer temperature transfer](mckenzie-stream-temperature/paper/mckenzie-stream-temperature.pdf) · [LaTeX](mckenzie-stream-temperature/paper/mckenzie-stream-temperature.tex) · [Report source](mckenzie-stream-temperature/README.md) | Report | [10.5281/zenodo.24771587](https://doi.org/10.5281/zenodo.24771587) | Published equation validated on five later summers for one gauge pair. |
+| ⚖️ [A 1223/1239 Upper Bound for Pairwise Maximin Share](pmms-approximation-barrier/paper/pmms-approximation-barrier.pdf) | Preprint | [10.5281/zenodo.24774473](https://doi.org/10.5281/zenodo.24774473) | Certified exhaustive bound for one explicit three-agent instance; improves Gölz’s numerical construction. |
+| 🔭 [Testing Orbital Fits on Held-Out Gaia DR4 Astrometry of HD 111232 and HD 175167](gaia-orbit-disagreements/paper/gaia-orbits.pdf) | Preprint | [10.5281/zenodo.24774582](https://doi.org/10.5281/zenodo.24774582) | Held-out Gaia fits; the long outer period of HD 111232 remains poorly constrained. |
+| 🌗 [A 41.084421-day eclipse ephemeris for HD 42730 from TESS](hd-42730-eclipsing-binary/paper/hd-42730.pdf) | Preprint | [10.5281/zenodo.24774705](https://doi.org/10.5281/zenodo.24774705) | Five TESS eclipses yield the ephemeris; the orbital interpretation is model-dependent. |
+| 🪐 [Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry](hip66074-mass/paper/hip66074.pdf) | Preprint | [10.5281/zenodo.24774733](https://doi.org/10.5281/zenodo.24774733) | Under the tested models, the data disfavor 3–7 Jupiter masses; precise mass remains uncertain. |
+| 🌗 [Independent Eclipse-Timing Evidence for a Tertiary Orbit around ASAS J051837−5803.2](asas-j051837-tertiary/paper/asas-tertiary.pdf) | Preprint | [10.5281/zenodo.24778633](https://doi.org/10.5281/zenodo.24778633) | TESS timings support the Gaia tertiary orbit; the outer body's mass remains uncertain. |
 
 ## Open problems in progress
 
@@ -61,11 +90,11 @@ These folders hold partial results, failed routes and tools. Each is a good plac
 
 | Problem | What is here |
 | --- | --- |
-| [Hadwiger–Nelson](hadwiger-nelson/) (is the plane's chromatic number 6 or 7?) | Exact coordinate witnesses, finite-field experiments, Lean witness interface |
-| [Frankl's union-closed conjecture at height six](frankl-height-six/) | A restricted case proved, with Lean checks of its parts |
-| [The 1/3–2/3 conjecture in width three](width-three-posets/) | Lemmas, a sufficient condition, Lean-checked counting steps |
-| [Erdős–Szekeres at 33 points](erdos-szekeres-33/) | A formally justified compact SAT reduction and audits |
-| [Circuit lemmas for a P vs NP project](pequalnp-contribution/) | Lean-checked helper lemmas. This does not resolve P vs NP |
+| 🎨 [Hadwiger–Nelson](hadwiger-nelson/) (is the plane's chromatic number 6 or 7?) | Exact coordinate witnesses, finite-field experiments, Lean witness interface |
+| 🔗 [Frankl's union-closed conjecture at height six](frankl-height-six/) | A restricted case proved, with Lean checks of its parts |
+| 🪜 [The 1/3–2/3 conjecture in width three](width-three-posets/) | Lemmas, a sufficient condition, Lean-checked counting steps |
+| 📐 [Erdős–Szekeres at 33 points](erdos-szekeres-33/) | A formally justified compact SAT reduction and audits |
+| 💻 [Circuit lemmas for a P vs NP project](pequalnp-contribution/) | Lean-checked helper lemmas. This does not resolve P vs NP |
 
 More targets and context: [research roadmap](research-roadmap.md) · [Lean foundations](LEAN-FOUNDATIONS.md) · [publications and citations](PUBLICATIONS.md).
 
@@ -88,3 +117,9 @@ Contributors are credited in the folder and paper they help with. Much of the ex
 ## License
 
 Code and Lean files are under the [MIT License](LICENSE). Research notes and papers are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). By contributing, you agree to license your contribution the same way.
+
+<div align="center">
+
+<sub>Every claim here can be checked. If one fails, <a href="https://github.com/Aafimalek/novel-discoveries/issues/new/choose">tell us</a>.</sub>
+
+</div>
