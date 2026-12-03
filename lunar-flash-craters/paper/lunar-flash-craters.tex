@@ -1,0 +1,123 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.84in,headheight=13pt]{geometry}
+\usepackage{microtype,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=inkblue,urlcolor=inkblue,citecolor=inkblue]{hyperref}
+\definecolor{inkblue}{HTML}{194C68}
+\hypersetup{pdftitle={Search for the 1 March 2017 NELIOTA flash crater},pdfauthor={Aafi Khan Malek},pdfsubject={A bounded digital image search using calibrated LROC NAC observations}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{inkblue} RESEARCH REPORT}
+\fancyhead[R]{\footnotesize\sffamily NELIOTA FLASH OF 1 MARCH 2017}
+\fancyfoot[L]{\footnotesize\sffamily Aafi Khan Malek}
+\fancyfoot[R]{\footnotesize\sffamily\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{2}
+\newcommand{\degunit}{\ensuremath{^{\circ}}}
+\newcommand{\kmarea}{\ensuremath{\mathrm{km}^{2}}}
+\newcommand{\sourcerepo}{\href{https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8/lunar-flash-craters}{pinned GitHub source and replay instructions}}
+\begin{document}
+\vspace*{.15in}
+{\sffamily\bfseries\LARGE Search for the 1 March 2017\\[3pt] NELIOTA flash crater\par}
+\vspace{6pt}
+{\large Aafi Khan Malek}\quad{\small Independent researcher}\par
+{\small \href{https://orcid.org/0009-0008-3211-5028}{ORCID 0009-0008-3211-5028}\hfill 3 December 2026}\par
+\vspace{9pt}
+{\sffamily\bfseries\color{inkblue} Abstract}\par
+We searched calibrated Lunar Reconnaissance Orbiter Camera (LROC) Narrow Angle Camera (NAC) images for a surface feature attributable to the 1 March 2017 NELIOTA lunar impact flash. The initial central screen covered 5.376 nominal \kmarea{}; it recovered a separate known crater in a positive-control browse pair and found two compact brightenings repeated across three later observations. Both candidates reverse contrast sign in lower-Sun views. A near-terminator image 49 days after the flash leaves the stronger candidate outside its usable raster; the second candidate\textquotesingle s contrast depends on aperture size. An expanded seven-tile review found no convincing fresh-crater morphology among 28 screened brightenings. These are reproducible image comparisons and a bounded null result for identification, not an exclusion of a flash crater outside the usable observations.
+
+\section{Central search and controls}
+We began near the reported center, 10.3\degunit{} S, 9.7\degunit{} W, using the NELIOTA catalog \cite{neliota}. Matching a recorded flash time to one surface feature requires both useful before-and-after imagery and a distinct change; earlier work provides an example of that matching approach \cite{fresh}. Here we compare calibrated NAC sample values from the Planetary Data System (PDS) \cite{pds,ode}. Footprint corners initialize a nominal 1 m grid. Reciprocal SIFT terrain matches and robust homography fits align the images to March 2012 (Table~\ref{tab:images}). The local coordinates locate image crops; they are not terrain-corrected selenographic positions.
+
+\begin{table}[h!]
+\centering\small
+\caption{Central search images and terrain registration. Residuals are median grid-pixel distances among inlier matches; the reference is not fitted to itself.}
+\label{tab:images}
+\begin{tabularx}{\linewidth}{@{}l l X r r@{}}
+\toprule
+NAC product & Date & Role & Inliers & Residual \\
+\midrule
+M185947993RC & 2012-03-09 & Main pre-flash reference & -- & -- \\
+M183589114LC & 2012-02-11 & Independent pre-flash view & 62 & 1.08 \\
+M1300154425RC & 2018-12-22 & Earlier post-flash view & 1,705 & 1.15 \\
+M1402336478RC & 2022-03-19 & Main post-flash view & 3,124 & 0.46 \\
+M1489079523RC & 2024-12-17 & Repeated post-flash view & 2,266 & 0.92 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The March 2012, March 2022 and December 2024 intersection is 6.653 nominal \kmarea{}. Excluding a 130-pixel margin around image edges and gaps leaves 5.376 \kmarea{}. A difference-of-Gaussians filter of log reflectance ratios removes broader gradients at three scales; ranking uses the smaller of the corresponding robustly normalized responses in the 2022 and 2024 views. At every scale the filter recovered the known 11 September 2013 crater in an aligned LROC browse pair \cite{control}. That check demonstrates sensitivity to one strong signal, not a detection threshold or a completeness calibration.
+
+\newpage
+\section{Two repeated brightenings}
+The two strongest locations retain compact positive contrast in all three post-flash views after local subpixel refinement using surrounding terrain. The measurement uses a two-pixel-radius core relative to the March 2012 image and subtracts the neighboring annulus\textquotesingle s median change (Table~\ref{tab:contrasts}). The post-flash images share that reference, so repetition across them does not independently date a change. The two December/March late views differ from the March reference in Sun azimuth by 15.9\degunit{} and 11.4\degunit{}, respectively; the 2018 view differs by 61.9\degunit{}.
+
+\begin{table}[h!]
+\centering\small
+\caption{Approximate locally corrected core contrast. Positions are nominal local-grid latitude and longitude. All contrasts refer to March 2012.}
+\label{tab:contrasts}
+\begin{tabularx}{\linewidth}{@{}l X r r r r@{}}
+\toprule
+Rank & Coordinate (degrees) & Feb.~2012 & Dec.~2018 & Mar.~2022 & Dec.~2024 \\
+\midrule
+1 & $-10.2854,-9.6873$ & $+1.98\%$ & $+5.84\%$ & $+6.08\%$ & $+6.81\%$ \\
+2 & $-10.2979,-9.7331$ & $+0.17\%$ & $+3.37\%$ & $+3.36\%$ & $+3.32\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Near-terminator coverage on 19 April 2017}
+The left-detector image M1247257683LC has an archive incidence of 89.3\degunit{} and fails direct registration under the 20-inlier criterion. Two registrations through lower-Sun strips, one from September 2019 and one from July 2022, connect this image to February 2012. The September route gives 447 inliers and a 0.95-pixel median residual on the April alignment. In both routes rank 1\textquotesingle s entire two-pixel aperture is outside the recorded raster. Rank 2 is covered, but relative to February 2012 its core changes from roughly 5\% brighter at radius two pixels to 11--12\% darker at radius four. Local alignment correlations are about 0.58 in this oblique illumination.
+
+The simultaneous right-detector image M1247257683RC was also checked \cite{right}. A narrow overlap with the left-detector strip produced 797 matching inliers and a median residual of 0.25 detector pixel. The extrapolations from both routes place rank 1 roughly 290 samples and rank 2 roughly 1,302 samples outside the right detector. Thus the right image supplies no substitute measurement of either center.
+
+\subsection{Response to solar geometry}
+Relative to the February 2012 reference, both locations brighten in all three original high-Sun post-flash frames and darken in both additional lower-Sun post-flash frames. Rank 1 darkens by about 12.0\% and 13.4\%; rank 2 darkens by about 5.8\% in each. These are observational comparisons with different illumination, not a causal isolation of one photometric parameter. The sign reversal and unresolved morphology make brightness alone an unreliable crater discriminator. The earliest interpretable post-flash data at the stronger candidate are from December 2018, so even a real terrain change would not be uniquely attributable to the recorded flash.
+
+\section{Archive coverage and screening strategy}
+A footprint query over a 1\degunit{} by 1\degunit{} box returned 45 calibrated pre-flash and 80 post-flash NAC footprints. A coarse nominal 50 m grid finds about 904 \kmarea{} with a before and after footprint, 552 \kmarea{} with comparable viewing and lighting, and 136 \kmarea{} with footprints dated within one year on either side. No ranked comparable pair above the 0.1 \kmarea{} minimum satisfies that one-year condition. Footprint intersections are not calibrated-pixel coverage.
+
+For each selected registered pair, the follow-up uses a nominal 1.5 m grid. It masks low illumination separately by discarding the darkest 20\% of valid values in each image and buffering dark or invalid pixels by 15 m. Filter sums are normalized by the available illuminated weights. The largest unmasked responses in the first outer check followed shadows or visible terrain. None of that pair\textquotesingle s ten highest unmasked locations survived the illumination mask. The four strongest retained locations were then compared visually in both source frames.
+
+\newpage
+\section{Wider registered searches}
+Table~\ref{tab:areas} reports calibrated-pixel areas after registration and after low-illumination masking. The closest-lighting 2012/2020 pair could not be locally registered and contributes no pixel-level result. In the 2012/2021 four-tile check, the highest northern sunlit response resolves into a depression already visible before the flash; two additional sharper pre-flash views failed the local registration criterion. The October 2023 image supplies an independently useful lighting match: relative to its May 2012 counterpart, the nominal incidence and azimuth differ by just 0.19\degunit{} and 0.09\degunit{}. In the expanded two-pair check, four retained peaks per registered tile were inspected, 28 in total. They show terrain already visible in the pre-flash observations rather than convincing fresh-crater morphology.
+
+\begin{table}[h!]
+\centering\small
+\caption{Outer searches and expanded follow-up. Areas are nominal \kmarea{} per listed comparison; tiles and pairs may overlap earlier searches or one another. These rows do not give a unique-area total.}
+\label{tab:areas}
+\begin{tabularx}{\linewidth}{@{}X l r r r@{}}
+\toprule
+Pair or search & Observing dates & Tiles & Screened & Sunlit \\
+\midrule
+First outer & Apr. 2016 / Feb. 2020 & 1 & 5.351 & 0.786 \\
+Wider outer & Apr. 2016 / Dec. 2021 & 1 & 15.756 & 1.654 \\
+Broad comparison & May 2012 / Dec. 2021 & 4 & 50.634 & 9.139 \\
+Expanded central & Mar. 2012 / Mar. 2022 & 3 & 42.797 & 19.408 \\
+Expanded close-lighting & May 2012 / Oct. 2023 & 4 & 36.699 & 11.060 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limits and reproducibility}
+The flash coordinates have about 0.5\degunit{} reported uncertainty \cite{neliota}. Subsets of that region have unsuitable illumination, timing or viewing, insufficient common coverage, or failed registration. A crater smaller than the image resolution or occluded by shadows can evade the ranking and visual checks. The searches therefore do not confirm a particular crater or show that none formed. Better matched earlier and later images, with camera geometry and terrain correction, would strengthen a follow-up.
+
+The \sourcerepo{} include raw-input manifests, frozen footprint queries, code, results, crop panels, and SHA-256 records. The command \texttt{python verify\_results.py} checks the committed artifacts and computations under test; the archive provides a separate full replay requiring retrieval of external calibrated data. Minor numerical differences can arise across OpenCV builds. LROC data credit: NASA/GSFC/Arizona State University. OpenAI Codex assisted the retrieval, registration, measurement, verification and original report drafting. ChatGPT assisted conversion to this LaTeX report. This is an author report, not a peer-reviewed crater identification.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{neliota} A. Liakos et al. (2020), NELIOTA: Methods, statistics, and results for meteoroids impacting the Moon. \emph{Astronomy \& Astrophysics}. \href{https://doi.org/10.1051/0004-6361/201936709}{doi:10.1051/0004-6361/201936709}.
+\bibitem{fresh} D. Sheward et al. (2025), Detection of small fresh craters on the Moon: Linking fresh craters to their lunar impact flash events. \emph{Astronomy \& Astrophysics}. \href{https://doi.org/10.1051/0004-6361/202555481}{doi:10.1051/0004-6361/202555481}.
+\bibitem{pds} NASA PDS Geosciences Node, \href{https://pds-geosciences.wustl.edu/missions/lro/default.htm}{Lunar Reconnaissance Orbiter archive}.
+\bibitem{ode} NASA PDS Geosciences Node, \href{https://ode.rsl.wustl.edu/moon/}{Lunar Orbital Data Explorer}.
+\bibitem{control} LROC, \href{https://lroc.im-ldi.com/images/810}{Another New Crater!} Published browse images of the 11 September 2013 crater.
+\bibitem{right} LROC, \href{https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1247257683RC}{NAC product M1247257683RC}.
+\end{thebibliography}
+\endgroup
+\end{document}

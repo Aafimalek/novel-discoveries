@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,microtype}
+\usepackage[letterpaper,margin=0.93in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Out-of-sample transit timing of WASP-4 b},pdfauthor={Aafi Khan Malek}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{11pt}
+\setlength{\intextsep}{11pt}
+\emergencystretch=2em
+\title{\vspace{-2.2em}\bfseries Out-of-sample transit timing of WASP-4 b\\[3pt]
+\large A forecast comparison and Gaia DR4 astrometric test}
+\author{Aafi Khan Malek\\[-1pt]
+\small Independent researcher, Ahmedabad, India\\[-1pt]
+\small \href{https://orcid.org/0009-0008-3211-5028}{ORCID 0009-0008-3211-5028}}
+\date{\small 3 December 2026}
+\newcommand{\mas}{\,\mathrm{mas}}
+\newcommand{\vel}{\,\mathrm{m\,s^{-1}}}
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+We compared published light-travel-time and orbital-decay forecasts for WASP-4 b with transit times measured in three later TESS sectors. The two forecasts had root-mean-square errors of 37.60 and 38.04\,s at 120-second cadence, and 39.99 and 40.51\,s at 20-second cadence. Their predictions differ by at most 3.12\,s at the measured 120-second events. As a separate test, we fit templates for the proposed outer companion to 1,018 Gaia DR4 along-scan measurements. The largest improvement in chi-square with a colour term was 3.25 (visit-level sign-flip tail fraction 0.301). These observations do not distinguish the two timing forecasts or give a significant astrometric detection of the tested wobble. Both conclusions concern the tested data and models; neither excludes the companion or resolves the source of the timing variation.
+\end{abstract}
+
+\section{Transit measurements and held-out forecasts}
+Proposed explanations for the changing transit times of the hot Jupiter WASP-4 b include an apparent shift caused by stellar motion along the line of sight \cite{winn} and a changing orbital period \cite{basturk}. To compare their short-term predictions, we kept the published parameters fixed and used new 2026 TESS light curves \cite{tess} from sectors 103, 105, and 106.
+
+For TIC 402026209, we used only quality-zero cadences with finite fluxes and uncertainties. Each accepted transit had out-of-transit coverage on both sides. A common geometry, estimated from five older 120-second sectors through Sector 96, specifies a quadratic limb-darkened transit integrated over each exposure. The fit to each individual transit allowed a midpoint, depth scale, and linear baseline. We measured 42 midpoints at 120-second cadence and 43 at 20-second cadence, in BJD(TDB). The cadences are products of the same instrument, not independent datasets.
+
+As an external numerical check, we recovered all 15 earlier Sector 96 times in Table 3 of \cite{winn} to 9.51\,s RMS at 120-second cadence (20.31\,s at 20-second cadence). That sector was used to estimate the geometry, so this check is not an out-of-sample test. Across the 42 matches in 2026, the median absolute cross-cadence shift was 14.04\,s. A second fixed pair of limb-darkening coefficients shifted the median absolute times by 1.17 and 1.39\,s at the two cadences, respectively.
+
+\begin{table}[!ht]
+\centering
+\caption{Held-out RMS timing errors in seconds. Neither published forecast was refit to the 2026 observations.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Forecast & 120\,s cadence ($n=42$) & 20\,s cadence ($n=43$) \\
+\midrule
+TESS-only constant period & 37.44 & 39.83 \\
+TESS-only quadratic       & 40.29 & 42.82 \\
+Published light-travel time & 37.60 & 39.99 \\
+Published orbital decay & 38.04 & 40.51 \\
+\bottomrule
+\end{tabular}
+\label{tab:forecast}
+\end{table}
+
+The local fits use the same 78 older 120-second midpoints with a 25-second minimum formal uncertainty. We evaluate the published light-travel-time model using Equations 10 and 14 and the version-of-record Table 1 of \cite{winn}, and the quadratic law using Equation 3 of \cite{basturk}. Their two point forecasts differ by a median of 1.85\,s and a maximum of 3.12\,s over the 42 events at 120-second cadence. Table~\ref{tab:forecast} compares prediction errors, without propagating ephemeris uncertainty or testing equality of the underlying physical models.
+
+\section{Radial-velocity and conditional decay checks}
+Harre et al. \cite{harre} include 15 usable HARPS velocities spanning four nights in 2024--2025. Their full joint velocity and timing analysis favours the light-travel-time model without an additional decay term; their astrometry study uses simulations. We subtracted the frozen inner-planet reflex signal from \cite{winn} and averaged within each of the four new nights. Their first-to-last residual change was $-10.13\vel$, versus $+17.84\vel$ from the older rounded light-time polynomial. With a $14\vel$ uncertainty floor per night, the local drift was $-10.0\pm16.1\,\mathrm{m\,s^{-1}\,yr^{-1}}$. With one fitted offset each, a flat baseline and the older fixed shape give $\chi^2=2.99$ and 5.75, respectively. These nights alone are weak evidence and represent only a subset of the joint fit.
+
+We also evaluated the timing trajectory of \cite{harre} with its printed orbital shape, testing both its literal phase formula and a phase translated from the stated inferior conjunction to periastron for an edge-on orbit. The offset and linear period correction were fitted using only the 78 older times. In the literal-phase calculation, the 2026 RMS errors were 36.95\,s (120\,s) and 39.19\,s (20\,s), changing to 39.31 and 41.82\,s when free quadratic curvature was fitted on the older times. The conjunction-phase errors were 38.72 and 41.20\,s, changing to 39.30 and 41.80\,s with curvature. Using all 120 longer-cadence timings instead, the apparent period derivatives conditional on the two fixed outer-orbit phases were $-3.77\pm5.23$ and $+2.92\pm5.23\,\mathrm{ms\,yr^{-1}}$. Both errors are formal; dropping a sector could change an estimate's sign. The outer-orbit posterior was not propagated.
+
+\section{Direct Gaia DR4 astrometry}
+Gaia DR4 source \texttt{6535499658122055552} has parallax $3.63417\pm0.00611\mas$ (formal error), RUWE 0.991, and no reported excess noise or entry in the searched two-body-orbit and acceleration table partitions. The published radial velocities and inverse-parallax distance imply a minimum angular reflex semimajor axis of $0.329\mas$. The magnitude of the full orbit is not its detectable signal over the shorter Gaia baseline, because ordinary astrometry can absorb part of the motion.
+
+The ESA epoch product contains 1,210 along-scan CCD records in 121 visits between October 2014 and December 2019 \cite{gaia}. Using Gaia's \texttt{used\_by\_agis\_al} mask leaves 1,018 measurements in 116 visits. Refitting position, proper motion, parallax, and a colour term reproduced the catalog parallax and both proper-motion components to within $0.00002$ in their respective \(\mathrm{mas}\) or \(\mathrm{mas\,yr^{-1}}\) units. The median individual nominal uncertainty is $0.080\mas$.
+
+We fixed the outer orbit's published period (10,600\,d), eccentricity (0.04), radial-velocity amplitude ($93\vel$), and argument of periastron, then projected stellar motion onto the measured scan directions. We refit ordinary astrometry for each template over 13 inclinations, 180 sky orientations, and both phase conventions. Positive $\Delta\chi^2$ is improvement over the no-wobble fit in the same noise model. Each of 4,096 residual sign-flip draws uses one sign per visit and repeats the full scan.
+
+\begin{table}[!ht]
+\centering
+\caption{Gaia template scan. Common errors are added within visits in sensitivity checks that retain the colour term.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Along-scan model & Best $\Delta\chi^2$ & Sign-flip tail fraction \\
+\midrule
+Five astrometric parameters & 3.43 & 0.280 \\
+Plus colour term & 3.25 & 0.301 \\
+Plus $0.03\mas$ common error per visit & 1.43 & 0.318 \\
+Plus $0.06\mas$ common error per visit & 0.54 & 0.328 \\
+\bottomrule
+\end{tabular}
+\label{tab:gaia}
+\end{table}
+
+The edge-on conjunction-phase templates have an expected signal-to-noise ratio of only 0.91--1.00 after nuisance fitting with the colour term and independent errors. The more extreme $10^\circ$ and $170^\circ$ templates fit worse than no wobble at every tested orientation under both phases ($\Delta\chi^2\leq-58.3$ even with $0.06\mas$ common error). This is conditional evidence against those fixed templates, not a general inclination limit from a free orbit fit. Table~\ref{tab:gaia} provides no significant detection; uncertainty in the velocity orbit and correlations between visits were not included.
+
+\section{Reproducibility and scope}
+The \href{https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8/wasp4-transit-timing}{pinned computational report} includes source manifests, detailed commands, numerical outputs, and the input fingerprints used by the verifier. From the project directory, \texttt{python verify\_results.py} checks the saved artifacts and independently aggregates the saved rows. The report gives the commands for re-fetching the public TESS light curves, reproducing the transit fits, and downloading and fitting the ESA epoch data. Third-party files retain the archive terms. This paper presents the existing computation and adds no new observations or fit claims.
+
+\textbf{Acknowledgements and tool disclosure.}
+The analysis uses public TESS observations and data from the European Space Agency's Gaia mission, processed by the Gaia Data Processing and Analysis Consortium (DPAC). OpenAI Codex assisted with archive retrieval, numerical fitting, verification, and the original report. ChatGPT assisted with preparation and LaTeX typesetting of this paper.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{winn} J. N. Winn and G. Stef\'ansson, \emph{Orbital Decay Candidates Reconsidered: WASP-4 b Is Not Decaying and Kepler-1658 b Is Not a Planet}, The Planetary Science Journal \textbf{6}, 300 (2025). \href{https://doi.org/10.3847/PSJ/ae21db}{doi:10.3847/PSJ/ae21db}.
+\bibitem{basturk} \"O. Ba\c{s}t\"urk et al., \emph{The orbit of WASP-4 b is in decay}, Monthly Notices of the Royal Astronomical Society (2025). \href{https://doi.org/10.1093/mnras/staf1009}{doi:10.1093/mnras/staf1009}.
+\bibitem{harre} J.-V. Harre, L. D. Nielsen, and A. M. S. Smith, \emph{Combining TTVs, RVs, and astrometry to characterize distant giant companions of transiting hot Jupiters: Application to WASP-4} (2026). \href{https://arxiv.org/abs/2611.16782v1}{arXiv:2611.16782v1}.
+\bibitem{tess} Mikulski Archive for Space Telescopes, \href{https://archive.stsci.edu/missions-and-data/tess}{TESS data archive}, SPOC light curves for TIC 402026209.
+\bibitem{gaia} ESA and Gaia DPAC, \href{https://gea.esac.esa.int/archive/}{Gaia Archive}; \href{https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/}{Gaia DR4 epoch astrometry data model}; \href{https://github.com/esa/gaia-jupyter-notebooks/blob/main/data-release-4-tutorials/Gaia-DR4_Epoch_Astrometry.ipynb}{ESA DR4 epoch astrometry tutorial}.
+\end{thebibliography}
+\end{document}

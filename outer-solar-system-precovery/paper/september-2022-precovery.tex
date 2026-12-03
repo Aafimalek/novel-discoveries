@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,amsmath}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A candidate September 2022 precovery of the trans-Neptunian object 2023 PZ4},
+  pdfauthor={Aafi Khan Malek},
+  pdfsubject={Archival astrometry and orbit-fit comparison}
+}
+\newcommand{\arc}{\ensuremath{^{\prime\prime}}}
+\newcommand{\repobase}{https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8/outer-solar-system-precovery}
+\title{A candidate September 2022 precovery of the trans-Neptunian object 2023 PZ4}
+\author{Aafi Khan Malek\\
+  \small Independent researcher\\
+  \small\href{https://orcid.org/0009-0008-3211-5028}{ORCID 0009-0008-3211-5028}}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A 90-second Blanco/DECam image from 2022 September 15 contains a faint point source
+0.403\arc{} from a prediction fitted to 21 Minor Planet Center positions from 2023--2025.
+An affine plate solution tied to 30 nearby stellar images has a leave-one-out RMS of
+0.055\arc{} per coordinate. The local empirical point-spread function gives signal-to-noise
+of 3.56 at the fitted centroid. Adding the candidate to the orbit fit would extend the
+observation arc by 332.16 days and reduce the formal semimajor-axis uncertainty from
+0.01970 to 0.00990 au under the adopted weights. Retrospective checks with three candidate
+2019 DECam positions and a Gaia-calibrated reduction support the trajectory.
+The September signal still comes from one image; no archival identification is claimed
+as confirmed.
+\end{abstract}
+
+\section{Image and plate reduction}
+The exposure \nolinkurl{c4d_220915_043646_ooi_i_v1.fits.fz} is a DECam $i$-band
+image from MPC station W84, CCD 34 (N3) \cite{noirlab,mpcstations}. The header midpoint
+is 2022-09-15 04:37:31.280 UTC. The remeasured position is
+$\alpha=306.55335198^\circ$, $\delta=-11.92100094^\circ$ on the local Legacy Surveys
+DR10 astrometric system (ICRS) \cite{legacy}. The corresponding one-based FITS
+pixel coordinates are $(165.980,3622.897)$.
+
+The remeasurement started from the catalog-only prediction without using the first
+screen's measured centroid. Mutual nearest-neighbor matches to 30 stars in a
+501-pixel, same-band DR10 reference cutout gave an affine correction to the header
+WCS. The candidate neighborhood was masked from registration. The correction at the
+source is 0.054\arc{}, and the leave-one-out RMS is 0.055\arc{} per coordinate.
+All 81 pixels within five pixels of the fitted centroid have zero quality flags.
+The empirical PSF is the median of normalized stellar cutouts.
+
+The empirical-PSF signal-to-noise is 2.57 when forced to the catalog-only prediction
+and 3.56 at the fitted centroid. The exploratory Gaussian-width screen gave 5.76 at
+the Horizons prediction, using a different local noise estimate. These values are
+not interchangeable. The static DR10 image gives S/N 0.89 at the fitted location;
+comparison stars suggest about 4.3 for a stationary source of the same measured
+brightness. This supports motion but does not exclude variability or an undetected
+counterpart. The centroid's internal uncertainty is about 0.13--0.14\arc{} per
+coordinate; the orbit fit uses 0.20\arc{} before the shared term.
+
+\section{Catalog-only and candidate-inclusive fits}
+The numerical orbit starts from a circular seed constructed from one catalog line
+of sight and a distance of 40 au, without taking target elements or a target state
+from Horizons. The Newtonian integrator treats the object as massless and uses
+JPL DE440s states for the Sun, planets, Moon and Pluto \cite{de440}. The model includes
+iterated light time and observer parallax; it omits small-body perturbers and
+relativistic corrections. The residual coordinates are $\Delta\alpha\cos\delta$
+and $\Delta\delta$. The analysis uses MPC catalog uncertainties when present, with
+a 0.04\arc{} floor and a 0.15\arc{} fallback, and a 0.05\arc{} shared per-coordinate
+term for observations at the same station and UTC night \cite{mpcobs}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Orbit fits with the stated weights. The September offset in the catalog-only column
+is evaluated out of fit. Uncertainties are local, linearized estimates.}
+\label{tab:fit}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & 21 catalog positions & Catalog plus September \\
+\midrule
+Observation arc (days) & 716.03 & 1,048.19 \\
+RMS per coordinate (arcsec) & 0.0532 & 0.0582 \\
+$\chi^2$ (degrees of freedom) & 7.950 (36) & 8.915 (38) \\
+September radial offset (arcsec) & 0.403 & 0.120 \\
+Semimajor axis (au) & $43.57055\pm0.01970$ & $43.55606\pm0.00990$ \\
+Eccentricity & $0.269414\pm0.000918$ & $0.268740\pm0.000470$ \\
+Perihelion distance (au) & $31.83206\pm0.02616$ & $31.85082\pm0.01432$ \\
+August 2030 sky major axis, $1\sigma$ (arcsec) & 3.917 & 2.145 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The osculating elements in Table~\ref{tab:fit} are heliocentric at JD~2460654.0 TDB
+in the J2000 ecliptic frame. The geocentric sky forecast is for 2030 August 13,
+08:00 TDB. The low $\chi^2$ per degree of freedom is consistent with conservative
+weights; the quoted uncertainties retain the assumed measurement scale. Relative
+to the pre-fit position and combined prediction and measurement covariances,
+the September residual has Mahalanobis radius 0.99.
+
+Four June and July 2023 candidates were withheld from both fits. Their radial
+residual RMS falls from 0.223\arc{} to 0.154\arc{} when September is added. A
+tighter integrator and a 55-au seed reproduce both solutions. Assigning
+0.40\arc{} per coordinate to September instead reduces the semimajor-axis and
+2030 sky-major-axis uncertainties by about 27\% and 25\%, respectively.
+
+\section{Fixed-track checks and 2019 follow-up}
+A forced Gaussian amplitude was evaluated at the catalog-only positions in
+seven usable exposures without refitting a centroid. Eighty coherently
+offset tracks served as controls. Across five later nights, the mean
+standardized target amplitude was 4.33 versus 1.72 for the largest
+control; the target remained first after dropping any one of those nights.
+September alone scored 2.61 versus 2.04 for its largest control.
+The controls are local and potentially correlated, and the tests are retrospective.
+These scores do not calibrate a survey-wide false-alarm probability.
+
+The separate 2019 search identified three faint DECam candidates, with
+empirical-PSF S/N from 4.39 to 4.99 and no significant source in same-filter
+Pan-STARRS static images \cite{panstarrs}. Fitting the catalog and those three
+positions, while withholding the 2022 position, reduced the radial error
+on the September centroid from 0.403\arc{} to 0.172\arc{}. If accepted, the
+earliest 2019 point would add about 1,532 days to the catalog arc.
+
+A repeat measurement on the same four image frames tied the local plates to
+Gaia DR4 stars \cite{gaia}. The September local PSF S/N was then 4.10;
+its centroid shifted by 0.024\arc{} relative to the DR10-calibrated measurement.
+The Gaia-calibrated 2019 fit reduced the withheld September offset from
+0.383\arc{} to 0.108\arc{} under the earlier weights. This is independent
+reference astrometry, not a second detection of the September source.
+The available October 2022 pointings did not supply a second usable
+image. The identifications and all quoted extensions of the observed arc remain conditional.
+
+\section{Reproduction and provenance}
+The \href{\repobase}{pinned project snapshot} includes input checksums,
+download and fit scripts, recorded JSONs, and the commands for the
+\href{\repobase/paper/september-2022-precovery.md}{September reduction} and the
+\href{\repobase/archive-2019/README.md}{2019 and Gaia checks}. Some
+upstream inputs must be retrieved from their archives. The reported
+measurements can be checked against the frozen results using
+\texttt{verify\_pz4\_orbit.py}, \texttt{verify\_pz4\_fixed\_track.py},
+\texttt{verify\_pz4\_2019.py} and \texttt{verify\_pz4\_gaia\_plate.py}.
+These checks support reproducibility, not MPC acceptance.
+
+\smallskip
+\noindent\textbf{Acknowledgments.} This work uses DECam archive data, Legacy Surveys DR10,
+Pan-STARRS reference stacks, and data from the ESA Gaia mission processed
+by the Gaia Data Processing and Analysis Consortium (DPAC). OpenAI Codex assisted
+with the reduction, orbit fitting, verification, and original Markdown draft.
+ChatGPT assisted with adapting the report to LaTeX.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{noirlab} NOIRLab, \href{https://docs.astropy.org/projects/astroquery/en/stable/noirlab/noirlab.html}{Astro Data Archive access via Astroquery}.
+\bibitem{mpcstations} Minor Planet Center, \href{https://docs.minorplanetcenter.net/tutorials/notebooks/mpc_tutorial_api_obscodes/}{Observatory codes and station metadata}.
+\bibitem{legacy} DESI Legacy Imaging Surveys, \href{https://www.legacysurvey.org/dr10/description/}{Data Release 10 description}.
+\bibitem{de440} Jet Propulsion Laboratory, \href{https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/}{NAIF planetary ephemerides, DE440s}.
+\bibitem{mpcobs} Minor Planet Center, \href{https://docs.minorplanetcenter.net/tutorials/notebooks/mpc_tutorial_api_observations/}{Observations API}.
+\bibitem{panstarrs} Mikulski Archive for Space Telescopes, \href{https://archive.stsci.edu/missions-and-data/pan-starrs}{Pan-STARRS archive}.
+\bibitem{gaia} ESA Gaia DPAC and AIP, \href{https://gaia.aip.de/metadata/gaiadr4/gaia_source/}{Gaia DR4 source catalog metadata}.
+\end{thebibliography}
+
+\end{document}
