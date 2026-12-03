@@ -1,0 +1,65 @@
+\documentclass[twocolumn]{aastex701}
+\shorttitle{The mass of HIP 66074 b from Gaia epoch astrometry}
+\shortauthors{Malek}
+\input{numbers}
+\begin{document}
+\title{Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry}
+\author[0009-0008-3211-5028]{Aafi Khan Malek}
+\affiliation{Independent researcher}
+\email[show]{aafimalek2032@gmail.com}
+
+\begin{abstract}
+The Doppler planet HIP~66074~b has an eccentricity near 0.95. A published mass estimate of 3--7 Jupiter masses relied on a Gaia DR3 orbit that the mission subsequently flagged as spurious.
+We fit \GaiaVisits\ actual Gaia DR4 astrometric visits and \VelocityCount\ published radial velocities with a shared Keplerian orbit.
+The best fit has a mass of \JointMass\ Jupiter masses and a stellar reflex semimajor axis of \JointAxis\ mas.
+Under the nominal noise model, profiling over the other orbital elements gives $\Delta\chi^2=\NominalThree$, \NominalFive, and \NominalSeven\ for 3, 5, and 7 Jupiter masses.
+The data favor a smaller wobble, and the improvement over an astrometric model with no reflex signal is small.
+\end{abstract}
+\keywords{Astrometric exoplanet detection (2130) --- Radial velocity (1332) --- Exoplanet dynamics (490)}
+
+\section{Data and method}
+\citet{sozzetti2023} found an eccentric Doppler orbit for HIP~66074~b and inferred a mass of approximately 3--7 Jupiter masses using synthetic observations and the published DR3 astrometric orbit.
+Gaia subsequently identified that orbit as a false positive caused by a processing error \citep{gaiacaveat}.
+We test the mass estimate directly using the public DR4 along-scan centroids \citep{dr4} for source 1712614124767394816.
+
+We use \GaiaCCD\ CCD measurements marked as used by the Gaia primary astrometric pipeline in \GaiaVisits\ transits.
+We average times, positions, and scan and parallax coefficients within each transit using inverse formal variance.
+Ordinary motion includes position, parallax, proper motion and one chromatic coefficient. We add a common visit error of 0.05 mas in quadrature and repeat at 0.03 and 0.08 mas.
+We use all 60 HARPS-N RVs from Table D.1 of \citet{sozzetti2023} and 10 literature HIRES measurements \citep{butler2017}; the primary fit follows the published exclusion of the low-precision datum at JD 2455042.76395.
+The nominal HARPS-N covariance uses their fixed median quasi-periodic activity kernel and 1.6 m\,s$^{-1}$ jitter. For HIRES we add 7.6 m\,s$^{-1}$ in quadrature. A white-noise sensitivity run uses 3.3 m\,s$^{-1}$ for HARPS-N and includes the additional HIRES point.
+
+We fit one physical Keplerian to both data types, using $M_\star=0.705\,M_\odot$ and $\varpi=28.1847$ mas. The angular orbit and velocity amplitude both follow from the stellar reflex radius and the same inclination, period and eccentricity. This assumes the planet contributes negligible light.
+We use separate RV offsets for both spectrographs.
+We first search a 200--500 day period grid using the spectra and then optimize the joint fit from the best velocity aliases and both senses of sky motion.
+The mass profile refits all remaining parameters at each mass. An independent forward calculation bisects Kepler's equation, uses an Euler rotation for the sky projection, and replays the generalized least-squares fit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{hip66074-profile.png}
+\caption{Profile $\Delta\chi^2$ from combinations of Gaia DR4 and spectroscopic data, relative to each noise model's best joint fit. Shading denotes the published 3--7 Jupiter-mass estimate. The dotted line at 3.84 is a reference for one profiled parameter under the assumed noise model.}
+\label{fig:mass}
+\end{figure}
+
+\section{Results}
+Our nominal fit gives a period of \JointPeriod\ days, eccentricity \JointEcc, and Doppler semi-amplitude \JointK\ m\,s$^{-1}$.
+Its mass is close to the minimum imposed by the radial velocities.
+The Gaia data provide little evidence for detecting the smallest allowed wobble. The combined statistic improves by only \NullDelta\ relative to an RV-only Keplerian with astrometry described by the linear coefficients.
+At 0.08 mas per visit, the mass-profile penalties for 3, 5 and 7 Jupiter masses are \ConservativeThree, \ConservativeFive, and \ConservativeSeven\ (Figure~\ref{fig:mass}).
+In a prediction check, holding out every third Gaia visit, the free-mass and 5-Jupiter-mass fits give $\chi^2=\FreeForecast$ and \HeavyForecast, respectively, for the \HeldVisits\ held-out visits.
+The mass preference is conditional on the velocity ephemerides, the tested orbital family, and the Gaia error model.
+It narrows the interpretation of a Doppler-confirmed planet whose earlier astrometric orbit had been invalidated.
+
+\section{Data and code availability}
+The \href{https://github.com/Aafimalek/novel-discoveries}{novel-discoveries repository} includes inputs, archive queries, profiles, replay commands and verification. OpenAI Codex assisted with data collection, analysis, verification, and drafting under the author's direction.
+
+\begin{acknowledgments}
+We used ESA Gaia data processed by DPAC, funded by national institutions under the Gaia Multilateral Agreement. We also used HARPS-N measurements from the GAPS program at the Telescopio Nazionale Galileo, archival Keck/HIRES measurements, and CDS VizieR.
+\end{acknowledgments}
+
+\begin{thebibliography}{}
+\bibitem[Butler et al.(2017)]{butler2017} Butler, R. P., Vogt, S. S., Laughlin, G., et al. 2017, \href{https://doi.org/10.3847/1538-3881/aa66ca}{AJ, 153, 208}
+\bibitem[Gaia Collaboration(2024)]{gaiacaveat} Gaia Collaboration. 2024, \href{https://www.cosmos.esa.int/web/gaia/dr3-known-issues}{Gaia DR3 known issues}
+\bibitem[Gaia Collaboration(2026)]{dr4} Gaia Collaboration. 2026, \href{https://doi.org/10.17876/gaia/dr.4}{Gaia Data Release 4}
+\bibitem[Sozzetti et al.(2023)]{sozzetti2023} Sozzetti, A., Pinamonti, M., Damasso, M., et al. 2023, \href{https://doi.org/10.1051/0004-6361/202347329}{A\&A, 677, L15}
+\end{thebibliography}
+\end{document}
