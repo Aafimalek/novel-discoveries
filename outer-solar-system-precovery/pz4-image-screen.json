@@ -1,0 +1,361 @@
+{
+  "pz4": {
+    "first_mpc_observation": "2023-08-13T08:27:15.264Z",
+    "n_archive_rows": 40,
+    "screens": [
+      {
+        "aperture_radius_px": 3,
+        "archive_filter": "i",
+        "archive_mjd": 59837.1927231496,
+        "before_first_mpc_observation": true,
+        "centroid_dec": -11.919910102185707,
+        "centroid_offset_arcsec": 7.99457706630328,
+        "centroid_ra": 306.5512724908585,
+        "cutout_shape_yx": [
+          141,
+          141
+        ],
+        "fixed_position_snr": 3.491884699810697,
+        "header": {
+          "CCDNUM": 34,
+          "DATE-OBS": "2022-09-15T04:36:46.280122",
+          "EXPTIME": 90.0,
+          "EXTNAME": "N3",
+          "FILTER": "i DECam SDSS c0003 7835.0 1470.0",
+          "FWHM": 4.587957,
+          "MAGZERO": 29.999,
+          "MJD-OBS": 59837.19220232,
+          "SEEING": 1.23
+        },
+        "horizons": {
+          "apparent_v": 23.001,
+          "cadc_separation_arcsec": 0.181995823464607,
+          "dec_3sigma_arcsec": 2.192,
+          "ra_3sigma_arcsec": 7.192
+        },
+        "image_name": "c4d_220915_043646_ooi_i_v1.fits.fz",
+        "local_projected_xy": [
+          70.17986109913602,
+          69.54320238399578
+        ],
+        "max_local_snr": 53.58867032626962,
+        "mpc_nearest_time_difference_s": 28698583.983874436,
+        "noise_aperture_counts": 137.28999067382813,
+        "nominal_dec": -11.921,
+        "nominal_ra": 306.55325,
+        "observatory": "CTIO-4m/DECam",
+        "pixel_scale_arcsec": 0.2622894827181145,
+        "search_radius_arcsec": 7.692,
+        "sha256": "f04cd3ee804a902c7023a45ba371cd0603cbee332d117743a9afd5606ec4dbab",
+        "sky_apertures": 396,
+        "source_file": "pz4-c4d_220915_043646_ooi_i_v1-neighbor.fits"
+      },
+      {
+        "aperture_radius_px": 3,
+        "archive_filter": "z",
+        "archive_mjd": 60084.3871928547,
+        "before_first_mpc_observation": true,
+        "centroid_dec": -11.174250439599275,
+        "centroid_offset_arcsec": 0.38942930482381427,
+        "centroid_ra": 309.84831393164814,
+        "cutout_shape_yx": [
+          141,
+          141
+        ],
+        "fixed_position_snr": 2.531135221655838,
+        "header": {
+          "CCDNUM": 49,
+          "DATE-OBS": "2023-05-20T09:15:28.462643",
+          "EXPTIME": 250.0,
+          "EXTNAME": "N18",
+          "FILTER": "z DECam SDSS c0004 9260.0 1520.0",
+          "FWHM": 3.282558,
+          "MAGZERO": 29.676,
+          "MJD-OBS": 60084.3857461,
+          "SEEING": 0.89
+        },
+        "horizons": {
+          "apparent_v": 23.068,
+          "cadc_separation_arcsec": 0.6051768912594124,
+          "dec_3sigma_arcsec": 1.196,
+          "ra_3sigma_arcsec": 3.623
+        },
+        "image_name": "c4d_230520_091528_ooi_z_v1.fits.fz",
+        "local_projected_xy": [
+          69.83998692181649,
+          69.51910858690917
+        ],
+        "max_local_snr": 3.8336534368202924,
+        "mpc_nearest_time_difference_s": 7340981.8013537675,
+        "noise_aperture_counts": 233.4461564941406,
+        "nominal_dec": -11.17428,
+        "nominal_ra": 309.84842,
+        "observatory": "CTIO-4m/DECam",
+        "pixel_scale_arcsec": 0.262291934092672,
+        "search_radius_arcsec": 4.123,
+        "sha256": "a52b932a51f6cc3e6c363aa9f2a087699db6ae92715322c7bdb699a447728da6",
+        "sky_apertures": 396,
+        "source_file": "pz4-c4d_230520_091528_ooi_z_v1-neighbor.fits"
+      },
+      {
+        "aperture_radius_px": 3,
+        "archive_filter": "r",
+        "archive_mjd": 60110.2788393977,
+        "before_first_mpc_observation": true,
+        "centroid_dec": -11.171326376686645,
+        "centroid_offset_arcsec": 0.2592914630197575,
+        "centroid_ra": 309.6090279087557,
+        "cutout_shape_yx": [
+          141,
+          141
+        ],
+        "fixed_position_snr": 4.768867920626266,
+        "header": {
+          "CCDNUM": 48,
+          "DATE-OBS": "2023-06-15T06:40:56.723963",
+          "EXPTIME": 70.0,
+          "EXTNAME": "N17",
+          "FILTER": "r DECam SDSS c0002 6415.0 1480.0",
+          "FWHM": 4.048906,
+          "MAGZERO": 29.81,
+          "MJD-OBS": 60110.2784343,
+          "SEEING": 1.14
+        },
+        "horizons": {
+          "apparent_v": 23.021,
+          "cadc_separation_arcsec": 0.5413904118387801,
+          "dec_3sigma_arcsec": 1.173,
+          "ra_3sigma_arcsec": 3.005
+        },
+        "image_name": "c4d_230615_064056_ooi_r_v1.fits.fz",
+        "local_projected_xy": [
+          70.2988238527887,
+          69.92153434104512
+        ],
+        "max_local_snr": 5.828765382794679,
+        "mpc_nearest_time_difference_s": 5103943.540038471,
+        "noise_aperture_counts": 50.657170307922364,
+        "nominal_dec": -11.17134,
+        "nominal_ra": 309.6091,
+        "observatory": "CTIO-4m/DECam",
+        "pixel_scale_arcsec": 0.26230832868179427,
+        "search_radius_arcsec": 3.505,
+        "sha256": "2970f994efcd2d10c95d611d1f2ffebc25b0fccc97a64a97132f741326e41bf9",
+        "sky_apertures": 396,
+        "source_file": "pz4-c4d_230615_064056_ooi_r_v1-neighbor.fits"
+      },
+      {
+        "aperture_radius_px": 3,
+        "archive_filter": "g",
+        "archive_mjd": 60114.1963952881,
+        "before_first_mpc_observation": true,
+        "centroid_dec": -11.177800371694468,
+        "centroid_offset_arcsec": 2.5313005811845692,
+        "centroid_ra": 309.5536685860781,
+        "cutout_shape_yx": [
+          141,
+          141
+        ],
+        "fixed_position_snr": 0.6247598330338272,
+        "header": {
+          "CCDNUM": 50,
+          "DATE-OBS": "2023-06-19T04:41:08.552895",
+          "EXPTIME": 200.0,
+          "EXTNAME": "N19",
+          "FILTER": "g DECam SDSS c0001 4720.0 1520.0",
+          "FWHM": 5.159134,
+          "MAGZERO": 29.358,
+          "MJD-OBS": 60114.19523788,
+          "SEEING": 1.7
+        },
+        "horizons": {
+          "apparent_v": 23.013,
+          "cadc_separation_arcsec": 0.2687546498712362,
+          "dec_3sigma_arcsec": 1.159,
+          "ra_3sigma_arcsec": 2.872
+        },
+        "image_name": "c4d_230619_044108_ooi_g_v1.fits.fz",
+        "local_projected_xy": [
+          70.26623502967595,
+          70.1933704392311
+        ],
+        "max_local_snr": 1.6256596986999006,
+        "mpc_nearest_time_difference_s": 4765466.711108317,
+        "noise_aperture_counts": 78.85268819274901,
+        "nominal_dec": -11.17745,
+        "nominal_ra": 309.55429,
+        "observatory": "CTIO-4m/DECam",
+        "pixel_scale_arcsec": 0.2623177736551139,
+        "search_radius_arcsec": 3.372,
+        "sha256": "70a803b0d601193fcd563b884a509f4b9c317cf21981ed0b680493ad35d92c89",
+        "sky_apertures": 396,
+        "source_file": "pz4-c4d_230619_044108_ooi_g_v1-neighbor.fits"
+      },
+      {
+        "aperture_radius_px": 3,
+        "archive_filter": "g",
+        "archive_mjd": 60141.1440714253,
+        "before_first_mpc_observation": true,
+        "centroid_dec": -11.260734697718346,
+        "centroid_offset_arcsec": 0.20649615926342202,
+        "centroid_ra": 309.08447238860356,
+        "cutout_shape_yx": [
+          141,
+          118
+        ],
+        "fixed_position_snr": 4.545869289913342,
+        "header": {
+          "CCDNUM": 7,
+          "DATE-OBS": "2023-07-16T03:26:42.771142",
+          "EXPTIME": 90.0,
+          "EXTNAME": "S28",
+          "FILTER": "g DECam SDSS c0001 4720.0 1520.0",
+          "FWHM": 4.39115,
+          "MAGZERO": 29.871,
+          "MJD-OBS": 60141.14355059,
+          "SEEING": 1.09
+        },
+        "horizons": {
+          "apparent_v": 22.942,
+          "cadc_separation_arcsec": 0.17832273444413851,
+          "dec_3sigma_arcsec": 1.022,
+          "ra_3sigma_arcsec": 1.821
+        },
+        "image_name": "c4d_230716_032642_ooi_g_v1.fits.fz",
+        "local_projected_xy": [
+          47.131495109086245,
+          69.69043821919604
+        ],
+        "max_local_snr": 5.065203505057448,
+        "mpc_nearest_time_difference_s": 2437187.4928543344,
+        "noise_aperture_counts": 45.60781626205444,
+        "nominal_dec": -11.26068,
+        "nominal_ra": 309.08449,
+        "observatory": "CTIO-4m/DECam",
+        "pixel_scale_arcsec": 0.262297909227004,
+        "search_radius_arcsec": 2.3209999999999997,
+        "sha256": "3fad23c9117ad86e15e869356641690c42a2f8e3c1f71b257ac11204857dabc5",
+        "sky_apertures": 316,
+        "source_file": "pz4-c4d_230716_032642_ooi_g_v1-neighbor.fits"
+      },
+      {
+        "aperture_radius_px": 3,
+        "archive_filter": "z",
+        "archive_mjd": 60153.216594818,
+        "before_first_mpc_observation": true,
+        "centroid_dec": -11.317233270647604,
+        "centroid_offset_arcsec": 0.1979933043262984,
+        "centroid_ra": 308.8426760527874,
+        "cutout_shape_yx": [
+          141,
+          141
+        ],
+        "fixed_position_snr": 3.2657254044959054,
+        "header": {
+          "CCDNUM": 53,
+          "DATE-OBS": "2023-07-28T05:11:13.792275",
+          "EXPTIME": 80.0,
+          "EXTNAME": "N22",
+          "FILTER": "z DECam SDSS c0004 9260.0 1520.0",
+          "FWHM": 3.173355,
+          "MAGZERO": 29.718,
+          "MJD-OBS": 60153.21613185,
+          "SEEING": 0.86
+        },
+        "horizons": {
+          "apparent_v": 22.908,
+          "cadc_separation_arcsec": 0.08248447133526295,
+          "dec_3sigma_arcsec": 0.954,
+          "ra_3sigma_arcsec": 1.358
+        },
+        "image_name": "c4d_230728_051113_ooi_z_ls11.fits.fz",
+        "local_projected_xy": [
+          70.40992450191061,
+          70.27571521225445
+        ],
+        "max_local_snr": 3.585310020432913,
+        "mpc_nearest_time_difference_s": 1394121.4717250085,
+        "noise_aperture_counts": 143.19659161376953,
+        "nominal_dec": -11.31718,
+        "nominal_ra": 308.84269,
+        "observatory": "CTIO-4m/DECam",
+        "pixel_scale_arcsec": 0.2622700286506395,
+        "search_radius_arcsec": 1.858,
+        "sha256": "11e0be344b3a88d6246f296f5134a68ed14b9e750f26e9dd97a5cac52e80156a",
+        "sky_apertures": 396,
+        "source_file": "pz4-c4d_230728_051113_ooi_z_ls11-neighbor.fits"
+      },
+      {
+        "aperture_radius_px": 3,
+        "archive_filter": "z",
+        "archive_mjd": 60153.2242117019,
+        "before_first_mpc_observation": true,
+        "centroid_dec": -11.317218249618344,
+        "centroid_offset_arcsec": 0.20866925261795186,
+        "centroid_ra": 308.84247091386675,
+        "cutout_shape_yx": [
+          141,
+          141
+        ],
+        "fixed_position_snr": 3.1554769601477046,
+        "header": {
+          "CCDNUM": 52,
+          "DATE-OBS": "2023-07-28T05:22:11.891047",
+          "EXPTIME": 80.0,
+          "EXTNAME": "N21",
+          "FILTER": "z DECam SDSS c0004 9260.0 1520.0",
+          "FWHM": 3.109953,
+          "MAGZERO": 29.723,
+          "MJD-OBS": 60153.22374874,
+          "SEEING": 0.82
+        },
+        "horizons": {
+          "apparent_v": 22.908,
+          "cadc_separation_arcsec": 0.07294183286211682,
+          "dec_3sigma_arcsec": 0.954,
+          "ra_3sigma_arcsec": 1.358
+        },
+        "image_name": "c4d_230728_052211_ooi_z_ls11.fits.fz",
+        "local_projected_xy": [
+          69.74588260757446,
+          69.82607552688523
+        ],
+        "max_local_snr": 3.7901923081670827,
+        "mpc_nearest_time_difference_s": 1393463.3729560068,
+        "noise_aperture_counts": 143.92332260742188,
+        "nominal_dec": -11.31722,
+        "nominal_ra": 308.84253,
+        "observatory": "CTIO-4m/DECam",
+        "pixel_scale_arcsec": 0.262271761277984,
+        "search_radius_arcsec": 1.858,
+        "sha256": "609e122b6c3fb953fa7895e2a2d8cee883838ebe9492d188737d52c3d4246119",
+        "sky_apertures": 396,
+        "source_file": "pz4-c4d_230728_052211_ooi_z_ls11-neighbor.fits"
+      }
+    ],
+    "target": "2023-PZ4",
+    "unusable_cutouts": [
+      {
+        "detector_errors": [
+          "Nominal coordinate outside usable image in pz4-c4d_221026_001157_ooi_r_v1-neighbor.fits: (2118.5063545474086, 3052.550962554023) / (4094, 2046)"
+        ],
+        "image": "c4d_221026_001157_ooi_r_v1.fits.fz"
+      },
+      {
+        "detector_errors": [
+          "Nominal coordinate outside usable image in pz4-c4d_230716_032442_ooi_g_v1-hdu6.fits: (20645.617202304034, 14103.511076691291) / (4094, 2046)",
+          "Nominal coordinate outside usable image in pz4-c4d_230716_032442_ooi_g_v1-hdu7.fits: (20833.207088785057, 9861.36076934089) / (4094, 2046)"
+        ],
+        "image": "c4d_230716_032442_ooi_g_v1.fits.fz"
+      },
+      {
+        "detector_errors": [
+          "Nominal coordinate outside usable image in pz4-c4d_230728_051303_ooi_z_ls11-hdu51.fits: (-16826.50637562247, 23764.956807860224) / (4094, 2046)",
+          "Nominal coordinate outside usable image in pz4-c4d_230728_051303_ooi_z_ls11-hdu52.fits: (-17199.72852580391, 20172.397806691362) / (4094, 2046)",
+          "Nominal coordinate outside usable image in pz4-c4d_230728_051303_ooi_z_ls11-hdu53.fits: (-17545.71038396789, 16187.774660611089) / (4094, 2046)"
+        ],
+        "image": "c4d_230728_051303_ooi_z_ls11.fits.fz"
+      }
+    ]
+  }
+}

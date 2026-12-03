@@ -1,0 +1,18 @@
+{
+  "created_at": "Sat, 25 May 2019 00:11:27 GMT",
+  "firstdate": "2008-12-13",
+  "lastdate": null,
+  "longitude": "243.14022",
+  "name": "Palomar Mountain--ZTF",
+  "name_latex": "Palomar Mountain--ZTF",
+  "name_utf8": "Palomar Mountain--ZTF",
+  "obscode": "I41",
+  "observations_type": "optical",
+  "old_names": null,
+  "rhocosphi": "0.836322",
+  "rhosinphi": "0.546875",
+  "short_name": "Palomar Mountain--ZTF",
+  "updated_at": "Thu, 12 Nov 2026 22:20:04 GMT",
+  "uses_two_line_observations": false,
+  "web_link": "http://ptf.caltech.edu"
+}

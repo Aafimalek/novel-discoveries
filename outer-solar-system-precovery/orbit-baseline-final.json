@@ -1,0 +1,260 @@
+{
+  "catalog_only": {
+    "archive_predictions": [
+      {
+        "obstime": "2022-09-15T04:37:31.280Z",
+        "prediction_ra_dec_deg": [
+          306.5532376670964,
+          -11.920995668441064
+        ],
+        "principal_sigma_arcsec": [
+          0.10032296069023387,
+          0.40399150724450617
+        ],
+        "sky_covariance_arcsec2": [
+          [
+            0.15509624587676848,
+            0.03430197230852455
+          ],
+          [
+            0.03430197230852182,
+            0.0181775884905736
+          ]
+        ],
+        "stn": "W84",
+        "timescale": "utc"
+      }
+    ],
+    "chi_square": 7.949823090260122,
+    "dof": 36,
+    "elements": {
+      "eccentricity": 0.2694135135679302,
+      "inclination_deg": 6.993309326360836,
+      "perihelion_au": 31.83205656175281,
+      "semimajor_au": 43.57055208782946
+    },
+    "elements_sigma": {
+      "eccentricity": 0.0009177918381432802,
+      "inclination_deg": 7.822015050803595e-05,
+      "perihelion_au": 0.026162666590624807,
+      "semimajor_au": 0.019703343444873737
+    },
+    "residuals": [
+      {
+        "obsid": "LnP2bV010000GklD010000001",
+        "obstime": "2023-08-13T08:27:15.264Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.049210355778084414,
+          0.09380305574784027
+        ],
+        "stn": "T09"
+      },
+      {
+        "obsid": "LnP2bV010000GklD010000002",
+        "obstime": "2023-08-13T11:50:57.408Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.06374198497225762,
+          -0.0337323343226026
+        ],
+        "stn": "T09"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000001",
+        "obstime": "2023-09-14T00:30:28.224Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.04299395092285032,
+          0.06175026314308468
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000002",
+        "obstime": "2023-09-15T00:30:37.728Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.023570786738152397,
+          0.029990880612143025
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000003",
+        "obstime": "2023-10-06T01:34:46.848Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.0580992807407331,
+          0.011952641415854986
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD020000004",
+        "obstime": "2023-10-07T01:08:53.376Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.02681653733639973,
+          -0.12793786414090844
+        ],
+        "stn": "269"
+      },
+      {
+        "obsid": "LnP2bV010000GklD030000001",
+        "obstime": "2024-10-03T05:30:14.976Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.03270825692772528,
+          -0.02959868177457859
+        ],
+        "stn": "G37"
+      },
+      {
+        "obsid": "LnP2bV010000GklD030000002",
+        "obstime": "2024-10-04T04:37:39.648Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.049134047438169404,
+          -0.07993327667781029
+        ],
+        "stn": "G37"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qM",
+        "obstime": "2025-06-21T06:06:08.244Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.05734158654325744,
+          0.06552228413154364
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qN",
+        "obstime": "2025-06-21T06:41:00.429Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.026487212512793384,
+          0.04399659797788893
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LskLgvA20000BmXZ0100000xd",
+        "obstime": "2025-07-18T02:52:53.306Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.01744939006700359,
+          -0.030361496291514026
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qQ",
+        "obstime": "2025-07-21T03:43:04.991Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.010713102825096892,
+          -0.052082636089853425
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qO",
+        "obstime": "2025-07-21T03:43:43.177Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.011978592405799295,
+          -0.010327419582279581
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qV",
+        "obstime": "2025-07-22T02:29:33.210Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.04633399381223944,
+          -0.03257050919322477
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qT",
+        "obstime": "2025-07-22T02:58:45.158Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.02167298930146669,
+          0.03391103911226528
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qS",
+        "obstime": "2025-07-23T03:31:18.286Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.05010104857395052,
+          -0.004953383940192335
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qR",
+        "obstime": "2025-07-23T03:32:00.425Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.1348940613613349,
+          0.03829192544254356
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qW",
+        "obstime": "2025-07-23T08:25:15.757Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.11834218227377802,
+          0.030205848870039638
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qX",
+        "obstime": "2025-07-23T08:27:13.154Z",
+        "predicted_minus_measured_arcsec_xy": [
+          0.00914182364221941,
+          0.03750459924751952
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qP",
+        "obstime": "2025-07-29T08:31:18.663Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.03943456557642875,
+          0.003039315474848853
+        ],
+        "stn": "X05"
+      },
+      {
+        "obsid": "LvtDmU2O0000C9pd0100005qU",
+        "obstime": "2025-07-29T09:05:12.508Z",
+        "predicted_minus_measured_arcsec_xy": [
+          -0.05285930902089737,
+          0.04200259967221207
+        ],
+        "stn": "X05"
+      }
+    ],
+    "rms_arcsec_per_coordinate": 0.05322241858969059,
+    "state": [
+      26.25415537559031,
+      -30.58198909570553,
+      -7.882714453164473,
+      0.002512903496510827,
+      0.0010442899567508692,
+      0.0004898499487834553
+    ]
+  },
+  "ephemeris_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "fallback_error_arcsec": 0.15,
+  "fine": false,
+  "gravity_sha256": "924ddf4fb9ead9fe8a1aa55780bcabde40b09d00065d58226e24b68d8092f140",
+  "mpc_observations_sha256": "42d5b65dafd80d5627cc0c9d9f3c27028ca1742f23f1c9c3e6532b2709573c22",
+  "n_catalog": 21,
+  "nightly_correlated_error_arcsec": 0.05,
+  "reference_epoch_tdb_jd": 2460654.0,
+  "seed_distance_au": 40.0,
+  "station_sha256": {
+    "269": "892783d00c9501db0930e0c19baf29108c635c48cc552486fbf3dafceaeb87f9",
+    "G37": "ffad18406d6a17e00665b609a7f5f5aa17e2ca8cf9b4edb67d77efd0774a01f9",
+    "T09": "913f6e32b1d0c6fc619eec1982f3eb018233ed5835e346d6f917da7ee3a5411b",
+    "W84": "f4430df43c2c3b36baeb2493305f203a5fa0868c7d998b477f6a67dd634515ea",
+    "X05": "e6ede4d80d42a0ded268c6bd97d3cc95cd2085a7cd836e4a8c23aca938eecb31"
+  },
+  "version": 1
+}

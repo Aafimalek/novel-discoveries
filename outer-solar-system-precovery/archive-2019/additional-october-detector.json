@@ -1,0 +1,12 @@
+{
+  "image": "c4d_221026_005345_ooi_r_v1.fits.fz",
+  "mjd_at_midpoint": 59878.03784722222,
+  "cadc_ra_dec_deg": [
+    306.36010145776777,
+    -12.083157526791219
+  ],
+  "filter": "r",
+  "archive_md5": "bec978e09e75beff4fa31666decfe259",
+  "attempts": [],
+  "error": "The product is absent from the detector search at this position"
+}

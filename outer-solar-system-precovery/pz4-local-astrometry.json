@@ -1,0 +1,66 @@
+[
+  {
+    "image": "c4d_220915_043646_ooi_i_v1.fits.fz",
+    "star_pairs": 4,
+    "median_decam_minus_dr10_pixels_xy": [
+      -0.252999896126461,
+      0.16119184307740397
+    ],
+    "median_shift_arcsec": 0.07868324162501948,
+    "median_radial_residual_arcsec": 0.06311898745198889,
+    "matched_stars_decam_xy": [
+      [
+        146.1900033978505,
+        3587.9708547641712
+      ],
+      [
+        212.03557028927676,
+        3600.9605349186877
+      ],
+      [
+        195.8768884738506,
+        3655.860206507423
+      ],
+      [
+        127.83202301150844,
+        3673.9757871294078
+      ]
+    ]
+  },
+  {
+    "image": "c4d_230520_091528_ooi_z_v1.fits.fz",
+    "star_pairs": 1,
+    "median_decam_minus_dr10_pixels_xy": [
+      -0.086109379879872,
+      0.42437649092426
+    ],
+    "median_shift_arcsec": 0.11357883777951924,
+    "median_radial_residual_arcsec": 0.0,
+    "matched_stars_decam_xy": [
+      [
+        1507.1513937814293,
+        2063.897334856627
+      ]
+    ]
+  },
+  {
+    "image": "c4d_230615_064056_ooi_r_v1.fits.fz",
+    "star_pairs": 2,
+    "median_decam_minus_dr10_pixels_xy": [
+      -0.22040327217075628,
+      -0.15444507701863586
+    ],
+    "median_shift_arcsec": 0.07059500506893909,
+    "median_radial_residual_arcsec": 0.04059658474090858,
+    "matched_stars_decam_xy": [
+      [
+        1486.0649562481817,
+        3055.879315384709
+      ],
+      [
+        1450.2207274126033,
+        3111.245742345295
+      ]
+    ]
+  }
+]

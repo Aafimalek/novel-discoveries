@@ -1,0 +1,32 @@
+{
+  "input_sha256": {
+    "orbit": "d39e536c5edee4a0a6d54da575041dc29685d8051e3ea6e97d5966479cbc80f4",
+    "reference": "8ef58cd0fd2c7af2a04f4fc704cc3635d305b97285c3032912fb08f30021f8f2",
+    "science": "f04cd3ee804a902c7023a45ba371cd0603cbee332d117743a9afd5606ec4dbab"
+  },
+  "local_noise_stamps": 116,
+  "matched_stars": 30,
+  "psf_stars": 30,
+  "sky_mad_scale": 187.696154836942,
+  "sky_median": -22.152726926824755,
+  "solutions": {
+    "catalog_only_predictions": {
+      "fixed_amplitude": 532.5264596895552,
+      "fixed_ra_dec_deg": [
+        306.5532376671227,
+        -11.920995668431246
+      ],
+      "fixed_snr": 2.955197388557312,
+      "obstime": "2022-09-15T04:37:31.280Z"
+    },
+    "with_2019_predictions": {
+      "fixed_amplitude": 691.3574069012589,
+      "fixed_ra_dec_deg": [
+        306.5533332048225,
+        -11.920956729823851
+      ],
+      "fixed_snr": 3.801410500113516,
+      "obstime": "2022-09-15T04:37:31.280Z"
+    }
+  }
+}

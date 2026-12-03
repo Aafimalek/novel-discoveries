@@ -1,0 +1,67 @@
+[
+  {
+    "file": "pz4-c4d_220915_043646_ooi_i_v1-neighbor.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/e04342f7ad9d7bca4d09edeea2c17e4c/?hdus=0,34",
+    "sha256": "f04cd3ee804a902c7023a45ba371cd0603cbee332d117743a9afd5606ec4dbab"
+  },
+  {
+    "file": "pz4-dr10-coadd-c4d_220915_043646_ooi_i_v1.fits",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=306.55325&dec=-11.921&layer=ls-dr10&pixscale=0.262&bands=griz&size=141",
+    "sha256": "332b83f87aa3a6ee7b4f74aa46dcf67abe4918ede6b0a1ba637253d42089768f"
+  },
+  {
+    "file": "pz4-c4d_230520_091528_ooi_z_v1-neighbor.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/97379d5d2b2aab5a48055219254bde5f/?hdus=0,49",
+    "sha256": "a52b932a51f6cc3e6c363aa9f2a087699db6ae92715322c7bdb699a447728da6"
+  },
+  {
+    "file": "pz4-dr10-coadd-c4d_230520_091528_ooi_z_v1.fits",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=309.84842&dec=-11.17428&layer=ls-dr10&pixscale=0.262&bands=grz&size=141",
+    "sha256": "646e1de02f6bede4ac8000ab041a4381db3f8d5c9cb495c48366803fdd054398"
+  },
+  {
+    "file": "pz4-c4d_230615_064056_ooi_r_v1-neighbor.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/4da456aefce70d1d904865c81b957f97/?hdus=0,48",
+    "sha256": "2970f994efcd2d10c95d611d1f2ffebc25b0fccc97a64a97132f741326e41bf9"
+  },
+  {
+    "file": "pz4-dr10-coadd-c4d_230615_064056_ooi_r_v1.fits",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=309.6091&dec=-11.17134&layer=ls-dr10&pixscale=0.262&bands=grz&size=141",
+    "sha256": "5996d3ae7000ffcf1d232a33599db8945624230386c5ad7ea6233384caf8cc8c"
+  },
+  {
+    "file": "pz4-c4d_230619_044108_ooi_g_v1-neighbor.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/b6a16c1d189b8f44764c333c6e3850f2/?hdus=0,50",
+    "sha256": "70a803b0d601193fcd563b884a509f4b9c317cf21981ed0b680493ad35d92c89"
+  },
+  {
+    "file": "pz4-c4d_230716_032642_ooi_g_v1-neighbor.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/51bca25cd72deee3a7ceca7a5d7e5c61/?hdus=0,7",
+    "sha256": "3fad23c9117ad86e15e869356641690c42a2f8e3c1f71b257ac11204857dabc5"
+  },
+  {
+    "file": "pz4-dr10-coadd-c4d_230716_032642_ooi_g_v1.fits",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=309.08449&dec=-11.26068&layer=ls-dr10&pixscale=0.262&bands=grz&size=141",
+    "sha256": "7c2961fb602dc8a927cb4415a03411972fa40d9cd44f7de42d5eb4340276e57e"
+  },
+  {
+    "file": "pz4-c4d_230728_051113_ooi_z_ls11-neighbor.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/5ac7c16392cdac0260150606fa0ae56a/?hdus=0,53",
+    "sha256": "11e0be344b3a88d6246f296f5134a68ed14b9e750f26e9dd97a5cac52e80156a"
+  },
+  {
+    "file": "pz4-dr10-coadd-c4d_230728_051113_ooi_z_ls11.fits",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=308.84269&dec=-11.31718&layer=ls-dr10&pixscale=0.262&bands=grz&size=141",
+    "sha256": "0c2a48a03d3401ea76ae20b05c5da9efab1f2d85a0c21d70723e7eee735cfeb6"
+  },
+  {
+    "file": "pz4-c4d_230728_052211_ooi_z_ls11-neighbor.fits",
+    "url": "https://astroarchive.noirlab.edu/api/retrieve/cb58038f8b98fac7588712e3d4b810b3/?hdus=0,52",
+    "sha256": "609e122b6c3fb953fa7895e2a2d8cee883838ebe9492d188737d52c3d4246119"
+  },
+  {
+    "file": "pz4-dr10-coadd-c4d_230728_052211_ooi_z_ls11.fits",
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=308.84253&dec=-11.31722&layer=ls-dr10&pixscale=0.262&bands=grz&size=141",
+    "sha256": "0714a45264cbd0d64e6a7058eca34367eb2d011d4b866fd4213fb1a6882d490d"
+  }
+]

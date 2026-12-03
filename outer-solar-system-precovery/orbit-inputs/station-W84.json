@@ -1,0 +1,18 @@
+{
+  "created_at": "Sat, 25 May 2019 00:11:29 GMT",
+  "firstdate": null,
+  "lastdate": null,
+  "longitude": "289.19358",
+  "name": "Cerro Tololo-DECam",
+  "name_latex": "Cerro Tololo-DECam",
+  "name_utf8": "Cerro Tololo-DECam",
+  "obscode": "W84",
+  "observations_type": "optical",
+  "old_names": null,
+  "rhocosphi": "0.865572",
+  "rhosinphi": "-0.499793",
+  "short_name": "Cerro Tololo-DECam",
+  "updated_at": "Tue, 26 May 2026 20:34:56 GMT",
+  "uses_two_line_observations": false,
+  "web_link": null
+}

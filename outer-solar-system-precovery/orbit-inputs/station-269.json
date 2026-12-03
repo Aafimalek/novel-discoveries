@@ -1,0 +1,20 @@
+{
+  "created_at": "Sat, 25 May 2019 00:11:21 GMT",
+  "firstdate": null,
+  "lastdate": null,
+  "longitude": "289.30914",
+  "name": "Magellan-Baade Telescope",
+  "name_latex": "Magellan-Baade Telescope",
+  "name_utf8": "Magellan-Baade Telescope",
+  "obscode": "269",
+  "observations_type": "optical",
+  "old_names": [
+    "New Horizons KBO Search-Magellan/Baade"
+  ],
+  "rhocosphi": "0.875510",
+  "rhosinphi": "-0.482349",
+  "short_name": "Magellan-Baade Telescope",
+  "updated_at": "Wed, 17 Sep 2025 18:08:54 GMT",
+  "uses_two_line_observations": false,
+  "web_link": null
+}

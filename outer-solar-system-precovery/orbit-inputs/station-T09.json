@@ -1,0 +1,18 @@
+{
+  "created_at": "Sat, 25 May 2019 00:11:29 GMT",
+  "firstdate": null,
+  "lastdate": null,
+  "longitude": "204.52396",
+  "name": "Subaru Telescope, Maunakea",
+  "name_latex": "Subaru Telescope, Maunakea",
+  "name_utf8": "Subaru Telescope, Maunakea",
+  "obscode": "T09",
+  "observations_type": "optical",
+  "old_names": null,
+  "rhocosphi": "0.941711",
+  "rhosinphi": "0.337239",
+  "short_name": "Subaru Telescope, Maunakea",
+  "updated_at": "Tue, 26 May 2026 20:34:56 GMT",
+  "uses_two_line_observations": false,
+  "web_link": null
+}

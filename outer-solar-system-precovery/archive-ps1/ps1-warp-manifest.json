@@ -1,0 +1,418 @@
+[
+  {
+    "cadc_mid_mjd": 56211.2259701111,
+    "exposure": "56211_22538",
+    "file": "rings.v3.skycell.1037.023.wrp.z.56211_22538.fits",
+    "filter": "z",
+    "sha256": "4f33751d9e99ec7444176623804162e8f0b33598d5c32872f52e045c559dcee7",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=291.087762647367&dec=-15.0189682801355&size=240&format=fits&red=%2Frings.v3.skycell%2F1037%2F023%2Frings.v3.skycell.1037.023.wrp.z.56211_22538.fits"
+  },
+  {
+    "cadc_mid_mjd": 56211.2264619111,
+    "exposure": "56211_22588",
+    "file": "rings.v3.skycell.1037.023.wrp.z.56211_22588.fits",
+    "filter": "z",
+    "sha256": "956a4d97626e475eb9086958f2762439b8c219d3e267dae2f6bf6bf77f18e8b7",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=291.087764825631&dec=-15.0189694946082&size=240&format=fits&red=%2Frings.v3.skycell%2F1037%2F023%2Frings.v3.skycell.1037.023.wrp.z.56211_22588.fits"
+  },
+  {
+    "cadc_mid_mjd": 56211.2366939111,
+    "exposure": "56211_23611",
+    "file": "rings.v3.skycell.1037.023.wrp.z.56211_23611.fits",
+    "filter": "z",
+    "sha256": "c8be95b4f270b9761a7a2e6c37f439941ada303c317c9ac308e95460ae2d8167",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=291.087810144864&dec=-15.0189947619638&size=240&format=fits&red=%2Frings.v3.skycell%2F1037%2F023%2Frings.v3.skycell.1037.023.wrp.z.56211_23611.fits"
+  },
+  {
+    "cadc_mid_mjd": 56211.2371918111,
+    "exposure": "56211_23661",
+    "file": "rings.v3.skycell.1037.023.wrp.z.56211_23661.fits",
+    "filter": "z",
+    "sha256": "66038b558d9d490ab3c331d015a216da68a65258e540b8ee0b3d019f2c61b36e",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=291.087812350146&dec=-15.0189959915002&size=240&format=fits&red=%2Frings.v3.skycell%2F1037%2F023%2Frings.v3.skycell.1037.023.wrp.z.56211_23661.fits"
+  },
+  {
+    "cadc_mid_mjd": 56420.5932047222,
+    "exposure": "56420_59244",
+    "file": "rings.v3.skycell.1038.043.wrp.z.56420_59244.fits",
+    "filter": "z",
+    "sha256": "aaa4c8e0391db235dbfa0ce7d4c788cbf2487391b6b8802070ad797f66bea07f",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.972815446378&dec=-14.3392613413272&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F043%2Frings.v3.skycell.1038.043.wrp.z.56420_59244.fits"
+  },
+  {
+    "cadc_mid_mjd": 56420.5932047222,
+    "exposure": "56420_59244",
+    "file": "rings.v3.skycell.1038.044.wrp.z.56420_59244.fits",
+    "filter": "z",
+    "sha256": "aa9d9e2a2972536f2f72e1f8063d692e12d3fb26864435520e4aa69cf0a8683f",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.972815446378&dec=-14.3392613413272&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F044%2Frings.v3.skycell.1038.044.wrp.z.56420_59244.fits"
+  },
+  {
+    "cadc_mid_mjd": 56420.5990826223,
+    "exposure": "56420_59832",
+    "file": "rings.v3.skycell.1038.043.wrp.z.56420_59832.fits",
+    "filter": "z",
+    "sha256": "3c199c6261b4935c6c72c1f8b30fbe843df8562009b2994a41aa0da1ef261dd5",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.972778366625&dec=-14.339249716147&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F043%2Frings.v3.skycell.1038.043.wrp.z.56420_59832.fits"
+  },
+  {
+    "cadc_mid_mjd": 56420.6131910629,
+    "exposure": "56420_61231",
+    "file": "rings.v3.skycell.1038.043.wrp.y.56420_61231.fits",
+    "filter": "y",
+    "sha256": "cc2b1b86cb443821b04080436efadc792b036c4072ce19d6108d0da940702f45",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.972689365878&dec=-14.3392218127867&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F043%2Frings.v3.skycell.1038.043.wrp.y.56420_61231.fits"
+  },
+  {
+    "cadc_mid_mjd": 56420.6131910629,
+    "exposure": "56420_61231",
+    "file": "rings.v3.skycell.1038.044.wrp.y.56420_61231.fits",
+    "filter": "y",
+    "sha256": "17b36d7229a0e9c2739ed32a3a263bd0be552167c5099dec9b7c70e952025556",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.972689365878&dec=-14.3392218127867&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F044%2Frings.v3.skycell.1038.044.wrp.y.56420_61231.fits"
+  },
+  {
+    "cadc_mid_mjd": 56420.6206845629,
+    "exposure": "56420_61981",
+    "file": "rings.v3.skycell.1038.043.wrp.y.56420_61981.fits",
+    "filter": "y",
+    "sha256": "0278ea12e6b9580cac7e0f7ee77275146c9af3926e90db83a7eb908a12c31681",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.972642094383&dec=-14.3392069923089&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F043%2Frings.v3.skycell.1038.043.wrp.y.56420_61981.fits"
+  },
+  {
+    "cadc_mid_mjd": 56474.4583899815,
+    "exposure": "56474_45774",
+    "file": "rings.v3.skycell.1038.045.wrp.r.56474_45774.fits",
+    "filter": "r",
+    "sha256": "398c2d3d86f6df0ff3c8d202a71459b050282ea9f7fe002f103210e3701dfe99",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.14735025169&dec=-14.3611034507574&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F045%2Frings.v3.skycell.1038.045.wrp.r.56474_45774.fits"
+  },
+  {
+    "cadc_mid_mjd": 56474.4583899815,
+    "exposure": "56474_45774",
+    "file": "rings.v3.skycell.1038.046.wrp.r.56474_45774.fits",
+    "filter": "r",
+    "sha256": "244ec96c6806fa1a19a5c666b6c2cdc3c7b24c3d8285a912becf7e0428e502ad",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.14735025169&dec=-14.3611034507574&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.r.56474_45774.fits"
+  },
+  {
+    "cadc_mid_mjd": 56474.4689073815,
+    "exposure": "56474_46826",
+    "file": "rings.v3.skycell.1038.045.wrp.r.56474_46826.fits",
+    "filter": "r",
+    "sha256": "45feb5eec7e6a1a32cf15aac9bde75950bd2cb03537ca6b68969e717567ec0e0",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.147124259057&dec=-14.3611308252124&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F045%2Frings.v3.skycell.1038.045.wrp.r.56474_46826.fits"
+  },
+  {
+    "cadc_mid_mjd": 56474.4689073815,
+    "exposure": "56474_46826",
+    "file": "rings.v3.skycell.1038.046.wrp.r.56474_46826.fits",
+    "filter": "r",
+    "sha256": "bd89d0ba9c34bd10703f878f017d764ade6f57f54e33cbf5c779d631c1747e0e",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.147124259057&dec=-14.3611308252124&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.r.56474_46826.fits"
+  },
+  {
+    "cadc_mid_mjd": 56477.3956638426,
+    "exposure": "56477_39500",
+    "file": "rings.v3.skycell.1038.046.wrp.g.56477_39500.fits",
+    "filter": "g",
+    "sha256": "6bba77689f5d692b64599d7b1b2c8dfb756594f905794f27fe933a6131f81b9b",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.083871035372&dec=-14.3689914525924&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.g.56477_39500.fits"
+  },
+  {
+    "cadc_mid_mjd": 56477.4067479426,
+    "exposure": "56477_40609",
+    "file": "rings.v3.skycell.1038.046.wrp.g.56477_40609.fits",
+    "filter": "g",
+    "sha256": "00e88464447ad64c13c56f6aa3ffdede55fd89b0a1fa5a463df82b809a6b532e",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=294.083628847787&dec=-14.3690232885907&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.g.56477_40609.fits"
+  },
+  {
+    "cadc_mid_mjd": 56485.4134310426,
+    "exposure": "56485_41277",
+    "file": "rings.v3.skycell.1038.036.wrp.g.56485_41277.fits",
+    "filter": "g",
+    "sha256": "b0cfeb7fb075fa944f5e95d58bce1734a4dc05a21070bf988e22bdfe3e7d2bc7",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.907395762676&dec=-14.3934514958816&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.g.56485_41277.fits"
+  },
+  {
+    "cadc_mid_mjd": 56485.4134310426,
+    "exposure": "56485_41277",
+    "file": "rings.v3.skycell.1038.046.wrp.g.56485_41277.fits",
+    "filter": "g",
+    "sha256": "05126ae10e1e07cd16c385b0f840db48de667aa54e30204900efc45ea214cc73",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.907395762676&dec=-14.3934514958816&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.g.56485_41277.fits"
+  },
+  {
+    "cadc_mid_mjd": 56485.4240269426,
+    "exposure": "56485_42337",
+    "file": "rings.v3.skycell.1038.036.wrp.g.56485_42337.fits",
+    "filter": "g",
+    "sha256": "9a55ee856b0608934f4f6e25a5e57b628a7641237bc1f432eab060a61266c2fa",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.907160842743&dec=-14.3934869921466&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.g.56485_42337.fits"
+  },
+  {
+    "cadc_mid_mjd": 56485.4240269426,
+    "exposure": "56485_42337",
+    "file": "rings.v3.skycell.1038.046.wrp.g.56485_42337.fits",
+    "filter": "g",
+    "sha256": "5211b6f61eed2832c5513b25c22ce34eec52ebf4f116a6e44d8c5eed927bc33c",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.907160842743&dec=-14.3934869921466&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.g.56485_42337.fits"
+  },
+  {
+    "cadc_mid_mjd": 56490.3726943167,
+    "exposure": "56490_37203",
+    "file": "rings.v3.skycell.1038.036.wrp.i.56490_37203.fits",
+    "filter": "i",
+    "sha256": "2fbb065e5a6d622c3366c23e7e4f1c1dd3afbc515b4a8bcf0be52378719f05f6",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.797450384268&dec=-14.4104261005243&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.i.56490_37203.fits"
+  },
+  {
+    "cadc_mid_mjd": 56490.3726943167,
+    "exposure": "56490_37203",
+    "file": "rings.v3.skycell.1038.046.wrp.i.56490_37203.fits",
+    "filter": "i",
+    "sha256": "aadcd737247c1455be2e76ae6e28b0ab5fab9dcfdb9980c601287ef3026295d5",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.797450384268&dec=-14.4104261005243&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.i.56490_37203.fits"
+  },
+  {
+    "cadc_mid_mjd": 56490.3834553167,
+    "exposure": "56490_38279",
+    "file": "rings.v3.skycell.1038.036.wrp.i.56490_38279.fits",
+    "filter": "i",
+    "sha256": "1935103ad24b190d566f5c8680f7b2c0f1f1a4dc929fa5f6e9ee6af8aa7f0574",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.797212566168&dec=-14.410464870016&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.i.56490_38279.fits"
+  },
+  {
+    "cadc_mid_mjd": 56490.3834553167,
+    "exposure": "56490_38279",
+    "file": "rings.v3.skycell.1038.046.wrp.i.56490_38279.fits",
+    "filter": "i",
+    "sha256": "1a6cb6ea2cd54ffaf96ac03ea98f7d05a67ddf44938a43b4ce82c40cede984ec",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.797212566168&dec=-14.410464870016&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.i.56490_38279.fits"
+  },
+  {
+    "cadc_mid_mjd": 56490.4204100815,
+    "exposure": "56490_41977",
+    "file": "rings.v3.skycell.1038.036.wrp.r.56490_41977.fits",
+    "filter": "r",
+    "sha256": "8921b6ba7f3a4cdd904fa88bbbd8f423406090fe066b2ab81297464ee57dc463",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.796395865866&dec=-14.4105980098214&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.r.56490_41977.fits"
+  },
+  {
+    "cadc_mid_mjd": 56490.4204100815,
+    "exposure": "56490_41977",
+    "file": "rings.v3.skycell.1038.046.wrp.r.56490_41977.fits",
+    "filter": "r",
+    "sha256": "871a8c8e210f5bd4ab6ff5522202f8896e9b3858f3c1071d3ace0d664fbb89dc",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.796395865866&dec=-14.4105980098214&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.r.56490_41977.fits"
+  },
+  {
+    "cadc_mid_mjd": 56490.4301989815,
+    "exposure": "56490_42956",
+    "file": "rings.v3.skycell.1038.036.wrp.r.56490_42956.fits",
+    "filter": "r",
+    "sha256": "259b01a4878a50502b1d04396ec65866ba73ab9e7d02f787bf86083ef11b1271",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.796179531176&dec=-14.4106332770528&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.r.56490_42956.fits"
+  },
+  {
+    "cadc_mid_mjd": 56490.4301989815,
+    "exposure": "56490_42956",
+    "file": "rings.v3.skycell.1038.046.wrp.r.56490_42956.fits",
+    "filter": "r",
+    "sha256": "1381f81423f4bda91a14f4d97f154330dbce4cf14cf0fda1f65ab6fb7aef887b",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.796179531176&dec=-14.4106332770528&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.r.56490_42956.fits"
+  },
+  {
+    "cadc_mid_mjd": 56491.3937970167,
+    "exposure": "56491_39312",
+    "file": "rings.v3.skycell.1038.036.wrp.i.56491_39312.fits",
+    "filter": "i",
+    "sha256": "77abb8e28a98804dc8adf2188fcebc340811d928a94eb68fbda56936c3c9f49b",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.774863833832&dec=-14.4140746354916&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.i.56491_39312.fits"
+  },
+  {
+    "cadc_mid_mjd": 56491.3937970167,
+    "exposure": "56491_39312",
+    "file": "rings.v3.skycell.1038.046.wrp.i.56491_39312.fits",
+    "filter": "i",
+    "sha256": "9f03ca91893b00f703bfc2491a1c4c0c953e1958c77eb3e1714844ed12b1c2d1",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.774863833832&dec=-14.4140746354916&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.i.56491_39312.fits"
+  },
+  {
+    "cadc_mid_mjd": 56491.4054253167,
+    "exposure": "56491_40476",
+    "file": "rings.v3.skycell.1038.036.wrp.i.56491_40476.fits",
+    "filter": "i",
+    "sha256": "5e4a4f7d58f7bebfe284eabc429caf2f2303a9be145b110f6fabe6fd51ec0f74",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.774607236012&dec=-14.4141171110874&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.i.56491_40476.fits"
+  },
+  {
+    "cadc_mid_mjd": 56491.4054253167,
+    "exposure": "56491_40476",
+    "file": "rings.v3.skycell.1038.046.wrp.i.56491_40476.fits",
+    "filter": "i",
+    "sha256": "1add52a1623c80e124b2df8dba2429e510285a2e8757cd10bbcf77c0988aa286",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.774607236012&dec=-14.4141171110874&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F046%2Frings.v3.skycell.1038.046.wrp.i.56491_40476.fits"
+  },
+  {
+    "cadc_mid_mjd": 56492.3992351167,
+    "exposure": "56492_39856",
+    "file": "rings.v3.skycell.1038.036.wrp.i.56492_39856.fits",
+    "filter": "i",
+    "sha256": "638086f0f13bc552b12e173c719f3178eaf2d6081c7c12b225c9ceadb2ab6737",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.752677166425&dec=-14.4177472774402&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.i.56492_39856.fits"
+  },
+  {
+    "cadc_mid_mjd": 56492.4100308167,
+    "exposure": "56492_40936",
+    "file": "rings.v3.skycell.1038.036.wrp.i.56492_40936.fits",
+    "filter": "i",
+    "sha256": "ffdb3e594fe8adeb031ca798941b9b6e562844972d6ce709b48100fdb1a91990",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.752438941312&dec=-14.4177867117332&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.i.56492_40936.fits"
+  },
+  {
+    "cadc_mid_mjd": 56492.4644928815,
+    "exposure": "56492_46385",
+    "file": "rings.v3.skycell.1038.036.wrp.r.56492_46385.fits",
+    "filter": "r",
+    "sha256": "e7b3d348201ecad91372613758867c6cfc6ecd3a0346ac542de948823fb40874",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.751237145082&dec=-14.4179856495533&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.r.56492_46385.fits"
+  },
+  {
+    "cadc_mid_mjd": 56492.4742149815,
+    "exposure": "56492_47358",
+    "file": "rings.v3.skycell.1038.036.wrp.r.56492_47358.fits",
+    "filter": "r",
+    "sha256": "fa8f519b5e751340dd2ed186ac2c10b978a186e11d6cad56e662ddc5a8b40ecf",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=293.751022610742&dec=-14.4180211622241&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F036%2Frings.v3.skycell.1038.036.wrp.r.56492_47358.fits"
+  },
+  {
+    "cadc_mid_mjd": 56539.2463341426,
+    "exposure": "56539_24567",
+    "file": "rings.v3.skycell.1038.038.wrp.g.56539_24567.fits",
+    "filter": "g",
+    "sha256": "53d4c51fc8c2edc4e8d247c271195b285147e87162deb9d47d24256be5053214",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=292.890715086678&dec=-14.6162967388351&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F038%2Frings.v3.skycell.1038.038.wrp.g.56539_24567.fits"
+  },
+  {
+    "cadc_mid_mjd": 56539.2463341426,
+    "exposure": "56539_24567",
+    "file": "rings.v3.skycell.1038.039.wrp.g.56539_24567.fits",
+    "filter": "g",
+    "sha256": "1a45ac9e4e23102a40f2218e8faf173f1630e5147472966fbb1d3bb2965d284d",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=292.890715086678&dec=-14.6162967388351&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F039%2Frings.v3.skycell.1038.039.wrp.g.56539_24567.fits"
+  },
+  {
+    "cadc_mid_mjd": 56557.2223271629,
+    "exposure": "56557_22146",
+    "file": "rings.v3.skycell.1038.039.wrp.y.56557_22146.fits",
+    "filter": "y",
+    "sha256": "4dcd440569229f4ef550e7efc104e282f7e59e0406b9b33c05d85109888c2f75",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=292.734568793503&dec=-14.6884896620774&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F039%2Frings.v3.skycell.1038.039.wrp.y.56557_22146.fits"
+  },
+  {
+    "cadc_mid_mjd": 56557.224462663,
+    "exposure": "56557_22359",
+    "file": "rings.v3.skycell.1038.039.wrp.y.56557_22359.fits",
+    "filter": "y",
+    "sha256": "f2e9fdb3bf21b1ca4477fbba8d7746198591d223be2e4cca9ac00adcd367ddab",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=292.734558285063&dec=-14.6884974863125&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F039%2Frings.v3.skycell.1038.039.wrp.y.56557_22359.fits"
+  },
+  {
+    "cadc_mid_mjd": 56584.2262140222,
+    "exposure": "56584_22545",
+    "file": "rings.v3.skycell.1038.039.wrp.z.56584_22545.fits",
+    "filter": "z",
+    "sha256": "e3f6bf11ff3a0ee0cf96803c79d82f20e69da82dcf27e088c3b87321d36d9f0a",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=292.760262398876&dec=-14.7671116908388&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F039%2Frings.v3.skycell.1038.039.wrp.z.56584_22545.fits"
+  },
+  {
+    "cadc_mid_mjd": 56584.2278945222,
+    "exposure": "56584_22714",
+    "file": "rings.v3.skycell.1038.039.wrp.z.56584_22714.fits",
+    "filter": "z",
+    "sha256": "6518a5fa26ecb6b3085e68dfb29968c174f34bb5e3e6e211799146aea2a2c63a",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=292.760274428455&dec=-14.7671150471707&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F039%2Frings.v3.skycell.1038.039.wrp.z.56584_22714.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6183276111,
+    "exposure": "56781_61774",
+    "file": "rings.v3.skycell.1038.040.wrp.y.56781_61774.fits",
+    "filter": "y",
+    "sha256": "77d9d4fd6fd7af01d9c0d92cce4f1b1b8518c5b4275ec35ba9d10d2d00be0572",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.5953071098&dec=-14.0560448282309&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F040%2Frings.v3.skycell.1038.040.wrp.y.56781_61774.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6183276111,
+    "exposure": "56781_61774",
+    "file": "rings.v3.skycell.1039.049.wrp.y.56781_61774.fits",
+    "filter": "y",
+    "sha256": "a13be194e3e66bd4baec5a6235d5d825787e9bcff08c6d1031059aac801734e6",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.5953071098&dec=-14.0560448282309&size=240&format=fits&red=%2Frings.v3.skycell%2F1039%2F049%2Frings.v3.skycell.1039.049.wrp.y.56781_61774.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6203892111,
+    "exposure": "56781_61980",
+    "file": "rings.v3.skycell.1038.040.wrp.y.56781_61980.fits",
+    "filter": "y",
+    "sha256": "51680452a8782e31736850d6028c44c86e514539035fa8bf417594486638fa5e",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.59529915546&dec=-14.0560398345775&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F040%2Frings.v3.skycell.1038.040.wrp.y.56781_61980.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6203892111,
+    "exposure": "56781_61980",
+    "file": "rings.v3.skycell.1039.049.wrp.y.56781_61980.fits",
+    "filter": "y",
+    "sha256": "efd7c82096547f63646bddca8083bd8bf98d0502e40546ba2c81eeee733cfb0a",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.59529915546&dec=-14.0560398345775&size=240&format=fits&red=%2Frings.v3.skycell%2F1039%2F049%2Frings.v3.skycell.1039.049.wrp.y.56781_61980.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6209985111,
+    "exposure": "56781_62042",
+    "file": "rings.v3.skycell.1039.049.wrp.y.56781_62042.fits",
+    "filter": "y",
+    "sha256": "987cfb5462392b579fa9c4b32d2ef26f68cb585f7c683900901b57cd4078e91e",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.595296804578&dec=-14.0560383587175&size=240&format=fits&red=%2Frings.v3.skycell%2F1039%2F049%2Frings.v3.skycell.1039.049.wrp.y.56781_62042.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6252179111,
+    "exposure": "56781_62463",
+    "file": "rings.v3.skycell.1038.040.wrp.y.56781_62463.fits",
+    "filter": "y",
+    "sha256": "28d0139ad0925e22cb426ac222bc503f2c5c442ab848b5bd6285ac5a661f38bf",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.595280524726&dec=-14.0560281383931&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F040%2Frings.v3.skycell.1038.040.wrp.y.56781_62463.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6252179111,
+    "exposure": "56781_62463",
+    "file": "rings.v3.skycell.1039.049.wrp.y.56781_62463.fits",
+    "filter": "y",
+    "sha256": "c31225de9321383b5dc98ec9cfea564baf1c2436de3cf5fe6379c5cd9c83eaa1",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.595280524726&dec=-14.0560281383931&size=240&format=fits&red=%2Frings.v3.skycell%2F1039%2F049%2Frings.v3.skycell.1039.049.wrp.y.56781_62463.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6272794111,
+    "exposure": "56781_62669",
+    "file": "rings.v3.skycell.1038.040.wrp.y.56781_62669.fits",
+    "filter": "y",
+    "sha256": "e9d501f03bb986605fd3ddb566dc6c0db1e154fd685374439791b32d1763d657",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.595272570772&dec=-14.056023144982&size=240&format=fits&red=%2Frings.v3.skycell%2F1038%2F040%2Frings.v3.skycell.1038.040.wrp.y.56781_62669.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6272794111,
+    "exposure": "56781_62669",
+    "file": "rings.v3.skycell.1039.049.wrp.y.56781_62669.fits",
+    "filter": "y",
+    "sha256": "8b4a9edbc180237364602368635bbaa64e1516d7fe02b38c121df80247b51bb9",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.595272570772&dec=-14.056023144982&size=240&format=fits&red=%2Frings.v3.skycell%2F1039%2F049%2Frings.v3.skycell.1039.049.wrp.y.56781_62669.fits"
+  },
+  {
+    "cadc_mid_mjd": 56781.6279842111,
+    "exposure": "56781_62740",
+    "file": "rings.v3.skycell.1039.049.wrp.y.56781_62740.fits",
+    "filter": "y",
+    "sha256": "2b8c247e15bfa8586d2c13a940bbda5f1c500cf2b998ff2181cc5fed6ee9a183",
+    "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=296.595269851419&dec=-14.0560214377997&size=240&format=fits&red=%2Frings.v3.skycell%2F1039%2F049%2Frings.v3.skycell.1039.049.wrp.y.56781_62740.fits"
+  }
+]

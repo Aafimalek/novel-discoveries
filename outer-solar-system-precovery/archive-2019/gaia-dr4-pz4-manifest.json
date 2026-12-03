@@ -1,0 +1,30 @@
+[
+  {
+    "region": "B323",
+    "file": "GaiaSource_B323_001_001.parquet",
+    "bytes": 309331474,
+    "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/GaiaSource/data/region=B323/sector_001/GaiaSource_B323_001_001.parquet",
+    "sha256": "604e71728963e83eb8e608459fb005bea33c46de14616608ed63985184d6a773"
+  },
+  {
+    "region": "B323",
+    "file": "GaiaSource_B323_001_002.parquet",
+    "bytes": 138436981,
+    "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/GaiaSource/data/region=B323/sector_001/GaiaSource_B323_001_002.parquet",
+    "sha256": "6f87650756807d6745c4adb6f80080ca230a9e28463cfa1d78b66187a79779b6"
+  },
+  {
+    "region": "B332",
+    "file": "GaiaSource_B332_001_001.parquet",
+    "bytes": 309851329,
+    "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/GaiaSource/data/region=B332/sector_001/GaiaSource_B332_001_001.parquet",
+    "sha256": "78bd51b477193ce0264fd56649c6e47a6f57de40194dc0535e0c1ab676ef67ef"
+  },
+  {
+    "region": "B332",
+    "file": "GaiaSource_B332_001_002.parquet",
+    "bytes": 37739404,
+    "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/GaiaSource/data/region=B332/sector_001/GaiaSource_B332_001_002.parquet",
+    "sha256": "54be00203cc8c3e70416a2688f76b59b4d3548d8ccb03ce5db7b831d44fd10d3"
+  }
+]

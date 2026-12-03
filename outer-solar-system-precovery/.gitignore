@@ -1,0 +1,5 @@
+*.fits
+*.bsp
+gm_de440.tpc
+*-replay.json
+__pycache__/

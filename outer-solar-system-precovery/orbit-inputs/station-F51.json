@@ -1,0 +1,18 @@
+{
+  "created_at": "Sat, 25 May 2019 00:11:26 GMT",
+  "firstdate": "2008-01-01",
+  "lastdate": null,
+  "longitude": "203.74409",
+  "name": "Pan-STARRS 1, Haleakala",
+  "name_latex": "Pan-STARRS 1, Haleakala",
+  "name_utf8": "Pan-STARRS 1, Haleakala",
+  "obscode": "F51",
+  "observations_type": "optical",
+  "old_names": null,
+  "rhocosphi": "0.936241",
+  "rhosinphi": "0.351543",
+  "short_name": "Pan-STARRS 1, Haleakala",
+  "updated_at": "Thu, 18 Jun 2026 16:17:11 GMT",
+  "uses_two_line_observations": false,
+  "web_link": null
+}
