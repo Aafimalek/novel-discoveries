@@ -41,3 +41,5 @@ The [independent orbit-fit research note](paper/september-2022-precovery.md) giv
 The [2019 archival follow-up](archive-2019/README.md) reports three earlier candidates and checks their orbit prediction against the withheld September 2022 position.
 
 [Independent Pan-STARRS warp check](archive-ps1/README.md) reports the result on 52 older cutouts at frozen orbit predictions.
+
+The [ZTF follow-up](archive-ztf/README.md) reports a separate 2022 search. Fifty-four usable difference images produced no repeatable detection along the frozen orbit. The archive search returned zero ZTF exposures covering the predicted track on 15 September UTC.

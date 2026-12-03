@@ -20,6 +20,10 @@ def offsets():
 
 def forced_amplitudes(path, coordinates, band, fwhm):
     image, wcs = read_image(path, band)
+    return image_amplitudes(image, wcs, coordinates, fwhm)
+
+
+def image_amplitudes(image, wcs, coordinates, fwhm):
     ra, dec = coordinates.T
     xc, yc = wcs.world_to_pixel_values(ra, dec)
     sigma = fwhm/2.35482
