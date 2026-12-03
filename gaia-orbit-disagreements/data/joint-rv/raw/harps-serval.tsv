@@ -1,0 +1,100 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-03T07:03:41 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-03T07:03:41	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F636%2FA74%2Frvbank&Name=HD111232&-out=Name,BJD,DRVmlcnzp,e_DRVmlcnzp,RVdrsnzp,e_RVdrsnzp,Flag,BJDDRS&-out.max=1000	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36360074
+#Name: J/A+A/636/A74
+#Title: HARPS radial velocity database (Trifonov+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/636/a74	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/636/a74	    IVOID of underlying data collection
+#INFO	creator=Trifonov T.	    First author or institution
+#INFO	cites=bibcode:2020A&A...636A..74T	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/636/A74	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36360074	    Dataset identifier that can be used for citation
+#INFO	publication_date=2023-11-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_636_A74_rvbank:
+#Name: J/A+A/636/A74/rvbank
+#Title: Individual radial velocity measurements and auxiliary data for all targets
+#Column	Name	(a14)	Target name	[ucd=meta.id;meta.main]
+#Column	BJD	(F13.5)	Barycentric Julian date	[ucd=time.epoch]
+#Column	DRVmlcnzp	(F12.3)	? Differential RV from SERVAL corrected for BERV, SA, drift, NZP, NZPdrift, -pre and -post calculated separately) (RV_mlc_nzp)	[ucd=phys.veloc;arith.diff]
+#Column	e_DRVmlcnzp	(F12.3)	? Differential radial velocity error (e_RV_mlc_nzp)	[ucd=stat.error]
+#Column	RVdrsnzp	(F13.3)	? Radial velocity from DRS corrected for BERV, SA, drift, NZP, NZPdrift, corrected, -pre and -post calculated separately) (RV_drs_nzp)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVdrsnzp	(F12.3)	? Radial velocity error (e_RV_drs_nzp)	[ucd=stat.error]
+#Column	Flag	(I3)	[0/128] SERVAL flag bitwise flag (1)	[ucd=meta.code.error]
+#Column	BJDDRS	(F13.5)	Barycentric Julian date from DRS	[ucd=time.epoch]
+Name	BJD	DRVmlcnzp	e_DRVmlcnzp	RVdrsnzp	e_RVdrsnzp	Flag	BJDDRS
+ 	d	m/s	m/s	m/s	m/s	 	d
+--------------	-------------	------------	------------	-------------	------------	---	-------------
+HD111232      	2453047.82793	     -90.720	       0.993	   104568.073	       1.086	  0	2453047.82719
+HD111232      	2453400.84268	     -23.144	       1.121	   104637.246	       1.204	  0	2453400.84193
+HD111232      	2453401.80811	     -23.231	       1.228	   104635.249	       1.223	  0	2453401.80736
+HD111232      	2453401.81806	     -20.825	       1.370	   104636.880	       1.311	  0	2453401.81731
+HD111232      	2453402.72459	     -23.239	       0.950	   104634.973	       1.063	  0	2453402.72384
+HD111232      	2453404.82257	     -23.957	       0.961	   104634.687	       1.055	  0	2453404.82182
+HD111232      	2453406.82561	     -24.368	       0.903	   104633.462	       0.870	  0	2453406.82486
+HD111232      	2453407.77980	     -25.233	       0.981	   104632.974	       1.074	  0	2453407.77905
+HD111232      	2453408.85545	     -25.735	       0.974	   104633.712	       0.927	  0	2453408.85470
+HD111232      	2453409.85957	     -27.720	       0.878	   104631.148	       0.933	  0	2453409.85882
+HD111232      	2453410.87791	     -25.933	       1.013	   104633.184	       1.088	  0	2453410.87716
+HD111232      	2453411.88104	     -27.976	       1.014	   104630.785	       1.089	  0	2453411.88029
+HD111232      	2453412.85261	     -29.752	       0.881	   104628.833	       0.908	  0	2453412.85186
+HD111232      	2454253.58015	     -41.567	       1.102	   104616.243	       1.141	  0	2454253.57951
+HD111232      	2454254.56630	     -43.514	       1.061	   104614.462	       1.115	  0	2454254.56566
+HD111232      	2454255.58664	     -43.655	       0.928	   104615.663	       1.006	  0	2454255.58600
+HD111232      	2454256.57232	     -40.750	       1.224	   104617.561	       1.210	  0	2454256.57169
+HD111232      	2454257.55017	     -45.449	       0.969	   104613.200	       0.953	  0	2454257.54941
+HD111232      	2454258.59530	     -43.541	       0.777	   104615.041	       0.874	  0	2454258.59465
+HD111232      	2454259.57167	     -42.632	       1.027	   104616.466	       0.995	  0	2454259.57103
+HD111232      	2455293.70781	     -82.515	       0.601	   104575.616	       0.591	  0	2455293.70704
+HD111232      	2455320.66445	     -70.303	       0.969	   104588.282	       0.907	  0	2455320.66367
+HD111232      	2455326.58671	     -68.998	       0.962	   104589.196	       1.056	  0	2455326.58594
+HD111232      	2455340.61801	     -55.873	       0.646	   104602.722	       0.596	  0	2455340.61724
+HD111232      	2456699.82125	      91.958	       0.719	   104750.012	       0.698	  0	2456699.82047
+HD111232      	2456700.75298	      91.814	       0.587	   104750.219	       0.478	  0	2456700.75220
+HD111232      	2456702.75926	      91.606	       0.718	   104750.027	       0.742	  0	2456702.75847
+HD111232      	2456703.73995	      92.211	       0.792	   104750.785	       0.697	  0	2456703.73916
+HD111232      	2456704.75647	      93.238	       0.710	   104751.390	       0.606	  0	2456704.75569
+HD111232      	2456736.78885	     107.164	       0.811	   104766.185	       1.019	  0	2456736.78806
+HD111232      	2456741.69987	     105.481	       0.595	   104763.311	       0.578	  0	2456741.69908
+HD111232      	2456745.69661	     106.393	       0.633	   104765.221	       0.545	  0	2456745.69583
+HD111232      	2456787.56000	     117.576	       0.829	   104775.020	       0.728	  0	2456787.55921
+HD111232      	2456791.66255	     121.255	       0.653	   104779.710	       0.544	  0	2456791.66176
+HD111232      	2456816.50841	     120.712	       0.889	   104779.116	       0.797	  0	2456816.50763
+HD111232      	2456819.54087	     120.245	       1.014	   104777.903	       1.083	  0	2456819.54010
+HD111232      	2456832.46945	     121.504	       0.981	   104780.831	       1.052	  0	2456832.46867
+HD111232      	2456835.46824	     119.978	       1.027	   104778.948	       1.097	  0	2456835.46746
+HD111232      	2456857.49435	     117.112	       0.852	   104775.614	       0.828	  0	2456857.49358
+HD111232      	2456864.47086	     114.255	       0.879	   104772.385	       0.974	  0	2456864.47008
+HD111232      	2457044.85586	     -48.175	       0.974	   104609.936	       1.064	  0	2457044.85507
+HD111232      	2457048.84949	     -54.846	       0.796	   104602.576	       0.718	  0	2457048.84871
+HD111232      	2457062.88908	     -73.709	       0.778	   104584.835	       0.813	  0	2457062.88830
+HD111232      	2457066.78248	     -75.915	       0.753	   104582.326	       0.725	  0	2457066.78170
+HD111232      	2457115.76160	    -130.887	       0.767	   104526.721	       0.750	  0	2457115.76082
+HD111232      	2457117.78685	    -132.206	       0.694	   104526.339	       0.662	  0	2457117.78607
+HD111232      	2457137.61444	    -151.028	       0.800	   104507.334	       0.892	  0	2457137.61366
+HD111232      	2457141.59554	    -150.688	       0.792	   104507.587	       0.893	  0	2457141.59475
+HD111232      	2457143.71501	    -149.589	       0.792	   104509.626	       0.821	  0	2457143.71422
+HD111232      	2457147.73338	    -151.595	       1.089	   104507.238	       1.133	  0	2457147.73260
+HD111232      	2457201.49858	     -94.185	       1.188	   104497.832	       1.233	  0	2457201.49780
+HD111232      	2457204.58826	     -91.937	       0.896	   104499.135	       0.698	  0	2457204.58746
+HD111232      	2457462.66457	       0.149	       0.575	   104590.601	       0.580	  0	2457462.66377
+HD111232      	2457465.76280	       0.758	       0.490	   104591.476	       0.490	  0	2457465.76200
+HD111232      	2457516.69925	      32.272	       0.823	   104624.259	       0.782	  0	2457516.69845
+HD111232      	2457523.72182	      34.512	       0.924	   104625.577	       0.969	  0	2457523.72102
+HD111232      	2457534.68434	      42.752	       0.945	   104633.918	       0.754	  0	2457534.68354
+HD111232      	2457536.69374	      44.410	       1.032	   104636.313	       0.657	  0	2457536.69294
+

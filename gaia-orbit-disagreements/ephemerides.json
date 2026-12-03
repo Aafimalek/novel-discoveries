@@ -1,0 +1,30 @@
+{
+  "hd111232": {
+    "earlier_gaia": {
+      "period_days": 882.0, "eccentricity": 0.50,
+      "source": "https://exoplanetarchive.ipac.caltech.edu/overview/HD%20111232"
+    },
+    "doppler": {
+      "period_days": 1169.13202, "eccentricity": 0.214, "periastron_bjd": 2452361.045,
+      "source": "https://ui.adsabs.harvard.edu/abs/2022ApJS..262...21F/abstract"
+    },
+    "alternate": {
+      "period_days": 1168.69, "eccentricity": 0.2083, "periastron_bjd": 2455870.0,
+      "source": "https://www.raa-journal.org/issues/all/2023/v23n5/202305/P020240604451687678766.pdf"
+    }
+  },
+  "hd175167": {
+    "earlier_gaia": {
+      "period_days": 898.0, "eccentricity": 0.19,
+      "source": "https://exoplanetarchive.ipac.caltech.edu/overview/HD%20175167"
+    },
+    "doppler": {
+      "period_days": 1290.0, "eccentricity": 0.54, "periastron_bjd": 2453598.0,
+      "source": "https://doi.org/10.1088/0004-637X/711/2/1229"
+    },
+    "alternate": {
+      "period_days": 1275.8, "eccentricity": 0.529,
+      "source": "https://arxiv.org/html/2310.14568"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "archive_harps_exposures": 91,
+  "common_velocity_reference_m_s": 104500.0,
+  "eso_night_count": 136,
+  "eso_sha256": "ce501705ab2f800a39c0b2a4d20e60285ccb8c280fe900d7831e7dc4f7bb76d4",
+  "harps_upgrade_jd": 2457174.5,
+  "matched_independent_reductions": 58,
+  "nasa_literature_exposures": 53,
+  "raw_inputs": {
+    "eso-harps.csv": {
+      "sha256": "7ad424fe31a83d8e70cfded73ab2350b6eeb1eb83d5377dd5943f2241374890f",
+      "url": "https://doi.org/10.18727/archive/33"
+    },
+    "harps-serval.tsv": {
+      "sha256": "6e927607174de352d64a572a859d563d9b8993c5d2d94fb19e696e9c3bbd25dc",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F636%2FA74%2Frvbank&Name=HD111232&-out=Name,BJD,DRVmlcnzp,e_DRVmlcnzp,RVdrsnzp,e_RVdrsnzp,Flag,BJDDRS&-out.max=1000"
+    },
+    "nasa-rv-001.tbl": {
+      "sha256": "97b2f3069ba814e1fef46905b0fc0e85ff0c7c66bb295c11373cb2ecdbaaeb37",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0062/0062534/data/UID_0062534_RVC_001.tbl"
+    },
+    "nasa-rv-002.tbl": {
+      "sha256": "1c8a68e26278801e73c282da7073656e29c6523e3d93d4bfd4bab7b6f2d0f0d8",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0062/0062534/data/UID_0062534_RVC_002.tbl"
+    }
+  },
+  "serval_night_count": 136,
+  "serval_sha256": "16569e8b6404703d0784f368ef7c79fa13f2552b3dd4d08cf4f978a88f4ff7da",
+  "serval_zero_point_adjustment_m_s": {
+    "HARPS-post": 90.526573313504,
+    "HARPS-pre": 158.7621522510004
+  }
+}

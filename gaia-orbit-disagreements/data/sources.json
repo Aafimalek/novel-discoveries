@@ -1,0 +1,26 @@
+{
+  "hd111232": {
+    "all_ccd_count": 1240,
+    "all_visit_count": 124,
+    "dec_reference_deg": -68.42460530735464,
+    "fit_csv_sha256": "8fc53914780d6c57993b98e6884749d2302fc3877001f6a815c4317e35e41dd2",
+    "fits_sha256": "c77a9dbae2fae88e76bc08f23eab99d6df2bd0cd3481080796897fed221a496b",
+    "ra_reference_deg": 192.21599610321786,
+    "source_id": "5855730584310531200",
+    "transits_marked_blended": 0,
+    "transits_marked_multipeak": 0,
+    "url": "https://gea.esac.esa.int/data-server/data?ID=5855730584310531200&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=FITS&VALID_DATA=false"
+  },
+  "hd175167": {
+    "all_ccd_count": 1660,
+    "all_visit_count": 166,
+    "dec_reference_deg": -69.94517292988236,
+    "fit_csv_sha256": "dbfeb96df61894c87d2dceb844200b71682bff320449f2228f944fc2316f71be",
+    "fits_sha256": "67a4592db1f84e429e25db57b7885073f14b3613f696677cd730feafc4fbaef1",
+    "ra_reference_deg": 285.0033770213681,
+    "source_id": "6421118739093252224",
+    "transits_marked_blended": 0,
+    "transits_marked_multipeak": 0,
+    "url": "https://gea.esac.esa.int/data-server/data?ID=6421118739093252224&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=FITS&VALID_DATA=false"
+  }
+}

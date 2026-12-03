@@ -1,0 +1,107 @@
+{
+  "hd111232": {
+    "NssAccelerationAstro": {
+      "partition_count": 908,
+      "rows": [],
+      "sha256": "6183b52e66a919d1f85e145517a71383df3b235539f9e873d6894d8f99086a07",
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssAccelerationAstro/data/region=A02201/sector_001/NssAccelerationAstro_A02201_001_001.parquet"
+    },
+    "NssMultipleOrbits": {
+      "partition_count": 5,
+      "rows": [
+        {
+          "acceleration_dec": -0.11499244267228564,
+          "acceleration_dec_error": 0.022240035235881805,
+          "acceleration_ra": -0.13647476081572193,
+          "acceleration_ra_error": 0.016647404059767723,
+          "astrometric_n_good_obs_al": 503,
+          "astrometric_n_obs_al": 767,
+          "eccentricity": 0.2277750182783334,
+          "eccentricity_error": 0.05309561267495155,
+          "inclination": 106.89733468870483,
+          "inclination_error": 1.7326849699020386,
+          "period": 1137.5879805618754,
+          "period_error": 20.90469741821289,
+          "semi_major_axis": 0.5456817945178546,
+          "semi_major_axis_error": 0.022538280114531517,
+          "solution_id": 4329405996008407073,
+          "solution_type": "OrbitalAlternativeAcceleration"
+        }
+      ],
+      "sha256": "4fcb9cef7947d644f785181ea8169d9aee1121efc95ea0854386b245c9224886",
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssMultipleOrbits/data/region=A02201/sector_001/NssMultipleOrbits_A02201_001_001.parquet"
+    },
+    "NssTwoBodyOrbit": {
+      "partition_count": 2134,
+      "rows": [
+        {
+          "astrometric_n_good_obs_al": 503,
+          "astrometric_n_obs_al": 767,
+          "eccentricity": 0.1630666266702081,
+          "eccentricity_error": 0.06998627632856369,
+          "inclination": 103.64967188813068,
+          "inclination_error": 2.042118549346924,
+          "period": 1295.612026818407,
+          "period_error": 17.52989959716797,
+          "semi_major_axis": 0.6494919017891563,
+          "semi_major_axis_error": 0.021397333592176437,
+          "solution_id": 4329405996008423489,
+          "solution_type": "Orbital",
+          "subtype": "Elliptical"
+        }
+      ],
+      "sha256": "3d947c47b7d3c209470e7bb0bf75d5c2f09d68a5b553d68a3cd42991c81f8022",
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssTwoBodyOrbit/data/region=A02201/sector_001/NssTwoBodyOrbit_A02201_001_001.parquet"
+    }
+  },
+  "hd175167": {
+    "NssAccelerationAstro": {
+      "partition_count": 5658,
+      "rows": [],
+      "sha256": "44c7bec412905176de3c6f07cb8623c22c683d6c4dd61e0df59b23028c1b864a",
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssAccelerationAstro/data/region=B020/sector_001/NssAccelerationAstro_B020_001_001.parquet"
+    },
+    "NssMultipleOrbits": {
+      "partition_count": 27,
+      "rows": [],
+      "sha256": "5e7b9ba2d7a4ef5bea68ce0fc930f58389efe826d08db0571fa950789dc4985b",
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssMultipleOrbits/data/region=B020/sector_001/NssMultipleOrbits_B020_001_001.parquet"
+    },
+    "NssTwoBodyOrbit": {
+      "partition_count": 8417,
+      "rows": [
+        {
+          "astrometric_n_good_obs_al": 844,
+          "astrometric_n_obs_al": 1215,
+          "eccentricity": 0.3788238102613016,
+          "eccentricity_error": 0.08196545392274857,
+          "inclination": 44.679065575212334,
+          "inclination_error": 6.3194074630737305,
+          "period": 1272.0400286448514,
+          "period_error": 23.32651710510254,
+          "semi_major_axis": 0.25099459924885853,
+          "semi_major_axis_error": 0.013803763315081596,
+          "solution_id": 4329405996008423489,
+          "solution_type": "Orbital",
+          "subtype": "Elliptical"
+        },
+        {
+          "astrometric_n_good_obs_al": 844,
+          "astrometric_n_obs_al": 1215,
+          "eccentricity": 0.38132063700965674,
+          "eccentricity_error": 0.07633432745933533,
+          "inclination": 44.64198367829531,
+          "inclination_error": 5.832516670227051,
+          "period": 1271.9924353280674,
+          "period_error": 21.209545135498047,
+          "semi_major_axis": 0.25103994396251383,
+          "semi_major_axis_error": 0.012555858120322227,
+          "solution_id": 4329405996008423489,
+          "solution_type": "OrbitalAlternative"
+        }
+      ],
+      "sha256": "c2b0f236d285030b5b7f5011a9ddeb56df65f1e879741ddeeb399cf9e61dc58a",
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssTwoBodyOrbit/data/region=B020/sector_001/NssTwoBodyOrbit_B020_001_001.parquet"
+    }
+  }
+}

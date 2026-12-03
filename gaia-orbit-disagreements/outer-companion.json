@@ -1,0 +1,17 @@
+{
+  "name": "HD 111232 c",
+  "source": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/262/21/table3",
+  "paper": "https://arxiv.org/abs/2208.12720",
+  "period_days": 26472.44623,
+  "eccentricity": 0.558,
+  "periastron_bjd": 2432870.175,
+  "rv_amplitude_m_s": 150.605,
+  "inclination_deg": 87.902,
+  "stellar_periastron_deg": 34.27,
+  "ascending_node_deg": 323.462,
+  "ascending_node_quoted_lower_error_deg": 221.653,
+  "ascending_node_quoted_upper_error_deg": 40.524,
+  "systemic_rv_km_s": 104.55,
+  "systemic_rv_source": "https://simbad.harvard.edu/simbad/sim-id?Ident=HD+111232",
+  "parallax_mas": 34.45
+}
