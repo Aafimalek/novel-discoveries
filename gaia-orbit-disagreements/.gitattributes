@@ -1,5 +1,8 @@
 * text=auto eol=lf
 *.json -text whitespace=cr-at-eol
-*.tsv -text whitespace=cr-at-eol,-blank-at-eol
+*.tsv -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof,-space-before-tab
+*.csv -text whitespace=cr-at-eol
+*.tbl -text whitespace=cr-at-eol,-blank-at-eol
+*.fits binary
 *.png binary
 *.pdf binary

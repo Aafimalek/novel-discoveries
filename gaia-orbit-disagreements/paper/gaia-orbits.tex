@@ -14,6 +14,8 @@ On 26 visits absent from both fits, adding constant sky-plane acceleration lower
 The acceleration is recovered from 766 individual CCD measurements and its direction differs from the prediction obtained by imposing the published median orbital elements of the outer companion.
 For HD~175167, fits with periods of 898 and 1275.8 days give 0.0560 and 0.0563 mas RMS within the earlier Gaia date window.
 The same fits predict 66 later visits with RMS residuals of 0.283 and 0.107 mas, respectively.
+A two-Keplerian fit to the Gaia visits and 121 nights of ground-based velocities favors an outer period of 42.6 years for HD~111232.
+The previously published 72.5- and 87.9-year periods remain within $\Delta\chi^2<1$, and a chronological velocity holdout does not distinguish the three hypotheses.
 \end{abstract}
 \keywords{Astrometry (80) --- Exoplanet dynamics (490) --- Radial velocity (1332)}
 
@@ -71,6 +73,38 @@ This fit relaxes the radial-velocity amplitude.
 Its conditional 95\% intervals from 30-day sign resampling are $59.7^\circ$--$69.2^\circ$ and 0.561--0.671.
 The published node uncertainty is broad, and testing the median prediction leaves the full joint posterior of the outer orbit open.
 
+\subsection{Joint velocity--astrometry fit for HD 111232}
+We combine the 86 Gaia visits with 121 nights of Doppler data from CORALIE and HARPS \citep{mayor2004,eso2025}.
+We average velocities within instrument and night and fit separate offsets for CORALIE and the two HARPS fibre configurations.
+The fit uses error floors of 5 and 3 m\,s$^{-1}$ for CORALIE and HARPS.
+As a reduction check, we replace 58 of 91 HARPS exposures with independent SERVAL measurements of the same spectra, aligned by the median offset in each configuration \citep{trifonov2020}.
+The listed epochs of the 15 Magellan/MIKE velocities lie in 1998--2001, before the instrument's installation in 2002 \citep{minniti2009,bernstein2003}. We retain the published data for auditing. Applying one fitted offset to this series leaves 121 m\,s$^{-1}$ RMS against the adopted fit.
+
+Each companion contributes one Keplerian to both the along-scan motion and line-of-sight velocity.
+For each period, eccentricity, phase and orientation, we solve for the two RV amplitudes and the instrument and astrometric coefficients by weighted least squares.
+The angular reflex semimajor axis is linked to the RV amplitude via $a_0=\varpi K P\sqrt{1-e^2}/(2\pi\,\mathrm{au}\,\sin i)$, with $P$ in seconds and $K$ in m\,s$^{-1}$.
+We adopt a 34.45 mas parallax for this conversion and $M_\star=0.90\,M_\odot$ for companion masses.
+We include perspective terms using the systemic velocity and proper motion.
+An independent replay bisects Kepler's equation, applies an explicit three-dimensional rotation, and solves the combined linear system directly.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{joint-orbit.png}
+\caption{Left: joint profile in outer period, refitting the remaining orbital elements and offsets at each point. The markers show the periods reported by \citet{feng2022} and \citet{xiao2023}. Right: velocity prediction residuals on 28 nights from 2019 onward for fits trained on earlier velocities and all 86 Gaia visits.}
+\label{fig:joint}
+\end{figure*}
+The best joint solution gives $P_c=42.6$ yr, $e_c=0.236$, $i_c=123.1^\circ$, $a_c=11.9$ au, and $m_c=17.5\,M_{\rm Jup}$.
+Its stellar reflex argument of periastron is $24.7^\circ$ and the position angle of the receding node is $18.7^\circ$ east of north.
+The next periastron after J2017.5 is BJD(TDB) 2460562.2.
+The fits with the hybrid HARPS reduction and larger adopted errors give periods of 43.5 and 42.5 years, respectively.
+The HARPS-only velocity selection with Gaia gives 61.2 years.
+Periods of 72.5 and 87.9 years cost $\Delta\chi^2=0.57$ and 0.73 when the remaining elements are refitted (Figure~\ref{fig:joint}).
+The profile stays below $\Delta\chi^2=3.84$ from approximately 31 years to the longest tested period of 409 years. This threshold illustrates the flat profile under our fixed error model.
+
+Using velocities through 2018, the free fit selects 30.4 years.
+On the 28 later HARPS nights the velocity RMS is 25.1, 23.7 and 27.2 m\,s$^{-1}$ for the free, 72.5-year and 87.9-year fits.
+These forecasts show that the early data have little power to select one outer period.
+The Hipparcos minus Hipparcos--Gaia proper-motion contrast gives $\chi^2<0.6$ for all three periods using the effective observing epochs \citep{brandt2021}.
 \subsection{HD 175167}
 The 898-, 1290- and 1275.8-day fits give 0.0560, 0.0563 and 0.0563 mas RMS on the 71 early visits.
 Their respective RMS errors on the 66 later visits are 0.283, 0.112 and 0.107 mas.
@@ -79,20 +113,26 @@ The Gaia DR4 catalogue gives 1272.0 days.
 The eccentricity and a joint fit with radial velocities remain separate questions.
 
 \section{Data and code availability}
-The input snapshots, queries, results and replay commands accompany the \href{https://github.com/Aafimalek/novel-discoveries}{novel-discoveries repository}.
-The derived astrometry snapshots retain the original Gaia data licence.
-OpenAI Codex assisted with archive retrieval, computation, figures, verification and drafting under the author's direction.
+The \href{https://github.com/Aafimalek/novel-discoveries}{novel-discoveries repository} includes inputs, queries, results and replay code. The astrometry retains the Gaia licence.
+OpenAI Codex assisted with retrieval, analysis, verification, and drafting.
 
 \begin{acknowledgments}
 We used data from ESA's \textit{Gaia} mission, processed by the Data Processing and Analysis Consortium (DPAC).
-National institutions, particularly participants in the Gaia Multilateral Agreement, funded DPAC.
+DPAC is funded by national institutions under the Gaia Multilateral Agreement. We also used the ESO Science Archive Facility (DOI 10.18727/archive/33), NASA Exoplanet Archive, and CDS VizieR.
 \end{acknowledgments}
 \begin{thebibliography}{}
-\bibitem[Arriagada et al.(2010)]{arriagada2010} Arriagada, P., Butler, R. P., Minniti, D., et al. 2010, ApJ, 711, 1229, \doi{10.1088/0004-637X/711/2/1229}
-\bibitem[Feng et al.(2022)]{feng2022} Feng, F., Butler, R. P., Vogt, S. S., et al. 2022, ApJS, 262, 21, \doi{10.3847/1538-4365/ac7e57}
-\bibitem[Gaia Collaboration(2026)]{gaia2026} Gaia Collaboration. 2026, Gaia DR4, \doi{10.17876/gaia/dr.4}
-\bibitem[Gan(2023)]{gan2023} Gan, T. 2023, RNAAS, 7, 226, \doi{10.3847/2515-5172/ad0643}
+\bibitem[Arriagada et al.(2010)]{arriagada2010} Arriagada, P., Butler, R. P., Minniti, D., et al. 2010, \href{https://doi.org/10.1088/0004-637X/711/2/1229}{ApJ, 711, 1229}
+\bibitem[Bernstein et al.(2003)]{bernstein2003} Bernstein, R., Shectman, S. A., Gunnels, S. M., et al. 2003, \href{https://doi.org/10.1117/12.461502}{Proc. SPIE, 4841, 1694}
+\bibitem[Brandt(2021)]{brandt2021} Brandt, T. D. 2021, \href{https://doi.org/10.3847/1538-4365/abf93c}{ApJS, 254, 42}
+\bibitem[ESO(2025)]{eso2025} European Southern Observatory. \href{https://doi.org/10.18727/archive/33}{HARPS Radial Velocities Catalogue}.
+\bibitem[Feng et al.(2022)]{feng2022} Feng, F., Butler, R. P., Vogt, S. S., et al. 2022, \href{https://doi.org/10.3847/1538-4365/ac7e57}{ApJS, 262, 21}
+\bibitem[Gaia Collaboration(2026)]{gaia2026} Gaia Collaboration. 2026, \href{https://doi.org/10.17876/gaia/dr.4}{Gaia DR4}
+\bibitem[Gan(2023)]{gan2023} Gan, T. 2023, \href{https://doi.org/10.3847/2515-5172/ad0643}{RNAAS, 7, 226}
+\bibitem[Mayor et al.(2004)]{mayor2004} Mayor, M., Udry, S., Naef, D., et al. 2004, \href{https://doi.org/10.1051/0004-6361:20034250}{A\&A, 415, 391}
+\bibitem[Minniti et al.(2009)]{minniti2009} Minniti, D., Butler, R. P., L\'opez-Morales, M., et al. 2009, \href{https://doi.org/10.1088/0004-637X/693/2/1424}{ApJ, 693, 1424}
 \bibitem[NASA Exoplanet Archive(2026)]{nasa} NASA Exoplanet Archive. 2026, Planetary Systems table, accessed 2026 December 3, \url{https://exoplanetarchive.ipac.caltech.edu/}
-\bibitem[Winn(2022)]{winn2022} Winn, J. N. 2022, AJ, 164, 196, \doi{10.3847/1538-3881/ac9126}
+\bibitem[Trifonov et al.(2020)]{trifonov2020} Trifonov, T., Tal-Or, L., Zechmeister, M., et al. 2020, \href{https://doi.org/10.1051/0004-6361/201936686}{A\&A, 636, A74}
+\bibitem[Winn(2022)]{winn2022} Winn, J. N. 2022, \href{https://doi.org/10.3847/1538-3881/ac9126}{AJ, 164, 196}
+\bibitem[Xiao et al.(2023)]{xiao2023} Xiao, G.-Y., Liu, Y.-J., Teng, H.-Y., et al. 2023, \href{https://doi.org/10.1088/1674-4527/accb7e}{RAA, 23, 055022}
 \end{thebibliography}
 \end{document}
