@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\title{A three-vacancy obstruction in the triangular Ising antiferromagnet}
+\author{Aafi Khan Malek\\ \small Independent researcher}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the ground-state energy of the nearest-neighbor triangular Ising antiferromagnet after removing up to three prescribed spins on a commensurate periodic lattice. Each adjacent vacancy pair costs one exchange unit. Exactly one further term occurs: a triangle of side two costs two exchange units even though each pair of its vacancies costs zero. The classification gives the exact cubic coefficient of the disorder-averaged ground energy at zero dilution on each such finite torus.
+\end{abstract}
+\section{Question and result}
+Dilution changes both energy and entropy in frustrated magnets. Blackman and collaborators constructed ground states in diluted systems~\cite{blackman}. Farach, Creswick and Poole studied local fields, free energy and transfer matrices for this model~\cite{farach}. Moessner and Sondhi studied holes in the triangular antiferromagnet, including a separation-dependent entropic interaction~\cite{ms}. We ask for the minimum exchange energy when the positions of three vacancies are fixed and all surviving spins may relax.
+
+The sites are $(\mathbb Z/L\mathbb Z)^2$, with positive bond directions $(1,0),(0,1),(1,-1)$ in a basis at $60^\circ$. Let $N=L^2$, with $3\mid L$ and $L\ge9$. Set $s_i=0$ on the prescribed set $D$ and $s_i=\pm1$ elsewhere. Let $m$ count nearest-neighbor bonds with both ends in $D$. Write $I=1$ when $D$ consists of the three corners of an elementary triangle enlarged by a factor of two, and $I=0$ otherwise.
+
+\paragraph{Theorem.} For $J>0$ and $|D|\le3$ the exact ground-state energy is
+\[
+ E(D)=\min_s J\sum_{\langle ij\rangle}s_i s_j=J(-N+m+2I).
+\]
+For instance $(0,0),(2,0),(0,2)$ costs $2J$, whereas moving the last vacancy to $(0,3)$ costs zero. In both configurations all pair costs vanish. This is an irreducible energetic interaction among three fixed defects at zero temperature.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\coordinate (P) at (0,0); \coordinate (Q) at (3,0); \coordinate (R) at (1.5,2.598);
+\coordinate (U) at (1.5,0); \coordinate (V) at (.75,1.299); \coordinate (W) at (2.25,1.299);
+\draw[dashed,gray] (P)--(Q)--(R)--cycle;
+\draw[very thick] (U)--(V)--(W)--cycle;
+\foreach \p in {P,Q,R} \draw[fill=white,thick] (\p) circle (3pt);
+\foreach \p in {U,V,W} \fill (\p) circle (3pt);
+\end{tikzpicture}
+\caption{Open circles are vacancies. Each solid edge belongs to a face with one vacancy, so minimizing that face would require opposite spins at the edge ends. The three solid edges form an odd cycle.}
+\end{figure}
+
+\section{Lower bound}
+Work in units of $J$. Each bond belongs to two of the $2N$ elementary faces. A face with zero or one vacancy has bond sum at least $-1$. A face with two or three vacancies has sum zero. If $t$ counts fully vacant faces, exactly $2m-2t$ faces have at least two vacancies, by counting vacant bonds on faces. Hence $E/J\ge-N+m-t$. Here $t\le1$. The $3N-6|D|+m$ surviving bonds each contribute an odd integer, so $E/J$ has the parity of $-N+m$. This improves the bound to $-N+m$ in every case.
+
+In the exceptional placement the three edge midpoints form an occupied elementary triangle. Each midpoint pair also borders a face with one vacant corner. Equality in the face bound would require the spins on every midpoint pair to be opposite. Three binary spins cannot meet those conditions. Parity therefore raises the bound to $-N+2$.
+
+\section{Constructions attaining the bound}
+Color site $(x,y)$ by $x-y\bmod3$. Every site has three neighbors of each other color. If the vacancies use at most two colors, give those colors spin $+1$ and an unused color spin $-1$, assigning two colors positive in total. The pure energy is $-N$. Every prospective vacancy has zero local field. Summing the changes from deleting the spins individually counts their mutual bonds twice, so one must add back their original bond energies, all $+1$. This gives $-N+m$.
+
+It remains to treat one vacancy in each color, denoted $a,b,c$. Freeze the surviving spins of colors $B,C$ to $+1,-1$ respectively and minimize over color $A$ independently at every site. Let $h_{ij}$ indicate adjacency of vacancies $i,j$, and let $s$ denote the number of common color-$A$ neighbors of $b,c$, including $a$ if applicable. Before deletion the $B$--$C$ bonds contribute $-N$ and the field at every $A$ site is zero. Deleting $b,c$ loses $6-h_{bc}$ of those bonds. Of the $A$ sites, $6-2s$ see exactly one of $b,c$ and gain one energy unit under minimization. Among these sites $a$ must be omitted if it neighbors exactly one of $b,c$. Thus the constructed energy exceeds $-N+m$ by
+\[
+                 2(s-h_{bc}-h_{ab}h_{ac}).                         \tag{1}
+\]
+
+For different colors, direct inspection of the six bond directions gives two common neighbors (both of color $A$) at distance one, one at graph distance two, and none at larger distance. Indeed the nonadjacent two-step displacements are twice a bond vector or the sum of two vectors at $60^\circ$. The latter connect equal colors. The short displacements used here lift unambiguously from the torus: a closed path of at most six unit steps cannot wind when $L\ge9$.
+
+If a pair has distance greater than two, choose it as $b,c$. Both $s$ and all subtracted terms in (1) vanish. If one vacancy neighbors both others, choose it as $a$. Now $s-h_{bc}=1$ and (1) again vanishes. In the remaining case all distances are at most two and at most one pair is adjacent. Exactly one adjacent pair is impossible: the two other displacements would both be twice bond vectors, whose difference cannot be a unit bond vector on lifting to the plane. Hence all three displacements are doubled bond vectors. Dividing by two gives an elementary triangle. For this placement (1) equals two, attaining the exceptional lower bound. This exhausts the configurations.
+
+\section{Dilute-limit consequence and checks}
+Delete sites independently with probability $p$ and minimize the energy separately for each realization. At each fixed allowed $L$,
+\[
+             \frac{\mathbb E_p E(D)}{NJ}=-1+3p^2+4p^3+O_L(p^4).
+\]
+To see this, subtract from $E(D)/J$ the expression $-N$ plus the number of vacant bonds plus twice the number of side-two triangles with all three corners vacant. The difference vanishes on every set of size at most three. Its expectation on a fixed finite lattice therefore starts at fourth order. There are $3N$ bonds and $2N$ such triangles. The remainder estimate need not be uniform in $L$.
+
+A deterministic check constructs spins and sums their bond energies for every placement up to translation on the $9\times9$ and $12\times12$ tori. Respectively 162 of 85,320 and 288 of 487,344 triples are exceptional. A separate periodic row transfer minimizes over unrestricted spin assignments for five $9\times9$ examples, including both examples in Section 1. The proof above covers all stated sizes. No measurements of materials enter the calculation.
+
+\paragraph{Provenance.} OpenAI Codex assisted with derivation, literature search, implementation, verification and drafting. The accompanying repository contains the complete verifier. Our search located earlier dilution and two-hole studies. Priority for the full classification remains open to literature review.
+\begin{thebibliography}{9}
+\bibitem{blackman} J.~A. Blackman, G. Kemeny and J.~P. Straley, Absence of spin glass order in the 2D site-diluted triangular antiferromagnet, J. Phys. C \textbf{14}, 385 (1981), \href{https://doi.org/10.1088/0022-3719/14/4/014}{doi:10.1088/0022-3719/14/4/014}.
+\bibitem{farach} H.~A. Farach, R.~J. Creswick and C.~P. Poole, Jr., Exact results for the site-dilute antiferromagnetic Ising model on finite triangular lattices, Phys. Rev. B \textbf{37}, 5615 (1988), \href{https://doi.org/10.1103/PhysRevB.37.5615}{doi:10.1103/PhysRevB.37.5615}.
+\bibitem{ms} R. Moessner and S.~L. Sondhi, Slow holes in the triangular Ising antiferromagnet, Phys. Rev. B \textbf{62}, 14122 (2000), \href{https://doi.org/10.1103/PhysRevB.62.14122}{doi:10.1103/PhysRevB.62.14122}.
+\end{thebibliography}
+\end{document}

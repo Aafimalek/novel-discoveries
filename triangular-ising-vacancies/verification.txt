@@ -1,0 +1,9 @@
+9x9: all 85320 triples verified up to translation, 162 exceptions
+Verified finite-volume energy coefficients per site: -1, 0, 3, 4
+12x12: all 487344 triples verified up to translation, 288 exceptions
+Verified finite-volume energy coefficients per site: -1, 0, 3, 4
+Unrestricted 9x9 transfer minimum -79 for [(0, 0), (2, 0), (0, 2)]
+Unrestricted 9x9 transfer minimum -81 for [(0, 0), (2, 0), (0, 3)]
+Unrestricted 9x9 transfer minimum -78 for [(0, 0), (1, 0), (0, 1)]
+Unrestricted 9x9 transfer minimum -79 for [(0, 0), (1, 0), (2, 0)]
+Unrestricted 9x9 transfer minimum -80 for [(0, 0), (1, 0), (4, 4)]
