@@ -128,6 +128,7 @@ print("VERIFIED: the saved AIP lookup is a valid DataLink table with zero rows")
 
 epochs = json.loads((ROOT / "gaia-epoch-fit-results.json").read_bytes())
 assert epochs["source_id"] == sid and len(epochs["input_sha256"]) == 64
+assert len(epochs["observations_sha256"]) == 64
 assert (epochs["ccds_all"], epochs["visits_all"]) == (1210, 121)
 assert epochs["ccds_used"] == source["astrometric_n_good_obs_al"]
 assert epochs["visits_used"] == source["astrometric_matched_transits"]
@@ -169,5 +170,9 @@ if __name__ == "__main__":
             assert saved == replay
 
     if len(sys.argv) > 1:
-        compare_replay(epochs, json.loads(Path(sys.argv[1]).read_bytes()))
+        replay = json.loads(Path(sys.argv[1]).read_bytes())
+        # The archive generates FITS metadata on request. The selected measurements must match.
+        ignored = "input_sha256"
+        compare_replay({k: v for k, v in epochs.items() if k != ignored},
+                       {k: v for k, v in replay.items() if k != ignored})
         print("VERIFIED: full replay matches the pinned Gaia epoch fit")

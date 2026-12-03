@@ -78,7 +78,7 @@ We fixed the proposed orbit's published period (10,600 days), eccentricity (0.04
 
 Gaia gives **no significant detection** of the proposed wobble in these tests. For the edge-on conjunction phase, the expected signal-to-noise after fitting ordinary motion is only **0.91–1.00** with the colour term and independent errors. The 10° and 170° templates predict larger motion and fit substantially worse than a single star at every tested sky orientation under both phase conventions (Δχ² at most **−58.3** even with the 0.06 mas common error). These comparisons condition on the stated radial-velocity orbit and covariance models. A freely varying companion orbit, calibration correlations between visits and uncertainty in the radial-velocity orbit remain outside this test. [Published radial-velocity and timing model](https://arxiv.org/html/2611.16782v1) · [Numerical evidence](gaia-epoch-fit-results.json)
 
-Replay from the direct ESA product. The input SHA-256 is recorded in the numerical evidence. ESA's source astrometry has its own [Gaia data-use terms](https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/).
+Replay from the direct ESA product. Two independent downloads gave different FITS file hashes and identical selected numeric measurements. The verifier checks the fingerprint of all inputs to the fit and the derived numerical evidence. The original FITS SHA-256 is retained for provenance. ESA's source astrometry has its own [Gaia data-use terms](https://gaia.aip.de/metadata/gaiadr4/epoch_astrometry/).
 
 ```sh
 python -m pip install -r requirements.txt

@@ -127,6 +127,11 @@ def model_result(x, y, sigma, transit, templates, floor, trials):
 
 def analyze(path):
     data, transit, all_visits, all_rows = read_data(path)
+    # Hash the numerical inputs as well as the FITS file, which includes archive-generated headers.
+    measurement_hash = hashlib.sha256(transit.astype("<i8").tobytes())
+    for name, values in sorted(data.items()):
+        dtype = "<i8" if name == "obs_time_tcb" else "<f8"
+        measurement_hash.update(name.encode("ascii") + values.astype(dtype).tobytes())
     time = DR4_TCB_ZERO + TimeDelta(
         (data["obs_time_tcb"]+data["obs_time_bary_corr"])*1e-9, format="sec", scale="tcb")
     angle = np.deg2rad(data["scan_pos_angle"])
@@ -144,6 +149,7 @@ def analyze(path):
         "source_id": str(SOURCE_ID),
         "source": "ESA Gaia DR4 DataLink EPOCH_ASTROMETRY, VALID_DATA=false",
         "input_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "observations_sha256": measurement_hash.hexdigest(),
         "reference_epoch_jyear_tcb": 2017.5,
         "data_dates_tcb": [time.min().isot, time.max().isot],
         "visits_all": all_visits, "ccds_all": all_rows,
