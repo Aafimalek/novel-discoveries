@@ -1,0 +1,130 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,microtype,fancyhdr}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{river}{HTML}{1A534E}
+\definecolor{muted}{HTML}{505959}
+\hypersetup{pdftitle={Can the Vida gauge stand in for Leaburg summer water temperatures?},
+  pdfauthor={Aafi Khan Malek},pdfsubject={Retrospective stream-temperature validation},
+  colorlinks=true,linkcolor=river,urlcolor=river,citecolor=river}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{muted}{\small McKenzie River water temperature}}
+\fancyhead[R]{\textcolor{muted}{\small Technical report}}
+\fancyfoot[L]{\textcolor{muted}{\small Aafi Khan Malek}}
+\fancyfoot[R]{\textcolor{muted}{\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\degC}{\ensuremath{\,^{\circ}\mathrm{C}}}
+\newcommand{\reportsection}[1]{\section{\textcolor{river}{#1}}}
+\begin{document}
+\noindent\textcolor{river}{\rule{\linewidth}{1pt}}
+\par\vspace{0.4em}
+{\color{river}\sffamily\bfseries\small HYDROLOGY \enspace / \enspace REPRODUCIBLE COMPUTATION\par}
+\vspace{0.6em}
+{\LARGE\bfseries Can the Vida gauge stand in for Leaburg summer water temperatures?\par}
+\vspace{0.25em}
+{\large A five-summer validation on Oregon's McKenzie River\par}
+\vspace{0.85em}
+{\bfseries Aafi Khan Malek}\quad Independent Researcher\par
+{\small ORCID: \href{https://orcid.org/0009-0008-3211-5028}{0009-0008-3211-5028}\quad
+3 December 2026}\par
+\vspace{0.35em}
+\noindent\textcolor{river}{\rule{\linewidth}{0.45pt}}
+
+\textbf{Abstract.}
+A published study used the Vida stream gauge to estimate daily mean water temperature below Leaburg Dam in years before downstream monitoring. We tested its temperature-transfer equation unchanged on 609 paired June--September daily means in 2021--2025. Mean absolute error was 0.241\degC, compared with 0.984\degC{} for direct substitution of the upstream measurements and 0.244\degC{} for a linear model fitted through 2020. At an illustrative threshold of 16\degC, the published equation identified 47 of 55 warm days, missing eight and flagging 12 extra days. The results apply to this gauge pair, daily averages and the observed temperature range.
+
+\reportsection{Question and observations}
+Weedop et al.~\cite{weedop} used paired stream-gauge measurements to estimate pre-2017 temperatures below Leaburg Dam, before downstream temperature monitoring began. We ask a narrower question: how accurately does their published transfer estimate downstream daily means in summers after their study period?
+
+Our outcome is the daily mean at USGS station 14163150 (below Leaburg Dam); the predictor is the same date's daily mean at station 14162500 (near Vida)~\cite{stations}. The archived USGS daily-values response covers January 2017 through December 2025, parameter 00010 (water temperature) and statistic 00003 (daily mean)~\cite{usgs}. We paired dates with finite values at both stations and included only rows with the exact approval code \texttt{A} for the primary analysis.
+
+The later June--September test set contains 122 paired days per year except in 2023, which contains 121. An independent download through USGS's OGC interface agreed numerically with all 6,305 approved site-days in the two archive responses, including 15 recorded as \texttt{A:[4]} in the older format. The primary filter excludes those 15; none are in the later-summer test set.
+
+\clearpage
+\reportsection{Comparison and holdout results}
+Let \(V_d\) denote the daily mean at Vida and \(L_d\) the observed daily mean at Leaburg, on the same date \(d\), in degrees Celsius. The three predictions for \(L_d\) were:
+\begin{enumerate}
+\setlength{\itemsep}{0.2em}
+\item the \textbf{published transfer}, \(\widehat{L}_d=1.14V_d-0.75\), with no refit;
+\item a \textbf{refit through 2020}, using ordinary least squares with an intercept on 1,234 paired days in 2017--2020, including other seasons;
+\item \textbf{Vida directly}, \(\widehat{L}_d=V_d\).
+\end{enumerate}
+The dated holdout keeps all 2021--2025 measurements out of the refit. Mean absolute error (MAE) is the mean of \(\lvert\widehat{L}_d-L_d\rvert\); signed bias is the mean of \(\widehat{L}_d-L_d\). We also scored the July--August subset separately.
+
+\begin{center}
+\small
+\textbf{Table 1.} Overall holdout scores.\par\smallskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{2}{c}{June--September (609 days)} & July--August (309 days) \\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Prediction & MAE (\(^{\circ}\mathrm C\)) & Bias (\(^{\circ}\mathrm C\)) & MAE (\(^{\circ}\mathrm C\)) \\
+\midrule
+Published transfer & 0.241 & \(+0.072\) & 0.245 \\
+Refit through 2020 & 0.244 & \(+0.093\) & 0.245 \\
+Vida directly & 0.984 & \(-0.984\) & 1.165 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The published transfer reduced full-summer mean absolute error by 75.5\% relative to direct Vida substitution. Vida was cooler than Leaburg on every paired test day. The published and refitted equations had nearly identical errors. Their similar outcomes do not distinguish the two equations for other seasons or gauge pairs.
+
+\begin{center}
+\small
+\textbf{Table 2.} Holdout MAE by summer.\par\smallskip
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{June--September MAE (\(^{\circ}\mathrm C\))} \\
+\cmidrule(l){3-5}
+Year & Paired days & Published & Refit & Vida directly \\
+\midrule
+2021 & 122 & 0.218 & 0.226 & 0.969 \\
+2022 & 122 & 0.161 & 0.164 & 0.918 \\
+2023 & 121 & 0.353 & 0.355 & 0.948 \\
+2024 & 122 & 0.223 & 0.227 & 0.993 \\
+2025 & 122 & 0.251 & 0.250 & 1.093 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Illustrative 16\degC{} threshold.} A prediction or observation counts as warm at or above 16\degC. The published transfer detected 47 of 55 warm days, missed eight, and flagged 12 of 554 non-warm days. The refit had the same aggregate counts. Direct Vida substitution detected none of the 55 warm days and flagged no extra days. Neither 18\degC{} nor 20\degC{} occurred at Leaburg in the test means, so the test cannot assess sensitivity at those thresholds.
+
+\clearpage
+\reportsection{Interpretation and limits}
+The original transfer tracked later daily means substantially better than raw upstream readings for this station pair. The result supports contemporaneous estimation under the observed conditions. It is not a forecast without same-day upstream data, an independent test against unobserved historical temperatures, or a test of extreme events, between-gauge changes after dam removal, or fish responses. Daily means also cannot establish the timing or size of within-day peaks.
+
+The test uses one gauge pair and five later summers. Consecutive daily observations should not be treated as independent replications. The annual error range (0.161--0.353\degC{} for the published transfer) describes these five sampled summers and is not an uncertainty interval for a future summer. The near tie between the two corrected estimates is a numerical comparison, not evidence that either transfers equally well to other locations or operating regimes.
+
+\reportsection{Data, code, and replay}
+The \href{https://github.com/Aafimalek/novel-discoveries/tree/main/mckenzie-stream-temperature}{project source} contains the frozen USGS daily-values response, a normalized OGC snapshot, the analysis, the independent verification code, and the saved results. The pinned comparison preserves the dates and values used in this report; the underlying public USGS records may change. Both data responses were retrieved on 3 December 2026.
+
+To reproduce the report's scores from the project directory using CPython 3.13.17:
+\begin{verbatim}
+python analyze.py usgs-daily-means.rdb results.replay.json
+python verify_results.py --replay results.replay.json
+\end{verbatim}
+The second command independently parses the pinned data, recomputes scores using decimal arithmetic, and compares approved values between the two data routes.
+
+\textbf{Disclosure.} OpenAI Codex assisted with retrieval, analysis, checks, and drafting under the author's direction. ChatGPT assisted with manuscript organization and LaTeX typesetting. This document reports the existing analysis; it adds no new observations or fits.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{weedop}
+D. Weedop, J. D. Womer, J. S. Ziller, and C. A. Murphy.
+Timing is everything: Drivers of upstream movement of fishes.
+\emph{Transactions of the American Fisheries Society} 155(4), 368--383 (2026).
+\href{https://doi.org/10.1093/tafafs/vnag008}{doi:10.1093/tafafs/vnag008}.
+\bibitem{stations}
+U.S. Geological Survey, Water Data for the Nation. Station pages for
+\href{https://waterdata.usgs.gov/monitoring-location/USGS-14162500/}{14162500 near Vida} and
+\href{https://waterdata.usgs.gov/monitoring-location/USGS-14163150/}{14163150 below Leaburg Dam}.
+\bibitem{usgs}
+U.S. Geological Survey. \href{https://nwis.waterservices.usgs.gov/docs/dv-service/daily-values-service-details/}{Daily Values Service} and
+\href{https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily}{Water Data OGC daily collection}.
+\end{thebibliography}
+\end{document}
