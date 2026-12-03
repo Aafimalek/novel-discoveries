@@ -79,7 +79,16 @@ def run(a):
     dates = [datetime.fromisoformat(product["Observation_time"]).strftime("%B %Y") for product in dated_products]
     x, y = np.meshgrid(np.arange(-1800, 1800 + GRID_M, GRID_M, dtype="float32"),
                        np.arange(2800, -2800, -GRID_M, dtype="float32") + a.north_offset_m)
-    first, second = [remap(a.root, product, x, y, target) for product in dated_products]
+    try:
+        first, second = [remap(a.root, product, x, y, target) for product in dated_products]
+    except ValueError as error:
+        if str(error) != "Empty approximate footprint":
+            raise
+        evidence = {"image_pair": pair, "pixel_spacing_m": GRID_M, "registration": None,
+                    "north_offset_m": a.north_offset_m, "reason": str(error)}
+        a.output.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"Comparable pair {a.pair_rank}: {error}", flush=True)
+        return
     result = match(first, second)
     if result is None:
         evidence = {"image_pair": pair, "pixel_spacing_m": GRID_M, "registration": None}

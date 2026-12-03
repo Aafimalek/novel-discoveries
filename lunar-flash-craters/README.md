@@ -102,6 +102,8 @@ Two earlier calibrated strips with finer native sampling, M104577112LC from Augu
 
 [Aligned crop comparison](north-peak-recheck.png) · [Recorded registration tests](north-peak-recheck.json)
 
+The [expanded two-pair search](expanded-pair-review/README.md) adds seven registered tiles. A new October 2023 image is closely matched to May 2012 in Sun angle. None of the 28 reviewed brightenings showed convincing fresh-crater morphology.
+
 ```sh
 python fetch_inputs.py inputs additional-outer-pair-inputs.json north-peak-inputs.json
 python recheck_lunar_north_peak.py inputs flash-region-pds-footprints.json broad-pair-rank9-5600.json north-peak.replay.json --half-width-m 1600 --figure north-peak.replay.png

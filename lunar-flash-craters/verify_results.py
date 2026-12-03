@@ -148,3 +148,38 @@ for name in ("M104577112LC.IMG", "M183589114RC.IMG"):
 registration = local["images"]["M1394109545RC.IMG"]["registration"]
 assert registration["inliers"] == 653 and isclose(registration["inlier_median_pixel"], 1.20771, abs_tol=.00001)
 print("VERIFIED: local northern comparison and both unsuccessful sharper pre-flash registrations")
+
+
+expanded = ROOT / "expanded-pair-review"
+products = json.loads((expanded / "new-inputs.json").read_bytes())
+assert {row["file"] for row in products} == {"m1452749371lc.xml", "M1452749371LC.IMG"}
+for row in products:
+    assert len(row["sha256"]) == 64 and row["url"].rsplit("/", 1)[1].lower() == row["file"].lower()
+new_tiles = [
+    ("center", 11, {-11200: 0, -5600: 4851, 0: 4752, 5600: 4639, 11200: 0},
+     42.79665375, 19.408221),
+    ("matched", 17, {-16800: 0, -11200: 0, -5600: 5059, 0: 8647, 5600: 7838, 11200: 6615},
+     36.699282, 11.06048475),
+]
+for label, rank, offsets, expected_screen, expected_sunlit in new_tiles:
+    mapped = coverage["ranked_similar_pairs"][rank-1]
+    screened = sunlit = 0
+    for offset, count in offsets.items():
+        stem = expanded / f"flash-{label}-rank{rank}-{offset}"
+        tile = json.loads(stem.with_suffix(".json").read_bytes())
+        assert tile["image_pair"] == mapped
+        assert tile.get("north_offset_m", 0) == offset and tile["pixel_spacing_m"] == 1.5
+        if count:
+            assert tile["registration"]["inliers"] == count
+            assert len(tile["sunlit_candidates"]) == 10
+            assert tile["sunlit_screened_px"] <= tile["screened_px"] <= tile["common_px"]
+            assert stem.with_suffix(".png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+            screened += tile["screened_px"]
+            sunlit += tile["sunlit_screened_px"]
+        else:
+            assert tile["registration"] is None and "screened_px" not in tile
+            if rank == 17:
+                assert tile["reason"] == "Empty approximate footprint"
+    assert isclose(screened*2.25e-6, expected_screen, abs_tol=1e-10)
+    assert isclose(sunlit*2.25e-6, expected_sunlit, abs_tol=1e-10)
+print("VERIFIED: seven additional registered lunar tiles, four failed bounds, and both per-pair pixel areas")

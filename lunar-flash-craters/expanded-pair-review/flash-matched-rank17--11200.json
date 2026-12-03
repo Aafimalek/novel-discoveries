@@ -1,0 +1,19 @@
+{
+  "image_pair": {
+    "after": "M1452749371LC.IMG",
+    "azimuth_delta_deg": 0.09407015009210795,
+    "before": "M193017601RC.IMG",
+    "centroid_lonlat": [
+      -9.472916150249624,
+      -10.048359828494123
+    ],
+    "duration_days": 4163.5621462615745,
+    "incidence_delta_deg": 0.1877360354818478,
+    "overlap_km2": 57.81,
+    "within_one_year_each_side": false
+  },
+  "north_offset_m": -11200,
+  "pixel_spacing_m": 1.5,
+  "reason": "Empty approximate footprint",
+  "registration": null
+}
