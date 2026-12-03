@@ -10,7 +10,7 @@ We want to push open problems forward in public, one checked step at a time, and
 
 ## Citable preprints
 
-Author preprints on [Zenodo](https://zenodo.org) and [aiXiv](https://aixiv.online), the open archive for AI-assisted research. They are not peer-reviewed journal publications. See [publications and citations](PUBLICATIONS.md) for manuscripts and version history.
+Cite the version-specific [Zenodo](https://zenodo.org) DOI for each paper or report. The Zenodo records list the archived PDFs and available reproducibility files. Public cross-listings on [Hexagon](https://hexagonmath.org) and [aiXiv](https://aixiv.online) appear alongside the DOI where available. These are preprints and reports, not peer-reviewed journal publications. See [publications and citations](PUBLICATIONS.md) for version history.
 
 | Paper | Version | Zenodo DOI | Other preprint links |
 | --- | --- | --- | --- |
