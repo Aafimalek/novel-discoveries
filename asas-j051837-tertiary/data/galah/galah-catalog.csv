@@ -1,0 +1,2 @@
+sobject_id,gaiadr3_source_id,tmass_id,mjd,ra,dec,setup,snr_px_ccd1,snr_px_ccd2,snr_px_ccd3,snr_px_ccd4,rv_comp_1,e_rv_comp_1,rv_comp_2,flag_sp,flag_red
+171227003101126,4763215458223067136,05183755-5803118,58114.53,79.6565,-58.053276,single,78.08029,121.60174,162.13458,157.65207,39.236996,0.15860766,-42.0,57,0

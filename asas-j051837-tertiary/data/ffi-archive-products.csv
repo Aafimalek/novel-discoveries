@@ -1,0 +1,3 @@
+sector,filename,science_sha256,x,y,url
+62,cut-s0062.fits,7a7b0931934555ec086cefa5c66d1387d1b9fb1d7964adb588a5b5aeee0ca3a7,5.253335490291971,5.642695329966034,https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.656557&dec=-58.053296&x=11&y=11&units=px&sector=62
+98,cut-s0098.fits,9f07d0f3e5dfc9e424ca991459903739e878455bb5f2e5ed7b4e98f01602572a,5.641851169066103,5.770780931491513,https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=79.656557&dec=-58.053296&x=11&y=11&units=px&sector=98

@@ -1,0 +1,205 @@
+\documentclass[twocolumn]{aastex701}
+\usepackage{booktabs}
+\shorttitle{Timing evidence for a tertiary around ASAS J051837$-$5803.2}
+\shortauthors{Malek}
+\begin{document}
+\title{Independent Eclipse-Timing Evidence for a Tertiary Orbit around ASAS J051837$-$5803.2}
+\author[0009-0008-3211-5028]{Aafi Khan Malek}
+\affiliation{Independent researcher}
+\email[show]{aafimalek2032@gmail.com}
+
+\begin{abstract}
+We test whether the 983.646-day astrometric orbit published in Gaia DR4 for
+ASAS J051837$-$5803.2 corresponds to motion of its known 5.491-day eclipsing pair.
+We measure 130 primary eclipses in 34 TESS sectors spanning 2630 days.
+Using the period, eccentricity, and phase prediction from Gaia, a light-travel
+time model fitted to the TESS timings reduces the scatter of sector medians
+from 87 to 34 seconds relative to a constant orbital period.
+It lowers prediction error in three of four observing campaigns left out
+of the timing fit, including a reduction from 163 to 45 seconds for the
+latest eight sectors. In a separate full-frame test for the next sector,
+median absolute error falls from 145 to 64 seconds. Fits to the eclipse edges also improve prediction
+for those eight sectors. The main timing fit has a projected light-travel
+scale of 202 seconds, with appreciable dependence on eclipse modeling.
+An archival GALAH spectrum resolves both inner stars, with a median
+line separation of $89.6\,\mathrm{km\,s^{-1}}$ across four cameras.
+The separation implies $M_{\rm AB}\sin^3 i_{\rm AB}=1.92\,M_\odot$
+for a circular inner orbit, consistent with the relative Gaia
+velocities. For a nearly edge-on inner orbit, this mass gives
+$0.36\,M_\odot$ from the preferred eclipse timing and $0.53\,M_\odot$
+from astrometry assuming a dark companion. A shoulder in the GALAH
+profiles blends with the brighter star's lines. The available Doppler
+data leave the outer orbit and the tertiary's individual mass unresolved.
+A planet with negligible optical light cannot produce the measured wobble.
+\end{abstract}
+\keywords{Eclipsing binary stars (444) --- Multiple stars (1081) --- Astrometry (80) --- Radial velocity (1332)}
+
+\section{Target and observations}
+ASAS J051837$-$5803.2 is a previously reported eclipsing binary
+\citep{parihar2009,prsa2022}. In a screen of TESS threshold-crossing events, we
+encountered a repeating signal assigned to nearby TIC~382069441. We formed
+difference images around the deeper and shallower eclipses in sectors 96
+and 97. Gaussian centroids in the four stacks are 68.7--71.8 arcsec from
+the fitted position of the target of those stamps and within
+3.7 arcsec of TIC~382069435, the catalog entry for ASAS J051837$-$5803.2.
+We used light curves centered on TIC~382069435 for all timing measurements.
+
+Gaia DR4 gives source 4763215458223067136 an \texttt{Orbital} solution with a
+period of $983.646\pm2.764$ days, an eccentricity of $0.2882\pm0.0179$, an
+inclination of $91.66\pm0.61$ degrees, a photocentric semimajor axis of
+$1.9207\pm0.0179$ mas, and a parallax of $3.4223\pm0.0131$ mas
+\citep{gaia2026}. The implied photocenter orbit is 0.561 au.
+Kepler's law gives a relative separation of about 0.066 au for a
+5.491-day binary with an illustrative total mass of $1.3\,M_\odot$.
+The inner eclipsing orbit cannot account for the much larger 984-day motion.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{eclipse-delays.png}
+\caption{Top panel shows the sector-median primary eclipse delays relative
+to the linear ephemeris fitted with the Gaia-shaped term. Two timing
+methods use the same TESS photometry. Bottom panel shows predictions for
+each observing campaign after withholding that campaign from the fit.
+The Gaia period, eccentricity, and phase were held fixed.}
+\label{fig:delays}
+\end{figure*}
+
+\section{Timing and prediction}
+We used two-minute SPOC photometry from the Mikulski Archive for Space
+Telescopes \citep{jenkins2016}. The analysis keeps cadences with zero quality
+flags and finite times and flux. A phase fold in each sector locates the
+two eclipses. We fit each sufficiently covered event with a symmetric
+trapezoid and a local quadratic flux baseline, using a soft-$L_1$ loss.
+We repeated the process for raw aperture flux and with a linear
+baseline. An alternative method fits ingress and egress separately
+using an error-function step or a clipped ramp with a separate local
+linear baseline at each edge. The midpoint is the mean of the two
+half-depth crossing times. We use primary eclipses for the orbital
+comparison because the shallower eclipses show larger shape and
+timing variations. The supplement contains times for both eclipses.
+For each sector we use the median of the primary timing residuals
+relative to a reference linear ephemeris and assign equal weight to
+each sector.
+
+We fit a linear ephemeris to the timing series, then compare it with
+a quadratic ephemeris and with a linear ephemeris plus $A,g(t)$, where
+\begin{equation}
+g(t)=(\cos E-e)\sin\omega + \sqrt{1-e^2}\sin E\cos\omega .
+\end{equation}
+Here $E$ is the eccentric anomaly obtained from Gaia's period, epoch
+of periastron, and eccentricity, and $\omega$ is Gaia's argument of
+periastron \citep{gies2015}. We convert the TESS barycentric times from
+TDB to TCB and use the Gaia DR4 epoch JD 2457936.875 TCB.
+The signed scale $A$ is the sole orbital parameter fitted to TESS in
+this comparison. Its sign absorbs the astrometric node ambiguity and
+its magnitude can differ from that of the spacecraft's light-weighted
+position. In each prediction test we refit the timing parameters to
+the other three observing campaigns.
+
+\section{Eclipse-timing results}
+The preferred reduction gives an inner period of 5.490912 days and
+$A=201.8$ seconds. The constant-period, quadratic, and Gaia-shaped
+in-sample RMS residuals are 87.2, 85.1, and 34.2 seconds, respectively.
+Table~\ref{tab:holdouts} shows that the Gaia-shaped model predicts
+three of four withheld campaigns better than the constant-period model.
+For the earliest campaign the constant-period model predicts better.
+Leaving each campaign out in turn changes the fitted Gaia scale to
+197--215 seconds. A timing-only search over 600--1500 days, with
+$e$ and $\omega$ still set from Gaia, favors 949 days and shifts the
+reference-cycle periastron by only 3 days. We interpret this scan as
+a phase check because the TESS timing data sample fewer than three
+outer cycles and the eclipse baseline model affects the fit.
+
+\begin{deluxetable}{lrrrr}
+\tablecaption{Campaign holdout RMS in seconds\label{tab:holdouts}}
+\tablehead{\colhead{Campaign} & \colhead{Sectors} & \colhead{Linear}
+& \colhead{Quadratic} & \colhead{Gaia}}
+\startdata
+2018--19 & 5  & 30.1  & 253.1 & 75.8 \\
+2020--21 & 13 & 99.4  & 107.4 & 50.9 \\
+2023     & 8  & 103.2 & 97.7  & 20.6 \\
+2024--25 & 8  & 162.7 & 242.8 & 44.6
+\enddata
+\end{deluxetable}
+
+The trapezoid fit to uncorrected aperture data gives 201.0 seconds.
+The error-function and ramp edge fits to corrected data give 199.3 and
+90.2 seconds, respectively. Both edge fits predict the latest campaign
+better when the Gaia term is included, with RMS changing from
+179.0 to 49.1 seconds and from 83.4 to 52.4 seconds. The amplitude
+is more sensitive to the timing method than the improvement in prediction.
+
+We also measured two sectors omitted from all preceding fits using 200-second
+full-frame image cutouts. We extracted aperture flux, fitted the same eclipse
+model, and predicted the times using only the separate short-cadence aperture
+light curves. The cutout timestamps were corrected to the target direction
+using the geocenter position after removing the original CCD-center
+correction. Approximating the spacecraft by the geocenter contributes
+at most about two seconds to the times. In a 1.35-pixel aperture the
+median absolute error improves from 84.7 to 27.3 seconds for five eclipses
+in sector 62, and from 145.2 to 64.1 seconds for ten eclipses in the
+subsequent sector 98. Two larger apertures give the same direction of
+improvement. This test used no sector 62 or 98 timings in training.
+
+\input{rv-and-mass.tex}
+
+\section*{Data, code, and acknowledgments}
+The MAST product list, Gaia archive row and velocities, RAVE spectra,
+GALAH product identifiers and digests, eclipse midpoints, and scripts
+are available with this note. This work made use of data
+from the European Space Agency mission Gaia, processed by the Gaia Data
+Processing and Analysis Consortium. Funding for DPAC has been provided
+by national institutions, in particular the institutions participating
+in the Gaia Multilateral Agreement. This paper includes data collected
+by the TESS mission and obtained from MAST. Funding for the TESS mission
+is provided by the NASA Science Mission Directorate. This study used products of the
+RAVE survey and the 2MASS Point Source Catalog. The GALAH DR4 spectra
+were obtained at the Anglo-Australian Telescope and provided by AAO
+Data Central. We acknowledge the Gamilaraay people, the Traditional
+Owners of the land where the telescope stands, and pay respect to their
+Elders past and present. OpenAI Codex assisted with the archive search,
+analysis software, checks, and drafting.
+
+\begin{thebibliography}{}
+\bibitem[Buder et al.(2025)]{buder2025}
+Buder, S., Kos, J., Wang, X. E., et al. 2025, PASA, 42, e051,
+\doi{10.1017/pasa.2025.26}
+\bibitem[Gaia Collaboration(2026)]{gaia2026}
+Gaia Collaboration. 2026, Gaia Data Release 4 Documentation,
+\url{https://gea.esac.esa.int/archive/documentation/GDR4/}
+\bibitem[Gies et al.(2015)]{gies2015}
+Gies, D. R., Williams, S. J., Matson, R. A., et al. 2015, AJ, 150, 178,
+\doi{10.1088/0004-6256/150/6/178}
+\bibitem[Husser et al.(2013)]{husser2013}
+Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013, A\&A, 553, A6,
+\doi{10.1051/0004-6361/201219058}
+\bibitem[Jenkins et al.(2016)]{jenkins2016}
+Jenkins, J. M., Twicken, J. D., McCauliff, S., et al. 2016,
+Proc. SPIE, 9913, 99133E, \doi{10.1117/12.2233418}
+\bibitem[Lecavelier des Etangs \& Lissauer(2022)]{iauplanet2022}
+Lecavelier des Etangs, A., \& Lissauer, J. J. 2022,
+New Astron. Rev., 94, 101641, \doi{10.1016/j.newar.2022.101641}
+\bibitem[Parihar et al.(2009)]{parihar2009}
+Parihar, P., Messina, S., Bama, P., et al. 2009, MNRAS, 395, 593,
+\href{https://academic.oup.com/mnras/article/395/2/593/993386}{article}
+\bibitem[Pecaut \& Mamajek(2013)]{pecaut2013}
+Pecaut, M. J., \& Mamajek, E. E. 2013, ApJS, 208, 9,
+\doi{10.1088/0067-0049/208/1/9},
+\href{https://github.com/emamajek/SpectralType/blob/master/EEM_dwarf_UBVIJHK_colors_Teff.txt}{updated dwarf sequence}
+\bibitem[P\'erez-Couto et al.(2024)]{per2024}
+P\'erez-Couto, X., Docobo, J. \'A., \& Campo, P. P. 2024, A\&A, 682, A12,
+\doi{10.1051/0004-6361/202348125}
+\bibitem[Pr\v{s}a et al.(2022)]{prsa2022}
+Pr\v{s}a, A., Kochoska, A., Conroy, K. E., et al. 2022, ApJS, 258, 16,
+\doi{10.3847/1538-4365/ac324a}
+\bibitem[Skrutskie et al.(2006)]{skrutskie2006}
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ, 131, 1163,
+\doi{10.1086/498708}
+\bibitem[Sheinis et al.(2015)]{sheinis2015}
+Sheinis, A., Anguiano, B., Asplund, M., et al. 2015, JATIS, 1, 035002,
+\doi{10.1117/1.JATIS.1.3.035002}
+\bibitem[Steinmetz et al.(2020)]{steinmetz2020}
+Steinmetz, M., et al. 2020, AJ, 160, 82,
+\doi{10.3847/1538-3881/ab9ab9}
+\end{thebibliography}
+\end{document}

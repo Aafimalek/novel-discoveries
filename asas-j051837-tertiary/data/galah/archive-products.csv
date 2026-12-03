@@ -1,0 +1,10 @@
+kind,key,filename,sha256,url
+spectrum,B,galah_dr4-B.fits,40da0659c5fa9baff3441ea9a513b5b634d0cb75197c215dcbef4131dfaaeaf8,https://datacentral.org.au/vo/slink/links?ID=171227003101126&DR=galah_dr4&IDX=0&FILT=B&RESPONSEFORMAT=fits
+spectrum,V,galah_dr4-V.fits,744fcc88e978f02fa2ebf4286ec78b3629fa4e51dba55bd4fbabf93d42c9dab4,https://datacentral.org.au/vo/slink/links?ID=171227003101126&DR=galah_dr4&IDX=0&FILT=V&RESPONSEFORMAT=fits
+spectrum,R,galah_dr4-R.fits,8316c346253bee8630d6c24a795230687a4c5093d7b106a029543fd7f04075b6,https://datacentral.org.au/vo/slink/links?ID=171227003101126&DR=galah_dr4&IDX=0&FILT=R&RESPONSEFORMAT=fits
+spectrum,I,galah_dr4-I.fits,88e57e380d0911802867a8d998fde9cf9ab464122ee2393a97e46ffb9c97643c,https://datacentral.org.au/vo/slink/links?ID=171227003101126&DR=galah_dr4&IDX=0&FILT=I&RESPONSEFORMAT=fits
+template,wave,wave.fits,9befb317a6d37bf8cf031e9ef1ba8a942f2f13786c953348f437aaffadf60f73,https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/WAVE_PHOENIX-ACES-AGSS-COND-2011.fits
+template,4700-3.5,phe-4700-3.5.fits,aa9e41f4e59c902bbb2a73fab8eca49ba6642d9170ddfc2707da245fab31a0d3,https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/PHOENIX-ACES-AGSS-COND-2011/Z-0.0/lte04700-3.50-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits
+template,4400-3.5,phe-4400-3.5.fits,0595b18b11b52b5c444c44d88aaacf33cc0c2def808678614c59aa187e0c3a38,https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/PHOENIX-ACES-AGSS-COND-2011/Z-0.0/lte04400-3.50-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits
+template,4100-4.5,phe-4100-4.5.fits,fd9e2c0c06ca5cf480e664a11e37c7765be7e0ac7f1879199c8c5742d5807213,https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/PHOENIX-ACES-AGSS-COND-2011/Z-0.0/lte04100-4.50-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits
+template,4400-4.5,phe-4400-4.5.fits,a3d9fcaba92a78b192fe2b982a8b9cd357cac8339b09c364ef8da4e2dfb20b44,https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/PHOENIX-ACES-AGSS-COND-2011/Z-0.0/lte04400-4.50-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits

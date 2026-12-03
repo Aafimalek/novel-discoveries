@@ -1,0 +1,174 @@
+{
+  "RAVE_20041130_0523m59_070": {
+    "18_full": {
+      "pixels": 862,
+      "single_velocity_template_frame_km_s": -1.595620856489485,
+      "double_velocity_template_frame_km_s": [
+        -10.24810811202681,
+        81.61898209440213
+      ],
+      "double_absorption_weights": [
+        0.4230126580018194,
+        0.2734761801826417
+      ],
+      "chi2_reduction": 164.1990899035677,
+      "double_chi2_per_pixel": 1.6279736893758008
+    },
+    "18_no_ca_cores": {
+      "pixels": 766,
+      "single_velocity_template_frame_km_s": -5.838944315559583,
+      "double_velocity_template_frame_km_s": [
+        -8.869129646805789,
+        33.76199432370748
+      ],
+      "double_absorption_weights": [
+        0.6424207281933205,
+        0.14443733091095617
+      ],
+      "chi2_reduction": 10.523748010909912,
+      "double_chi2_per_pixel": 0.9443402836794971
+    },
+    "18_ca_windows": {
+      "pixels": 192,
+      "single_velocity_template_frame_km_s": 44.9866996546089,
+      "double_velocity_template_frame_km_s": [
+        60.987656229482006,
+        -67.2248355332477
+      ],
+      "double_absorption_weights": [
+        0.35551796968585875,
+        0.3711302426655377
+      ],
+      "chi2_reduction": 197.0153893224612,
+      "double_chi2_per_pixel": 1.474149549093865
+    },
+    "27_full": {
+      "pixels": 862,
+      "single_velocity_template_frame_km_s": -0.4546521163555799,
+      "double_velocity_template_frame_km_s": [
+        -7.037545794326614,
+        124.10926026288746
+      ],
+      "double_absorption_weights": [
+        0.5013327806507443,
+        0.29288498776939204
+      ],
+      "chi2_reduction": 166.4858875565692,
+      "double_chi2_per_pixel": 1.5140778328600115
+    },
+    "27_no_ca_cores": {
+      "pixels": 766,
+      "single_velocity_template_frame_km_s": -5.787095837169269,
+      "double_velocity_template_frame_km_s": [
+        -6.133214032977093,
+        185.0
+      ],
+      "double_absorption_weights": [
+        0.8071221272125562,
+        0.09932080332850902
+      ],
+      "chi2_reduction": 8.93034162987567,
+      "double_chi2_per_pixel": 0.9240032712151335
+    },
+    "27_ca_windows": {
+      "pixels": 192,
+      "single_velocity_template_frame_km_s": 44.770820888998834,
+      "double_velocity_template_frame_km_s": [
+        68.14209473721164,
+        -69.58339745929786
+      ],
+      "double_absorption_weights": [
+        0.39013114198117826,
+        0.4333670943916296
+      ],
+      "chi2_reduction": 210.47091937745228,
+      "double_chi2_per_pixel": 1.2610391873172586
+    }
+  },
+  "RAVE_20110120_0504m56_128": {
+    "18_full": {
+      "pixels": 859,
+      "single_velocity_template_frame_km_s": 8.410407692351388,
+      "double_velocity_template_frame_km_s": [
+        23.2946415455011,
+        -60.35808759221142
+      ],
+      "double_absorption_weights": [
+        0.34771719827497394,
+        0.28118107180000124
+      ],
+      "chi2_reduction": 320.7254921646354,
+      "double_chi2_per_pixel": 2.2453443727751012
+    },
+    "18_no_ca_cores": {
+      "pixels": 763,
+      "single_velocity_template_frame_km_s": 27.68110789964582,
+      "double_velocity_template_frame_km_s": [
+        28.2362461369151,
+        -39.560199513569835
+      ],
+      "double_absorption_weights": [
+        0.6097349941654955,
+        0.05872054214193078
+      ],
+      "chi2_reduction": 5.748515082930794,
+      "double_chi2_per_pixel": 0.859951077860979
+    },
+    "18_ca_windows": {
+      "pixels": 192,
+      "single_velocity_template_frame_km_s": -29.82957799738049,
+      "double_velocity_template_frame_km_s": [
+        -39.453082580833666,
+        93.32176618547643
+      ],
+      "double_absorption_weights": [
+        0.37580559539036984,
+        0.33701031329505315
+      ],
+      "chi2_reduction": 345.978629981803,
+      "double_chi2_per_pixel": 1.8658537229269108
+    },
+    "27_full": {
+      "pixels": 859,
+      "single_velocity_template_frame_km_s": 7.02599380405668,
+      "double_velocity_template_frame_km_s": [
+        25.328843710545225,
+        -67.79375483259706
+      ],
+      "double_absorption_weights": [
+        0.3897482993216989,
+        0.3002544946027675
+      ],
+      "chi2_reduction": 251.26385348685108,
+      "double_chi2_per_pixel": 2.102565614313702
+    },
+    "27_no_ca_cores": {
+      "pixels": 763,
+      "single_velocity_template_frame_km_s": 26.370894961725412,
+      "double_velocity_template_frame_km_s": [
+        19.73096017006611,
+        51.13284187683179
+      ],
+      "double_absorption_weights": [
+        0.7088592757113554,
+        4.482953553080343e-09
+      ],
+      "chi2_reduction": -31.720170285341396,
+      "double_chi2_per_pixel": 0.8863436443657946
+    },
+    "27_ca_windows": {
+      "pixels": 192,
+      "single_velocity_template_frame_km_s": -31.272930221962163,
+      "double_velocity_template_frame_km_s": [
+        -42.72781823413057,
+        98.38880857245299
+      ],
+      "double_absorption_weights": [
+        0.41010582690186304,
+        0.3652095551563479
+      ],
+      "chi2_reduction": 333.0122899024373,
+      "double_chi2_per_pixel": 1.7667483839213813
+    }
+  }
+}

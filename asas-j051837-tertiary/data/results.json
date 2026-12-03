@@ -1,0 +1,385 @@
+{
+  "outer_period_days": 983.6462594867075,
+  "outer_period_catalogue_error_days": 2.7642066,
+  "astrometric_semimajor_axis_mas": 1.920696591968027,
+  "astrometric_semimajor_axis_au": 0.5612293031522695,
+  "astrometric_projection_scale_seconds": 279.9389126302096,
+  "primary_timing_baseline_days": 2630.1451878463067,
+  "ltte_projected_binary_orbit_au_conditional": 0.4044595387742409,
+  "ltte_mass_function_solar_conditional": 0.009122792701412683,
+  "ltte_velocity_amplitude_km_s_conditional": 4.671540177909284,
+  "timing_sensitivity": {
+    "pdc": {
+      "eclipses": 130,
+      "sectors": 34,
+      "rms_seconds": {
+        "linear": 87.23926262800569,
+        "quadratic": 85.0952624107234,
+        "gaia": 34.230428626047065
+      },
+      "gaia_scale_seconds": 201.82724471644835,
+      "binary_period_days": 5.490911569978938,
+      "holdouts": [
+        {
+          "campaign": "2018\u201319",
+          "sectors": 5,
+          "gaia_scale_seconds": 214.5828571204835,
+          "linear": 30.1393904975441,
+          "quadratic": 253.12571069013438,
+          "gaia": 75.75392457260698
+        },
+        {
+          "campaign": "2020\u201321",
+          "sectors": 13,
+          "gaia_scale_seconds": 196.6616953314907,
+          "linear": 99.35689783387694,
+          "quadratic": 107.40766264690153,
+          "gaia": 50.923311616332
+        },
+        {
+          "campaign": "2023",
+          "sectors": 8,
+          "gaia_scale_seconds": 207.2333714046199,
+          "linear": 103.18637392114792,
+          "quadratic": 97.74374931451007,
+          "gaia": 20.555339708855517
+        },
+        {
+          "campaign": "2024\u201325",
+          "sectors": 8,
+          "gaia_scale_seconds": 206.21001591081952,
+          "linear": 162.67533558094442,
+          "quadratic": 242.80042746022772,
+          "gaia": 44.56739192817013
+        }
+      ]
+    },
+    "pdc-linear": {
+      "eclipses": 130,
+      "sectors": 34,
+      "rms_seconds": {
+        "linear": 117.08032435091528,
+        "quadratic": 115.57780472410477,
+        "gaia": 97.00614696257519
+      },
+      "gaia_scale_seconds": 164.88620550830197,
+      "binary_period_days": 5.490911452939658,
+      "holdouts": [
+        {
+          "campaign": "2018\u201319",
+          "sectors": 5,
+          "gaia_scale_seconds": 216.17904051165496,
+          "linear": 229.57146834802293,
+          "quadratic": 723.7731893710464,
+          "gaia": 304.80908105896214
+        },
+        {
+          "campaign": "2020\u201321",
+          "sectors": 13,
+          "gaia_scale_seconds": 195.86688531347528,
+          "linear": 207.00998059195234,
+          "quadratic": 254.98036124912696,
+          "gaia": 212.6442237227145
+        },
+        {
+          "campaign": "2023",
+          "sectors": 8,
+          "gaia_scale_seconds": 91.86497946731781,
+          "linear": 178.8015297012352,
+          "quadratic": 247.1121811365873,
+          "gaia": 134.21479474106653
+        },
+        {
+          "campaign": "2024\u201325",
+          "sectors": 8,
+          "gaia_scale_seconds": 188.06553633192837,
+          "linear": 133.74528288876496,
+          "quadratic": 678.68250377369,
+          "gaia": 62.1037354444889
+        }
+      ]
+    },
+    "sap": {
+      "eclipses": 130,
+      "sectors": 34,
+      "rms_seconds": {
+        "linear": 86.83307569900805,
+        "quadratic": 84.75330318807477,
+        "gaia": 33.9686091901818
+      },
+      "gaia_scale_seconds": 200.99724074441852,
+      "binary_period_days": 5.490911481950317,
+      "holdouts": [
+        {
+          "campaign": "2018\u201319",
+          "sectors": 5,
+          "gaia_scale_seconds": 213.5277218395777,
+          "linear": 30.15529455061919,
+          "quadratic": 247.9432138179038,
+          "gaia": 74.8235757572783
+        },
+        {
+          "campaign": "2020\u201321",
+          "sectors": 13,
+          "gaia_scale_seconds": 196.27946990820118,
+          "linear": 98.50578014188567,
+          "quadratic": 105.95678886718213,
+          "gaia": 50.07486155143685
+        },
+        {
+          "campaign": "2023",
+          "sectors": 8,
+          "gaia_scale_seconds": 206.491271990503,
+          "linear": 102.30122144605616,
+          "quadratic": 96.94001504241726,
+          "gaia": 20.130471359478204
+        },
+        {
+          "campaign": "2024\u201325",
+          "sectors": 8,
+          "gaia_scale_seconds": 205.9578121170236,
+          "linear": 161.05089111368778,
+          "quadratic": 239.21185017983316,
+          "gaia": 46.133973671839705
+        }
+      ]
+    },
+    "sap-linear": {
+      "eclipses": 130,
+      "sectors": 34,
+      "rms_seconds": {
+        "linear": 116.70241584147094,
+        "quadratic": 115.09048770476362,
+        "gaia": 97.05879289028809
+      },
+      "gaia_scale_seconds": 162.9844001994711,
+      "binary_period_days": 5.490911315811196,
+      "holdouts": [
+        {
+          "campaign": "2018\u201319",
+          "sectors": 5,
+          "gaia_scale_seconds": 214.212829394281,
+          "linear": 230.11738455008376,
+          "quadratic": 718.3650469494261,
+          "gaia": 304.6734770866985
+        },
+        {
+          "campaign": "2020\u201321",
+          "sectors": 13,
+          "gaia_scale_seconds": 194.52668807211506,
+          "linear": 206.17182748641048,
+          "quadratic": 253.00652695237912,
+          "gaia": 212.09757655361008
+        },
+        {
+          "campaign": "2023",
+          "sectors": 8,
+          "gaia_scale_seconds": 89.89007672210663,
+          "linear": 178.0413035899968,
+          "quadratic": 246.3401674255148,
+          "gaia": 134.55299360758175
+        },
+        {
+          "campaign": "2024\u201325",
+          "sectors": 8,
+          "gaia_scale_seconds": 186.70546310143666,
+          "linear": 131.3439840276088,
+          "quadratic": 674.9456464692022,
+          "gaia": 63.79165856529563
+        }
+      ]
+    },
+    "PDCSAP_FLUX-erf": {
+      "eclipses": 128,
+      "sectors": 34,
+      "rms_seconds": {
+        "linear": 98.53101884667431,
+        "quadratic": 96.88275592957953,
+        "gaia": 58.87022727520807
+      },
+      "gaia_scale_seconds": 199.29422136486426,
+      "binary_period_days": 5.490912616398425,
+      "holdouts": [
+        {
+          "campaign": "2018\u201319",
+          "sectors": 5,
+          "gaia_scale_seconds": 214.72321186377624,
+          "linear": 72.75457735480293,
+          "quadratic": 339.0665990156279,
+          "gaia": 113.80481701102215
+        },
+        {
+          "campaign": "2020\u201321",
+          "sectors": 13,
+          "gaia_scale_seconds": 198.92034647692043,
+          "linear": 114.00954308649807,
+          "quadratic": 134.41646486058605,
+          "gaia": 83.80076632267986
+        },
+        {
+          "campaign": "2023",
+          "sectors": 8,
+          "gaia_scale_seconds": 199.8740681859102,
+          "linear": 119.95890142720462,
+          "quadratic": 121.81282162247396,
+          "gaia": 49.34073073926939
+        },
+        {
+          "campaign": "2024\u201325",
+          "sectors": 8,
+          "gaia_scale_seconds": 192.53918471723776,
+          "linear": 179.0177670081532,
+          "quadratic": 319.525970172527,
+          "gaia": 49.07028950972486
+        }
+      ]
+    },
+    "PDCSAP_FLUX-ramp": {
+      "eclipses": 128,
+      "sectors": 34,
+      "rms_seconds": {
+        "linear": 61.56926759162145,
+        "quadratic": 61.563507453334104,
+        "gaia": 50.10782793344024
+      },
+      "gaia_scale_seconds": 90.24283696703503,
+      "binary_period_days": 5.490908500277217,
+      "holdouts": [
+        {
+          "campaign": "2018\u201319",
+          "sectors": 5,
+          "gaia_scale_seconds": 102.33820976120307,
+          "linear": 52.17296618494632,
+          "quadratic": 193.9235304354691,
+          "gaia": 81.6810979175295
+        },
+        {
+          "campaign": "2020\u201321",
+          "sectors": 13,
+          "gaia_scale_seconds": 86.86538845539157,
+          "linear": 78.27282398137164,
+          "quadratic": 86.46108885735322,
+          "gaia": 70.4470183216188
+        },
+        {
+          "campaign": "2023",
+          "sectors": 8,
+          "gaia_scale_seconds": 91.95541763604264,
+          "linear": 65.2032605675547,
+          "quadratic": 75.32708422287831,
+          "gaia": 43.28515154643592
+        },
+        {
+          "campaign": "2024\u201325",
+          "sectors": 8,
+          "gaia_scale_seconds": 93.58190596731896,
+          "linear": 83.41646417899776,
+          "quadratic": 183.85987362286764,
+          "gaia": 52.440162019037146
+        }
+      ]
+    },
+    "SAP_FLUX-erf": {
+      "eclipses": 128,
+      "sectors": 34,
+      "rms_seconds": {
+        "linear": 97.4332298682477,
+        "quadratic": 95.86761503198059,
+        "gaia": 58.257455461780545
+      },
+      "gaia_scale_seconds": 196.99266360669583,
+      "binary_period_days": 5.490912564143991,
+      "holdouts": [
+        {
+          "campaign": "2018\u201319",
+          "sectors": 5,
+          "gaia_scale_seconds": 212.08772653485065,
+          "linear": 68.78040571282764,
+          "quadratic": 320.15345175136997,
+          "gaia": 109.40002907291853
+        },
+        {
+          "campaign": "2020\u201321",
+          "sectors": 13,
+          "gaia_scale_seconds": 194.63618963773914,
+          "linear": 112.5091944982143,
+          "quadratic": 129.89794170526432,
+          "gaia": 80.93541207416945
+        },
+        {
+          "campaign": "2023",
+          "sectors": 8,
+          "gaia_scale_seconds": 199.8206812740343,
+          "linear": 116.16269143611446,
+          "quadratic": 117.13005729056015,
+          "gaia": 49.161605850644385
+        },
+        {
+          "campaign": "2024\u201325",
+          "sectors": 8,
+          "gaia_scale_seconds": 192.41836988145891,
+          "linear": 173.65270083517188,
+          "quadratic": 302.1700155516122,
+          "gaia": 49.941986275335324
+        }
+      ]
+    },
+    "SAP_FLUX-ramp": {
+      "eclipses": 128,
+      "sectors": 34,
+      "rms_seconds": {
+        "linear": 58.82305064182367,
+        "quadratic": 58.80246335562154,
+        "gaia": 46.905554240717194
+      },
+      "gaia_scale_seconds": 89.53646704231707,
+      "binary_period_days": 5.490908389809959,
+      "holdouts": [
+        {
+          "campaign": "2018\u201319",
+          "sectors": 5,
+          "gaia_scale_seconds": 100.29405939558765,
+          "linear": 45.65144071836223,
+          "quadratic": 185.92879870060028,
+          "gaia": 74.20155290384214
+        },
+        {
+          "campaign": "2020\u201321",
+          "sectors": 13,
+          "gaia_scale_seconds": 87.12527657900426,
+          "linear": 74.77585998266385,
+          "quadratic": 82.64689646481011,
+          "gaia": 66.76266310174117
+        },
+        {
+          "campaign": "2023",
+          "sectors": 8,
+          "gaia_scale_seconds": 90.10516476708982,
+          "linear": 62.1128733394028,
+          "quadratic": 71.05648058046431,
+          "gaia": 38.06453384909872
+        },
+        {
+          "campaign": "2024\u201325",
+          "sectors": 8,
+          "gaia_scale_seconds": 94.26000044738632,
+          "linear": 81.89125293494745,
+          "quadratic": 178.2896141388736,
+          "gaia": 51.35402218893728
+        }
+      ]
+    }
+  },
+  "timing_only_fixed_shape_period_search": {
+    "period_days": 948.7083959188325,
+    "periastron_offset_at_reference_cycle": 0.003341546122025266,
+    "equivalent_shift_days": 3.1701528613153855,
+    "rms_seconds": 29.069531407302495
+  },
+  "source_separations_arcsec": [
+    0.2651799694670564,
+    2.749482154892635,
+    3.6671094202402212,
+    2.918405963871988
+  ]
+}

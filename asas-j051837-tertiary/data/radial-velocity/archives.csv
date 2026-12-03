@@ -1,0 +1,7 @@
+name,sha256,url
+rvs-double.parquet,62e1662ff01ebabcebfa5b8af39559b6baa92ecc519168081ae7cdbe85f3f969,https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersDouble/data/region=8100/sector_001/RvsEpochParametersDouble_8100_001_001.parquet
+wave.fits,9befb317a6d37bf8cf031e9ef1ba8a942f2f13786c953348f437aaffadf60f73,https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/WAVE_PHOENIX-ACES-AGSS-COND-2011.fits
+phe4500.fits,b512ae2b604c4b89aa1da422639b37b1e7fc0a89e8d9c0da88955864b4eb0737,https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/PHOENIX-ACES-AGSS-COND-2011/Z-0.0/lte04500-4.50-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits
+phe3600.fits,29c855757a6f3a1ba27da4df2545e19dd218a4c712af9d625d15a3db7058ef10,https://phoenix.astro.physik.uni-goettingen.de/data/HiResFITS/PHOENIX-ACES-AGSS-COND-2011/Z-0.0/lte03600-5.00-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits
+RAVE_20041130_0523m59_070.fits,14603004afb82192102003c22f0cb79a5b542fcbd2d0c3b8d19ffe59d4fd5c37,https://www.rave-survey.org/files/fits/20041130/RAVE_20041130_0523m59_070.fits
+RAVE_20110120_0504m56_128.fits,12f3a90569b56b6c7b6d87ff427c1b5e75b8f079302bd2532a756b061f4f8cf6,https://www.rave-survey.org/files/fits/20110120/RAVE_20110120_0504m56_128.fits
