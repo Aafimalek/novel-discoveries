@@ -1,0 +1,169 @@
+{
+  "amplitude_sensitivity": {
+    "232.4": {
+      "conditional_drift_error_m_s_per_year": 16.08074814530066,
+      "drift_m_s_per_year": -14.773892639453365,
+      "flat_chi2": 2.7336424752457438,
+      "light_time_chi2": 6.162490979762585,
+      "night_floor_m_s": 14,
+      "observed_first_to_last_change_m_s": -19.629275781124306,
+      "predicted_first_to_last_change_m_s": 17.83794927490682
+    },
+    "242.8": {
+      "conditional_drift_error_m_s_per_year": 16.08074814530066,
+      "drift_m_s_per_year": -5.23267266653092,
+      "flat_chi2": 3.8758559370338146,
+      "light_time_chi2": 5.968238403769684,
+      "night_floor_m_s": 14,
+      "observed_first_to_last_change_m_s": -0.631767303282686,
+      "predicted_first_to_last_change_m_s": 17.83794927490682
+    }
+  },
+  "comparisons": [
+    {
+      "conditional_drift_error_m_s_per_year": 4.477001276218621,
+      "drift_m_s_per_year": -16.653057871065595,
+      "flat_chi2": 37.950035886774316,
+      "light_time_chi2": 85.80223214353273,
+      "night_floor_m_s": 0,
+      "observed_first_to_last_change_m_s": -10.130521542210772,
+      "predicted_first_to_last_change_m_s": 17.83794927490682
+    },
+    {
+      "conditional_drift_error_m_s_per_year": 10.023332661108665,
+      "drift_m_s_per_year": -11.302056322714217,
+      "flat_chi2": 7.79346424184876,
+      "light_time_chi2": 15.377545699164664,
+      "night_floor_m_s": 8,
+      "observed_first_to_last_change_m_s": -10.130521542210772,
+      "predicted_first_to_last_change_m_s": 17.83794927490682
+    },
+    {
+      "conditional_drift_error_m_s_per_year": 16.08074814530066,
+      "drift_m_s_per_year": -10.003282652998168,
+      "flat_chi2": 2.993334278364564,
+      "light_time_chi2": 5.753949763991767,
+      "night_floor_m_s": 14,
+      "observed_first_to_last_change_m_s": -10.130521542210772,
+      "predicted_first_to_last_change_m_s": 17.83794927490682
+    },
+    {
+      "conditional_drift_error_m_s_per_year": 22.398901885337814,
+      "drift_m_s_per_year": -9.578789962778497,
+      "flat_chi2": 1.5349328033911445,
+      "light_time_chi2": 2.9264461604586556,
+      "night_floor_m_s": 20,
+      "observed_first_to_last_change_m_s": -10.130521542210772,
+      "predicted_first_to_last_change_m_s": 17.83794927490682
+    }
+  ],
+  "measurements": [
+    {
+      "bjd_tdb": 2460569.683045,
+      "error_m_s": 7.8,
+      "rv_m_s": 58682.91
+    },
+    {
+      "bjd_tdb": 2460569.697443,
+      "error_m_s": 7.85,
+      "rv_m_s": 58676.02
+    },
+    {
+      "bjd_tdb": 2460569.711845,
+      "error_m_s": 7.46,
+      "rv_m_s": 58677.9
+    },
+    {
+      "bjd_tdb": 2460583.63488,
+      "error_m_s": 10.02,
+      "rv_m_s": 58237.1
+    },
+    {
+      "bjd_tdb": 2460583.64914,
+      "error_m_s": 8.53,
+      "rv_m_s": 58248.37
+    },
+    {
+      "bjd_tdb": 2460583.66326,
+      "error_m_s": 7.61,
+      "rv_m_s": 58239.47
+    },
+    {
+      "bjd_tdb": 2460896.613021,
+      "error_m_s": 34.79,
+      "rv_m_s": 58324.98
+    },
+    {
+      "bjd_tdb": 2460896.659009,
+      "error_m_s": 7.49,
+      "rv_m_s": 58302.02
+    },
+    {
+      "bjd_tdb": 2460896.67438,
+      "error_m_s": 13.06,
+      "rv_m_s": 58284.99
+    },
+    {
+      "bjd_tdb": 2460924.795286,
+      "error_m_s": 5.87,
+      "rv_m_s": 58259.77
+    },
+    {
+      "bjd_tdb": 2460924.808712,
+      "error_m_s": 6.66,
+      "rv_m_s": 58249.35
+    },
+    {
+      "bjd_tdb": 2460924.823388,
+      "error_m_s": 7.41,
+      "rv_m_s": 58213.55
+    },
+    {
+      "bjd_tdb": 2460924.837647,
+      "error_m_s": 7.11,
+      "rv_m_s": 58239.74
+    },
+    {
+      "bjd_tdb": 2460924.852044,
+      "error_m_s": 7.82,
+      "rv_m_s": 58208.04
+    },
+    {
+      "bjd_tdb": 2460924.866026,
+      "error_m_s": 8.48,
+      "rv_m_s": 58211.14
+    }
+  ],
+  "night_means": [
+    {
+      "exposures": 3,
+      "internal_error_m_s": 4.444078879223575,
+      "mean_btjd": 3569.6978801642913,
+      "rounded_bjd_tdb": 2460570,
+      "systemic_rv_m_s": 58456.15749909743
+    },
+    {
+      "exposures": 3,
+      "internal_error_m_s": 4.9403766016676185,
+      "mean_btjd": 3583.6516243351057,
+      "rounded_bjd_tdb": 2460584,
+      "systemic_rv_m_s": 58477.773248738384
+    },
+    {
+      "exposures": 3,
+      "internal_error_m_s": 6.386888031908936,
+      "mean_btjd": 3896.661135221849,
+      "rounded_bjd_tdb": 2460897,
+      "systemic_rv_m_s": 58472.48064873786
+    },
+    {
+      "exposures": 6,
+      "internal_error_m_s": 2.888925666382411,
+      "mean_btjd": 3924.8250334466984,
+      "rounded_bjd_tdb": 2460925,
+      "systemic_rv_m_s": 58446.02697755522
+    }
+  ],
+  "source": "https://arxiv.org/html/2611.16782v1",
+  "source_sha256": "6e912f26bdf3421f84f6a141f8ee3085ff79eae07d7dd1adfc942705ee84da4d"
+}

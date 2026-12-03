@@ -1,0 +1,38 @@
+[
+  {
+    "sector": 28,
+    "file": "tess2020212050318-s0028-0000000402026209-0190-a_fast-lc.fits",
+    "sha256": "7686fccfa6767a8ce4155f83c742a1de29d017460fff481131cd4be9b2443645",
+    "uri": "mast:TESS/product/tess2020212050318-s0028-0000000402026209-0190-a_fast-lc.fits"
+  },
+  {
+    "sector": 29,
+    "file": "tess2020238165205-s0029-0000000402026209-0193-a_fast-lc.fits",
+    "sha256": "9cee5fbc48d12550745db4a9ac4e25e03c5b8379775bc4159b3f27a9d3505d94",
+    "uri": "mast:TESS/product/tess2020238165205-s0029-0000000402026209-0193-a_fast-lc.fits"
+  },
+  {
+    "sector": 96,
+    "file": "tess2025232030459-s0096-0000000402026209-0293-a_fast-lc.fits",
+    "sha256": "ca27aeb77fe0149d27ea76315d8c4bf53978ac282d9947020ddddc75d9450cb8",
+    "uri": "mast:TESS/product/tess2025232030459-s0096-0000000402026209-0293-a_fast-lc.fits"
+  },
+  {
+    "sector": 103,
+    "file": "tess2026111101500-s0103-0000000402026209-0305-a_fast-lc.fits",
+    "sha256": "6a788a7ddbd6c2d8a0468e3d5e1b3eb06ec99d29b84e5a45ce8447b3bf830a99",
+    "uri": "mast:TESS/product/tess2026111101500-s0103-0000000402026209-0305-a_fast-lc.fits"
+  },
+  {
+    "sector": 105,
+    "file": "tess2026164183000-s0105-0000000402026209-0307-a_fast-lc.fits",
+    "sha256": "cdd3da8630f7c1a47c9f77b1c49c40af0445d46dfeb7605e429e42f93c44d766",
+    "uri": "mast:TESS/product/tess2026164183000-s0105-0000000402026209-0307-a_fast-lc.fits"
+  },
+  {
+    "sector": 106,
+    "file": "tess2026192185000-s0106-0000000402026209-0308-a_fast-lc.fits",
+    "sha256": "d76067ff1729fa32f5c64d8d27edb86266c08897f4caae63e1c1296d5988628a",
+    "uri": "mast:TESS/product/tess2026192185000-s0106-0000000402026209-0308-a_fast-lc.fits"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "catalog": "GaiaSource",
+    "file": "GaiaSource_B11_001_001.parquet",
+    "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/GaiaSource/data/region=B11/sector_001/GaiaSource_B11_001_001.parquet",
+    "bytes": 292488173,
+    "sha256": "f1e7b73f540719d13bf44cbccada93c3685f2a137fee2f2cbc9fc61982db5338"
+  },
+  {
+    "catalog": "NssAccelerationAstro",
+    "file": "NssAccelerationAstro_B11_001_001.parquet",
+    "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssAccelerationAstro/data/region=B11/sector_001/NssAccelerationAstro_B11_001_001.parquet",
+    "bytes": 2037989,
+    "sha256": "9ee158a0608a126ae03eae07332b892914ea6348f38403b79e4e7cfad5b4f38b"
+  },
+  {
+    "catalog": "NssTwoBodyOrbit",
+    "file": "NssTwoBodyOrbit_B11_001_001.parquet",
+    "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/NssTwoBodyOrbit/data/region=B11/sector_001/NssTwoBodyOrbit_B11_001_001.parquet",
+    "bytes": 3784629,
+    "sha256": "51c414572945b57fb3622e5950b75607a545816ed37866d260834510e6272887"
+  },
+  {
+    "catalog": "AllSourceFlags",
+    "file": "AllSourceFlags_B11_001_001.parquet",
+    "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/All-source/AllSourceFlags/data/region=B11/sector_001/AllSourceFlags_B11_001_001.parquet",
+    "bytes": 55335675,
+    "sha256": "bc438b928bb29e82c012e2a1412050e3c5eee1e37b0764a4d1d5bf48fb33be41"
+  }
+]

@@ -1,0 +1,211 @@
+{
+  "distance_pc": 267.206,
+  "phase_readings": {
+    "edge_on_conjunction": {
+      "all_120s": {
+        "chi2": 66.65687659693782,
+        "degrees_of_freedom": 117,
+        "drift_ms_per_year": 2.916939246634188,
+        "formal_error_ms_per_year": 5.22577543653379,
+        "rms_seconds": 33.214258929952166,
+        "rows": 120
+      },
+      "idealized_astrometry": {
+        "examples_by_inclination_degrees": {
+          "30": {
+            "detrended_max_mas": 0.06990212827011623,
+            "detrended_rms_mas": 0.031767164758713586,
+            "semi_major_axis_mas": 0.6776935495045131
+          },
+          "60": {
+            "detrended_max_mas": 0.026735578441925426,
+            "detrended_rms_mas": 0.01144899223217678,
+            "semi_major_axis_mas": 0.3912665532345036
+          },
+          "90": {
+            "detrended_max_mas": 0.013905092839169575,
+            "detrended_rms_mas": 0.004617386319455292,
+            "semi_major_axis_mas": 0.3388467747522565
+          }
+        },
+        "minimum_projected_stellar_axis_au": 0.09054189129445146,
+        "minimum_sky_semimajor_axis_mas": 0.3388467747522565,
+        "uniform_sampling_date_range": [
+          "2014-07-25",
+          "2020-01-20"
+        ]
+      },
+      "leave_one_sector_out": {
+        "103": {
+          "chi2": 55.934453985726634,
+          "degrees_of_freedom": 102,
+          "drift_ms_per_year": 2.917842450048176,
+          "formal_error_ms_per_year": 5.3562940988584,
+          "rms_seconds": 32.81281471377725,
+          "rows": 105
+        },
+        "105": {
+          "chi2": 59.64745245152106,
+          "degrees_of_freedom": 101,
+          "drift_ms_per_year": 2.2146015017912317,
+          "formal_error_ms_per_year": 5.434730149552652,
+          "rms_seconds": 33.219783464478475,
+          "rows": 104
+        },
+        "106": {
+          "chi2": 56.385878962232944,
+          "degrees_of_freedom": 106,
+          "drift_ms_per_year": 2.5281422508176057,
+          "formal_error_ms_per_year": 5.4458277617387,
+          "rms_seconds": 31.986898828068174,
+          "rows": 109
+        },
+        "2": {
+          "chi2": 61.01723686010327,
+          "degrees_of_freedom": 99,
+          "drift_ms_per_year": 13.84193644708953,
+          "formal_error_ms_per_year": 9.761622761084093,
+          "rms_seconds": 34.67995995306527,
+          "rows": 102
+        },
+        "28": {
+          "chi2": 57.36523690039466,
+          "degrees_of_freedom": 103,
+          "drift_ms_per_year": 4.513536872238163,
+          "formal_error_ms_per_year": 5.423448817268038,
+          "rms_seconds": 31.981132241944938,
+          "rows": 106
+        },
+        "29": {
+          "chi2": 61.01755200401283,
+          "degrees_of_freedom": 102,
+          "drift_ms_per_year": 3.640651371124163,
+          "formal_error_ms_per_year": 5.605855519594157,
+          "rms_seconds": 34.0570608410239,
+          "rows": 105
+        },
+        "69": {
+          "chi2": 51.333682549498825,
+          "degrees_of_freedom": 101,
+          "drift_ms_per_year": -1.4214328336779516,
+          "formal_error_ms_per_year": 6.880454331391677,
+          "rms_seconds": 32.04344135403122,
+          "rows": 104
+        },
+        "96": {
+          "chi2": 61.45084803547635,
+          "degrees_of_freedom": 102,
+          "drift_ms_per_year": 2.713879568624545,
+          "formal_error_ms_per_year": 5.249665074754181,
+          "rms_seconds": 34.24978839472506,
+          "rows": 105
+        }
+      }
+    },
+    "printed_eq3": {
+      "all_120s": {
+        "chi2": 66.6134229009846,
+        "degrees_of_freedom": 117,
+        "drift_ms_per_year": -3.7724290214562872,
+        "formal_error_ms_per_year": 5.22577543653379,
+        "rms_seconds": 33.20433208775215,
+        "rows": 120
+      },
+      "idealized_astrometry": {
+        "examples_by_inclination_degrees": {
+          "30": {
+            "detrended_max_mas": 0.0781030154124087,
+            "detrended_rms_mas": 0.03486364021201472,
+            "semi_major_axis_mas": 0.6776935495045131
+          },
+          "60": {
+            "detrended_max_mas": 0.038467707316093,
+            "detrended_rms_mas": 0.01615671000143595,
+            "semi_major_axis_mas": 0.3912665532345036
+          },
+          "90": {
+            "detrended_max_mas": 0.030037059482617423,
+            "detrended_rms_mas": 0.011905251434774977,
+            "semi_major_axis_mas": 0.3388467747522565
+          }
+        },
+        "minimum_projected_stellar_axis_au": 0.09054189129445146,
+        "minimum_sky_semimajor_axis_mas": 0.3388467747522565,
+        "uniform_sampling_date_range": [
+          "2014-07-25",
+          "2020-01-20"
+        ]
+      },
+      "leave_one_sector_out": {
+        "103": {
+          "chi2": 55.89010598436271,
+          "degrees_of_freedom": 102,
+          "drift_ms_per_year": -3.767775684138284,
+          "formal_error_ms_per_year": 5.3562940988584,
+          "rms_seconds": 32.8008707397321,
+          "rows": 105
+        },
+        "105": {
+          "chi2": 59.6033262458341,
+          "degrees_of_freedom": 101,
+          "drift_ms_per_year": -4.4767149313900525,
+          "formal_error_ms_per_year": 5.434730149552652,
+          "rms_seconds": 33.208033970251655,
+          "rows": 104
+        },
+        "106": {
+          "chi2": 56.33820940823317,
+          "degrees_of_freedom": 106,
+          "drift_ms_per_year": -4.167181543356682,
+          "formal_error_ms_per_year": 5.4458277617387,
+          "rms_seconds": 31.974566048127315,
+          "rows": 109
+        },
+        "2": {
+          "chi2": 61.02455830589785,
+          "degrees_of_freedom": 99,
+          "drift_ms_per_year": 6.992608031131797,
+          "formal_error_ms_per_year": 9.761622761084093,
+          "rms_seconds": 34.68192011255281,
+          "rows": 102
+        },
+        "28": {
+          "chi2": 57.34609125493903,
+          "degrees_of_freedom": 103,
+          "drift_ms_per_year": -2.1915357662239723,
+          "formal_error_ms_per_year": 5.423448817268038,
+          "rms_seconds": 31.977022455709864,
+          "rows": 106
+        },
+        "29": {
+          "chi2": 60.98279676998205,
+          "degrees_of_freedom": 102,
+          "drift_ms_per_year": -3.0737047335088747,
+          "formal_error_ms_per_year": 5.605855519594157,
+          "rms_seconds": 34.046725954677,
+          "rows": 105
+        },
+        "69": {
+          "chi2": 51.33958385215081,
+          "degrees_of_freedom": 101,
+          "drift_ms_per_year": -7.995471429469137,
+          "formal_error_ms_per_year": 6.880454331391677,
+          "rms_seconds": 32.04495847412719,
+          "rows": 104
+        },
+        "96": {
+          "chi2": 61.398791587889725,
+          "degrees_of_freedom": 102,
+          "drift_ms_per_year": -3.9810624213151597,
+          "formal_error_ms_per_year": 5.249665074754181,
+          "rms_seconds": 34.236781202405446,
+          "rows": 105
+        }
+      }
+    }
+  },
+  "sha256": {
+    "distance": "82a914990c4111b4d9aaeba267af6ae57cda9650c696773123f7f31a576d3040",
+    "timings": "637009f071197871b7d4ba53f9c76bbc82720d75e2d69b095fe52d32c95dc88f"
+  }
+}
