@@ -34,6 +34,7 @@ The first seven records archive the 3 December 2026 [merged research snapshot](h
 | [Testing Orbital Fits on Held-Out Gaia DR4 Astrometry of HD 111232 and HD 175167](gaia-orbit-disagreements/paper/gaia-orbits.pdf) | Preprint | [10.5281/zenodo.24774582](https://doi.org/10.5281/zenodo.24774582) | Held-out Gaia fits; the long outer period of HD 111232 remains poorly constrained. |
 | [A 41.084421-day eclipse ephemeris for HD 42730 from TESS](hd-42730-eclipsing-binary/paper/hd-42730.pdf) | Preprint | [10.5281/zenodo.24774705](https://doi.org/10.5281/zenodo.24774705) | Five TESS eclipses yield the ephemeris; the orbital interpretation is model-dependent. |
 | [Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry](hip66074-mass/paper/hip66074.pdf) | Preprint | [10.5281/zenodo.24774733](https://doi.org/10.5281/zenodo.24774733) | Under the tested models, the data disfavor 3–7 Jupiter masses; precise mass remains uncertain. |
+| [Independent Eclipse-Timing Evidence for a Tertiary Orbit around ASAS J051837−5803.2](asas-j051837-tertiary/paper/asas-tertiary.pdf) | Preprint | [10.5281/zenodo.24778633](https://doi.org/10.5281/zenodo.24778633) | TESS timings support the Gaia tertiary orbit; the outer body's mass remains uncertain. |
 
 
 ## aiXiv
