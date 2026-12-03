@@ -47,7 +47,7 @@ These seven records archive the 3 December 2026 [merged research snapshot](https
 | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
 | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
-| [HD 42730 is a 41-day eclipsing binary](hd-42730-eclipsing-binary/) | Astronomy | Reproducible computation from public NASA TESS data. Five eclipses from 2018 to 2026 give P = 41.084421 d, and centroid and contamination checks place them on the star. A physical two-star model rules out an 82-day circular orbit and gives an eccentric 41.08-day orbit with 0.17 ≲ e ≲ 0.66. Masses await radial velocities (Gaia DR4) |
+| [HD 42730 is a 41-day eclipsing binary](hd-42730-eclipsing-binary/) | Astronomy | Reproducible computation from public NASA TESS data. Five eclipses from 2018 to 2026 give P = 41.084421 d, and centroid and contamination checks place them on the star. Under the stated identical-star and negligible-third-light assumptions, the model disfavors the tested circular 82-day alternative and gives 0.17 ≲ e ≲ 0.66 for a 41-day orbit. The eclipse ephemeris is distinct from the prior Gaia SB2 orbit and automated SPOC detections; masses await radial velocities. |
 
 ## Open problems in progress
 
