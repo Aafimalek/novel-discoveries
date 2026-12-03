@@ -1,0 +1,17 @@
+[
+  {
+    "file": "ukbms-2024.zip",
+    "url": "https://data-package.ceh.ac.uk/data/b9d237fc-5a79-4449-bcee-34c52d87608f.zip",
+    "sha256": "a1df84dbc484574d1cea3ea9ca42f530ba3b4f13d9216b391185479f60e5d8c1"
+  },
+  {
+    "file": "ltmn-weekly.xls",
+    "url": "https://publications.naturalengland.org.uk/file/6589256320155648",
+    "sha256": "6afcc7d03eba0b657ae0e3a0d9da217b88df3ff39da66d7359df7fbb062ead3f"
+  },
+  {
+    "file": "ltmn-visits.xls",
+    "url": "https://publications.naturalengland.org.uk/file/6020843017338880",
+    "sha256": "c23945feb1568b4b60ac139136c485c234699710eae395a104e0be92a958a84d"
+  }
+]

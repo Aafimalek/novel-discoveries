@@ -1,0 +1,18 @@
+name: Verify butterfly phenology
+on:
+  push:
+    paths: ['butterfly-phenology/**', '.github/workflows/verify-butterfly-phenology.yml']
+  pull_request:
+    paths: ['butterfly-phenology/**', '.github/workflows/verify-butterfly-phenology.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python butterfly-phenology/verify_results.py
+      - run: python butterfly-phenology/paper/generate_results.py --check
