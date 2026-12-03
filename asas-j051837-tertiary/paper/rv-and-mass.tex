@@ -1,4 +1,31 @@
 \section{Spectroscopic tests}
+\subsection{High-resolution archival spectrum}
+GALAH DR4 has one HERMES visit matching the Gaia source ID (observation
+171227003101126, 2017 December 27 UTC). Its three 600-second exposures
+were combined into one spectrum per camera. The four cameras have
+resolving power near 28,000 and reported signal-to-noise ratios of
+78--162 per pixel \citep{buder2025,sheinis2015}. We fit the four
+barycentric wavelength spectra with Doppler-shifted, broadened
+PHOENIX templates \citep{husser2013}, masking strong Balmer and
+telluric features. Each camera has independent absorption weights.
+The two-profile fit gives joint velocities of $+39.4$ and
+$-50.2\,\mathrm{km\,s^{-1}}$ for the 4700 and 4400 K templates.
+Separate camera fits give separations between 88.6 and
+$90.7\,\mathrm{km\,s^{-1}}$. The joint separation changes by less than
+$0.6\,\mathrm{km\,s^{-1}}$ when a 4100 K template replaces the cooler one.
+
+In an exploratory fit for a third profile on the lower-velocity side
+of the stronger component, all four cameras place a shoulder between
+$+19.5$ and $+22.1\,\mathrm{km\,s^{-1}}$. Adding a 4400 K dwarf
+template lowers the joint normalized residual RMS from 0.02584 to
+0.02504. A second copy of the brighter component's template fits at
+least as well (RMS 0.02490). Both fits place the additional profile
+within the broader component's line envelope. With one epoch the
+data cannot distinguish a third spectrum from an asymmetric line
+profile. A spectrum taken at the opposite phase of the inner binary
+could separate those explanations.
+
+\subsection{Radial velocities at other epochs}
 RAVE DR6 lists two independent ground-based visits for J051837.6$-$580312,
 on 2004 November 30 and 2011 January 20. The catalog gives single-template
 heliocentric velocities of $-45.33\pm7.03$ and
@@ -36,6 +63,15 @@ the $4.7\,\mathrm{km\,s^{-1}}$ semi-amplitude predicted by the
 preferred timing model. The RV evidence for the outer orbit remains
 inconclusive.
 
+As an independent check of the GALAH separation, we fitted the
+absolute velocity differences for the 15 Gaia transits with
+$|\sin(2\pi\phi)|>0.6$, where $\phi$ is the eclipse phase after the
+light-time correction. The differences cancel any common outer drift
+and are insensitive to Gaia's component ordering. A Student-$t$ fit
+including the velocity covariance gives an inner relative semiamplitude
+of $150.0\,\mathrm{km\,s^{-1}}$, with a conditional profile interval of
+132.0--$170.4\,\mathrm{km\,s^{-1}}$.
+
 \section{Companion mass and nature}
 The preferred timing scale corresponds to $a_{\rm AB}\sin i=0.404$ au
 in a pure light-travel model. Combining the implied mass function
@@ -46,9 +82,23 @@ Using the roughly 90-second ramp timing scale gives
 $0.118\,M_\odot$ for a $1.3\,M_\odot$ inner binary.
 These values illustrate the dependence on the model and assumed inner mass.
 
+At the GALAH epoch the corrected inner phase is 0.3982. For a circular
+orbit the median separation of $89.6\,\mathrm{km\,s^{-1}}$ implies
+$K_{\rm A}+K_{\rm B}=150.0\,\mathrm{km\,s^{-1}}$, in agreement with
+the Gaia velocity differences. The spectroscopic mass relation
+\begin{equation}
+M_{\rm AB}\sin^3 i_{\rm AB} = \frac{P_{\rm AB}(K_{\rm A}+K_{\rm B})^3}{2\pi G}
+\end{equation}
+then gives $1.92\,M_\odot$. Here $i_{\rm AB}$ is the inclination of
+the inner orbit. The exploratory three-profile fit shifts the effective
+velocity of the stronger component, raising this mass scale to
+about $2.3\,M_\odot$. Taking the two-profile result for a nearly edge-on
+inner pair, the preferred eclipse timing gives a conditional outer
+mass of $0.36\,M_\odot$.
+
 For an optically dark companion Gaia's $0.561$ au photocenter
 orbit is the reflex orbit of the inner pair. It gives
-$M_3=0.415\,M_\odot$ at $M_{\rm AB}=1.3\,M_\odot$. In the limit
+$M_3=0.53\,M_\odot$ at $M_{\rm AB}=1.92\,M_\odot$. In the limit
 of zero inner mass, the same orbit requires $25.5\,M_{\rm Jup}$.
 Shifting the semimajor axis, parallax, and period by three formal
 catalog errors in the directions that lower the mass leaves the
@@ -62,10 +112,11 @@ signal \citep{iauplanet2022}.
 With third light fraction $\beta=F_3/(F_{\rm AB}+F_3)$ and mass
 fraction $B=M_3/(M_{\rm AB}+M_3)$, the photocenter semimajor axis is
 $a_{\rm rel}|B-\beta|$ \citep{per2024}. Taking both preferred
-amplitudes at face value and adopting $1.3\,M_\odot$ for the inner
-pair gives $\beta=0.43$, with the photocenter and the tertiary
-on the same side of the barycenter. An ordinary $0.28\,M_\odot$
-dwarf would be much fainter. At the Gaia parallax the observed
+amplitudes at face value gives $\beta=0.38$ at the GALAH inner
+mass scale, with the photocenter and the tertiary on the same side
+of the barycenter. An ordinary $0.36\,M_\odot$ dwarf would be much
+fainter. The fitted GALAH absorption weights do not measure this
+band-integrated light fraction. At the Gaia parallax the observed
 2MASS $K_s=8.418$ gives $M_{K_s}=1.09$ before extinction, 2.66 mag
 brighter than the combined flux of a normal K4 V and K7 V pair
 on the dwarf sequence \citep{skrutskie2006,pecaut2013}. The original
