@@ -1,0 +1,125 @@
+{
+  "calculation": "RTA with published PBE displacements and forces",
+  "input_sha256": "c01de7d3ca1523fd240a44677cf49c74d0d18fde002d83a9f620ccef2f03f40a",
+  "nac": true,
+  "phase": "wurtzite",
+  "phono3py": "4.13.0",
+  "primitive_atoms": 4,
+  "results": [
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        0.5905017598782168,
+        0.5905017598782172,
+        1.2250120531176723,
+        -2.210495160308275e-19,
+        8.768142921622174e-19,
+        -6.685071604633415e-17
+      ],
+      "mesh": [
+        9,
+        9,
+        6
+      ],
+      "natural_isotope_scattering": false,
+      "sampled_modes": 7644,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 0.8020051909580355
+    },
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        0.5878863279823975,
+        0.5878863279823976,
+        1.1678153492237837,
+        -2.2229488273292377e-19,
+        8.773641376151682e-19,
+        -6.65106195849958e-17
+      ],
+      "mesh": [
+        9,
+        9,
+        6
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 7644,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 0.7811960017295263
+    },
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        0.7975945925948221,
+        0.7975945925948227,
+        1.240298070091261,
+        -1.5486061618915227e-18,
+        7.463809949266616e-19,
+        -9.550186474241915e-17
+      ],
+      "mesh": [
+        13,
+        13,
+        8
+      ],
+      "natural_isotope_scattering": false,
+      "sampled_modes": 19548,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 0.9451624184269686
+    },
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        0.7904257186761593,
+        0.79042571867616,
+        1.2292633372108681,
+        -1.4892163567210407e-18,
+        7.456755154713193e-19,
+        -9.46031897488296e-17
+      ],
+      "mesh": [
+        13,
+        13,
+        8
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 19548,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 0.9367049248543958
+    },
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        1.0082421388468297,
+        1.0082421388468301,
+        1.6832958450692481,
+        -2.6525742119502783e-18,
+        4.451045160584055e-19,
+        -1.1155407169613478e-16
+      ],
+      "mesh": [
+        17,
+        17,
+        10
+      ],
+      "natural_isotope_scattering": false,
+      "sampled_modes": 40524,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 1.2332600409209693
+    },
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        0.9973223120582069,
+        0.9973223120582079,
+        1.6463322670713154,
+        -2.5881895632299305e-18,
+        4.383440158673869e-19,
+        -1.1039935888030694e-16
+      ],
+      "mesh": [
+        17,
+        17,
+        10
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 40524,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 1.2136589637292434
+    }
+  ],
+  "temperature_K": 300
+}

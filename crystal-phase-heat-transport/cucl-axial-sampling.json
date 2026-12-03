@@ -1,0 +1,43 @@
+{
+  "more_c_axis_points": {
+    "c_axis_excess_over_cubic_fraction": 0.27406370789306145,
+    "c_axis_w_mk": 1.8258351465432228,
+    "mesh": [
+      17,
+      17,
+      12
+    ],
+    "trace_mean_w_mk": 1.2751007593421348
+  },
+  "natural_isotope_only_repeat": {
+    "c_axis_excess_over_cubic_fraction": 0.149170485005798,
+    "c_axis_w_mk": 1.646853173742407,
+    "mesh": [
+      17,
+      17,
+      10
+    ],
+    "trace_mean_w_mk": 1.2137931926278676
+  },
+  "paired_run_wurtzite": {
+    "c_axis_excess_over_cubic_fraction": 0.1488069974882673,
+    "c_axis_w_mk": 1.6463322670713154,
+    "mesh": [
+      17,
+      17,
+      10
+    ],
+    "trace_mean_w_mk": 1.2136589637292434
+  },
+  "relative_change_c_axis_when_10_to_12": 0.10868119614700467,
+  "relative_repeat_difference_c_axis": 0.00031640433800061984,
+  "zincblende_reference": {
+    "c_axis_w_mk": 1.4330799435160382,
+    "mesh": [
+      17,
+      17,
+      17
+    ],
+    "trace_mean_w_mk": 1.4330799435160382
+  }
+}

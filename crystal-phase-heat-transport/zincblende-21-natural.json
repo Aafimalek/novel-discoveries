@@ -1,0 +1,30 @@
+{
+  "calculation": "RTA with published PBE displacements and forces",
+  "input_sha256": "a15a8f3c027c4b90df480e28b1f78a77099c4885b5eddf2da8bc5478cdcdd339",
+  "nac": true,
+  "phase": "zincblende",
+  "phono3py": "4.13.0",
+  "primitive_atoms": 2,
+  "results": [
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        1.5150587891374558,
+        1.515058789137456,
+        1.5150587891374558,
+        -4.008224691181513e-17,
+        -2.085807229270762e-21,
+        3.9142214739227676e-17
+      ],
+      "mesh": [
+        21,
+        21,
+        21
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 56646,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 1.5150587891374558
+    }
+  ],
+  "temperature_K": 300
+}

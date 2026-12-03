@@ -1,0 +1,31 @@
+{
+  "backend": "Rust",
+  "calculation": "RTA with published PBEsol displacements and forces",
+  "input_sha256": "559ed6844b8deeb8579dcfeac3a5d769a7b5fc96e49e6b471f35a51265e412fb",
+  "nac": true,
+  "phase": "wurtzite",
+  "phono3py": "4.13.0",
+  "primitive_atoms": 4,
+  "results": [
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        1.3576855534765269,
+        1.357685553476527,
+        2.272163444613765,
+        -2.2862228877784947e-18,
+        2.514645167913356e-19,
+        -1.5940031101880048e-16
+      ],
+      "mesh": [
+        23,
+        23,
+        15
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 99540,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 1.6625115171889397
+    }
+  ],
+  "temperature_K": 300
+}

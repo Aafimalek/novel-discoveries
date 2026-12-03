@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "ac7d32d4c02ff62503527e7d98248ed5134aa55b4f1e5185255300d20ef7a06d",
+  "cells": {
+    "CuCl_data/TE-kappa-dft-300/iter.008/infile.ucposcar": {
+      "international": "F-43m",
+      "lattice_scale_angstrom": 5.32,
+      "primitive_atoms": 2,
+      "space_group": 216,
+      "volume_per_atom_angstrom3": 18.821096000000004
+    },
+    "CuCl_data/kappa-dft-300/iter.008/infile.ucposcar": {
+      "international": "F-43m",
+      "lattice_scale_angstrom": 5.296819634644,
+      "primitive_atoms": 2,
+      "space_group": 216,
+      "volume_per_atom_angstrom3": 18.576143925423715
+    }
+  },
+  "spglib_version": "2.8.0"
+}

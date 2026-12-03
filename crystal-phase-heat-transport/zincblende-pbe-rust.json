@@ -1,0 +1,69 @@
+{
+  "backend": "Rust",
+  "calculation": "RTA with published PBE displacements and forces",
+  "input_sha256": "a15a8f3c027c4b90df480e28b1f78a77099c4885b5eddf2da8bc5478cdcdd339",
+  "nac": true,
+  "phase": "zincblende",
+  "phono3py": "4.13.0",
+  "primitive_atoms": 2,
+  "results": [
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        0.7939591899785462,
+        0.7939591899785462,
+        0.7939591899785462,
+        -2.3263779161806367e-17,
+        -4.272844638331866e-21,
+        2.3205019634616647e-17
+      ],
+      "mesh": [
+        9,
+        9,
+        9
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 4590,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 0.7939591899785462
+    },
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        1.092077638171211,
+        1.092077638171211,
+        1.092077638171211,
+        -3.0168077421434366e-17,
+        3.830612594862884e-21,
+        3.034252725830382e-17
+      ],
+      "mesh": [
+        13,
+        13,
+        13
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 13614,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 1.092077638171211
+    },
+    {
+      "kappa_w_mk_xx_yy_zz_yz_xz_xy": [
+        1.432589195199231,
+        1.4325891951992304,
+        1.432589195199231,
+        -4.004378161896727e-17,
+        -9.602039901458796e-21,
+        3.906107485632313e-17
+      ],
+      "mesh": [
+        17,
+        17,
+        17
+      ],
+      "natural_isotope_scattering": true,
+      "sampled_modes": 30198,
+      "sampled_modes_below_minus_0_05_thz": 0,
+      "trace_mean_w_mk": 1.432589195199231
+    }
+  ],
+  "temperature_K": 300
+}

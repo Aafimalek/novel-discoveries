@@ -1,0 +1,14 @@
+{
+  "wurtzite": {
+    "landing": "https://mdr.nims.go.jp/concern/datasets/v692td267",
+    "archive_url": "https://mdr.nims.go.jp/download_all/v692td267.zip",
+    "archive_sha256": "95be8206a5aac293dc04fc8b849767ab3601567fceb5e95d4e0febe90fabe68c",
+    "yaml_sha256": "559ed6844b8deeb8579dcfeac3a5d769a7b5fc96e49e6b471f35a51265e412fb"
+  },
+  "zincblende": {
+    "landing": "https://mdr.nims.go.jp/concern/datasets/2z10wx073",
+    "archive_url": "https://mdr.nims.go.jp/download_all/2z10wx073.zip",
+    "archive_sha256": "158d1b7d73511e0af7842ab0e682e74c3b09d26d1f5c39faa5603cac322fb879",
+    "yaml_sha256": "4e3ed0876a379f267e4b6636010364550bc5cedc1c4235ed090394c74b885a67"
+  }
+}
