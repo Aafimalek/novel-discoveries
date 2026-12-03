@@ -64,7 +64,7 @@ Recorded outputs: [`verification/naive_output.txt`](verification/naive_output.tx
 
 ## How it was found (reproducible computation)
 
-1. **Sequential LP with fixed witnesses** ([`search/lp_polish.py`](search/lp_polish.py)). This step starts from Gölz's 78/79 instance and normalizes each agent's total to 1. Every allocation gets a witness $(i,j,T)$ that is minimal at the current valuations. With the witnesses fixed, "$\alpha(X)\le a$ for every allocation" is linear in the valuations, so the step bisects on $a$ with an LP, then re-chooses witnesses and repeats. Each round cannot increase the true value. Starting from the 78/79 instance it converges to $\approx 0.98701857$ ([log](search/lp_polish_from_golz_78_79.log)):
+1. **Sequential LP with fixed witnesses** ([`search/lp_polish.py`](search/lp_polish.py)). This step starts from Gölz's 78/79 instance and normalizes each agent's total to 1. Every allocation gets a witness $(i,j,T)$ that is minimal at the current valuations. With the witnesses fixed, "$\alpha(X)\le a$ for every allocation" is linear in the valuations, so the step bisects on $a$ with an LP, then re-chooses witnesses and repeats. Each round cannot increase the true value. Starting from the 78/79 instance it converges to $\approx 0.98701857$ ([log](search/lp_polish_from_golz_78_79.txt)):
    ```sh
    python3 search/lp_polish.py "[[1,3,4,5,8,14,16,18,23],[10,2,15,6,8,22,31,30,32],[14,2,22,13,15,27,42,38,48]]" 12
    ```
@@ -77,7 +77,7 @@ Recorded outputs: [`verification/naive_output.txt`](verification/naive_output.tx
 
 Versions: Python 3.13.18, SciPy 1.18.1 (HiGHS), NumPy 2.5.3, OR-Tools 9.15.6755. The LP step uses floating point, so its output may vary slightly across versions. The claim rests only on the exact checkers.
 
-**Observation (reproducible computation, not a proof).** Running the same LP polish from Gölz's *other* instance (the 186/187 one) converges to the same value, $\approx 0.9870185700$ ([log](search/lp_polish_from_golz_main.log)). Both published 3-agent, 9-good instances therefore lead to one local barrier near $1 - 1/77.03$. Exact integer instances can approach it but were only pushed to $1223/1239$ here. Whether a different structure, more goods or more agents can go substantially lower is open.
+**Observation (reproducible computation, not a proof).** Running the same LP polish from Gölz's *other* instance (the 186/187 one) converges to the same value, $\approx 0.9870185700$ ([log](search/lp_polish_from_golz_main.txt)). Both published 3-agent, 9-good instances therefore lead to one local barrier near $1 - 1/77.03$. Exact integer instances can approach it but were only pushed to $1223/1239$ here. Whether a different structure, more goods or more agents can go substantially lower is open.
 
 ## Novelty search
 
