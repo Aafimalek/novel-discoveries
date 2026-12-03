@@ -15,7 +15,7 @@ Cite the version-specific [Zenodo](https://zenodo.org) DOI for each paper or rep
 | Paper | Version | Zenodo DOI | Other preprint links |
 | --- | --- | --- | --- |
 | The minimum size of a maximal partial arrangement of Euler's 36 officers | v2 | [10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) | [2612.00664](https://aixiv.online/abs/2612.00664) · [PDF](https://aixiv.online/pdf/2612.00664) |
-| A proof of Fink's conjecture on recursive divisors | v2 | [10.5281/zenodo.24741727](https://doi.org/10.5281/zenodo.24741727) | [2612.00665](https://aixiv.online/abs/2612.00665) · [PDF](https://aixiv.online/pdf/2612.00665) |
+| A proof of Fink's conjecture on recursive divisors | v2 | [10.5281/zenodo.24741727](https://doi.org/10.5281/zenodo.24741727) | [2612.00665](https://aixiv.online/abs/2612.00665) · [PDF](https://aixiv.online/pdf/2612.00665) · [Hexagon:2612.00295v1](https://hexagonmath.org/2612.00295v1) |
 | A lower bound of 149 for nine separated subset sums | v2 | [10.5281/zenodo.24741752](https://doi.org/10.5281/zenodo.24741752) | [2612.00666](https://aixiv.online/abs/2612.00666) · [PDF](https://aixiv.online/pdf/2612.00666) |
 | A gap above the n²/3 bound for maximal orthogonal partial Latin squares | v2 | [10.5281/zenodo.24741786](https://doi.org/10.5281/zenodo.24741786) | [2612.00668](https://aixiv.online/abs/2612.00668) · [PDF](https://aixiv.online/pdf/2612.00668) |
 | Pair-block closure in the one-isolate case | v2 | [10.5281/zenodo.24741675](https://doi.org/10.5281/zenodo.24741675) | [2612.00669](https://aixiv.online/abs/2612.00669) · [PDF](https://aixiv.online/pdf/2612.00669) |
