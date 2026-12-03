@@ -68,6 +68,7 @@ def main(args):
             section = next(hdu for hdu in hdul if hdu.data is not None and hdu.data.ndim == 2)
             header = section.header
             fwhm = float(header["SEEING"])/float(header["PIXSCALE"])
+            maglim = float(header["MAGLIM"])
             if not 1.2 <= fwhm <= 8:
                 rejected.append({**provenance, "reason": "seeing outside 1.2–8 pixels"})
                 continue
@@ -86,15 +87,23 @@ def main(args):
         band = KEY.fullmatch(path.stem)[2]
         nights[band, date[:10]].append(standardized)
         exposures.append({**provenance, "utc": date, "band": band,
-                          "position_deg": [ra, dec], "score": float(standardized[0])})
+                          "position_deg": [ra, dec], "score": float(standardized[0]), "header_maglim": maglim})
     means = {}
     summary = {}
+    depths = {}
     for band in ("zg", "zr", "zi"):
         means[band] = {date: np.mean(scores, axis=0).tolist()
                        for (key, date), scores in sorted(nights.items()) if key == band}
         data = list(means[band].values())
         summary[band] = {name: summarize(subset) for name, subset in
                          (("all", data), ("odd_nights", data[::2]), ("even_nights", data[1::2])) if subset}
+        # Ideal inverse-variance stack of the science-image limits, before subtraction noise.
+        maglimits = np.array([row["header_maglim"] for row in exposures if row["band"] == band])
+        if len(maglimits):
+            depths[band] = {
+                "median_single_image_maglim": float(np.median(maglimits)),
+                "ideal_science_stack_maglim": float(23+1.25*np.log10(np.sum(10**(.8*(maglimits-23))))),
+            }
     table = Table.read(args.archive, format="ascii.ipac")
     matches = {tuple(row[name] for name in ("filefracday", "field", "ccdid", "qid", "filtercode", "imgtypecode"))
                for row in table}
@@ -112,9 +121,11 @@ def main(args):
         "target_and_control_offsets_arcsec": grid.tolist(),
         "night_scores": means,
         "summary": summary,
+        "header_depth_benchmark": depths,
     }
     args.output.write_text(json.dumps(output, sort_keys=True, indent=2)+"\n", encoding="utf-8")
     print(len(files), len(exposures), len(rejected), summary)
+    print("Science-image header depths", depths)
 
 
 if __name__ == "__main__":

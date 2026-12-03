@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 import json
-from math import hypot, isclose
+from math import hypot, isclose, log10
 from pathlib import Path
 from statistics import mean, median
 
@@ -55,6 +55,12 @@ def verify(raw_dir):
     for band, ranks in evidence["summary"].items():
         night_scores = evidence["night_scores"][band]
         usable = [row for row in evidence["exposures"] if row["band"] == band]
+        limits = [row["header_maglim"] for row in usable]
+        assert all(18 < limit < 22 for limit in limits)
+        depth = evidence["header_depth_benchmark"][band]
+        assert isclose(depth["median_single_image_maglim"], median(limits), abs_tol=1e-12)
+        assert isclose(depth["ideal_science_stack_maglim"],
+                       23+1.25*log10(sum(10**(.8*(limit-23)) for limit in limits)), abs_tol=1e-12)
         by_date = {row["utc"][:10] for row in usable}
         assert set(night_scores) == by_date
         vectors = [night_scores[day] for day in sorted(by_date)]
@@ -72,7 +78,7 @@ def verify(raw_dir):
             assert result["controls_at_or_above_target"] == sum(c >= means[0] for c in controls)
             assert isclose(result["target_robust_z"], (means[0]-control_center)/control_noise, abs_tol=1e-12)
             assert result["target_robust_z"] < 1.3
-    print("VERIFIED: 215 MOST entries, 59 retrieved ZTF cutouts, and nine fixed-track control comparisons")
+    print("VERIFIED: 215 MOST entries, 59 retrieved ZTF cutouts, nine fixed-track comparisons, and header depths")
 
 
 if __name__ == "__main__":

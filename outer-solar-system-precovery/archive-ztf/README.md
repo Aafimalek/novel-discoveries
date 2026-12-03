@@ -12,7 +12,7 @@ The measurement fits a Gaussian with the FITS seeing and a local constant backgr
 | r | 16 | 52 / 112 |
 | i | 7 | 34 / 112 |
 
-No band yielded a repeatable excess. The largest target excess over the control median in any full or split stack was **1.25 control-scale units**. These are local relative scores. The search leaves the other 156 quadrants untested, provides no calibrated magnitude limit, and does not settle the single-exposure DECam candidate.
+No band yielded a repeatable excess. The largest target excess over the control median in any full or split stack was **1.25 control-scale units**. The FITS science-image limits, combined assuming independent noise and optimal weights, give ideal benchmarks of **22.76 g**, **22.38 r**, and **21.52 i**. These estimates describe the science-image noise before subtraction. The other 156 quadrants and the actual completeness of the difference-image search remain untested. The DECam source remains a single-exposure candidate. [ZTF image metadata](https://irsa.ipac.caltech.edu/onlinehelp/ztf/ztf/results.html)
 
 ## Replay
 
