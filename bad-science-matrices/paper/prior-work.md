@@ -1,0 +1,24 @@
+# Prior-work audit
+
+**Claim assessed on 4 December 2026.** Global optimality of Steinerberger’s candidate values for real unit-row matrices of orders 6, 7 and 8, with an upper bound that also applies to differing numbers of rows and columns from 4 through 8. A prior proof could appear either as the matrix theorem or as a sharp bound for the positive part of a Rademacher sum at $t=2\sqrt3-2$. The finite centroid table serves as verification data and carries no priority claim of its own.
+
+## The named problem
+
+- Steinerberger gives explicit candidate matrices and lower bounds for orders 6, 7 and 8 in §§2.6–2.8. The order-eight example is attributed to Kunisky. His original estimates already establish attainability of all three numerical values. [Bad Science Matrices](https://arxiv.org/pdf/2402.03205)
+- Albors, Bhatti, Ganjoo, Guo, Kunisky, Mukherjee, Stepin and Zeng prove that winning rows align with signed sums of vertices. Their paper reports verified optima through order 4 and also studies rectangular matrices and constructions. The matrix formulation, cell-sum method and use of structured lower-bound examples precede this work. [Journal article](https://doi.org/10.2140/involve.2026.19.443) · [Author manuscript](https://arxiv.org/abs/2408.00933)
+- Sinha interprets the problem using centroidal partitions and level-one Fourier weight and studies asymptotic behavior. [The Structure of Extremal Bad Science Matrices](https://arxiv.org/abs/2509.10580)
+- The October 2026 trureturing work proves the five-dimensional optimum by an affine bound on cell-sum lengths. Its account explicitly leaves optimality in dimensions at least six open. We use the eight-cube analogue and compute the necessary finite bounds by two different methods. [Five-dimensional theorem and limitations](https://the-omega-institute.github.io/trureturing-mdbook/Problems/albors-et-al-2024-bad-science-matrix-five.html)
+
+## Equivalent formulations searched
+
+**Coding theory and Fourier analysis.** For $m$ distinct sign vectors,
+$$\left\|\sum_{x\in S}x\right\|^2= d m^2-4\sum_{\{x,y\}\subset S}d_H(x,y).$$
+Thus computing a single table entry is a minimum-average-Hamming-distance problem on a binary code and, after normalization, a maximum level-one Fourier-weight problem at fixed density. Searches included both formulations. Yu and Tan give bounds on average distance; Yu treats first-level weight and eventual Gaussian stop-loss domination; Fang and Huang establish a density-$1/8$ result. A fixed-density estimate alone does not cover the cell sizes in the matrix upper bound. [Yu and Tan](https://arxiv.org/abs/1910.09416) · [Yu](https://arxiv.org/abs/2504.02593) · [Fang and Huang](https://arxiv.org/html/2610.40486v1)
+
+**Probability.** We checked sharp Khintchine inequalities, Rademacher stop-loss transforms, extremal expected excess and maximum Rademacher width of an antipodal finite set. Fang and Huang’s Conjecture 3.1 concerns a capped-coefficient bound at normalized threshold $3/2$. A November stop-loss manuscript proves a sharp two-weight inequality on $[1/\sqrt2,1.005]$ and discusses other thresholds. Neither statement supplies the unrestricted eight-coordinate certificate at $2\sqrt3-2$ used here. [Fang and Huang, §3](https://arxiv.org/html/2610.40486v1) · [November manuscript and stated range](https://www.evidencepress.org/releases/rademacher-stop-loss-concave-comparison/)
+
+**Geometry.** We also searched antipodal spherical quantization, optimal line clustering of hypercube vertices and centroidal partitions. Indeed the mean squared distance to the nearest point in $\{\pm a_1,\ldots,\pm a_k\}$ is $d+1-2\beta(A)$ for the unscaled cube and unit rows. This equivalence requires both the antipodal restriction and unit-length codewords.
+
+**Citation and repository checks.** OpenAlex listed three citing works for Steinerberger’s record, one for the Albors et al. journal record and one for Sinha’s record at the time of the audit. The union comprised the latter two papers and *Online Komlós converges to mean curvature flow*. Searches also covered arXiv, web-indexed articles and preprints, trureturing’s published work and GitHub issues, the Albors et al. code repository, and the Novel Discoveries main tree and prior PR titles. [Steinerberger citation record](https://openalex.org/W4391591437) · [Albors et al. citation record](https://openalex.org/W4401978587) · [Sinha citation record](https://openalex.org/W4415090451) · [Authors’ verification repository](https://github.com/alexalbors7/Bad-Science-Matrix-Optimization)
+
+I found no earlier proof of the three square upper bounds under these formulations. This is a dated literature finding; an earlier unindexed proof or an unrecognized consequence of a more general theorem remains possible. Codex (OpenAI) performed the search.

@@ -34,6 +34,7 @@ We push open problems forward in public, one checked step at a time, and credit 
 | :-: | --- | --- | --- |
 | 🏆 | [Euler's 36 officers: the smallest maximal arrangement has 18 officers](euler-36-officers-disconnected/) | Combinatorics | **Solved.** Complete Lean 4 proof (kernel-checked, standard axioms only) and independently replayed SAT certificates. [Citable preprint (v2)](https://doi.org/10.5281/zenodo.24724081) |
 | ✅ | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
+| ✅ | [Exact bad-science matrix optima in dimensions 6, 7 and 8](bad-science-matrices/) | Functional analysis and discrete probability | Computer-assisted upper bounds match Steinerberger's candidate values. Lean verifies the full maximum, including attainment. |
 | ✅ | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
 | ✅ | [PMMS cannot be guaranteed above 1223/1239](pmms-approximation-barrier/) | Fair division | **Certified computation.** All $3^9 = 19683$ allocations of one explicit three-agent, nine-good instance, enumerated by two independent checkers. Improves the previous bound of 78/79 |
 | 🧩 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |

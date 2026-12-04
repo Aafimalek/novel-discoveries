@@ -1,0 +1,41 @@
+name: Verify bad-science matrix optima
+on:
+  pull_request:
+    paths:
+      - 'bad-science-matrices/**'
+      - '.github/workflows/verify-bad-science.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bad-science-matrices
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.17'
+      - run: sha256sum -c SHA256SUMS.txt
+      - run: python -B verification/ideals.py > ideals-replay.txt && diff -u verification/ideals.txt ideals-replay.txt
+      - run: python -B verification/slices.py > slices-replay.txt && diff -u verification/slices.txt slices-replay.txt
+      - run: python -B verification/cone_exact.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: bad-science-matrices/lean
+          auto-config: false
+          use-mathlib-cache: false
+      - name: Build the exact optimum theorem
+        working-directory: bad-science-matrices/lean
+        run: |
+          mapfile -t modules < <(sed -n 's/^import \(Mathlib\..*\)$/\1/p' BadScience/*.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+          lake build BadScience.Certificate
+          lake build BadScience

@@ -1,0 +1,11 @@
+name = "BadScience"
+defaultTargets = ["BadScience"]
+moreLeanArgs = ["-s", "131072"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "BadScience"
