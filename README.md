@@ -83,6 +83,7 @@ The first seven records archive the 3 December 2026 [merged research snapshot](h
 | 🌗 [A 41.084421-day eclipse ephemeris for HD 42730 from TESS](hd-42730-eclipsing-binary/paper/hd-42730.pdf) | Preprint | [10.5281/zenodo.24774705](https://doi.org/10.5281/zenodo.24774705) | Five TESS eclipses yield the ephemeris; the orbital interpretation is model-dependent. |
 | 🪐 [Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry](hip66074-mass/paper/hip66074.pdf) | Preprint | [10.5281/zenodo.24774733](https://doi.org/10.5281/zenodo.24774733) | Under the tested models, the data disfavor 3–7 Jupiter masses; precise mass remains uncertain. |
 | 🌗 [Independent Eclipse-Timing Evidence for a Tertiary Orbit around ASAS J051837−5803.2](asas-j051837-tertiary/paper/asas-tertiary.pdf) | Preprint | [10.5281/zenodo.24778633](https://doi.org/10.5281/zenodo.24778633) | TESS timings support the Gaia tertiary orbit; the outer body's mass remains uncertain. |
+| [Three- and four-vacancy interactions in the triangular Ising antiferromagnet](triangular-ising-vacancies/paper/three-vacancies.pdf) | Preprint | [10.5281/zenodo.24816830](https://doi.org/10.5281/zenodo.24816830) | Written three-vacancy proof and computer-assisted classification of four vacancies; the finite-volume quartic coefficient is −12. |
 
 ## Open problems in progress
 
