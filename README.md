@@ -34,7 +34,7 @@ We push open problems forward in public, one checked step at a time, and credit 
 | :-: | --- | --- | --- |
 | 🏆 | [Euler's 36 officers: the smallest maximal arrangement has 18 officers](euler-36-officers-disconnected/) | Combinatorics | **Solved.** Complete Lean 4 proof (kernel-checked, standard axioms only) and independently replayed SAT certificates. [Citable preprint (v2)](https://doi.org/10.5281/zenodo.24724081) |
 | ✅ | [Fink's conjecture on recursive divisors](fink-conjecture-on-recursive-divisors/) | Number theory | Lean 4 proof, exact check through $10^6$ |
-| ✅ | [Exact bad-science matrix optima in dimensions 6, 7 and 8](bad-science-matrices/) | Functional analysis and discrete probability | Computer-assisted upper bounds match Steinerberger's candidate values. Lean verifies the full maximum, including attainment. |
+| ✅ | [Exact bad-science matrix optima in dimensions 6, 7 and 8](bad-science-matrices/) | Functional analysis and discrete probability | Computer-assisted upper bounds match Steinerberger's candidate values. Lean verifies the full maximum, including attainment. [Citable preprint](https://doi.org/10.5281/zenodo.24831130) |
 | ✅ | [The first sizes above the Latin-square bound](orthogonal-latin-square-gap/) | Combinatorics | Lean 4 gap theorem, written classification, exhaustive checks of examples |
 | ✅ | [PMMS cannot be guaranteed above 1223/1239](pmms-approximation-barrier/) | Fair division | **Certified computation.** All $3^9 = 19683$ allocations of one explicit three-agent, nine-good instance, enumerated by two independent checkers. Improves the previous bound of 78/79 |
 | 🧩 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
@@ -65,6 +65,7 @@ Cite the version-specific [Zenodo](https://zenodo.org) DOI for each paper or rep
 | Balanced pairs in two-arm poset branches | v2 | [10.5281/zenodo.24741704](https://doi.org/10.5281/zenodo.24741704) | [2612.00670](https://aixiv.online/abs/2612.00670) · [PDF](https://aixiv.online/pdf/2612.00670) |
 | Heule’s 510-vertex unit-distance graph | v2 | [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) | [2612.00671](https://aixiv.online/abs/2612.00671) · [PDF](https://aixiv.online/pdf/2612.00671) |
 | Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v2 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667v2](https://aixiv.online/abs/2612.00667v2) · [PDF](https://aixiv.online/pdf/2612.00667v2) · [Hexagon:2612.00213v1](https://hexagonmath.org/2612.00213v1) |
+| A sharp bound for the largest of four to eight normalized sign tests | v1 | [10.5281/zenodo.24831130](https://doi.org/10.5281/zenodo.24831130) | [PDF](https://zenodo.org/records/24831130/files/bad-science-matrices.pdf?download=1) · [LaTeX](bad-science-matrices/paper/bad-science-matrices.tex) |
 
 ### Science preprints and reports
 
