@@ -1,0 +1,58 @@
+\section{Four fixed vacancies}
+Write $T(D)$ for the number of side-two triangles in $D$ and define the irreducible four-site cost in units of $J$ by
+\[
+ C(D)=E(D)/J+N-m-2T(D),\qquad |D|=4 .
+\]
+This subtracts the exact contributions of all proper subsets. Coordinates in Table~\ref{tab:four} use the basis of Section~1.
+
+\paragraph{Classification (computer-assisted).}
+On the same tori, $C(D)=0$ except for the four shapes in Table~\ref{tab:four}, up to translations, rotations and reflections. The last shape contains two side-two triangles but incurs just one penalty of $2J$. Conversely the third shape incurs a new $2J$ penalty despite containing no such triangle. Its single adjacent pair brings its total cost to $3J$.
+\begin{table}[ht]
+\centering
+\caption{All nonzero four-site corrections. The origin is the fourth site in each row. $g$ counts orientations modulo translation.}\label{tab:four}
+\begin{tabular}{lrrrrr}
+Other three vacancies & $m$ & $T$ & $(E-E_{\rm pure})/J$ & $C$ & $g$\\ \hline
+$(0,1),(0,2),(2,0)$   & 2 & 1 & 2 & $-2$ & 6\\
+$(0,1),(1,-1),(1,0)$  & 5 & 0 & 3 & $-2$ & 3\\
+$(0,1),(2,-2),(2,1)$  & 1 & 0 & 3 & $+2$ & 6\\
+$(0,2),(2,-2),(2,0)$  & 0 & 2 & 2 & $-2$ & 3
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.57cm,y=.57cm]
+\foreach \offset/\sites/\labeltext in {
+0/{0/0,0/1,0/2,2/0}/{$-2J$},
+5/{0/0,0/1,1/-1,1/0}/{$-2J$},
+10/{0/0,0/1,2/-2,2/1}/{$+2J$},
+15/{0/0,0/2,2/-2,2/0}/{$-2J$}}{
+  \begin{scope}[shift={(\offset,0)}]
+  \foreach \i in {0,1,2}{\foreach \j in {-2,-1,0,1,2}{
+    \fill[gray!65] ({\i+\j/2},{.866*\j}) circle (1.1pt);}}
+  \foreach \i/\j in \sites{
+    \draw[fill=white,thick] ({\i+\j/2},{.866*\j}) circle (2.7pt);}
+  \node at (1,-2.7) {\labeltext};
+  \end{scope}}
+\end{tikzpicture}
+\caption{The four exceptional arrangements in table order. Circles are missing spins and dots show surrounding lattice sites. Labels give the correction after subtracting all pair and triple contributions.}
+\end{figure}
+
+\paragraph{Local reduction.}
+Join vacancies at lattice graph distance at most two. For a disconnected quartet the possible nontrivial component sizes are $3+1$ or $2+2$, with smaller components covered by the same argument. Freeze two of the three colors with opposite spins and optimize the third color independently at every surviving site. A free spin contributes minus the absolute value of its field. Its field changes only if it touches a deleted frozen spin. No free spin touches holes in two components, and no deleted bond crosses components. The energy shifts in this construction add.
+
+An isolated vacancy costs zero for every free-color choice. For two vacancies of different colors either vacancy color can be free: the single frozen vacancy loses three frozen bonds and its three free neighbors each gain one, except for a deleted neighbor. This gives exactly the adjacency cost. For two vacancies of one color any free color works, since field changes from holes of the same frozen color reinforce. Thus two pairs always have a common admissible free color. For a triple choose the free color supplied by Section~3 (for a triple on at most two colors, freeze the unused negative color and one positive color). These constructions attain the pair and triple prediction. The face and parity lower bounds still apply: a disconnected quartet has at most one fully deleted face, and a side-two triple retains its occupied obstructing triangle when the fourth site is distant. Hence $C=0$ for every disconnected quartet.
+
+\paragraph{Finite verification of connected components.}
+A connected quartet lifts to the plane by following a spanning tree of distance-at-most-two links. Adding any further such link gives a closed walk of length at most eight, shorter than a noncontractible walk. The lift therefore preserves all these links in both directions. One can generate the complete list by growing a singleton three times, each time adjoining a new point within distance two of the existing set. Every connected set has a spanning-tree order of this kind. Canonicalization under the twelve lattice symmetries and translation leaves 127 shapes. The short-walk lifting argument also implies that two equivalent connected placements on a torus lift to equivalent planar placements. In particular a finite connected shape has no nontrivial translation stabilizer on these tori: a stabilizing translation would lift to a translation permuting a finite planar point set.
+
+For each representative the verifier first computes the face bound $-N+m-t$ and rounds up to the allowed energy parity. When $t=0$, equality would force opposite spins on every surviving edge of every one-vacancy triangle. The verifier propagates these relations along their graph. An odd cycle, or three identically forced spins on an occupied elementary triangle, excludes equality and raises the lower bound by two. For the positive row of Table~\ref{tab:four}, the three spins at $(1,0),(2,-1),(2,0)$ are forced equal by these relations. They form an occupied triangle.
+
+The verifier next evaluates actual changed bonds in explicit spin assignments. It tries the three free-color constructions and, where necessary, a stored list of spin reversals from a three-color ground state. Each of the 127 resulting upper bounds equals its lower bound. Each accepted witness has coordinate spans at most ten including the holes, so it produces the same changed-bond sum on every allowed torus of side at least twelve. For $L=9$ the checker instead performs unrestricted periodic row minimization for every representative. This also supplies a separate computational check of the full table. The supplementary Python program and seven short spin lists give the finite part of the proof.
+
+\paragraph{Fourth dilution coefficient.}
+There are $Ng$ placements for each table entry. Their residuals sum to $N(-12)$, so at fixed allowed $L$ the expansion becomes
+\[
+ \frac{\mathbb E_p E(D)}{NJ}=-1+3p^2+4p^3-12p^4+O_L(p^5).
+\]
+Indeed, subtracting the contributions of all single bonds, side-two triples and tabulated quartets leaves a function vanishing on every set of at most four vacancies. Its expectation starts at fifth order. This argument makes no exchange of the zero-dilution and infinite-volume limits.

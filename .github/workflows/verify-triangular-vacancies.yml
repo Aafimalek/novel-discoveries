@@ -1,0 +1,24 @@
+name: Verify triangular vacancy energies
+on:
+  pull_request:
+    paths:
+      - 'triangular-ising-vacancies/**'
+      - '.github/workflows/verify-triangular-vacancies.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: triangular-ising-vacancies
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.17'
+      - run: python -m pip install numpy==2.5.5
+      - run: sha256sum -c SHA256SUMS.txt
+      - run: python verify.py > replay.txt && diff -u verification.txt replay.txt
+      - run: python four_vacancies.py > four-replay.txt && diff -u four-verification.txt four-replay.txt

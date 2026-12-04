@@ -1,0 +1,5 @@
+((0, 0), (0, 1), (0, 2), (2, 0)): fourth-order cost -2 J, 6 orientations
+((0, 0), (0, 1), (1, -1), (1, 0)): fourth-order cost -2 J, 3 orientations
+((0, 0), (0, 1), (2, -2), (2, 1)): fourth-order cost +2 J, 6 orientations
+((0, 0), (0, 2), (2, -2), (2, 0)): fourth-order cost -2 J, 3 orientations
+127 connected classes certified and independently minimized on 9x9; quartic coefficient -12
