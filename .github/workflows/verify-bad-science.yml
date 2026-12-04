@@ -1,0 +1,23 @@
+name: Verify bad-science matrix optima
+on:
+  pull_request:
+    paths:
+      - 'bad-science-matrices/**'
+      - '.github/workflows/verify-bad-science.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bad-science-matrices
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.17'
+      - run: sha256sum -c SHA256SUMS.txt
+      - run: python -B verification/ideals.py > ideals-replay.txt && diff -u verification/ideals.txt ideals-replay.txt
+      - run: python -B verification/slices.py > slices-replay.txt && diff -u verification/slices.txt slices-replay.txt
