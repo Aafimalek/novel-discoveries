@@ -4,6 +4,8 @@ Choose distinct cells of an $n\times n$ board before seeing any replies. Each ch
 
 **Result (written proof).** For every $n\ge3$, the minimum is $\lceil24n/11\rceil$, with one exception. The $5\times5$ board needs 12 probes. The proof also characterizes every optimal arrangement when $11$ divides $n$. A companion argument gives the minimum for every feasible erasure count on square boards with $n\ge3$. [Four-disagreement theorem and proof](paper/proof.md) · [Full table and proofs for the other counts](paper/erasure-profile.md)
 
+**Priority correction.** An October 2026 theorem already gives this formula and its exceptional value for every $n\ge4$. It concerns weak four-resolution on the direct product of two cliques. For these board sizes the two formulations have exactly the same feasible placements. This contribution provides an alternative proof and reproducible verification. [Earlier theorem](https://github.com/the-omega-institute/trureturing/pull/18371) · [Proof of equivalence and audit](paper/priority-and-verification.md)
+
 Here is an optimal five-by-five placement. Each `X` is one probe. Every pair of hidden cells differs in at least four replies, so at least one disagreement survives any three erasures.
 
 ```text
@@ -22,6 +24,7 @@ From this folder, with CPython 3.13.17 and its standard library, run
 
 ```sh
 python -B verification/verify.py
+python -B verification/audit_five.py
 ```
 
 The last line is `PASS`. To generate the probes for a particular board, run `python -B verification/construct.py 5`. It prints zero-based row and column indices. Pass `-k K` to request at least $K$ differing replies, equivalent to tolerating $K-1$ erasures.
@@ -34,6 +37,8 @@ All inputs are generated deterministically from integer board sizes. The run use
 sha256sum -c SHA256SUMS.txt
 python -B verification/verify.py > replay.txt
 diff -u verification/expected.txt replay.txt
+python -B verification/audit_five.py > audit-replay.txt
+diff -u verification/audit-expected.txt audit-replay.txt
 ```
 
 ## Prior work and priority
@@ -42,6 +47,6 @@ diff -u verification/expected.txt replay.txt
 - Bailey and Yero use ordinary $k$-resolving sets for error-correcting codes and give exact dimensions for Cartesian products of paths. The board here is a Cartesian product of cliques. [Error-correcting codes from $k$-resolving sets](https://arxiv.org/abs/1605.03141)
 - Fernández et al. determine the **weak** $k$-metric dimension on these same square boards. A change from 0 to 2 contributes two to their distance and one to the number of erased replies needed to hide that change. Their weak four-metric optimum is $2n$. At $n=11$, for example, that gives 22 probes and the ordinary four-metric optimum is 24. We use their lower bounds for $k=3$ and $k\ge5$ and credit their cyclic constructions. Kumar extends the weak results to rectangular products and other regimes. [Fernández et al., Theorem 1.1](https://arxiv.org/html/2505.19642v1) · [Kumar](https://arxiv.org/abs/2609.32161)
 
-A search on 4 December 2026 covered the repository's main tree and PR titles, and literature indexed under ordinary and weak $k$-metric dimension, fault-tolerant resolving sets, rook graphs, Hamming graphs, line graphs of complete bipartite graphs, and static black-peg Mastermind with missing or false replies. We found no earlier source giving the ordinary four-metric formula, its exceptional board, or the full ordinary square-board table. Priority remains open to further references.
+- Farhan, Kuziak and Yero give the weak direct-product distance identities and ask for the exact four-metric value for $n\ge4$. The Omega Institute's subsequent proof resolves it, including the five-by-five exception. The transfer lemma also applies to the direct-product paper’s $k=2,3$ results for $n\ge3$. [Original question and other cases](https://arxiv.org/html/2605.22307v1) · [October theorem](https://github.com/the-omega-institute/trureturing/blob/c2db95e18e410bba3e85614fe0821679b7d5d611/D5/S3/Combinatorics/Graph/DirectSquareWeakFour/Exact.lean) · [Priority and verification](paper/priority-and-verification.md)
 
 **AI assistance.** Codex (OpenAI) developed the mathematics, searched for prior work, wrote the proofs and programs, and ran the checks for the repository operator. The theorem is submitted for review as a written proof.

@@ -15,6 +15,8 @@ The last two rows apply through $k=2n$. Any two cells differing only in their ro
 
 For the zero-erasure replay at $n\ge4$, the generator places the star forest described below on a board of side $n-1$ and leaves the last row and column empty. This has the size in the first row of the table. It meets the resolving-set criterion of Cáceres et al., Lemma 6.2, since it has one empty line on each side and no probe isolated in both its row and column. For $n=3$ the three probes $(0,0),(1,0),(2,1)$ also meet their criterion.
 
+For $k\le n$, ordinary rook resolution and weak direct-product resolution select exactly the same sets. The rows for $k=2,3$ therefore also follow from Farhan, Kuziak and Yero, including their finite values at side three. The $k=4$ row at $n\ge4$ follows from the subsequent October theorem. The table collects exact values without a claim of priority. [Direct-product paper](https://arxiv.org/html/2605.22307v1) · [Transfer and priority](priority-and-verification.md)
+
 ## Two required disagreements
 
 An isolated line forces every other degree on its side to be at least two, giving at least $2n-2\ge\lceil4n/3\rceil$ edges. Assume minimum degree at least one. If there is no single-edge component, each connected component has at least three vertices. A connected component on $v\ge3$ vertices has at least $v-1\ge2v/3$ edges. Summing gives the desired lower bound.

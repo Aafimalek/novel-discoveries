@@ -20,3 +20,4 @@ jobs:
           python-version: '3.13.17'
       - run: sha256sum -c SHA256SUMS.txt
       - run: python -B verification/verify.py > replay.txt && diff -u verification/expected.txt replay.txt
+      - run: python -B verification/audit_five.py > audit-replay.txt && diff -u verification/audit-expected.txt audit-replay.txt

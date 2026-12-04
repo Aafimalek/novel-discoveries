@@ -4,6 +4,8 @@ A hidden cell on an $n\times n$ board answers a probe with the number of matchin
 
 **Theorem.** For $n\ge3$ this minimum is $\lceil24n/11\rceil$, except that $\dim_4(K_5\square K_5)=12$. The $2\times2$ board admits no such set, since its two diagonal cells disagree only at those two probes.
 
+**Prior theorem.** For $n\ge4$ the formula, including order five, follows from the October 2026 weak direct-product result. The argument here gives a separate derivation. [Original theorem](https://github.com/the-omega-institute/trureturing/pull/18371) · [Transfer to the erasure model](priority-and-verification.md)
+
 ## Which arrangements work?
 
 Represent each probe $(r,c)$ by an edge of a simple bipartite graph $G$ on the $n$ rows and the $n$ columns. The degree of a vertex counts probes on that line. When the secrets differ only in their row, exactly the probes on those two rows distinguish them. The column case is symmetric. Thus any two degrees on the same side must sum to at least four.

@@ -1,0 +1,9 @@
+3x3: all 512 packed decisions matched literal erasure decoding
+3x3: ordinary rook optimum 7, weak direct-product optimum 6
+4x4: ordinary and weak-direct decisions agree on all 65536 placements
+5x5: ordinary and weak-direct decisions agree on all 33554432 placements
+5x5: classified 33554432 labelled placements
+size 11: 0 valid of 4457400
+size 12: 141100 valid of 5200300
+12-probe witness: all 220 three-erasure patterns distinguish all 25 cells
+PASS
