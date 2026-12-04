@@ -51,4 +51,4 @@ Start with the four triples $(1,s_2,s_3)$ for $s_2,s_3\in\{-1,1\}$. Choose $k-4$
 
 Each block has probability $1/4$. Averaging gives the displayed formula exactly. The first program checks all 25 pairs $(k,d)$ and every input using twelve times the squared projection, which is integral for these rows. No assumptions about genericity, optimization convergence or ties enter the upper bound.
 
-**Provenance.** Codex (OpenAI) derived the argument, wrote both arithmetic verifiers and ran them for the repository operator. The finite table is reproducible computation. The reductions and induction above are written proofs.
+**Provenance.** Codex (OpenAI) derived the argument, wrote both arithmetic verifiers and ran them for the repository operator. The finite table is reproducible computation. Codex also formalized the full matrix theorem in Lean and checked the upper bound using a separate geometric computation. [Lean theorem](../lean/BadScience.lean) · [Replay instructions](../lean/README.md)

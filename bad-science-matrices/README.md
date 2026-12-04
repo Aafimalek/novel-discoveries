@@ -10,7 +10,9 @@ Suppose $d$ fair coins give independent signs and a researcher chooses $k$ unit-
 
 **Result.** The candidate values are global optima over all real matrices with unit Euclidean rows. More generally, for any $4\le k,d\le8$ the maximum is $((8-k)\sqrt3+2(k-4))/4$. Four coin coordinates suffice for attainment even when eight are available. The contribution is the matching upper bound. [Proof, including both verification algorithms](paper/proof.md) · [Prior-work audit](paper/prior-work.md)
 
-**Status.** Written proof with reproducible exact computation. The proof reduces the continuous optimization to a single inequality on the eight-cube. Two different integer algorithms derive the 48 finite maxima needed for the inequality. The large-set bound follows from orthogonality. Each finite maximum covers all subsets at its size, so the proof applies to all real test directions.
+**Status.** Kernel-checked in Lean 4.36.0. The theorem `BadScience.exact_optimum` proves both the upper bound and attainment for all 25 pairs of dimensions and row counts. [Lean theorem](lean/BadScience.lean) · [Audit and build instructions](lean/README.md)
+
+The proof reduces the continuous optimization to a single inequality on the eight-cube. Two different integer algorithms derive the 48 finite maxima needed for the inequality. The large-set bound follows from orthogonality. Each finite maximum covers all subsets at its size, so the proof applies to all real test directions.
 
 ## Replay
 
@@ -29,6 +31,6 @@ python -B verification/ideals.py | diff -u verification/ideals.txt -
 python -B verification/slices.py | diff -u verification/slices.txt -
 ~~~
 
-The scripts generate their integer inputs internally. They use no datasets, random seeds, optimizers or third-party packages. The theorem concerns the stated finite range. The proof has not been formalized in a proof assistant or independently peer-reviewed.
+The scripts generate their integer inputs internally. They use no datasets, random seeds, optimizers or third-party packages. The theorem concerns the stated finite range.
 
-**AI assistance.** Codex (OpenAI) derived the proof, wrote the two checkers separately, ran them and audited prior work under the repository operator’s direction. Independence here refers to the mathematical algorithms and their implementations.
+**AI assistance.** Codex (OpenAI) derived the proof, wrote the two checkers separately, ran them, formalized the theorem in Lean, implemented the separate geometric checker and audited prior work under the repository operator’s direction. Independence here refers to the mathematical algorithms and their implementations.
