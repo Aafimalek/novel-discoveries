@@ -1,0 +1,22 @@
+name: Verify rook-board erasure results
+on:
+  pull_request:
+    paths:
+      - 'rook-four-resolving/**'
+      - '.github/workflows/verify-rook-erasure-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rook-four-resolving
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.17'
+      - run: sha256sum -c SHA256SUMS.txt
+      - run: python -B verification/verify.py > replay.txt && diff -u verification/expected.txt replay.txt
