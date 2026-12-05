@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Odd composite partners at powers of two}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ali Sada asked whether every odd composite integer belongs to a pair of distinct
+odd composites whose sum is a power of two. We give an affirmative answer.
+For any finite set of positive odd integers, one arithmetic progression of
+exponents supplies a larger odd composite partner for each member at once.
+For the fourteen odd composites up to 64, the least common exponent is 31.
+The general argument and the finite minimum are formalized in Lean 4.
+\end{abstract}
+
+\section{A common progression}
+The occurrence question appears in the comments to OEIS A401106 \cite{sada}.
+For example, $9+119=2^7$, with $119=7\cdot17$. The factor 7 can be
+predicted from $2^4-9=7$. Since $2^3\equiv1\pmod7$, every exponent
+$4+3t$, $t\ge1$, gives another composite partner for 9.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge1$, and let $c$ be a positive odd integer with $c+1<2^k$.
+Set $m=2^k-c$. If $T$ is a positive multiple of $\varphi(m)$, then
+for each $j\ge1$ the integer $d=2^{k+Tj}-c$ is an odd composite larger
+than $c$, divisible by $m$.
+\end{theorem}
+\begin{proof}
+The seed difference $m$ is odd and exceeds 1. Euler's theorem gives
+$2^{Tj}\equiv1\pmod m$. Multiplication by $2^k$ yields
+$2^{k+Tj}\equiv 2^k\equiv c\pmod m$, so $m\mid d$.
+Since $2^{k+Tj}\ge 2\cdot2^k$, we have $d\ge 2^k+m>m$ and
+$d>c$. The difference of the even power and odd $c$ is odd.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Given a finite set $S$ of positive odd integers, infinitely many powers of
+two have a larger odd composite complement for every $c\in S$.
+In particular, every odd composite has a distinct odd composite partner.
+\end{corollary}
+\begin{proof}
+Choose $k\ge1$ with $c+1<2^k$ for every $c\in S$.
+Each $\varphi(2^k-c)$ is a positive integer at most $2^k$ and therefore
+divides $T=(2^k)!$. Theorem~\ref{thm:main} applies to the same exponents
+$k+Tj$ for every $c\in S$. These exponents strictly increase with $j$.
+\end{proof}
+
+\newpage
+\section{The first common power for the odd composites up to 64}
+Call an exponent $e\ge0$ admissible if each odd composite $c\le64$ admits
+a distinct odd composite $d$ with $c+d=2^e$. This finite question measures
+how early simultaneous partners actually occur.
+
+\begin{theorem}\label{thm:finite}
+The smallest admissible exponent is $31$.
+\end{theorem}
+\begin{proof}
+For existence, the table gives a proper divisor $p$ of $2^{31}-c$ for each
+eligible $c$. All these complements are odd and larger than $c$.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$c$ &9&15&21&25&27&33&35\\
+$p$ &7&5843&47&79&14741&5&3\\
+\midrule
+$c$ &39&45&49&51&55&57&63\\
+$p$ &41&1187&1657&7&59&11&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $0\le e\le6$, the complement of 63 is at most 1. For $7\le e\le30$,
+take $c$ from the following rows. In each column $2^e-c$ is prime.
+\begin{center}\small
+\begin{tabular}{r*{8}{r}}
+\toprule
+$e$&7&8&9&10&11&12&13&14\\
+$c$&15&15&9&15&9&39&21&15\\
+\midrule
+$e$&15&16&17&18&19&20&21&22\\
+$c$&49&15&9&33&27&27&9&27\\
+\midrule
+$e$&23&24&25&26&27&28&29&30\\
+$c$&15&33&39&27&39&57&33&35\\
+\bottomrule
+\end{tabular}
+\end{center}
+Primality in these 24 cases can be checked by trial division up to
+$\lfloor\sqrt{2^e-c}\rfloor$. The accompanying script reproduces the
+tables by this test. Lean uses Lucas primality certificates for the larger
+witnesses and checks the admissibility predicate
+directly for $e=31$ and its failure for all smaller natural exponents.
+\end{proof}
+
+\paragraph{Scope and verification.}
+The modular periodicity used here is classical and also appears in work
+on the density of composite shifted exponentials \cite[Sec.~1.2]{jt}.
+The present note answers Sada's occurrence question and supplies an exact
+finite minimum. The public search accompanying the proof found no earlier
+answer to that question or report of this minimum. Priority remains open.
+OpenAI Codex assisted with the literature search, proof construction,
+formalization, numerical checks and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{sada} A.~Sada, \emph{OEIS A401106}, 2026.
+\url{https://oeis.org/A401106}.
+\bibitem{jt} O.~J\"arviniemi and J.~Ter\"av\"ainen,
+\emph{Composite values of shifted exponentials}, Adv. Math. (2023).
+\href{https://doi.org/10.1016/j.aim.2023.109187}{doi:10.1016/j.aim.2023.109187}.
+\end{thebibliography}
+\end{document}
