@@ -1,0 +1,11 @@
+name = "OddCompositePartners"
+defaultTargets = ["OddCompositePartners"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "OddCompositePartners"
+roots = ["Partners", "SmallestPower", "Bounds", "ProfileTools", "Profile"]

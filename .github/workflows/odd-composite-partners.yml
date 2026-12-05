@@ -1,0 +1,30 @@
+name: Odd composite partners
+
+on:
+  pull_request:
+    paths:
+      - 'odd-composite-partners/**'
+      - '.github/workflows/odd-composite-partners.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'odd-composite-partners/**'
+      - '.github/workflows/odd-composite-partners.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archived files and independently search for the minimum
+        working-directory: odd-composite-partners
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          python3 verify64.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: odd-composite-partners
