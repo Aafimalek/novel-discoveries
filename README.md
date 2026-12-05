@@ -67,6 +67,8 @@ Cite the version-specific [Zenodo](https://zenodo.org) DOI for each paper or rep
 | Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v2 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667v2](https://aixiv.online/abs/2612.00667v2) · [PDF](https://aixiv.online/pdf/2612.00667v2) · [Hexagon:2612.00213v1](https://hexagonmath.org/2612.00213v1) |
 | A sharp bound for the largest of four to eight normalized sign tests | v1 | [10.5281/zenodo.24831130](https://doi.org/10.5281/zenodo.24831130) | [PDF](https://zenodo.org/records/24831130/files/bad-science-matrices.pdf?download=1) · [LaTeX](bad-science-matrices/paper/bad-science-matrices.tex) |
 
+<a id="citable-science-preprints-and-reports"></a>
+
 ### Science preprints and reports
 
 The first seven records archive the 3 December 2026 [merged research snapshot](https://github.com/Aafimalek/novel-discoveries/tree/9cd9478d544b09c22a8e3eff1e826282ed9981f8). Each record includes the manuscript or report and a reproducibility ZIP. These are not peer-reviewed publications.
