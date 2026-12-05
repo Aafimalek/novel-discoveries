@@ -8,4 +8,4 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "OddCompositePartners"
-roots = ["Partners", "SmallestPower"]
+roots = ["Partners", "SmallestPower", "Bounds", "ProfileTools", "Profile"]

@@ -15,8 +15,9 @@ Ali Sada asked whether every odd composite integer belongs to a pair of distinct
 odd composites whose sum is a power of two. We give an affirmative answer.
 For any finite set of positive odd integers, one arithmetic progression of
 exponents supplies a larger odd composite partner for each member at once.
-For the fourteen odd composites up to 64, the least common exponent is 31.
-The general argument and the finite minimum are formalized in Lean 4.
+We determine the least common exponent for every integer cutoff from 64
+through 294 and prove upper and lower bounds for every cutoff at least 9.
+Lean 4 checks the bounds and all nine intervals on which the minimum is constant.
 \end{abstract}
 
 \section{A common progression}
@@ -97,12 +98,68 @@ witnesses and checks the admissibility predicate
 directly for $e=31$ and its failure for all smaller natural exponents.
 \end{proof}
 
+\newpage
+\section{How the minimum changes with the cutoff}
+Let $E(B)$ be the least nonnegative exponent $e$ for which every odd composite
+$c\le B$ has a distinct odd composite partner summing with it to $2^e$.
+The minimum exists by Corollary~\ref{cor:finite}. It is nondecreasing
+because every exponent that works at $B$ also works at smaller cutoffs.
+
+\begin{theorem}
+The following table gives $E(B)$ for every integer $64\le B\le294$.
+Moreover $E(295)>85$.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}
+\toprule
+\multicolumn{2}{c}{$B$ range}&$E$&\multicolumn{2}{c}{$B$ range}&$E$&
+\multicolumn{2}{c}{$B$ range}&$E$\\
+\midrule
+64&68&31&91&116&44&143&230&71\\
+69&76&34&117&128&51&231&248&79\\
+77&90&39&129&142&52&249&294&85\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+For each interval $[a,b]$ with proposed value $e$, the certificate gives a
+proper divisor of $2^e-c$ for every eligible $c\le b$. At its lower endpoint
+$a$, each exponent from the preceding minimum through $e-1$ has a witness
+$c\le a$ for which $2^n-c$ is prime. The earlier minimum excludes all smaller
+exponents. Monotonicity now gives equality throughout the interval.
+At the last transition, $2^{85}-295$ is prime. Lean checks the divisor tables,
+the Lucas primality certificates, and the induction over the intervals.
+\end{proof}
+
+\section{Bounds for arbitrary cutoffs}
+\begin{theorem}
+Let $B\ge9$, $H=\lfloor(B-3)/2\rfloor$, and
+$L=\operatorname{lcm}(1,\ldots,H)$. Then
+\[
+ \lceil\log_2(B+4)\rceil \ \le\ E(B)\ \le\ 1+2L .
+\]
+\end{theorem}
+\begin{proof}
+Some $c$ in $[B-5,B]$ is an odd multiple of 3 at least 9:
+take $c=9+6\lfloor(B-9)/6\rfloor$. Its odd composite partner is at least 9.
+Thus any admissible power is at least $B+4$.
+
+For the upper bound fix an eligible $c$ and put $m=c-2$. This is odd and
+at least 7. Its totient is even and at most $m-1\le B-3$, hence
+$\varphi(m)/2$ divides $L$. Euler's theorem gives
+$2^{1+2L}\equiv 2\equiv c\pmod m$. Put $e=1+2L$.
+Since $L\ge H$, we have $e\ge B-3$, and
+$2^e=4\cdot2^{e-2}\ge4(e-1)\ge4(B-4)>2B$.
+Thus $2^e-c$ is odd, larger than $c$, and has proper divisor $m$.
+\end{proof}
+
 \paragraph{Scope and verification.}
 The modular periodicity used here is classical and also appears in work
 on the density of composite shifted exponentials \cite[Sec.~1.2]{jt}.
-The present note answers Sada's occurrence question and supplies an exact
-finite minimum. The public search accompanying the proof found no earlier
-answer to that question or report of this minimum. Priority remains open.
+The present note answers Sada's occurrence question. The interval table
+gives exact minima on the stated range. The upper bound gives a construction
+beyond it; the asymptotic growth rate of $E(B)$ is undetermined here.
+Priority remains open.
 OpenAI Codex assisted with the literature search, proof construction,
 formalization, numerical checks and drafting.
 

@@ -10,10 +10,12 @@ public section
 namespace CompositePartners
 
 /-- An odd composite complement is distinct, positive, and adds to the target power. -/
-def Covers64 (e : ℕ) : Prop :=
-  ∀ c ≤ 64, c % 2 = 1 → 1 < c → ¬ Nat.Prime c →
+@[expose] def Covers (B e : ℕ) : Prop :=
+  ∀ c ≤ B, c % 2 = 1 → 1 < c → ¬ Nat.Prime c →
     let d := 2 ^ e - c
     1 < d ∧ d ≠ c ∧ d % 2 = 1 ∧ ¬ Nat.Prime d ∧ c + d = 2 ^ e
+
+abbrev Covers64 := Covers 64
 
 theorem covers31 : Covers64 31 := by
   intro c hc ho h1 hcomp
