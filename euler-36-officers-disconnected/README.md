@@ -1,12 +1,12 @@
 # A lower bound for maximal arrangements of Euler's 36 officers
 
-**Cite the author preprint:** Aafi Khan Malek (2026), *The minimum size of a maximal partial arrangement of Euler's 36 officers*. Zenodo. [DOI: 10.5281/zenodo.24624423](https://doi.org/10.5281/zenodo.24624423) · [BibTeX](CITATION.bib). This preprint is not a journal publication.
+**Cite the author preprint:** Aafi Khan Malek (2026), *The minimum size of a maximal partial arrangement of Euler's 36 officers*. Zenodo, version 2. [DOI: 10.5281/zenodo.24724081](https://doi.org/10.5281/zenodo.24724081) · [BibTeX](CITATION.bib) · [Earlier version 1](https://doi.org/10.5281/zenodo.24624423). This preprint is not a journal publication.
 
 Euler asked whether all 36 officers can be placed in a 6×6 grid without repeating a rank or regiment in a row or column. The answer is negative. This note asks how few officers can be placed before every additional placement is blocked. [Dieter Betten's proof of the classical result](https://doi.org/10.1007/s00022-023-00669-3)
 
 **Current result: the exact unrestricted minimum is 18.** The [complete computational proof and certificate audit](https://github.com/Aafimalek/novel-discoveries/tree/research/euler-order16/euler-36-officers-disconnected) cover the size-16 and size-17 exclusions. **Since 1 December 2026 the whole theorem is kernel-checked in Lean** (see [Complete Lean proof](#complete-lean-proof)). The files below include the earlier research note and its original size-14/15 checks.
 
-[Paper: the minimum is 18](paper/euler-36-officers-exact.pdf) ([LaTeX](paper/euler-36-officers-exact.tex); revised 1 December 2026 with the Lean section, not yet uploaded as a new Zenodo version) · [Earlier research note](paper/euler-36-officers-disconnected.pdf) · [LaTeX source](paper/euler-36-officers-disconnected.tex)
+[Paper: the minimum is 18](paper/euler-36-officers-exact.pdf) ([LaTeX](paper/euler-36-officers-exact.tex); revised 1 December 2026 with the Lean section and archived as Zenodo v2) · [Earlier research note](paper/euler-36-officers-disconnected.pdf) · [LaTeX source](paper/euler-36-officers-disconnected.tex)
 
 ## Complete Lean proof
 
