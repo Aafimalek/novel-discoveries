@@ -1,0 +1,4 @@
+name = "HalfSum"
+defaultTargets = ["HalfSum"]
+[[lean_lib]]
+name = "HalfSum"
