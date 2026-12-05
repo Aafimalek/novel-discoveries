@@ -1,0 +1,23 @@
+name: Two-digit square shifts
+on:
+  pull_request:
+    paths: ['two-digit-shift-squares/**', '.github/workflows/two-digit-shift-squares.yml']
+  push:
+    branches: [main]
+    paths: ['two-digit-shift-squares/**', '.github/workflows/two-digit-shift-squares.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive and enumerate two-digit squares
+        working-directory: two-digit-shift-squares
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          python3 check.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: two-digit-shift-squares

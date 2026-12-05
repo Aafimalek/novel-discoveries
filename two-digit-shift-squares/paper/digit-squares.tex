@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{Two-digit squares that remain square after a digit shift}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+Himesh Neupane's OEIS entry A402459 records 23 as the first odd base in
+which adding one to each digit of a two-digit square gives another square.
+In base 23 the example is $(1,2)\mapsto(2,3)$, or $25\mapsto49$.
+We determine exactly which bases admit such a pair.
+
+\begin{theorem}
+An integer base $b\ge2$ admits a two-digit square whose digits can both
+increase by one without a carry to give a square if and only if
+either $b$ is even and $b\ge4$, or $b\equiv3\pmod4$ and $b\ge23$.
+\end{theorem}
+\begin{proof}
+Write $x^2=ub+v$, with $1\le u\le b-2$ and $0\le v\le b-2$.
+The shifted square satisfies $y^2-x^2=b+1$. Base 2 has no eligible leading
+digit. If $b=2t\ge4$, take $x=t$ and $y=t+1$. The digits of $x^2$ are
+$(s,0)$ if $t=2s$, and $(s,2s+1)$ if $t=2s+1$. Both allow the shift.
+
+Suppose $b$ is odd. The two squares have the same parity, so their difference
+is divisible by 4. Hence $b\equiv3\pmod4$ and $y\ge x+2$, giving
+$4x+3\le b\le x^2$. For $b<23$ in this residue class we have $x\le4$,
+and none of $x=0,\ldots,4$ satisfies $4x+3\le x^2$.
+
+Conversely write $b=16a+23+4r$ with $a\ge0$ and $r\in\{0,1,2,3\}$.
+Take $x=4a+5+r$ and $y=x+2$. The leading digit of $x^2$ is $a+1$.
+Direct multiplication gives the following units digit.
+\[
+\begin{array}{c|cccc}
+r&0&1&2&3\\ \hline
+v&a+2&5a+9&9a+18&13a+29
+\end{array}
+\]
+In every column both digits are at most $b-2$. Since $y^2-x^2=4x+4=b+1$,
+incrementing both digits gives $y^2$.
+\end{proof}
+\paragraph{Verification and scope.}
+Lean 4 checks the equivalence from the positional digit definition.
+An independent integer-square-root search tests every base from 2 through
+1000. This classification treats exactly two digits. The conjecture about
+base three and unrestricted digit length remains open in the source.
+OpenAI Codex assisted with the search, argument, formalization and writing.
+
+\smallskip\noindent H. Neupane, \emph{OEIS A402459} (2026).
+\url{https://oeis.org/A402459}.
+\end{document}
