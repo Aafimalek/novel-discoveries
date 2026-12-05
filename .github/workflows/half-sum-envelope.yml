@@ -1,0 +1,30 @@
+name: Verify the McMahon–Manto recurrence
+on:
+  pull_request:
+    paths:
+      - 'half-sum-envelope/**'
+      - '.github/workflows/half-sum-envelope.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'half-sum-envelope/**'
+      - '.github/workflows/half-sum-envelope.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify checksums and independently replay the sequence
+        working-directory: half-sum-envelope
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          python3 verify.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: half-sum-envelope
+          build: true
+          test: false
+          lint: false

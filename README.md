@@ -39,6 +39,7 @@ We push open problems forward in public, one checked step at a time, and credit 
 | ✅ | [PMMS cannot be guaranteed above 1223/1239](pmms-approximation-barrier/) | Fair division | **Certified computation.** All $3^9 = 19683$ allocations of one explicit three-agent, nine-good instance, enumerated by two independent checkers. Improves the previous bound of 78/79 |
 | 🧩 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
 | 🧩 | [Nine separated subset sums: lower bound of 149](nine-separated-subset-sums/) | Additive combinatorics | Malek's lower bound of 149 is Lean-checked. [Schubr's follow-up](https://research.luminaryoddities.org/real-and-integer-separated-subset-sums-at-the-harper-bound/v/2) raises it to 152 with replayed exact certificates. The optimum in **[152, 161]** is open. |
+| ✅ | [A sharp upper bound for the McMahon–Manto recurrence](half-sum-envelope/) | Integer sequences | Lean proof of the bound and an infinite family of equality cases for restarts. Independent replay of all 10,000 published terms. |
 
 ### 🔭 Astronomy
 
