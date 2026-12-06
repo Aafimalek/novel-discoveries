@@ -16,6 +16,8 @@ $n\ge9$. Both the threshold 9 and the subtraction 27 are sharp for this
 inequality. The bound also absorbs arbitrary starting values after a
 logarithmic number of steps. A family of restarts attains equality after
 arbitrarily long runs, establishing the optimal uniform slope for that family.
+For the original orbit we give an equivalent condition on its sequence of
+halvings and exhibit thirteen consecutive repetitions of the required block.
 \end{abstract}
 
 \section{Four parity states}
@@ -104,15 +106,56 @@ give $x+2n+3$ at index $n+2$, exactly meeting the stated bound.
 The final ratio is $11/3-9/N$ and $N$ tends to infinity.
 \end{proof}
 
-\paragraph{Scope.}
-For the original seed the slope $11/3$ is a proved upper bound and the
-intercept is sharp at that slope. The restart construction varies the
-starting index. Whether $\limsup a_n/n=11/3$ for the original seed
-remains undetermined here.
+\paragraph{Oscillation on the original orbit.}
+Let $r_m=a_m/m$. For $n\ge9$ and $2^h>3n$ there is an $m$ with
+$n\le m<n+h$ and $r_{m+1}-r_m\ge1-4/(m+1)$.
+Indeed $a_i-i+1$ is exactly halved at every halving update.
+At $i=n$ this positive integer is at most $3n$ by Theorem~\ref{th:bound},
+so $h$ consecutive halvings are impossible. At a retained sum the jump
+is $1-a_m/[m(m+1)]$, which gives the claim. In particular the limiting
+upper and lower ratios differ by at least one.
+
+\newpage
+\section{A criterion on the original orbit}
+Write $H$ for a halving update and $R$ for retaining the sum. A block
+starting at $n$ records the four updates ending at $n+1,\ldots,n+4$.
+\begin{theorem}
+For the orbit starting from $a_1=1$, $\limsup_{n\to\infty}a_n/n=11/3$
+if and only if for every $h$ and every $T$ some index $n\ge T$ starts
+$h$ consecutive copies of $HHRR$.
+\end{theorem}
+\begin{proof}
+Put $D(n)=33n-9a_n-77$. Theorem~\ref{th:bound} gives $D(n)\ge4$
+for $n\ge9$. A block $HHRR$ gives
+$4a_{n+4}=a_n+11n+33$, hence $4D(n+4)=D(n)$.
+Every other four-step block ending at $m=n+4$, for $n\ge40$,
+satisfies $D(m)\ge m$. Indeed, if the last two updates retain their sums
+then $m$ is even and $a_{m-2}$ is even. The update producing that even
+term must halve, and its even increment forces $a_{m-3}$ to be even
+as well. This forces both preceding halvings. Otherwise the last step
+halves, or a halving precedes the final retained sum. Using
+$a_i\le(11i-27)/3$ before that halving gives $a_m\le10m/3$ in
+either case, so $D(m)\ge3m-77\ge m$.
+
+After $h$ consecutive blocks the final defect is at most $33n/4^h$.
+Since $11/3-a_m/m=(D(m)+77)/(9m)$, arbitrarily long late runs imply
+the claimed upper limit. Conversely, if the upper limit is $11/3$,
+choose $m$ arbitrarily large with $4^hD(m)<m/2$ and
+$n=m-4h\ge\max(T,40,m/2)$. The final block must be $HHRR$, since
+otherwise $D(m)\ge m$. Its predecessor has defect $4D(m)$. Repeating
+the same argument backwards forces all $h$ blocks.
+\end{proof}
+
+An exact scan through $10^8$ found the longest run of 13 blocks ending
+at $n=93\,837\,874$, where $a_n=344\,072\,193$.
+This is also the closest ratio for $9\le n\le10^8$; its shortfall is
+$35/(3n)$, about $1.24\times10^{-7}$. Lean directly evaluates the
+smaller witness $a_{12414}=45509$. The unbounded occurrence of the
+blocks on this particular orbit remains open here.
 
 \paragraph{Verification.}
 Lean 4.36.0 checks both bounds, the exact finite witnesses, transient
-absorption and the restart family using its standard library.
+absorption, the restart family and the original-orbit equivalence using its standard library.
 An independent Python replay reproduces the complete 10,000-term OEIS
 table and tests Theorem~\ref{th:restart} through $h=100$.
 OpenAI Codex assisted with the search, proofs, formalization and writing.

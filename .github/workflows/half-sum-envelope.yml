@@ -22,6 +22,7 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS.txt
           python3 verify.py
+          python3 verify_peaks.py
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: half-sum-envelope

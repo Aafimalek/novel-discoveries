@@ -1,4 +1,6 @@
 name = "HalfSum"
-defaultTargets = ["HalfSum"]
+defaultTargets = ["HalfSum", "Peaks"]
 [[lean_lib]]
 name = "HalfSum"
+[[lean_lib]]
+name = "Peaks"
