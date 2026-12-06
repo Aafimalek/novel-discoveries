@@ -1,0 +1,28 @@
+name: Verify the six phases of A400113
+on:
+  pull_request:
+    paths:
+      - 'six-phase-recurrence/**'
+      - '.github/workflows/six-phase-recurrence.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'six-phase-recurrence/**'
+      - '.github/workflows/six-phase-recurrence.yml'
+permissions:
+  contents: read
+jobs:
+  six-phase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Replay the recurrence and first meetings
+        working-directory: six-phase-recurrence
+        run: python3 verify.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: six-phase-recurrence
+          build: true
+          test: false
+          lint: false
