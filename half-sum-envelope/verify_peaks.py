@@ -12,6 +12,10 @@ def scan(limit):
         total = value + n
         retained = total & 1
         value = total if retained else total // 2
+        if n == 93_837_822:
+            defect = 33*n - 9*value - 77
+            if defect != 28 * 4**13:
+                raise ValueError(("starting defect", n, value, defect))
         recent = ((recent << 1) | retained) & 15
         phase = n % 4
         streak[phase] = streak[phase] + 1 if n >= 5 and recent == 3 else 0

@@ -105,6 +105,68 @@ theorem original_iff_blocks :
     rw [rearr, Nat.mul_comm k 77] at g
     exact ⟨m, by dsimp [m]; omega, by dsimp only [m] at *; omega⟩
 
+private theorem residue_swap {n x d : Nat} (hn : n%2=0) (hd : d+9*x+77=33*n) :
+    (x+3*n+5)%8=0 ↔ 8 ∣ d := by omega
+
+private theorem block_residue {n : Nat} (hn : 40 ≤ n) :
+    (peakBlock n ↔ n%2=0 ∧ 8 ∣ defect n) ∧
+    (peakBlock n → 2 ∣ defect (n+4)) := by
+  have b0 := (canonical (n := n) (by omega)).2
+  have b4 := (canonical (n := n+4) (by omega)).2
+  have hd : defect n+9*a n+77=33*n := by unfold defect; omega
+  have forward (block : peakBlock n) :
+      n%2=0 ∧ 8 ∣ defect n ∧ 2 ∣ defect (n+4) := by
+    obtain ⟨p,q,r,s⟩ := block
+    have v1 : a (n+1) = (a n+n+1)/2 := ite_eq_left p
+    have v2 : a (n+2) = (a (n+1)+(n+1)+1)/2 := ite_eq_left q
+    have v3 : a (n+3) = a (n+2)+(n+2)+1 := ite_eq_right r
+    have v4 : a (n+4) = a (n+3)+(n+3)+1 := ite_eq_right s
+    unfold halves at p q r s
+    have even : n%2=0 := by omega
+    exact ⟨even,(residue_swap even hd).mp (by omega),by unfold defect; omega⟩
+  refine ⟨⟨fun b => ⟨(forward b).1,(forward b).2.1⟩,?_⟩,fun b => (forward b).2.2⟩
+  rintro ⟨even,dvd⟩
+  have mod8 := (residue_swap even hd).mpr dvd
+  have p : halves n := by unfold halves; omega
+  have v1 : a (n+1) = (a n+n+1)/2 := ite_eq_left p
+  have q : halves (n+1) := by unfold halves; omega
+  have v2 : a (n+2) = (a (n+1)+(n+1)+1)/2 := ite_eq_left q
+  have r : ¬ halves (n+2) := by unfold halves; omega
+  have v3 : a (n+3) = a (n+2)+(n+2)+1 := ite_eq_right r
+  exact ⟨p,q,r,by unfold halves; omega⟩
+
+/-- A positive-length peak run can be recognized at its starting index alone. -/
+theorem block_divisibility {n : Nat} (hn : 40 ≤ n) (h : Nat) :
+    blocks n (h+1) ↔ n%2=0 ∧ 2*4^(h+1) ∣ (33*n-(9*a n+77)) := by
+  change blocks n (h+1) ↔ n%2=0 ∧ 2*4^(h+1) ∣ defect n
+  constructor
+  · intro allBlocks
+    have last := allBlocks.2
+    have residue := block_residue (n := n+4*h) (by omega)
+    have parity := (residue.1.mp last).1
+    obtain ⟨w,hw⟩ := residue.2 last
+    have eq := shrink hn allBlocks
+    rw [Nat.mul_succ 4 h, ← Nat.add_assoc, hw] at eq
+    refine ⟨by omega, w, ?_⟩
+    rw [← eq]; ac_rfl
+  · induction h with
+    | zero =>
+      intro h
+      exact ⟨trivial, (block_residue hn).1.mpr h⟩
+    | succ h ih =>
+      rintro ⟨even,w,hw⟩
+      let P := 4^(h+1)
+      have eq : defect n = (2*(P*4))*w := hw
+      have old : blocks n (h+1) := ih ⟨even,4*w,by change defect n = (2*P)*(4*w); rw [eq]; ac_rfl⟩
+      have balance := shrink hn old
+      change P*defect (n+4*(h+1)) = defect n at balance
+      have castEq : (2*(P*4))*w = P*(8*w) := by
+        change (2*(P*4))*w = P*((2*4)*w); ac_rfl
+      rw [eq,castEq] at balance
+      have pos : 0 < P := Nat.pow_pos (by decide)
+      exact ⟨old,(block_residue (n := n+4*(h+1)) (by omega)).1.mpr
+        ⟨by omega,w,Nat.eq_of_mul_eq_mul_left pos balance⟩⟩
+
 private theorem halving_run (n h : Nat) (allH : ∀ i, i < h → halves (n+i)) :
     2^h*(a (n+h)-(n+h)+1) = a n-n+1 := by
   induction h with
@@ -155,3 +217,4 @@ end HalfSum
 #print axioms HalfSum.original_iff_blocks
 #print axioms HalfSum.finite_peak
 #print axioms HalfSum.recurrent_jumps
+#print axioms HalfSum.block_divisibility

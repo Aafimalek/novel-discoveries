@@ -16,6 +16,8 @@ Its limiting upper ratio equals $11/3$ if and only if the four updates **halve, 
 
 Exact iteration found a run of 13 blocks ending at index **93,837,874**. The value **344,072,193** there gives the closest ratio in the full range from 9 to 100,000,000, falling short by exactly $35/(3\cdot93{,}837{,}874)$. The 100-million-term check uses integer comparisons. Lean independently evaluates the smaller finite witness $a_{12414}=45509$ in its kernel. [Finite scan](verify_peaks.py)
 
+The run length can also be tested from one term. At $n\ge40$, a run of $h\ge1$ blocks starts exactly when $n$ is even and $2\cdot4^h$ divides $33n-9a_n-77$. For the observed 13-block run this starting integer is $1{,}879{,}048{,}192=28\cdot4^{13}$ at $n=93{,}837{,}822$.
+
 ## Reproduce the proof and table
 
 From this directory, with the pinned Lean toolchain managed by elan, Python 3, and GNU coreutils, run

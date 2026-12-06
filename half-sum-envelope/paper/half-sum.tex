@@ -146,6 +146,13 @@ otherwise $D(m)\ge m$. Its predecessor has defect $4D(m)$. Repeating
 the same argument backwards forces all $h$ blocks.
 \end{proof}
 
+There is also a test at the starting index alone. For $n\ge40$ and
+$h\ge1$, a run of $h$ blocks begins at $n$ exactly when $n$ is even
+and $2\cdot4^h$ divides $D(n)$. For one block the parity tests give
+$n$ even and $a_n+3n+5\equiv0\pmod8$. At an even index this congruence
+is equivalent to $8\mid D(n)$. Each successful block preserves evenness
+of the index and divides the defect by four, proving the test by induction.
+
 An exact scan through $10^8$ found the longest run of 13 blocks ending
 at $n=93\,837\,874$, where $a_n=344\,072\,193$.
 This is also the closest ratio for $9\le n\le10^8$; its shortfall is
