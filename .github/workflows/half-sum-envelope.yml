@@ -14,7 +14,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Verify checksums and independently replay the sequence
@@ -29,3 +29,9 @@ jobs:
           build: true
           test: false
           lint: false
+      - name: Replay the fixed orbit using Lean and check the first long runs in C
+        working-directory: half-sum-envelope
+        run: |
+          cc -O3 -std=c11 -Wall -Wextra -Werror verify_long_runs.c -o .lake/verify-long-runs
+          .lake/verify-long-runs
+          lake exe replay

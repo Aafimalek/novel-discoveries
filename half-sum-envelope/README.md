@@ -20,6 +20,10 @@ The run length can also be tested from one term. At $n\ge40$, a run of $h\ge1$ b
 
 ## Reproduce the proof and table
 
+The longer scan checks every even start from 40 through **16 billion**. The first starts for 14, 15 and 16 blocks are **182,842,696**, **4,940,022,444** and **15,789,912,388**. It finds no start for 17 blocks in this range. The 14-block case reaches exact equality in the affine upper bound at index 182,842,752. Compiled Lean independently replays the seed-1 values. The kernel checks the consequences of these three inputs and proves the unconditional logarithmic recurrence of even-index double halvings. [Lean proofs](RunBounds.lean) · [Lean replay](Replay.lean) · [Independent C scan](verify_long_runs.c)
+
+For every fixed $k$, arbitrarily large seeds congruent to 1 modulo $2^k$ eventually alternate with limiting upper ratio 3. No finite set of low bits of the seed alone forces unbounded runs. Whether seed 1 has them remains open here. [Seed-residue theorem](SeedResidues.lean)
+
 From this directory, with the pinned Lean toolchain managed by elan, Python 3, and GNU coreutils, run
 
 ```sh
@@ -27,6 +31,9 @@ sha256sum -c SHA256SUMS.txt
 lake build
 python3 verify.py
 python3 verify_peaks.py
+cc -std=c11 -O3 verify_long_runs.c -o .lake/verify-long-runs
+.lake/verify-long-runs
+lake exe replay
 ```
 
 Lean 4.36.0 checks the universal statements using only its standard library. The build prints the axioms for the main results. The Python checker (tested with 3.13.17) regenerates all 10,000 lines of the reference table, compares their SHA-256 to the downloaded file's digest, finds the first crossing of 3.66, and independently checks the restart construction for $0\le h\le100$. To check the reference digest directly, run `curl -fsSL https://oeis.org/A400485/b400485.txt | sha256sum` and compare with `TABLE_SHA256` in the checker. [Reference table](https://oeis.org/A400485/b400485.txt) · [Checker](verify.py)

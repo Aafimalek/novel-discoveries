@@ -1,6 +1,13 @@
 name = "HalfSum"
-defaultTargets = ["HalfSum", "Peaks"]
+defaultTargets = ["HalfSum", "Peaks", "RunBounds", "SeedResidues"]
 [[lean_lib]]
 name = "HalfSum"
 [[lean_lib]]
 name = "Peaks"
+[[lean_lib]]
+name = "RunBounds"
+[[lean_lib]]
+name = "SeedResidues"
+[[lean_exe]]
+name = "replay"
+root = "Replay"

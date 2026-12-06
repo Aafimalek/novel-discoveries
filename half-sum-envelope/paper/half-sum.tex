@@ -17,7 +17,8 @@ inequality. The bound also absorbs arbitrary starting values after a
 logarithmic number of steps. A family of restarts attains equality after
 arbitrarily long runs, establishing the optimal uniform slope for that family.
 For the original orbit we give an equivalent condition on its sequence of
-halvings and exhibit thirteen consecutive repetitions of the required block.
+halvings. Its two initial halvings recur in logarithmic windows. A
+fixed-orbit replay exhibits sixteen consecutive repetitions of the full block.
 \end{abstract}
 
 \section{Four parity states}
@@ -160,11 +161,92 @@ $35/(3n)$, about $1.24\times10^{-7}$. Lean directly evaluates the
 smaller witness $a_{12414}=45509$. The unbounded occurrence of the
 blocks on this particular orbit remains open here.
 
+\newpage
+\section{What the divisibility test forces}
+If $h\ge1$ blocks start at $n\ge40$, then $4^{h+1}+86\le24n$.
+Indeed $D(n)/(2\cdot4^h)$ is a positive integer. Since $D(n)\equiv1$
+and $4^h\equiv1\pmod3$, that quotient is $2$ modulo $3$. Also
+$n$ is even and $a_n$ is odd, so $a_n\ge n+1$.
+Together these facts give $4^{h+1}\le D(n)\le24n-86$.
+
+\begin{theorem}
+For even $n\ge40$ and $2^h>3(n+2)$ there is a $j\le h$ such that two
+successive halvings begin at $n+2j$ on the original orbit.
+\end{theorem}
+\begin{proof}
+For $m\ge9$ the orbit avoids $a_m=2m-5$ at odd $m$ and $a_m=3m-7$ at
+even $m$. The base is $a_9=15$. To reach the odd line by retention would
+require $a_{m-1}=m-5<m-1$. To reach the even line by halving would
+require $a_{m-1}=5m-14$, above Theorem~\ref{th:bound}. Each remaining
+possibility has its predecessor on the other line, proving exclusion by
+induction.
+
+For even $m$, write $E(m)=|3m-7-a_m|$. If neither the pair at $m$ nor
+the pair at $m+2$ is $HH$, the second pair is $HR$. Indeed, if the
+second pair starts with $R$, then $a_{m+2}$ is even. This forces the
+previous update to halve. Its even increment forces $a_{m+1}$ even as
+well, forcing the first update to halve. The $HR$ rule gives
+$2a_{m+4}=a_{m+2}+3(m+2)+5$, hence $2E(m+4)=E(m+2)$.
+If all $h+1$ pairs avoided $HH$, iteration would give
+$2^hE(n+2h+2)=E(n+2)\le3(n+2)$. Line exclusion makes the left-hand
+factor $E(n+2h+2)$ positive, a contradiction.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Blocks & First starting index $n$ & $a_n$ & $D(n)/4^h$\\
+\midrule
+14 & 182842696 & 551118563 & 4\\
+15 & 4940022444 & 11193746087 & 58\\
+16 & 15789912388 & 24491044223 & 70\\
+\bottomrule
+\end{tabular}
+\end{center}
+These first occurrences use the divisibility test at all even starting
+indices through $16\cdot10^9$. No start of 17 blocks occurred in that
+range. The first row gives another exact contact with the upper line:
+$a_{182842752}=670423415$. The last row ends at $m=15789912452$ with
+$a_m=57896345641$, just $49/(3m)$ below $11/3$ in ratio.
+
+\newpage
+\section{An obstruction to a proof by the seed residue}
+\begin{theorem}
+For every $k$ and $T$ there is a seed $s>T$, $s\equiv1\pmod{2^k}$,
+whose trajectory eventually alternates between $2m-5$ at odd indices
+$m$ and $3m-7$ at even indices. Its limiting upper ratio is $3$.
+\end{theorem}
+\begin{proof}
+After the first $k$ halvings on the seed-one trajectory, starting instead
+at $1+2^kq$ adds exactly $q$ to the value, for every $q\ge0$.
+Indeed an even shift preserves the parity test. It passes unchanged
+through retained sums and is divided by two on a halving. At least one
+halving occurs every three updates, so the specified index $n$ exists.
+The attainable values there are precisely the tail $a_n,a_n+1,\ldots$
+as $q$ varies.
+
+Choose an odd $M$ sufficiently large, and take $y=2M-5$ at index $M$.
+Whenever $y\ge i$ at index $i$, the natural predecessor $2y-i$ is at
+least $y$ and steps to $y$ by halving. Lifting in this way back to
+index $n$ gives a value at least $2M-5$. Choose the corresponding $q$
+in the tail; increasing $M$ makes the initial seed arbitrarily large.
+Starting at $2M-5$, direct substitution gives $3(M+1)-7$ and then
+$2(M+2)-5$. Induction gives the asserted alternating formulas.
+\end{proof}
+Thus agreement with seed 1 in any fixed number of low binary digits
+allows eventual trajectories with no late $HHRR$. The value-dependent
+divisibility criterion of Section 3 still applies to the actual orbit.
+Its unbounded divisibility along that orbit is the unresolved step.
+
 \paragraph{Verification.}
 Lean 4.36.0 checks both bounds, the exact finite witnesses, transient
 absorption, the restart family and the original-orbit equivalence using its standard library.
 An independent Python replay reproduces the complete 10,000-term OEIS
 table and tests Theorem~\ref{th:restart} through $h=100$.
+The three large input values in the table are computed both by compiled
+Lean from the seed 1 and by an integer C replay in the variable $a_n-n$.
+The kernel checks the run lengths and resulting terms conditional on those input
+values. The double-halving theorem is unconditional.
 OpenAI Codex assisted with the search, proofs, formalization and writing.
 \begin{thebibliography}{1}
 \bibitem{oeis} J.~C. McMahon and V.~Manto, \emph{OEIS A400485} (2026).

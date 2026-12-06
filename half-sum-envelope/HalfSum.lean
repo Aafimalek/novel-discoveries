@@ -96,7 +96,7 @@ private theorem keep {n x : Nat} (hn : 9 ≤ n) (h : cap n x 0) (t : Nat) :
     have h'' := ih (n := n+1) (by omega) h'
     simpa only [Nat.add_assoc, Nat.add_comm 1 t, run] using h''
 
-private theorem run_add (n x u v : Nat) :
+theorem run_add (n x u v : Nat) :
     run n x (u+v) = run (n+u) (run n x u) v := by
   induction u generalizing n x with
   | zero => simp [run]
