@@ -14,7 +14,7 @@ permissions:
 jobs:
   six-phase:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
       - name: Replay the recurrence and first meetings
@@ -26,3 +26,6 @@ jobs:
           build: true
           test: false
           lint: false
+      - name: Kernel-check the bounded-seed merger certificate
+        working-directory: six-phase-recurrence
+        run: python3 certify_merger.py

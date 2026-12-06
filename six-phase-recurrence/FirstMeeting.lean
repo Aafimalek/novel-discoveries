@@ -16,14 +16,14 @@ private theorem preimage (n y : Nat) : step n (high n y) = y := by
   unfold high step
   split <;> omega
 
-private theorem liftValue (j y : Nat) : ∃ x, 1 < x ∧ orbit x (j+1) = y := by
+theorem liftValue (j y : Nat) : ∃ x, 1 < x ∧ orbit x (j+1) = y := by
   induction j generalizing y with
   | zero => exact ⟨high 2 y, by unfold high; omega, preimage 2 y⟩
   | succ j ih =>
     obtain ⟨x,hx,he⟩ := ih (high (j+3) y)
     exact ⟨x,hx,by change step (j+3) (orbit x (j+1)) = y; rw [he, preimage]⟩
 
-private theorem together {x i : Nat} (h : orbit x i = a (i+1)) (d : Nat) :
+theorem together {x i : Nat} (h : orbit x i = a (i+1)) (d : Nat) :
     orbit x (i+d) = a (i+d+1) := by
   induction d with
   | zero => exact h
