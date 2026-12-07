@@ -43,5 +43,7 @@ jobs:
           ~/.elan/bin/lean Cut.lean
           export LEAN_PATH="$RUNNER_TEMP"
           ~/.elan/bin/lean -o "$RUNNER_TEMP/Foundations.olean" Foundations.lean
-          ~/.elan/bin/lean Deletion.lean
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/Deletion.olean" Deletion.lean
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/FiniteCore.olean" FiniteCore.lean
+          ~/.elan/bin/lean -M 2200 FiniteSmall.lean
           ~/.elan/bin/lean -M 2200 "$PWD/Bands.lean"

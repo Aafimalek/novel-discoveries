@@ -113,8 +113,13 @@ Two matches at later indices \(j<j'\) yield a positive coordinate
 difference \((j'-j)s\) divisible by both \(f\) and \(s\).
 Therefore \(f\le(j'-j)q\). Three matches would consume at least \(2f\)
 in scaled index span, a contradiction. Both inequalities are checked in
-Lean (\texttt{extendedRowBudget} and \texttt{noThreeMatches}). There are at most \(2H_0\) overlapping
-ordered row pairs and sixteen progression pairs in each. Their contribution
+Lean (\texttt{extendedRowBudget} and \texttt{noThreeMatches}).
+The half-open intervals of the rows are disjoint, and translating their
+list by \(d\) preserves disjointness. Charge each nonempty intersection
+to its left endpoint, which belongs to one of the two lists of interval
+starts. Each start identifies at most one intersecting pair; there are
+at most \(2H_0\) starts in total. Each row pair contributes sixteen
+progression pairs. Their contribution
 therefore rises from \(32H_0\) to \(64H_0\). The other terms in the proof
 (exceptional marks, unequal steps within a row, and equal steps within a
 row) require no upper bound on \(d\). This gives the displayed estimate.

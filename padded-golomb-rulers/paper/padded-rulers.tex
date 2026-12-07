@@ -30,7 +30,8 @@ Write \(G(g,n)\) for the minimum diameter of an \(n\)-mark ruler satisfying
 \(r_A(d)\le g\) for all positive \(d\). Gupta and O'Bryant~\cite{go} ask for the
 least \(g=g_0(b)\) with \(G(g,g+b)=g+2b-2\), and for the optimum one step below.
 Akwei~\cite{akwei} reports thresholds through \(b=31\) and answers the second
-question through \(b=12\). The OEIS records the conjectured threshold as
+question through \(b=12\), and conjectures that the padded greedy bound is
+always attained (Conjecture~6 of~\cite{akwei}). The OEIS records the conjectured threshold as
 A006463 for \(b\ge2\)~\cite{oeis}.
 
 Let \(B(b)\) be the sum of the \(b\) smallest entries of the multiset in which
@@ -133,10 +134,14 @@ transfer to arbitrary heights, the effect of rotating two blocks, local
 packing, and existence of a removable mark under the proved spacing and
 slack conditions. In particular, for a distance above \(3h\) at which the
 original mark count is already below the cap, deletion can only decrease
-that count. The formal theorem combining these ingredients specifies the
-outstanding hypotheses on the constructed word. Establishing those
-hypotheses in Lean still requires the schedule geometry, soundness of its
-distance estimates, and the finite witness verification. The all-size
+that count. For each \(4\le b\le32\), \texttt{FiniteSmall.lean} checks both explicit
+witnesses directly against the Boolean-word definition of distance and combines
+them with the universal lower bounds to prove both optimization statements.
+Together with the small cases above this proves the threshold for \(1\le b\le32\)
+and the one-below optimum for \(3\le b\le32\) in Lean. The formal theorem for
+the uniform construction still takes explicit hypotheses on the word.
+The remaining Lean work is to certify the other finite witnesses and to
+derive the uniform distance bounds for the literal gap schedule. The all-size
 existence argument remains a written, computer-assisted proof awaiting
 independent mathematical review.
 OpenAI Codex assisted with literature search, mathematics, code and drafting.
