@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Six affine subsequences of the Manto--McMahon sequence A400113}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An empirical observation for OEIS A400113 places the ratio of a term to
+its index between $1/6$ and $7/3$ from index 10 onward. We give a closed
+form on each residue class modulo six. The observation follows, and the
+limiting lower and upper ratios are exactly $1/3$ and $7/3$.
+We also characterize which indices can be the first meeting with the
+trajectory of a larger seed. A finite certificate proves that every
+positive seed through $2^{1000}$ has joined the trajectory by index 115224.
+\end{abstract}
+Start at $b_1=1$. For $n\ge2$, set $b_n=b_{n-1}+n$ if $b_{n-1}$ is odd,
+and $b_n=\lfloor |b_{n-1}-n|/2\rfloor$ otherwise.
+Manto and McMahon give this recurrence and report the numerical bounds
+in their sequence entry~\cite{oeis}.
+\begin{theorem}
+For integers $k\ge0$ the six successive values beginning at index $6k+6$ are
+\[
+ (2k,\;2k+3,\;8k+11,\;14k+20,\;4k+5,\;10k+16).
+\]
+\end{theorem}
+\begin{proof}
+The initial terms are $1,3,6,1,6,0$. Suppose $b_{6k+6}=2k$.
+The next even-value update gives $\lfloor(4k+7)/2\rfloor=2k+3$.
+The two odd values that follow give successive additions of $6k+8$ and
+$6k+9$. The resulting value is $14k+20$, so the next half-difference
+is $(8k+10)/2=4k+5$. Adding $6k+11$ gives $10k+16$.
+The final half-difference is $(4k+4)/2=2k+2$, the initial value of
+the next block. This proves the formula by induction.
+\end{proof}
+For $n\ge6$ the formulas give $n-6\le3b_n$ and $3b_n+3\le7n$.
+Equality occurs on the lower line at every $n=6k+6$ and on the upper
+line at every $n=6k+9$. Dividing by $3n$ proves both limiting ratios.
+For $n\ge12$ the lower line gives $b_n/n\ge1/6$. Direct evaluation
+supplies indices 7 through 11, while $b_6=0$. Thus 7 is the earliest
+index from which the reported pair of bounds always holds.
+
+\newpage
+\section*{First meetings with other seeds}
+A trajectory first meets the original one at $N$ if the two values
+agree at $N$ and differ at every earlier positive index.
+\begin{theorem}
+For every $N\ge12$, some integer seed larger than 1 first meets the
+original trajectory at $N$ if and only if $N\not\equiv4\pmod6$.
+\end{theorem}
+\begin{proof}
+At an update ending at index $i$, a target $y$ always has the even
+predecessor $P(i,y)=i+2y+(i\bmod2)$. Its other possible even predecessor
+is $i-2y-(i\bmod2)$ when nonnegative. Its possible odd predecessor is
+$y-i$ when positive and odd. These exhaust the cases of the defining rule.
+
+It suffices to determine when $b_N$ has a predecessor different from
+$b_{N-1}$. Given a different predecessor, repeatedly take the even
+predecessor $P$ backwards to index 1. At the step ending at index 2
+the construction gives a seed of at least 2. Determinism excludes an
+earlier meeting because the trajectories differ at $N-1$.
+
+Write $N=6k+12+r$ with $0\le r<6$. If $r=0$, the alternative even
+predecessor is $2k+8$, distinct from $b_{N-1}=10k+16$. For $r=1,2,3,5$
+the alternative $P(N,b_N)$ differs from $b_{N-1}$ by the six formulas.
+For $r=4$, $N=6k+16$ and $b_N=4k+9<N$. The smaller even candidate
+is negative and the larger one is $14k+34=b_{N-1}$. Thus a first
+meeting at this index is impossible.
+\end{proof}
+In particular, first meetings of larger seeds occur arbitrarily late.
+The assertion that \emph{every} larger seed eventually meets the
+original trajectory remains a separate question in the OEIS entry.
+
+\begin{theorem}
+Fix any seed $v$, modulus $2^k$, residue $r$ and threshold $T$.
+Some seed $s>T$ in the progression $r+2^k q$ joins the orbit of $v$.
+\end{theorem}
+\begin{proof}
+At any starting index a tail of this progression maps after at most
+$3k$ updates onto consecutive values $b,b+1,\ldots$. To prove this,
+take the tail sufficiently far out that its smallest value exceeds the
+next three indices. Until the first even-value update all additions
+preserve an even shift $2z$. An even value occurs within three updates,
+and its half-difference turns the shift into $z$. Induction on $k$,
+discarding a finite initial part at each stage as needed, gives the claim.
+More precisely the parameter at the start is $q=q_0+i$ and the output
+is $b+i$ for every $i\ge0$.
+
+Choose a remote index $M$ on the orbit of $v$. Its even predecessor
+under $P$ is at least $M$. Each further backwards lift under $P$ can
+only increase the value. The lifted value at the end of the progression's
+prefix therefore lies arbitrarily far out in the tail $b+i$. Taking
+the corresponding initial parameter gives $s>T$ and a meeting at $M$.
+\end{proof}
+Consequently every binary residue class contains arbitrarily large
+seeds that merge with seed 1. If any orbit avoids seed 1 forever,
+each of those same classes also contains arbitrarily large seeds that
+join the avoiding orbit.
+
+\newpage
+\section*{A verified range of seeds and a criterion for all seeds}
+Let $x_s(n)$ be the term at index $n$ from seed $s$. For every $j\ge0$,
+\[
+x_s(3j+1)\le\left\lfloor s/2^j\right\rfloor+6(3j+1).
+\]
+To see this, any block of three updates contains an even-value
+half-difference, since successive increments cannot both be even.
+If a block starts with $x$ at index $n$, its output is at most
+$x/2+3(n+3)$. This follows by substitution, or by bounding an addition
+by $x+(n+3)$ and a half-difference by $(x+(n+3))/2$.
+Induction on blocks gives the displayed estimate.
+
+\begin{theorem}
+All positive seeds $s\le2^{1000}$ have the same value $38406$ at index
+115224, and follow the original sequence thereafter.
+\end{theorem}
+\begin{proof}
+At index 3001 the estimate puts each of these trajectories in
+$[0,18007]$. The finite certificate advances every integer in this
+interval under the defining recurrence. The numbers of distinct states
+at indices $3017$, $3201$, $8001$ and $13001$ are respectively
+$2090$, $208$, $7$ and $4$. At index $115224$ the only remaining
+value is $38406$, which also follows from the closed form at
+$115224=6\cdot19203+6$.
+
+The checker partitions the starting interval and encodes subsequent sets
+as binary search trees of intervals. Lean checks by kernel evaluation
+that each member of each tree maps into the next tree at its specified
+index. The resulting inclusions suffice for the singleton conclusion.
+Determinism gives agreement at every later index.
+\end{proof}
+
+For a criterion without a seed bound, call $j$ successful if all values
+$0,\ldots,6(3j+1)+1$ at index $3j+1$ reach the original sequence by
+some common later index (allowing the starting index itself).
+Every larger seed merges if and only if there are arbitrarily large
+successful $j$. In one direction take $2^j\ge s$ and use the displayed
+estimate. In the other direction lift each possible value to an initial
+seed larger than 1 using the even predecessor $P$ from Theorem~2,
+with $j\ge1$. The maximum of the finitely many meeting indices and the
+starting index is a common deadline. The certificate establishes success
+at $j=1000$. Unbounded success remains open here.
+
+\paragraph{Verification.}
+Lean 4.36.0 checks the six formulas, inequalities and equality families.
+It also checks both directions of the first-meeting theorem. A separate
+Python replay checks one million terms and tests all first-meeting
+classifications from index 12 through 150. OpenAI Codex assisted with
+the search, proofs, formalization and writing.
+\begin{thebibliography}{1}
+\bibitem{oeis} V.~Manto and J.~C.~McMahon, \emph{OEIS A400113} (2026).
+\url{https://oeis.org/A400113}.
+\end{thebibliography}
+\end{document}

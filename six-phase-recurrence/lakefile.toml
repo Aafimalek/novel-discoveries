@@ -1,0 +1,10 @@
+name = "SixPhase"
+defaultTargets = ["SixPhase", "FirstMeeting", "Capture", "ResidueBasins"]
+[[lean_lib]]
+name = "SixPhase"
+[[lean_lib]]
+name = "FirstMeeting"
+[[lean_lib]]
+name = "Capture"
+[[lean_lib]]
+name = "ResidueBasins"
