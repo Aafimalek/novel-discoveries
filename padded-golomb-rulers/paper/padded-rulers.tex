@@ -110,12 +110,35 @@ interval. They include every base case needed in the uniform argument below.
 \input{uniform}
 
 \paragraph{Verification and scope.}
-The accompanying files give the constructors, the exact interval checks,
-and the finite histograms' replay code. The all-size theorem combines a
-written argument with certified computations and the published estimates
-of Williams. Lean checks the two concrete upper bounds at \(b=32\), the
-long-distance arithmetic and the deletion-budget implication. The full
-combinatorial proof is subject to mathematical review.
+An independent implementation generated the full-word coordinates directly
+from the four progressions in each row. Counting by index difference verified
+26,724,200 full-word distance cases and 5,504 direct prefix-distance cases
+in the finite part. A separate symbolic enumeration from row coordinates
+matched all of Williams's middle-range event records, including their
+multiplicities. It checks affine coefficients by vanishing second differences:
+for each fixed phase the coordinate expressions have total degree at most two.
+Both implementations and replay instructions accompany the paper.
+
+The Lean formalization begins with a Boolean word whose true positions are
+marks. It proves both universal lower bounds for arbitrary words. One way to
+see the threshold obstruction is to adjoin one virtual hole at each end.
+At the unit-edge diameter, the enlarged hole set represents distance \(d\)
+at most \(d-1\) times: the two virtual holes already account for two end
+incidences in inclusion--exclusion. Each run of \(i\) marks therefore uses one
+of at most \(i\) slots between consecutive holes. Summing the cheapest slots
+gives the asserted lower bound.
+
+Lean also checks each of the 3,158 archived numerical allowances and its
+transfer to arbitrary heights, the effect of rotating two blocks, local
+packing, and existence of a removable mark under the proved spacing and
+slack conditions. In particular, for a distance above \(3h\) at which the
+original mark count is already below the cap, deletion can only decrease
+that count. The formal theorem combining these ingredients specifies the
+outstanding hypotheses on the constructed word. Establishing those
+hypotheses in Lean still requires the schedule geometry, soundness of its
+distance estimates, and the finite witness verification. The all-size
+existence argument remains a written, computer-assisted proof awaiting
+independent mathematical review.
 OpenAI Codex assisted with literature search, mathematics, code and drafting.
 
 \begin{thebibliography}{9}

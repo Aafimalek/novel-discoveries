@@ -95,20 +95,25 @@ on the ordinary bands, Lemma~\ref{cut} gives the required budget.
 \paragraph{The range \(200h\le d\le2b\), \(h\ge216\).}
 Write \(H_0=h+1\). Williams's Lemma 4 gives
 \(3r_*(d)\le2d+182H_0\) for \(d<N\).
-For \(N\le d\le2b<2N\) the same counting argument gives
+For \(N\le d\le2b<2N\), the following extension of the row count gives
 \[
                  3r_*(d)\le2d+278H_0 .
 \]
 Here are the details of the changed term. In Williams's division into
 four progressions per row, the restriction \(d<N\) enters when bounding
-matches between two distinct rows. For later row index \(a\) and step
-gcd \(q\), her index-span estimate is
+matches between two distinct rows. Let \(a<H_0\) index the later row and let \(z\) be the number of rows
+strictly between the two. Those intervening rows contain at least \(a\)
+complete blocks each, giving \(4H_0az\le d<2N<4H_0^2\), hence \(az<H_0\).
+The progression steps \(f,s\) differ by at most \(2z+3\) and are distinct,
+so \(q=\gcd(f,s)\le2z+3\). The available index span in the later row obeys
 \[
- (a-1)q/(4H_0)\ \le\ 3a/(4H_0)+d/(8H_0^2).
+ (a-1)q\le 2az+3a<5H_0<2f,\qquad f\ge4H_0.
 \]
-Here \(a<H_0\), \(N<2H_0^2\), and \(d<2N\), so the right side is less
-than \(3/4+1/2<2\). Consecutive matches have index separation at least
-\(4H_0/q\), hence at most two fit. There are at most \(2H_0\) overlapping
+Two matches at later indices \(j<j'\) yield a positive coordinate
+difference \((j'-j)s\) divisible by both \(f\) and \(s\).
+Therefore \(f\le(j'-j)q\). Three matches would consume at least \(2f\)
+in scaled index span, a contradiction. Both inequalities are checked in
+Lean (\texttt{extendedRowBudget} and \texttt{noThreeMatches}). There are at most \(2H_0\) overlapping
 ordered row pairs and sixteen progression pairs in each. Their contribution
 therefore rises from \(32H_0\) to \(64H_0\). The other terms in the proof
 (exceptional marks, unequal steps within a row, and equal steps within a
