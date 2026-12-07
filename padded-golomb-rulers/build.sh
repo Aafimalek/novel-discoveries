@@ -24,7 +24,7 @@ module() {  # compile a source file in this directory into an importable module
 }
 
 for m in Foundations Deletion FiniteCore SparseCore SparseHistogram PackedHistogram \
-         PackedRanges FiniteSmall FiniteSparse PackedBatch Schedule Spacing Short Uniform; do
+         PackedRanges FiniteSmall FiniteSparse PackedBatch Schedule Spacing Short Uniform Sets; do
   module "$m"
 done
 
@@ -54,6 +54,8 @@ if grep -nE '\bsorry\b|^\s*axiom\b|native_decide|implemented_by|@\[extern' \
 fi
 grep -q "'Golomb.problem4' depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
   "$BUILD/Problem4.out"
-grep -q "'Golomb.problem4_upTo496' depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
-  "$BUILD/Problem4.out"
+for t in problem4_upTo496 problem4_sets problem4_sets_upTo496; do
+  grep -q "'Golomb.$t' depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
+    "$BUILD/Problem4.out"
+done
 echo "BUILD OK"

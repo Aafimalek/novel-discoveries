@@ -12,13 +12,13 @@ Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a r
 
 | Statement | Lean theorem | Status |
 | --- | --- | --- |
-| Both parts of Problem 4 for every 1 ≤ b ≤ 496 | `Golomb.problem4_upTo496` | **Kernel-checked, unconditional** |
-| Both parts for every b ≥ 1 | `Golomb.problem4 (Mid : MiddleBound)` | Kernel-checked **from one open hypothesis** |
+| Both parts of Problem 4 for every 1 ≤ b ≤ 496 | `Golomb.problem4_upTo496`, `Golomb.problem4_sets_upTo496` | **Kernel-checked, unconditional** |
+| Both parts for every b ≥ 1 | `Golomb.problem4 (Mid : MiddleBound)`, `Golomb.problem4_sets` | Kernel-checked **from one open hypothesis** |
 | Short distances d ≤ 3h on the literal cut word (Lemma 2) | `Golomb.shortBound` | Kernel-checked |
 | Construction facts for b ≥ 497 (inventory, size, endpoints, holes, span, spacing) and the deletion step | `Golomb.uniformAt` | Kernel-checked |
 | **`MiddleBound`**: `burden w d + 1 < d` for 3h < d ≤ 2b on the literal word | — | **Open in Lean**; written computer-assisted proof via Williams's estimates and `finite.cpp` |
 
-All theorems report only `propext`, `Classical.choice` and `Quot.sound`. `MiddleBound` is a `def … : Prop` in `Uniform.lean` and appears as an explicit hypothesis, never as an axiom. `check_residual.py` tests it in exact Lean form for every t at 16 ≤ h ≤ 40 and for sampled t at h = 50, 64, 80, 100; every case passes. That is evidence, not proof.
+The `_sets` versions state Problem 4 in the paper's own terms: finite sets of integers, ordered pairs (a, b) with b − a = d, and diameter max − min. `Sets.GEq_iff` proves this equivalent to the Boolean-word encoding. All theorems report only `propext`, `Classical.choice` and `Quot.sound`. `MiddleBound` is a `def … : Prop` in `Uniform.lean` and appears as an explicit hypothesis, never as an axiom. `check_residual.py` tests it in exact Lean form for every t at 16 ≤ h ≤ 40 and for sampled t at h = 50, 64, 80, 100; every case passes. That is evidence, not proof.
 
 ## Reproduction
 
@@ -60,7 +60,7 @@ The local replay used Python 3.13.17, GCC 15.2.0 and Lean 4.36.0. The procedures
 
 **External certificate.** `williams-middle.json` is an unmodified copy of Ariel Williams’s `MIDDLE_CERTIFICATE.json` from the AW supplement, under CC BY 4.0. Its SHA-256 is pinned in `uniform.py`. To regenerate its original rational bounds independently, unpack `Exact_LM_Rulers_Support.zip` from the cited deposit and run `python independent_bounds.py` in `docs/research/sidon/evidence/lm_all_n_20261118/`. We ran that replay for both parities before applying the additional cut allowances. [Source and supplement](https://doi.org/10.5281/zenodo.24362078)
 
-Aafi Khan Malek directed the project. OpenAI Codex assisted with literature search, mathematics, verification, software and writing. Anthropic's Claude (Claude Code) independently audited the argument against the original problem. It wrote the Lean assembly (`Uniform.lean`, `Problem4.lean`, `generate_finite_base.py`), the Lean proof of the short-distance lemma (`Short.lean`), the repairs to `Spacing.lean` and the residual test `check_residual.py`.
+Aafi Khan Malek directed the project. OpenAI Codex assisted with literature search, mathematics, verification, software and writing. Anthropic's Claude (Claude Code) independently audited the argument against the original problem. It wrote the Lean assembly (`Uniform.lean`, `Problem4.lean`, `Sets.lean`, `generate_finite_base.py`), the Lean proof of the short-distance lemma (`Short.lean`), the repairs to `Spacing.lean` and the residual test `check_residual.py`.
 
 ### The finite base
 

@@ -125,8 +125,12 @@ Both implementations and replay instructions accompany the paper.
 
 \paragraph{Formal status.}
 The Lean development (Lean 4.36, core library only) encodes a ruler as a
-Boolean word whose first and last entries are marks; by translation this is
-the setting of~\cite{go}. \texttt{Problem4.lean} states both parts literally:
+Boolean word whose first and last entries are marks. \texttt{Sets.lean}
+proves this equivalent to the definition in~\cite{go}, where a ruler is a
+finite set of integers, \(r(d)\) counts ordered pairs \((a,b)\) with
+\(b-a=d\), and the diameter is \(\max-\min\) (theorem \texttt{GEq\_iff}).
+The theorems below are also stated in that form
+(\texttt{problem4\_sets\_upTo496}, \texttt{problem4\_sets}). \texttt{Problem4.lean} states both parts literally:
 \(G(g_0,g_0+b)=g_0+2b-2\) with \(g_0\) least among positive caps, and, for
 \(b\ge3\), \(G(g_0-1,g_0-1+b)=g_0+2b-2\). Every theorem below reports only the
 axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.

@@ -1,4 +1,5 @@
 import FiniteBase
+import Sets
 
 /-!
 # Gupta–O'Bryant, Problem 4 (arXiv:2605.14229, §7, item 4)
@@ -88,7 +89,31 @@ theorem problem4 (Mid : MiddleBound) (b : Nat) (hb : 1 ≤ b) : Answer b := by
   · exact answer_of_optima (by omega) (g0_ge_two b (by omega))
       (uniformOptima shortBound Mid b (by omega))
 
+/-- Both parts in the paper's own terms: rulers are finite sets of integers,
+multiplicities count ordered pairs `(a,b)` with `b - a = d`, and the diameter
+is `max - min` (`Sets.GEq g n D` means `G(g,n) = D`). -/
+def AnswerSets (b : Nat) : Prop :=
+  (0 < g0 b ∧ Sets.GEq (g0 b) (g0 b + b) (g0 b + 2*b - 2) ∧
+    ∀ g, 0 < g → Sets.GEq g (g+b) (g+2*b-2) → g0 b ≤ g) ∧
+  (3 ≤ b → 0 < g0 b - 1 ∧
+    Sets.GEq (g0 b - 1) (g0 b - 1 + b) (g0 b + 2*b - 2))
+
+theorem answerSets_of {b : Nat} (h : Answer b) : AnswerSets b := by
+  simp only [AnswerSets, Answer, Sets.GEq_iff] at h ⊢
+  exact h
+
+/-- **Unconditional**, set formulation: both parts for every `1 ≤ b ≤ 496`. -/
+theorem problem4_sets_upTo496 (b : Nat) (lo : 1 ≤ b) (hi : b ≤ 496) : AnswerSets b :=
+  answerSets_of (problem4_upTo496 b lo hi)
+
+/-- **Main theorem**, set formulation: both parts for every `b ≥ 1`, assuming
+only `MiddleBound`. -/
+theorem problem4_sets (Mid : MiddleBound) (b : Nat) (hb : 1 ≤ b) : AnswerSets b :=
+  answerSets_of (problem4 Mid b hb)
+
 #print axioms problem4_upTo496
 #print axioms problem4
+#print axioms problem4_sets_upTo496
+#print axioms problem4_sets
 
 end Golomb

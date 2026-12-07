@@ -63,6 +63,7 @@ jobs:
             ~/.elan/bin/lean -o "$RUNNER_TEMP/$m.olean" "$m.lean"
           done
           ~/.elan/bin/lean Uniform.lean | tee "$RUNNER_TEMP/uniform.out"
+          ~/.elan/bin/lean Sets.lean
           grep -q "'Golomb.shortBound' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$RUNNER_TEMP/uniform.out"
       - name: Test the open middle-distance lemma numerically (evidence, not proof)
         run: python3 check_residual.py 16 17 18
