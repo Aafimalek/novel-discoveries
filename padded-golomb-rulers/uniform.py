@@ -18,6 +18,8 @@ def main():
     records = json.loads(data)["schedules"]
     margins = []
     for parity, even in [("odd", 0), ("even", 1)]:
+        require(records[parity]["unproved_bands"] == [] and
+                records[parity]["unproved_lines"] == [], (parity, "unproved entries"))
         rows = records[parity]["bands"]
         require([r["band"] for r in rows] == list(range(24, 1600)), parity)
         for row in rows:

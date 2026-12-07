@@ -6,9 +6,10 @@ import Short
 This module connects the literal rotated AW prefix `AW.witnessWord` to the
 two optimization conclusions. Everything about the word (length, number of
 marks, endpoints, number of holes, total span and two-gap spacing) is proved
-here or in `Schedule`/`Spacing`. The only inputs that are *not* proved are the
-two distance inequalities `ShortBound` and `MiddleBound`. They are stated as
-propositions (not axioms) and enter every theorem below as explicit hypotheses.
+here or in `Schedule`/`Spacing`. Two distance inequalities remain:
+`ShortBound`, proved in `Short.lean` (`shortBound` below), and `MiddleBound`,
+which is NOT proved in Lean. Both are stated as propositions (not axioms) and
+enter `uniformAt`/`uniformOptima` as explicit hypotheses.
 -/
 
 namespace Golomb
@@ -42,13 +43,13 @@ def Optima (b g : Nat) : Prop :=
   IsThreshold b g ∧ IsMinDiameter (g-1) (g-1+b) (g+2*b-2)
 
 open AW in
-/-- **Open input 1.** Short distances on the literal cut word. -/
+/-- Short distances on the literal cut word (Lemma 3 of the paper); proved as `shortBound`. -/
 def ShortBound : Prop :=
   ∀ (even : Bool) (h t d : Nat), 16 ≤ h → 0 < t → t < cutoff even h →
     0 < d → d ≤ 3*h → burden (witnessWord even h t) d < d
 
 open AW in
-/-- **Open input 2.** Middle and long distances on the literal cut word, with
+/-- **The one open input.** Middle and long distances on the literal cut word, with
 the extra unit of slack used by the deletion step. Here
 `slots (cutoff even h - 1) + t` is the parameter `b`. -/
 def MiddleBound : Prop :=

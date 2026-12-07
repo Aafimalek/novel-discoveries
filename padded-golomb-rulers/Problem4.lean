@@ -65,6 +65,10 @@ theorem g0_ge_two (b : Nat) (hb : 3 ≤ b) : 2 ≤ g0 b := by
   have : 3*(level b).2 ≤ (level b).1*(level b).2 := Nat.mul_le_mul_right _ hq
   unfold g0; omega
 
+/-- The closed form reproduces the first twelve values listed in Problem 4. -/
+theorem g0_published :
+    (List.range 12).map (fun i => g0 (i+1)) = [1,1,2,4,6,8,11,14,17,20,24,28] := by decide
+
 /-- **Unconditional**: both parts of Problem 4 for every `1 ≤ b ≤ 496`. -/
 theorem problem4_upTo496 (b : Nat) (lo : 1 ≤ b) (hi : b ≤ 496) : Answer b := by
   by_cases b1 : b = 1

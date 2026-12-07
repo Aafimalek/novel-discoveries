@@ -28,7 +28,7 @@ for m in Foundations Deletion FiniteCore SparseCore SparseHistogram PackedHistog
   module "$m"
 done
 
-"$PY" generate_packed_cases.py 41 60 | cmp PackedBatch.lean -
+"$PY" generate_packed_cases.py 41 60 | tr -d '\r' | cmp PackedBatch.lean -
 for b in $(seq 61 496); do
   "$PY" generate_packed_cases.py "$b" "$b" --block-size 32 > "$BUILD/Case$b.lean"
 done

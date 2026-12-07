@@ -2,7 +2,7 @@
 
 Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a ruler when any one distance may be measured by at most **g** pairs. The shortest conceivable length is **g + 2b − 2**. Their Problem 4 asks for the first **g** at which this length is possible, then asks what happens one step below it. [Original problem, §7, item 4](https://arxiv.org/abs/2605.14229)
 
-**Result for every size.** For **b ≥ 2**, the threshold is the sum of the first **b** entries of **0, 1, 1, 2, 2, 2, 3, 3, 3, 3, …**, where each integer **j** occurs **j + 1** times. At **b = 1** the threshold is 1. For every **b ≥ 3**, reducing both the threshold and the number of marks by one leaves the minimum diameter unchanged. For example, 172 marks with cap 140 and 171 marks with cap 139 both have minimum length 202. [Paper (PDF)](paper/padded-rulers.pdf) · [LaTeX](paper/padded-rulers.tex) · [Uniform argument](paper/uniform.tex)
+**Claimed result for every size** (written computer-assisted proof; in Lean, unconditional for b ≤ 496 and conditional on one named lemma beyond, see the table below). For **b ≥ 2**, the threshold is the sum of the first **b** entries of **0, 1, 1, 2, 2, 2, 3, 3, 3, 3, …**, where each integer **j** occurs **j + 1** times. At **b = 1** the threshold is 1. For every **b ≥ 3**, reducing both the threshold and the number of marks by one leaves the minimum diameter unchanged. For example, 172 marks with cap 140 and 171 marks with cap 139 both have minimum length 202. [Paper (PDF)](paper/padded-rulers.pdf) · [LaTeX](paper/padded-rulers.tex) · [Uniform argument](paper/uniform.tex)
 
 **How the proof covers infinitely many sizes.** The lower bound follows from counting consecutive gaps and the two ends. For the matching construction, cut a prefix of Williams’s gap schedule according to its parity and final run. At short distances the ends can be counted explicitly. At longer distances the cut can add only a bounded number of pairs near the join and the ends. Williams’s quantitative estimates absorb that change in every band at every height **h ≥ 216**. Exact enumeration handles the intervening heights. Avoiding the midpoints of nearby holes gives a mark whose removal proves the second optimum. The paper gives the bounds and all transitions between ranges.
 
@@ -14,7 +14,7 @@ Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a r
 | --- | --- | --- |
 | Both parts of Problem 4 for every 1 ≤ b ≤ 496 | `Golomb.problem4_upTo496`, `Golomb.problem4_sets_upTo496` | **Kernel-checked, unconditional** |
 | Both parts for every b ≥ 1 | `Golomb.problem4 (Mid : MiddleBound)`, `Golomb.problem4_sets` | Kernel-checked **from one open hypothesis** |
-| Short distances d ≤ 3h on the literal cut word (Lemma 2) | `Golomb.shortBound` | Kernel-checked |
+| Short distances d ≤ 3h on the literal cut word (Lemma 3) | `Golomb.shortBound` | Kernel-checked |
 | Construction facts for b ≥ 497 (inventory, size, endpoints, holes, span, spacing) and the deletion step | `Golomb.uniformAt` | Kernel-checked |
 | **`MiddleBound`**: `burden w d + 1 < d` for 3h < d ≤ 2b on the literal word | — | **Open in Lean**; written computer-assisted proof via Williams's estimates and `finite.cpp` |
 
@@ -54,7 +54,7 @@ To construct the actual two optimal rulers for a chosen parameter, run `python3 
 
 **Independent computational audit.** `audit.cpp` generates the four arithmetic progressions per row, counts by index lag, and rechecks disputed prefixes by translating circular coordinates. It verified 26,724,200 full-word distances and 5,504 prefix-distance checks. `audit_events.py` rederives the parametric events from row coordinates and compares their canonical digests. Use `--reference PATH` to compare the entire dictionaries directly against the pinned Williams source directory. Both parities matched in the direct comparison. The separate large-instance check verifies both optimal witnesses at 16 selected cutoffs, spanning the two parities and the three cut types at heights 216 and 257. These are stress tests, not the universal proof.
 
-**Formalization status.** See the table above. The written uniform argument is complete but awaits independent review. In Lean, the only missing piece is `MiddleBound`. Its written proof uses the cut transfer (Lemma 3), Williams's Appendix B estimates for 3h < d < 200h, her extended Lemma 4 for longer distances, and `finite.cpp` for 16 ≤ h ≤ 215. None of these is formalized. `Bands.lean` checks only the rational arithmetic on her recorded bounds.
+**Formalization status.** See the table above. The written uniform argument is complete but awaits independent review. In Lean, the only missing piece is `MiddleBound`. Its written proof uses the cut transfer (Lemma 4), Williams's Appendix B estimates for 3h < d < 200h, her extended Lemma 4 for longer distances, and `finite.cpp` for 16 ≤ h ≤ 215. None of these is formalized. `Bands.lean` checks only the rational arithmetic on her recorded bounds.
 
 The local replay used Python 3.13.17, GCC 15.2.0 and Lean 4.36.0. The procedures are deterministic. The Lean axiom audits reported only `propext`, `Quot.sound`, and `Classical.choice`. The manifest hashes sources, certificates and the PDF.
 
