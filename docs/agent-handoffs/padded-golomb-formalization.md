@@ -10,7 +10,7 @@ The all-size written theorem and the Lean project are in `padded-golomb-rulers/`
 
 1. Define the literal AW word and the three prescribed cuts in Lean. Relate its sorted prefix coordinates to the Boolean word and to the local-coordinate lists of `Cut.seam`. Prove the inventory, endpoint, two-gap spacing and short-distance inequalities for that word.
 2. For the middle range, prove that enumeration by within-row, adjacent-row, terminal and other crossing runs bounds the actual distance count. Lift the affine event bounds and their sums to the archived band and exceptional-line ordinates. The independent Python event reconstruction and Williams's replay establish agreement at the computation level. `Bands.transfer` starts after this step. For the long range, connect the decomposition into four progressions to the actual word, including the count of overlapping row pairs and the within-row estimate.
-3. Supply sound kernel certificates for the base witnesses from 61 through 496 except 100 and intermediate heights. The existing Python/C++ computations and independent C++ replay are not proofs of those universal implications in Lean. Then apply `optimaOfSpacedConstruction` in the uniform cases and use `cutExists` to cover every positive parameter.
+3. Supply sound kernel certificates for the base witnesses from 101 through 496 except 150 and 496 and intermediate heights. The existing Python/C++ computations and independent C++ replay are not proofs of those universal implications in Lean. Then apply `optimaOfSpacedConstruction` in the uniform cases and use `cutExists` to cover every positive parameter.
 
 The README gives the verification commands. All implemented theorem audits use only the repository's permitted axioms. Keep the unconditional all-size lower bounds distinct from the conditional upper-bound reduction when describing progress.
 
@@ -46,3 +46,18 @@ natural number is recomputed by definitional equality; the generator is
 not trusted. PackedBatch.lean checks both exact optima at b = 41..60,
 and PackedPilot.lean checks b = 100. The remaining large rows may require
 splitting the reflection into smaller blocks to manage kernel memory.
+
+## Chunked finite reflection and the row-overlap estimate
+
+PackedRanges.lean keeps only coordinates close enough to an end and
+splits the distance inequalities into small independent kernel checks.
+The kernel replay passed every b = 61..99 and both larger tests at b = 150 and b = 496. The new finite-base workflow
+generates every statement for b = 61..496 and partitions them into
+37 jobs; do not report any shard until its job has succeeded.
+
+Rows.lean proves the 2H overlapping-interval bound for a translated
+disjoint row list and the corresponding 64H bound when each overlap
+contributes at most 32 pairs. This formalizes the charging step of the
+long-distance proof, under the abstract row hypotheses. Constructing the
+actual rows and their progression decomposition from the AW word is a
+different obligation, still not discharged by this module.

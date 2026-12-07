@@ -41,6 +41,7 @@ jobs:
           ~/.elan/bin/lean -M 1800 Ruler.lean
           ~/.elan/bin/lean Transfer.lean
           ~/.elan/bin/lean Cut.lean
+          ~/.elan/bin/lean Rows.lean
           export LEAN_PATH="$RUNNER_TEMP"
           ~/.elan/bin/lean -o "$RUNNER_TEMP/Foundations.olean" Foundations.lean
           ~/.elan/bin/lean -o "$RUNNER_TEMP/Deletion.olean" Deletion.lean

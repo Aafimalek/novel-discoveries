@@ -118,7 +118,10 @@ The half-open intervals of the rows are disjoint, and translating their
 list by \(d\) preserves disjointness. Charge each nonempty intersection
 to its left endpoint, which belongs to one of the two lists of interval
 starts. Each start identifies at most one intersecting pair; there are
-at most \(2H_0\) starts in total. Each row pair contributes sixteen
+at most \(2H_0\) starts in total. Lean verifies this charging bound
+for abstract disjoint row intervals (\texttt{Rows.translatedOverlap});
+the interpretation as intervals of the literal schedule is separate.
+Each row pair contributes sixteen
 progression pairs. Their contribution
 therefore rises from \(32H_0\) to \(64H_0\). The other terms in the proof
 (exceptional marks, unequal steps within a row, and equal steps within a

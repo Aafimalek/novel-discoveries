@@ -139,9 +139,11 @@ witnesses directly against the Boolean-word definition. For \(33\le b\le40\),
 \texttt{FiniteSparse.lean} derives the counts from hole coordinates using
 a kernel-verified histogram and the complement identity. A packed version
 checks \(41\le b\le60\) and the separate test at \(b=100\).
-The checks use the universal lower bounds, so Lean proves the threshold
-for \(1\le b\le60\) and the one-below optimum for \(3\le b\le60\),
-as well as both optima at \(b=100\). The formal theorem for
+The kernel replay also passes for \(61\le b\le99\) and at the separate
+checkpoints \(b=150,496\). Combined with the universal lower bounds, the
+replay proves the exact threshold for \(1\le b\le100\), the exact
+one-below optimum for \(3\le b\le100\), and both optima at \(b=150,496\).
+The formal theorem for
 the uniform construction still takes explicit hypotheses on the word.
 The remaining Lean work is to certify the other finite witnesses and to
 derive the uniform distance bounds for the literal gap schedule. The all-size

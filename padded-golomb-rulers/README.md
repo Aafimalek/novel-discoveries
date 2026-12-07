@@ -22,6 +22,7 @@ python3 uniform.py
 lean -M 1800 Ruler.lean
 lean Transfer.lean
 lean Cut.lean
+lean Rows.lean
 export LEAN_PATH="$(mktemp -d)"
 lean -o "$LEAN_PATH/Foundations.olean" Foundations.lean
 lean -o "$LEAN_PATH/Deletion.olean" Deletion.lean
@@ -61,3 +62,22 @@ The local replay used Python 3.13.17, GCC 15.2.0 and Lean 4.36.0. The procedures
 **External certificate.** `williams-middle.json` is an unmodified copy of Ariel Williams’s `MIDDLE_CERTIFICATE.json` from the AW supplement, under CC BY 4.0. Its SHA-256 is pinned in `uniform.py`. To regenerate its original rational bounds independently, unpack `Exact_LM_Rulers_Support.zip` from the cited deposit and run `python independent_bounds.py` in `docs/research/sidon/evidence/lm_all_n_20261118/`. We ran that replay for both parities before applying the additional cut allowances. [Source and supplement](https://doi.org/10.5281/zenodo.24362078)
 
 Aafi Khan Malek directed the project. OpenAI Codex assisted with literature search, mathematics, verification, software and writing.
+
+### Checking the remaining finite base
+
+The split checker in PackedRanges.lean checks only the nearby holes at
+each end, and checks short batches of distances separately. For example,
+to reproduce the large local test with an already compiled Lean build:
+
+```sh
+lean -o "$LEAN_PATH/PackedRanges.olean" PackedRanges.lean
+python3 generate_packed_cases.py 496 496 --block-size 32 > /tmp/PaddedCase496.lean
+lean --root=/tmp -DwarningAsError=true -M 2600 /tmp/PaddedCase496.lean
+```
+
+The dedicated finite-base workflow partitions 61 through 496 into
+disjoint shards. Individual passing rows and the finite workflow do not
+prove the uniform upper bounds above the finite base. The generic
+translated-interval charging lemma is now kernel-checked in Rows.lean.
+
+The local kernel replay also passed for every b from 61 through 99 and for b = 150 and b = 496. The previous committed pilot covers b = 100.
