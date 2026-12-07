@@ -10,7 +10,7 @@ The all-size written theorem and the Lean project are in `padded-golomb-rulers/`
 
 1. Define the literal AW word and the three prescribed cuts in Lean. Relate its sorted prefix coordinates to the Boolean word and to the local-coordinate lists of `Cut.seam`. Prove the inventory, endpoint, two-gap spacing and short-distance inequalities for that word.
 2. For the middle range, prove that enumeration by within-row, adjacent-row, terminal and other crossing runs bounds the actual distance count. Lift the affine event bounds and their sums to the archived band and exceptional-line ordinates. The independent Python event reconstruction and Williams's replay establish agreement at the computation level. `Bands.transfer` starts after this step. For the long range, connect the decomposition into four progressions to the actual word, including the count of overlapping row pairs and the within-row estimate.
-3. Supply sound kernel certificates for the base witnesses from 33 through 496 and intermediate heights. The existing Python/C++ computations and independent C++ replay are not proofs of those universal implications in Lean. Then apply `optimaOfSpacedConstruction` in the uniform cases and use `cutExists` to cover every positive parameter.
+3. Supply sound kernel certificates for the base witnesses from 61 through 496 except 100 and intermediate heights. The existing Python/C++ computations and independent C++ replay are not proofs of those universal implications in Lean. Then apply `optimaOfSpacedConstruction` in the uniform cases and use `cutExists` to cover every positive parameter.
 
 The README gives the verification commands. All implemented theorem audits use only the repository's permitted axioms. Keep the unconditional all-size lower bounds distinct from the conditional upper-bound reduction when describing progress.
 
@@ -27,3 +27,22 @@ the remaining Lean soundness proofs or journal peer review.
 The Codex transcript reports edits to Schedule.lean and Spacing.lean that
 are not present at the first public PR head. The finite modules are
 independent of both; recover those two local files before replacing them.
+
+## Sparse certificate checker
+
+SparseCore.lean connects the ordered list of hole coordinates to the
+actual Boolean-word pair and boundary counts. SparseHistogram.lean proves
+the truncated difference histogram counts exactly the contributing hole
+pairs. FiniteSparse.lean uses the checker for both optima at b = 33..40.
+The executable histogram is cheaper than counting mark pairs across the
+whole word. Kernel normalization is still expensive on large rows; a
+separate sparse replay checked b = 33..496 but is not Lean formalization
+of the unchecked rows.
+
+PackedHistogram.lean encodes the distance frequencies as digits of one
+natural number. The radix is one more than the number of holes, and Lean
+proves no digit overflow using the sorted-coordinate count. The emitted
+natural number is recomputed by definitional equality; the generator is
+not trusted. PackedBatch.lean checks both exact optima at b = 41..60,
+and PackedPilot.lean checks b = 100. The remaining large rows may require
+splitting the reflection into smaller blocks to manage kernel memory.

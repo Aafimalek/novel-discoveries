@@ -27,6 +27,13 @@ lean -o "$LEAN_PATH/Foundations.olean" Foundations.lean
 lean -o "$LEAN_PATH/Deletion.olean" Deletion.lean
 lean -o "$LEAN_PATH/FiniteCore.olean" FiniteCore.lean
 lean -M 2200 FiniteSmall.lean
+lean -o "$LEAN_PATH/SparseCore.olean" SparseCore.lean
+lean -o "$LEAN_PATH/SparseHistogram.olean" SparseHistogram.lean
+lean -M 2200 FiniteSparse.lean
+lean -o "$LEAN_PATH/PackedHistogram.olean" PackedHistogram.lean
+python3 generate_packed_cases.py 41 60 | cmp PackedBatch.lean -
+lean -M 2200 PackedBatch.lean
+lean -M 2200 PackedPilot.lean
 lean -M 2200 "$PWD/Bands.lean"
 g++ -O3 -std=c++17 audit.cpp -o /tmp/golomb-audit
 /tmp/golomb-audit
@@ -42,7 +49,7 @@ To construct the actual two optimal rulers for a chosen parameter, run `python3 
 | Written proof | The universal construction, both lower bounds, the short-distance count, the transfer from full words to cut prefixes, the extension of Williams’s large-distance estimate and the midpoint deletion argument. This is a research manuscript awaiting independent mathematical review. |
 | Certified computation | `verify.py` counts all distances on both rulers for every **4 ≤ b ≤ 512** by two methods. `finite.cpp` verifies both parities at all heights **16 through 215**, checking every prefix directly wherever a common upper bound is insufficient. |
 | Exact rational arithmetic | `uniform.py` checks **3,152 bands and six exceptional lines** for all heights **h ≥ 216**. The smallest spare allowance at the cutoff is **2/151**. |
-| Kernel-checked | `FiniteSmall.lean` proves both exact optima for each **4 ≤ b ≤ 32** with the Boolean-word predicate. The smaller admissible cases are in `Deletion.lean`. |
+| Kernel-checked | `FiniteSmall.lean` proves both exact optima for each **4 ≤ b ≤ 32** with the Boolean-word predicate. The sparse checker in `FiniteSparse.lean` proves both exact optima for each **33 ≤ b ≤ 40**. The packed histogram checks **41 ≤ b ≤ 60** and an isolated test at **b = 100**. The smaller admissible cases are in `Deletion.lean`. |
 | Other kernel-checked components | `Ruler.lean` checks the two actual rulers at **b = 32**. `Transfer.lean` verifies the long-distance arithmetic for unbounded heights and the two deletion-budget implications. `Foundations.lean` proves both lower bounds for every Boolean word, the closed-form arithmetic and the exact complement identity. `Deletion.lean` proves existence of a deletable mark under explicit packing and slack conditions and states both optimization conclusions. `Cut.lean` bounds the new pairs introduced by a cyclic cut. `Bands.lean` checks all 3,158 archived numerical inequalities in the kernel and proves their transfer to all heights. |
 
 **Independent computational audit.** `audit.cpp` generates the four arithmetic progressions per row, counts by index lag, and rechecks disputed prefixes by translating circular coordinates. It verified 26,724,200 full-word distances and 5,504 prefix-distance checks. `audit_events.py` rederives the parametric events from row coordinates and compares their canonical digests. Use `--reference PATH` to compare the entire dictionaries directly against the pinned Williams source directory. Both parities matched in the direct comparison. The separate large-instance check verifies both optimal witnesses at 16 selected cutoffs, spanning the two parities and the three cut types at heights 216 and 257. These are stress tests, not the universal proof.

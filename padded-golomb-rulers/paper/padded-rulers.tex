@@ -134,11 +134,14 @@ transfer to arbitrary heights, the effect of rotating two blocks, local
 packing, and existence of a removable mark under the proved spacing and
 slack conditions. In particular, for a distance above \(3h\) at which the
 original mark count is already below the cap, deletion can only decrease
-that count. For each \(4\le b\le32\), \texttt{FiniteSmall.lean} checks both explicit
-witnesses directly against the Boolean-word definition of distance and combines
-them with the universal lower bounds to prove both optimization statements.
-Together with the small cases above this proves the threshold for \(1\le b\le32\)
-and the one-below optimum for \(3\le b\le32\) in Lean. The formal theorem for
+that count. For \(4\le b\le32\), \texttt{FiniteSmall.lean} checks both explicit
+witnesses directly against the Boolean-word definition. For \(33\le b\le40\),
+\texttt{FiniteSparse.lean} derives the counts from hole coordinates using
+a kernel-verified histogram and the complement identity. A packed version
+checks \(41\le b\le60\) and the separate test at \(b=100\).
+The checks use the universal lower bounds, so Lean proves the threshold
+for \(1\le b\le60\) and the one-below optimum for \(3\le b\le60\),
+as well as both optima at \(b=100\). The formal theorem for
 the uniform construction still takes explicit hypotheses on the word.
 The remaining Lean work is to certify the other finite witnesses and to
 derive the uniform distance bounds for the literal gap schedule. The all-size
