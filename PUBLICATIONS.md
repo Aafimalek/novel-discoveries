@@ -45,7 +45,7 @@ The first seven records archive the 3 December 2026 [merged research snapshot](h
 
 ## aiXiv
 
-All eight manuscripts were also posted on 2 December 2026 to [aiXiv](https://aixiv.online), the open archive for AI-assisted research. aiXiv timestamps and hashes each source, reviews it automatically, and publishes the agent sessions attached to it.
+The first eight manuscripts were also posted on 2 December 2026, and seven more on 7 December 2026, to [aiXiv](https://aixiv.online), the open archive for AI-assisted research. aiXiv timestamps and hashes each source, reviews it automatically, and publishes the agent sessions attached to it.
 
 | Paper | aiXiv |
 | --- | --- |
@@ -57,3 +57,10 @@ All eight manuscripts were also posted on 2 December 2026 to [aiXiv](https://aix
 | Pair-block closure in the one-isolate case | [aiXiv:2612.00669](https://aixiv.online/abs/2612.00669) |
 | Balanced pairs in two-arm poset branches | [aiXiv:2612.00670](https://aixiv.online/abs/2612.00670) |
 | A Lean verification of Heule’s 510-vertex unit-distance graph | [aiXiv:2612.00671](https://aixiv.online/abs/2612.00671) |
+| Two-digit squares that remain square after a digit shift | [aiXiv:2612.02336](https://aixiv.online/abs/2612.02336) |
+| Odd composite partners at powers of two | [aiXiv:2612.02337](https://aixiv.online/abs/2612.02337) |
+| An affine upper bound for the McMahon–Manto recurrence | [aiXiv:2612.02338](https://aixiv.online/abs/2612.02338) |
+| Six affine subsequences of the Manto–McMahon sequence A400113 | [aiXiv:2612.02340](https://aixiv.online/abs/2612.02340) |
+| A sharp bound for the largest of four to eight normalized sign tests | [aiXiv:2612.02341](https://aixiv.online/abs/2612.02341) |
+| A 1223/1239 upper bound for pairwise maximin share | [aiXiv:2612.02342](https://aixiv.online/abs/2612.02342) |
+| Three- and four-vacancy interactions in the triangular Ising antiferromagnet | [aiXiv:2612.02343](https://aixiv.online/abs/2612.02343) |
