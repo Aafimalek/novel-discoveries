@@ -70,6 +70,10 @@ Cite the version-specific [Zenodo](https://zenodo.org) DOI for each paper or rep
 | Heule’s 510-vertex unit-distance graph | v2 | [10.5281/zenodo.24741709](https://doi.org/10.5281/zenodo.24741709) | [2612.00671](https://aixiv.online/abs/2612.00671) · [PDF](https://aixiv.online/pdf/2612.00671) |
 | Erdős Problems #385 and #430: the size of F(n)−n for almost all n | v2 | [10.5281/zenodo.24746267](https://doi.org/10.5281/zenodo.24746267) | [2612.00667v2](https://aixiv.online/abs/2612.00667v2) · [PDF](https://aixiv.online/pdf/2612.00667v2) · [Hexagon:2612.00213v1](https://hexagonmath.org/2612.00213v1) |
 | A sharp bound for the largest of four to eight normalized sign tests | v1 | [10.5281/zenodo.24831130](https://doi.org/10.5281/zenodo.24831130) | [PDF](https://zenodo.org/records/24831130/files/bad-science-matrices.pdf?download=1) · [LaTeX](bad-science-matrices/paper/bad-science-matrices.tex) |
+| Odd composite partners at powers of two | v1 | [10.5281/zenodo.24917342](https://doi.org/10.5281/zenodo.24917342) | [PDF](odd-composite-partners/paper/partners.pdf) · [LaTeX](odd-composite-partners/paper/partners.tex) |
+| Two-digit squares that remain square after a digit shift | v1 | [10.5281/zenodo.24917401](https://doi.org/10.5281/zenodo.24917401) | [PDF](two-digit-shift-squares/paper/digit-squares.pdf) · [LaTeX](two-digit-shift-squares/paper/digit-squares.tex) |
+| An affine upper bound for the McMahon–Manto recurrence | v1 | [10.5281/zenodo.24917412](https://doi.org/10.5281/zenodo.24917412) | [PDF](half-sum-envelope/paper/half-sum.pdf) · [LaTeX](half-sum-envelope/paper/half-sum.tex) |
+| Six affine subsequences of the Manto–McMahon sequence A400113 | v1 | [10.5281/zenodo.24917427](https://doi.org/10.5281/zenodo.24917427) | [PDF](six-phase-recurrence/paper/six-phase.pdf) · [LaTeX](six-phase-recurrence/paper/six-phase.tex) |
 
 <a id="citable-science-preprints-and-reports"></a>
 
