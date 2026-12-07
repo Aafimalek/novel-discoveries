@@ -1,0 +1,32 @@
+name: Verify padded Golomb rulers
+on:
+  pull_request:
+    paths:
+      - 'padded-golomb-rulers/**'
+      - '.github/workflows/padded-golomb.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'padded-golomb-rulers/**'
+      - '.github/workflows/padded-golomb.yml'
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: padded-golomb-rulers
+    steps:
+      - uses: actions/checkout@v6
+      - name: Regenerate the certificates and replay both counts
+        run: |
+          python3 construct.py
+          sha256sum -c SHA256SUMS
+          python3 verify.py
+      - name: Install the Lean toolchain manager
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+      - name: Kernel-check the two rulers at b = 32
+        run: ~/.elan/bin/lean -M 1800 Ruler.lean

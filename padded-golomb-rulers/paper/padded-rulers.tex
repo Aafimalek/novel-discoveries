@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PG}{\operatorname{PG}}
+\title{Exact high-multiplicity Golomb ruler thresholds through \(b=512\)}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a ruler with \(g+b\) integer marks on which each positive distance occurs at most
+\(g\) times, the least possible diameter is bounded below by \(g+2b-2\).
+We determine the first multiplicity attaining this bound for every \(32\le b\le512\),
+and the optimum one step below the threshold for every \(13\le b\le512\).
+Cyclic cuts of explicit gap schedules supply the rulers. An interior mark can be
+deleted from each certificate to obtain the second optimum. Both conclusions
+have independently replayable certificates. We also evaluate the padded greedy
+relaxation explicitly.
+\end{abstract}
+
+\section{Two extremal questions}
+For \(A\subset\{0,\ldots,M\}\) containing both endpoints, put
+\(r_A(d)=|\{x\in A:x+d\in A\}|\).
+Write \(G(g,n)\) for the minimum diameter of an \(n\)-mark ruler satisfying
+\(r_A(d)\le g\) for all positive \(d\). Gupta and O'Bryant~\cite{go} ask for the
+least \(g=g_0(b)\) with \(G(g,g+b)=g+2b-2\), and for the optimum one step below.
+Akwei~\cite{akwei} reports thresholds through \(b=31\) and answers the second
+question through \(b=12\). The OEIS records the conjectured threshold as
+A006463 for \(b\ge2\)~\cite{oeis}.
+
+Let \(B(b)\) be the sum of the \(b\) smallest entries of the multiset in which
+each integer \(d\ge2\) occurs \(d-1\) times. Set \(g_b=B(b)-2b\) and
+\(M_b=B(b)-2\).
+\begin{theorem}\label{thm}
+For \(4\le b\le512\), \(g_0(b)=g_b\) and
+\(G(g_b-1,g_b-1+b)=M_b\).
+\end{theorem}
+In particular \(g_0(32)=140\). With 172 marks and a cap of 140 the optimum
+diameter is 202. With 171 marks and a cap of 139 the optimum is still 202.
+At \(b=512\) the two caps are 10416 and 10415 and the shared optimum is 11438.
+
+\section{Lower bounds}
+With \(g+b\) marks there are \(M+1-g-b\) holes. Each hole removes at most
+two of the \(M\) unit edges, so \(g\ge r_A(1)\ge2(g+b)-M-2\).
+Thus \(M\ge g+2b-2\).
+
+\begin{lemma}\label{lower}
+At equality in the unit-edge bound, \(M+2\ge B(b)\) for \(b\ge2\).
+\end{lemma}
+\begin{proof}
+There are \(b-1\) holes \(H\). For \(1\le d\le M\), inclusion--exclusion gives
+\[
+ r_A(d)=g+1-d+r_H(d)+E(d),\qquad
+ E(d)=|\{h\in H:h<d\}|+|\{h\in H:h>M-d\}|.
+\]
+Indeed the two terms in \(E\) count the missing incidences at the ends when
+one subtracts two incidences per hole. Hence \(r_H(d)+E(d)\le d-1\).
+Write \(u,v\) for the distances from the endpoints to the nearest holes.
+Take the consecutive gaps between holes and append \(u+1,v+1\).
+An interior gap equal to \(d\) uses one term of \(r_H(d)\); an appended length
+equal to \(d\) uses one term of \(E(d)\), with the ends counted separately.
+All these lengths are between 1 and \(M\), and the budget at 1 excludes length 1.
+Thus \(b\) lengths of total \(M+2\) fit the capacities \(d-1\).
+Choosing the cheapest entries proves the claim.
+\end{proof}
+
+This argument also evaluates Akwei's padded greedy bound \(\PG(b-1)\).
+That relaxation retains only the counts of consecutive interior gaps of length
+\(d\), with capacity \(d-1-[u<d]-[v<d]\) and admissible positive ends
+\((u,v)\ne(1,1)\). The argument with the two appended lengths shows
+\(\PG(b-1)\ge B(b)-2\). Conversely, for \(b\ge4\) take the \(b\) cheapest
+lengths, use their two largest entries minus one as the ends, and keep the
+rest as interior gaps. If the largest entry is \(k\), the selected pair is
+\((k,k)\) or \((k-1,k)\). In the first case the interior capacity at \(k\)
+loses two slots, both already removed. In the second case the capacity at
+\(k-1\) loses one slot, already removed, and no \(k\) remains inside.
+All smaller capacities are unchanged and all larger capacities are
+nonnegative. The ends are admissible. Consequently \(\PG(b-1)=B(b)-2\)
+for all \(b\ge4\). Ordering the gaps to meet the full distance constraints
+is the additional requirement in Theorem~\ref{thm}.
+
+\section{Construction and verification}
+Use the first \(b\) gaps of Williams's even or odd AW schedule~\cite{aw}
+at the least \(k\) with \(k(k-1)/2\ge b\). Try cyclic cuts of this list.
+For rotated gaps \(s_1,\ldots,s_b\), place the holes at
+\(s_1+\cdots+s_i-1\) for \(1\le i<b\). The certificate gives the cut,
+every hole and an interior mark \(x\) to delete. A deletion suffices if
+\(x\) belongs to a pair at every distance occurring \(g_b\) times:
+deletion then lowers every saturated count. Intersecting the sets of
+eligible marks finds such an \(x\) directly.
+
+For each \(4\le b\le512\), the standalone checker forms the complement of
+the listed holes, counts its marks, and tests both rulers at every positive
+distance up to their diameter. With bit \(i\) denoting membership of \(i\),
+the number of set bits in \(A\mathbin{\&}(A\mathbin{\gg}d)\) is exactly
+\(r_A(d)\). It also independently sums the \(b\) cheapest lengths.
+The resulting 509 pairs of witnesses establish both upper bounds.
+Lemma~\ref{lower} excludes all earlier thresholds. At cap \(g_b-1\)
+the unit-edge bound excludes diameters below \(M_b-1\), and equality
+at \(M_b-1\) would contradict the lemma. This proves Theorem~\ref{thm}.
+
+\paragraph{Verification and scope.}
+The accompanying files include the deterministic constructor, explicit
+certificates and an independent Python checker. A Lean kernel proof checks
+the two concrete upper bounds at \(b=32\). The lower bounds above are
+written proofs. A uniform construction meeting both bounds for all \(b\)
+remains open. OpenAI Codex assisted with literature search, construction,
+verification and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{go} A. Gupta and K. O'Bryant, \emph{Optimal diameters of high multiplicity
+\(g\)-Golomb rulers}, 2026. \url{https://arxiv.org/abs/2605.14229}.
+\bibitem{akwei} J. Akwei, \emph{The threshold \(g_0(b)\) for \(g\)-Golomb rulers via
+padded LM rulers}, v2, 2026. \url{https://doi.org/10.5281/zenodo.24373974}.
+\bibitem{aw} A. Williams, \emph{Closing the gaps with the AW schedules}, 2026.
+\url{https://doi.org/10.5281/zenodo.24362078}.
+\bibitem{oeis} OEIS Foundation, A400044, revision of 1 December 2026.
+\url{https://oeis.org/A400044}.
+\end{thebibliography}
+\end{document}
