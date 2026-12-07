@@ -8,6 +8,18 @@ Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a r
 
 **Prior work.** Akwei gives exact thresholds through 31 and one-below diameters through 12. The December 1 OEIS entry credits the lower bound and lists the all-size formula as a conjecture. A December 7, 2026 search of arXiv, DataCite and OEIS located no previous all-size solution. Our argument relies on Williams’s explicit AW schedules and her quantitative estimates for their distance counts. [Akwei](https://doi.org/10.5281/zenodo.24373974) · [OEIS revision](https://github.com/oeis/oeisdata/blob/cb8e17da1db254f290c44a12186e44dfb184986d/seq/A400/A400044.seq) · [Williams](https://doi.org/10.5281/zenodo.24362078)
 
+## Lean status at a glance
+
+| Statement | Lean theorem | Status |
+| --- | --- | --- |
+| Both parts of Problem 4 for every 1 ≤ b ≤ 496 | `Golomb.problem4_upTo496` | **Kernel-checked, unconditional** |
+| Both parts for every b ≥ 1 | `Golomb.problem4 (Mid : MiddleBound)` | Kernel-checked **from one open hypothesis** |
+| Short distances d ≤ 3h on the literal cut word (Lemma 2) | `Golomb.shortBound` | Kernel-checked |
+| Construction facts for b ≥ 497 (inventory, size, endpoints, holes, span, spacing) and the deletion step | `Golomb.uniformAt` | Kernel-checked |
+| **`MiddleBound`**: `burden w d + 1 < d` for 3h < d ≤ 2b on the literal word | — | **Open in Lean**; written computer-assisted proof via Williams's estimates and `finite.cpp` |
+
+All theorems report only `propext`, `Classical.choice` and `Quot.sound`. `MiddleBound` is a `def … : Prop` in `Uniform.lean` and appears as an explicit hypothesis, never as an axiom. `check_residual.py` tests it in exact Lean form for every t at 16 ≤ h ≤ 40 and for sampled t at h = 50, 64, 80, 100; every case passes. That is evidence, not proof.
+
 ## Reproduction
 
 From this directory, on Linux with Python 3, a C++17 compiler and Lean 4.36.0:
@@ -19,29 +31,16 @@ python3 verify.py
 g++ -O3 -std=c++17 finite.cpp -o /tmp/padded-rulers
 /tmp/padded-rulers
 python3 uniform.py
-lean -M 1800 Ruler.lean
-lean Transfer.lean
-lean Cut.lean
-lean Rows.lean
-export LEAN_PATH="$(mktemp -d)"
-lean -o "$LEAN_PATH/Foundations.olean" Foundations.lean
-lean -o "$LEAN_PATH/Deletion.olean" Deletion.lean
-lean -o "$LEAN_PATH/FiniteCore.olean" FiniteCore.lean
-lean -M 2200 FiniteSmall.lean
-lean -o "$LEAN_PATH/SparseCore.olean" SparseCore.lean
-lean -o "$LEAN_PATH/SparseHistogram.olean" SparseHistogram.lean
-lean -M 2200 FiniteSparse.lean
-lean -o "$LEAN_PATH/PackedHistogram.olean" PackedHistogram.lean
-python3 generate_packed_cases.py 41 60 | cmp PackedBatch.lean -
-lean -M 2200 PackedBatch.lean
-lean -M 2200 PackedPilot.lean
-lean -M 2200 "$PWD/Bands.lean"
+python3 check_residual.py 16 17 18
+JOBS=3 ./build.sh        # every Lean module, the finite base b=61..496 and Problem4.lean
 g++ -O3 -std=c++17 audit.cpp -o /tmp/golomb-audit
 /tmp/golomb-audit
 python3 audit_events.py
 g++ -O3 -std=c++17 audit_large.cpp -o /tmp/golomb-audit-large
 python3 audit_large_inputs.py | /tmp/golomb-audit-large
 ```
+
+`build.sh` ends by checking the axiom report of `problem4` and `problem4_upTo496` and grepping every source and generated case for `sorry`, `axiom`, `native_decide`, `implemented_by` and `@[extern]`. The 436 generated cases need up to 2.6 GB each. CI shards them across 37 runners and assembles the main theorem in a final job.
 
 To construct the actual two optimal rulers for a chosen parameter, run `python3 witness.py 1000` with the desired positive integer. The output lists the holes in the interval from zero to the reported diameter. The complement is the set of marks. A null second list means the reduced cap would be zero.
 
@@ -50,34 +49,19 @@ To construct the actual two optimal rulers for a chosen parameter, run `python3 
 | Written proof | The universal construction, both lower bounds, the short-distance count, the transfer from full words to cut prefixes, the extension of Williams’s large-distance estimate and the midpoint deletion argument. This is a research manuscript awaiting independent mathematical review. |
 | Certified computation | `verify.py` counts all distances on both rulers for every **4 ≤ b ≤ 512** by two methods. `finite.cpp` verifies both parities at all heights **16 through 215**, checking every prefix directly wherever a common upper bound is insufficient. |
 | Exact rational arithmetic | `uniform.py` checks **3,152 bands and six exceptional lines** for all heights **h ≥ 216**. The smallest spare allowance at the cutoff is **2/151**. |
-| Kernel-checked | `FiniteSmall.lean` proves both exact optima for each **4 ≤ b ≤ 32** with the Boolean-word predicate. The sparse checker in `FiniteSparse.lean` proves both exact optima for each **33 ≤ b ≤ 40**. The packed histogram checks **41 ≤ b ≤ 60** and an isolated test at **b = 100**. The smaller admissible cases are in `Deletion.lean`. |
+| Kernel-checked | `Problem4.lean` assembles both parts. `Short.lean` proves the short-distance lemma for the literal word. `Schedule.lean`, `Spacing.lean` and `Uniform.lean` prove the construction facts. `FiniteSmall.lean` proves both exact optima for each **4 ≤ b ≤ 32** with the Boolean-word predicate. The sparse checker in `FiniteSparse.lean` proves both exact optima for each **33 ≤ b ≤ 40**. The packed histogram checks **41 ≤ b ≤ 60** and an isolated test at **b = 100**. The smaller admissible cases are in `Deletion.lean`. |
 | Other kernel-checked components | `Ruler.lean` checks the two actual rulers at **b = 32**. `Transfer.lean` verifies the long-distance arithmetic for unbounded heights and the two deletion-budget implications. `Foundations.lean` proves both lower bounds for every Boolean word, the closed-form arithmetic and the exact complement identity. `Deletion.lean` proves existence of a deletable mark under explicit packing and slack conditions and states both optimization conclusions. `Cut.lean` bounds the new pairs introduced by a cyclic cut. `Bands.lean` checks all 3,158 archived numerical inequalities in the kernel and proves their transfer to all heights. |
 
 **Independent computational audit.** `audit.cpp` generates the four arithmetic progressions per row, counts by index lag, and rechecks disputed prefixes by translating circular coordinates. It verified 26,724,200 full-word distances and 5,504 prefix-distance checks. `audit_events.py` rederives the parametric events from row coordinates and compares their canonical digests. Use `--reference PATH` to compare the entire dictionaries directly against the pinned Williams source directory. Both parities matched in the direct comparison. The separate large-instance check verifies both optimal witnesses at 16 selected cutoffs, spanning the two parities and the three cut types at heights 216 and 257. These are stress tests, not the universal proof.
 
-**Formalization status.** `thresholdLower` and `oneBelowLower` quantify over every placement and size. `optimaOfConstruction` takes explicit geometric and counting hypotheses on the constructed word. An unconditional Lean proof of its all-size existence hypotheses is outstanding, including the link from the actual schedule to the full-word bounds and the remaining finite witness cases. The manuscript presents a complete computer-assisted argument; human peer review is pending.
+**Formalization status.** See the table above. The written uniform argument is complete but awaits independent review. In Lean, the only missing piece is `MiddleBound`. Its written proof uses the cut transfer (Lemma 3), Williams's Appendix B estimates for 3h < d < 200h, her extended Lemma 4 for longer distances, and `finite.cpp` for 16 ≤ h ≤ 215. None of these is formalized. `Bands.lean` checks only the rational arithmetic on her recorded bounds.
 
 The local replay used Python 3.13.17, GCC 15.2.0 and Lean 4.36.0. The procedures are deterministic. The Lean axiom audits reported only `propext`, `Quot.sound`, and `Classical.choice`. The manifest hashes sources, certificates and the PDF.
 
 **External certificate.** `williams-middle.json` is an unmodified copy of Ariel Williams’s `MIDDLE_CERTIFICATE.json` from the AW supplement, under CC BY 4.0. Its SHA-256 is pinned in `uniform.py`. To regenerate its original rational bounds independently, unpack `Exact_LM_Rulers_Support.zip` from the cited deposit and run `python independent_bounds.py` in `docs/research/sidon/evidence/lm_all_n_20261118/`. We ran that replay for both parities before applying the additional cut allowances. [Source and supplement](https://doi.org/10.5281/zenodo.24362078)
 
-Aafi Khan Malek directed the project. OpenAI Codex assisted with literature search, mathematics, verification, software and writing.
+Aafi Khan Malek directed the project. OpenAI Codex assisted with literature search, mathematics, verification, software and writing. Anthropic's Claude (Claude Code) independently audited the argument against the original problem. It wrote the Lean assembly (`Uniform.lean`, `Problem4.lean`, `generate_finite_base.py`), the Lean proof of the short-distance lemma (`Short.lean`), the repairs to `Spacing.lean` and the residual test `check_residual.py`.
 
-### Checking the remaining finite base
+### The finite base
 
-The split checker in PackedRanges.lean checks only the nearby holes at
-each end, and checks short batches of distances separately. For example,
-to reproduce the large local test with an already compiled Lean build:
-
-```sh
-lean -o "$LEAN_PATH/PackedRanges.olean" PackedRanges.lean
-python3 generate_packed_cases.py 496 496 --block-size 32 > /tmp/PaddedCase496.lean
-lean --root=/tmp -DwarningAsError=true -M 2600 /tmp/PaddedCase496.lean
-```
-
-The dedicated finite-base workflow partitions 61 through 496 into
-disjoint shards. Individual passing rows and the finite workflow do not
-prove the uniform upper bounds above the finite base. The generic
-translated-interval charging lemma is now kernel-checked in Rows.lean.
-
-The local kernel replay also passed for every b from 61 through 99 and for b = 150 and b = 496. The previous committed pilot covers b = 100.
+`PackedRanges.lean` checks only the nearby holes at each end, and checks short batches of distances separately. `generate_packed_cases.py b b --block-size 32` emits the proof for one b, and `generate_finite_base.py` emits `FiniteBase.lean`. That file imports all 493 witness theorems for 4 ≤ b ≤ 496 and proves `finiteBase : ∀ b, 4 ≤ b → b ≤ 496 → Optima b (g0 b)` against the closed form `g0`. The previous separate pilot at b = 100 (`PackedPilot.lean`) is kept only as a regression test.

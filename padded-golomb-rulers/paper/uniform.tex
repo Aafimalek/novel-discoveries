@@ -48,6 +48,9 @@ The odd total is at most \(2h+1\le d-1\), and the even total at most
 \(2h+2\le d-1\).
 \end{proof}
 
+The Lean module \texttt{Short.lean} proves this lemma for the literal
+cut word at every \(h\ge16\) and every \(t\) (theorem \texttt{shortBound}).
+
 \begin{lemma}\label{cut}
 At every \(1\le d\le2b\) and \(h\ge16\),
 \(Q(d)\le r_*(d)+3(\lfloor d/h\rfloor+2)\).

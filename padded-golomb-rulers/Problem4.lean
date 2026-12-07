@@ -1,0 +1,94 @@
+import FiniteBase
+
+/-!
+# Gupta–O'Bryant, Problem 4 (arXiv:2605.14229, §7, item 4)
+
+`IsMinDiameter g n M` says `G(g,n) = M`: some ruler with `n` marks, both
+endpoints present and every positive distance occurring at most `g` times
+has diameter `M`, and none has smaller diameter (`Deletion.lean`).
+
+* Part 1: `g₀(b) = min {g ≥ 1 : G(g, g+b) = g+2b-2}` equals `g0 b`.
+* Part 2: `G(g₀(b)-1, g₀(b)-1+b) = g₀(b)+2b-2` for every `b ≥ 3`
+  (for `b ≤ 2` one has `g₀(b)-1 = 0`, outside the problem).
+
+Both parts are proved **unconditionally for b ≤ 496**. For `b ≥ 497` they are
+proved for the literal rotated AW construction from ONE named, unproved
+distance inequality, `MiddleBound` (see `Uniform.lean`). It is a hypothesis
+of `problem4`, not an axiom. The short-distance inequality `ShortBound` is
+proved (`shortBound`, from `Short.lean`).
+-/
+
+namespace Golomb
+
+theorem minDiam_of_atUnit {b g : Nat} (hb : 1 ≤ b) (h : AtUnitDiameter b g) :
+    IsMinDiameter g (g+b) (g+2*b-2) := by
+  obtain ⟨_, M, w, e, r⟩ := h
+  refine ⟨⟨w, by rwa [show g+2*b-2 = M by omega]⟩, ?_⟩
+  rintro m v ⟨len, _, _, cnt, ad⟩
+  have := unitLower v g b ad cnt
+  omega
+
+theorem atUnit_of_minDiam {b g : Nat} (hb : 1 ≤ b) (hg : 0 < g)
+    (h : IsMinDiameter g (g+b) (g+2*b-2)) : AtUnitDiameter b g :=
+  ⟨hg, g+2*b-2, h.1.choose, by omega, h.1.choose_spec⟩
+
+/-- Restating `IsThreshold` as the literal minimum in Problem 4. -/
+theorem threshold_iff {b g : Nat} (hb : 1 ≤ b) (h : IsThreshold b g) :
+    0 < g ∧ IsMinDiameter g (g+b) (g+2*b-2) ∧
+      ∀ c, 0 < c → IsMinDiameter c (c+b) (c+2*b-2) → g ≤ c :=
+  ⟨h.1.1, minDiam_of_atUnit hb h.1,
+   fun c hc hm => h.2 c (atUnit_of_minDiam hb hc hm)⟩
+
+/-- Both parts at a fixed b, from the threshold data. -/
+def Answer (b : Nat) : Prop :=
+  (0 < g0 b ∧ IsMinDiameter (g0 b) (g0 b + b) (g0 b + 2*b - 2) ∧
+    ∀ g, 0 < g → IsMinDiameter g (g+b) (g+2*b-2) → g0 b ≤ g) ∧
+  (3 ≤ b → 0 < g0 b - 1 ∧
+    IsMinDiameter (g0 b - 1) (g0 b - 1 + b) (g0 b + 2*b - 2))
+
+theorem answer_of_optima {b : Nat} (hb : 3 ≤ b) (two : 2 ≤ g0 b)
+    (h : Optima b (g0 b)) : Answer b :=
+  ⟨threshold_iff (by omega) h.1, fun _ => ⟨by omega, h.2⟩⟩
+
+theorem g0_ge_two (b : Nat) (hb : 3 ≤ b) : 2 ≤ g0 b := by
+  by_cases e : b = 3
+  · subst e; decide
+  obtain ⟨eq, le, _, pos⟩ := level_inv b
+  have tpos := pos (by omega)
+  have hq : 3 ≤ (level b).1 := by
+    apply Classical.byContradiction; intro small
+    have := slots_mono (show (level b).1 + 1 ≤ 3 by omega)
+    simp only [slots] at this
+    omega
+  have ws := slots_le_weight (level b).1
+  have : 3*(level b).2 ≤ (level b).1*(level b).2 := Nat.mul_le_mul_right _ hq
+  unfold g0; omega
+
+/-- **Unconditional**: both parts of Problem 4 for every `1 ≤ b ≤ 496`. -/
+theorem problem4_upTo496 (b : Nat) (lo : 1 ≤ b) (hi : b ≤ 496) : Answer b := by
+  by_cases b1 : b = 1
+  · subst b1
+    exact ⟨threshold_iff (by decide) (by rw [show g0 1 = 1 by decide]; exact thresholdOne),
+      fun h => absurd h (by decide)⟩
+  by_cases b2 : b = 2
+  · subst b2
+    exact ⟨threshold_iff (by decide) (by rw [show g0 2 = 1 by decide]; exact thresholdTwo),
+      fun h => absurd h (by decide)⟩
+  by_cases b3 : b = 3
+  · subst b3
+    apply answer_of_optima (by decide) (by decide)
+    rw [show g0 3 = 2 by decide]; exact bothThree
+  exact answer_of_optima (by omega) (g0_ge_two b (by omega)) (finiteBase b (by omega) hi)
+
+/-- **Main theorem**: both parts of Problem 4 for every `b ≥ 1`, from the one
+named middle-distance inequality on the literal construction. -/
+theorem problem4 (Mid : MiddleBound) (b : Nat) (hb : 1 ≤ b) : Answer b := by
+  by_cases small : b ≤ 496
+  · exact problem4_upTo496 b hb small
+  · exact answer_of_optima (by omega) (g0_ge_two b (by omega))
+      (uniformOptima shortBound Mid b (by omega))
+
+#print axioms problem4_upTo496
+#print axioms problem4
+
+end Golomb

@@ -4,6 +4,8 @@ on:
     paths:
       - 'padded-golomb-rulers/certificates.csv'
       - 'padded-golomb-rulers/generate_packed_cases.py'
+      - 'padded-golomb-rulers/generate_finite_base.py'
+      - 'padded-golomb-rulers/build.sh'
       - 'padded-golomb-rulers/*.lean'
       - '.github/workflows/padded-golomb-base.yml'
   workflow_dispatch:
@@ -46,8 +48,37 @@ jobs:
           if [ "$stop" -gt 496 ]; then stop=496; fi
           mkdir -p "$RUNNER_TEMP/proof"
           echo "Checking both exact optima at b=$start..$stop"
+          mkdir -p "$RUNNER_TEMP/cases"
           for b in $(seq "$start" "$stop"); do
             file="$RUNNER_TEMP/proof/Case$b.lean"
             python3 generate_packed_cases.py "$b" "$b" --block-size 32 > "$file"
-            lean --root="$RUNNER_TEMP" -DwarningAsError=true -M 2600 "$file"
+            lean --root="$RUNNER_TEMP/proof" -DwarningAsError=true -M 2600 -o "$RUNNER_TEMP/cases/Case$b.olean" "$file"
           done
+      - name: Keep the compiled cases for the main theorem
+        uses: actions/upload-artifact@v4
+        with:
+          name: golomb-cases-${{ matrix.block }}
+          path: ${{ runner.temp }}/cases/*.olean
+          retention-days: 3
+  problem4:
+    needs: finite-base
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    name: Assemble the Problem 4 theorem and audit its axioms
+    defaults:
+      run:
+        working-directory: padded-golomb-rulers
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: golomb-cases-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/build
+      - name: Build every module, the finite base and the main theorem
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          ls "$RUNNER_TEMP/build"/Case*.olean | wc -l
+          test "$(ls "$RUNNER_TEMP/build"/Case*.olean | wc -l)" -eq 436
+          BUILD="$RUNNER_TEMP/build" JOBS=2 bash build.sh

@@ -56,3 +56,13 @@ jobs:
           ~/.elan/bin/lean -M 2200 PackedBatch.lean
           ~/.elan/bin/lean -M 2200 PackedPilot.lean
           ~/.elan/bin/lean -M 2200 "$PWD/Bands.lean"
+      - name: Kernel-check the literal schedule, the short-distance bound and the uniform reduction
+        run: |
+          export LEAN_PATH="$RUNNER_TEMP"
+          for m in Schedule Spacing Short; do
+            ~/.elan/bin/lean -o "$RUNNER_TEMP/$m.olean" "$m.lean"
+          done
+          ~/.elan/bin/lean Uniform.lean | tee "$RUNNER_TEMP/uniform.out"
+          grep -q "'Golomb.shortBound' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$RUNNER_TEMP/uniform.out"
+      - name: Test the open middle-distance lemma numerically (evidence, not proof)
+        run: python3 check_residual.py 16 17 18

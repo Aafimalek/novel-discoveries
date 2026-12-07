@@ -21,6 +21,9 @@ the optimum diameter stays the same for every \(b\ge3\). The proof uses
 cyclic cuts of Williams's gap schedules, her quantitative distance bounds,
 and finite exact certificates. An interior position avoiding short
 midpoints supplies the second ruler at every sufficiently large size.
+Both parts are kernel-checked in Lean for \(b\le496\); for larger \(b\) the
+Lean proof covers the construction, the deletion step and all distances up
+to \(3h\), and assumes one stated middle-distance inequality.
 \end{abstract}
 
 \section{Two extremal questions}
@@ -120,36 +123,57 @@ multiplicities. It checks affine coefficients by vanishing second differences:
 for each fixed phase the coordinate expressions have total degree at most two.
 Both implementations and replay instructions accompany the paper.
 
-The Lean formalization begins with a Boolean word whose true positions are
-marks. It proves both universal lower bounds for arbitrary words. One way to
-see the threshold obstruction is to adjoin one virtual hole at each end.
-At the unit-edge diameter, the enlarged hole set represents distance \(d\)
-at most \(d-1\) times: the two virtual holes already account for two end
-incidences in inclusion--exclusion. Each run of \(i\) marks therefore uses one
-of at most \(i\) slots between consecutive holes. Summing the cheapest slots
-gives the asserted lower bound.
+\paragraph{Formal status.}
+The Lean development (Lean 4.36, core library only) encodes a ruler as a
+Boolean word whose first and last entries are marks; by translation this is
+the setting of~\cite{go}. \texttt{Problem4.lean} states both parts literally:
+\(G(g_0,g_0+b)=g_0+2b-2\) with \(g_0\) least among positive caps, and, for
+\(b\ge3\), \(G(g_0-1,g_0-1+b)=g_0+2b-2\). Every theorem below reports only the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\begin{itemize}
+\item \texttt{problem4\_upTo496}: both parts for every \(1\le b\le496\),
+unconditionally. The universal lower bounds hold for arbitrary words; the
+upper bounds are the 493 explicit witness pairs for \(4\le b\le496\), each
+checked by the kernel, together with \(b\le3\).
+\item \texttt{uniformAt}: for every \(b\ge497\), the literal rotated prefix of
+the AW schedule (the three cuts of the preceding section) has the required length,
+number of marks, endpoints, number of holes, total span and two-gap spacing,
+and its gap multiset is the \(b\) cheapest lengths. The midpoint deletion
+then yields both optima from two distance inequalities.
+\item \texttt{shortBound}: the first inequality, Lemma~\ref{short}
+(\(Q(d)\le d-1\) for \(d\le3h\)), is proved for the literal word at every
+\(h\ge16\) and every \(t\). The proof does not use Williams's estimates: any
+three consecutive gaps exceed \(3h\), and each row contributes at most two
+adjacent pairs with a given sum (for even \(k\) the top row value occurs three
+times but no lower row reaches it), giving at most \(2h-2\) or \(2h\) pairs.
+\item \texttt{problem4}: both parts for every \(b\ge1\), \emph{assuming} the
+one remaining inequality \texttt{MiddleBound}.
+\end{itemize}
+The exact missing lemma is therefore
+\begin{quote}\small
+\texttt{MiddleBound}: for every \(h\ge16\), \(\eta\in\{0,1\}\),
+\(1\le t\le k-1\) and \(3h<d\le2b\), the literal word \(w\) obtained from the
+cut prefix satisfies \(\mathrm{burden}(w,d)+1<d\),
+\end{quote}
+i.e.\ \(Q(d)+3\le d-1\) in the notation of Lemma~\ref{short}. Its written
+proof combines the cut bound of Lemma~\ref{cut} with \texttt{finite.cpp} for
+\(16\le h\le215\), with Williams's Appendix~B estimates for
+\(3h<d<200h\), and with the extension of Williams's Lemma~4 for \(200h\le d\le2b\). The
+cut transfer, Williams's row-event analysis and the finite range of heights
+are not formalized; \texttt{Bands.lean} checks only the rational arithmetic
+on her recorded bounds. As an independent sanity check,
+\texttt{check\_residual.py} evaluates \texttt{MiddleBound} in its exact Lean
+form for every \(t\) at \(16\le h\le40\) and for sampled \(t\) at
+\(h=50,64,80,100\); it holds in every case.
+This is evidence, not a proof. The theorem for \(b\ge497\) remains a written,
+computer-assisted argument awaiting independent review, and its formal proof
+is complete except for \texttt{MiddleBound}.
 
-Lean also checks each of the 3,158 archived numerical allowances and its
-transfer to arbitrary heights, the effect of rotating two blocks, local
-packing, and existence of a removable mark under the proved spacing and
-slack conditions. In particular, for a distance above \(3h\) at which the
-original mark count is already below the cap, deletion can only decrease
-that count. For \(4\le b\le32\), \texttt{FiniteSmall.lean} checks both explicit
-witnesses directly against the Boolean-word definition. For \(33\le b\le40\),
-\texttt{FiniteSparse.lean} derives the counts from hole coordinates using
-a kernel-verified histogram and the complement identity. A packed version
-checks \(41\le b\le60\) and the separate test at \(b=100\).
-The kernel replay also passes for \(61\le b\le99\) and at the separate
-checkpoints \(b=150,496\). Combined with the universal lower bounds, the
-replay proves the exact threshold for \(1\le b\le100\), the exact
-one-below optimum for \(3\le b\le100\), and both optima at \(b=150,496\).
-The formal theorem for
-the uniform construction still takes explicit hypotheses on the word.
-The remaining Lean work is to certify the other finite witnesses and to
-derive the uniform distance bounds for the literal gap schedule. The all-size
-existence argument remains a written, computer-assisted proof awaiting
-independent mathematical review.
+\paragraph{Contributions.}
 OpenAI Codex assisted with literature search, mathematics, code and drafting.
+Anthropic's Claude (Claude Code) independently audited the argument against the
+original problem, and wrote the Lean proof of Lemma~\ref{short} and the Lean
+assembly of the main theorem.
 
 \begin{thebibliography}{9}
 \bibitem{go} A. Gupta and K. O'Bryant, \emph{Optimal diameters of high multiplicity
