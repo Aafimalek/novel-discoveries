@@ -25,8 +25,15 @@ jobs:
           python3 construct.py
           sha256sum -c SHA256SUMS
           python3 verify.py
+      - name: Verify all finite heights and uniform rational allowances
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra finite.cpp -o "$RUNNER_TEMP/padded-rulers"
+          "$RUNNER_TEMP/padded-rulers"
+          python3 uniform.py
       - name: Install the Lean toolchain manager
         run: |
           curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
-      - name: Kernel-check the two rulers at b = 32
-        run: ~/.elan/bin/lean -M 1800 Ruler.lean
+      - name: Kernel-check the two base witnesses and universal arithmetic
+        run: |
+          ~/.elan/bin/lean -M 1800 Ruler.lean
+          ~/.elan/bin/lean Transfer.lean

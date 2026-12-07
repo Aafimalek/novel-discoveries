@@ -1,24 +1,39 @@
-# Dense Golomb rulers through b = 512
+# Exact thresholds for high-multiplicity Golomb rulers
 
-A ruler is a set of integer marks. Each pair measures a distance, and the same distance can appear at most **g** times. With **g + b** marks the ruler must have length at least **g + 2b − 2**. Gupta and O’Bryant’s Problem 4 asks when that shortest length first becomes possible. [Original problem](https://arxiv.org/abs/2605.14229)
+Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a ruler when any one distance may be measured by at most **g** pairs. The shortest conceivable length is **g + 2b − 2**. Their Problem 4 asks for the first **g** at which this length is possible, then asks what happens one step below it. [Original problem, §7, item 4](https://arxiv.org/abs/2605.14229)
 
-**Result.** For every **4 ≤ b ≤ 512**, take the **b** cheapest entries from the multiset with **d − 1** copies of each integer **d ≥ 2**, and let **B** be their sum. The first permissible multiplicity is **B − 2b**. Reducing that multiplicity by one and removing one mark leaves the minimum length at **B − 2**. For example, 172 marks with multiplicity 140 and 171 marks with multiplicity 139 both have minimum length 202. The general threshold and one-below questions remain open beyond the range proved here. [Paper (PDF)](paper/padded-rulers.pdf) · [LaTeX](paper/padded-rulers.tex)
+**Result for every size.** For **b ≥ 2**, the threshold is the sum of the first **b** entries of **0, 1, 1, 2, 2, 2, 3, 3, 3, 3, …**, where each integer **j** occurs **j + 1** times. At **b = 1** the threshold is 1. For every **b ≥ 3**, reducing both the threshold and the number of marks by one leaves the minimum diameter unchanged. For example, 172 marks with cap 140 and 171 marks with cap 139 both have minimum length 202. [Paper (PDF)](paper/padded-rulers.pdf) · [LaTeX](paper/padded-rulers.tex) · [Uniform argument](paper/uniform.tex)
 
-**Prior results.** Akwei’s v2 gives exact thresholds through 31 and one-below diameters through 12. The December 1 OEIS entry credits the threshold lower bound and records the all-size formula as a conjecture. Williams supplies the underlying AW gap schedules. We rotate schedule prefixes, shorten the two ends, and give a mark whose deletion proves the second optimum. Relative to the located tables, this adds **481 threshold values** and **500 one-below diameters**. A December 7, 2026 search of arXiv, DataCite and OEIS located no earlier solution covering these ranges. This is a statement about the public records checked. [Akwei](https://doi.org/10.5281/zenodo.24373974) · [OEIS revision](https://github.com/oeis/oeisdata/blob/cb8e17da1db254f290c44a12186e44dfb184986d/seq/A400/A400044.seq) · [Williams](https://doi.org/10.5281/zenodo.24362078)
+**How the proof covers infinitely many sizes.** The lower bound follows from counting consecutive gaps and the two ends. For the matching construction, cut a prefix of Williams’s gap schedule according to its parity and final run. At short distances the ends can be counted explicitly. At longer distances the cut can add only a bounded number of pairs near the join and the ends. Williams’s quantitative estimates absorb that change in every band at every height **h ≥ 216**. Exact enumeration handles the intervening heights. Avoiding the midpoints of nearby holes gives a mark whose removal proves the second optimum. The paper gives the bounds and all transitions between ranges.
 
-## Verification
+**Prior work.** Akwei gives exact thresholds through 31 and one-below diameters through 12. The December 1 OEIS entry credits the lower bound and lists the all-size formula as a conjecture. A December 7, 2026 search of arXiv, DataCite and OEIS located no previous all-size solution. Our argument relies on Williams’s explicit AW schedules and her quantitative estimates for their distance counts. [Akwei](https://doi.org/10.5281/zenodo.24373974) · [OEIS revision](https://github.com/oeis/oeisdata/blob/cb8e17da1db254f290c44a12186e44dfb184986d/seq/A400/A400044.seq) · [Williams](https://doi.org/10.5281/zenodo.24362078)
 
-From this directory, run:
+## Reproduction
+
+From this directory, on Linux with Python 3, a C++17 compiler and Lean 4.36.0:
 
 ```sh
-python construct.py
-python verify.py
+python3 construct.py
+sha256sum -c SHA256SUMS
+python3 verify.py
+g++ -O3 -std=c++17 finite.cpp -o /tmp/padded-rulers
+/tmp/padded-rulers
+python3 uniform.py
 lean -M 1800 Ruler.lean
+lean Transfer.lean
 ```
 
-- **Certified computation.** The CSV records every hole, the cyclic cut (zero-based), and the mark to delete. The independent checker counts actual pairs for every positive distance and cross-checks by counting pairs of holes and missing end incidences. It sums the cheapest gaps afresh. Python 3.13.17 printed `VERIFIED: 509 thresholds and 509 one-below diameters, b=4..512`. Python has no package dependencies and the construction uses no random seed.
-- **Kernel-checked.** Lean 4.36.0 verifies the sizes and all distance caps of the two explicit rulers at **b = 32**. The axiom audit printed `'PaddedRuler.witnesses32' depends on axioms: [propext]`.
-- **Written proof.** The paper proves the matching lower bounds and evaluates Akwei’s padded greedy relaxation for all **b ≥ 4**. Combining those bounds with the certificates gives optimality on the stated interval.
-- **Integrity.** Run `sha256sum -c SHA256SUMS` on a checkout with LF endings. CI regenerates and hashes the certificates, runs the independent checks, and replays Lean.
+To construct the actual two optimal rulers for a chosen parameter, run `python3 witness.py 1000` with the desired positive integer. The output lists the holes in the interval from zero to the reported diameter. The complement is the set of marks. A null second list means the reduced cap would be zero.
 
-Aafi Khan Malek directed the project. OpenAI Codex assisted with the literature search, mathematics, certificate construction, verification and writing.
+| Evidence | What it establishes |
+| --- | --- |
+| Written proof | The universal construction, both lower bounds, the short-distance count, the transfer from full words to cut prefixes, the extension of Williams’s large-distance estimate and the midpoint deletion argument. This is a research manuscript awaiting independent mathematical review. |
+| Certified computation | `verify.py` counts all distances on both rulers for every **4 ≤ b ≤ 512** by two methods. `finite.cpp` verifies both parities at all heights **16 through 215**, checking every prefix directly wherever a common upper bound is insufficient. |
+| Exact rational arithmetic | `uniform.py` checks **3,152 bands and six exceptional lines** for all heights **h ≥ 216**. The smallest spare allowance at the cutoff is **2/151**. |
+| Kernel-checked | `Ruler.lean` checks the two actual rulers at **b = 32**. `Transfer.lean` verifies the long-distance arithmetic for unbounded heights and the two deletion-budget implications. The full theorem combines the written proof and replayable computations. |
+
+The local replay used Python 3.13.17, GCC 15.2.0 and Lean 4.36.0. The procedures are deterministic. The Lean axiom audits reported only `propext`, `Quot.sound`, and `Classical.choice`. The manifest hashes sources, certificates and the PDF.
+
+**External certificate.** `williams-middle.json` is an unmodified copy of Ariel Williams’s `MIDDLE_CERTIFICATE.json` from the AW supplement, under CC BY 4.0. Its SHA-256 is pinned in `uniform.py`. To regenerate its original rational bounds independently, unpack `Exact_LM_Rulers_Support.zip` from the cited deposit and run `python independent_bounds.py` in `docs/research/sidon/evidence/lm_all_n_20261118/`. We ran that replay for both parities before applying the additional cut allowances. [Source and supplement](https://doi.org/10.5281/zenodo.24362078)
+
+Aafi Khan Malek directed the project. OpenAI Codex assisted with literature search, mathematics, verification, software and writing.

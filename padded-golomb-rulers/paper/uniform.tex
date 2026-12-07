@@ -1,0 +1,150 @@
+\section{A cut for every size}
+Let \(k\) be the least integer with \(b\le\binom{k}{2}\), write
+\(k=2h+1+\eta\), \(\eta\in\{0,1\}\), and put \(t=b-\binom{k-1}{2}\).
+Then \(1\le t\le k-1\). Use Williams's full word at cutoff \(k\)
+\cite[Section 2]{aw}, retaining its entire row part and exactly \(t\) of its
+terminal \(k\)'s. This prefix contains the \(b\) cheapest gaps. View it on a
+circle, with the join from the last \(k\) to the first gap called the seam.
+For \(h\ge16\) cut as follows.
+\begin{itemize}
+\item If \(t\ge2\), cut just before the final \(k\), between two \(k\)'s.
+\item If \(t=1\) and \(k\) is even, cut at the seam.
+\item If \(t=1\) and \(k\) is odd, cut between the last guard and the last
+fourth gap of the first row. Both lengths are \(k-1\).
+\end{itemize}
+If \(s_1,\ldots,s_b\) is the resulting list, set \(M=B(b)-2\) and place
+holes at \(s_1+\cdots+s_i-1\), \(1\le i<b\). Write \(Q(d)=r_H(d)+E(d)\)
+and \(r_*(d)\) for the distance count on the uncut, unshortened full AW word,
+including both endpoints. Put \(N=1+\binom{k}{2}\), its number of marks.
+
+\begin{lemma}\label{short}
+For \(h\ge16\) and \(1\le d\le3h\), \(Q(d)\le d-1\).
+\end{lemma}
+\begin{proof}
+Consecutive gap pairs have sum at least \(k+1\) by Williams's Lemma 3;
+this also holds across the seam since the gap before it is \(k\).
+For \(d\le k\), only single gaps can supply a hole pair. On either end
+only the nearest hole can contribute. If \(c_d\) is the total number
+of gaps of size \(d\), then
+\[
+ Q(d)=c_d+[s_1<d]+[s_b<d].
+\]
+Indeed an end gap equal to \(d\) is lost from the interior count but its
+nearest hole is at distance \(d-1\). Both end gaps are at least \(k-1\).
+Only \(d=k\) needs attention: either both ends equal \(k\), or \(t=1\)
+and \(Q(k)\le1+2\le k-1\).
+
+Now take \(k<d\le3h\). A run using gaps on both sides of the seam has
+sum at least \(k+h+1>3h\). All hole pairs therefore inject into the
+pairs counted by \(r_*(d)\). The explicit two-gap count in the proof of
+Williams's Lemma 3 gives \(r_*(d)\le2h-2\) for odd \(k\) and
+\(r_*(d)\le2h\) for even \(k\).
+For the first cut, the first two gaps inward at either end have sum
+at least \(k+h+1\): next to the terminal run the row gaps are at least
+\(h+1\). The even seam cut has the same property with \(k-1\) at the
+first end. In both cases \(E(d)\le2\). For the odd first-row cut,
+one side begins \(k-1,2,k-1\) and the other \(k-1,h+1\), so \(E(d)\le3\).
+The odd total is at most \(2h+1\le d-1\), and the even total at most
+\(2h+2\le d-1\).
+\end{proof}
+
+\begin{lemma}\label{cut}
+At every \(1\le d\le2b\) and \(h\ge16\),
+\(Q(d)\le r_*(d)+3(\lfloor d/h\rfloor+2)\).
+\end{lemma}
+\begin{proof}
+In an interval of length \(d\), successive circular prefix marks have
+at most \(2\lfloor d/(k+1)\rfloor+2\le\lfloor d/h\rfloor+2\)
+representatives: pair consecutive gaps disjointly. The circumference
+is larger than \(2b\), since all gaps are at least two and some exceed two.
+A hole pair is a run of consecutive interior gaps. A run that does
+not cross the seam occurs at its own starting position in the full word.
+Every remaining run starts within \(d\) of the seam on the preceding
+side, with at most one match per start. Each of the two boundary counts
+in \(E(d)\) is bounded by the same interval estimate. These are the
+three charges in the inequality.
+\end{proof}
+
+\section{Uniform control above the short distances}
+We prove \(Q(d)+3\le d-1\) for \(3h<d\le2b\) at \(h\ge16\).
+For \(16\le h\le215\), the accompanying \texttt{finite.cpp} checks the
+two full words at each height. It enumerates exactly their pairs up to
+distance \(2\binom{k}{2}\). If the bound in Lemma~\ref{cut} plus four
+exceeds \(d-1\), it instead counts \(Q(d)\) directly for each admissible
+\(t\) and tests \(Q(d)+3\le d-1\). Its loops cover both parities, every
+terminal count and every required distance. Below we dispense with any
+upper bound on \(h\).
+
+\paragraph{The range \(3h<d<200h\), \(h\ge216\).}
+We use the quantitative estimates from Appendix B of Williams~\cite{aw}.
+For each closed band \(j/8\le d/h\le(j+1)/8\), \(24\le j<1600\),
+her recorded upper bound \(U_j\) bounds \(r_*(d)/h\), except on the
+three separately listed lines \(d=2k,3k,4k\). For both parities the
+exact rational inequalities
+\[
+ 216\bigl(j/8-1/151-U_j\bigr)
+ \ \ge\ 3\bigl(\lfloor(j+1)/8\rfloor+2\bigr)+4
+\]
+are checked in \texttt{uniform.py}. On a listed line \(d=sh+c\),
+\(0<c<216\), the analogous check uses \(s\) as the lower bound on
+\((d-1)/h\) and as \(\lfloor d/h\rfloor\), and uses its line-specific
+upper bound. The least difference of the two sides over the 3,158
+checks is \(2/151\). Since \(h\ge216\) and \((d-1)/h\ge j/8-1/151\)
+on the ordinary bands, Lemma~\ref{cut} gives the required budget.
+
+\paragraph{The range \(200h\le d\le2b\), \(h\ge216\).}
+Write \(H_0=h+1\). Williams's Lemma 4 gives
+\(3r_*(d)\le2d+182H_0\) for \(d<N\).
+For \(N\le d\le2b<2N\) the same counting argument gives
+\[
+                 3r_*(d)\le2d+278H_0 .
+\]
+Here are the details of the changed term. In Williams's division into
+four progressions per row, the restriction \(d<N\) enters when bounding
+matches between two distinct rows. For later row index \(a\) and step
+gcd \(q\), her index-span estimate is
+\[
+ (a-1)q/(4H_0)\ \le\ 3a/(4H_0)+d/(8H_0^2).
+\]
+Here \(a<H_0\), \(N<2H_0^2\), and \(d<2N\), so the right side is less
+than \(3/4+1/2<2\). Consecutive matches have index separation at least
+\(4H_0/q\), hence at most two fit. There are at most \(2H_0\) overlapping
+ordered row pairs and sixteen progression pairs in each. Their contribution
+therefore rises from \(32H_0\) to \(64H_0\). The other terms in the proof
+(exceptional marks, unequal steps within a row, and equal steps within a
+row) require no upper bound on \(d\). This gives the displayed estimate.
+Now \(3\lfloor d/h\rfloor\le d/72\).
+For \(d<N\), \(d\ge200h\) implies \(23d/72\ge200(23/72)h>
+182H_0/3+10\). For \(d\ge N\), use \(N\ge2h^2\ge432h\)
+to obtain \(23d/72>278H_0/3+10\).
+In either case \(r_*(d)+3(\lfloor d/h\rfloor+2)+4<d\).
+This proves the required bound, with the integer arithmetic also
+checked in Lean.
+
+\section{Dropping the multiplicity by one}
+For \(h\ge16\), choose a new hole \(x\) more than \(3h\) from both ends,
+away from the existing holes and from every midpoint of two distinct
+holes separated by at most \(6h\). Such an integer exists. Each hole has
+at most five successors within \(6h\), since six gaps sum to at least
+\(3(k+1)>6h\). The exclusions thus cover at most \(6(b-1)+6h+2\)
+positions. Pairing gaps gives \(M+1\ge h(b-1)-1\), which is larger:
+\(b\ge497\) and \((h-6)(b-1)>6h+3\).
+
+For \(d\le3h\), this deletion increases \(Q(d)\) by at most one: it adds
+no boundary incidence and cannot create hole pairs on both sides at distance
+\(d\). At any larger distance it adds at most two pairs and two boundary
+incidences. The proved margins give \(Q_{\rm new}(d)\le d\) for all
+\(d\le2b\); the original ruler has \(Q(d)\le d-1\). By inclusion--exclusion,
+\(Q_{\rm new}(d)\le d\) is precisely the test for cap \(g_b-1\) with the
+extra hole. For \(d>2b\) the entire interval already has at most
+\(\max(0,M+1-d)\le g_b-1\) pairs.
+
+For \(h<16\) the cutoff is at most 32, so \(b\le496\). The explicit
+certificates from the preceding section cover \(4\le b\le496\).
+For \(b=2\) omit position 1 in \([0,3]\); for \(b=3\) omit \(2,4\) in
+\([0,6]\) at cap 2 and \(1,3,4\) at cap 1. At \(b=1\) two adjacent
+marks establish \(g_0(1)=1\). This completes the upper constructions.
+Lemma~\ref{lower} excludes any earlier threshold. One step below, the
+unit-edge bound requires diameter at least \(M_b-1\), and equality there
+would contradict Lemma~\ref{lower}. Thus the second optimum is \(M_b\),
+completing the proof of Theorem~\ref{thm}.

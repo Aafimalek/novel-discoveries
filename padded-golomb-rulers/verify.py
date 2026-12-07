@@ -54,3 +54,13 @@ if __name__ == "__main__":
     for b, row in enumerate(rows, 4):
         check(row, b)
     print("VERIFIED: 509 thresholds and 509 one-below diameters, b=4..512")
+    # Exercise the uniform implementation at its transition, including both
+    # parities and every terminal count in the first analytic height.
+    from witness import uniform_witness
+    for b in range(497, 562):
+        g, diameter, holes, reduced = uniform_witness(b)
+        extra, = set(reduced).difference(holes)
+        require(set(reduced) == set(holes) | {extra}, "unexpected deletion")
+        check(dict(b=b, diameter=diameter, g=g, deleted=extra,
+                   holes=" ".join(map(str, holes))), b)
+    print("VERIFIED: uniform constructor at every prefix of height 16")

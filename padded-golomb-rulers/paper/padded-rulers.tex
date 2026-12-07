@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\PG}{\operatorname{PG}}
-\title{Exact high-multiplicity Golomb ruler thresholds through \(b=512\)}
+\title{Exact thresholds for high-multiplicity Golomb rulers}
 \author{Aafi Khan Malek\\\small Independent researcher}
 \date{7 December 2026}
 \begin{document}
@@ -14,12 +14,13 @@
 \begin{abstract}
 For a ruler with \(g+b\) integer marks on which each positive distance occurs at most
 \(g\) times, the least possible diameter is bounded below by \(g+2b-2\).
-We determine the first multiplicity attaining this bound for every \(32\le b\le512\),
-and the optimum one step below the threshold for every \(13\le b\le512\).
-Cyclic cuts of explicit gap schedules supply the rulers. An interior mark can be
-deleted from each certificate to obtain the second optimum. Both conclusions
-have independently replayable certificates. We also evaluate the padded greedy
-relaxation explicitly.
+We determine the first multiplicity attaining this bound for every \(b\):
+for \(b\ge2\) it is the sum of the \(b\) cheapest gap lengths, with \(d-1\)
+copies of length \(d\ge2\), minus \(2b\). One step below the threshold,
+the optimum diameter stays the same for every \(b\ge3\). The proof uses
+cyclic cuts of Williams's gap schedules, her quantitative distance bounds,
+and finite exact certificates. An interior position avoiding short
+midpoints supplies the second ruler at every sufficiently large size.
 \end{abstract}
 
 \section{Two extremal questions}
@@ -36,9 +37,14 @@ Let \(B(b)\) be the sum of the \(b\) smallest entries of the multiset in which
 each integer \(d\ge2\) occurs \(d-1\) times. Set \(g_b=B(b)-2b\) and
 \(M_b=B(b)-2\).
 \begin{theorem}\label{thm}
-For \(4\le b\le512\), \(g_0(b)=g_b\) and
-\(G(g_b-1,g_b-1+b)=M_b\).
+One has \(g_0(1)=1\) and \(g_0(b)=g_b\) for every \(b\ge2\).
+For every \(b\ge3\), \(G(g_b-1,g_b-1+b)=M_b\).
 \end{theorem}
+In closed form, for \(\binom{k-1}{2}<b\le\binom{k}{2}\), \(b\ge2\),
+\[
+  g_0(b)=2\binom{k-1}{3}+(k-2)\bigl(b-\tbinom{k-1}{2}\bigr).
+\]
+Indeed \(g_b\) sums the cheapest lengths after subtracting two from each.
 In particular \(g_0(32)=140\). With 172 marks and a cap of 140 the optimum
 diameter is 202. With 171 marks and a cap of 139 the optimum is still 202.
 At \(b=512\) the two caps are 10416 and 10415 and the shared optimum is 11438.
@@ -83,7 +89,7 @@ nonnegative. The ends are admissible. Consequently \(\PG(b-1)=B(b)-2\)
 for all \(b\ge4\). Ordering the gaps to meet the full distance constraints
 is the additional requirement in Theorem~\ref{thm}.
 
-\section{Construction and verification}
+\section{Explicit certificates for the base cases}
 Use the first \(b\) gaps of Williams's even or odd AW schedule~\cite{aw}
 at the least \(k\) with \(k(k-1)/2\ge b\). Try cyclic cuts of this list.
 For rotated gaps \(s_1,\ldots,s_b\), place the holes at
@@ -98,18 +104,19 @@ the listed holes, counts its marks, and tests both rulers at every positive
 distance up to their diameter. With bit \(i\) denoting membership of \(i\),
 the number of set bits in \(A\mathbin{\&}(A\mathbin{\gg}d)\) is exactly
 \(r_A(d)\). It also independently sums the \(b\) cheapest lengths.
-The resulting 509 pairs of witnesses establish both upper bounds.
-Lemma~\ref{lower} excludes all earlier thresholds. At cap \(g_b-1\)
-the unit-edge bound excludes diameters below \(M_b-1\), and equality
-at \(M_b-1\) would contradict the lemma. This proves Theorem~\ref{thm}.
+These 509 pairs of witnesses establish both upper bounds on the tabulated
+interval. They include every base case needed in the uniform argument below.
+
+\input{uniform}
 
 \paragraph{Verification and scope.}
-The accompanying files include the deterministic constructor, explicit
-certificates and an independent Python checker. A Lean kernel proof checks
-the two concrete upper bounds at \(b=32\). The lower bounds above are
-written proofs. A uniform construction meeting both bounds for all \(b\)
-remains open. OpenAI Codex assisted with literature search, construction,
-verification and drafting.
+The accompanying files give the constructors, the exact interval checks,
+and the finite histograms' replay code. The all-size theorem combines a
+written argument with certified computations and the published estimates
+of Williams. Lean checks the two concrete upper bounds at \(b=32\), the
+long-distance arithmetic and the deletion-budget implication. The full
+combinatorial proof is subject to mathematical review.
+OpenAI Codex assisted with literature search, mathematics, code and drafting.
 
 \begin{thebibliography}{9}
 \bibitem{go} A. Gupta and K. O'Bryant, \emph{Optimal diameters of high multiplicity
