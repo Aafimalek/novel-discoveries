@@ -150,16 +150,23 @@ then yields both optima from two distance inequalities.
 three consecutive gaps exceed \(3h\), and each row contributes at most two
 adjacent pairs with a given sum (for even \(k\) the top row value occurs three
 times but no lower row reaches it), giving at most \(2h-2\) or \(2h\) pairs.
+\item \texttt{highBand}: the middle-range inequality \(Q(d)\le d-2\) for
+\(b+2k\le d\le2b\). Hole pairs and holes near the right end have disjoint left
+endpoints, so \(Q(d)\le b-1+\#\{\text{holes}<d\}\), and two-gap packing bounds
+the last term by \(2k-2\).
 \item \texttt{problem4}: both parts for every \(b\ge1\), \emph{assuming} the
-one remaining inequality \texttt{MiddleBound}.
+one remaining inequality \texttt{MidBound}.
 \end{itemize}
 The exact missing lemma is therefore
 \begin{quote}\small
-\texttt{MiddleBound}: for every \(h\ge16\), \(\eta\in\{0,1\}\),
-\(1\le t\le k-1\) and \(3h<d\le2b\), the literal word \(w\) obtained from the
+\texttt{MidBound}: for every \(h\ge16\), \(\eta\in\{0,1\}\),
+\(1\le t\le k-1\) and \(3h<d<b+2k\), the literal word \(w\) obtained from the
 cut prefix satisfies \(\mathrm{burden}(w,d)+1<d\),
 \end{quote}
-i.e.\ \(Q(d)\le d-2\) in the notation of Lemma~\ref{short}. The written
+i.e.\ \(Q(d)\le d-2\) in the notation of Lemma~\ref{short}. Exact counts on the
+literal word (all \(t\), both parities, \(16\le h\le60\); selected \(t\) at
+\(h=100,200\)) show this is tight only near \(d=2k\), with slack about \(0.35h\).
+Elsewhere the burden stays below about \(10h\). The written
 argument proves the stronger bound \(Q(d)+3\le d-1\); that proof combines the cut bound of Lemma~\ref{cut} with \texttt{finite.cpp} for
 \(16\le h\le215\), with Williams's Appendix~B estimates for
 \(3h<d<200h\), and with the extension of Williams's Lemma~4 for \(200h\le d\le2b\). The
@@ -171,7 +178,7 @@ form for every \(t\) at \(16\le h\le40\) and for sampled \(t\) at
 \(h=50,64,80,100\); it holds in every case.
 This is evidence, not a proof. The theorem for \(b\ge497\) remains a written,
 computer-assisted argument awaiting independent review, and its formal proof
-is complete except for \texttt{MiddleBound}.
+is complete except for \texttt{MidBound}.
 
 \paragraph{Contributions.}
 OpenAI Codex assisted with literature search, mathematics, code and drafting.

@@ -24,7 +24,7 @@ module() {  # compile a source file in this directory into an importable module
 }
 
 for m in Foundations Deletion FiniteCore SparseCore SparseHistogram PackedHistogram \
-         PackedRanges FiniteSmall FiniteSparse PackedBatch Schedule Spacing Short Uniform Sets; do
+         PackedRanges FiniteSmall FiniteSparse PackedBatch Schedule Spacing Short Uniform Sets Middle; do
   module "$m"
 done
 

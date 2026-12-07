@@ -13,12 +13,13 @@ Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a r
 | Statement | Lean theorem | Status |
 | --- | --- | --- |
 | Both parts of Problem 4 for every 1 ≤ b ≤ 496 | `Golomb.problem4_upTo496`, `Golomb.problem4_sets_upTo496` | **Kernel-checked, unconditional** |
-| Both parts for every b ≥ 1 | `Golomb.problem4 (Mid : MiddleBound)`, `Golomb.problem4_sets` | Kernel-checked **from one open hypothesis** |
+| Both parts for every b ≥ 1 | `Golomb.problem4 (Mid : MidBound)`, `Golomb.problem4_sets` | Kernel-checked **from one open hypothesis** |
 | Short distances d ≤ 3h on the literal cut word (Lemma 3) | `Golomb.shortBound` | Kernel-checked |
 | Construction facts for b ≥ 497 (inventory, size, endpoints, holes, span, spacing) and the deletion step | `Golomb.uniformAt` | Kernel-checked |
-| **`MiddleBound`**: `burden w d + 1 < d` for 3h < d ≤ 2b on the literal word | — | **Open in Lean**; written computer-assisted proof via Williams's estimates and `finite.cpp` |
+| Long distances b + 2k ≤ d ≤ 2b on the literal word | `Golomb.highBand` | Kernel-checked |
+| **`MidBound`**: `burden w d + 1 < d` for 3h < d < b + 2k on the literal word | — | **Open in Lean**; written computer-assisted proof via Williams's estimates and `finite.cpp` |
 
-The `_sets` versions state Problem 4 in the paper's own terms: finite sets of integers, ordered pairs (a, b) with b − a = d, and diameter max − min. `Sets.GEq_iff` proves this equivalent to the Boolean-word encoding. All theorems report only `propext`, `Classical.choice` and `Quot.sound`. `MiddleBound` is a `def … : Prop` in `Uniform.lean` and appears as an explicit hypothesis, never as an axiom. `check_residual.py` tests it in exact Lean form for every t at 16 ≤ h ≤ 40 and for sampled t at h = 50, 64, 80, 100; every case passes. That is evidence, not proof.
+The `_sets` versions state Problem 4 in the paper's own terms: finite sets of integers, ordered pairs (a, b) with b − a = d, and diameter max − min. `Sets.GEq_iff` proves this equivalent to the Boolean-word encoding. All theorems report only `propext`, `Classical.choice` and `Quot.sound`. `MidBound` is a `def … : Prop` in `Middle.lean` and appears as an explicit hypothesis, never as an axiom; `middleBound_of` combines it with `highBand` to give the original `MiddleBound`. `check_residual.py` tests the full `MiddleBound` in exact Lean form for every t at 16 ≤ h ≤ 40 and for sampled t at h = 50, 64, 80, 100; every case passes. That is evidence, not proof.
 
 ## Reproduction
 
@@ -54,7 +55,7 @@ To construct the actual two optimal rulers for a chosen parameter, run `python3 
 
 **Independent computational audit.** `audit.cpp` generates the four arithmetic progressions per row, counts by index lag, and rechecks disputed prefixes by translating circular coordinates. It verified 26,724,200 full-word distances and 5,504 prefix-distance checks. `audit_events.py` rederives the parametric events from row coordinates and compares their canonical digests. Use `--reference PATH` to compare the entire dictionaries directly against the pinned Williams source directory. Both parities matched in the direct comparison. The separate large-instance check verifies both optimal witnesses at 16 selected cutoffs, spanning the two parities and the three cut types at heights 216 and 257. These are stress tests, not the universal proof.
 
-**Formalization status.** See the table above. The written uniform argument is complete but awaits independent review. In Lean, the only missing piece is `MiddleBound`. Its written proof uses the cut transfer (Lemma 4), Williams's Appendix B estimates for 3h < d < 200h, her extended Lemma 4 for longer distances, and `finite.cpp` for 16 ≤ h ≤ 215. None of these is formalized. `Bands.lean` checks only the rational arithmetic on her recorded bounds.
+**Formalization status.** See the table above. The written uniform argument is complete but awaits independent review. In Lean, the only missing piece is `MidBound`. Its written proof uses the cut transfer (Lemma 4), Williams's Appendix B estimates for 3h < d < 200h, her extended Lemma 4 for longer distances, and `finite.cpp` for 16 ≤ h ≤ 215. None of these is formalized. `Bands.lean` checks only the rational arithmetic on her recorded bounds.
 
 The local replay used Python 3.13.17, GCC 15.2.0 and Lean 4.36.0. The procedures are deterministic. The Lean axiom audits reported only `propext`, `Quot.sound`, and `Classical.choice`. The manifest hashes sources, certificates and the PDF.
 

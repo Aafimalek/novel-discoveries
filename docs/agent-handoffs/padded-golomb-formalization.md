@@ -119,3 +119,28 @@ most one solution per row and type, and they need d ≳ 6h. A hand proof
 would bound these row events, the adjacent-row events, the seam (cut lemma)
 and E(d) uniformly in h. Williams's certificate and `finite.cpp` would then
 no longer be needed.
+
+### Update: `MiddleBound` narrowed to `MidBound`
+
+`Middle.lean` proves `highBand` (b + 2k ≤ d ≤ 2b). Hole pairs and holes near
+the right end have disjoint left endpoints, and two-gap packing handles the
+left end. `problem4` now assumes only
+
+    def MidBound : Prop :=
+      ∀ (even : Bool) (h t d : Nat), 16 ≤ h → 0 < t → t < cutoff even h →
+        3*h < d → d < (slots (cutoff even h - 1) + t) + 2*cutoff even h →
+          burden (witnessWord even h t) d + 1 < d
+
+Exact burden counts (every t at h = 16, 30, 60; t ∈ {1, 2, k/2, k−1} at
+h = 100, 200) give a maximum burden/h of about 2.7–3.7 for 3h < d ≤ 5h,
+about 3–3.5 for d ≤ 10h, and at most about 9.7 anywhere. The only tight spot
+is d = 2k at t = k − 1, with slack 5 at h = 16. Rough estimates suggest
+that crude progression bounds fail at small h. At h = 16 and d = 20h, three
+terms together exceed the slack of about 238 (this is an estimate, not a
+check):
+- adjacent rows: about 25(d/6h + 2);
+- same-step chains: about d/6 + 2h;
+- cross-step events: about 16(h/2m + 1).
+A proof probably needs exact row-event counts up to about 20h. The suggested next step is the
+window method of `Short.lean` with windows of 5 (5-runs exceed 5h), which
+settles 3h < d ≤ 5h exactly.

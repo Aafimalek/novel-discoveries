@@ -62,7 +62,9 @@ jobs:
           for m in Schedule Spacing Short; do
             ~/.elan/bin/lean -o "$RUNNER_TEMP/$m.olean" "$m.lean"
           done
-          ~/.elan/bin/lean Uniform.lean | tee "$RUNNER_TEMP/uniform.out"
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/Uniform.olean" Uniform.lean | tee "$RUNNER_TEMP/uniform.out"
+          ~/.elan/bin/lean Middle.lean | tee "$RUNNER_TEMP/middle.out"
+          grep -q "'Golomb.highBand' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$RUNNER_TEMP/middle.out"
           ~/.elan/bin/lean Sets.lean
           grep -q "'Golomb.shortBound' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$RUNNER_TEMP/uniform.out"
       - name: Test the open middle-distance lemma numerically (evidence, not proof)

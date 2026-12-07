@@ -1,5 +1,6 @@
 import FiniteBase
 import Sets
+import Middle
 
 /-!
 # Gupta–O'Bryant, Problem 4 (arXiv:2605.14229, §7, item 4)
@@ -14,9 +15,10 @@ has diameter `M`, and none has smaller diameter (`Deletion.lean`).
 
 Both parts are proved **unconditionally for b ≤ 496**. For `b ≥ 497` they are
 proved for the literal rotated AW construction from ONE named, unproved
-distance inequality, `MiddleBound` (see `Uniform.lean`). It is a hypothesis
-of `problem4`, not an axiom. The short-distance inequality `ShortBound` is
-proved (`shortBound`, from `Short.lean`).
+distance inequality, `MidBound` (see `Middle.lean`): `burden + 1 < d` for
+`3h < d < b + 2k`. It is a hypothesis of `problem4`, not an axiom. The
+short distances `d ≤ 3h` (`shortBound`, `Short.lean`) and the long distances
+`b + 2k ≤ d ≤ 2b` (`highBand`, `Middle.lean`) are proved.
 -/
 
 namespace Golomb
@@ -86,12 +88,12 @@ theorem problem4_upTo496 (b : Nat) (lo : 1 ≤ b) (hi : b ≤ 496) : Answer b :=
   exact answer_of_optima (by omega) (g0_ge_two b (by omega)) (finiteBase b (by omega) hi)
 
 /-- **Main theorem**: both parts of Problem 4 for every `b ≥ 1`, from the one
-named middle-distance inequality on the literal construction. -/
-theorem problem4 (Mid : MiddleBound) (b : Nat) (hb : 1 ≤ b) : Answer b := by
+named middle-distance inequality `MidBound` on the literal construction. -/
+theorem problem4 (Mid : MidBound) (b : Nat) (hb : 1 ≤ b) : Answer b := by
   by_cases small : b ≤ 496
   · exact problem4_upTo496 b hb small
   · exact answer_of_optima (by omega) (g0_ge_two b (by omega))
-      (uniformOptima shortBound Mid b (by omega))
+      (uniformOptima shortBound (middleBound_of Mid) b (by omega))
 
 /-- Both parts in the paper's own terms: rulers are finite sets of integers,
 multiplicities count ordered pairs `(a,b)` with `b - a = d`, and the diameter
@@ -111,8 +113,8 @@ theorem problem4_sets_upTo496 (b : Nat) (lo : 1 ≤ b) (hi : b ≤ 496) : Answer
   answerSets_of (problem4_upTo496 b lo hi)
 
 /-- **Main theorem**, set formulation: both parts for every `b ≥ 1`, assuming
-only `MiddleBound`. -/
-theorem problem4_sets (Mid : MiddleBound) (b : Nat) (hb : 1 ≤ b) : AnswerSets b :=
+only `MidBound`. -/
+theorem problem4_sets (Mid : MidBound) (b : Nat) (hb : 1 ≤ b) : AnswerSets b :=
   answerSets_of (problem4 Mid b hb)
 
 #print axioms problem4_upTo496
