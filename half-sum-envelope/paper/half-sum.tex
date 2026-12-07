@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,booktabs,microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An affine upper bound for the McMahon--Manto recurrence}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+McMahon and Manto observed that the ratio $a_n/n$ in OEIS A400485 appears
+to lie between 1 and about 3.66. We prove $n\le a_n\le(11n-27)/3$ for
+$n\ge9$. Both the threshold 9 and the subtraction 27 are sharp for this
+inequality. The bound also absorbs arbitrary starting values after a
+logarithmic number of steps. A family of restarts attains equality after
+arbitrarily long runs, establishing the optimal uniform slope for that family.
+For the original orbit we give an equivalent condition on its sequence of
+halvings. Its two initial halvings recur in logarithmic windows. A
+fixed-orbit replay exhibits sixteen consecutive repetitions of the full block.
+\end{abstract}
+
+\section{Four parity states}
+Start at $a_1=1$. At index $n$ with value $x$, form $s=x+n+1$. At index
+$n+1$ take $s$ if it is odd and $s/2$ if it is even \cite{oeis}.
+The source describes the upper ratio approximately. A literal ceiling of
+$3.66$ is first exceeded at $n=2426$, where $a_n=8883$.
+
+\begin{theorem}\label{th:bound}
+For every $n\ge9$, \quad $n\le a_n$ \quad and \quad $3a_n+27\le 11n$.
+At $n=8$ the upper inequality fails. Equality holds in the upper
+inequality at $n=42$ and in the lower inequality at $n=14$.
+\end{theorem}
+\begin{proof}
+If $x\ge n$, then $s\ge2n+1$. In the even case $s\ge2n+2$, so either
+update gives a value at least $n+1$. This proves the lower bound by induction.
+
+For the upper bound use the following four inequalities. The letters record
+the parity of the index and the value, in that order. A nonnegative integer
+$r$ denotes an allowed excess over the displayed bound.
+\begin{center}
+\begin{tabular}{ccll}
+\toprule
+State & Inequality & Next operation & Possible next states\\
+\midrule
+EE & $9x+38\le15n+r$ & retain sum & OO\\
+OO & $9x+53\le24n+r$ & retain sum & EO\\
+EO & $9x+77\le33n+r$ & halve sum & OE, OO\\
+OE & $9x+55\le21n+r$ & halve sum & EE, EO\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution preserves the bounds with excess $r$ on a retained sum and
+$\lfloor r/2\rfloor$ on a halving. For example the EO bound gives
+$9(s/2)+55\le21(n+1)+r/2$, the OE bound, which also implies the looser
+OO bound at that index. From OE the halving gives the EE bound, which
+implies the EO bound for $n+1\ge9$. On retained sums the bounds transform
+directly into the next row.
+
+At $n=9$, $a_9=15$ satisfies the OO bound with $r=0$. In state EO,
+$33n-9x$ is an odd multiple of 3 at least 77, hence at least 81.
+In the other states $n\ge9$ gives $3x+27\le11n$ directly.
+The sharpness checks are $a_8=21$, $a_{42}=145$, and $a_{14}=14$.
+\end{proof}
+
+\newpage
+\section{Arbitrary starts and an extremal family}
+Write $X_j(n,x)$ for the value after $j$ steps from index $n$ and value $x$.
+Thus the index of this value is $n+j$.
+
+\begin{theorem}
+Let $n\ge9$ and $x\ge0$. If $2^t>9x+77$, then every $j\ge3t$ satisfies
+$3X_j(n,x)+27\le11(n+j)$.
+\end{theorem}
+\begin{proof}
+Start with excess $r=9x+77$, which satisfies every applicable initial
+inequality. In three consecutive updates at least one sum is halved.
+Indeed a retained sum is odd, so retaining the following sum requires
+an even increment. The next increment is then odd and forces a halving.
+After $3t$ steps the excess is at most $\lfloor r/2^t\rfloor=0$.
+The four inequalities preserve zero excess thereafter.
+\end{proof}
+
+\begin{theorem}\label{th:restart}
+For each $h\ge0$ let $n=(28+2\cdot4^h)/3$, $j=4h+2$, and $N=n+j$.
+Starting at $x=n+2$ gives the exact equality $3X_j(n,x)+27=11N$.
+In particular every rational slope below $11/3$ is exceeded by such runs
+with both their starting index and elapsed time arbitrarily large.
+\end{theorem}
+\begin{proof}
+The starting index is an even integer since $4^h\equiv1\pmod3$.
+It satisfies
+\[
+                 9x+38+4\cdot4^h=15n.                         \tag{1}
+\]
+For any even $n$ satisfying (1) with $h>0$, reduction modulo 8 gives
+$x\equiv2-n\pmod8$. Hence the next four sums are retained, retained,
+halved, and halved. Explicitly the new values are
+\[
+ x+n+1,\quad x+2n+3,\quad (x+3n+6)/2,\quad y=(x+5n+14)/4.
+\]
+The fourth value is even. Substitution gives $9y+38+4\cdot4^{h-1}=15(n+4)$.
+This reduces (1) to the same equation with $h$ decreased by one.
+At $h=0$ we have $9x+42=15n$ with $n$ and $x$ even. Two retained sums
+give $x+2n+3$ at index $n+2$, exactly meeting the stated bound.
+The final ratio is $11/3-9/N$ and $N$ tends to infinity.
+\end{proof}
+
+\paragraph{Oscillation on the original orbit.}
+Let $r_m=a_m/m$. For $n\ge9$ and $2^h>3n$ there is an $m$ with
+$n\le m<n+h$ and $r_{m+1}-r_m\ge1-4/(m+1)$.
+Indeed $a_i-i+1$ is exactly halved at every halving update.
+At $i=n$ this positive integer is at most $3n$ by Theorem~\ref{th:bound},
+so $h$ consecutive halvings are impossible. At a retained sum the jump
+is $1-a_m/[m(m+1)]$, which gives the claim. In particular the limiting
+upper and lower ratios differ by at least one.
+
+\newpage
+\section{A criterion on the original orbit}
+Write $H$ for a halving update and $R$ for retaining the sum. A block
+starting at $n$ records the four updates ending at $n+1,\ldots,n+4$.
+\begin{theorem}
+For the orbit starting from $a_1=1$, $\limsup_{n\to\infty}a_n/n=11/3$
+if and only if for every $h$ and every $T$ some index $n\ge T$ starts
+$h$ consecutive copies of $HHRR$.
+\end{theorem}
+\begin{proof}
+Put $D(n)=33n-9a_n-77$. Theorem~\ref{th:bound} gives $D(n)\ge4$
+for $n\ge9$. A block $HHRR$ gives
+$4a_{n+4}=a_n+11n+33$, hence $4D(n+4)=D(n)$.
+Every other four-step block ending at $m=n+4$, for $n\ge40$,
+satisfies $D(m)\ge m$. Indeed, if the last two updates retain their sums
+then $m$ is even and $a_{m-2}$ is even. The update producing that even
+term must halve, and its even increment forces $a_{m-3}$ to be even
+as well. This forces both preceding halvings. Otherwise the last step
+halves, or a halving precedes the final retained sum. Using
+$a_i\le(11i-27)/3$ before that halving gives $a_m\le10m/3$ in
+either case, so $D(m)\ge3m-77\ge m$.
+
+After $h$ consecutive blocks the final defect is at most $33n/4^h$.
+Since $11/3-a_m/m=(D(m)+77)/(9m)$, arbitrarily long late runs imply
+the claimed upper limit. Conversely, if the upper limit is $11/3$,
+choose $m$ arbitrarily large with $4^hD(m)<m/2$ and
+$n=m-4h\ge\max(T,40,m/2)$. The final block must be $HHRR$, since
+otherwise $D(m)\ge m$. Its predecessor has defect $4D(m)$. Repeating
+the same argument backwards forces all $h$ blocks.
+\end{proof}
+
+There is also a test at the starting index alone. For $n\ge40$ and
+$h\ge1$, a run of $h$ blocks begins at $n$ exactly when $n$ is even
+and $2\cdot4^h$ divides $D(n)$. For one block the parity tests give
+$n$ even and $a_n+3n+5\equiv0\pmod8$. At an even index this congruence
+is equivalent to $8\mid D(n)$. Each successful block preserves evenness
+of the index and divides the defect by four, proving the test by induction.
+
+An exact scan through $10^8$ found the longest run of 13 blocks ending
+at $n=93\,837\,874$, where $a_n=344\,072\,193$.
+This is also the closest ratio for $9\le n\le10^8$; its shortfall is
+$35/(3n)$, about $1.24\times10^{-7}$. Lean directly evaluates the
+smaller witness $a_{12414}=45509$. The unbounded occurrence of the
+blocks on this particular orbit remains open here.
+
+\newpage
+\section{What the divisibility test forces}
+If $h\ge1$ blocks start at $n\ge40$, then $4^{h+1}+86\le24n$.
+Indeed $D(n)/(2\cdot4^h)$ is a positive integer. Since $D(n)\equiv1$
+and $4^h\equiv1\pmod3$, that quotient is $2$ modulo $3$. Also
+$n$ is even and $a_n$ is odd, so $a_n\ge n+1$.
+Together these facts give $4^{h+1}\le D(n)\le24n-86$.
+
+\begin{theorem}
+For even $n\ge40$ and $2^h>3(n+2)$ there is a $j\le h$ such that two
+successive halvings begin at $n+2j$ on the original orbit.
+\end{theorem}
+\begin{proof}
+For $m\ge9$ the orbit avoids $a_m=2m-5$ at odd $m$ and $a_m=3m-7$ at
+even $m$. The base is $a_9=15$. To reach the odd line by retention would
+require $a_{m-1}=m-5<m-1$. To reach the even line by halving would
+require $a_{m-1}=5m-14$, above Theorem~\ref{th:bound}. Each remaining
+possibility has its predecessor on the other line, proving exclusion by
+induction.
+
+For even $m$, write $E(m)=|3m-7-a_m|$. If neither the pair at $m$ nor
+the pair at $m+2$ is $HH$, the second pair is $HR$. Indeed, if the
+second pair starts with $R$, then $a_{m+2}$ is even. This forces the
+previous update to halve. Its even increment forces $a_{m+1}$ even as
+well, forcing the first update to halve. The $HR$ rule gives
+$2a_{m+4}=a_{m+2}+3(m+2)+5$, hence $2E(m+4)=E(m+2)$.
+If all $h+1$ pairs avoided $HH$, iteration would give
+$2^hE(n+2h+2)=E(n+2)\le3(n+2)$. Line exclusion makes the left-hand
+factor $E(n+2h+2)$ positive, a contradiction.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Blocks & First starting index $n$ & $a_n$ & $D(n)/4^h$\\
+\midrule
+14 & 182842696 & 551118563 & 4\\
+15 & 4940022444 & 11193746087 & 58\\
+16 & 15789912388 & 24491044223 & 70\\
+\bottomrule
+\end{tabular}
+\end{center}
+These first occurrences use the divisibility test at all even starting
+indices through $16\cdot10^9$. No start of 17 blocks occurred in that
+range. The first row gives another exact contact with the upper line:
+$a_{182842752}=670423415$. The last row ends at $m=15789912452$ with
+$a_m=57896345641$, just $49/(3m)$ below $11/3$ in ratio.
+
+\newpage
+\section{An obstruction to a proof by the seed residue}
+\begin{theorem}
+For every $k$ and $T$ there is a seed $s>T$, $s\equiv1\pmod{2^k}$,
+whose trajectory eventually alternates between $2m-5$ at odd indices
+$m$ and $3m-7$ at even indices. Its limiting upper ratio is $3$.
+\end{theorem}
+\begin{proof}
+After the first $k$ halvings on the seed-one trajectory, starting instead
+at $1+2^kq$ adds exactly $q$ to the value, for every $q\ge0$.
+Indeed an even shift preserves the parity test. It passes unchanged
+through retained sums and is divided by two on a halving. At least one
+halving occurs every three updates, so the specified index $n$ exists.
+The attainable values there are precisely the tail $a_n,a_n+1,\ldots$
+as $q$ varies.
+
+Choose an odd $M$ sufficiently large, and take $y=2M-5$ at index $M$.
+Whenever $y\ge i$ at index $i$, the natural predecessor $2y-i$ is at
+least $y$ and steps to $y$ by halving. Lifting in this way back to
+index $n$ gives a value at least $2M-5$. Choose the corresponding $q$
+in the tail; increasing $M$ makes the initial seed arbitrarily large.
+Starting at $2M-5$, direct substitution gives $3(M+1)-7$ and then
+$2(M+2)-5$. Induction gives the asserted alternating formulas.
+\end{proof}
+Thus agreement with seed 1 in any fixed number of low binary digits
+allows eventual trajectories with no late $HHRR$. The value-dependent
+divisibility criterion of Section 3 still applies to the actual orbit.
+Its unbounded divisibility along that orbit is the unresolved step.
+
+\paragraph{Verification.}
+Lean 4.36.0 checks both bounds, the exact finite witnesses, transient
+absorption, the restart family and the original-orbit equivalence using its standard library.
+An independent Python replay reproduces the complete 10,000-term OEIS
+table and tests Theorem~\ref{th:restart} through $h=100$.
+The three large input values in the table are computed both by compiled
+Lean from the seed 1 and by an integer C replay in the variable $a_n-n$.
+The kernel checks the run lengths and resulting terms conditional on those input
+values. The double-halving theorem is unconditional.
+OpenAI Codex assisted with the search, proofs, formalization and writing.
+\begin{thebibliography}{1}
+\bibitem{oeis} J.~C. McMahon and V.~Manto, \emph{OEIS A400485} (2026).
+\url{https://oeis.org/A400485}.
+\end{thebibliography}
+\end{document}
