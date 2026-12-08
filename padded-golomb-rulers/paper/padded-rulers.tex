@@ -21,9 +21,10 @@ the optimum diameter stays the same for every \(b\ge3\). The proof uses
 cyclic cuts of Williams's gap schedules, her quantitative distance bounds,
 and finite exact certificates. An interior position avoiding short
 midpoints supplies the second ruler at every sufficiently large size.
-Both parts are kernel-checked in Lean for \(b\le496\); for larger \(b\) the
-Lean proof covers the construction, the deletion step and all distances up
-to \(3h\), and assumes one stated middle-distance inequality.
+Both parts are kernel-checked in Lean for every \(b\ge1\), with no
+hypotheses: explicit certificates for \(b\le496\), and for larger \(b\) the
+construction, the deletion step and a direct bound on every distance count of
+the literal cut word.
 \end{abstract}
 
 \section{Two extremal questions}
@@ -154,37 +155,64 @@ times but no lower row reaches it), giving at most \(2h-2\) or \(2h\) pairs.
 \(b+2k\le d\le2b\). Hole pairs and holes near the right end have disjoint left
 endpoints, so \(Q(d)\le b-1+\#\{\text{holes}<d\}\), and two-gap packing bounds
 the last term by \(2k-2\).
-\item \texttt{problem4}: both parts for every \(b\ge1\), \emph{assuming} the
-one remaining inequality \texttt{MidBound}.
+\item \texttt{midBound} (\texttt{MidProof.lean}): the remaining inequality
+\texttt{MidBound}: for every \(h\ge16\), \(\eta\in\{0,1\}\), \(1\le t\le k-1\)
+and \(3h<d<b+2k\), the literal word \(w\) obtained from the cut prefix satisfies
+\(\mathrm{burden}(w,d)+1<d\), i.e.\ \(Q(d)\le d-2\).
+\item \texttt{problem4}, \texttt{problem4\_sets}: both parts for every
+\(b\ge1\), with no hypotheses.
 \end{itemize}
-The exact missing lemma is therefore
-\begin{quote}\small
-\texttt{MidBound}: for every \(h\ge16\), \(\eta\in\{0,1\}\),
-\(1\le t\le k-1\) and \(3h<d<b+2k\), the literal word \(w\) obtained from the
-cut prefix satisfies \(\mathrm{burden}(w,d)+1<d\),
-\end{quote}
-i.e.\ \(Q(d)\le d-2\) in the notation of Lemma~\ref{short}. Exact counts on the
-literal word (all \(t\), both parities, \(16\le h\le60\); selected \(t\) at
-\(h=100,200\)) show this is tight only near \(d=2k\), with slack about \(0.35h\).
-Elsewhere the burden stays below about \(10h\). The written
-argument proves the stronger bound \(Q(d)+3\le d-1\); that proof combines the cut bound of Lemma~\ref{cut} with \texttt{finite.cpp} for
-\(16\le h\le215\), with Williams's Appendix~B estimates for
-\(3h<d<200h\), and with the extension of Williams's Lemma~4 for \(200h\le d\le2b\). The
-cut transfer, Williams's row-event analysis and the finite range of heights
-are not formalized; \texttt{Bands.lean} checks only the rational arithmetic
-on her recorded bounds. As an independent sanity check,
+The Lean proof of \texttt{MidBound} does not use Williams's estimates or
+\texttt{finite.cpp}; it bounds the literal word directly.
+\begin{enumerate}
+\item \emph{Cut transfer.} For \(t\ge2\) the holes of the cut word are the rows
+part \(Y\) followed by \(t-2\) terminal marks, so \(\mathrm{burden}(w,d)\) is at
+most the pair count of \(Y\) plus counts near the two ends and the terminal
+marks (\texttt{burden\_t2}); none of these depends on \(t\). For \(t=1\) the
+odd cut moves the top row behind the terminal gap; the crossing pairs lie in
+one window of width \(d-k\), and two-gap spacing bounds them and both ends
+(\texttt{burden\_t1}). One allowance \texttt{bnd} covers both cases.
+\item \emph{Row families.} Each row of \(Y\) consists of four arithmetic
+progressions with steps \(4h+c+2r\), \(c\in\{3,4,5\}\). Pairs at distance
+\(d\) inside a row, or between consecutive rows, are sorted by phase pair and
+by index lag. A family whose two steps differ by one meets the distance in an
+interval of rows; a family with equal steps pins a single row; jumps over a
+whole row start in the first few rows (\texttt{rowsPair\_le\_famO/E}).
+\item \emph{Bands, \(h\ge60\), \(3h<d<264h\).} A generator
+(\texttt{gen/generate\_bands.py}) covers \(d/h\in[3,264]\) by 65 bands for each
+parity and adds the lines \(d=2k\) (both parities) and \(d=3k\) (even), where the
+term for \(k\mid d\) is large. In each band it bounds every family by a linear
+function of \((h,d)\) with rational coefficients; the kernel checks each bound
+from the family lemmas and then checks the linear sum against \(d\). There are
+about 22{,}000 such bounds.
+\item \emph{Large distances, \(d\ge264h\).} With \(Q=\lfloor d/12h\rfloor\ge22\)
+every label is symbolic: a row has at most one lag per unequal-step phase pair
+and per pair into the next row, an equal-step family contributes at most
+\(h-\ell\) at lag \(\ell\), and the resulting quadratic inequality in \(Q\) and
+\(h\) holds (\texttt{crudeO}, \texttt{crudeE}).
+\item \emph{Heights \(16\le h\le59\).} The kernel evaluates the exact pair
+counts of \(Y\) at every distance from one product of two packed integers,
+\(\sum_y 2^{wy}\cdot\sum_y 2^{w(W-y)}\), and checks both allowances
+(\texttt{smallCheck}, \texttt{pairCount\_eq}). The worst margin is \(3\), at
+\(h=16\), \(d=2k\).
+\end{enumerate}
+\texttt{build.sh} regenerates every certificate, compares the generated
+assembly with the committed one, compiles all modules and audits the axioms of
+the final theorems. As a separate sanity check,
 \texttt{check\_residual.py} evaluates \texttt{MiddleBound} in its exact Lean
-form for every \(t\) at \(16\le h\le40\) and for sampled \(t\) at
-\(h=50,64,80,100\); it holds in every case.
-This is evidence, not a proof. The theorem for \(b\ge497\) remains a written,
-computer-assisted argument awaiting independent review, and its formal proof
-is complete except for \texttt{MidBound}.
+form for every \(t\) at
+\(16\le h\le40\) and for sampled \(t\) at \(h=50,64,80,100\). The written,
+computer-assisted argument above, through Williams's estimates and
+\texttt{finite.cpp}, is independent of the Lean proof and awaits independent
+review.
 
 \paragraph{Contributions.}
 OpenAI Codex assisted with literature search, mathematics, code and drafting.
 Anthropic's Claude (Claude Code) independently audited the argument against the
-original problem, and wrote the Lean proof of Lemma~\ref{short} and the Lean
-assembly of the main theorem.
+original problem, and wrote the Lean proof of Lemma~\ref{short}, the Lean
+assembly of the main theorem and the Lean proof of \texttt{MidBound} (row
+families, band certificates and their generator, the large-distance bound and
+the kernel checks for \(16\le h\le59\)).
 
 \begin{thebibliography}{9}
 \bibitem{go} A. Gupta and K. O'Bryant, \emph{Optimal diameters of high multiplicity

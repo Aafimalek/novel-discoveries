@@ -1,6 +1,6 @@
 # Golomb ruler formalization
 
-The all-size written theorem and the Lean project are in `padded-golomb-rulers/` on PR #32. The paper states a computer-assisted proof. Unconditional kernel-checked theorems for both optimization claims at every size are outstanding.
+The all-size written theorem and the Lean project are in `padded-golomb-rulers/` on PR #32. The paper states a computer-assisted proof. Both optimization claims are now kernel-checked at every size; see the last section.
 
 ## What has been proved in Lean
 
@@ -144,3 +144,32 @@ check):
 A proof probably needs exact row-event counts up to about 20h. The suggested next step is the
 window method of `Short.lean` with windows of 5 (5-runs exceed 5h), which
 settles 3h < d ≤ 5h exactly.
+
+## Update: `MidBound` proved (8 December 2026, Claude Code)
+
+`problem4` and `problem4_sets` in `Problem4.lean` no longer take a
+hypothesis; `problem4_of` and `problem4_sets_of` keep the conditional form.
+`MidProof.lean` proves `Golomb.AW.midBound : MidBound`.
+
+- `Boundary.lean`, `T1.lean`: the cut word's burden is bounded by the
+  rows-part pair count plus end and terminal terms (`burden_t2` for t ≥ 2,
+  independent of t; `burden_t1` for t = 1). `BandCore.bnd` is one allowance
+  for both.
+- `Marks.lean` through `BandCore.lean`: rows as four progressions, pairs by
+  phase pair and lag, family row sums (`rowsPair_le_famO/E`).
+- `gen/generate_bands.py` writes `GenFam*`, `GenSpk*`, `GenVar*`, `Bands*`
+  and `MidCover.lean`: 65 bands per parity on d/h ∈ [3, 264] plus the lines
+  d = 2k (both) and d = 3k (even), for h ≥ 60. Each band fact is one omega
+  over a single-candidate family lemma (`GenVar*`); the main omega sees the
+  facts summed as one balanced `Nat.add_le_add` tree. Lines j ≥ 4 are absorbed
+  by bounding the k | d term by k − 3.
+- `Crude.lean`: d ≥ 264h with symbolic labels.
+- `SmallCore.lean`, `SmallChecks*.lean`: 16 ≤ h ≤ 59 by `decide +kernel` on
+  exact pair counts read from one packed product.
+
+Pitfalls met: omega is slow or loops on nested min/max/if (hence the
+single-candidate variants), on many facts with different denominators (hence
+the summed tree), and it cannot see through non-literal division (generalize
+first). Long linear `Nat.add_le_add` chains hit `maxRecDepth`. Build cost:
+each band module about ten minutes and 1.5 GB; `smallCheck` at h = 59 takes
+about four minutes.

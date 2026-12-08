@@ -2,9 +2,9 @@
 
 Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a ruler when any one distance may be measured by at most **g** pairs. The shortest conceivable length is **g + 2b − 2**. Their Problem 4 asks for the first **g** at which this length is possible, then asks what happens one step below it. [Original problem, §7, item 4](https://arxiv.org/abs/2605.14229)
 
-**Claimed result for every size** (written computer-assisted proof; in Lean, unconditional for b ≤ 496 and conditional on one named lemma beyond, see the table below). For **b ≥ 2**, the threshold is the sum of the first **b** entries of **0, 1, 1, 2, 2, 2, 3, 3, 3, 3, …**, where each integer **j** occurs **j + 1** times. At **b = 1** the threshold is 1. For every **b ≥ 3**, reducing both the threshold and the number of marks by one leaves the minimum diameter unchanged. For example, 172 marks with cap 140 and 171 marks with cap 139 both have minimum length 202. [Paper (PDF)](paper/padded-rulers.pdf) · [LaTeX](paper/padded-rulers.tex) · [Uniform argument](paper/uniform.tex)
+**Result for every size** (kernel-checked in Lean for every b ≥ 1 with no hypotheses, see the table below; the paper also gives an independent written computer-assisted proof). For **b ≥ 2**, the threshold is the sum of the first **b** entries of **0, 1, 1, 2, 2, 2, 3, 3, 3, 3, …**, where each integer **j** occurs **j + 1** times. At **b = 1** the threshold is 1. For every **b ≥ 3**, reducing both the threshold and the number of marks by one leaves the minimum diameter unchanged. For example, 172 marks with cap 140 and 171 marks with cap 139 both have minimum length 202. [Paper (PDF)](paper/padded-rulers.pdf) · [LaTeX](paper/padded-rulers.tex) · [Uniform argument](paper/uniform.tex)
 
-**How the proof covers infinitely many sizes.** The lower bound follows from counting consecutive gaps and the two ends. For the matching construction, cut a prefix of Williams’s gap schedule according to its parity and final run. At short distances the ends can be counted explicitly. At longer distances the cut can add only a bounded number of pairs near the join and the ends. Williams’s quantitative estimates absorb that change in every band at every height **h ≥ 216**. Exact enumeration handles the intervening heights. Avoiding the midpoints of nearby holes gives a mark whose removal proves the second optimum. The paper gives the bounds and all transitions between ranges.
+**How the proof covers infinitely many sizes.** The lower bound follows from counting consecutive gaps and the two ends. For the matching construction, cut a prefix of Williams’s gap schedule according to its parity and final run. At short distances the ends can be counted explicitly. At longer distances the cut can add only a bounded number of pairs near the join and the ends. Williams’s quantitative estimates absorb that change in every band at every height **h ≥ 216**. Exact enumeration handles the intervening heights. Avoiding the midpoints of nearby holes gives a mark whose removal proves the second optimum. The paper gives the bounds and all transitions between ranges. The Lean proof replaces Williams’s estimates by its own bounds on the literal cut word: row-by-row families of arithmetic-progression pairs, generated band certificates for 3h < d < 264h at h ≥ 60, a symbolic bound beyond 264h, and kernel-evaluated pair counts for 16 ≤ h ≤ 59.
 
 **Prior work.** Akwei gives exact thresholds through 31 and one-below diameters through 12. The December 1 OEIS entry credits the lower bound and lists the all-size formula as a conjecture. A December 7, 2026 search of arXiv, DataCite and OEIS located no previous all-size solution. Our argument relies on Williams’s explicit AW schedules and her quantitative estimates for their distance counts. [Akwei](https://doi.org/10.5281/zenodo.24373974) · [OEIS revision](https://github.com/oeis/oeisdata/blob/cb8e17da1db254f290c44a12186e44dfb184986d/seq/A400/A400044.seq) · [Williams](https://doi.org/10.5281/zenodo.24362078)
 
@@ -13,13 +13,24 @@ Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a r
 | Statement | Lean theorem | Status |
 | --- | --- | --- |
 | Both parts of Problem 4 for every 1 ≤ b ≤ 496 | `Golomb.problem4_upTo496`, `Golomb.problem4_sets_upTo496` | **Kernel-checked, unconditional** |
-| Both parts for every b ≥ 1 | `Golomb.problem4 (Mid : MidBound)`, `Golomb.problem4_sets` | Kernel-checked **from one open hypothesis** |
+| **Both parts for every b ≥ 1** | `Golomb.problem4`, `Golomb.problem4_sets` | **Kernel-checked, unconditional** |
 | Short distances d ≤ 3h on the literal cut word (Lemma 3) | `Golomb.shortBound` | Kernel-checked |
 | Construction facts for b ≥ 497 (inventory, size, endpoints, holes, span, spacing) and the deletion step | `Golomb.uniformAt` | Kernel-checked |
 | Long distances b + 2k ≤ d ≤ 2b on the literal word | `Golomb.highBand` | Kernel-checked |
-| **`MidBound`**: `burden w d + 1 < d` for 3h < d < b + 2k on the literal word | — | **Open in Lean**; written computer-assisted proof via Williams's estimates and `finite.cpp` |
+| `MidBound`: `burden w d + 1 < d` for 3h < d < b + 2k on the literal word | `Golomb.AW.midBound` | Kernel-checked |
+| — of which 16 ≤ h ≤ 59 | `Golomb.AW.small_ok`, `SmallChecks*.lean` | Kernel-checked (kernel-evaluated pair counts) |
+| — of which h ≥ 60, 3h < d < 264h | `Golomb.AW.coverO`, `coverE` (`MidCover.lean`, generated band modules) | Kernel-checked |
+| — of which h ≥ 60, d ≥ 264h | `Golomb.AW.crudeO`, `crudeE` | Kernel-checked |
 
-The `_sets` versions state Problem 4 in the paper's own terms: finite sets of integers, ordered pairs (a, b) with b − a = d, and diameter max − min. `Sets.GEq_iff` proves this equivalent to the Boolean-word encoding. All theorems report only `propext`, `Classical.choice` and `Quot.sound`. `MidBound` is a `def … : Prop` in `Middle.lean` and appears as an explicit hypothesis, never as an axiom; `middleBound_of` combines it with `highBand` to give the original `MiddleBound`. `check_residual.py` tests the full `MiddleBound` in exact Lean form for every t at 16 ≤ h ≤ 40 and for sampled t at h = 50, 64, 80, 100; every case passes. That is evidence, not proof.
+The `_sets` versions state Problem 4 in the paper's own terms: finite sets of integers, ordered pairs (a, b) with b − a = d, and diameter max − min. `Sets.GEq_iff` proves this equivalent to the Boolean-word encoding. All theorems report only `propext`, `Classical.choice` and `Quot.sound`. `MidBound` is a `def … : Prop` in `Middle.lean`; `midBound` proves it, and `problem4_of`, `problem4_sets_of` keep the earlier form that takes it as a hypothesis. `middleBound_of` combines it with `highBand` to give the original `MiddleBound`. `check_residual.py` still tests `MiddleBound` in exact Lean form for every t at 16 ≤ h ≤ 40 and for sampled t at h = 50, 64, 80, 100, as an independent numerical check.
+
+### How `MidBound` is proved
+
+- **Cut transfer.** `burden_t2` (`Boundary.lean`) bounds the burden for t ≥ 2 by `rowsBound`, which does not depend on t: the pair count of the rows-part marks plus terms for the terminal marks and the two ends. `burden_t1` (`T1.lean`) treats t = 1, where the odd cut moves the top row behind the terminal gap. One allowance `bnd` covers both (`rowsBound_of_bnd`, `t1_of_bnd`).
+- **Row families.** Each row is four arithmetic progressions (`Marks.lean`). Pairs inside a row or into the next row are sorted by phase pair and index lag (`Families.lean`, `APCount.lean`, `RowFamilies.lean`). Unequal steps give an interval of rows, equal steps pin one row, and longer jumps start in the first rows (`FamLemmas.lean`, `BandCore.lean`).
+- **h ≥ 60, 3h < d < 264h.** `gen/generate_bands.py` writes 65 band certificates per parity on d/h ∈ [3, 264] and line certificates for d = 2k (both parities) and d = 3k (even): about 22,000 linear family bounds, each proved by `omega` from the family lemmas. `MidCover.lean` chains them (`coverO`, `coverE`).
+- **h ≥ 60, d ≥ 264h.** `Crude.lean` uses symbolic labels: one lag per row for unequal-step and next-row pairs, at most h − ℓ for an equal-step lag, and a quadratic inequality in Q = d/(12h) ≥ 22.
+- **16 ≤ h ≤ 59.** `SmallCore.lean` reads every exact pair count from one product of two packed integers (`pairCount_eq`); `smallCheck` is evaluated by `decide +kernel` in `SmallChecks0..7.lean`. The worst margin is 3, at h = 16 and d = 2k.
 
 ## Reproduction
 
@@ -33,7 +44,7 @@ g++ -O3 -std=c++17 finite.cpp -o /tmp/padded-rulers
 /tmp/padded-rulers
 python3 uniform.py
 python3 check_residual.py 16 17 18
-JOBS=3 ./build.sh        # every Lean module, the finite base b=61..496 and Problem4.lean
+JOBS=3 ./build.sh        # every Lean module, the finite base b=61..496, the MidBound certificates and Problem4.lean
 g++ -O3 -std=c++17 audit.cpp -o /tmp/golomb-audit
 /tmp/golomb-audit
 python3 audit_events.py
@@ -41,7 +52,7 @@ g++ -O3 -std=c++17 audit_large.cpp -o /tmp/golomb-audit-large
 python3 audit_large_inputs.py | /tmp/golomb-audit-large
 ```
 
-`build.sh` ends by checking the axiom report of `problem4` and `problem4_upTo496` and grepping every source and generated case for `sorry`, `axiom`, `native_decide`, `implemented_by` and `@[extern]`. The 436 generated cases need up to 2.6 GB each. CI shards them across 37 runners and assembles the main theorem in a final job.
+`build.sh` regenerates the band certificates, checks that the generated `MidCover.lean` and `SmallChecks*.lean` equal the committed copies, and ends by checking the axiom reports of `problem4`, `problem4_sets`, `problem4_upTo496`, `problem4_sets_upTo496`, `problem4_of` and `problem4_sets_of`. It greps every source and generated file for `sorry`, `axiom`, `native_decide`, `implemented_by` and `@[extern]`. The 436 finite-base cases need up to 2.6 GB each and the 28 band modules up to about 1.5 GB each. CI shards the finite base, the band modules and the eight kernel-check files, and assembles the main theorem in a final job.
 
 To construct the actual two optimal rulers for a chosen parameter, run `python3 witness.py 1000` with the desired positive integer. The output lists the holes in the interval from zero to the reported diameter. The complement is the set of marks. A null second list means the reduced cap would be zero.
 
@@ -55,13 +66,13 @@ To construct the actual two optimal rulers for a chosen parameter, run `python3 
 
 **Independent computational audit.** `audit.cpp` generates the four arithmetic progressions per row, counts by index lag, and rechecks disputed prefixes by translating circular coordinates. It verified 26,724,200 full-word distances and 5,504 prefix-distance checks. `audit_events.py` rederives the parametric events from row coordinates and compares their canonical digests. Use `--reference PATH` to compare the entire dictionaries directly against the pinned Williams source directory. Both parities matched in the direct comparison. The separate large-instance check verifies both optimal witnesses at 16 selected cutoffs, spanning the two parities and the three cut types at heights 216 and 257. These are stress tests, not the universal proof.
 
-**Formalization status.** See the table above. The written uniform argument is complete but awaits independent review. In Lean, the only missing piece is `MidBound`. Its written proof uses the cut transfer (Lemma 4), Williams's Appendix B estimates for 3h < d < 200h, her extended Lemma 4 for longer distances, and `finite.cpp` for 16 ≤ h ≤ 215. None of these is formalized. `Bands.lean` checks only the rational arithmetic on her recorded bounds.
+**Formalization status.** See the table above. Both parts of Problem 4 are kernel-checked for every b ≥ 1. The Lean proof of `MidBound` is independent of the written one. The written proof uses the cut transfer (Lemma 4), Williams's Appendix B estimates for 3h < d < 200h, her extended Lemma 4 for longer distances and `finite.cpp` for 16 ≤ h ≤ 215; the Lean proof uses none of them. `Bands.lean` still checks only the rational arithmetic on her recorded bounds. The written argument awaits independent mathematical review.
 
 The local replay used Python 3.13.17, GCC 15.2.0 and Lean 4.36.0. The procedures are deterministic. The Lean axiom audits reported only `propext`, `Quot.sound`, and `Classical.choice`. The manifest hashes sources, certificates and the PDF.
 
 **External certificate.** `williams-middle.json` is an unmodified copy of Ariel Williams’s `MIDDLE_CERTIFICATE.json` from the AW supplement, under CC BY 4.0. Its SHA-256 is pinned in `uniform.py`. To regenerate its original rational bounds independently, unpack `Exact_LM_Rulers_Support.zip` from the cited deposit and run `python independent_bounds.py` in `docs/research/sidon/evidence/lm_all_n_20261118/`. We ran that replay for both parities before applying the additional cut allowances. [Source and supplement](https://doi.org/10.5281/zenodo.24362078)
 
-Aafi Khan Malek directed the project. OpenAI Codex assisted with literature search, mathematics, verification, software and writing. Anthropic's Claude (Claude Code) independently audited the argument against the original problem. It wrote the Lean assembly (`Uniform.lean`, `Problem4.lean`, `Sets.lean`, `generate_finite_base.py`), the Lean proof of the short-distance lemma (`Short.lean`), the repairs to `Spacing.lean` and the residual test `check_residual.py`.
+Aafi Khan Malek directed the project. OpenAI Codex assisted with literature search, mathematics, verification, software and writing. Anthropic's Claude (Claude Code) independently audited the argument against the original problem. It wrote the Lean assembly (`Uniform.lean`, `Problem4.lean`, `Sets.lean`, `generate_finite_base.py`), the Lean proof of the short-distance lemma (`Short.lean`), the repairs to `Spacing.lean`, the residual test `check_residual.py`, and the Lean proof of `MidBound` (`Boundary.lean` through `MidProof.lean`, the generators in `gen/` and the kernel checks).
 
 ### The finite base
 
