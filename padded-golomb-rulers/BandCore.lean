@@ -184,4 +184,18 @@ theorem rowsPair_le_famE (h d L₀W mW L₀A mA A : Nat) (hd : 0 < d)
 
 #print axioms rowsPair_le_famE
 
+theorem spikeBound (C : Nat → Prop) [DecidablePred C] (g : Nat → Nat) (ρ R G : Nat)
+    (uniq : ∀ r, 1 ≤ r → r ≤ R → C r → r = ρ) (bd : ρ ≤ R → g ρ ≤ G) :
+    rsum (fun r => if C r then g r else 0) R ≤ G := by
+  refine Nat.le_trans (rsum_single C g ρ R uniq) ?_
+  split
+  · next c => exact bd c.2.2
+  · exact Nat.zero_le _
+
+theorem rsum_zero_of_not (C : Nat → Prop) [DecidablePred C] (g : Nat → Nat) (R : Nat)
+    (no : ∀ r, 1 ≤ r → r ≤ R → ¬ C r) : rsum (fun r => if C r then g r else 0) R = 0 := by
+  have : rsum (fun r => if C r then g r else 0) R ≤ rsum (fun _ => 0) R :=
+    rsum_mono _ _ R (fun r h1 h2 => by simp [no r h1 h2])
+  rw [rsum_zero] at this; omega
+
 end Golomb.AW
