@@ -198,4 +198,33 @@ theorem rsum_zero_of_not (C : Nat → Prop) [DecidablePred C] (g : Nat → Nat) 
     rsum_mono _ _ R (fun r h1 h2 => by simp [no r h1 h2])
   rw [rsum_zero] at this; omega
 
+theorem farBoundO (h d A : Nat) (hA : d < A * (4*h + 4)) :
+    ∀ r, 2 ≤ r → oddLen h (r-1) ≤ d → r ≤ A := by
+  intro r h1 hl
+  apply Classical.byContradiction; intro c
+  have m := Nat.mul_le_mul (show A ≤ r - 1 by omega) (show 4*h+4 ≤ 4*h+4+2*(r-1) by omega)
+  unfold oddLen at hl
+  omega
+
+theorem farBoundE (h d A : Nat) (hA : d + h < A * (4*h + 5)) :
+    ∀ r, 2 ≤ r → evenLen h (r-1) ≤ d → r ≤ A := by
+  intro r h1 hl
+  apply Classical.byContradiction; intro c
+  obtain ⟨q, rfl⟩ : ∃ q, r = q + 2 := ⟨r - 2, by omega⟩
+  have e2 : q + 2 - 1 = q + 1 := by omega
+  rw [e2] at hl
+  simp only [evenLen, Nat.add_sub_cancel] at hl
+  have hA1 : 1 ≤ A := by
+    rcases Nat.eq_zero_or_pos A with h0 | h0
+    · subst h0; simp at hA
+    · exact h0
+  obtain ⟨a, rfl⟩ : ∃ a, A = a + 1 := ⟨A - 1, by omega⟩
+  have m := Nat.mul_le_mul (show a ≤ q by omega) (show 4*h+5 ≤ 4*h+5+2*(q+1) by omega)
+  rw [Nat.add_mul, Nat.one_mul] at hA
+  omega
+
+theorem div_le_of (n k c : Nat) (hk : 0 < k) (h : n < (c+1) * k) : n / k ≤ c := by
+  have := (Nat.div_lt_iff_lt_mul hk).mpr h
+  omega
+
 end Golomb.AW
