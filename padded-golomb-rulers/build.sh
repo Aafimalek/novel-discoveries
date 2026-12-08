@@ -72,7 +72,7 @@ seq 61 496 | xargs -P "$JOBS" -I{} sh -c '
 
 "$PY" generate_finite_base.py > "$BUILD/FiniteBase.lean"
 lean --root="$ROOT" -M 6000 -o "$BUILD/FiniteBase.olean" "$BUILD/FiniteBase.lean"
-lean -M 3000 Problem4.lean | tee "$BUILD/Problem4.out"
+lean -M 12000 Problem4.lean | tee "$BUILD/Problem4.out"
 
 # Independent modules kept for the paper's other claims.
 for m in Transfer Rows; do lean "$m.lean"; done
