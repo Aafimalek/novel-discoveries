@@ -192,6 +192,15 @@ theorem spikeBound (C : Nat → Prop) [DecidablePred C] (g : Nat → Nat) (ρ R 
   · next c => exact bd c.2.2
   · exact Nat.zero_le _
 
+/-- As `spikeBound`, using that the pinned row is at least `1`. -/
+theorem spikeBound1 (C : Nat → Prop) [DecidablePred C] (g : Nat → Nat) (ρ R G : Nat)
+    (uniq : ∀ r, 1 ≤ r → r ≤ R → C r → r = ρ) (bd : 1 ≤ ρ → ρ ≤ R → g ρ ≤ G) :
+    rsum (fun r => if C r then g r else 0) R ≤ G := by
+  refine Nat.le_trans (rsum_single C g ρ R uniq) ?_
+  split
+  · next c => exact bd c.2.1 c.2.2
+  · exact Nat.zero_le _
+
 theorem rsum_zero_of_not (C : Nat → Prop) [DecidablePred C] (g : Nat → Nat) (R : Nat)
     (no : ∀ r, 1 ≤ r → r ≤ R → ¬ C r) : rsum (fun r => if C r then g r else 0) R = 0 := by
   have : rsum (fun r => if C r then g r else 0) R ≤ rsum (fun _ => 0) R :=
@@ -226,5 +235,23 @@ theorem farBoundE (h d A : Nat) (hA : d + h < A * (4*h + 5)) :
 theorem div_le_of (n k c : Nat) (hk : 0 < k) (h : n < (c+1) * k) : n / k ≤ c := by
   have := (Nat.div_lt_iff_lt_mul hk).mpr h
   omega
+
+/-- Boundary allowance used by every band certificate. It dominates the
+boundary terms of `rowsBound` (`t ≥ 2`) and those of the `t = 1` word. -/
+def bnd (even : Bool) (h d : Nat) : Nat :=
+  2*(d / cutoff even h) + 4*((d - cutoff even h) / (cutoff even h + 1)) + 4 +
+    max 6 (if d % cutoff even h = 0 then (cutoff even h - 3) - d / cutoff even h else 0)
+
+/-- A band certificate for `rowsPairBound + bnd` gives the `t ≥ 2` inequality. -/
+theorem rowsBound_of_bnd (even : Bool) (h d : Nat) (hh : 1 ≤ h) (hd : cutoff even h ≤ d)
+    (H : rowsPairBound even h d + bnd even h d + 1 < d) : rowsBound even h d + 1 < d := by
+  have b := rowsBound_le even h d hh hd
+  unfold bnd at H
+  generalize d / cutoff even h = q at b H
+  generalize (d - cutoff even h) / (cutoff even h + 1) = q' at b H
+  generalize (if d % cutoff even h = 0 then (cutoff even h - 3) - q else 0) = B at b H
+  omega
+
+#print axioms rowsBound_of_bnd
 
 end Golomb.AW
