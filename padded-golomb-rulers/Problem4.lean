@@ -1,6 +1,7 @@
 import FiniteBase
 import Sets
 import Middle
+import MidProof
 
 /-!
 # Gupta–O'Bryant, Problem 4 (arXiv:2605.14229, §7, item 4)
@@ -13,12 +14,13 @@ has diameter `M`, and none has smaller diameter (`Deletion.lean`).
 * Part 2: `G(g₀(b)-1, g₀(b)-1+b) = g₀(b)+2b-2` for every `b ≥ 3`
   (for `b ≤ 2` one has `g₀(b)-1 = 0`, outside the problem).
 
-Both parts are proved **unconditionally for b ≤ 496**. For `b ≥ 497` they are
-proved for the literal rotated AW construction from ONE named, unproved
-distance inequality, `MidBound` (see `Middle.lean`): `burden + 1 < d` for
-`3h < d < b + 2k`. It is a hypothesis of `problem4`, not an axiom. The
-short distances `d ≤ 3h` (`shortBound`, `Short.lean`) and the long distances
-`b + 2k ≤ d ≤ 2b` (`highBand`, `Middle.lean`) are proved.
+Both parts are proved **unconditionally for every b ≥ 1**. For `b ≤ 496`
+the finite base checks explicit certificates. For `b ≥ 497` the literal
+rotated AW construction is used: the short distances `d ≤ 3h` (`shortBound`,
+`Short.lean`), the long distances `b + 2k ≤ d ≤ 2b` (`highBand`,
+`Middle.lean`) and the middle distances (`midBound`, `MidProof.lean`) are all
+proved. `problem4_of` and `problem4_sets_of` keep the earlier form that takes
+`MidBound` as a hypothesis.
 -/
 
 namespace Golomb
@@ -87,9 +89,9 @@ theorem problem4_upTo496 (b : Nat) (lo : 1 ≤ b) (hi : b ≤ 496) : Answer b :=
     rw [show g0 3 = 2 by decide]; exact bothThree
   exact answer_of_optima (by omega) (g0_ge_two b (by omega)) (finiteBase b (by omega) hi)
 
-/-- **Main theorem**: both parts of Problem 4 for every `b ≥ 1`, from the one
-named middle-distance inequality `MidBound` on the literal construction. -/
-theorem problem4 (Mid : MidBound) (b : Nat) (hb : 1 ≤ b) : Answer b := by
+/-- Both parts of Problem 4 for every `b ≥ 1`, from the middle-distance
+inequality `MidBound` on the literal construction. -/
+theorem problem4_of (Mid : MidBound) (b : Nat) (hb : 1 ≤ b) : Answer b := by
   by_cases small : b ≤ 496
   · exact problem4_upTo496 b hb small
   · exact answer_of_optima (by omega) (g0_ge_two b (by omega))
@@ -112,14 +114,23 @@ theorem answerSets_of {b : Nat} (h : Answer b) : AnswerSets b := by
 theorem problem4_sets_upTo496 (b : Nat) (lo : 1 ≤ b) (hi : b ≤ 496) : AnswerSets b :=
   answerSets_of (problem4_upTo496 b lo hi)
 
-/-- **Main theorem**, set formulation: both parts for every `b ≥ 1`, assuming
-only `MidBound`. -/
-theorem problem4_sets (Mid : MidBound) (b : Nat) (hb : 1 ≤ b) : AnswerSets b :=
-  answerSets_of (problem4 Mid b hb)
+/-- Set formulation of `problem4_of`. -/
+theorem problem4_sets_of (Mid : MidBound) (b : Nat) (hb : 1 ≤ b) : AnswerSets b :=
+  answerSets_of (problem4_of Mid b hb)
+
+/-- **Main theorem**: both parts of Problem 4 for every `b ≥ 1`. -/
+theorem problem4 (b : Nat) (hb : 1 ≤ b) : Answer b := problem4_of AW.midBound b hb
+
+/-- **Main theorem**, set formulation: both parts for every `b ≥ 1`, with
+rulers as finite sets of integers. -/
+theorem problem4_sets (b : Nat) (hb : 1 ≤ b) : AnswerSets b :=
+  problem4_sets_of AW.midBound b hb
 
 #print axioms problem4_upTo496
 #print axioms problem4
 #print axioms problem4_sets_upTo496
 #print axioms problem4_sets
+#print axioms problem4_of
+#print axioms problem4_sets_of
 
 end Golomb
