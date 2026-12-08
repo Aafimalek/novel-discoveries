@@ -43,7 +43,7 @@ tr -d '\r' < "$GEN/MidCover.lean" | cmp MidCover.lean -
 for i in 0 1 2 3 4 5 6 7; do tr -d '\r' < "$GEN/SmallChecks$i.lean" | cmp "SmallChecks$i.lean" -; done
 genmodule() {  # compile a generated module from $GEN
   test -f "$BUILD/$1.olean" && exit 0
-  lean --root="$GROOT" -M 4000 -o "$BUILD/$1.olean" "$GEN/$1.lean" > "$BUILD/$1.log" 2>&1 \
+  lean --root="$GROOT" -M 8000 -o "$BUILD/$1.olean" "$GEN/$1.lean" > "$BUILD/$1.log" 2>&1 \
     || { cat "$BUILD/$1.log"; rm -f "$BUILD/$1.olean"; exit 255; }
   echo "kernel-checked $1"
 }
@@ -55,7 +55,9 @@ ls "$GEN" | sed -n 's/^\(Bands[OE][0-9a-z]*\)\.lean$/\1/p' | xargs -P "$JOBS" -I
 module MidCover
 # MidBound for 16 <= h <= 59: kernel-evaluated pair counts.
 printf '%s\n' 0 1 2 3 4 5 6 7 | xargs -P "$JOBS" -I{} sh -c \
-  'echo "lean SmallChecks{}"; lean -M 3000 -o "$BUILD/SmallChecks{}.olean" "SmallChecks{}.lean"'
+  'test -f "$BUILD/SmallChecks{}.olean" && exit 0
+   echo "lean SmallChecks{}"; lean -M 8000 -o "$BUILD/SmallChecks{}.olean" "SmallChecks{}.lean" \
+     || { rm -f "$BUILD/SmallChecks{}.olean"; exit 255; }'
 module MidProof
 
 "$PY" generate_packed_cases.py 41 60 | tr -d '\r' | cmp PackedBatch.lean -

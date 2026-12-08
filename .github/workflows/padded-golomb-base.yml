@@ -90,12 +90,12 @@ jobs:
           for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
           python3 gen/generate_bands.py "$RUNNER_TEMP/gen"
           for m in GenFam$X GenSpk$X; do
-            lean --root="$RUNNER_TEMP/gen" -M 4000 -o "$RUNNER_TEMP/build/$m.olean" "$RUNNER_TEMP/gen/$m.lean"
+            lean --root="$RUNNER_TEMP/gen" -M 6000 -o "$RUNNER_TEMP/build/$m.olean" "$RUNNER_TEMP/gen/$m.lean"
             cp "$RUNNER_TEMP/build/$m.olean" "$RUNNER_TEMP/out/"
           done
           pids=""
           for p in 0 1 2 3 4; do
-            lean --root="$RUNNER_TEMP/gen" -M 3500 -o "$RUNNER_TEMP/build/GenVar$X$p.olean" \
+            lean --root="$RUNNER_TEMP/gen" -M 6000 -o "$RUNNER_TEMP/build/GenVar$X$p.olean" \
               "$RUNNER_TEMP/gen/GenVar$X$p.lean" &
             pids="$pids $!"
           done
@@ -109,7 +109,7 @@ jobs:
   midbound-bands:
     needs: midbound-prereqs
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -138,7 +138,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/out"
           for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
           python3 gen/generate_bands.py "$RUNNER_TEMP/gen"
-          lean --root="$RUNNER_TEMP/gen" -M 4000 -o "$RUNNER_TEMP/out/$M.olean" "$RUNNER_TEMP/gen/$M.lean"
+          lean --root="$RUNNER_TEMP/gen" -M 8000 -o "$RUNNER_TEMP/out/$M.olean" "$RUNNER_TEMP/gen/$M.lean"
       - uses: actions/upload-artifact@v4
         with:
           name: midbound-${{ matrix.module }}
@@ -146,7 +146,7 @@ jobs:
           retention-days: 3
   midbound-small:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -166,7 +166,7 @@ jobs:
           export LEAN_PATH="$RUNNER_TEMP/build"
           mkdir -p "$RUNNER_TEMP/build" "$RUNNER_TEMP/out"
           for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
-          lean -M 3000 -o "$RUNNER_TEMP/out/SmallChecks$P.olean" "SmallChecks$P.lean"
+          lean -M 8000 -o "$RUNNER_TEMP/out/SmallChecks$P.olean" "SmallChecks$P.lean"
       - uses: actions/upload-artifact@v4
         with:
           name: midbound-small-${{ matrix.part }}
@@ -175,7 +175,7 @@ jobs:
   problem4:
     needs: [finite-base, midbound-prereqs, midbound-bands, midbound-small]
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     name: Assemble the Problem 4 theorem and audit its axioms
     defaults:
       run:

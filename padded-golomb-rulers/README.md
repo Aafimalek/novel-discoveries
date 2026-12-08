@@ -52,7 +52,7 @@ g++ -O3 -std=c++17 audit_large.cpp -o /tmp/golomb-audit-large
 python3 audit_large_inputs.py | /tmp/golomb-audit-large
 ```
 
-`build.sh` regenerates the band certificates, checks that the generated `MidCover.lean` and `SmallChecks*.lean` equal the committed copies, and ends by checking the axiom reports of `problem4`, `problem4_sets`, `problem4_upTo496`, `problem4_sets_upTo496`, `problem4_of` and `problem4_sets_of`. It greps every source and generated file for `sorry`, `axiom`, `native_decide`, `implemented_by` and `@[extern]`. The 436 finite-base cases need up to 2.6 GB each and the 28 band modules up to about 1.5 GB each. CI shards the finite base, the band modules and the eight kernel-check files, and assembles the main theorem in a final job.
+`build.sh` regenerates the band certificates, checks that the generated `MidCover.lean` and `SmallChecks*.lean` equal the committed copies, and ends by checking the axiom reports of `problem4`, `problem4_sets`, `problem4_upTo496`, `problem4_sets_upTo496`, `problem4_of` and `problem4_sets_of`. It greps every source and generated file for `sorry`, `axiom`, `native_decide`, `implemented_by` and `@[extern]`. The 436 finite-base cases need up to 2.6 GB each, the 28 band modules about 1.2 GB each, and the kernel checks at h = 59 between 3 and 6 GB (build.sh caps both at 8 GB). CI shards the finite base, the band modules and the eight kernel-check files, and assembles the main theorem in a final job.
 
 To construct the actual two optimal rulers for a chosen parameter, run `python3 witness.py 1000` with the desired positive integer. The output lists the holes in the interval from zero to the reported diameter. The complement is the set of marks. A null second list means the reduced cap would be zero.
 

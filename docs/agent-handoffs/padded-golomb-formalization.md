@@ -160,16 +160,37 @@ hypothesis; `problem4_of` and `problem4_sets_of` keep the conditional form.
 - `gen/generate_bands.py` writes `GenFam*`, `GenSpk*`, `GenVar*`, `Bands*`
   and `MidCover.lean`: 65 bands per parity on d/h ∈ [3, 264] plus the lines
   d = 2k (both) and d = 3k (even), for h ≥ 60. Each band fact is one omega
-  over a single-candidate family lemma (`GenVar*`); the main omega sees the
-  facts summed as one balanced `Nat.add_le_add` tree. Lines j ≥ 4 are absorbed
-  by bounding the k | d term by k − 3.
+  over a single-candidate family lemma (`GenVar*`), written as
+  `x * D + (neg) ≤ pos` on a common grid D = 27720 (bounds are rounded up
+  onto it when the exact denominator is large). Facts are summed per
+  cluster (one phase pair, or one spike group type) by a balanced
+  `addFacts` tree; the cluster statement is that exact sum, so it closes
+  with `exact`. The main theorem sums the ~30 cluster bounds the same way and
+  runs omega on one generalized variable. Lines j ≥ 4 are absorbed by
+  bounding the k | d term by k − 3. Build files are generated into the build
+  directory; only `MidCover.lean` and `SmallChecks*.lean` are committed and
+  compared.
 - `Crude.lean`: d ≥ 264h with symbolic labels.
 - `SmallCore.lean`, `SmallChecks*.lean`: 16 ≤ h ≤ 59 by `decide +kernel` on
   exact pair counts read from one packed product.
 
-Pitfalls met: omega is slow or loops on nested min/max/if (hence the
-single-candidate variants), on many facts with different denominators (hence
-the summed tree), and it cannot see through non-literal division (generalize
-first). Long linear `Nat.add_le_add` chains hit `maxRecDepth`. Build cost:
-each band module about ten minutes and 1.5 GB; `smallCheck` at h = 59 takes
-about four minutes.
+Pitfalls met (each cost hours):
+- omega is slow or loops on nested min/max/if, hence the single-candidate
+  variants; it cannot see through non-literal division, so generalize first.
+- Many facts with different denominators make omega's eliminations grow
+  (the exact common denominator reached 10^34), hence the fixed grid.
+- `x * 27720 + a + b` parses as `(x * 27720 + a) + b`; unifying it with
+  `?x * D + ?n` makes Lean unfold `x * 27720` one step at a time. Always
+  parenthesize: `x * D + (a + b)`.
+- omega hits `maxRecDepth` when a hypothesis and the goal differ only in how
+  a sum with a large literal is bracketed (`c + a + K` vs `c + (a + K)`).
+- omega is slow when it has to substitute an equation between big sums;
+  `subst` first.
+- Long linear `Nat.add_le_add` chains hit `maxRecDepth`; use balanced trees.
+- Background tool commands stop after two hours, which orphans their Lean
+  children; check for stray processes before trusting logs or `.olean` files.
+
+Build cost (8 logical CPUs, 16 GB, heavily loaded): band modules 5 to 60
+minutes and about 1.2 GB each; the eight `SmallChecks` files 5 to 90 minutes
+each; `smallCheck` at h = 59 about four minutes alone. Local verification
+loaded the 436 finite-base case `.olean` files built by CI run 47864335613.
