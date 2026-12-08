@@ -176,7 +176,7 @@ def labelA (b s n B s'' n'' d a σ : Nat) : Nat :=
 row's step `s'' ≤ s`, every pair has label `σ = j + a - i` in `[L₀, L₀ + m)`. -/
 theorem cross_adjacent (b s n B s'' n'' d a e e' L₀ m : Nat) (hn : n ≤ a + 1)
     (hs : s'' ≤ s) (hs0 : 0 < s'') (hB : a*s ≤ B + e) (hB' : B ≤ a*s + e')
-    (lo : L₀*s + e' ≤ b + d) (hi : b + d + e < (L₀ + m)*s'') :
+    (lo : L₀ = 0 ∨ L₀*s + e' ≤ b + d) (hi : b + d + e < (L₀ + m)*s'') :
     cross (ap b s n) (ap B s'' n'') d ≤ lsum (fun σ => labelA b s n B s'' n'' d a σ) L₀ m := by
   unfold cross ap labelA
   rw [List.countP_map]
@@ -188,6 +188,8 @@ theorem cross_adjacent (b s n B s'' n'' d a e e' L₀ m : Nat) (hn : n ≤ a + 1
   obtain ⟨σ, hσ⟩ : ∃ σ, j + a = σ + i := ⟨j + a - i, by omega⟩
   refine ⟨σ, ?_, ?_, ?_⟩
   · -- σ s ≥ b + d - e'
+    rcases lo with lo | lo
+    · omega
     apply Classical.byContradiction; intro c
     have c' : σ + 1 ≤ L₀ := by omega
     have m1 := Nat.mul_le_mul_right s c'
@@ -251,5 +253,48 @@ theorem labelA_le (b s n B s'' n'' d a σ : Nat) (hs : s'' < s) :
     simp only [List.any_eq_true, List.mem_range, Bool.and_eq_true, beq_iff_eq] at hit
     obtain ⟨j, hj, e, q⟩ := hit
     exact h ⟨i, List.mem_range.mp hi, j, hj, e, q⟩
+
+/-- `cross_within` with a lower end `L₀` for the labels. -/
+theorem cross_within' (b s n b' s' n' d L₀ m : Nat) (hs : s ≤ s' + 1) (hs' : s' ≤ s + 1)
+    (hb : b' + n ≤ b + s') (hd : 0 < d) (hn : n ≤ s') (hL : b + d + n < (L₀ + m) * s')
+    (hL₀ : L₀ = 0 ∨ b' + L₀ * s' ≤ b + d) :
+    cross (ap b s n) (ap b' s' n') d ≤ lsum (fun ℓ => labelW b s n b' s' n' d ℓ) L₀ m := by
+  unfold cross ap labelW
+  rw [List.countP_map]
+  apply countP_window
+  intro i hi hit
+  simp only [Function.comp_apply, List.contains_iff_mem, List.mem_map, List.mem_range] at hit
+  obtain ⟨j, hj, eq⟩ := hit
+  have hin := List.mem_range.mp hi
+  have ij : i ≤ j := by
+    apply Classical.byContradiction
+    intro c
+    have c' : j + 1 ≤ i := by omega
+    have m1 := Nat.mul_le_mul_right s' c'
+    have m2 := Nat.mul_le_mul_left i hs'
+    rw [Nat.add_mul, Nat.one_mul] at m1
+    rw [Nat.mul_add, Nat.mul_one] at m2
+    omega
+  obtain ⟨ℓ, rfl⟩ : ∃ ℓ, j = i + ℓ := ⟨j - i, by omega⟩
+  refine ⟨ℓ, ?_, ?_, by simp [hj, eq.symm]⟩
+  · rcases hL₀ with h0 | h0
+    · omega
+    apply Classical.byContradiction
+    intro c
+    have c' : ℓ + 1 ≤ L₀ := by omega
+    have m1 := Nat.mul_le_mul_right s' c'
+    have m2 := Nat.mul_le_mul_left i hs'
+    rw [Nat.add_mul] at eq
+    rw [Nat.add_mul, Nat.one_mul] at m1
+    rw [Nat.mul_add, Nat.mul_one] at m2
+    omega
+  · apply Classical.byContradiction
+    intro c
+    have c' : L₀ + m ≤ ℓ := by omega
+    have m1 := Nat.mul_le_mul_right s' c'
+    have m2 := Nat.mul_le_mul_left i hs
+    rw [Nat.add_mul] at eq
+    rw [Nat.mul_add, Nat.mul_one] at m2
+    omega
 
 end Golomb.AW
