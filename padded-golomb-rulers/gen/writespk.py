@@ -1,6 +1,6 @@
 """Write GenSpk{O,E}.lean: spike single bounds and exclusive groups."""
 import sys
-sys.path.insert(0,'.')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from famgen import *
 from writefam import rstr, spike_rho, nu, LMAX
 from spiketest import groups
@@ -9,8 +9,8 @@ def G_of(eta,v,w,l):
     rho=spike_rho(eta,v,w,l); n=nu(eta,w)
     if rho is None: return None,None
     R=rstr(eta)
-    if n>=0: g=f"(if {rho} ≤ {R} then (({rho} + {n}) - {l}) else 0)"
-    else: g=f"(if {rho} ≤ {R} then (({rho} - {-n}) - {l}) else 0)"
+    if n>=0: g=f"(if 1 ≤ {rho} ∧ {rho} ≤ {R} then (({rho} + {n}) - {l}) else 0)"
+    else: g=f"(if 1 ≤ {rho} ∧ {rho} ≤ {R} then (({rho} - {-n}) - {l}) else 0)"
     return rho,g
 
 def cond(eta,v,w,l):
@@ -30,8 +30,8 @@ def single(eta,v,w,l):
 """
     return f"""theorem sW{X}_{v}_{w}_{l} (h d : Nat) : FW{X} h d {v} {w} {l} ≤ {g} := by
   have a := fW{X}_{v}_{w}_{l} h d
-  have b := spikeBound (fun r => {c}) (fun r => {gr}) {rho} {R} {g}
-    (fun r h1 h2 hc => by simp only [{Bn}, {Sn}] at hc; omega) (fun hr => by simp only [{Nn}]; split <;> omega)
+  have b := spikeBound1 (fun r => {c}) (fun r => {gr}) {rho} {R} {g}
+    (fun r h1 h2 hc => by simp only [{Bn}, {Sn}] at hc; omega) (fun h1 hr => by simp only [{Nn}]; split <;> omega)
   omega
 """
 
@@ -45,8 +45,8 @@ def group(eta,name,Am,Bm,l):
         lines.append(f"  have a{k} := fW{X}_{v}_{w}_{ll} h d")
     for k,(v,w,ll) in enumerate(mem):
         rho,g=G_of(eta,v,w,ll); c,gr=cond(eta,v,w,ll)
-        lines.append(f"  have s{k} := spikeBound (fun r => {c}) (fun r => {gr}) {rho} {R} {g}\n"
-                     f"    (fun r h1 h2 hc => by simp only [{Bn}, {Sn}] at hc; omega) (fun hr => by simp only [{Nn}]; split <;> omega)")
+        lines.append(f"  have s{k} := spikeBound1 (fun r => {c}) (fun r => {gr}) {rho} {R} {g}\n"
+                     f"    (fun r h1 h2 hc => by simp only [{Bn}, {Sn}] at hc; omega) (fun h1 hr => by simp only [{Nn}]; split <;> omega)")
     v0,w0,l0=Am[0]; cA,_=cond(eta,v0,w0,l0)
     lines.append(f"  by_cases ex : ∃ r, 1 ≤ r ∧ r ≤ {R} ∧ {cA}")
     lines.append("  · obtain ⟨r0, r01, r02, ha⟩ := ex")

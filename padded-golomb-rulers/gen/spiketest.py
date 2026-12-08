@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0,'.')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from famgen import *
 def groups(eta,l):
     G=[('d0',[(0,0,l),(1,1,l)],[(2,2,l),(3,3,l)])]

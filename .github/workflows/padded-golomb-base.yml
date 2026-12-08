@@ -1,4 +1,4 @@
-name: Kernel-check the entire padded Golomb finite base
+name: Kernel-check the padded Golomb finite base and MidBound
 on:
   pull_request:
     paths:
@@ -7,10 +7,16 @@ on:
       - 'padded-golomb-rulers/generate_finite_base.py'
       - 'padded-golomb-rulers/build.sh'
       - 'padded-golomb-rulers/*.lean'
+      - 'padded-golomb-rulers/gen/**'
       - '.github/workflows/padded-golomb-base.yml'
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  MIDBOUND_BASE: >-
+    Foundations Deletion FiniteCore SparseCore SparseHistogram PackedHistogram Schedule Spacing Short
+    Uniform Middle Cut Boundary Marks Families APCount RowFamilies RowSums PhiBounds FamLemmas BandCore
+    T1 Crude SmallCore
 concurrency:
   group: padded-golomb-base-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -60,8 +66,114 @@ jobs:
           name: golomb-cases-${{ matrix.block }}
           path: ${{ runner.temp }}/cases/*.olean
           retention-days: 3
+  midbound-prereqs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [O, E]
+    name: MidBound family and variant lemmas (${{ matrix.parity }})
+    defaults:
+      run:
+        working-directory: padded-golomb-rulers
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the row-family modules and the shared lemmas of one parity
+        env:
+          X: ${{ matrix.parity }}
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_PATH="$RUNNER_TEMP/build"
+          mkdir -p "$RUNNER_TEMP/build" "$RUNNER_TEMP/out"
+          for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
+          python3 gen/generate_bands.py "$RUNNER_TEMP/gen"
+          for m in GenFam$X GenSpk$X; do
+            lean --root="$RUNNER_TEMP/gen" -M 4000 -o "$RUNNER_TEMP/build/$m.olean" "$RUNNER_TEMP/gen/$m.lean"
+            cp "$RUNNER_TEMP/build/$m.olean" "$RUNNER_TEMP/out/"
+          done
+          pids=""
+          for p in 0 1 2 3 4; do
+            lean --root="$RUNNER_TEMP/gen" -M 3500 -o "$RUNNER_TEMP/build/GenVar$X$p.olean" \
+              "$RUNNER_TEMP/gen/GenVar$X$p.lean" &
+            pids="$pids $!"
+          done
+          for pid in $pids; do wait "$pid"; done
+          cp "$RUNNER_TEMP/build"/GenVar$X*.olean "$RUNNER_TEMP/out/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: midbound-prereq-${{ matrix.parity }}
+          path: ${{ runner.temp }}/out/*.olean
+          retention-days: 3
+  midbound-bands:
+    needs: midbound-prereqs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        module: [BandsO0, BandsO1, BandsO2, BandsO3, BandsO4, BandsO5, BandsO6, BandsO7, BandsO8, BandsO9,
+                 BandsO10, BandsO11, BandsO12, BandsOtop, BandsE0, BandsE1, BandsE2, BandsE3, BandsE4, BandsE5,
+                 BandsE6, BandsE7, BandsE8, BandsE9, BandsE10, BandsE11, BandsE12, BandsEtop]
+    name: MidBound certificates ${{ matrix.module }}
+    defaults:
+      run:
+        working-directory: padded-golomb-rulers
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: midbound-prereq-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/build
+      - name: Kernel-check one module of band certificates
+        env:
+          M: ${{ matrix.module }}
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_PATH="$RUNNER_TEMP/build"
+          mkdir -p "$RUNNER_TEMP/out"
+          for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
+          python3 gen/generate_bands.py "$RUNNER_TEMP/gen"
+          lean --root="$RUNNER_TEMP/gen" -M 4000 -o "$RUNNER_TEMP/out/$M.olean" "$RUNNER_TEMP/gen/$M.lean"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: midbound-${{ matrix.module }}
+          path: ${{ runner.temp }}/out/*.olean
+          retention-days: 3
+  midbound-small:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    name: MidBound kernel checks, 16 <= h <= 59 (part ${{ matrix.part }})
+    defaults:
+      run:
+        working-directory: padded-golomb-rulers
+    steps:
+      - uses: actions/checkout@v6
+      - name: Kernel-evaluate the exact pair counts
+        env:
+          P: ${{ matrix.part }}
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_PATH="$RUNNER_TEMP/build"
+          mkdir -p "$RUNNER_TEMP/build" "$RUNNER_TEMP/out"
+          for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
+          lean -M 3000 -o "$RUNNER_TEMP/out/SmallChecks$P.olean" "SmallChecks$P.lean"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: midbound-small-${{ matrix.part }}
+          path: ${{ runner.temp }}/out/*.olean
+          retention-days: 3
   problem4:
-    needs: finite-base
+    needs: [finite-base, midbound-prereqs, midbound-bands, midbound-small]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     name: Assemble the Problem 4 theorem and audit its axioms
@@ -73,6 +185,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: golomb-cases-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/build
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: midbound-*
           merge-multiple: true
           path: ${{ runner.temp }}/build
       - name: Build every module, the finite base and the main theorem

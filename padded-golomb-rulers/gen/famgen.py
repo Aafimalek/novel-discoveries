@@ -16,18 +16,29 @@ def phases(eta):
 def shiftr(a,k):   # a(r) -> a(r+k)
     return A(a.h,a.d,a.r,a.c+a.r*k)
 def bounds_from(constraints):
-    """constraints: list of (F, kind) meaning F>=0 (kind 'ge'); returns lows [(L,a)], ups [(U,a)] for r"""
+    """constraints: list of F meaning F>=0; returns lows [(L,a)], ups [(U,a)] for r,
+    and pure conditions (F0 with no r) appended to ups as (F0, 0)."""
     lows=[];ups=[]
     for F in constraints:
         fr=F.r; F0=A(F.h,F.d,0,F.c)
         if fr>0: lows.append((-F0,fr))      # fr r >= -F0
         elif fr<0: ups.append((F0,-fr))     # -fr r <= F0
+        else: ups.append((F0,0))            # pure condition F0 >= 0
     return lows,ups
 def lohi(lows,ups,R):
+    from affine import render_nonneg_parts
     lo="1"
     for L,a in lows: lo=f"(max {lo} {lean_ceil_div(L,a)})"
     hi=R
-    for U,a in ups: hi=f"(min {hi} {lean_floor_div(U,a)})"
+    conds=[]
+    for U,a in ups:
+        if a==0:
+            p,n=render_nonneg_parts(U)
+            conds.append(f"{n} ≤ {p}")
+        else:
+            hi=f"(min {hi} {lean_floor_div(U,a)})"
+    for c in conds:
+        hi=f"(if {c} then {hi} else 0)"
     return lo,hi
 def within(eta,v,w,l):
     B,S,N,P=phases(eta)

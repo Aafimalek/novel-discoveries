@@ -1,9 +1,10 @@
 """Write GenFam{O,E}.lean: band-independent family lemmas."""
 import sys
-sys.path.insert(0,'.')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from famgen import *
 from affine import A, lean_ceil_div, lean_floor_div, render_nonneg_parts
-LMAX=8
+LMAX=70
+FULL=False   # down/up/adj bounds now live in GenVar (single candidates)
 def rstr(eta): return "(h-1)" if eta==0 else "h"
 def shape_lemmas(eta):
     B,S,N,(Bn,Sn,Nn,Len,X)=phases(eta)
@@ -35,6 +36,8 @@ def within_lemmas(eta):
                 kind,data=within(eta,v,w,l)
                 name=f"fW{X}_{v}_{w}_{l}"
                 args=f"(fun r => {Bn} h r {v}) (fun r => {Sn} h r {v}) (fun r => {Nn} r {v}) (fun r => {Bn} h r {w}) (fun r => {Sn} h r {w}) (fun r => {Nn} r {w})"
+                if kind in ('down','up') and not FULL:
+                    continue
                 if kind in ('down','up'):
                     lows,ups=bounds_from(data)
                     lo,hi=lohi(lows,ups,R)
@@ -44,7 +47,9 @@ def within_lemmas(eta):
   refine {lem} {args} d {l} {lo} {hi} {R} (fun r => by simp only [{Sn}]; omega) ?_
   intro r h1 h2 hc
   simp only [{Bn}, {Sn}, {Nn}] at hc
-  omega
+  refine ⟨by omega, ?_⟩
+  repeat' split
+  all_goals omega
 """)
                 else:
                     out.append(f"""theorem {name} (h d : Nat) : FW{X} h d {v} {w} {l} ≤
@@ -79,7 +84,9 @@ def adj_lemmas(eta):
   obtain ⟨q', rfl⟩ : ∃ q', r = q' + 1 := ⟨r - 1, by omega⟩
   have L := adjShape{X}_{v}_{w} h q' i j {s} d e q
   simp only [{Bn}, {Sn}, {Nn}, Nat.add_sub_cancel] at L hi hj ⊢
-  omega
+  refine ⟨by omega, ?_⟩
+  repeat' split
+  all_goals omega
 """)
     return out
 def write(eta,path,parts=('shape','within','adj')):
@@ -100,5 +107,5 @@ set_option maxHeartbeats 1000000
 """
     open(path,'w',encoding='utf-8',newline='\n').write(hdr+"\n".join(body)+"\nend Golomb.AW\n")
 if __name__=='__main__':
-    eta=int(sys.argv[1]); path=sys.argv[2]; parts=sys.argv[3].split(',') if len(sys.argv)>3 else ('shape','within','adj')
+    eta=int(sys.argv[1]); path=sys.argv[2]; parts=sys.argv[3].split(',') if len(sys.argv)>3 else ('shape','within')
     write(eta,path,parts)
