@@ -8,6 +8,7 @@ on:
       - 'padded-golomb-rulers/build.sh'
       - 'padded-golomb-rulers/*.lean'
       - 'padded-golomb-rulers/gen/**'
+      - 'padded-golomb-rulers/checks/**'
       - '.github/workflows/padded-golomb-base.yml'
   workflow_dispatch:
 permissions:
@@ -55,10 +56,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/proof"
           echo "Checking both exact optima at b=$start..$stop"
           mkdir -p "$RUNNER_TEMP/cases"
+          LC="$(dirname "$(elan which lean)")/leanchecker"
+          test -x "$LC"
           for b in $(seq "$start" "$stop"); do
             file="$RUNNER_TEMP/proof/Case$b.lean"
             python3 generate_packed_cases.py "$b" "$b" --block-size 32 > "$file"
             lean --root="$RUNNER_TEMP/proof" -DwarningAsError=true -M 2600 -o "$RUNNER_TEMP/cases/Case$b.olean" "$file"
+            # Re-run the kernel on every stored declaration of the case.
+            LEAN_PATH="$RUNNER_TEMP:$RUNNER_TEMP/cases" "$LC" "Case$b"
+            echo "replayed Case$b"
           done
       - name: Keep the compiled cases for the main theorem
         uses: actions/upload-artifact@v4
@@ -89,8 +95,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/build" "$RUNNER_TEMP/out"
           for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
           python3 gen/generate_bands.py "$RUNNER_TEMP/gen"
+          LC="$(dirname "$(elan which lean)")/leanchecker"
+          test -x "$LC"
           for m in GenFam$X GenSpk$X; do
             lean --root="$RUNNER_TEMP/gen" -M 6000 -o "$RUNNER_TEMP/build/$m.olean" "$RUNNER_TEMP/gen/$m.lean"
+            "$LC" "$m"
+            echo "replayed $m"
             cp "$RUNNER_TEMP/build/$m.olean" "$RUNNER_TEMP/out/"
           done
           pids=""
@@ -100,6 +110,13 @@ jobs:
             pids="$pids $!"
           done
           for pid in $pids; do wait "$pid"; done
+          pids=""
+          for p in 0 1 2 3 4; do
+            "$LC" "GenVar$X$p" &
+            pids="$pids $!"
+          done
+          for pid in $pids; do wait "$pid"; done
+          echo "replayed GenVar${X}0..4"
           cp "$RUNNER_TEMP/build"/GenVar$X*.olean "$RUNNER_TEMP/out/"
       - uses: actions/upload-artifact@v4
         with:
@@ -139,6 +156,9 @@ jobs:
           for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
           python3 gen/generate_bands.py "$RUNNER_TEMP/gen"
           lean --root="$RUNNER_TEMP/gen" -M 8000 -o "$RUNNER_TEMP/out/$M.olean" "$RUNNER_TEMP/gen/$M.lean"
+          LC="$(dirname "$(elan which lean)")/leanchecker"
+          LEAN_PATH="$RUNNER_TEMP/build:$RUNNER_TEMP/out" "$LC" "$M"
+          echo "replayed $M"
       - uses: actions/upload-artifact@v4
         with:
           name: midbound-${{ matrix.module }}
@@ -167,6 +187,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/build" "$RUNNER_TEMP/out"
           for m in $MIDBOUND_BASE; do lean -M 3000 -o "$RUNNER_TEMP/build/$m.olean" "$m.lean"; done
           lean -M 8000 -o "$RUNNER_TEMP/out/SmallChecks$P.olean" "SmallChecks$P.lean"
+          LC="$(dirname "$(elan which lean)")/leanchecker"
+          LEAN_PATH="$RUNNER_TEMP/build:$RUNNER_TEMP/out" "$LC" "SmallChecks$P"
+          echo "replayed SmallChecks$P"
       - uses: actions/upload-artifact@v4
         with:
           name: midbound-small-${{ matrix.part }}
@@ -176,7 +199,7 @@ jobs:
     needs: [finite-base, midbound-prereqs, midbound-bands, midbound-small]
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    name: Assemble the Problem 4 theorem and audit its axioms
+    name: Assemble the Problem 4 theorem, replay it and audit its axioms
     defaults:
       run:
         working-directory: padded-golomb-rulers

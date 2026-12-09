@@ -121,8 +121,8 @@ theorem highBand (even : Bool) (h t d : Nat) (hh : 16 ≤ h) (ht0 : 0 < t)
 
 #print axioms highBand
 
-/-- **The remaining open input.** `MiddleBound` restricted to `3h < d < b + 2k`
-(the band `b + 2k ≤ d ≤ 2b` is `highBand`). -/
+/-- `MiddleBound` restricted to `3h < d < b + 2k` (the band `b + 2k ≤ d ≤ 2b`
+is `highBand`). Proved as `AW.midBound` in `MidProof.lean`. -/
 def MidBound : Prop :=
   ∀ (even : Bool) (h t d : Nat), 16 ≤ h → 0 < t → t < cutoff even h →
     3*h < d → d < (slots (cutoff even h - 1) + t) + 2*cutoff even h →
