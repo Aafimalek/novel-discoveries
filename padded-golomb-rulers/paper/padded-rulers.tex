@@ -161,6 +161,14 @@ and \(3h<d<b+2k\), the literal word \(w\) obtained from the cut prefix satisfies
 \(\mathrm{burden}(w,d)+1<d\), i.e.\ \(Q(d)\le d-2\).
 \item \texttt{problem4}, \texttt{problem4\_sets}: both parts for every
 \(b\ge1\), with no hypotheses.
+\item \texttt{g0\_closed}, \texttt{problem4\_sets\_closed}: the threshold in
+the Lean statement equals the closed form of Section~1,
+\(2\binom{k-1}{3}+(k-2)\bigl(b-\binom{k-1}{2}\bigr)\) for
+\(\binom{k-1}{2}<b\le\binom{k}{2}\), \(b\ge2\), and the main theorem holds
+with that expression written out.
+\item \texttt{part2\_small}: for \(b\le2\) one has \(g_0(b)-1=0\), outside the
+problem, since caps are positive. If \(g=0\) were admitted, \(G(0,1)=0\ne
+g_0(1)+2\cdot1-2\), and no \(0\)-ruler has two marks.
 \end{itemize}
 The Lean proof of \texttt{MidBound} does not use Williams's estimates or
 \texttt{finite.cpp}; it bounds the literal word directly.

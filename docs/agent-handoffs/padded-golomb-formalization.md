@@ -194,3 +194,21 @@ Build cost (8 logical CPUs, 16 GB, heavily loaded): band modules 5 to 60
 minutes and about 1.2 GB each; the eight `SmallChecks` files 5 to 90 minutes
 each; `smallCheck` at h = 59 about four minutes alone. Local verification
 loaded the 436 finite-base case `.olean` files built by CI run 47864335613.
+
+## Update: independent checks (9 December 2026, Claude Code)
+
+- The Lean statement was re-read against §7 item 4 of arXiv:2605.14229:
+  threshold over positive g, ordered pairs, diameter max − min, and an
+  explicit (non-circular) `g0`. Table 1 of the paper agrees for 3 ≤ b ≤ 12.
+- `Problem4.lean` adds `g0_closed` (the paper's closed form equals `g0`),
+  `problem4_sets_closed` and `part2_small` (b ≤ 2 needs g = 0).
+- `build.sh` and every CI job run `leanchecker` on each module right after
+  compiling it. `checks/Smuggle.lean` is a negative control: a `False`
+  theorem added with `debug.skipKernelTC` passes `lean` and `#print axioms`
+  but must be rejected by `leanchecker`.
+- Pitfall: `leanchecker` finds no module when one `LEAN_PATH` entry contains
+  another; keep library and output directories disjoint.
+- `nanoda_bin` (bundled with the toolchain) needs a larger main-thread stack
+  on Windows for the kernel-evaluated checks; patch `SizeOfStackReserve` in a
+  copy of the binary. `leanexport Problem4 -- Golomb.problem4_sets …` writes
+  about 2.9 GB.

@@ -14,6 +14,8 @@ Gupta and O’Bryant ask how tightly one can pack **g + b** integer marks on a r
 | --- | --- | --- |
 | Both parts of Problem 4 for every 1 ≤ b ≤ 496 | `Golomb.problem4_upTo496`, `Golomb.problem4_sets_upTo496` | **Kernel-checked, unconditional** |
 | **Both parts for every b ≥ 1** | `Golomb.problem4`, `Golomb.problem4_sets` | **Kernel-checked, unconditional** |
+| The same, with g₀(b) = 2·C(k−1,3) + (k−2)(b − C(k−1,2)) for C(k−1,2) < b ≤ C(k,2), b ≥ 2 | `Golomb.problem4_sets_closed`, `Golomb.g0_closed` | Kernel-checked |
+| Part 2 at b ≤ 2 would need g₀(b) − 1 = 0, outside the problem; with g = 0 admitted it fails at b = 1 | `Golomb.part2_small` | Kernel-checked |
 | Short distances d ≤ 3h on the literal cut word (Lemma 3) | `Golomb.shortBound` | Kernel-checked |
 | Construction facts for b ≥ 497 (inventory, size, endpoints, holes, span, spacing) and the deletion step | `Golomb.uniformAt` | Kernel-checked |
 | Long distances b + 2k ≤ d ≤ 2b on the literal word | `Golomb.highBand` | Kernel-checked |
@@ -52,7 +54,7 @@ g++ -O3 -std=c++17 audit_large.cpp -o /tmp/golomb-audit-large
 python3 audit_large_inputs.py | /tmp/golomb-audit-large
 ```
 
-`build.sh` regenerates the band certificates, checks that the generated `MidCover.lean` and `SmallChecks*.lean` equal the committed copies, and ends by checking the axiom reports of `problem4`, `problem4_sets`, `problem4_upTo496`, `problem4_sets_upTo496`, `problem4_of` and `problem4_sets_of`. It greps every source and generated file for `sorry`, `axiom`, `native_decide`, `implemented_by` and `@[extern]`. The 436 finite-base cases need up to 2.6 GB each, the 28 band modules about 1.2 GB each, and the kernel checks at h = 59 between 3 and 6 GB (build.sh caps both at 8 GB). CI shards the finite base, the band modules and the eight kernel-check files, and assembles the main theorem in a final job.
+`build.sh` regenerates the band certificates, checks that the generated `MidCover.lean` and `SmallChecks*.lean` equal the committed copies, and ends by checking the axiom reports of `problem4`, `problem4_sets`, `problem4_upTo496`, `problem4_sets_upTo496`, `problem4_of`, `problem4_sets_of`, `problem4_sets_closed`, `g0_closed` and `part2_small`. It greps every source and generated file for `sorry`, `axiom`, `native_decide`, `implemented_by`, `@[extern]`, `skipKernelTC`, `addDecl`, `run_cmd` and `unsafe`. Right after compiling each module (including every case, band module, kernel-check file and `Problem4` itself) it runs `leanchecker`, which re-runs the kernel on every declaration stored in the `.olean`; CI does the same in each job. It first runs a negative control: `checks/Smuggle.lean` adds a proof of `False` with `debug.skipKernelTC`, which `lean` accepts and `#print axioms` reports as axiom-free, and the build stops unless `leanchecker` rejects it. The 436 finite-base cases need up to 2.6 GB each, the 28 band modules about 1.2 GB each, and the kernel checks at h = 59 between 3 and 6 GB (build.sh caps both at 8 GB). CI shards the finite base, the band modules and the eight kernel-check files, and assembles the main theorem in a final job.
 
 To construct the actual two optimal rulers for a chosen parameter, run `python3 witness.py 1000` with the desired positive integer. The output lists the holes in the interval from zero to the reported diameter. The complement is the set of marks. A null second list means the reduced cap would be zero.
 
