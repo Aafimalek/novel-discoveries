@@ -1,0 +1,71 @@
+name: Verify padded Golomb rulers
+on:
+  pull_request:
+    paths:
+      - 'padded-golomb-rulers/**'
+      - '.github/workflows/padded-golomb.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'padded-golomb-rulers/**'
+      - '.github/workflows/padded-golomb.yml'
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: padded-golomb-rulers
+    steps:
+      - uses: actions/checkout@v6
+      - name: Regenerate the certificates and replay both counts
+        run: |
+          python3 construct.py
+          sha256sum -c SHA256SUMS
+          python3 verify.py
+      - name: Verify all finite heights and uniform rational allowances
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra finite.cpp -o "$RUNNER_TEMP/padded-rulers"
+          "$RUNNER_TEMP/padded-rulers"
+          python3 uniform.py
+          g++ -O3 -std=c++17 -Wall -Wextra audit.cpp -o "$RUNNER_TEMP/padded-audit"
+          "$RUNNER_TEMP/padded-audit"
+          python3 audit_events.py
+      - name: Install the Lean toolchain manager
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+      - name: Kernel-check lower bounds, deletion, base witnesses and band arithmetic
+        run: |
+          ~/.elan/bin/lean -M 1800 Ruler.lean
+          ~/.elan/bin/lean Transfer.lean
+          ~/.elan/bin/lean Cut.lean
+          ~/.elan/bin/lean Rows.lean
+          export LEAN_PATH="$RUNNER_TEMP"
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/Foundations.olean" Foundations.lean
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/Deletion.olean" Deletion.lean
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/FiniteCore.olean" FiniteCore.lean
+          ~/.elan/bin/lean -M 2200 FiniteSmall.lean
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/SparseCore.olean" SparseCore.lean
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/SparseHistogram.olean" SparseHistogram.lean
+          ~/.elan/bin/lean -M 2200 FiniteSparse.lean
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/PackedHistogram.olean" PackedHistogram.lean
+          python3 generate_packed_cases.py 41 60 | cmp PackedBatch.lean -
+          python3 generate_packed_cases.py 100 100 | cmp PackedPilot.lean -
+          ~/.elan/bin/lean -M 2200 PackedBatch.lean
+          ~/.elan/bin/lean -M 2200 PackedPilot.lean
+          ~/.elan/bin/lean -M 2200 "$PWD/Bands.lean"
+      - name: Kernel-check the literal schedule, the short-distance bound and the uniform reduction
+        run: |
+          export LEAN_PATH="$RUNNER_TEMP"
+          for m in Schedule Spacing Short; do
+            ~/.elan/bin/lean -o "$RUNNER_TEMP/$m.olean" "$m.lean"
+          done
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/Uniform.olean" Uniform.lean | tee "$RUNNER_TEMP/uniform.out"
+          ~/.elan/bin/lean Middle.lean | tee "$RUNNER_TEMP/middle.out"
+          grep -q "'Golomb.highBand' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$RUNNER_TEMP/middle.out"
+          ~/.elan/bin/lean Sets.lean
+          grep -q "'Golomb.shortBound' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$RUNNER_TEMP/uniform.out"
+      - name: Test the open middle-distance lemma numerically (evidence, not proof)
+        run: python3 check_residual.py 16 17 18

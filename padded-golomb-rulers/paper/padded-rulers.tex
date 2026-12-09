@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PG}{\operatorname{PG}}
+\title{Exact thresholds for high-multiplicity Golomb rulers}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a ruler with \(g+b\) integer marks on which each positive distance occurs at most
+\(g\) times, the least possible diameter is bounded below by \(g+2b-2\).
+We determine the first multiplicity attaining this bound for every \(b\):
+for \(b\ge2\) it is the sum of the \(b\) cheapest gap lengths, with \(d-1\)
+copies of length \(d\ge2\), minus \(2b\). One step below the threshold,
+the optimum diameter stays the same for every \(b\ge3\). The proof uses
+cyclic cuts of Williams's gap schedules, her quantitative distance bounds,
+and finite exact certificates. An interior position avoiding short
+midpoints supplies the second ruler at every sufficiently large size.
+Both parts are kernel-checked in Lean for every \(b\ge1\), with no
+hypotheses: explicit certificates for \(b\le496\), and for larger \(b\) the
+construction, the deletion step and a direct bound on every distance count of
+the literal cut word.
+\end{abstract}
+
+\section{Two extremal questions}
+For \(A\subset\{0,\ldots,M\}\) containing both endpoints, put
+\(r_A(d)=|\{x\in A:x+d\in A\}|\).
+Write \(G(g,n)\) for the minimum diameter of an \(n\)-mark ruler satisfying
+\(r_A(d)\le g\) for all positive \(d\). Gupta and O'Bryant~\cite{go} ask for the
+least \(g=g_0(b)\) with \(G(g,g+b)=g+2b-2\), and for the optimum one step below.
+Akwei~\cite{akwei} reports thresholds through \(b=31\) and answers the second
+question through \(b=12\), and conjectures that the padded greedy bound is
+always attained (Conjecture~6 of~\cite{akwei}). The OEIS records the conjectured threshold as
+A006463 for \(b\ge2\)~\cite{oeis}.
+
+Let \(B(b)\) be the sum of the \(b\) smallest entries of the multiset in which
+each integer \(d\ge2\) occurs \(d-1\) times. Set \(g_b=B(b)-2b\) and
+\(M_b=B(b)-2\).
+\begin{theorem}\label{thm}
+One has \(g_0(1)=1\) and \(g_0(b)=g_b\) for every \(b\ge2\).
+For every \(b\ge3\), \(G(g_b-1,g_b-1+b)=M_b\).
+\end{theorem}
+In closed form, for \(\binom{k-1}{2}<b\le\binom{k}{2}\), \(b\ge2\),
+\[
+  g_0(b)=2\binom{k-1}{3}+(k-2)\bigl(b-\tbinom{k-1}{2}\bigr).
+\]
+Indeed \(g_b\) sums the cheapest lengths after subtracting two from each.
+In particular \(g_0(32)=140\). With 172 marks and a cap of 140 the optimum
+diameter is 202. With 171 marks and a cap of 139 the optimum is still 202.
+At \(b=512\) the two caps are 10416 and 10415 and the shared optimum is 11438.
+
+\section{Lower bounds}
+With \(g+b\) marks there are \(M+1-g-b\) holes. Each hole removes at most
+two of the \(M\) unit edges, so \(g\ge r_A(1)\ge2(g+b)-M-2\).
+Thus \(M\ge g+2b-2\).
+
+\begin{lemma}\label{lower}
+At equality in the unit-edge bound, \(M+2\ge B(b)\) for \(b\ge2\).
+\end{lemma}
+\begin{proof}
+There are \(b-1\) holes \(H\). For \(1\le d\le M\), inclusion--exclusion gives
+\[
+ r_A(d)=g+1-d+r_H(d)+E(d),\qquad
+ E(d)=|\{h\in H:h<d\}|+|\{h\in H:h>M-d\}|.
+\]
+Indeed the two terms in \(E\) count the missing incidences at the ends when
+one subtracts two incidences per hole. Hence \(r_H(d)+E(d)\le d-1\).
+Write \(u,v\) for the distances from the endpoints to the nearest holes.
+Take the consecutive gaps between holes and append \(u+1,v+1\).
+An interior gap equal to \(d\) uses one term of \(r_H(d)\); an appended length
+equal to \(d\) uses one term of \(E(d)\), with the ends counted separately.
+All these lengths are between 1 and \(M\), and the budget at 1 excludes length 1.
+Thus \(b\) lengths of total \(M+2\) fit the capacities \(d-1\).
+Choosing the cheapest entries proves the claim.
+\end{proof}
+
+This argument also evaluates Akwei's padded greedy bound \(\PG(b-1)\).
+That relaxation retains only the counts of consecutive interior gaps of length
+\(d\), with capacity \(d-1-[u<d]-[v<d]\) and admissible positive ends
+\((u,v)\ne(1,1)\). The argument with the two appended lengths shows
+\(\PG(b-1)\ge B(b)-2\). Conversely, for \(b\ge4\) take the \(b\) cheapest
+lengths, use their two largest entries minus one as the ends, and keep the
+rest as interior gaps. If the largest entry is \(k\), the selected pair is
+\((k,k)\) or \((k-1,k)\). In the first case the interior capacity at \(k\)
+loses two slots, both already removed. In the second case the capacity at
+\(k-1\) loses one slot, already removed, and no \(k\) remains inside.
+All smaller capacities are unchanged and all larger capacities are
+nonnegative. The ends are admissible. Consequently \(\PG(b-1)=B(b)-2\)
+for all \(b\ge4\). Ordering the gaps to meet the full distance constraints
+is the additional requirement in Theorem~\ref{thm}.
+
+\section{Explicit certificates for the base cases}
+Use the first \(b\) gaps of Williams's even or odd AW schedule~\cite{aw}
+at the least \(k\) with \(k(k-1)/2\ge b\). Try cyclic cuts of this list.
+For rotated gaps \(s_1,\ldots,s_b\), place the holes at
+\(s_1+\cdots+s_i-1\) for \(1\le i<b\). The certificate gives the cut,
+every hole and an interior mark \(x\) to delete. A deletion suffices if
+\(x\) belongs to a pair at every distance occurring \(g_b\) times:
+deletion then lowers every saturated count. Intersecting the sets of
+eligible marks finds such an \(x\) directly.
+
+For each \(4\le b\le512\), the standalone checker forms the complement of
+the listed holes, counts its marks, and tests both rulers at every positive
+distance up to their diameter. With bit \(i\) denoting membership of \(i\),
+the number of set bits in \(A\mathbin{\&}(A\mathbin{\gg}d)\) is exactly
+\(r_A(d)\). It also independently sums the \(b\) cheapest lengths.
+These 509 pairs of witnesses establish both upper bounds on the tabulated
+interval. They include every base case needed in the uniform argument below.
+
+\input{uniform}
+
+\paragraph{Verification and scope.}
+An independent implementation generated the full-word coordinates directly
+from the four progressions in each row. Counting by index difference verified
+26,724,200 full-word distance cases and 5,504 direct prefix-distance cases
+in the finite part. A separate symbolic enumeration from row coordinates
+matched all of Williams's middle-range event records, including their
+multiplicities. It checks affine coefficients by vanishing second differences:
+for each fixed phase the coordinate expressions have total degree at most two.
+Both implementations and replay instructions accompany the paper.
+
+\paragraph{Formal status.}
+The Lean development (Lean 4.36, core library only) encodes a ruler as a
+Boolean word whose first and last entries are marks. \texttt{Sets.lean}
+proves this equivalent to the definition in~\cite{go}, where a ruler is a
+finite set of integers, \(r(d)\) counts ordered pairs \((a,b)\) with
+\(b-a=d\), and the diameter is \(\max-\min\) (theorem \texttt{GEq\_iff}).
+The theorems below are also stated in that form
+(\texttt{problem4\_sets\_upTo496}, \texttt{problem4\_sets}). \texttt{Problem4.lean} states both parts literally:
+\(G(g_0,g_0+b)=g_0+2b-2\) with \(g_0\) least among positive caps, and, for
+\(b\ge3\), \(G(g_0-1,g_0-1+b)=g_0+2b-2\). Every theorem below reports only the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\begin{itemize}
+\item \texttt{problem4\_upTo496}: both parts for every \(1\le b\le496\),
+unconditionally. The universal lower bounds hold for arbitrary words; the
+upper bounds are the 493 explicit witness pairs for \(4\le b\le496\), each
+checked by the kernel, together with \(b\le3\).
+\item \texttt{uniformAt}: for every \(b\ge497\), the literal rotated prefix of
+the AW schedule (the three cuts of the preceding section) has the required length,
+number of marks, endpoints, number of holes, total span and two-gap spacing,
+and its gap multiset is the \(b\) cheapest lengths. The midpoint deletion
+then yields both optima from two distance inequalities.
+\item \texttt{shortBound}: the first inequality, Lemma~\ref{short}
+(\(Q(d)\le d-1\) for \(d\le3h\)), is proved for the literal word at every
+\(h\ge16\) and every \(t\). The proof does not use Williams's estimates: any
+three consecutive gaps exceed \(3h\), and each row contributes at most two
+adjacent pairs with a given sum (for even \(k\) the top row value occurs three
+times but no lower row reaches it), giving at most \(2h-2\) or \(2h\) pairs.
+\item \texttt{highBand}: the middle-range inequality \(Q(d)\le d-2\) for
+\(b+2k\le d\le2b\). Hole pairs and holes near the right end have disjoint left
+endpoints, so \(Q(d)\le b-1+\#\{\text{holes}<d\}\), and two-gap packing bounds
+the last term by \(2k-2\).
+\item \texttt{midBound} (\texttt{MidProof.lean}): the remaining inequality
+\texttt{MidBound}: for every \(h\ge16\), \(\eta\in\{0,1\}\), \(1\le t\le k-1\)
+and \(3h<d<b+2k\), the literal word \(w\) obtained from the cut prefix satisfies
+\(\mathrm{burden}(w,d)+1<d\), i.e.\ \(Q(d)\le d-2\).
+\item \texttt{problem4}, \texttt{problem4\_sets}: both parts for every
+\(b\ge1\), with no hypotheses.
+\item \texttt{g0\_closed}, \texttt{problem4\_sets\_closed}: the threshold in
+the Lean statement equals the closed form of Section~1,
+\(2\binom{k-1}{3}+(k-2)\bigl(b-\binom{k-1}{2}\bigr)\) for
+\(\binom{k-1}{2}<b\le\binom{k}{2}\), \(b\ge2\), and the main theorem holds
+with that expression written out.
+\item \texttt{part2\_small}: for \(b\le2\) one has \(g_0(b)-1=0\), outside the
+problem, since caps are positive. If \(g=0\) were admitted, \(G(0,1)=0\ne
+g_0(1)+2\cdot1-2\), and no \(0\)-ruler has two marks.
+\end{itemize}
+The Lean proof of \texttt{MidBound} does not use Williams's estimates or
+\texttt{finite.cpp}; it bounds the literal word directly.
+\begin{enumerate}
+\item \emph{Cut transfer.} For \(t\ge2\) the holes of the cut word are the rows
+part \(Y\) followed by \(t-2\) terminal marks, so \(\mathrm{burden}(w,d)\) is at
+most the pair count of \(Y\) plus counts near the two ends and the terminal
+marks (\texttt{burden\_t2}); none of these depends on \(t\). For \(t=1\) the
+odd cut moves the top row behind the terminal gap; the crossing pairs lie in
+one window of width \(d-k\), and two-gap spacing bounds them and both ends
+(\texttt{burden\_t1}). One allowance \texttt{bnd} covers both cases.
+\item \emph{Row families.} Each row of \(Y\) consists of four arithmetic
+progressions with steps \(4h+c+2r\), \(c\in\{3,4,5\}\). Pairs at distance
+\(d\) inside a row, or between consecutive rows, are sorted by phase pair and
+by index lag. A family whose two steps differ by one meets the distance in an
+interval of rows; a family with equal steps pins a single row; jumps over a
+whole row start in the first few rows (\texttt{rowsPair\_le\_famO/E}).
+\item \emph{Bands, \(h\ge60\), \(3h<d<264h\).} A generator
+(\texttt{gen/generate\_bands.py}) covers \(d/h\in[3,264]\) by 65 bands for each
+parity and adds the lines \(d=2k\) (both parities) and \(d=3k\) (even), where the
+term for \(k\mid d\) is large. In each band it bounds every family by a linear
+function of \((h,d)\) with rational coefficients; the kernel checks each bound
+from the family lemmas and then checks the linear sum against \(d\). There are
+about 22{,}000 such bounds.
+\item \emph{Large distances, \(d\ge264h\).} With \(Q=\lfloor d/12h\rfloor\ge22\)
+every label is symbolic: a row has at most one lag per unequal-step phase pair
+and per pair into the next row, an equal-step family contributes at most
+\(h-\ell\) at lag \(\ell\), and the resulting quadratic inequality in \(Q\) and
+\(h\) holds (\texttt{crudeO}, \texttt{crudeE}).
+\item \emph{Heights \(16\le h\le59\).} The kernel evaluates the exact pair
+counts of \(Y\) at every distance from one product of two packed integers,
+\(\sum_y 2^{wy}\cdot\sum_y 2^{w(W-y)}\), and checks both allowances
+(\texttt{smallCheck}, \texttt{pairCount\_eq}). The worst margin is \(3\), at
+\(h=16\), \(d=2k\).
+\end{enumerate}
+\texttt{build.sh} regenerates every certificate, compares the generated
+assembly with the committed one, compiles all modules and audits the axioms of
+the final theorems. As a separate sanity check,
+\texttt{check\_residual.py} evaluates \texttt{MiddleBound} in its exact Lean
+form for every \(t\) at
+\(16\le h\le40\) and for sampled \(t\) at \(h=50,64,80,100\). The written,
+computer-assisted argument above, through Williams's estimates and
+\texttt{finite.cpp}, is independent of the Lean proof and awaits independent
+review.
+
+\paragraph{Contributions.}
+OpenAI Codex assisted with literature search, mathematics, code and drafting.
+Anthropic's Claude (Claude Code) independently audited the argument against the
+original problem, and wrote the Lean proof of Lemma~\ref{short}, the Lean
+assembly of the main theorem and the Lean proof of \texttt{MidBound} (row
+families, band certificates and their generator, the large-distance bound and
+the kernel checks for \(16\le h\le59\)).
+
+\begin{thebibliography}{9}
+\bibitem{go} A. Gupta and K. O'Bryant, \emph{Optimal diameters of high multiplicity
+\(g\)-Golomb rulers}, 2026. \url{https://arxiv.org/abs/2605.14229}.
+\bibitem{akwei} J. Akwei, \emph{The threshold \(g_0(b)\) for \(g\)-Golomb rulers via
+padded LM rulers}, v2, 2026. \url{https://doi.org/10.5281/zenodo.24373974}.
+\bibitem{aw} A. Williams, \emph{Closing the gaps with the AW schedules}, 2026.
+\url{https://doi.org/10.5281/zenodo.24362078}.
+\bibitem{oeis} OEIS Foundation, A400044, revision of 1 December 2026.
+\url{https://oeis.org/A400044}.
+\end{thebibliography}
+\end{document}
