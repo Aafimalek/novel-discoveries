@@ -40,16 +40,19 @@ jobs:
         run: |
           curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
-          export LEAN_PATH="$RUNNER_TEMP"
+          # Keep library and case oleans in separate, non-nested directories:
+          # leanchecker finds no module when one search-path entry contains another.
+          mkdir -p "$RUNNER_TEMP/lib"
+          export LEAN_PATH="$RUNNER_TEMP/lib"
           for module in Foundations Deletion FiniteCore SparseCore SparseHistogram PackedHistogram PackedRanges; do
-            lean -o "$RUNNER_TEMP/$module.olean" "$module.lean"
+            lean -o "$RUNNER_TEMP/lib/$module.olean" "$module.lean"
           done
       - name: Generate and kernel-check every certificate in this shard
         env:
           BLOCK: ${{ matrix.block }}
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          export LEAN_PATH="$RUNNER_TEMP"
+          export LEAN_PATH="$RUNNER_TEMP/lib"
           start=$((61 + 12 * BLOCK))
           stop=$((start + 11))
           if [ "$stop" -gt 496 ]; then stop=496; fi
@@ -63,7 +66,7 @@ jobs:
             python3 generate_packed_cases.py "$b" "$b" --block-size 32 > "$file"
             lean --root="$RUNNER_TEMP/proof" -DwarningAsError=true -M 2600 -o "$RUNNER_TEMP/cases/Case$b.olean" "$file"
             # Re-run the kernel on every stored declaration of the case.
-            LEAN_PATH="$RUNNER_TEMP:$RUNNER_TEMP/cases" "$LC" "Case$b"
+            LEAN_PATH="$RUNNER_TEMP/lib:$RUNNER_TEMP/cases" "$LC" "Case$b"
             echo "replayed Case$b"
           done
       - name: Keep the compiled cases for the main theorem
