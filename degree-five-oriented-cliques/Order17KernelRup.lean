@@ -42,19 +42,31 @@ def FormulaTree.holds (v : Sat.Valuation) : FormulaTree → Prop
 def FormulaTree.proof (f : FormulaTree) (c : Sat.Clause) : Prop :=
   ∀ v, f.holds v → v.satisfies c
 
-def FormulaTree.inherits (f g : FormulaTree) : Prop :=
-  ∀ v, f.holds v → g.holds v
+/-- A path contains one direction per branch. An input proof stores only
+these directions and its clause, even for a large initial formula. -/
+def FormulaTree.lookup : FormulaTree → List Bool → Option Sat.Clause
+  | .one c, [] => some c
+  | .and l _, false :: rest => l.lookup rest
+  | .and _ r, true :: rest => r.lookup rest
+  | _, _ => none
 
-theorem FormulaTree.inherits_self (f : FormulaTree) : f.inherits f := fun _ h => h
-
-theorem FormulaTree.inherits_left (f l r : FormulaTree) (h : f.inherits (.and l r)) :
-    f.inherits l := fun v hv => (h v hv).1
-
-theorem FormulaTree.inherits_right (f l r : FormulaTree) (h : f.inherits (.and l r)) :
-    f.inherits r := fun v hv => (h v hv).2
-
-theorem FormulaTree.proof_of_inherits (f : FormulaTree) (c : Sat.Clause)
-    (h : f.inherits (.one c)) : f.proof c := h
+theorem FormulaTree.proofAt (f : FormulaTree) (path : List Bool) (c : Sat.Clause)
+    (h : f.lookup path = some c) : f.proof c := by
+  intro v hv
+  induction f generalizing path with
+  | one a =>
+    cases path with
+    | nil =>
+      obtain rfl : a = c := Option.some.inj h
+      exact hv
+    | cons => contradiction
+  | and l r hl hr =>
+    cases path with
+    | nil => contradiction
+    | cons dir rest =>
+      cases dir with
+      | false => exact hl rest h hv.1
+      | true => exact hr rest h hv.2
 
 def FormulaTree.cnf : FormulaTree → Std.Sat.CNF Nat
   | .one c => [(c : List Sat.Literal).map toLiteral]
@@ -87,25 +99,15 @@ private def toTreeProof (e : Expr) : Expr := e.replace fun
   | .const ``Sat.Valuation.satisfies_fmla _ => some (mkConst ``FormulaTree.holds)
   | _ => none
 
-/-- Construct a proof for just the requested initial clause. The other
-clauses remain under the shared balanced formula context. -/
-private partial def inputProof (ctx tree proof : Expr) (start stop index : Nat) : Expr :=
-  if stop - start ≤ 1 then
-    mkApp3 (mkConst ``FormulaTree.proof_of_inherits) ctx tree.appArg! proof
+private partial def inputPath (start stop index : Nat) : List Bool :=
+  if stop - start ≤ 1 then []
   else
     let middle := start + (stop - start) / 2
-    let left := tree.appFn!.appArg!
-    let right := tree.appArg!
-    if index < middle then
-      let next := mkApp4 (mkConst ``FormulaTree.inherits_left) ctx left right proof
-      inputProof ctx left next start middle index
-    else
-      let next := mkApp4 (mkConst ``FormulaTree.inherits_right) ctx left right proof
-      inputProof ctx right next middle stop index
+    if index < middle then false :: inputPath start middle index
+    else true :: inputPath middle stop index
 
-set_option maxHeartbeats 0 in
-elab "factored_order17_rup " n:ident ppSpace cnf:term:max ppSpace lrat:term:max : command =>
-  liftTermElabM do
+private def checkBlock (n : Syntax) (cnf lrat : Term) (first : Nat) (stop : Option Nat) :
+    CommandElabM Unit := liftTermElabM do
     let cnf ← unsafe Term.evalTerm String (mkConst ``String) cnf
     let lrat ← unsafe Term.evalTerm String (mkConst ``String) lrat
     let .success _ (_, arr) := Mathlib.Tactic.Sat.Parser.parseDimacs cnf.mkIterator
@@ -116,12 +118,15 @@ elab "factored_order17_rup " n:ident ppSpace cnf:term:max ppSpace lrat:term:max 
     let name := (← getCurrNamespace) ++ n.getId
     let ctxName := name ++ `cnf
     let ctx := mkConst ctxName
-    let ctxExpr := toTree (Mathlib.Tactic.Sat.buildConj arr 0 arr.size)
-    addDecl <| .defnDecl {
-      name := ctxName, levelParams := [], type := mkConst ``FormulaTree,
-      value := ctxExpr, hints := .regular 0, safety := .safe
-    }
-    let root := mkApp (mkConst ``FormulaTree.inherits_self) ctx
+    if first = 0 then
+      let ctxExpr := toTree (Mathlib.Tactic.Sat.buildConj arr 0 arr.size)
+      addDecl <| .defnDecl {
+        name := ctxName, levelParams := [], type := mkConst ``FormulaTree,
+        value := ctxExpr, hints := .regular 0, safety := .safe
+      }
+    else unless (← getEnv).contains ctxName do
+      throwError "missing imported formula for {name}"
+
     let mut db : Std.HashMap Nat Mathlib.Tactic.Sat.Clause := {}
     let mut deleted : Std.HashSet Nat := {}
     let mut additions := 0
@@ -131,6 +136,11 @@ elab "factored_order17_rup " n:ident ppSpace cnf:term:max ppSpace lrat:term:max 
         db := ids.foldl (·.erase ·) db
         deleted := ids.foldl (·.insert ·) deleted
       | .add id lits hints =>
+        if additions < first then
+          let lemmaName := Name.num (name ++ `steps) id
+          db := db.insert id { lits, expr := Mathlib.Tactic.Sat.buildClause lits, proof := mkConst lemmaName }
+          additions := additions + 1
+          continue
         for hint in hints do
           let input := hint.natAbs
           if input ≤ arr.size && !db.contains input && !deleted.contains input then
@@ -138,11 +148,14 @@ elab "factored_order17_rup " n:ident ppSpace cnf:term:max ppSpace lrat:term:max 
             let lits := arr[input - 1]!
             let expr := Mathlib.Tactic.Sat.buildClause lits
             let inputName := Name.num (name ++ `inputs) input
-            addDecl <| .thmDecl {
-              name := inputName, levelParams := [],
-              type := mkApp2 (mkConst ``FormulaTree.proof) ctx expr,
-              value := inputProof ctx ctxExpr root 0 arr.size (input - 1)
-            }
+            unless (← getEnv).contains inputName do
+              addDecl <| .thmDecl {
+                name := inputName, levelParams := [],
+                type := mkApp2 (mkConst ``FormulaTree.proof) ctx expr,
+                value := mkApp4 (mkConst ``FormulaTree.proofAt) ctx
+                  (toExpr (inputPath 0 arr.size (input - 1))) expr
+                  (← Meta.mkEqRefl (mkApp2 (mkConst ``Option.some [0]) (mkConst ``Sat.Clause) expr))
+              }
             db := db.insert input { lits, expr, proof := mkConst inputName }
         let clause := Mathlib.Tactic.Sat.buildClause lits
         let .ok proof := Mathlib.Tactic.Sat.buildProofStep db lits hints ctx clause
@@ -162,8 +175,19 @@ elab "factored_order17_rup " n:ident ppSpace cnf:term:max ppSpace lrat:term:max 
           return
         db := db.insert id { lits, expr := clause, proof := mkConst lemmaName }
         additions := additions + 1
+        if stop == some additions then return
         if additions % 1000 == 0 then
           IO.eprintln s!"{name}: checked {additions} RUP additions"
     throwError "no checked empty clause"
+
+elab "factored_order17_rup " n:ident ppSpace cnf:term:max ppSpace lrat:term:max : command =>
+  checkBlock n cnf lrat 0 none
+
+/-- Check a half-open interval of RUP additions. The earlier modules
+provide opaque declarations for prior steps, which the kernel checks
+at each use. The final block must supply the checked empty clause. -/
+elab "factored_order17_block " n:ident ppSpace first:num ppSpace stop:num
+    ppSpace cnf:term:max ppSpace lrat:term:max : command =>
+  checkBlock n cnf lrat first.getNat (some stop.getNat)
 
 end DegreeFiveOClique.Order17Replay

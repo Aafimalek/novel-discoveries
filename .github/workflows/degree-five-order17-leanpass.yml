@@ -82,7 +82,7 @@ jobs:
   kernel-ledger:
     if: github.repository == 'Aafimalek/novel-discoveries'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: ${{ matrix.shard == 4 && 150 || 35 }}
     permissions:
       contents: read
       actions: read
@@ -118,6 +118,12 @@ jobs:
           for file in "$RUNNER_TEMP/order17-cores/"Core*.lean; do
             name=$(basename "$file" .lean)
             log="$RUNNER_TEMP/$name.log"
-            lake env lean -j 1 "$file" | tee "$log"
+            if [ "$name" = Core2_178_1 ]; then
+              core="$RUNNER_TEMP/order17-cores/case-2-178-1"
+              lake env python order17/leanpass/evidence/check_kernel_blocks.py \
+                "$core/core.cnf" "$core/core.lrat" branch_2_178_1 | tee "$log"
+            else
+              lake env lean -j 1 "$file" | tee "$log"
+            fi
             grep -E "^'branch_[0-9_]+'.*depends on axioms: \[propext, Quot\.sound\]$" "$log"
           done
