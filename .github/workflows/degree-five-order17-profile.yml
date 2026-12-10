@@ -55,6 +55,7 @@ jobs:
           grep -F 'order17_relabel' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_anchorBudget' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_anchorCases' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_discrepancyIdentity' "$RUNNER_TEMP/profile.log"
           grep -F 'degreeFive_sat' "$RUNNER_TEMP/profile.log"
           grep -F 'branch_2_50_2' "$RUNNER_TEMP/profile.log"
           grep -F 'branch_2_55_2' "$RUNNER_TEMP/profile.log"

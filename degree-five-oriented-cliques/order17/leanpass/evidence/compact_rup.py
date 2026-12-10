@@ -30,7 +30,38 @@ def read_cnf(path):
         return int(nvar), clauses
 
 
-def dependency_core(path, clauses):
+def used_hints(target, hints, clause_at):
+    """Keep only the propagation chain that reaches the actual conflict."""
+    assignment = {-literal: None for literal in target}
+    dependencies = {}
+    for i, id_ in enumerate(hints):
+        clause = clause_at(id_)
+        if any(literal in assignment for literal in clause):
+            continue
+        remaining = {literal for literal in clause if -literal not in assignment}
+        if len(remaining) > 1:
+            raise ValueError(f"non-unit RUP hint {id_}")
+        dependencies[i] = {
+            assignment[-literal] for literal in clause
+            if assignment.get(-literal) is not None
+        }
+        if remaining:
+            unit, = remaining
+            assignment[unit] = i
+            continue
+        used = set()
+        todo = [i]
+        while todo:
+            index = todo.pop()
+            if index not in used:
+                used.add(index)
+                todo.extend(dependencies[index])
+        return [hints[i] for i in sorted(used)]
+    raise ValueError("RUP hint list never reached a conflict")
+
+
+def dependency_core(path, input_clauses, trim_hints=False):
+    clauses = len(input_clauses)
     steps = {}
     with open_text(path) as stream:
         for line in stream:
@@ -59,7 +90,14 @@ def dependency_core(path, clauses):
             initial.add(id_)
         elif id_ not in used:
             used.add(id_)
-            todo.extend(steps[id_][1])
+            clause, hints = steps[id_]
+            if trim_hints:
+                hints = used_hints(
+                    clause, hints,
+                    lambda h: input_clauses[h - 1] if h <= clauses else steps[h][0],
+                )
+                steps[id_] = (clause, hints)
+            todo.extend(hints)
     return sorted(initial), [(id_, *steps[id_]) for id_ in sorted(used)]
 
 
@@ -94,11 +132,13 @@ def main():
                         help="keep all original clause IDs and only trim LRAT actions")
     parser.add_argument("--split-threshold", type=int, default=256,
                         help="split RUP hints longer than this into separate steps")
+    parser.add_argument("--trim-hints", action="store_true",
+                        help="remove unused unit propagation hints before extracting")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
     nvar, clauses = read_cnf(args.cnf)
-    initial, steps = dependency_core(args.lrat, len(clauses))
+    initial, steps = dependency_core(args.lrat, clauses, args.trim_hints)
     if args.keep_input:
         initial = list(range(1, len(clauses) + 1))
     selected = [clauses[id_ - 1] for id_ in initial]

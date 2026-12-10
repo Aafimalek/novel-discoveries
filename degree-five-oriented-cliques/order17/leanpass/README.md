@@ -91,3 +91,17 @@ The SHA-256 values for its LF-normalized inputs are
 The extractor records the original clause indices. The links from the
 core inputs back to the generated branch formulas still need Lean
 theorems.
+
+The kernel replay workflow also regenerates the dependency cores for
+all archived final branches and audits each resulting theorem. It trims
+unit propagation hints back through the conflict, which reduces each
+of the nine unit-only branches to 24–37 input clauses. To replay one
+shard locally after building the kernel driver:
+
+```sh
+python order17/leanpass/evidence/prepare_final_cores.py \
+  /path/to/order17-ledger-shard-0 /tmp/order17-kernel-shard
+for input in /tmp/order17-kernel-shard/Core*.lean; do
+  lake env lean -j 1 "$input" || exit
+done
+```
