@@ -83,8 +83,51 @@ theorem degreeFive_sat (B : Fin 17 → Fin 17 → Bool) (h : Oclique B)
   change _ = outD B v at ho
   omega
 
+/-- Labels 1–4, expressed as a function of the four continuation bits. -/
+def anchorNeighbor (bit : Fin 4) : Fin 17 :=
+  ⟨bit.val + 1, by omega⟩
+
+def continuationBit (B : Fin 17 → Fin 17 → Bool) (side : Nat)
+    (v : Fin 17) (bit : Fin 4) : Bool :=
+  if (anchorNeighbor bit).val ≤ side then B (anchorNeighbor bit) v else B v (anchorNeighbor bit)
+
+/-- For a graph with the anchor pins, the mask of every exterior vertex
+has a set bit. The witness is a middle vertex on a route to the anchor. -/
+theorem anchorMask_nonempty (B : Fin 17 → Fin 17 → Bool) (h : Oclique B)
+    {side : Nat} (hs : side ≤ 4)
+    (hOut : ∀ x, B 0 x = decide (0 < x.val ∧ x.val ≤ side))
+    (hIn : ∀ x, B x 0 = decide (side < x.val ∧ x.val ≤ 4))
+    {v : Fin 17} (hv : 5 ≤ v.val) :
+    ∃ bit, continuationBit B side v bit = true := by
+  have hne : (0 : Fin 17) ≠ v := by
+    intro e
+    subst v
+    simp at hv
+  rcases h.2.2 0 v hne with ho | hi | ⟨x,h0x,hxv⟩ | ⟨x,hvx,hx0⟩
+  · rw [hOut] at ho
+    have := (of_decide_eq_true ho).2
+    omega
+  · rw [hIn] at hi
+    have := (of_decide_eq_true hi).2
+    omega
+  · have hx := of_decide_eq_true ((hOut x).symm.trans h0x)
+    let bit : Fin 4 := ⟨x.val - 1, by omega⟩
+    have hb : anchorNeighbor bit = x := by
+      apply Fin.ext
+      change x.val - 1 + 1 = x.val
+      omega
+    exact ⟨bit, by simp [continuationBit, hb, hx.2, hxv]⟩
+  · have hx := of_decide_eq_true ((hIn x).symm.trans hx0)
+    let bit : Fin 4 := ⟨x.val - 1, by omega⟩
+    have hb : anchorNeighbor bit = x := by
+      apply Fin.ext
+      change x.val - 1 + 1 = x.val
+      omega
+    exact ⟨bit, by simp [continuationBit, hb, Nat.not_le.mpr hx.1, hvx]⟩
+
 #print axioms routeOptions_sat
 #print axioms noOpposed_sat
 #print axioms degreeFive_sat
+#print axioms anchorMask_nonempty
 
 end DegreeFiveOClique

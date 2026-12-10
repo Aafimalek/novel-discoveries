@@ -42,6 +42,7 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
+          sha256sum -c order17/leanpass/SHA256SUMS
           lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
       - name: Build and audit the order-17 reductions
         working-directory: degree-five-oriented-cliques
@@ -57,6 +58,10 @@ jobs:
           grep -F 'order17_anchorCases' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_discrepancyIdentity' "$RUNNER_TEMP/profile.log"
           grep -F 'degreeFive_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'anchorMask_nonempty' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_sortedPinnedCases' "$RUNNER_TEMP/profile.log"
+          grep -F 'continuationDegree_budget' "$RUNNER_TEMP/profile.log"
+          grep -F 'unsat_of_reduced_core' "$RUNNER_TEMP/profile.log"
           grep -F 'branch_2_50_2' "$RUNNER_TEMP/profile.log"
           grep -F 'branch_2_55_2' "$RUNNER_TEMP/profile.log"
           ! grep 'depends on axioms:' "$RUNNER_TEMP/profile.log" |

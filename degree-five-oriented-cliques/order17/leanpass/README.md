@@ -23,6 +23,10 @@ the earlier 238-case evidence ledger remain in their own directories.
 
 ## Lean LRAT executable replay
 
+The Lean sources, core inputs, and replay scripts are pinned in
+`SHA256SUMS`. Run `sha256sum -c order17/leanpass/SHA256SUMS` from the
+package directory on an LF checkout.
+
 The final 16 archived branches contain only RUP additions and deletions.
 `VerifyFinalLRAT.lean` streams those actions through the same Lean 4.19
 propagation rules used by `LRAT.check`, keeping the action numbering
@@ -105,3 +109,32 @@ for input in /tmp/order17-kernel-shard/Core*.lean; do
   lake env lean -j 1 "$input" || exit
 done
 ```
+
+The unit prepass can also be included in the explicit RUP proof.
+`lift_core.py` regenerates the raw formula, matches the reduced clauses,
+and transports the proof to original input clauses. For `(2, 50, 2)`
+the transported core has 506 raw clauses and 509 RUP additions.
+The raw formula SHA-256 is
+`ecb26cbda2b4b427802ee8033bb06a8eaa5da5fe1a1126f18f04d5cfe224b185`.
+The theorem `raw_branch_2_50_2` below was kernel-checked on Lean 4.19.0
+with `[propext, Quot.sound]`.
+
+```sh
+scratch=$(mktemp -d)
+PYTHONPATH=order17/hosted:order17 python order17/leanpass/evidence/lift_core.py \
+  2 50 2 order17/leanpass/case-2-50-2 "$scratch/raw"
+cat > "$scratch/RawCore50.lean" <<'LEAN'
+import Order17KernelRup
+set_option maxRecDepth 50000
+set_option maxHeartbeats 0
+factored_order17_rup raw_branch_2_50_2
+  (include_str "raw/core.cnf") (include_str "raw/core.lrat")
+#print axioms raw_branch_2_50_2
+LEAN
+lake env lean "$scratch/RawCore50.lean"
+```
+
+The same transport for `(2, 55, 2)` has 2,010 raw clauses and 1,789
+RUP additions. Its raw formula SHA-256 is
+`4192c7f7a743d7818711aa2aba09462443fca670c74a196d681ec92231519e10`.
+`raw_branch_2_55_2` also passed with `[propext, Quot.sound]`.

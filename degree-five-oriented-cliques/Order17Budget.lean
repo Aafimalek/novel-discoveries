@@ -31,6 +31,52 @@ lemma routeSurplus_self (h : Oclique A) (x : V) : routeSurplus A x x = 0 := by
   have hl : a A x x = 0 := by simp [a, h.1]
   simp [routeSurplus, r, req, hl, prod_zero]
 
+private lemma symmetric_sum_erase (f : V → V → ℤ) (hs : ∀ x y, f x y = f y x)
+    {s : Finset V} {z : V} (hz : z ∈ s) (hzz : f z z = 0) :
+    (∑ x ∈ s, ∑ y ∈ s, f x y) =
+      (∑ x ∈ s.erase z, ∑ y ∈ s.erase z, f x y) + 2 * ∑ y ∈ s.erase z, f z y := by
+  have hr (x : V) : (∑ y ∈ s, f x y) = (∑ y ∈ s.erase z, f x y) + f x z :=
+    (sum_erase_add s (f x) hz).symm
+  have hc : (∑ y ∈ s.erase z, f y z) = ∑ y ∈ s.erase z, f z y :=
+    sum_congr rfl fun y _ => hs y z
+  calc
+    _ = (∑ x ∈ s.erase z, ∑ y ∈ s, f x y) + ∑ y ∈ s, f z y :=
+      (sum_erase_add s _ hz).symm
+    _ = _ := by simp only [hr, sum_add_distrib, hc, hzz, add_zero]; ring
+
+/-- Exact total excess on pairs away from the anchor, counted twice. -/
+theorem routeSurplus_erase_anchor (h : Oclique A) (z : V) :
+    (∑ x ∈ univ.erase z, ∑ y ∈ univ.erase z, routeSurplus A x y) =
+      (∑ x, ∑ y, routeSurplus A x y) - 2 * ∑ y, routeSurplus A z y := by
+  have he := symmetric_sum_erase (routeSurplus A) (routeSurplus_symm A)
+    (mem_univ z) (routeSurplus_self A h z)
+  have hr : (∑ y, routeSurplus A z y) = ∑ y ∈ univ.erase z, routeSurplus A z y := by
+    have he := sum_erase_add univ (routeSurplus A z) (mem_univ z)
+    rw [routeSurplus_self A h, add_zero] at he
+    exact he.symm
+  rw [hr]
+  omega
+
+/-- The part of any other vertex's row away from the anchor consumes
+at most half the ordered-pair excess remaining after removing the anchor. -/
+theorem routeSurplus_other_row (h : Oclique A) {z u : V} (huz : u ≠ z) :
+    2 * (∑ v ∈ univ.erase z, routeSurplus A u v) ≤
+      (∑ x, ∑ y, routeSurplus A x y) - 2 * ∑ y, routeSurplus A z y := by
+  rw [← routeSurplus_erase_anchor A h z]
+  have hu : u ∈ univ.erase z := mem_erase.mpr ⟨huz, mem_univ u⟩
+  have he := symmetric_sum_erase (routeSurplus A) (routeSurplus_symm A)
+    hu (routeSurplus_self A h u)
+  have hn : 0 ≤ ∑ x ∈ (univ.erase z).erase u, ∑ y ∈ (univ.erase z).erase u,
+      routeSurplus A x y := sum_nonneg fun _ _ => sum_nonneg fun _ _ =>
+        routeSurplus_nonneg A h _ _
+  have hr : (∑ v ∈ univ.erase z, routeSurplus A u v) =
+      ∑ v ∈ (univ.erase z).erase u, routeSurplus A u v := by
+    symm
+    simpa [routeSurplus_self A h] using
+      (sum_erase_add (univ.erase z) (routeSurplus A u) hu)
+  rw [hr, he]
+  omega
+
 lemma splitLoss_nonneg (x : V) : 0 ≤ splitLoss A x := by
   unfold splitLoss
   by_cases hx : outD A x ≤ 2
@@ -124,6 +170,7 @@ theorem order17_relabel (h : Oclique A) (hn : Fintype.card V = 17)
     exact hothers (E x) (fun e => hx (E.injective (e.trans hE.symm)))
 
 #print axioms order17_routeSurplus
+#print axioms routeSurplus_other_row
 #print axioms order17_anchorBudget
 #print axioms order17_relabel
 

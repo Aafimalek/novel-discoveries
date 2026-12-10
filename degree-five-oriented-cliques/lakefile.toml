@@ -8,9 +8,9 @@ rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 
 [[lean_lib]]
 name = "DegreeFiveOClique"
-roots = ["Proof", "Bridge", "Cycle", "Terminal", "Normal", "Main", "Lower", "Order17Budget", "Order17Sources", "Order17Discrepancy", "Order17Encoding", "Order17KernelRup"]
+roots = ["Proof", "Bridge", "Cycle", "Terminal", "Normal", "Main", "Lower", "Order17Budget", "Order17Sources", "Order17Discrepancy", "Order17Encoding", "Order17Pins", "Order17Sort", "Order17CaseConditions", "Order17KernelRup"]
 
 [[lean_lib]]
 name = "Order17Profile"
 srcDir = "order17/profile"
-roots = ["Order17Profile", "OrGate", "Netlist"]
+roots = ["Order17Profile", "OrGate", "Netlist", "UnitPreprocess"]
