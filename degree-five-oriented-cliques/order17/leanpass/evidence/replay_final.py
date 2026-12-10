@@ -4,7 +4,6 @@ from pathlib import Path
 import gzip
 import hashlib
 import json
-import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 from hosted import dimacs, simplify, verify_units
@@ -24,7 +23,8 @@ def replay(src,checker,shard):
         raise ValueError('wrong or incomplete shard')
     count=0
     for row in rows:
-        if row['result']!='unsat_lrat_checked':continue
+        if row['result']!='unsat_lrat_checked':
+            raise ValueError('shard contains an unresolved branch')
         a,i,b=[row[k] for k in ('a','case','b')]
         stem=src/f'case-{a}-{i}-{b}'
         syms,cnf=encode(model(a,i,b,1,True))
@@ -45,16 +45,20 @@ def replay(src,checker,shard):
             with gzip.open(stem.with_suffix('.lrat.gz'),'rb') as left,p.open('wb') as right:
                 while block:=left.read(1<<20):
                     h.update(block);right.write(block)
-            out=subprocess.run([checker,str(f),str(p)],text=True,capture_output=True,
-                               check=True,timeout=160)
-            if 'c VERIFIED' not in out.stdout:raise ValueError('LRAT unverified')
+            out=subprocess.run([*checker,str(f),str(p)],text=True,capture_output=True,
+                               timeout=600)
+            if out.returncode or 'c VERIFIED' not in out.stdout:
+                raise ValueError(f'LRAT unverified for {(a,i,b)}: {out.stdout}{out.stderr}')
         print(json.dumps({'shard':shard,'a':a,'case':i,'b':b,
                          'input_sha256':sha(inp),'proof_sha256':h.hexdigest(),
-                         'result':'replayed'}),flush=True)
+                         'result':'replayed','checker_output':out.stdout.strip()}),flush=True)
         count+=1
     print(f'{count} certificates replayed')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('shard',type=int)
-    p.add_argument('input',type=Path);p.add_argument('checker')
-    a=p.parse_args(); replay(a.input,a.checker,a.shard)
+    p.add_argument('input',type=Path);p.add_argument('checker',nargs=argparse.REMAINDER)
+    a=p.parse_args()
+    if not a.checker:
+        p.error('expected an LRAT checker command')
+    replay(a.input,a.checker,a.shard)

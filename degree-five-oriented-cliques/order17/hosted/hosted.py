@@ -6,7 +6,6 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
-import resource
 import shutil
 import subprocess
 from surplus import model
@@ -15,6 +14,8 @@ from surplus_cnf import encode
 P=Path(__file__).resolve().parent
 
 def limited_file():
+    import resource
+
     resource.setrlimit(resource.RLIMIT_FSIZE, (256<<20,256<<20))
 
 def check_witness(syms,cnf,log,units):
