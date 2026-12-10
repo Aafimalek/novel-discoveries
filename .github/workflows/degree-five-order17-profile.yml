@@ -1,0 +1,53 @@
+name: Order-17 Lean graph profile and CNF gate checks
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-profile.yml'
+      - 'degree-five-oriented-cliques/order17/profile/**'
+permissions:
+  contents: read
+concurrency:
+  group: order17-profile-proof
+  cancel-in-progress: true
+jobs:
+  gate:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain and check gate semantics
+        working-directory: degree-five-oriented-cliques
+        run: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lean" order17/profile/OrGate.lean | tee "$RUNNER_TEMP/or-gate.log"
+          grep -F 'orGate_sat' "$RUNNER_TEMP/or-gate.log"
+          ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/or-gate.log"
+  profile:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean and mathlib toolchain
+        working-directory: degree-five-oriented-cliques
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get Mathlib/Tactic.lean
+          lake build Proof
+      - name: Check exact degree profile
+        working-directory: degree-five-oriented-cliques
+        run: |
+          set -o pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake env lean order17/profile/Order17Profile.lean | tee "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_degreeProfile' "$RUNNER_TEMP/profile.log"
+          ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/profile.log"
