@@ -6,6 +6,8 @@ The previous bounds are Corollary 25 of Dybizbański, Ochem, Pinlou and Szepieto
 
 [Read the proof](paper.md). Equality at 18 forces every pair to be reached exactly once. A weighted double count then splits the vertices into two directed 9-cycles. Their cross-arcs must satisfy two incompatible requirements.
 
+[Order-17 follow-up](order17/README.md): a written reduction to 253 anchor patterns, with partial computational certificate replay. This does not settle the 17-vertex case.
+
 ## Replay
 
 With Elan installed:
