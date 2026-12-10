@@ -1,0 +1,77 @@
+name: Order-17 kernel checks on a real certificate
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-leanpass.yml'
+      - 'degree-five-oriented-cliques/order17/leanpass/**'
+permissions:
+  contents: read
+jobs:
+  compact-core:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [Direct, Kernel]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay coverage audits and regenerate both Lean inputs
+        working-directory: degree-five-oriented-cliques/order17/leanpass
+        env:
+          PYTHONPATH: ../hard:../hosted:../close:..
+        run: |
+          python audit_cubes.py
+          python evidence/check_full_ledger.py
+          python make_direct.py /tmp/Order17Direct.lean /tmp/Order17Kernel.lean
+          cmp /tmp/Order17Direct.lean Order17Direct.lean
+          cmp /tmp/Order17Kernel.lean Order17Kernel.lean
+      - name: Install pinned Lean toolchain
+        working-directory: degree-five-oriented-cliques
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lean" --version
+      - name: Check real compact core and audit axioms
+        working-directory: degree-five-oriented-cliques
+        env:
+          METHOD: ${{ matrix.name }}
+        run: |
+          set -o pipefail
+          if [ "$METHOD" = Direct ]; then theorem=directOrder17Core; else theorem=kernelOrder17Core; fi
+          "$HOME/.elan/bin/lean" "order17/leanpass/Order17${METHOD}.lean" | tee "$RUNNER_TEMP/lean-axioms.log"
+          grep -F "$theorem" "$RUNNER_TEMP/lean-axioms.log"
+          ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/lean-axioms.log"
+  replay-ledger:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48498669328
+          name: order17-ledger-shard-${{ matrix.shard }}
+          path: prior-shard
+      - name: Regenerate the exact CNFs and independently replay LRAT
+        working-directory: degree-five-oriented-cliques/order17/leanpass
+        env:
+          SHARD: ${{ matrix.shard }}
+          PYTHONPATH: ../hosted:..
+        run: |
+          cc -O2 ../hosted/lrat-check.c -o lrat-check
+          python evidence/replay_final.py "$SHARD" "$GITHUB_WORKSPACE/prior-shard" ./lrat-check
