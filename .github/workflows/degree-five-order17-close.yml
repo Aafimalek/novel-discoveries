@@ -1,0 +1,66 @@
+name: Order-17 ledger gaps and Lean LRAT smoke
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-close.yml'
+      - 'degree-five-oriented-cliques/order17/close/**'
+permissions:
+  contents: read
+concurrency:
+  group: degree-five-order17-close
+  cancel-in-progress: true
+jobs:
+  lean-smoke:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        working-directory: degree-five-oriented-cliques
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lean" --version
+      - name: Check a real LRAT core in the kernel
+        working-directory: degree-five-oriented-cliques
+        run: |
+          set -o pipefail
+          "$HOME/.elan/bin/lean" order17/close/Order17CoreSmoke.lean | tee "$RUNNER_TEMP/lean-axioms.log"
+          grep -F 'checkedOrder17Core' "$RUNNER_TEMP/lean-axioms.log"
+          ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/lean-axioms.log"
+  gaps:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install solver and build independent checker
+        working-directory: degree-five-oriented-cliques/order17/close
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -qy install --no-install-recommends cadical
+          cadical --version
+          cc -O2 ../hosted/lrat-check.c -o lrat-check
+      - name: Search all surviving b branches of assigned ledger gaps
+        working-directory: degree-five-oriented-cliques/order17/close
+        env:
+          SHARD: ${{ matrix.shard }}
+          PYTHONPATH: ../hard:../hosted:..
+        run: python gap_runner.py "$SHARD" 8
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order17-ledger-shard-${{ matrix.shard }}
+          path: degree-five-oriented-cliques/order17/close/results/
+          if-no-files-found: warn
+          retention-days: 7
