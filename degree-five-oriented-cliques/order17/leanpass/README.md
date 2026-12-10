@@ -10,11 +10,11 @@ previous unrestricted Lean upper bound remains 17.
 
 The stage-three first Lean smoke failed: standard `decide` got stuck
 reducing the checker on its variable representation. This pass
-densely relabels the variables of the same real 139-clause core and
-tries two kernel-only approaches in separate jobs:
-explicit Boolean unit reasoning and the library checker with kernel
-reduction. Neither test, even if successful, proves the graph
-normalization or covers the many other certificates.
+densely relabelled the variables of the same real 139-clause core.
+Explicit Boolean unit reasoning passed. The stock checker's
+kernel reduction also failed on this input, so CI reruns the explicit
+proof. The standalone stock-checker experiment is retained as a
+record of that attempt.
 
 Use `PYTHONPATH=../hard:.. python audit_cubes.py` from this directory
 to independently enumerate the hard-cube covering choices without
@@ -42,3 +42,34 @@ lean -c /tmp/order17-replay.c order17/leanpass/VerifyFinalLRAT.lean
 PYTHONPATH=order17/hosted:order17 python order17/leanpass/evidence/replay_final.py \
   0 /path/to/order17-ledger-shard-0 /tmp/order17-replay
 ```
+
+## Kernel proof for the case (2, 50, 2) dependency core
+
+`FinalCore50.lean` constructs a Lean theorem of CNF unsatisfiability
+for the 59 input clauses and 41 RUP additions selected from the archived
+case `case-2-50-2`. It uses Mathlib's explicit proof-term builder and
+checks each learned clause as a separate theorem. On Lean 4.19.0 the audit
+of `branch_2_50_2` lists `[propext, Quot.sound]`.
+
+To regenerate the core from Actions run 48498669328, download
+`order17-ledger-shard-2` and run from the Lean package directory:
+
+```sh
+python order17/leanpass/evidence/compact_rup.py /path/to/case-2-50-2.cnf.gz \
+  /path/to/case-2-50-2.lrat.gz /tmp/order17-core
+diff -r order17/leanpass/case-2-50-2 /tmp/order17-core
+lake env lean -o .lake/build/lib/lean/Order17KernelRup.olean Order17KernelRup.lean
+lake env lean order17/leanpass/FinalCore50.lean
+```
+
+SHA-256 for the LF-normalized core files:
+
+| File | SHA-256 |
+| --- | --- |
+| `core.cnf` | `bbb914b55aa80a5e83d3e1f89055b777f7a63f578534ae162f826a37b86f65ae` |
+| `core.lrat` | `1dd21f1fb22318365e61e5878ff28d44700463d66ffd4ffcef6b6ff43ddb2d4a` |
+| `input-ids.json` | `5596e2fcb46fed0ae161908d936977e1cafd72d56b4ce377f55717db4424b4c9` |
+
+The extractor records the original clause indices. The link from the
+core inputs back to the generated branch formula still needs a Lean
+theorem.

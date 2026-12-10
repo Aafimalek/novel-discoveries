@@ -12,10 +12,6 @@ jobs:
     if: github.repository == 'Aafimalek/novel-discoveries'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        name: [Direct, Kernel]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -35,15 +31,12 @@ jobs:
         run: |
           curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           "$HOME/.elan/bin/lean" --version
-      - name: Check real compact core and audit axioms
+      - name: Check the explicit unit core and audit axioms
         working-directory: degree-five-oriented-cliques
-        env:
-          METHOD: ${{ matrix.name }}
         run: |
           set -o pipefail
-          if [ "$METHOD" = Direct ]; then theorem=directOrder17Core; else theorem=kernelOrder17Core; fi
-          "$HOME/.elan/bin/lean" "order17/leanpass/Order17${METHOD}.lean" | tee "$RUNNER_TEMP/lean-axioms.log"
-          grep -F "$theorem" "$RUNNER_TEMP/lean-axioms.log"
+          "$HOME/.elan/bin/lean" order17/leanpass/Order17Direct.lean | tee "$RUNNER_TEMP/lean-axioms.log"
+          grep -F 'directOrder17Core' "$RUNNER_TEMP/lean-axioms.log"
           ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/lean-axioms.log"
   replay-ledger:
     if: github.repository == 'Aafimalek/novel-discoveries'
