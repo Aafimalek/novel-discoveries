@@ -8,7 +8,7 @@ and the separately checked witness is `known_lower16`.
 ## Checks and current entry points
 
 - The fresh Lean 4.19.0 build and axiom audit passed in
-  [Actions](https://github.com/Aafimalek/novel-discoveries/actions/runs/48526855654).
+  [Actions](https://github.com/Aafimalek/novel-discoveries/actions/runs/48530573433).
   Both established bounds depend only on `propext`, `Classical.choice`,
   and `Quot.sound`. Run `bash replay.sh` in the package to replay the
   proof modules and the bundled final-branch pilot cores.
@@ -29,6 +29,16 @@ and the separately checked witness is `known_lower16`.
   dependency cores and emits auditable theorems. The two bundled cores
   and the raw input transport commands are in the
   [certificate notes](../../degree-five-oriented-cliques/order17/leanpass/README.md).
+  Fourteen final dependency cores passed the kernel checks. The two
+  remaining final-branch kernel replays are `(2,178,1)` and `(2,178,2)`.
+  The local explicit proof of `(2,178,2)` was stopped at its memory
+  limit. Both branches have successful executable LRAT replay.
+- With `lift_core.py ... --full`, the transported proof for `(2,50,2)`
+  also passed sparse Lean executable replay against the complete
+  regenerated raw branch with
+  `c VERIFIED (336707 clauses, 509 LRAT actions)`. The bundled kernel
+  proof and the raw dependency-core proofs concern the clauses in
+  their respective cores.
 
 ## Gaps before an unconditional order-16 theorem
 
