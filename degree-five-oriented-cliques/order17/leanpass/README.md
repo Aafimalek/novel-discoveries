@@ -26,7 +26,13 @@ the earlier 238-case evidence ledger remain in their own directories.
 The final 16 archived branches contain only RUP additions and deletions.
 `VerifyFinalLRAT.lean` streams those actions through the same Lean 4.19
 propagation rules used by `LRAT.check`, keeping the action numbering
-consistent with the DIMACS input. The workflow regenerates the CNFs,
+consistent with the DIMACS input. Shard 4 uses the driver's sparse RUP
+mode, which propagates the recorded antecedents without an array sized
+to all the CNF variables. It completed case `(2, 178, 1)` with the
+output `c VERIFIED (399022 clauses, 401929 LRAT actions)`. Its input
+SHA-256 is `9dd739a0e91c317d7876b8d1650d049a5512f458d44ba5b79c9b0f2d948f6983`
+and its proof SHA-256 is `bec9f30a16863081f35186f5fc8736a3314356414ac226e5e5ad916e889b859f`.
+The workflow regenerates the CNFs,
 compares them byte-for-byte with the archived inputs, rechecks the unit
 preprocessing, and records the input and proof SHA-256 hashes. This replay
 checks concrete certificates with a Lean executable. It does not produce
@@ -42,6 +48,9 @@ lean -c /tmp/order17-replay.c order17/leanpass/VerifyFinalLRAT.lean
 PYTHONPATH=order17/hosted:order17 python order17/leanpass/evidence/replay_final.py \
   0 /path/to/order17-ledger-shard-0 /tmp/order17-replay
 ```
+
+For shard 4, change the shard number and artifact path and append
+`--sparse` to the checker command.
 
 ## Kernel proof for the case (2, 50, 2) dependency core
 

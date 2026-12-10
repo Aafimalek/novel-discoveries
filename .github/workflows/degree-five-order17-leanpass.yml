@@ -74,4 +74,6 @@ jobs:
           SHARD: ${{ matrix.shard }}
           PYTHONPATH: ../hosted:..
         run: |
-          python evidence/replay_final.py "$SHARD" "$GITHUB_WORKSPACE/prior-shard" "$RUNNER_TEMP/verify-final-lrat"
+          checker=("$RUNNER_TEMP/verify-final-lrat")
+          if [ "$SHARD" = 4 ]; then checker+=(--sparse); fi
+          python evidence/replay_final.py "$SHARD" "$GITHUB_WORKSPACE/prior-shard" "${checker[@]}"
