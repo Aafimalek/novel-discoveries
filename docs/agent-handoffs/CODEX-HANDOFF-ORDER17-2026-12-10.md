@@ -8,7 +8,7 @@ and the separately checked witness is `known_lower16`.
 ## Checks and current entry points
 
 - The fresh Lean 4.19.0 build and axiom audit passed in
-  [Actions](https://github.com/Aafimalek/novel-discoveries/actions/runs/48530573433).
+  [Actions](https://github.com/Aafimalek/novel-discoveries/actions/runs/48532468261).
   Both established bounds depend only on `propext`, `Classical.choice`,
   and `Quot.sound`. Run `bash replay.sh` in the package to replay the
   proof modules and the bundled final-branch pilot cores.
@@ -29,10 +29,12 @@ and the separately checked witness is `known_lower16`.
   dependency cores and emits auditable theorems. The two bundled cores
   and the raw input transport commands are in the
   [certificate notes](../../degree-five-oriented-cliques/order17/leanpass/README.md).
-  Fourteen final dependency cores passed the kernel checks. The two
-  remaining final-branch kernel replays are `(2,178,1)` and `(2,178,2)`.
-  The local explicit proof of `(2,178,2)` was stopped at its memory
-  limit. Both branches have successful executable LRAT replay.
+  Fifteen final dependency cores passed the kernel checks. The hosted
+  run accepted `(2,178,2)` with 13,638 clauses and 5,961 RUP additions
+  and audited `[propext, Quot.sound]`. The remaining kernel replay is
+  `(2,178,1)`, with 27,905 input clauses and 27,312 additions. That job
+  reached its 35-minute limit. The branch has successful executable
+  LRAT replay against both its reduced and raw CNFs.
 - The transported proofs also passed sparse Lean executable replay
   against all 16 complete regenerated raw formulas, including
   `c VERIFIED (749499 clauses, 44262 LRAT actions)` for `(2,178,1)`.
