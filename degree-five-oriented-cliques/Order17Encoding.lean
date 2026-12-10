@@ -83,6 +83,22 @@ theorem degreeFive_sat (B : Fin 17 → Fin 17 → Bool) (h : Oclique B)
   change _ = outD B v at ho
   omega
 
+/-- Nondecreasing outdegree implies the raw threshold implications
+inserted between equal-mask exterior vertices. -/
+theorem outdegreeThreshold_sat (B : Fin 17 → Fin 17 → Bool) (h : Oclique B)
+    {u v : Fin 17} (hdeg : outD B u ≤ outD B v) (threshold : Nat) :
+    (!CaseCNF.reaches (semidegreeBits (B u) u) threshold ||
+      CaseCNF.reaches (semidegreeBits (B v) v) threshold) = true := by
+  cases hu : CaseCNF.reaches (semidegreeBits (B u) u) threshold
+  · simp [hu]
+  · simp only [hu, Bool.not_true, Bool.false_or]
+    rw [CaseCNF.reaches_correct] at hu ⊢
+    have hu' := semidegreeBits_count (B u) u (h.1 u)
+    have hv' := semidegreeBits_count (B v) v (h.1 v)
+    change _ = outD B u at hu'
+    change _ = outD B v at hv'
+    omega
+
 /-- Labels 1–4, expressed as a function of the four continuation bits. -/
 def anchorNeighbor (bit : Fin 4) : Fin 17 :=
   ⟨bit.val + 1, by omega⟩
@@ -128,6 +144,7 @@ theorem anchorMask_nonempty (B : Fin 17 → Fin 17 → Bool) (h : Oclique B)
 #print axioms routeOptions_sat
 #print axioms noOpposed_sat
 #print axioms degreeFive_sat
+#print axioms outdegreeThreshold_sat
 #print axioms anchorMask_nonempty
 
 end DegreeFiveOClique

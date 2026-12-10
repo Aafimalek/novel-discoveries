@@ -138,3 +138,16 @@ The same transport for `(2, 55, 2)` has 2,010 raw clauses and 1,789
 RUP additions. Its raw formula SHA-256 is
 `4192c7f7a743d7818711aa2aba09462443fca670c74a196d681ec92231519e10`.
 `raw_branch_2_55_2` also passed with `[propext, Quot.sound]`.
+
+All 16 final refutations can be transported and replayed against the
+complete raw formulas. The replay compares the regenerated raw hashes
+with the original ledger before invoking the sparse Lean executable.
+Run from the package directory after compiling `VerifyFinalLRAT.lean`:
+
+```sh
+python order17/leanpass/evidence/replay_raw_final.py \
+  /path/to/downloaded-shards /tmp/order17-raw /tmp/order17-replay
+```
+
+The recorded output is `evidence/raw-replay-results.jsonl`. These
+checks use the executable and grant no new axioms to the graph proof.

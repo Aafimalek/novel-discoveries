@@ -47,6 +47,23 @@ theorem maskCode_testBit (B : Fin 17 → Fin 17 → Bool) (side : Nat) (v : Fin 
     cases h2 : continuationBit B side v 2 <;> cases h3 : continuationBit B side v 3 <;>
     simp [h0,h1,h2,h3] <;> decide
 
+/-- The census only uses the fifteen nonempty continuation masks. -/
+theorem maskCode_range (B : Fin 17 → Fin 17 → Bool) (h : Oclique B) {side : Nat}
+    (hs : side ≤ 4)
+    (hp : ∀ x, B 0 x = decide (0 < x.val ∧ x.val ≤ side))
+    (hq : ∀ x, B x 0 = decide (side < x.val ∧ x.val ≤ 4))
+    {v : Fin 17} (hv : 5 ≤ v.val) :
+    1 ≤ maskCode B side v ∧ maskCode B side v ≤ 15 := by
+  obtain ⟨bit, hbit⟩ := anchorMask_nonempty B h hs hp hq hv
+  have hne : maskCode B side v ≠ 0 := by
+    intro hz
+    have ht := maskCode_testBit B side v bit
+    simp [hz, hbit] at ht
+  refine ⟨by omega, ?_⟩
+  have hsum : (∑ i : Fin 4, (2 : Nat) ^ i.val) = 15 := by decide
+  rw [← hsum]
+  exact sum_le_sum fun i _ => by split <;> simp
+
 private def outsideEquiv : Fin 12 ≃ {v : Fin 17 // 5 ≤ v.val} where
   toFun i := ⟨outsideLabel i, by change 5 ≤ i.val + 5; omega⟩
   invFun v := ⟨v.val.val - 5, by have := v.property; have := v.val.isLt; omega⟩
@@ -162,6 +179,7 @@ theorem order17_sortedPinnedCases {V : Type*} [Fintype V] [DecidableEq V]
 
 #print axioms order17_sortExterior
 #print axioms maskCode_testBit
+#print axioms maskCode_range
 #print axioms maskSort_constraints
 #print axioms order17_sortedPinnedCases
 

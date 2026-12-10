@@ -33,12 +33,11 @@ and the separately checked witness is `known_lower16`.
   remaining final-branch kernel replays are `(2,178,1)` and `(2,178,2)`.
   The local explicit proof of `(2,178,2)` was stopped at its memory
   limit. Both branches have successful executable LRAT replay.
-- With `lift_core.py ... --full`, the transported proof for `(2,50,2)`
-  also passed sparse Lean executable replay against the complete
-  regenerated raw branch with
-  `c VERIFIED (336707 clauses, 509 LRAT actions)`. The bundled kernel
-  proof and the raw dependency-core proofs concern the clauses in
-  their respective cores.
+- The transported proofs also passed sparse Lean executable replay
+  against all 16 complete regenerated raw formulas, including
+  `c VERIFIED (749499 clauses, 44262 LRAT actions)` for `(2,178,1)`.
+  The bundled kernel proofs and the raw dependency-core proofs concern
+  the clauses in their respective cores.
 
 ## Gaps before an unconditional order-16 theorem
 
