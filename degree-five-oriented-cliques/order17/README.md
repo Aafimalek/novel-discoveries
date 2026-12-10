@@ -1,8 +1,12 @@
 # Order 17: reductions and partial certificate replay
 
-Companion to the proof in the parent directory. **The exact maximum is not
-settled here.** Order 18 is excluded in Lean; order 16 is witnessed in Lean.
-The deductions and computations below concern order 17 and are not Lean proofs.
+Companion to the proof in the parent directory. Order 18 is excluded in
+Lean, and order 16 is witnessed in Lean. The
+[completed computational ledger](leanpass/README.md) excludes order 17
+using the written reductions and checked SAT certificates. The text below
+describes the reductions and earlier batches of the ledger. The Lean
+order-17 result currently covers the degree profile, anchor split, and
+parts of the encoding.
 
 ## Degree profile
 

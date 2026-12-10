@@ -5,6 +5,8 @@ open Finset
 
 namespace DegreeFiveOClique
 
+set_option linter.unusedSectionVars false
+
 variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (A : V → V → Bool)
 
@@ -55,7 +57,8 @@ theorem order17_minDegree (h : Oclique A) (hn : Fintype.card V = 17)
   have H := rowLower A h hn x
   rw [sum_route] at H
   have J := sum_le_sum (fun y (_ : y ∈ (univ : Finset V)) => hterm y)
-  rw [← mul_sum, sum_add_distrib] at J
+  have he : (∑ y, (a A x y + a A y x)) = outD A x + inD A x := sum_add_distrib
+  rw [← mul_sum, he] at J
   change (∑ y, (a A x y * outD A y + a A y x * inD A y)) ≤
     4 * (outD A x + inD A x) at J
   omega
@@ -152,16 +155,18 @@ private lemma continuation_for_small (h : Oclique A) (hn : Fintype.card V = 17)
   have hb : (∑ z, 3 * (a A x z + a A z x)) = 12 := by
     rw [← mul_sum, sum_add_distrib]
     change 3 * deg A x = 12
-    rw [hx]
+    norm_num [hx]
   have hl := rowLower A h hn x
   rw [sum_route] at hl
   change 16 ≤ deg A x + _ at hl
   rw [hx] at hl
   have eq (z : V) : a A x z * outD A z + a A z x * inD A z =
         3 * (a A x z + a A z x) := by
-    by_contra ne
+    by_contra hne
+    have hlt : a A x z * outD A z + a A z x * inD A z <
+        3 * (a A x z + a A z x) := lt_of_le_of_ne (term z) hne
     have st := sum_lt_sum (fun z (_ : z ∈ (univ : Finset V)) => term z)
-      ⟨z, mem_univ z, lt_of_le_of_ne (term z) ne⟩
+      ⟨z, mem_univ z, hlt⟩
     rw [hb] at st
     omega
   constructor <;> intro h₁
@@ -192,7 +197,7 @@ private lemma three_has_balanced (h : Oclique A) (hn : Fintype.card V = 17)
       have hq : inD A x ≤ 4 := by unfold deg at hv; omega
       unfold wt base is4
       simp only [hv, if_true]
-      unfold deg at hv ⊢
+      unfold deg at hv
       interval_cases (outD A x) <;> interval_cases (inD A x) <;> norm_num at *
     · have J := wt_upper A (hm x) (hM x)
       simpa [is4,hv] using J

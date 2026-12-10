@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/degree-five-order17-profile.yml'
       - 'degree-five-oriented-cliques/order17/profile/**'
+      - 'degree-five-oriented-cliques/Order17*.lean'
 permissions:
   contents: read
 concurrency:
@@ -41,13 +42,21 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
-          lake exe cache get Mathlib/Tactic.lean
-          lake build Proof
-      - name: Check exact degree profile
+          lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
+      - name: Build and audit the order-17 reductions
         working-directory: degree-five-oriented-cliques
         run: |
           set -o pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          lake env lean order17/profile/Order17Profile.lean | tee "$RUNNER_TEMP/profile.log"
+          lake build | tee "$RUNNER_TEMP/profile.log"
+          lake env lean order17/leanpass/FinalCore50.lean | tee -a "$RUNNER_TEMP/profile.log"
+          lake env lean order17/leanpass/FinalCore55.lean | tee -a "$RUNNER_TEMP/profile.log"
           grep -F 'order17_degreeProfile' "$RUNNER_TEMP/profile.log"
-          ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_relabel' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_anchorBudget' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_anchorCases' "$RUNNER_TEMP/profile.log"
+          grep -F 'degreeFive_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'branch_2_50_2' "$RUNNER_TEMP/profile.log"
+          grep -F 'branch_2_55_2' "$RUNNER_TEMP/profile.log"
+          ! grep 'depends on axioms:' "$RUNNER_TEMP/profile.log" |
+            grep -Ev 'depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)*\]$'

@@ -6,17 +6,13 @@ The previous bounds are Corollary 25 of Dybizbański, Ochem, Pinlou and Szepieto
 
 [Read the proof](paper.md). Equality at 18 forces every pair to be reached exactly once. A weighted double count then splits the vertices into two directed 9-cycles. Their cross-arcs must satisfy two incompatible requirements.
 
-[Order-17 follow-up](order17/README.md): a written reduction to 253 anchor patterns, with partial computational certificate replay. This does not settle the 17-vertex case.
+[Order-17 follow-up](order17/leanpass/README.md): the written reduction and complete certificate ledger exclude order 17 by certified computation, giving an exact maximum of 16. The unrestricted Lean upper bound remains 17. The order-17 Lean modules prove the exact degree profile, bounded continuation count, absence of sources and sinks, the one- or two-outneighbor anchor split, and several SAT encoding lemmas.
 
 ## Replay
 
 With Elan installed:
 
-    lake update
-    lake exe cache get Mathlib/Tactic.lean Mathlib/GroupTheory/Perm/Cycle/Factors.lean
-    lake build
-    lake env lean Main.lean
-    lake env lean Lower.lean
+    bash replay.sh
 
 The package pins Lean 4.19.0 and mathlib at the commit used for the local replay. The entry point is Main.lean. The result is a theorem about arbitrary finite vertex types, not a SAT encoding of a restricted graph family. Lower.lean reproduces the authors' order-16 example. The axiom audit lists only propext, Classical.choice, Quot.sound for both upper17 and known_lower16. The finite checks use kernel evaluation via decide.
 

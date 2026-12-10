@@ -52,7 +52,7 @@ PYTHONPATH=order17/hosted:order17 python order17/leanpass/evidence/replay_final.
 For shard 4, change the shard number and artifact path and append
 `--sparse` to the checker command.
 
-## Kernel proof for the case (2, 50, 2) dependency core
+## Kernel proofs for final-branch dependency cores
 
 `FinalCore50.lean` constructs a Lean theorem of CNF unsatisfiability
 for the 59 input clauses and 41 RUP additions selected from the archived
@@ -79,6 +79,15 @@ SHA-256 for the LF-normalized core files:
 | `core.lrat` | `1dd21f1fb22318365e61e5878ff28d44700463d66ffd4ffcef6b6ff43ddb2d4a` |
 | `input-ids.json` | `5596e2fcb46fed0ae161908d936977e1cafd72d56b4ce377f55717db4424b4c9` |
 
-The extractor records the original clause indices. The link from the
-core inputs back to the generated branch formula still needs a Lean
-theorem.
+The same procedure selects 439 clauses and 96 RUP additions from
+`case-2-55-2` in shard 6. Run `lake env lean order17/leanpass/FinalCore55.lean`
+to audit `branch_2_55_2`, which also lists `[propext, Quot.sound]`.
+The SHA-256 values for its LF-normalized inputs are
+`24d49e06d5ac3482961db7240fabb35ed496ca5141cbf59bea88bc613f10ee6d`
+(CNF), `a90a03d754254b48fac446ee9ffe08166bf562265eec05e650be651eb4e21bf1`
+(LRAT), and `29d9bb548e091c4cd0e38298523729dfdfb1d447118e0132ba1f1340af54b17c`
+(clause indices).
+
+The extractor records the original clause indices. The links from the
+core inputs back to the generated branch formulas still need Lean
+theorems.

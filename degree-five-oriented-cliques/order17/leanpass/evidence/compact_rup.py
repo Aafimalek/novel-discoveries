@@ -92,6 +92,8 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--keep-input", action="store_true",
                         help="keep all original clause IDs and only trim LRAT actions")
+    parser.add_argument("--split-threshold", type=int, default=256,
+                        help="split RUP hints longer than this into separate steps")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -116,7 +118,7 @@ def main():
 
         for id_, clause, hints in steps:
             hints = [ids[h] for h in hints]
-            if len(hints) > 256 and not args.keep_input:
+            if len(hints) > args.split_threshold and not args.keep_input:
                 ids[id_] = split_step(clause, hints, lambda h: known[h - 1], emit)
             else:
                 ids[id_] = emit(clause, hints)

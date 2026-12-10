@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
-lake update
-lake exe cache get Mathlib/Tactic.lean Mathlib/GroupTheory/Perm/Cycle/Factors.lean
+lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
 lake build
 lake env lean Main.lean
 lake env lean Lower.lean
+lake env lean Order17Budget.lean
+lake env lean Order17Sources.lean
+lake env lean Order17Encoding.lean
+lake env lean order17/leanpass/FinalCore50.lean
+lake env lean order17/leanpass/FinalCore55.lean
