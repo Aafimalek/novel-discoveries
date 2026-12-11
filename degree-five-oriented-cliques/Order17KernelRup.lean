@@ -29,14 +29,32 @@ private theorem clause_sat (asg : Nat → Bool) (c : Sat.Clause)
       Std.Sat.CNF.Clause.eval asg (rest.map toLiteral)) = true at h
     simpa [hfalse] using h
 
+/-- Decode one normalized DIMACS body line. Raw replay validates the
+header, terminators and signed tokens before constructing a context. -/
+def dimacsClause (line : String) : Sat.Clause :=
+  let step (st : Nat × Bool × List Sat.Literal) (c : Char) :=
+    match c with
+    | ' ' =>
+      let (n,neg,rev) := st
+      (0, false, if n = 0 then rev else (if neg then Sat.Literal.neg (n-1) else .pos (n-1)) :: rev)
+    | '-' => (st.1, true, st.2.2)
+    | _ => (10 * st.1 + (c.toNat - '0'.toNat), st.2)
+  ((line.data.foldl step (0, false, [])).2.2).reverse
+
+def dimacsRows (body : String) : Std.Sat.CNF Nat :=
+  ((body.splitOn "\n").filter (· != "")).map fun line =>
+    (dimacsClause line : List Sat.Literal).map toLiteral
+
 /-- A formula context whose immediate subformulas are available without
 reducing an append on a long list of clauses. -/
 inductive FormulaTree
   | one (clause : Sat.Clause)
+  | source (before line after : String)
   | and (left right : FormulaTree)
 
 def FormulaTree.holds (v : Sat.Valuation) : FormulaTree → Prop
   | .one c => v.satisfies c
+  | .source _ line _ => v.satisfies (dimacsClause line)
   | .and l r => l.holds v ∧ r.holds v
 
 def FormulaTree.proof (f : FormulaTree) (c : Sat.Clause) : Prop :=
@@ -46,6 +64,7 @@ def FormulaTree.proof (f : FormulaTree) (c : Sat.Clause) : Prop :=
 these directions and its clause, even for a large initial formula. -/
 def FormulaTree.lookup : FormulaTree → List Bool → Option Sat.Clause
   | .one c, [] => some c
+  | .source _ line _, [] => some (dimacsClause line)
   | .and l _, false :: rest => l.lookup rest
   | .and _ r, true :: rest => r.lookup rest
   | _, _ => none
@@ -60,6 +79,12 @@ theorem FormulaTree.proofAt (f : FormulaTree) (path : List Bool) (c : Sat.Clause
       obtain rfl : a = c := Option.some.inj h
       exact hv
     | cons => contradiction
+  | source before line after =>
+    cases path with
+    | nil =>
+      obtain rfl : dimacsClause line = c := Option.some.inj h
+      exact hv
+    | cons => contradiction
   | and l r hl hr =>
     cases path with
     | nil => contradiction
@@ -70,6 +95,8 @@ theorem FormulaTree.proofAt (f : FormulaTree) (path : List Bool) (c : Sat.Clause
 
 def FormulaTree.cnf : FormulaTree → Std.Sat.CNF Nat
   | .one c => [(c : List Sat.Literal).map toLiteral]
+  | .source before line after => dimacsRows before ++
+      [(dimacsClause line : List Sat.Literal).map toLiteral] ++ dimacsRows after
   | .and l r => l.cnf ++ r.cnf
 
 private theorem FormulaTree.holds_of_eval (f : FormulaTree) (asg : Nat → Bool)
@@ -78,6 +105,11 @@ private theorem FormulaTree.holds_of_eval (f : FormulaTree) (asg : Nat → Bool)
   | one c =>
     apply clause_sat
     exact List.all_eq_true.mp h _ (List.Mem.head _)
+  | source before line after =>
+    apply clause_sat
+    change ((_ ++ [_]) ++ _ : Std.Sat.CNF Nat).eval asg = true at h
+    simp only [Std.Sat.CNF.eval_append, Bool.and_eq_true] at h
+    exact List.all_eq_true.mp h.1.2 _ (List.Mem.head _)
   | and l r hl hr =>
     change (l.cnf ++ r.cnf).eval asg = true at h
     rw [Std.Sat.CNF.eval_append, Bool.and_eq_true] at h
@@ -106,7 +138,45 @@ private partial def inputPath (start stop index : Nat) : List Bool :=
     if index < middle then false :: inputPath start middle index
     else true :: inputPath middle stop index
 
-private def checkBlock (n : Syntax) (cnf lrat : Term) (first : Nat) (stop : Option Nat) :
+private partial def pairLeaves (leaves : Array Expr) (lo hi : Nat) : Expr :=
+  if hi - lo ≤ 1 then leaves[lo]!
+  else
+    let mid := lo + (hi - lo) / 2
+    mkApp2 (mkConst ``FormulaTree.and) (pairLeaves leaves lo mid) (pairLeaves leaves mid hi)
+
+/-- Keep every body line of the original DIMACS in clause order. For a
+referenced input the kernel reduces its individual source line during
+RUP replay. The intervening rows stay in the resulting full formula. -/
+private def rawContext (raw ids : String) (compact : Array (Array Int)) : TermElabM Expr := do
+  let lines := (raw.trimRight.splitOn "\n").toArray
+  let ["p","cnf",bound,count] := lines[0]!.splitOn " " | throwError "invalid raw header"
+  let some bound := bound.toNat? | throwError "invalid DIMACS variable bound"
+  for line in lines.extract 1 lines.size do
+    let tokens := line.splitOn " "
+    unless tokens.getLast? == some "0" && tokens.dropLast.all (fun t =>
+      t.toInt?.any (fun i => i != 0 && i.natAbs ≤ bound)) do
+      throwError "invalid raw DIMACS clause"
+  unless count.toNat? == some (lines.size - 1) do throwError "raw row count mismatch"
+  let ids := (ids.splitOn "\n").filter (· != "")
+  unless ids.length = compact.size do throwError "incorrect number of raw source IDs"
+  let mut prev := 0
+  let mut leaves := #[]
+  for (key, clause) in ids.zip compact.toList do
+    let some id := key.toNat? | throwError "invalid source ID"
+    unless prev < id && id < lines.size do throwError "out-of-order raw source ID {id}"
+    let line := lines[id]!
+    unless line == String.intercalate " " ((clause.toList.map toString) ++ ["0"]) do
+      throwError "raw input differs at clause {id}"
+    let before := String.intercalate "\n" (lines.extract (prev+1) id).toList
+    let after := if leaves.size + 1 = compact.size then
+      String.intercalate "\n" (lines.extract (id+1) lines.size).toList else ""
+    leaves := leaves.push (mkApp3 (mkConst ``FormulaTree.source)
+      (toExpr before) (toExpr line) (toExpr after))
+    prev := id
+  return pairLeaves leaves 0 leaves.size
+
+private def checkBlock (n : Syntax) (cnf lrat : Term) (first : Nat) (stop : Option Nat)
+    (source : Option (Term × Term) := none) :
     CommandElabM Unit := liftTermElabM do
     let cnf ← unsafe Term.evalTerm String (mkConst ``String) cnf
     let lrat ← unsafe Term.evalTerm String (mkConst ``String) lrat
@@ -119,7 +189,12 @@ private def checkBlock (n : Syntax) (cnf lrat : Term) (first : Nat) (stop : Opti
     let ctxName := name ++ `cnf
     let ctx := mkConst ctxName
     if first = 0 then
-      let ctxExpr := toTree (Mathlib.Tactic.Sat.buildConj arr 0 arr.size)
+      let ctxExpr ← match source with
+        | none => pure (toTree (Mathlib.Tactic.Sat.buildConj arr 0 arr.size))
+        | some (raw, ids) => do
+          let raw ← unsafe Term.evalTerm String (mkConst ``String) raw
+          let ids ← unsafe Term.evalTerm String (mkConst ``String) ids
+          rawContext raw ids arr
       addDecl <| .defnDecl {
         name := ctxName, levelParams := [], type := mkConst ``FormulaTree,
         value := ctxExpr, hints := .regular 0, safety := .safe
@@ -189,5 +264,11 @@ at each use. The final block must supply the checked empty clause. -/
 elab "factored_order17_block " n:ident ppSpace first:num ppSpace stop:num
     ppSpace cnf:term:max ppSpace lrat:term:max : command =>
   checkBlock n cnf lrat first.getNat (some stop.getNat)
+
+/-- Start a blocked proof against all original DIMACS rows. Subsequent
+blocks import this context and use the ordinary block command. -/
+elab "factored_order17_raw " n:ident ppSpace stop:num ppSpace cnf:term:max ppSpace lrat:term:max
+    ppSpace raw:term:max ppSpace ids:term:max : command =>
+  checkBlock n cnf lrat 0 (some stop.getNat) (some (raw,ids))
 
 end DegreeFiveOClique.Order17Replay

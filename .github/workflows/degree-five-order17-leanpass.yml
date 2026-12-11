@@ -127,3 +127,11 @@ jobs:
             fi
             grep -E "^'branch_[0-9_]+'.*depends on axioms: \[propext, Quot\.sound\]$" "$log"
           done
+      - name: Kernel-check the original final-branch DIMACS formulas
+        working-directory: degree-five-oriented-cliques
+        env:
+          PYTHONPATH: order17/hosted:order17
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake env python order17/leanpass/evidence/check_raw_shard.py \
+            "$GITHUB_WORKSPACE/prior-shard" "$RUNNER_TEMP/order17-cores"

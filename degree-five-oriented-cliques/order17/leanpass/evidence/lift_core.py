@@ -11,7 +11,7 @@ from surplus import model
 from surplus_cnf import encode
 
 
-def transport(a, case, b, core, output, *, full=False):
+def transport(a, case, b, core, output, *, full=False, raw_output=None):
     symbols, original = encode(model(a, case, b, 1, True))
     units, conflict, reduced = simplify(original)
     verify_units(original, units, conflict)
@@ -83,9 +83,13 @@ def transport(a, case, b, core, output, *, full=False):
             clause, hints = fields[:end], fields[end + 1:-1]
             compact_ids[id_] = emit(clause, [compact_ids[h] for h in hints])
     (output / "input-ids.json").write_text(json.dumps(originals) + "\n", newline="\n")
-    digest = hashlib.sha256(dimacs(symbols, original).encode()).hexdigest()
+    raw_bytes = dimacs(symbols, original).encode()
+    digest = hashlib.sha256(raw_bytes).hexdigest()
+    if raw_output is not None:
+        raw_output.write_bytes(raw_bytes)
     print(f"Transported to {len(formula)} raw clauses, {next_id - 1 - len(formula)} additions")
     print(f"{digest}  regenerated-original.cnf")
+    return digest
 
 
 def main():
