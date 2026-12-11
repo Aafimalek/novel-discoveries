@@ -52,6 +52,16 @@ jobs:
             fi
           done
           exit "$bad"
+      - name: Prove UNSAT of the complete original unit-branch formulas
+        working-directory: degree-five-oriented-cliques
+        env:
+          SHARD: ${{ matrix.shard }}
+          PYTHONPATH: order17/leanpass/evidence:order17/close:order17
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get Mathlib.Tactic.Sat.FromLRAT
+          lake build Order17KernelRup
+          lake env python order17/leanbatch/check_raw_units.py "$SHARD" 8 "$RUNNER_TEMP/raw-units"
   resolution:
     if: github.repository == 'Aafimalek/novel-discoveries'
     runs-on: ubuntu-24.04
