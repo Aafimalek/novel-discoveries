@@ -1,70 +1,73 @@
 # Order-17 oriented-clique formalization
 
-PR [#39](https://github.com/Aafimalek/novel-discoveries/pull/39) stays on
-`research/degree-five-oriented-cliques`. The certified computation yields
-maximum order 16. The unrestricted kernel theorem is still `upper17`
-and the separately checked witness is `known_lower16`.
+The certified computation gives maximum order 16. Lean proves `upper17` and
+checks the witness `known_lower16`. PR [#39](https://github.com/Aafimalek/novel-discoveries/pull/39)
+is open on `research/degree-five-oriented-cliques`. This checkpoint dates
+from 11 December 2026.
 
-## Checks and current entry points
+## Graph reduction
 
-- The fresh Lean 4.19.0 build and axiom audit passed in
-  [Actions](https://github.com/Aafimalek/novel-discoveries/actions/runs/48532468261).
-  Both established bounds depend only on `propext`, `Classical.choice`,
-  and `Quot.sound`. Run `bash replay.sh` in the package to replay the
-  proof modules and the bundled final-branch pilot cores.
-- `order17_sortedPinnedCases` places the degree-four vertex at zero,
-  puts its four neighbors into the two side blocks, and sorts the
-  exterior by mask and then outdegree. `maskCode_testBit` connects the
-  integer masks to directed continuation bits. `continuationDegree_budget`
-  gives the necessary anchor-count inequality, and
-  `order17_discrepancyIdentity` gives the signed surplus identity.
-- `Order17Encoding.lean` proves the raw coverage, no-opposed-arcs,
-  and degree-five assertions. The `CaseCNF` modules prove gate,
-  threshold, and unit-preprocessing soundness.
-- All 16 archived final LRAT traces replayed with Lean executables.
-  The workflow checks regenerated input bytes and records SHA-256
-  hashes. The memory-heavy `(2,178,1)` branch uses sparse RUP propagation.
-  [Certificate replay and kernel checks](https://github.com/Aafimalek/novel-discoveries/actions/runs/48526855541)
-  record the branch-by-branch results. The kernel proof driver consumes
-  dependency cores and emits auditable theorems. The two bundled cores
-  and the raw input transport commands are in the
-  [certificate notes](../../degree-five-oriented-cliques/order17/leanpass/README.md).
-  Fifteen final dependency cores passed the kernel checks. The hosted
-  run accepted `(2,178,2)` with 13,638 clauses and 5,961 RUP additions
-  and audited `[propext, Quot.sound]`. The remaining kernel replay is
-  `(2,178,1)`, with 27,905 input clauses and 27,312 additions. That job
-  reached its 35-minute limit. The branch has successful executable
-  LRAT replay against both its reduced and raw CNFs.
-- The transported proofs also passed sparse Lean executable replay
-  against all 16 complete regenerated raw formulas, including
-  `c VERIFIED (749499 clauses, 44262 LRAT actions)` for `(2,178,1)`.
-  The bundled kernel proofs and the raw dependency-core proofs concern
-  the clauses in their respective cores.
+* `order17_numbered_case` proves that every order-17 example reaches a
+  numbered row. The same arrays used to look up the row have 58 and 195
+  entries. The proof exhausts the integer allocation search and checks
+  each permitted side-preserving relabeling in Lean.
+* `order17_pinned_row` realizes a row on actual vertex labels, including
+  all internal arcs, continuation counts, the literal order of all
+  twelve exterior masks, and outdegree order within equal masks.
+* `row_budget` counts flags on the actual exterior vertices and
+  identifies the residual nonanchor route cap. `order17_repeatWeight`
+  proves the weighted identity over unordered pairs.
+* `baseAssertions_true` proves that the graph assignment satisfies
+  the full base assertion list. A fresh checkout built these modules
+  with Lean 4.19.0, printed the axiom audit, and compared all 111,925
+  source assertions with the original generator.
+  [Clean build and comparison](https://github.com/Aafimalek/novel-discoveries/actions/runs/48784432667)
+* `order17_baseCNF` constructs a satisfying DIMACS assignment for the
+  Lean-generated base CNF of that numbered row. Its local axiom audit
+  lists `[propext, Classical.choice, Quot.sound]`. The compiler allocates
+  the true constant, atoms, and gates in traversal order, including the
+  interleaved threshold updates of the Python generator. From the
+  package directory, run `lake build`, then
+  `PYTHONPATH=order17 lake env python order17/leanpass/evidence/check_base_cnf.py`
+  for a literal-by-literal comparison across the entire base table.
 
-## Gaps before an unconditional order-16 theorem
+## Certificates
 
-1. Verify that every normalized graph has a representative among the
-   253 tabulated `(side, internal arcs, masks, continuation counts)`
-   cases. In particular, formalize the lexicographic choice under
-   permutations within the two neighbor blocks and show that the
-   enumeration returns that representative. The Python census
-   verifies 58 and 195 counts.
-2. Prove the remaining branch reductions in Lean. This includes the
-   weighted possibilities enumeration, the two specialized one-out
-   exclusions, the residual hard-cube cover, and the handling of
-   tied-mask permutations in those cubes.
-3. Prove that the graph-derived assignment satisfies the exact
-   generated raw CNF for each branch. The individual coverage,
-   cardinality, gate, and preprocessing lemmas are available. The
-   equality with the generators' variable numbering, pinned and
-   strengthened constraints, and clause ordering remains to be
-   checked. Link every extracted core to its raw branch CNF within Lean.
-4. Assemble the entire ledger in Lean, including the earlier 238
-   patterns and their archived, mathematical, or split evidence. The
-   147 historical unit cores and the extra isolated cores do not cover
-   all of that ledger. Compose the resulting absence theorem with
-   `upper17`, rerun the clean build, and audit the new unconditional
-   theorem for extra axioms.
+* The kernel checked refutations of the complete original inputs for all
+  147 unit cases and all 16 final branches. The image of the original
+  DIMACS in each theorem contains every clause. The printed axiom lists
+  are `[propext, Quot.sound]`.
+  [Unit cases](https://github.com/Aafimalek/novel-discoveries/actions/runs/48726993220)
+  and [final branches](https://github.com/Aafimalek/novel-discoveries/actions/runs/48726281661).
+* Three additional batches check the 52 pilot and 26 cube certificates,
+  generate new certificates for 37 base and 18 strengthened search rows,
+  and directly refute base inputs for the three one-out rows (1,6),
+  (1,7) and (1,19). These three rows are the only written exclusions
+  outside the union of the 202 unit, base and strengthened parent rows.
+  Consult each job's final axiom output for its verified branches.
+  [Pilot and cube replay](https://github.com/Aafimalek/novel-discoveries/actions/runs/48781869850),
+  [base and strengthened search](https://github.com/Aafimalek/novel-discoveries/actions/runs/48782455593),
+  [one-out replay](https://github.com/Aafimalek/novel-discoveries/actions/runs/48784079080).
+* The block driver accepts `--output DIRECTORY` to retain importable,
+  uniquely named Lean modules. Input and proof SHA-256 hashes are
+  printed with the replay. Source hashes are in
+  `degree-five-oriented-cliques/order17/leanpass/SHA256SUMS`.
 
-The Lean work and replay tooling were developed with OpenAI assistance
+## Remaining dependencies of upper16
+
+1. Derive the complete weighted branch enumeration from the graph
+   identities. Cover the residual hard cubes under permutations of
+   equal-mask exterior vertices and verify the special weighted
+   constraints for (1,16,1). Check the two written one-out exclusions
+   or discharge their rows directly with certificate proofs.
+2. Instantiate the compiler on the strengthened, surplus and cube
+   generators and prove satisfiability of their additional assertions.
+   The current graph-to-DIMACS theorem covers the base generator.
+3. Identify each generated Lean formula with the exact certificate
+   input inside Lean and assemble the refutations by row, branch and cube.
+   Keep the external DIMACS equality checks as reproducibility evidence.
+4. Compose the exhaustive exclusion with `upper17`, rebuild in a fresh
+   checkout, and run `#print axioms` on the unconditional `upper16`.
+
+The Lean development and replay tooling were developed with OpenAI assistance
 at Aafi Khan Malek's direction.

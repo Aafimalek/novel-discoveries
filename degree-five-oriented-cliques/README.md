@@ -6,7 +6,7 @@ The previous bounds are Corollary 25 of Dybizbański, Ochem, Pinlou and Szepieto
 
 [Read the proof](paper.md). Equality at 18 forces every pair to be reached exactly once. A weighted double count then splits the vertices into two directed 9-cycles. Their cross-arcs must satisfy two incompatible requirements.
 
-[Order-17 follow-up](order17/leanpass/README.md): the written reduction and complete certificate ledger exclude order 17 by certified computation, giving an exact maximum of 16. The unrestricted Lean upper bound remains 17. The order-17 Lean modules prove the exact degree profile, bounded continuation count, absence of sources and sinks, the one- or two-outneighbor anchor split, and several SAT encoding lemmas.
+[Order-17 follow-up](order17/leanpass/README.md): the written reduction and complete certificate ledger exclude order 17 by certified computation, giving an exact maximum of 16. The unrestricted Lean upper bound remains 17. Lean proves that every hypothetical order-17 example realizes a specific numbered row of the 253-case table and induces a satisfying assignment for its full base CNF. The strengthened branch reductions and the composition with the certificate ledger remain open.
 
 ## Replay
 

@@ -57,7 +57,9 @@ jobs:
           PYTHONPATH=order17 python order17/leanpass/evidence/check_pair_prefix.py "$RUNNER_TEMP/pairs.cnf"
           lake env lean --run order17/leanpass/evidence/ExportBaseAssertions.lean > "$RUNNER_TEMP/base.smt2"
           PYTHONPATH=order17 python order17/leanpass/evidence/check_base_assertions.py "$RUNNER_TEMP/base.smt2"
+          PYTHONPATH=order17 python order17/leanpass/evidence/check_base_cnf.py
           grep -F 'baseAssertions_true' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_baseCNF' "$RUNNER_TEMP/profile.log"
           lake env lean order17/leanpass/FinalCore50.lean | tee -a "$RUNNER_TEMP/profile.log"
           lake env lean order17/leanpass/FinalCore55.lean | tee -a "$RUNNER_TEMP/profile.log"
           grep -F 'order17_numbered_case' "$RUNNER_TEMP/profile.log"
