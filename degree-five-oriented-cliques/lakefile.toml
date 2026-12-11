@@ -8,7 +8,7 @@ rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 
 [[lean_lib]]
 name = "DegreeFiveOClique"
-roots = ["Proof", "Bridge", "Cycle", "Terminal", "Normal", "Main", "Lower", "Order17Budget", "Order17Sources", "Order17Discrepancy", "Order17Encoding", "Order17Pins", "Order17Sort", "Order17CaseConditions", "Order17Census", "Order17KernelRup", "Order17Repeats", "Order17PairCNF", "Order17Allocations", "Order17CensusSearch", "Order17CaseTable", "Order17NumberedCases", "Order17TableCover", "Order17Coverage1", "Order17Coverage2", "Order17CensusCompleteness", "Order17CensusAddress", "Order17Exhaustive", "Order17RowCoordinates", "Order17MaskPermutation", "Order17CanonicalColumns", "Order17PinnedRow", "Order17RowBudget", "Order17BaseAssertions", "Order17BaseCNF"]
+roots = ["Proof", "Bridge", "Cycle", "Terminal", "Normal", "Main", "Lower", "Order17Budget", "Order17Sources", "Order17Discrepancy", "Order17Encoding", "Order17Pins", "Order17Sort", "Order17CaseConditions", "Order17Census", "Order17KernelRup", "Order17Repeats", "Order17PairCNF", "Order17Allocations", "Order17CensusSearch", "Order17CaseTable", "Order17NumberedCases", "Order17TableCover", "Order17Coverage1", "Order17Coverage2", "Order17CensusCompleteness", "Order17CensusAddress", "Order17Exhaustive", "Order17RowCoordinates", "Order17MaskPermutation", "Order17CanonicalColumns", "Order17PinnedRow", "Order17RowBudget", "Order17BaseAssertions", "Order17BaseCNF", "Order17Productivity"]
 
 [[lean_lib]]
 name = "Order17Profile"
