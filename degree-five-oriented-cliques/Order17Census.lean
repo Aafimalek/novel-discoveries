@@ -38,6 +38,7 @@ structure FeasibleCensus (s : Nat) (E : Fin 4 → Fin 4 → ℤ)
   columns : ∑ m, M m = 12
   degrees : ∀ i, D i = fixedDegree E s i + columnDegree M i
   bounds : ∀ i, 1 ≤ D i ∧ D i ≤ 4 - oppositeDegree E s i
+  lower : 12 ≤ ∑ i, D i
   budget : (∑ i, D i) ≤ 18 - ((s : ℤ) - 2)^2 -
     2 * ((univ.filter (fun i => D i = 1 ∨ D i = 4)).card : ℤ)
 
@@ -102,7 +103,8 @@ theorem pinned_feasibleCensus (B : Fin 17 → Fin 17 → Bool) (h : Oclique B) {
     · subst v; omega
     · rw [hd v hv]
   refine ⟨fun i => by simp [internalArc, a, h.1], fun i j => a_nonneg B _ _, ?_,
-    fun m => sum_nonneg fun j _ => by split <;> decide, ?_, ?_, ?_, ?_, ?_⟩
+    fun m => sum_nonneg fun j _ => by split <;> decide, ?_, ?_, ?_, ?_,
+    (continuationDegree_budget B h h4 hp hq (by omega) hd).1, ?_⟩
   · intro i j
     cases he : B (anchorNeighbor i) (anchorNeighbor j)
     · cases hf : B (anchorNeighbor j) (anchorNeighbor i) <;> simp [internalArc, a, he, hf]

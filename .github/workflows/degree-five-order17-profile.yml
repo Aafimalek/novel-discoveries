@@ -31,7 +31,7 @@ jobs:
   profile:
     if: github.repository == 'Aafimalek/novel-discoveries'
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -49,7 +49,12 @@ jobs:
         run: |
           set -o pipefail
           export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_NUM_THREADS=2
+          python order17/leanpass/evidence/make_case_table.py "$RUNNER_TEMP/census.lean"
+          cmp "$RUNNER_TEMP/census.lean" Order17NumberedCases.lean
           lake build | tee "$RUNNER_TEMP/profile.log"
+          lake env lean --run order17/leanpass/evidence/ExportPairCNF.lean > "$RUNNER_TEMP/pairs.cnf"
+          PYTHONPATH=order17 python order17/leanpass/evidence/check_pair_prefix.py "$RUNNER_TEMP/pairs.cnf"
           lake env lean order17/leanpass/FinalCore50.lean | tee -a "$RUNNER_TEMP/profile.log"
           lake env lean order17/leanpass/FinalCore55.lean | tee -a "$RUNNER_TEMP/profile.log"
           grep -F 'order17_degreeProfile' "$RUNNER_TEMP/profile.log"

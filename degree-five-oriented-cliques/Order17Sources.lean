@@ -229,20 +229,13 @@ theorem order17_anchorCases (h : Oclique A) (hn : Fintype.card V = 17)
       have := hrest v hv
       omega
 
-/-- At order 17 every imbalanced degree-five vertex spends two routes
-of the global surplus. The anchor's continuations account for the surplus
-in its row after the four direct arcs. -/
-theorem order17_continuationBudget (h : Oclique A) (hn : Fintype.card V = 17)
+/-- Exact imbalance penalty at the sixteen degree-five vertices. -/
+theorem order17_splitLossTotal (h : Oclique A) (hn : Fintype.card V = 17)
     {z : V} (hz : outD A z + inD A z = 4)
     (hdeg : ∀ x, x ≠ z → outD A x + inD A x = 5) :
-    let continues := ∑ x, (a A z x * outD A x + a A x z * inD A x)
-    let unbalanced := (univ.erase z).filter (fun x => outD A x = 1 ∨ outD A x = 4)
-    12 ≤ continues ∧ continues ≤
-      18 - (outD A z - 2)^2 - 2 * (unbalanced.card : ℤ) := by
-  classical
-  let continues := ∑ x, (a A z x * outD A x + a A x z * inD A x)
+    (∑ x ∈ univ.erase z, splitLoss A x) =
+      2 * (((univ.erase z).filter (fun x => outD A x = 1 ∨ outD A x = 4)).card : ℤ) := by
   let unbalanced := (univ.erase z).filter (fun x => outD A x = 1 ∨ outD A x = 4)
-  change 12 ≤ continues ∧ continues ≤ 18 - _ - 2 * (unbalanced.card : ℤ)
   have hd (v : V) : outD A v + inD A v ≤ 5 := by
     by_cases hv : v = z
     · subst v
@@ -261,6 +254,24 @@ theorem order17_continuationBudget (h : Oclique A) (hn : Fintype.card V = 17)
   have hcost : (∑ x ∈ univ.erase z, splitLoss A x) = 2 * (unbalanced.card : ℤ) := by
     rw [sum_congr rfl hp, ← sum_filter]
     simp [unbalanced, mul_comm]
+  exact hcost
+
+/-- At order 17 every imbalanced degree-five vertex spends two routes
+of the global surplus. The anchor's continuations account for the surplus
+in its row after the four direct arcs. -/
+theorem order17_continuationBudget (h : Oclique A) (hn : Fintype.card V = 17)
+    {z : V} (hz : outD A z + inD A z = 4)
+    (hdeg : ∀ x, x ≠ z → outD A x + inD A x = 5) :
+    let continues := ∑ x, (a A z x * outD A x + a A x z * inD A x)
+    let unbalanced := (univ.erase z).filter (fun x => outD A x = 1 ∨ outD A x = 4)
+    12 ≤ continues ∧ continues ≤
+      18 - (outD A z - 2)^2 - 2 * (unbalanced.card : ℤ) := by
+  classical
+  let continues := ∑ x, (a A z x * outD A x + a A x z * inD A x)
+  let unbalanced := (univ.erase z).filter (fun x => outD A x = 1 ∨ outD A x = 4)
+  change 12 ≤ continues ∧ continues ≤ 18 - _ - 2 * (unbalanced.card : ℤ)
+  have hcost : (∑ x ∈ univ.erase z, splitLoss A x) = 2 * (unbalanced.card : ℤ) :=
+    order17_splitLossTotal A h hn hz hdeg
   have hrow : (∑ y, routeSurplus A z y) = continues - 12 := by
     simp only [routeSurplus, sum_sub_distrib, sum_route, sum_req, hn, hz, continues]
     norm_num <;> ring
