@@ -65,4 +65,4 @@ The first eight manuscripts were also posted on 2 December 2026, seven more on 7
 | A sharp bound for the largest of four to eight normalized sign tests | [aiXiv:2612.02341](https://aixiv.online/abs/2612.02341) |
 | A 1223/1239 upper bound for pairwise maximin share | [aiXiv:2612.02342](https://aixiv.online/abs/2612.02342) |
 | Three- and four-vacancy interactions in the triangular Ising antiferromagnet | [aiXiv:2612.02343](https://aixiv.online/abs/2612.02343) |
-| Exact thresholds for high-multiplicity Golomb rulers | [aiXiv:2612.02959](https://aixiv.online/abs/2612.02959) |
+| Exact thresholds for high-multiplicity Golomb rulers | [aiXiv:2612.02959](https://aixiv.online/abs/2612.02959) · [Hexagon:2612.01190v1](https://hexagonmath.org/2612.01190v1) |
