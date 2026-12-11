@@ -7,7 +7,7 @@ open scoped BigOperators
 
 namespace DegreeFiveOClique
 
-private theorem sortFin {n : Nat} (key : Fin n → Nat) :
+theorem sortFin {n : Nat} (key : Fin n → Nat) :
     ∃ E : Equiv.Perm (Fin n), Monotone (key ∘ E) := by
   let le (i j : Fin n) := decide (key i ≤ key j)
   let vertices := (List.finRange n).mergeSort le
