@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/degree-five-order17-leanpass.yml'
       - 'degree-five-oriented-cliques/order17/leanpass/**'
+      - '!degree-five-oriented-cliques/order17/leanpass/SHA256SUMS'
       - 'degree-five-oriented-cliques/Order17KernelRup.lean'
 permissions:
   contents: read

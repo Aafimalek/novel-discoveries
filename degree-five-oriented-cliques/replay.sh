@@ -13,6 +13,8 @@ lake env lean Order17Pins.lean
 lake env lean Order17Sort.lean
 lake env lean Order17CaseConditions.lean
 lake env lean Order17Census.lean
+lake env lean Order17Exhaustive.lean
+lake env lean order17/profile/RawProgram.lean
 lake env lean order17/profile/UnitPreprocess.lean
 lake env lean order17/leanpass/FinalCore50.lean
 lake env lean order17/leanpass/FinalCore55.lean
