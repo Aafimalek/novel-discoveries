@@ -13,6 +13,10 @@ from surplus_cnf import encode
 
 def transport(a, case, b, core, output, *, full=False, raw_output=None):
     symbols, original = encode(model(a, case, b, 1, True))
+    return transport_formula(symbols, original, core, output, full=full, raw_output=raw_output)
+
+
+def transport_formula(symbols, original, core, output, *, full=False, raw_output=None):
     units, conflict, reduced = simplify(original)
     verify_units(original, units, conflict)
     nvar, compact = read_cnf(core / "core.cnf")
