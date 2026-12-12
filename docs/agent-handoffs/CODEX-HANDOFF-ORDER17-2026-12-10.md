@@ -111,9 +111,24 @@ These comparisons are reproducibility evidence only.
    memory. `Order17CompilerSteps.lean` now proves `snapshot_unsat`
    from individually checked assertion transitions and clause locations
    within their output blocks. Its axiom list is `[propext, Quot.sound]`.
-   The concrete transitions and locations still need to be supplied.
-3. Compose the exhaustive exclusion with `upper17`, rebuild in a fresh
-   checkout, and run `#print axioms` on the unconditional `upper16`.
+   The [indexed replay](https://github.com/Aafimalek/novel-discoveries/actions/runs/48983306456)
+   runs `lake env python order17/profile/link_unit.py 1 1 1 "$build"`.
+   Local checks of the generated modules printed
+   `'Trace1.occurrences' depends on axioms: [propext]` and
+   `'Trace1.snap2' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+   The latter is only the first two steps of 445. Check the full
+   `Trace1.refuted` before counting this row. The other 298 rows
+   also need linked proofs. The [instructions](../../degree-five-oriented-cliques/order17/profile/README.md)
+   describe replay and assembly. Large single assertions may still
+   require finer subdivision.
+3. `Order17Indexed.lean` checks the conversion from 299 indexed
+   refutations to the ledger premise. The assembly script's `--test`
+   mode printed
+   `'DegreeFiveOClique.assembly_test' depends on axioms: [propext, Classical.choice, Quot.sound]`
+   with an explicit hypothesis `∀ i < 299, Refuted i`.
+   Its `--build` mode rejected a directory missing the 299 links.
+   Rebuild all dependencies from source and run the unconditional
+   assembly and `#print axioms` audit once all links are present.
 
 The Lean development and replay tooling were developed with OpenAI assistance
 at Aafi Khan Malek's direction.
