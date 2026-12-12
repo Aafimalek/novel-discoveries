@@ -1,0 +1,39 @@
+name: Order-17 indexed unit proof
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-link.yml'
+      - 'degree-five-oriented-cliques/order17/profile/link_*.py'
+      - 'degree-five-oriented-cliques/order17/profile/ExportTrace.lean'
+      - 'degree-five-oriented-cliques/Order17TraceCommands.lean'
+permissions:
+  contents: read
+concurrency:
+  group: order17-link-unit
+  cancel-in-progress: false
+jobs:
+  unit:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the compiler and RUP checker from source
+        working-directory: degree-five-oriented-cliques
+        run: |
+          sha256sum -c order17/leanpass/SHA256SUMS
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
+          LEAN_NUM_THREADS=2 lake build Order17TraceCommands
+      - name: Check all compiler transitions and audit the linked formula at index 1
+        working-directory: degree-five-oriented-cliques
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_NUM_THREADS=1
+          ulimit -v 12582912
+          lake env python order17/profile/link_unit.py 1 1 1 "$RUNNER_TEMP/unit1"

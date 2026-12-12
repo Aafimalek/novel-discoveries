@@ -21,9 +21,12 @@ from solve import make
 from trim_unit import dependencies
 
 
-def generate(dest):
-    n, formula = encode(make(1, list(cases(1))[1], 1))
-    hints = dependencies(formula, propagate(formula))
+def prepare_unit(dest, side, idx):
+    n, formula = encode(make(side, list(cases(side))[idx], 1))
+    history = propagate(formula)
+    if history is None:
+        raise ValueError(f"unit propagation did not refute {(side, idx)}")
+    hints = dependencies(formula, history)
     ids = sorted(hints)
     local = {i: j for j, i in enumerate(ids, 1)}
     core = [formula[i - 1] for i in ids]
@@ -35,6 +38,12 @@ def generate(dest):
     for name, payload in data.items():
         (dest / name).write_bytes(payload)
         print(f"{hashlib.sha256(payload).hexdigest()}  {name}", flush=True)
+
+    return core, ids, empty
+
+
+def generate(dest):
+    core, ids, empty = prepare_unit(dest, 1, 1)
 
     def clause(c):
         return "[" + ", ".join(f"({abs(v)-1}, {str(v > 0).lower()})" for v in c) + "]"

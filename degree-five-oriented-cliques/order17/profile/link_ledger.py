@@ -1,0 +1,137 @@
+"""Build a kernel proof for one indexed formula from its factored raw RUP proof.
+
+Run under lake env after lake build. No solver result or output of the
+trace exporter is taken on trust. A wrong clause, state or address makes
+a kernel declaration fail to typecheck.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def declarations(index, steps, raw):
+    """Quote the proposed trace and return one check per transition."""
+    n = len(steps)
+    body = [f"""def program : Program := programAt {index}
+def names0 : Input → Option Nat := fun _ => none
+noncomputable def blocks0 : BlocksCNF := [[[positiveConstant]]]
+theorem snap0 : Snapshot program 0 1 names0 blocks0 := initial_snapshot program
+trace_refl programLen : program.length = {n}
+"""]
+    checks, joins = [], []
+    variables, count = map(int, raw[0].split()[2:])
+    if raw[1] != "1 0" or count != len(raw) - 1:
+        raise ValueError("invalid constant or clause count")
+    addresses = [(n, 0)]
+    prev, old = 1, "names0"
+    for i, line in enumerate(steps):
+        after, size, *pairs = line.split()
+        after, size = int(after), int(size)
+        expr = old
+        for pair in pairs:
+            key, val = pair.split("=")
+            key = "Input." + key.replace("_", " ")
+            expr = f"setAt ({expr}) ({key}) (some {int(val)})"
+        new = old
+        if pairs:
+            new = f"names{i+1}"
+            body.append(f"def {new} : Input → Option Nat := {expr}\n")
+        start = 1 + len(addresses)
+        chunk = json.dumps("\n".join(reversed(raw[start:start+size])))
+        addresses.extend((n-1-i, j) for j in reversed(range(size)))
+        body.append(f"""trace_clauses rev{i} {chunk}
+noncomputable def blocks{i+1} : BlocksCNF := rev{i} :: blocks{i}
+""")
+        checks.append(f"""trace_refl checked{i} :
+  advance program {i} ⟨{prev},{old},blocks{i}.flatten⟩ = ⟨{after},{new},rev{i} ++ blocks{i}.flatten⟩
+""")
+        joins.append(f"""theorem snap{i+1} : Snapshot program {i+1} {after} {new} blocks{i+1} :=
+  @next_closed program {i} {prev} {after} {old} {new} blocks{i} rev{i}
+    snap{i} (lt_of_lt_of_eq (by decide : {i} < {n}) programLen.symm) checked{i}
+""")
+        prev, old = after, new
+    if len(addresses) != count or prev != variables:
+        raise ValueError("trace and input dimensions disagree")
+    return "".join(body), addresses, checks, "".join(joins)
+
+
+def modules(index, steps, raw, ids, replay, proof, empty, chunk):
+    if not all(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]*", s) for s in (replay, proof)):
+        raise ValueError("bad module or theorem name")
+    body, addresses, checks, joins = declarations(index, steps, raw)
+    if not all(1 <= k <= len(addresses) for k in ids) or not ids:
+        raise ValueError("bad premise list")
+    n = len(steps)
+    stem = f"Order17Link{index}"
+    ns = f"Trace{index}"
+    header = f"""
+open CaseCNF CaseCNF.RawCircuit DegreeFiveOClique.Census DegreeFiveOClique.Order17Replay
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace {ns}
+"""
+    footer = f"end {ns}\n"
+    data = f"{stem}Data"
+    yield data, f"import Order17TraceCommands\nimport {replay}\n" + header + body + f"""
+def addresses : List (Nat × Nat) := {[addresses[k-1] for k in ids]}
+theorem occurrences : checkBlocks blocks{n} addresses {proof}.cnf.support.cnf = true :=
+  by decide +kernel
+#print axioms occurrences
+""" + footer
+    imports = []
+    for i in range(0, n, chunk):
+        name = f"{stem}Steps{i}"
+        yield name, f"import {data}\n" + header + "".join(checks[i:i+chunk]) + footer
+        imports.append(f"import {name}\n")
+    yield stem, "".join(imports) + header + joins + f"""
+theorem refuted : Refuted {index} :=
+  snapshot_unsat (xs := program) (positions := addresses) snap{n} programLen
+    (rup_step% {proof} {empty}) occurrences
+#print axioms refuted
+""" + footer
+
+
+def check(index, raw, ids, replay, proof, empty, dest, chunk=64):
+    if chunk <= 0 or not 0 <= index < 299:
+        raise ValueError("invalid chunk size or index")
+    dest = dest.resolve()
+    dest.mkdir(exist_ok=True, parents=True)
+    trace = subprocess.check_output(["lean", "-j", "1", "--run", "order17/profile/ExportTrace.lean",
+                                     str(index)], cwd=ROOT)
+    paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
+    env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(dest), *paths]))
+    files = modules(index, trace.decode().splitlines(), raw.read_text().splitlines(),
+                    ids, replay, proof, empty, chunk)
+    for name, text in files:
+        src = dest / f"{name}.lean"
+        src.write_bytes(text.encode())
+        print(hashlib.sha256(src.read_bytes()).hexdigest(), name, flush=True)
+        run = subprocess.run(["lean", "-j", "1", "-o", f"{name}.olean", src.name],
+                             cwd=dest, env=env, stdout=subprocess.PIPE, text=True)
+        print(run.stdout, end="", flush=True)
+        run.check_returncode()
+    expect = f"'Trace{index}.refuted' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    if expect not in run.stdout.splitlines():
+        raise ValueError(f"missing or unexpected audit for {name}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("index", type=int)
+    ap.add_argument("raw", type=Path)
+    ap.add_argument("ids", type=Path, help="input-ids.json from the raw replay")
+    ap.add_argument("replay", help="last compiled RUP block module in destination")
+    ap.add_argument("proof", help="factored RUP theorem name")
+    ap.add_argument("empty", type=int, help="empty-clause LRAT id")
+    ap.add_argument("dest", type=Path)
+    ap.add_argument("--chunk", type=int, default=64)
+    args = ap.parse_args()
+    check(args.index, args.raw, json.loads(args.ids.read_text()), args.replay, args.proof,
+          args.empty, args.dest, args.chunk)
