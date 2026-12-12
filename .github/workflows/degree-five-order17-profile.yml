@@ -54,6 +54,8 @@ jobs:
           cmp "$RUNNER_TEMP/census.lean" Order17NumberedCases.lean
           python order17/profile/make_row_plans.py "$RUNNER_TEMP/plans.lean"
           cmp "$RUNNER_TEMP/plans.lean" Order17Plans.lean
+          python order17/profile/make_cube_cover.py "$RUNNER_TEMP/cubes.lean"
+          cmp "$RUNNER_TEMP/cubes.lean" Order17CubeData.lean
           lake build | tee "$RUNNER_TEMP/profile.log"
           lake env lean --run order17/leanpass/evidence/ExportPairCNF.lean > "$RUNNER_TEMP/pairs.cnf"
           PYTHONPATH=order17 python order17/leanpass/evidence/check_pair_prefix.py "$RUNNER_TEMP/pairs.cnf"
@@ -67,6 +69,7 @@ jobs:
           grep -F 'baseAssertions_true' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_baseCNF' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_branch_cover' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_cube_cover' "$RUNNER_TEMP/profile.log"
           lake env lean order17/leanpass/FinalCore50.lean | tee -a "$RUNNER_TEMP/profile.log"
           lake env lean order17/leanpass/FinalCore55.lean | tee -a "$RUNNER_TEMP/profile.log"
           grep -F 'order17_numbered_case' "$RUNNER_TEMP/profile.log"
