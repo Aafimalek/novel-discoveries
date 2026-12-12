@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: order17-profile-proof
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   gate:
     if: github.repository == 'Aafimalek/novel-discoveries'
@@ -60,6 +60,8 @@ jobs:
           lake env lean --run order17/leanpass/evidence/ExportBaseAssertions.lean > "$RUNNER_TEMP/base.smt2"
           PYTHONPATH=order17 python order17/leanpass/evidence/check_base_assertions.py "$RUNNER_TEMP/base.smt2"
           PYTHONPATH=order17 lake env python order17/leanpass/evidence/check_base_cnf.py
+          lake env python order17/profile/check_search_cnf.py
+          grep -F 'strongCNF_sat' "$RUNNER_TEMP/profile.log"
           grep -F 'baseAssertions_true' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_baseCNF' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_branch_cover' "$RUNNER_TEMP/profile.log"

@@ -81,7 +81,7 @@ def graphOps (B : Fin 17 → Fin 17 → Bool) : BaseOps Bool where
   atMost := fun k xs => decide (xs.countP id ≤ k)
   exactly := fun k xs => decide (xs.countP id = k)
 
-private theorem flag_count {n} (f : Fin n → ℤ) :
+theorem flag_count {n} (f : Fin n → ℤ) :
     ((List.ofFn fun j => decide (f j = 1 ∨ f j = 4)).countP id : ℤ) = ∑ j, extreme (f j) := by
   induction n with
   | zero => simp

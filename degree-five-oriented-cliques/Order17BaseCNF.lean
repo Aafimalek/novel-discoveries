@@ -9,6 +9,7 @@ namespace DegreeFiveOClique.Census
 inductive Input where
   | arc (u v : Fin 17)
   | flag (j : Fin 12)
+  | degree (eq incoming : Bool) (v : Fin 17) (k : Nat) (sign : Bool)
   deriving DecidableEq
 
 def rawOps : BaseOps (Signal Input) where
@@ -25,75 +26,80 @@ def rawOps : BaseOps (Signal Input) where
 
 def baseCNF (s : Nat) (row : CaseRow) : CNF Nat := compile (baseAssertions rawOps s row)
 
-private def graphInput (B : Fin 17 → Fin 17 → Bool) : Input → Bool
+def degreeTest (B : Fin 17 → Fin 17 → Bool) (eq incoming : Bool) (v : Fin 17) (k : Nat) :=
+  let d := if incoming then inD B v else outD B v
+  if eq then decide (d = (k : ℤ)) else decide ((k : ℤ) ≤ d)
+
+def graphInput (B : Fin 17 → Fin 17 → Bool) : Input → Bool
   | .arc u v => B u v
   | .flag j => (graphOps B).flag j
+  | .degree eq incoming v k sign => degreeTest B eq incoming v k == sign
 
-private theorem map_rel {xs : List ι} {R : α → β → Prop} (f : ι → α) (g : ι → β)
+theorem map_rel {xs : List ι} {R : α → β → Prop} (f : ι → α) (g : ι → β)
     (h : ∀ i, R (f i) (g i)) : List.Forall₂ R (xs.map f) (xs.map g) := by
   induction xs with
   | nil => exact .nil
   | cons x xs hxs => exact .cons (h x) hxs
 
-private theorem append_rel {R : α → β → Prop} {xs ys zs ws}
+theorem append_rel {R : α → β → Prop} {xs ys zs ws}
     (h : List.Forall₂ R xs ys) (ht : List.Forall₂ R zs ws) : List.Forall₂ R (xs ++ zs) (ys ++ ws) := by
   induction h with
   | nil => exact ht
   | cons he _ ih => exact .cons he ih
 
-private theorem flat_rel {xs : List ι} {R : α → β → Prop} (f : ι → List α) (g : ι → List β)
+theorem flat_rel {xs : List ι} {R : α → β → Prop} (f : ι → List α) (g : ι → List β)
     (h : ∀ i, List.Forall₂ R (f i) (g i)) : List.Forall₂ R (xs.flatMap f) (xs.flatMap g) := by
   induction xs with
   | nil => exact .nil
   | cons x xs hxs => exact append_rel (h x) hxs
 
-private theorem ofFn_rel {n : Nat} {R : α → β → Prop} (f : Fin n → α) (g : Fin n → β)
+theorem ofFn_rel {n : Nat} {R : α → β → Prop} (f : Fin n → α) (g : Fin n → β)
     (h : ∀ i, R (f i) (g i)) : List.Forall₂ R (List.ofFn f) (List.ofFn g) := by
   rw [List.ofFn_eq_map,List.ofFn_eq_map]
   exact map_rel f g h
 
-private abbrev Agrees (B : Fin 17 → Fin 17 → Bool) (x : Signal Input) (v : Bool) :=
+abbrev Agrees (B : Fin 17 → Fin 17 → Bool) (x : Signal Input) (v : Bool) :=
   Result (represents v) x (graphInput B)
 
-private theorem arc_rel (B) (i j) : Agrees B (rawOps.arc i j) ((graphOps B).arc i j) :=
+theorem arc_rel (B) (i j) : Agrees B (rawOps.arc i j) ((graphOps B).arc i j) :=
   atom_correct (graphInput B) (.arc i j)
 
-private theorem flag_rel (B) (j) : Agrees B (rawOps.flag j) ((graphOps B).flag j) :=
+theorem flag_rel (B) (j) : Agrees B (rawOps.flag j) ((graphOps B).flag j) :=
   atom_correct (graphInput B) (.flag j)
 
-private theorem pin_rel {B x v} (h : Agrees B x v) (b : Bool) :
+theorem pin_rel {B x v} (h : Agrees B x v) (b : Bool) :
     Agrees B (pin rawOps x b) (pin (graphOps B) v b) := by
   cases b
   · exact neg_correct h
   · exact h
 
-private theorem implies_rel {B x y u v} (hx : Agrees B x u) (hy : Agrees B y v) :
+theorem implies_rel {B x y u v} (hx : Agrees B x u) (hy : Agrees B y v) :
     Agrees B (rawOps.implies x y) ((graphOps B).implies u v) := by
   have hr := disj_correct (.cons (neg_correct hx) (.cons hy .nil))
   simpa only [List.any_cons,List.any_nil,id_eq,Bool.or_false] using hr
 
-private theorem and_rel {B xs vs} (h : List.Forall₂ (Agrees B) xs vs) :
+theorem and_rel {B xs vs} (h : List.Forall₂ (Agrees B) xs vs) :
     Agrees B (rawOps.all xs) ((graphOps B).all vs) := conj_correct h
 
-private theorem or_rel {B xs vs} (h : List.Forall₂ (Agrees B) xs vs) :
+theorem or_rel {B xs vs} (h : List.Forall₂ (Agrees B) xs vs) :
     Agrees B (rawOps.any xs) ((graphOps B).any vs) := disj_correct h
 
-private theorem eq_rel {B x y u v} (hx : Agrees B x u) (hy : Agrees B y v) :
+theorem eq_rel {B x y u v} (hx : Agrees B x u) (hy : Agrees B y v) :
     Agrees B (rawOps.bothEqual x y) ((graphOps B).bothEqual u v) := iff_correct hx hy
 
-private theorem ge_rel {B xs vs} (k) (h : List.Forall₂ (Agrees B) xs vs) :
+theorem ge_rel {B xs vs} (k) (h : List.Forall₂ (Agrees B) xs vs) :
     Agrees B (rawOps.atLeast k xs) ((graphOps B).atLeast k vs) := pb_correct h .ge k
 
-private theorem le_rel {B xs vs} (k) (h : List.Forall₂ (Agrees B) xs vs) :
+theorem le_rel {B xs vs} (k) (h : List.Forall₂ (Agrees B) xs vs) :
     Agrees B (rawOps.atMost k xs) ((graphOps B).atMost k vs) := pb_correct h .le k
 
-private theorem exact_rel {B xs vs} (k) (h : List.Forall₂ (Agrees B) xs vs) :
+theorem exact_rel {B xs vs} (k) (h : List.Forall₂ (Agrees B) xs vs) :
     Agrees B (rawOps.exactly k xs) ((graphOps B).exactly k vs) := pb_correct h .eq k
 
-private theorem neg_rel {B x v} (h : Agrees B x v) :
+theorem neg_rel {B x v} (h : Agrees B x v) :
     Agrees B (rawOps.neg x) ((graphOps B).neg v) := neg_correct h
 
-local macro "relate" : tactic => `(tactic|
+macro "relateBaseOps" : tactic => `(tactic|
   with_reducible repeat' first
     | exact arc_rel _ _ _
     | exact flag_rel _ _
@@ -114,43 +120,43 @@ local macro "relate" : tactic => `(tactic|
     | apply neg_rel)
 
 set_option maxHeartbeats 1000000 in
-private theorem formula_rel (B : Fin 17 → Fin 17 → Bool) (s : Nat) (row : CaseRow) :
+theorem formula_rel (B : Fin 17 → Fin 17 → Bool) (s : Nat) (row : CaseRow) :
     List.Forall₂ (Agrees B) (baseAssertions rawOps s row) (baseAssertions (graphOps B) s row) := by
   unfold baseAssertions
   refine append_rel (append_rel (append_rel (append_rel (append_rel (append_rel ?_ ?_) ?_) ?_) ?_) ?_) ?_
   · apply flat_rel
     rintro ⟨i,j⟩
     unfold basePair
-    relate
+    relateBaseOps
 
   · apply flat_rel
     intro i
     unfold nearAssertions totalFive inList outList
-    by_cases h : (anchorNeighbor i).val ≤ s <;> simp only [h,if_true,if_false] <;> relate
+    by_cases h : (anchorNeighbor i).val ≤ s <;> simp only [h,if_true,if_false] <;> relateBaseOps
   · apply flat_rel
     intro j
     unfold farAssertions totalFive inList outList
-    relate
+    relateBaseOps
   · apply flat_rel
     intro v
     unfold anchorPins
-    relate
-  · relate
+    relateBaseOps
+  · relateBaseOps
   · apply flat_rel
     intro i
     unfold insidePins
-    relate
+    relateBaseOps
   · apply flat_rel
     intro j
     unfold columnPins
     apply append_rel
     · apply map_rel
       intro i
-      by_cases h : (anchorNeighbor i).val ≤ s <;> simp only [h,if_true,if_false] <;> relate
+      by_cases h : (anchorNeighbor i).val ≤ s <;> simp only [h,if_true,if_false] <;> relateBaseOps
     · by_cases hj : j.val > 0
       · simp only [hj,dif_pos,if_true]
         by_cases same : maskAt row ⟨j.val-1, by omega⟩ = maskAt row j <;>
-          simp only [same,if_true,if_false,outList] <;> relate
+          simp only [same,if_true,if_false,outList] <;> relateBaseOps
       · simp only [hj,dif_neg,if_false]
         exact .nil
 
