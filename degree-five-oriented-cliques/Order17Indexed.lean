@@ -46,6 +46,16 @@ theorem RefutedRange.ledger_unsat (h : RefutedRange 0 299) :
   change (compile job.program).Unsat at hr
   rwa [Job.compiled] at hr
 
+/-- Move a checked state across rows after proving equality of their
+source prefixes. The rest of each program may be different. -/
+theorem reuse_snapshot {xs ys : Program} {i n names blocks}
+    (h : Snapshot xs i n names blocks) (eq : ys.take i = xs.take i) :
+    Snapshot ys i n names blocks := by
+  unfold Snapshot cursor at *
+  rw [eq]
+  exact h
+
+#print axioms reuse_snapshot
 #print axioms RefutedRange.ledger_unsat
 
 end DegreeFiveOClique.Census

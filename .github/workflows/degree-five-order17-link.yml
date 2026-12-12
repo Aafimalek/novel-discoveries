@@ -37,3 +37,10 @@ jobs:
           export LEAN_NUM_THREADS=1
           ulimit -v 12582912
           lake env python order17/profile/link_unit.py 1 1 1 "$RUNNER_TEMP/unit1"
+      - name: Reuse the checked pair assertions for ledger index 2
+        working-directory: degree-five-oriented-cliques
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_NUM_THREADS=1
+          ulimit -v 12582912
+          lake env python order17/profile/link_unit.py 2 1 2 "$RUNNER_TEMP/unit1" --share 1 272

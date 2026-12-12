@@ -16,7 +16,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def declarations(index, steps, raw):
+def declarations(index, steps, raw, share=None):
     """Quote the proposed trace and return one check per transition."""
     n = len(steps)
     body = [f"""def program : Program := programAt {index}
@@ -25,6 +25,9 @@ noncomputable def blocks0 : BlocksCNF := [[[positiveConstant]]]
 theorem snap0 : Snapshot program 0 1 names0 blocks0 := initial_snapshot program
 trace_refl programLen : program.length = {n}
 """]
+    donor, skip = share or (None, 0)
+    if share and (not 0 <= donor < 299 or donor == index or not 0 < skip < n):
+        raise ValueError("invalid source index or prefix length")
     checks, joins = [], []
     variables, count = map(int, raw[0].split()[2:])
     if raw[1] != "1 0" or count != len(raw) - 1:
@@ -34,6 +37,21 @@ trace_refl programLen : program.length = {n}
     for i, line in enumerate(steps):
         after, size, *pairs = line.split()
         after, size = int(after), int(size)
+        start = 1 + len(addresses)
+        addresses.extend((n-1-i, j) for j in reversed(range(size)))
+        if i < skip:
+            prev = after
+            if pairs:
+                old = f"names{i+1}"
+            if i + 1 == skip:
+                if old != "names0":
+                    body.append(f"def {old} := Trace{donor}.{old}\n")
+                body.append(f"""noncomputable def blocks{skip} := Trace{donor}.blocks{skip}
+trace_refl common : program.take {skip} = Trace{donor}.program.take {skip}
+theorem snap{skip} : Snapshot program {skip} {prev} {old} blocks{skip} :=
+  reuse_snapshot Trace{donor}.snap{skip} common
+""")
+            continue
         expr = old
         for pair in pairs:
             key, val = pair.split("=")
@@ -43,9 +61,7 @@ trace_refl programLen : program.length = {n}
         if pairs:
             new = f"names{i+1}"
             body.append(f"def {new} : Input → Option Nat := {expr}\n")
-        start = 1 + len(addresses)
         chunk = json.dumps("\n".join(reversed(raw[start:start+size])))
-        addresses.extend((n-1-i, j) for j in reversed(range(size)))
         body.append(f"""trace_clauses rev{i} {chunk}
 noncomputable def blocks{i+1} : BlocksCNF := rev{i} :: blocks{i}
 """)
@@ -62,10 +78,10 @@ noncomputable def blocks{i+1} : BlocksCNF := rev{i} :: blocks{i}
     return "".join(body), addresses, checks, "".join(joins)
 
 
-def modules(index, steps, raw, ids, replay, proof, empty, chunk):
+def modules(index, steps, raw, ids, replay, proof, empty, chunk, share=None):
     if not all(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]*", s) for s in (replay, proof)):
         raise ValueError("bad module or theorem name")
-    body, addresses, checks, joins = declarations(index, steps, raw)
+    body, addresses, checks, joins = declarations(index, steps, raw, share)
     if not all(1 <= k <= len(addresses) for k in ids) or not ids:
         raise ValueError("bad premise list")
     n = len(steps)
@@ -79,15 +95,16 @@ namespace {ns}
 """
     footer = f"end {ns}\n"
     data = f"{stem}Data"
-    yield data, f"import Order17TraceCommands\nimport {replay}\n" + header + body + f"""
+    shared = f"import Order17Link{share[0]}\n" if share else ""
+    yield data, shared + f"import Order17TraceCommands\nimport {replay}\n" + header + body + f"""
 def addresses : List (Nat × Nat) := {[addresses[k-1] for k in ids]}
 theorem occurrences : checkBlocks blocks{n} addresses {proof}.cnf.support.cnf = true :=
   by decide +kernel
 #print axioms occurrences
 """ + footer
     imports = []
-    for i in range(0, n, chunk):
-        name = f"{stem}Steps{i}"
+    for i in range(0, len(checks), chunk):
+        name = f"{stem}Steps{i+n-len(checks)}"
         yield name, f"import {data}\n" + header + "".join(checks[i:i+chunk]) + footer
         imports.append(f"import {name}\n")
     yield stem, "".join(imports) + header + joins + f"""
@@ -98,7 +115,7 @@ theorem refuted : Refuted {index} :=
 """ + footer
 
 
-def check(index, raw, ids, replay, proof, empty, dest, chunk=64):
+def check(index, raw, ids, replay, proof, empty, dest, chunk=64, share=None):
     if chunk <= 0 or not 0 <= index < 299:
         raise ValueError("invalid chunk size or index")
     dest = dest.resolve()
@@ -108,7 +125,7 @@ def check(index, raw, ids, replay, proof, empty, dest, chunk=64):
     paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(dest), *paths]))
     files = modules(index, trace.decode().splitlines(), raw.read_text().splitlines(),
-                    ids, replay, proof, empty, chunk)
+                    ids, replay, proof, empty, chunk, share)
     for name, text in files:
         src = dest / f"{name}.lean"
         src.write_bytes(text.encode())
@@ -132,6 +149,8 @@ if __name__ == "__main__":
     ap.add_argument("empty", type=int, help="empty-clause LRAT id")
     ap.add_argument("dest", type=Path)
     ap.add_argument("--chunk", type=int, default=64)
+    ap.add_argument("--share", type=int, nargs=2, metavar=("INDEX", "STEPS"),
+                    help="import a checked prefix from another linked module")
     args = ap.parse_args()
     check(args.index, args.raw, json.loads(args.ids.read_text()), args.replay, args.proof,
-          args.empty, args.dest, args.chunk)
+          args.empty, args.dest, args.chunk, args.share)

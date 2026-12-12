@@ -28,13 +28,19 @@ order-17 upper bound. It cannot establish the unconditional theorem.
 
 The first unit job has ledger index 1, side 1 and row 1. The dedicated
 [workflow](../../../.github/workflows/degree-five-order17-link.yml)
-runs a single replay with a four-hour deadline and 12 GiB virtual
+runs two replays with a four-hour deadline and 12 GiB virtual
 memory limit. Keep the build directory outside the checkout.
 
 ```sh
 build=$(mktemp -d)
 lake env python order17/profile/link_unit.py 1 1 1 "$build"
+lake env python order17/profile/link_unit.py 2 1 2 "$build" --share 1 272
 ```
+
+The second invocation imports the first 272 checked steps from index 1.
+Lean checks equality of the two source prefixes before `reuse_snapshot`
+transfers the state. A shared prefix does not discharge the second
+row's own occurrence check or any remaining transitions.
 
 The script regenerates and checks the raw unit proof before invoking
 `link_ledger.py`. For other proofs, keep the output of

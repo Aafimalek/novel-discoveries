@@ -15,14 +15,18 @@ def main():
     parser.add_argument("side", type=int)
     parser.add_argument("row", type=int)
     parser.add_argument("dest", type=Path)
+    parser.add_argument("--share", type=int, nargs=2, metavar=("INDEX", "STEPS"),
+                        help="import a checked prefix from another linked module")
     args = parser.parse_args()
     dest = args.dest.resolve()
-    dest.mkdir(parents=True, exist_ok=True)
-    _, ids, empty = prepare_unit(dest, args.side, args.row)
-    (dest / "input-ids.json").write_bytes(json.dumps(ids).encode())
     proof = f"unitInput{args.index}"
-    replay(dest / "core.cnf", dest / "core.lrat", proof, 1, dest / "raw.cnf", dest)
-    link(args.index, dest / "raw.cnf", ids, f"Order17_{proof}_Block0", proof, empty, dest)
+    inputs = dest / proof
+    inputs.mkdir(parents=True, exist_ok=True)
+    _, ids, empty = prepare_unit(inputs, args.side, args.row)
+    (inputs / "input-ids.json").write_bytes(json.dumps(ids).encode())
+    replay(inputs / "core.cnf", inputs / "core.lrat", proof, 1, inputs / "raw.cnf", dest)
+    link(args.index, inputs / "raw.cnf", ids, f"Order17_{proof}_Block0", proof, empty, dest,
+         share=args.share)
 
 
 if __name__ == "__main__":
