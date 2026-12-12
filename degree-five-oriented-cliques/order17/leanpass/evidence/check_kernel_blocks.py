@@ -10,6 +10,40 @@ import subprocess
 import tempfile
 
 
+def proof_blocks(path, block_size):
+    """Import only prior additions referenced by this block of a compact proof.
+
+    The Lean command resolves each imported ID to its already checked
+    theorem. Its type enforces the original formula and the exact clause.
+    For proofs with deletions retain the original replay order.
+    """
+    with path.open("rb") as stream:
+        lines = [line for line in stream if line.strip()]
+    if any(line.split(None, 2)[1] == b"d" for line in lines):
+        return
+    prior = {}
+    for first in range(0, len(lines), block_size):
+        current = lines[first:first + block_size]
+        needed = set()
+        new = {}
+        for line in current:
+            fields = line.split()
+            idx = int(fields[0])
+            if idx in prior or idx in new or fields[-1] != b"0":
+                raise ValueError(f"invalid proof addition {idx}")
+            end = fields.index(b"0", 1)
+            new[idx] = b" ".join(fields[:end + 1]) + b" 0\n"
+            for hint in fields[end + 1:-1]:
+                ref = abs(int(hint))
+                if ref in prior:
+                    needed.add(ref)
+        if prior and not needed:
+            # A nonzero offset tells the command to import the existing context.
+            needed.add(next(iter(prior)))
+        yield len(needed), b"".join(prior[i] for i in sorted(needed)) + b"".join(current)
+        prior.update(new)
+
+
 def check(cnf, lrat, name, block_size, raw=None, output=None):
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
         raise ValueError("invalid Lean theorem name")
@@ -36,11 +70,18 @@ def check(cnf, lrat, name, block_size, raw=None, output=None):
             ids = json.loads(cnf.with_name("input-ids.json").read_text())
             (build / f"{name}_ids.txt").write_text("\n".join(map(str, ids)), newline="\n")
         previous = "Order17KernelRup"
+        blocks = proof_blocks(lrat, block_size)
         for idx, first in enumerate(range(0, additions, block_size)):
             stop = min(first + block_size, additions)
             module = f"Order17_{name}_Block{idx}"
             audit = f"#print axioms {name}\n" if stop == additions else ""
-            command = f"factored_order17_block {name} {first} {stop}"
+            block = next(blocks, None)
+            offset = first
+            if block is not None:
+                offset, data = block
+                lrat_path = f"{module}.lrat"
+                (build / lrat_path).write_bytes(data)
+            command = f"factored_order17_block {name} {offset} {offset + stop - first}"
             args = f'(include_str "{cnf_path}") (include_str "{lrat_path}")'
             if raw is not None and first == 0:
                 command = f"factored_order17_raw {name} {stop}"

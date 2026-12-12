@@ -12,19 +12,36 @@ jobs:
   earlier:
     if: github.repository == 'Aafimalek/novel-discoveries'
     runs-on: ubuntu-24.04
-    timeout-minutes: 340
+    timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 5
       matrix:
-        stage: [pilot, cube]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        # The other 56 entries passed run 48781869850. Separate the
+        # remaining branches so each proof has its own time budget.
         include:
-          - {stage: cube, shard: 8}
-          - {stage: cube, shard: 9}
-          - {stage: cube, shard: 10}
-          - {stage: cube, shard: 11}
-          - {stage: cube, shard: 12}
+          - {stage: pilot, shard: 6, branch: pilot_2_40_1}
+          - {stage: pilot, shard: 4, branch: pilot_2_49_2}
+          - {stage: pilot, shard: 6, branch: pilot_2_87_2}
+          - {stage: pilot, shard: 4, branch: pilot_2_115_3}
+          - {stage: pilot, shard: 6, branch: pilot_2_124_1}
+          - {stage: cube, shard: 6, branch: cube_2_7_0_0}
+          - {stage: cube, shard: 7, branch: cube_2_7_0_1}
+          - {stage: cube, shard: 10, branch: cube_2_7_1_0}
+          - {stage: cube, shard: 11, branch: cube_2_7_1_1}
+          - {stage: cube, shard: 12, branch: cube_2_7_1_2}
+          - {stage: cube, shard: 0, branch: cube_2_7_1_3}
+          - {stage: cube, shard: 1, branch: cube_2_7_2_0}
+          - {stage: cube, shard: 2, branch: cube_2_7_2_1}
+          - {stage: cube, shard: 3, branch: cube_2_7_2_2}
+          - {stage: cube, shard: 4, branch: cube_2_7_2_3}
+          - {stage: cube, shard: 6, branch: cube_2_8_1_1}
+          - {stage: cube, shard: 7, branch: cube_2_8_2_0}
+          - {stage: cube, shard: 8, branch: cube_2_8_2_1}
+          - {stage: cube, shard: 9, branch: cube_2_28_1_0}
+          - {stage: cube, shard: 10, branch: cube_2_28_1_1}
+          - {stage: cube, shard: 11, branch: cube_2_28_2_0}
+          - {stage: cube, shard: 12, branch: cube_2_28_2_1}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -48,8 +65,9 @@ jobs:
         env:
           PYTHONPATH: order17/leanpass/evidence:order17/hard:order17/hosted:order17
           STAGE: ${{ matrix.stage }}
+          BRANCH: ${{ matrix.branch }}
           SHARD: ${{ matrix.shard }}
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           lake env python -u order17/leanpass/evidence/check_earlier_archive.py "$STAGE" "$SHARD" \
-            "$GITHUB_WORKSPACE/earlier-archive" "$RUNNER_TEMP/earlier-replay"
+            "$GITHUB_WORKSPACE/earlier-archive" "$RUNNER_TEMP/earlier-replay" --branch "$BRANCH"

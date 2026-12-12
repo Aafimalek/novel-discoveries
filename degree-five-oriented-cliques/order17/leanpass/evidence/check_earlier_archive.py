@@ -71,7 +71,7 @@ def verify(stage, branch, row, record, archive, scratch):
             raise ValueError(f"regenerated formula hash differs for {branch}")
         del symbols, clauses, source
         name = f"{stage}_" + "_".join(map(str, branch))
-        check(dest / "core.cnf", dest / "core.lrat", name, 750, raw)
+        check(dest / "core.cnf", dest / "core.lrat", name, 3000, raw)
 
 
 def main():
@@ -80,9 +80,14 @@ def main():
     parser.add_argument("shard", type=int)
     parser.add_argument("archive", type=Path)
     parser.add_argument("scratch", type=Path)
+    parser.add_argument("--branch", help="verify a single named branch from the given shard")
     args = parser.parse_args()
     args.scratch.mkdir(parents=True, exist_ok=True)
     rows = entries(args.stage, args.shard, args.archive)
+    if args.branch:
+        rows = [r for r in rows if args.stage + "_" + "_".join(map(str, r[0])) == args.branch]
+        if len(rows) != 1:
+            parser.error("branch missing from shard")
     for branch, row, record in rows:
         verify(args.stage, branch, row, record, args.archive, args.scratch)
     print(f"Kernel-checked {len(rows)} complete {args.stage} formulas in shard {args.shard}")
