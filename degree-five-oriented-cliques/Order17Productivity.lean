@@ -65,8 +65,8 @@ theorem productivity_count (B : Fin 17 → Fin 17 → Bool) (h : Oclique B)
 
 /-- The two bounds used by the strengthened-search productivity rules.
 The sharper residual bound subtracts the actual anchor pair at this vertex. -/
-theorem productivity_bounds {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2)
-    (p : PinnedRow B s row) (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) {v : Fin 17} (hv : v ≠ 0) :
+theorem productivity_bounds {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2)
+    (p : PinnedRow B s row sorted) (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) {v : Fin 17} (hv : v ≠ 0) :
     let n : ℤ := (productivityBits B v).countP id
     let global := 6 - ((s : ℤ)-2)^2 - 2 * (rowFlags row + exteriorFlags B)
     (6 ≤ n ∧ n ≤ 6+global) ∧

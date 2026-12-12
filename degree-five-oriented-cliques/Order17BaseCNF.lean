@@ -10,6 +10,7 @@ inductive Input where
   | arc (u v : Fin 17)
   | flag (j : Fin 12)
   | degree (eq incoming : Bool) (v : Fin 17) (k : Nat) (sign : Bool)
+  | extra (u v : Fin 17) (k : Nat) (sign : Bool)
   deriving DecidableEq
 
 def rawOps : BaseOps (Signal Input) where
@@ -34,6 +35,7 @@ def graphInput (B : Fin 17 → Fin 17 → Bool) : Input → Bool
   | .arc u v => B u v
   | .flag j => (graphOps B).flag j
   | .degree eq incoming v k sign => degreeTest B eq incoming v k == sign
+  | .extra u v k sign => decide ((k : ℤ) ≤ r B u v) == sign
 
 theorem map_rel {xs : List ι} {R : α → β → Prop} (f : ι → α) (g : ι → β)
     (h : ∀ i, R (f i) (g i)) : List.Forall₂ R (xs.map f) (xs.map g) := by
@@ -156,7 +158,7 @@ theorem formula_rel (B : Fin 17 → Fin 17 → Bool) (s : Nat) (row : CaseRow) :
     · by_cases hj : j.val > 0
       · simp only [hj,dif_pos,if_true]
         by_cases same : maskAt row ⟨j.val-1, by omega⟩ = maskAt row j <;>
-          simp only [same,if_true,if_false,outList] <;> relateBaseOps
+          simp only [true_and,same,if_true,if_false,outList] <;> relateBaseOps
       · simp only [hj,dif_neg,if_false]
         exact .nil
 

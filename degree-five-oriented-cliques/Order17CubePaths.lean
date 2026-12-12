@@ -1,4 +1,4 @@
-import Order17AnchorRepeats
+import Order17BaseAssertions
 
 open Finset
 

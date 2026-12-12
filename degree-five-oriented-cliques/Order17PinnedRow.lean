@@ -15,7 +15,7 @@ private theorem label_near (i : Fin 4) : labels (.inl (.inr i)) = anchorNeighbor
 private theorem label_out (j : Fin 12) : labels (.inr j) = outsideLabel j := by
   fin_cases j <;> rfl
 
-private theorem extend_blocks (P : Equiv.Perm (Fin 4)) (J : Equiv.Perm (Fin 12)) :
+theorem extend_blocks (P : Equiv.Perm (Fin 4)) (J : Equiv.Perm (Fin 12)) :
     ∃ F : Equiv.Perm (Fin 17), F 0 = 0 ∧
       (∀ i, F (anchorNeighbor i) = anchorNeighbor (P i)) ∧
       (∀ j, F (outsideLabel j) = outsideLabel (J j)) := by
@@ -27,13 +27,13 @@ private theorem extend_blocks (P : Equiv.Perm (Fin 4)) (J : Equiv.Perm (Fin 12))
     fun j => by rw [←label_out,←label_out,hf]; rfl⟩
 
 /-- Graph-level pins used by the original numbered base and strengthened formulas. -/
-structure PinnedRow (B : Fin 17 → Fin 17 → Bool) (s : Nat) (row : CaseRow) : Prop where
+structure PinnedRow (B : Fin 17 → Fin 17 → Bool) (s : Nat) (row : CaseRow) (sorted : Bool := true) : Prop where
   anchorOut : ∀ x, B 0 x = decide (0 < x.val ∧ x.val ≤ s)
   anchorIn : ∀ x, B x 0 = decide (s < x.val ∧ x.val ≤ 4)
   arcs : ∀ i j, i ≠ j → B (anchorNeighbor i) (anchorNeighbor j) = decide ((i,j) ∈ row.edges)
   directions : ∀ i, continuationDegree B s i = row.degrees i
   masks : List.ofFn (fun j => maskCode B s (outsideLabel j)) = row.masks
-  ties : ∀ i j, i ≤ j → maskCode B s (outsideLabel i) = maskCode B s (outsideLabel j) →
+  ties : sorted = true → ∀ i j, i ≤ j → maskCode B s (outsideLabel i) = maskCode B s (outsideLabel j) →
     outD B (outsideLabel i) ≤ outD B (outsideLabel j)
 
 theorem order17_pinned_row {V : Type*} [Fintype V] [DecidableEq V]
@@ -122,7 +122,7 @@ theorem order17_pinned_row {V : Type*} [Fintype V] [DecidableEq V]
     simp only [continuationDegree,(degrees_relabel B F _).1,(degrees_relabel B F _).2,
       hNear,P.symm_apply_apply,hdir,C]
   · simpa only [maskEq,maskPerm_val,original] using hrows
-  · intro i j hij he
+  · intro _ i j hij he
     rw [maskEq,maskEq,Fin.val_inj,(maskPerm hs h.relabel).injective.eq_iff] at he
     rw [(degrees_relabel B F _).1,(degrees_relabel B F _).1,hOut,hOut]
     exact horder i j hij (congrArg Fin.val he)

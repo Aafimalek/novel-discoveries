@@ -44,7 +44,7 @@ theorem surplusExtra_rel (B s row z total) : List.Forall₂ (Agrees B)
     · exact .nil
     · exact .cons (exact_rel _ (repeatList_rel _ _)) .nil
 
-theorem surplusExtra_true {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+theorem surplusExtra_true {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) {z : SearchBranch}
     (hf : z.flags = rowFlags row + exteriorFlags B) (hc : graphHistogram B ∈ z.allowed)
     (total : Bool) : ∀ x ∈ surplusExtra (graphOps B) (degreeTest B) s row z total, x = true := by
@@ -80,7 +80,7 @@ theorem surplusExtra_true {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : 
       rw [Int.toNat_of_nonneg hn,he]
 
 def surplusProgram (s : Nat) (row : CaseRow) (z : SearchBranch) :=
-  tight rawOps s row ++ surplusTests.map defineTest ++ surplusExtra rawOps rawTests s row z true
+  tight rawOps s row true ++ surplusTests.map defineTest ++ surplusExtra rawOps rawTests s row z true
 
 def surplusCNF (s : Nat) (row : CaseRow) (z : SearchBranch) := compile (surplusProgram s row z)
 
@@ -90,7 +90,7 @@ theorem surplusCNF_sat {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : Pin
     (hf : z.flags = rowFlags row + exteriorFlags B) (hc : graphHistogram B ∈ z.allowed) :
     ∃ a, (surplusCNF s row z).Sat a := by
   have hdr := map_rel (xs := surplusTests) defineTest (fun _ => true) (defineTest_rel h)
-  apply compile_sat (append_rel (append_rel (tight_rel B s row) hdr) (surplusExtra_rel B s row z true))
+  apply compile_sat (append_rel (append_rel (tight_rel B s row true) hdr) (surplusExtra_rel B s row z true))
   intro x hx
   simp only [List.mem_append,List.mem_map] at hx
   rcases hx with ((hx | ⟨_,_,rfl⟩) | hx)

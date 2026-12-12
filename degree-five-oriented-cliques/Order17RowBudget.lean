@@ -13,12 +13,12 @@ def exteriorFlags (B : Fin 17 → Fin 17 → Bool) : ℤ :=
 
 def rowFlags (row : CaseRow) : ℤ := ∑ i, extreme (row.degrees i)
 
-theorem PinnedRow.anchor_degrees {B s row} (p : PinnedRow B s row) (hs : s = 1 ∨ s = 2) :
+theorem PinnedRow.anchor_degrees {B s row sorted} (p : PinnedRow B s row sorted) (hs : s = 1 ∨ s = 2) :
     outD B 0 = s ∧ inD B 0 = 4 - (s : ℤ) := by
   simp only [outD,inD,a,p.anchorOut,p.anchorIn]
   rcases hs with rfl | rfl <;> decide
 
-theorem row_flags_exact {B s row} (p : PinnedRow B s row)
+theorem row_flags_exact {B s row sorted} (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
     (((univ.erase 0).filter (fun x => outD B x = 1 ∨ outD B x = 4)).card : ℤ) =
       rowFlags row + exteriorFlags B := by
@@ -50,7 +50,7 @@ theorem row_flags_exact {B s row} (p : PinnedRow B s row)
 
 /-- The exterior Boolean flag budget of the base row and the exact
 residual cap used when the strengthened formula fixes the flag count. -/
-theorem row_budget {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+theorem row_budget {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
     exteriorFlags B ≤ 3 - (if s = 1 then 1 else 0) - rowFlags row ∧
     pairSum (univ.erase 0) (routeSurplus B) =

@@ -17,7 +17,7 @@ instance (s row t) : Decidable (sharpUpper s row t) := by
   unfold sharpUpper
   infer_instance
 
-private theorem adjacent_sum {B s row} (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+theorem adjacent_sum {B s row sorted} (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
     (∑ x, discrepancy B x * (a B x 0 + a B 0 x)) = ∑ i, nearDelta s row i := by
   have near (i : Fin 4) : a B (anchorNeighbor i) 0 + a B 0 (anchorNeighbor i) = 1 := by
@@ -31,7 +31,7 @@ private theorem adjacent_sum {B s row} (hs : s = 1 ∨ s = 2) (p : PinnedRow B s
   rw [sum_anchor_blocks]
   simp only [zero,near,far,p.delta hd,mul_one,add_zero,mul_zero,sum_const_zero,zero_add]
 
-private theorem ordered_weight {B s row} (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+private theorem ordered_weight {B s row sorted} (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
     (∑ x, ∑ y, (discrepancy B x + discrepancy B y) * routeSurplus B x y) =
       weightTarget s row := by
@@ -45,8 +45,8 @@ private theorem ordered_weight {B s row} (hs : s = 1 ∨ s = 2) (p : PinnedRow B
   rw [sum_comm]
   exact sum_congr rfl fun x _ => sum_congr rfl fun y _ => by rw [routeSurplus_symm B y x]
 
-private theorem delta_bound {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2)
-    (p : PinnedRow B s row) (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) (x) :
+private theorem delta_bound {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2)
+    (p : PinnedRow B s row sorted) (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) (x) :
     -3 ≤ discrepancy B x ∧ discrepancy B x ≤ 3 ∧
     (sharpUpper s row (hist B 4) → x ≠ 1 → discrepancy B x ≤ 1) := by
   have ho := order17_positive_out B h (by simp) (p.maxDegree hs hd) x
@@ -81,8 +81,8 @@ private theorem delta_bound {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2)
 
 /-- Each ordered repeat contributes a weight in [-6,6]. When only vertex
 one can have discrepancy three, distinct endpoints give an upper bound of four. -/
-theorem weight_bounds {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2)
-    (p : PinnedRow B s row) (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
+theorem weight_bounds {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2)
+    (p : PinnedRow B s row sorted) (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
     let n := twiceBudget s (rowFlags row + exteriorFlags B)
     (-6) * n ≤ weightTarget s row ∧
       weightTarget s row ≤ (if sharpUpper s row (hist B 4) then 4 else 6) * n := by

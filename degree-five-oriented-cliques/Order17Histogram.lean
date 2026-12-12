@@ -17,7 +17,7 @@ theorem hist_nonneg (B k) : 0 ≤ hist B k := by
   intro j _
   split <;> decide
 
-theorem PinnedRow.delta {B s row} (p : PinnedRow B s row)
+theorem PinnedRow.delta {B s row sorted} (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) (i : Fin 4) :
     discrepancy B (anchorNeighbor i) = nearDelta s row i := by
   have hn : anchorNeighbor i ≠ 0 := by
@@ -28,20 +28,20 @@ theorem PinnedRow.delta {B s row} (p : PinnedRow B s row)
   simp only [continuationDegree]
   split <;> omega
 
-theorem PinnedRow.maxDegree {B s row} (p : PinnedRow B s row) (hs : s = 1 ∨ s = 2)
+theorem PinnedRow.maxDegree {B s row sorted} (p : PinnedRow B s row sorted) (hs : s = 1 ∨ s = 2)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) (x) : outD B x + inD B x ≤ 5 := by
   obtain ⟨ho,hi⟩ := p.anchor_degrees hs
   by_cases hx : x = 0
   · subst x; omega
   · rw [hd _ hx]
 
-theorem PinnedRow.anchor_delta {B s row} (p : PinnedRow B s row) (hs : s = 1 ∨ s = 2) :
+theorem PinnedRow.anchor_delta {B s row sorted} (p : PinnedRow B s row sorted) (hs : s = 1 ∨ s = 2) :
     discrepancy B 0 = anchorDelta s := by
   obtain ⟨ho,hi⟩ := p.anchor_degrees hs
   unfold discrepancy anchorDelta
   omega
 
-theorem histogram_exact {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+theorem histogram_exact {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
     hist B 1 + hist B 2 + hist B 3 + hist B 4 = 12 ∧
     exteriorFlags B = hist B 1 + hist B 4 ∧

@@ -15,7 +15,7 @@ def rowBit (s : Nat) (row : CaseRow) (v : Fin 17) (i : Fin 4) : Bool :=
 def anchorRepeats (s : Nat) (row : CaseRow) (v : Fin 17) : ℤ :=
   (∑ i, if rowBit s row v i then (1 : ℤ) else 0) - if v.val ≤ 4 then 0 else 1
 
-theorem rowBit_correct {B s row} (h : Oclique B) (p : PinnedRow B s row)
+theorem rowBit_correct {B s row sorted} (h : Oclique B) (p : PinnedRow B s row sorted)
     {v : Fin 17} (hv : v ≠ 0) (i) : rowBit s row v i = continuationBit B s v i := by
   have hpos := Fin.pos_iff_ne_zero.mpr hv
   unfold rowBit
@@ -38,7 +38,7 @@ theorem rowBit_correct {B s row} (h : Oclique B) (p : PinnedRow B s row)
         simp [j.isLt]
       rw [he,hm,maskCode_testBit]
 
-theorem anchorRepeats_exact {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+theorem anchorRepeats_exact {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     {v : Fin 17} (hv : v ≠ 0) : anchorRepeats s row v = routeSurplus B v 0 := by
   have near (i : Fin 4) :
       a B 0 (anchorNeighbor i) * a B (anchorNeighbor i) v +

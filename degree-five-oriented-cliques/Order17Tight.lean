@@ -7,7 +7,7 @@ namespace DegreeFiveOClique.Census
 def residual (s : Nat) (row : CaseRow) (b : ℤ) : ℤ :=
   6 - ((s : ℤ)-2)^2 - 2*b - ((∑ i, row.degrees i)-12)
 
-theorem residual_exact {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+theorem residual_exact {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
     residual s row (rowFlags row + exteriorFlags B) = pairSum (univ.erase 0) (routeSurplus B) ∧
     residual s row (rowFlags row + exteriorFlags B) = repeatCap B s ∧
@@ -29,7 +29,7 @@ theorem residual_exact {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : Pin
 def tightPair (o : BaseOps α) (cap : ℤ) (u v : Fin 17) :=
   basePair o u v ++ if u = 0 then [] else [o.atMost (1+cap).toNat (routeBits o u v)]
 
-def tight (o : BaseOps α) (s : Nat) (row : CaseRow) :=
+def tight (o : BaseOps α) (s : Nat) (row : CaseRow) (sorted : Bool) :=
   let cap := residual s row (rowFlags row)
   PairCNF.pairs.flatMap (fun (i,j) => tightPair o cap i j) ++
   (List.finRange 4).flatMap (nearAssertions o s row) ++
@@ -37,11 +37,11 @@ def tight (o : BaseOps α) (s : Nat) (row : CaseRow) :=
   ((List.finRange 17).filter (· != 0)).flatMap (anchorPins o s) ++
   [o.atMost (cap / 2).toNat (List.ofFn o.flag)] ++
   (List.finRange 4).flatMap (insidePins o row) ++
-  (List.finRange 12).flatMap (columnPins o s row)
+  (List.finRange 12).flatMap (columnPins o s row sorted)
 
-theorem tight_true {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+theorem tight_true {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
-    ∀ x ∈ tight (graphOps B) s row, x = true := by
+    ∀ x ∈ tight (graphOps B) s row sorted, x = true := by
   intro x hx
   have base := baseAssertions_true h hs p hd x
   simp only [tight,baseAssertions,List.mem_append,List.mem_singleton] at hx base
@@ -76,8 +76,8 @@ theorem tight_true {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedR
   · exact base (.inr hm)
 
 set_option maxHeartbeats 1000000 in
-theorem tight_rel (B s row) : List.Forall₂ (Agrees B)
-    (tight rawOps s row) (tight (graphOps B) s row) := by
+theorem tight_rel (B s row sorted) : List.Forall₂ (Agrees B)
+    (tight rawOps s row sorted) (tight (graphOps B) s row sorted) := by
   unfold tight
   refine append_rel (append_rel (append_rel (append_rel (append_rel (append_rel ?_ ?_) ?_) ?_) ?_) ?_) ?_
   · apply flat_rel
@@ -110,8 +110,8 @@ theorem tight_rel (B s row) : List.Forall₂ (Agrees B)
       by_cases h : (anchorNeighbor i).val ≤ s <;> simp only [h,if_true,if_false] <;> relateBaseOps
     · by_cases hj : j.val > 0
       · simp only [hj,dif_pos,if_true]
-        by_cases same : maskAt row ⟨j.val-1, by omega⟩ = maskAt row j <;>
-          simp only [same,if_true,if_false,outList] <;> relateBaseOps
+        by_cases same : sorted = true ∧ maskAt row ⟨j.val-1, by omega⟩ = maskAt row j <;>
+          simp only [same,true_and,if_true,if_false,outList] <;> relateBaseOps
       · simp only [hj,dif_neg,if_false]
         exact .nil
 

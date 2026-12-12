@@ -49,25 +49,25 @@ def insidePins (o : BaseOps α) (r : CaseRow) (i : Fin 4) :=
 
 def maskAt (r : CaseRow) (j : Fin 12) := r.masks[j.val]?.getD 0
 
-def columnPins (o : BaseOps α) (s : Nat) (r : CaseRow) (j : Fin 12) :=
+def columnPins (o : BaseOps α) (s : Nat) (r : CaseRow) (sorted : Bool) (j : Fin 12) :=
   let v := outsideLabel j
   let pins := (List.finRange 4).map fun i =>
     let u := anchorNeighbor i
     pin o (if u.val ≤ s then o.arc u v else o.arc v u) ((maskAt r j).testBit i.val)
   pins ++ (if j.val > 0 then
     let prev : Fin 12 := ⟨j.val-1, by omega⟩
-    if maskAt r prev = maskAt r j then
+    if sorted = true ∧ maskAt r prev = maskAt r j then
       [2,3,4].map fun k => o.implies (o.atLeast k (outList o (outsideLabel prev))) (o.atLeast k (outList o v))
     else [] else [])
 
-def baseAssertions (o : BaseOps α) (s : Nat) (r : CaseRow) :=
+def baseAssertions (o : BaseOps α) (s : Nat) (r : CaseRow) (sorted : Bool := true) :=
   PairCNF.pairs.flatMap (fun (i,j) => basePair o i j) ++
   (List.finRange 4).flatMap (nearAssertions o s r) ++
   (List.finRange 12).flatMap (farAssertions o) ++
   ((List.finRange 17).filter (· != 0)).flatMap (anchorPins o s) ++
   [o.atMost (3 - (if s = 1 then 1 else 0) - rowFlags r).toNat (List.ofFn o.flag)] ++
   (List.finRange 4).flatMap (insidePins o r) ++
-  (List.finRange 12).flatMap (columnPins o s r)
+  (List.finRange 12).flatMap (columnPins o s r sorted)
 
 def graphOps (B : Fin 17 → Fin 17 → Bool) : BaseOps Bool where
   arc := B
@@ -95,9 +95,9 @@ theorem flag_count {n} (f : Fin n → ℤ) :
 private theorem pin_true (B : Fin 17 → Fin 17 → Bool) (b : Bool) : pin (graphOps B) b b = true := by
   cases b <;> rfl
 
-theorem baseAssertions_true {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row)
+theorem baseAssertions_true {B s row sorted} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p : PinnedRow B s row sorted)
     (hd : ∀ v, v ≠ 0 → outD B v + inD B v = 5) :
-    ∀ x ∈ baseAssertions (graphOps B) s row, x = true := by
+    ∀ x ∈ baseAssertions (graphOps B) s row sorted, x = true := by
   let o := graphOps B
   have outc (v) : ((outList o v).countP id : ℤ) = outD B v :=
     semidegreeBits_count (B v) v (h.1 v)
@@ -171,7 +171,7 @@ theorem baseAssertions_true {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p 
     have hn : i ≠ j := Ne.symm (by simpa using (List.mem_filter.mp hj).2)
     change pin (graphOps B) (B (anchorNeighbor i) (anchorNeighbor j)) _ = true
     rw [p.arcs i j hn]; exact pin_true B _
-  · change x ∈ columnPins o s row j at hx
+  · change x ∈ columnPins o s row sorted j at hx
     simp only [columnPins,List.mem_append] at hx
     rcases hx with hm | ht
     · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hm
@@ -180,9 +180,10 @@ theorem baseAssertions_true {B s row} (h : Oclique B) (hs : s = 1 ∨ s = 2) (p 
     · split at ht <;> try contradiction
       split at ht <;> try contradiction
       rename_i heq
+      obtain ⟨hsort,heq⟩ := heq
       obtain ⟨k,_,rfl⟩ := List.mem_map.mp ht
       rw [mask,mask] at heq
-      have hb := p.ties _ _ (by change j.val-1 ≤ j.val; omega) heq
+      have hb := p.ties hsort _ _ (by change j.val-1 ≤ j.val; omega) heq
       have hc := outc (outsideLabel (⟨j.val-1, by omega⟩ : Fin 12))
       have hc' := outc (outsideLabel j)
       change (!decide (k ≤ (outList o _).countP id) || decide (k ≤ (outList o _).countP id)) = true
