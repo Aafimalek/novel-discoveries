@@ -93,9 +93,16 @@ from 12 December 2026.
    `lake env python order17/profile/check_search_cnf.py surplus` and
    `lake env python order17/profile/check_search_cnf.py cube`.
    The commands compare 68 and 26 formulas respectively.
-3. Identify each generated Lean formula with the exact certificate
-   input inside Lean and assemble the refutations by row, branch and cube.
-   Keep the external DIMACS equality checks as reproducibility evidence.
+3. Connect the kernel refutations to the generated ledger formulas.
+   `Order17Support.lean` proves it suffices to check the occurrence
+   of every selected premise and discards intervening DIMACS rows.
+   Run `lake env python order17/profile/check_support.py` for the (1,1)
+   smoke test. The compact 146-clause refutation and two negative tests
+   passed. `supportConditional` still takes an occurrence premise for
+   `baseCNF 1 table1[1]`. This is the first concrete linkage gap.
+   A direct kernel comparison of the two full CNFs exceeded local
+   memory. Keep the external DIMACS comparisons as reproducibility
+   evidence only.
 4. Compose the exhaustive exclusion with `upper17`, rebuild in a fresh
    checkout, and run `#print axioms` on the unconditional `upper16`.
 

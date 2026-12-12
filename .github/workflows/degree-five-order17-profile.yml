@@ -65,6 +65,7 @@ jobs:
           lake env python order17/profile/check_search_cnf.py strong
           lake env python order17/profile/check_search_cnf.py surplus
           lake env python order17/profile/check_search_cnf.py cube
+          lake env python order17/profile/check_support.py
           grep -F 'covered_cube_sat' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_ledger_sat' "$RUNNER_TEMP/profile.log"
           grep -F 'bound_of_ledger_unsat' "$RUNNER_TEMP/profile.log"
