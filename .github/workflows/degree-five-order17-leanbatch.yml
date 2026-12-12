@@ -1,0 +1,85 @@
+name: Order-17 Lean unit batch and non-unit resolution pilot
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-leanbatch.yml'
+      - 'degree-five-oriented-cliques/order17/leanbatch/**'
+permissions:
+  contents: read
+concurrency:
+  group: degree-five-order17-leanbatch
+  cancel-in-progress: true
+jobs:
+  unit-cores:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        working-directory: degree-five-oriented-cliques
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lean" --version
+      - name: Generate and kernel-check the exact shard of unit-refutation cores
+        working-directory: degree-five-oriented-cliques
+        env:
+          SHARD: ${{ matrix.shard }}
+          PYTHONPATH: order17/close:order17
+        run: |
+          mkdir -p "$RUNNER_TEMP/unit"
+          python order17/leanbatch/make_batch.py "$SHARD" 8 "$RUNNER_TEMP/unit"
+          bad=0
+          for f in "$RUNNER_TEMP/unit/"*.lean; do
+            name="$(basename "$f" .lean)"
+            if "$HOME/.elan/bin/lean" "$f" > "$RUNNER_TEMP/$name.log" 2>&1 &&
+              grep -q 'depends on axioms:' "$RUNNER_TEMP/$name.log" &&
+              ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/$name.log"; then
+              cat "$RUNNER_TEMP/$name.log"
+              echo "KERNEL-VERIFIED $name"
+            else
+              cat "$RUNNER_TEMP/$name.log"
+              echo "KERNEL-FAILED $name"
+              bad=1
+            fi
+          done
+          exit "$bad"
+      - name: Prove UNSAT of the complete original unit-branch formulas
+        working-directory: degree-five-oriented-cliques
+        env:
+          SHARD: ${{ matrix.shard }}
+          PYTHONPATH: order17/leanpass/evidence:order17/close:order17
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get Mathlib.Tactic.Sat.FromLRAT
+          lake build Order17KernelRup
+          lake env python order17/leanbatch/check_raw_units.py "$SHARD" 8 "$RUNNER_TEMP/raw-units"
+  resolution:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        working-directory: degree-five-oriented-cliques
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lean" --version
+      - name: Check raw-CNF resolution core and audit axioms
+        working-directory: degree-five-oriented-cliques
+        run: |
+          set -o pipefail
+          python order17/leanbatch/make_resolution.py order17/leanbatch/raw-1-29-core.json "$RUNNER_TEMP/NonUnitCore.lean"
+          "$HOME/.elan/bin/lean" "$RUNNER_TEMP/NonUnitCore.lean" | tee "$RUNNER_TEMP/resolution.log"
+          grep -F 'checkedNonUnitCore' "$RUNNER_TEMP/resolution.log"
+          ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/resolution.log"

@@ -1,0 +1,99 @@
+name: Order-17 Lean graph profile and CNF gate checks
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-profile.yml'
+      - 'degree-five-oriented-cliques/order17/profile/**'
+      - 'degree-five-oriented-cliques/Order17*.lean'
+permissions:
+  contents: read
+concurrency:
+  group: order17-profile-proof
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain and check gate semantics
+        working-directory: degree-five-oriented-cliques
+        run: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lean" order17/profile/OrGate.lean | tee "$RUNNER_TEMP/or-gate.log"
+          grep -F 'orGate_sat' "$RUNNER_TEMP/or-gate.log"
+          ! grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/or-gate.log"
+  profile:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean and mathlib toolchain
+        working-directory: degree-five-oriented-cliques
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          sha256sum -c order17/leanpass/SHA256SUMS
+          lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
+      - name: Build and audit the order-17 reductions
+        working-directory: degree-five-oriented-cliques
+        run: |
+          set -o pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_NUM_THREADS=2
+          python order17/leanpass/evidence/make_case_table.py "$RUNNER_TEMP/census.lean"
+          cmp "$RUNNER_TEMP/census.lean" Order17NumberedCases.lean
+          python order17/profile/make_row_plans.py "$RUNNER_TEMP/plans.lean"
+          cmp "$RUNNER_TEMP/plans.lean" Order17Plans.lean
+          python order17/profile/make_cube_cover.py "$RUNNER_TEMP/cubes.lean"
+          cmp "$RUNNER_TEMP/cubes.lean" Order17CubeData.lean
+          lake build | tee "$RUNNER_TEMP/profile.log"
+          lake env lean --run order17/leanpass/evidence/ExportPairCNF.lean > "$RUNNER_TEMP/pairs.cnf"
+          PYTHONPATH=order17 python order17/leanpass/evidence/check_pair_prefix.py "$RUNNER_TEMP/pairs.cnf"
+          lake env lean --run order17/leanpass/evidence/ExportBaseAssertions.lean > "$RUNNER_TEMP/base.smt2"
+          PYTHONPATH=order17 python order17/leanpass/evidence/check_base_assertions.py "$RUNNER_TEMP/base.smt2"
+          PYTHONPATH=order17 lake env python order17/leanpass/evidence/check_base_cnf.py
+          lake env python order17/profile/check_search_cnf.py strong
+          lake env python order17/profile/check_search_cnf.py surplus
+          lake env python order17/profile/check_search_cnf.py cube
+          lake env python order17/profile/check_support.py
+          lake env lean --run order17/profile/ExportLedger.lean > "$RUNNER_TEMP/ledger-keys.txt"
+          python order17/profile/check_ledger_keys.py "$RUNNER_TEMP/ledger-keys.txt"
+          lake env python order17/profile/assemble_ledger.py --test
+          grep -F 'covered_cube_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_ledger_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'bound_of_ledger_unsat' "$RUNNER_TEMP/profile.log"
+          grep -F 'surplusCNF_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'strongCNF_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'baseAssertions_true' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_baseCNF' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_branch_cover' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_cube_cover' "$RUNNER_TEMP/profile.log"
+          lake env lean order17/leanpass/FinalCore50.lean | tee -a "$RUNNER_TEMP/profile.log"
+          lake env lean order17/leanpass/FinalCore55.lean | tee -a "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_numbered_case' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_pinned_row' "$RUNNER_TEMP/profile.log"
+          grep -F 'emit_satisfiable' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_degreeProfile' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_relabel' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_anchorBudget' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_anchorCases' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_discrepancyIdentity' "$RUNNER_TEMP/profile.log"
+          grep -F 'degreeFive_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'anchorMask_nonempty' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_sortedPinnedCases' "$RUNNER_TEMP/profile.log"
+          grep -F 'continuationDegree_budget' "$RUNNER_TEMP/profile.log"
+          grep -F 'unsat_of_reduced_core' "$RUNNER_TEMP/profile.log"
+          grep -F 'branch_2_50_2' "$RUNNER_TEMP/profile.log"
+          grep -F 'branch_2_55_2' "$RUNNER_TEMP/profile.log"
+          ! grep 'depends on axioms:' "$RUNNER_TEMP/profile.log" |
+            grep -Ev 'depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)*\]$'
