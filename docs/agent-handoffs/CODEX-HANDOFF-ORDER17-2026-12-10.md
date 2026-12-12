@@ -3,7 +3,7 @@
 The certified computation gives maximum order 16. Lean proves `upper17` and
 checks the witness `known_lower16`. PR [#39](https://github.com/Aafimalek/novel-discoveries/pull/39)
 is open on `research/degree-five-oriented-cliques`. This checkpoint dates
-from 11 December 2026.
+from 12 December 2026.
 
 ## Graph reduction
 
@@ -31,6 +31,36 @@ from 11 December 2026.
   `PYTHONPATH=order17 lake env python order17/leanpass/evidence/check_base_cnf.py`
   for a literal-by-literal comparison across the entire base table.
 
+* `order17_branch_cover` checks the 253 row plans and derives the
+  112 allowed exterior histograms across all 48 subdivided rows from
+  counts, signed balance, residual caps and weight bounds. The proof
+  uses the raw base refutations for three one-out rows instead of
+  relying on written exclusions.
+  [Fresh build and full base comparison](https://github.com/Aafimalek/novel-discoveries/actions/runs/48977993298)
+* `strongCNF_sat` covers the shared degree tests and conditional
+  productivity bounds. The 18 original strengthened CNFs matched
+  the complete Lean DIMACS streams in a
+  [clean build](https://github.com/Aafimalek/novel-discoveries/actions/runs/48978627378).
+  Run `lake env python order17/profile/check_search_cnf.py strong`.
+* `surplusCNF_sat` proves satisfiability for a matching branch with
+  the exact repeat cap and histogram. `order17_cube_cover` uses 174
+  checked permutations to cover the admissible selections of paths.
+  `weighted_true` proves the special Boolean weight test in (1,16,1).
+  The cube generator drops the ordering condition on tied masks.
+  The base, strengthened and ordinary surplus generators keep it.
+
+* `covered_cube_sat` transfers the actual graph through an equal-mask
+  permutation and constructs the full cube assignment, including
+  the extra named threshold tests in the exceptional case.
+* In `Order17Ledger.lean`, `ledger_size` checks 299 leaves. The inventory
+  consists of 147 unit, 40 base, 18 strengthened, 52 pilot, 16 final
+  and 26 cube inputs. `order17_ledger_sat` proves an arbitrary candidate
+  satisfies at least one generated formula. `bound_of_ledger_unsat`
+  takes the remaining premise `∀ job ∈ ledger, job.formula.Unsat`.
+  Local `lean -j 1 Order17Ledger.lean` with the package search path and
+  compiled imports printed `[propext]` for the size proof and
+  `[propext, Classical.choice, Quot.sound]` for both reductions.
+
 ## Certificates
 
 * The kernel checked refutations of the complete original inputs for all
@@ -55,14 +85,14 @@ from 11 December 2026.
 
 ## Remaining dependencies of upper16
 
-1. Derive the complete weighted branch enumeration from the graph
-   identities. Cover the residual hard cubes under permutations of
-   equal-mask exterior vertices and verify the special weighted
-   constraints for (1,16,1). Check the two written one-out exclusions
-   or discharge their rows directly with certificate proofs.
-2. Instantiate the compiler on the strengthened, surplus and cube
-   generators and prove satisfiability of their additional assertions.
-   The current graph-to-DIMACS theorem covers the base generator.
+1. Finish the [pilot and cube retries](https://github.com/Aafimalek/novel-discoveries/actions/runs/48977034980).
+   The initial run verified 47 pilot and nine cube branches before
+   several shards hit the 340-minute limit. The retries use one job
+   per unfinished branch and import only the necessary earlier facts.
+2. Check the complete ordered DIMACS streams with
+   `lake env python order17/profile/check_search_cnf.py surplus` and
+   `lake env python order17/profile/check_search_cnf.py cube`.
+   The commands compare 68 and 26 formulas respectively.
 3. Identify each generated Lean formula with the exact certificate
    input inside Lean and assemble the refutations by row, branch and cube.
    Keep the external DIMACS equality checks as reproducibility evidence.

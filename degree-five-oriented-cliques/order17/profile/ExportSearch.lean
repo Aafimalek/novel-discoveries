@@ -1,5 +1,5 @@
 import Order17StrongCNF
-import Order17SurplusCNF
+import Order17CubeCNF
 
 open DegreeFiveOClique.Census
 open CaseCNF.RawCircuit
@@ -23,5 +23,7 @@ def main (args : List String) : IO Unit := do
         for z in branches do
           match z.kind with
           | .pilot | .final => if args == ["surplus"] then emit out (surplusProgram s row z)
-          | .cubes _ => pure ()
+          | .cubes _ =>
+            if args == ["cube"] then
+              for c in archivedCubes s idx do emit out (cubeProgram s idx row z c)
       | _ => pure ()

@@ -6,7 +6,7 @@ The previous bounds are Corollary 25 of Dybizbański, Ochem, Pinlou and Szepieto
 
 [Read the proof](paper.md). Equality at 18 forces every pair to be reached exactly once. A weighted double count then splits the vertices into two directed 9-cycles. Their cross-arcs must satisfy two incompatible requirements.
 
-The [order-17 follow-up](order17/leanpass/README.md) excludes order 17 by certified computation, giving an exact maximum of 16. The unrestricted Lean upper bound remains 17. Lean checks the 253 numbered rows, proves coverage of the exterior degree histograms on all 48 subdivided rows, and constructs satisfying assignments for the base and strengthened CNFs of a hypothetical graph. The surplus and cube reductions and the composition with the certificate ledger remain open.
+The [order-17 follow-up](order17/leanpass/README.md) excludes order 17 by certified computation, giving an exact maximum of 16. The unrestricted Lean upper bound remains 17. In [Order17Ledger.lean](Order17Ledger.lean), Lean proves that any order-17 example would satisfy one of 299 generated CNFs. This includes the 253-row case split, exterior degree histograms, cube permutations and weighted constraints. The remaining step is to prove all 299 generated formulas unsatisfiable in Lean and apply `bound_of_ledger_unsat`.
 
 ## Replay
 

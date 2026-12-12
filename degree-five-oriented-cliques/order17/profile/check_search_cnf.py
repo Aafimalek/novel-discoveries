@@ -7,10 +7,11 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "order17" / d) for d in ("leanpass/evidence", "hosted", ".")]
+sys.path[:0] = [str(ROOT / "order17" / d) for d in ("leanpass/evidence", "hosted", "hard", ".")]
 from cases import cases
 from strong import make
 from surplus import model
+from split import split_input
 from surplus_cnf import encode
 
 
@@ -39,6 +40,8 @@ def main():
     elif stage == "surplus":
         final = json.loads((ROOT / "order17/leanpass/evidence/stage3-exits.json").read_bytes())
         rows = [(r["a"], r["case"], r["b"]) for r in ledger["first"] + final]
+    elif stage == "cube":
+        rows = [(r["a"], r["case"], r["b"], r["cube"]) for r in ledger["second"]]
     else:
         raise ValueError(stage)
     digest = hashlib.sha256()
@@ -47,7 +50,12 @@ def main():
         try:
             for key in sorted(rows):
                 s, i = key[:2]
-                source = make(s, list(cases(s))[i], 1) if stage == "strong" else model(*key, 1, True)
+                if stage == "strong":
+                    source = make(s, list(cases(s))[i], 1)
+                elif stage == "cube":
+                    source = split_input(*key)
+                else:
+                    source = model(*key, 1, True)
                 digest.update(compare(proc.stdout, (stage, *key), source))
             if proc.stdout.read(1) or proc.wait() != 0:
                 raise ValueError("unexpected output or failed Lean export")

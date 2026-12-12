@@ -64,6 +64,10 @@ jobs:
           PYTHONPATH=order17 lake env python order17/leanpass/evidence/check_base_cnf.py
           lake env python order17/profile/check_search_cnf.py strong
           lake env python order17/profile/check_search_cnf.py surplus
+          lake env python order17/profile/check_search_cnf.py cube
+          grep -F 'covered_cube_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'order17_ledger_sat' "$RUNNER_TEMP/profile.log"
+          grep -F 'bound_of_ledger_unsat' "$RUNNER_TEMP/profile.log"
           grep -F 'surplusCNF_sat' "$RUNNER_TEMP/profile.log"
           grep -F 'strongCNF_sat' "$RUNNER_TEMP/profile.log"
           grep -F 'baseAssertions_true' "$RUNNER_TEMP/profile.log"
