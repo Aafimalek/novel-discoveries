@@ -111,16 +111,25 @@ These comparisons are reproducibility evidence only.
    memory. `Order17CompilerSteps.lean` now proves `snapshot_unsat`
    from individually checked assertion transitions and clause locations
    within their output blocks. Its axiom list is `[propext, Quot.sound]`.
-   The [indexed replay](https://github.com/Aafimalek/novel-discoveries/actions/runs/48983306456)
-   runs `lake env python order17/profile/link_unit.py 1 1 1 "$build"`.
-   Local checks of the generated modules printed
-   `'Trace1.occurrences' depends on axioms: [propext]` and
-   `'Trace1.snap2' depends on axioms: [propext, Classical.choice, Quot.sound]`.
-   The latter is only the first two steps of 445. Check the full
-   `Trace1.refuted` before counting this row. The other 298 rows
-   also need linked proofs. The [instructions](../../degree-five-oriented-cliques/order17/profile/README.md)
-   describe replay and assembly. Large single assertions may still
-   require finer subdivision.
+   The first complete local linkage succeeded for index 1, row (1,1).
+   The single-file prototype ran `lean -j 1 ClosedRow11.lean` with the
+   project and replay module search paths. Its theorem
+   `base11_unsat : Refuted 1` checks 445 transitions and all 146
+   selected premises. The output was
+   `'base11_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+   SHA-256 hashes for this check are listed below. The prototype
+   contained machine-specific timing instrumentation and is outside git.
+   The [modular replay](https://github.com/Aafimalek/novel-discoveries/actions/runs/48983306456)
+   uses `lake env python order17/profile/link_unit.py 1 1 1 "$build"`
+   to build a reusable `Trace1.refuted` from the same inputs.
+   The [two-row check](https://github.com/Aafimalek/novel-discoveries/actions/runs/48983837152)
+   then reuses the first 272 assertions for index 2. Locally,
+   `reuse_snapshot` has no axioms and the kernel checked equality
+   of both 272-assertion prefixes. The other 298 complete links remain
+   unconfirmed. See the [instructions](../../degree-five-oriented-cliques/order17/profile/README.md).
+   For index 145, final branch (2,50,2), Lean checked all 506 premise
+   locations in the proposed blocks and sampled steps 562, 563 and 954.
+   This does not establish the full trace of 955 transitions.
 3. `Order17Indexed.lean` checks the conversion from 299 indexed
    refutations to the ledger premise. The assembly script's `--test`
    mode printed
@@ -129,6 +138,16 @@ These comparisons are reproducibility evidence only.
    Its `--build` mode rejected a directory missing the 299 links.
    Rebuild all dependencies from source and run the unconditional
    assembly and `#print axioms` audit once all links are present.
+
+## First local linked proof hashes
+
+| File | SHA-256 |
+| --- | --- |
+| Raw DIMACS | `5edffccd37661ee2653eaa510e7de2f4cee7a705fad2d0b9fdb36b44de7a3b62` |
+| Compact DIMACS | `e5d70858dd4e2ab580a5bfb8f96d72bb696d18e8f1f09fbed3df79f39b5c5ff1` |
+| Compact LRAT | `945c0f133379b646f340c1c617eb07137e9b7fafd03cae8d9e5c6e93f1a55908` |
+| Order17_baseRaw11_Block0.lean | `c48bb45345e8159bd29235c4eb0c53019c7494dbe00e954173c9a48c60e2189d` |
+| ClosedRow11.lean | `677848059e02065ddd026839374463830914db87aceb4a9e4689828b4c9743f4` |
 
 The Lean development and replay tooling were developed with OpenAI assistance
 at Aafi Khan Malek's direction.
