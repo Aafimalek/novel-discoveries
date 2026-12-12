@@ -16,9 +16,17 @@ toolchain. Start with a fresh checkout for a clean build.
 sha256sum -c order17/leanpass/SHA256SUMS
 lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
 LEAN_NUM_THREADS=2 lake build
+keys=$(mktemp)
+lake env lean --run order17/profile/ExportLedger.lean > "$keys"
+python order17/profile/check_ledger_keys.py "$keys"
 lake env python order17/profile/check_support.py
 lake env python order17/profile/assemble_ledger.py --test
 ```
+
+The keys file lists the zero-based ledger index, stage, side, row,
+and any flag count and cube index. The comparison verifies the order
+against the computational records. The SHA-256 of the LF-normalized
+output is `b103683641453f79726e6e9d6964879ec79ddf33760d08a8d8b96c0bed36a208`.
 
 The assembly test uses the explicit hypothesis `∀ i < 299, Refuted i`.
 It checks all 299 index positions and the deduction from the existing

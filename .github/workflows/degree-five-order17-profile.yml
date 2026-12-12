@@ -66,6 +66,8 @@ jobs:
           lake env python order17/profile/check_search_cnf.py surplus
           lake env python order17/profile/check_search_cnf.py cube
           lake env python order17/profile/check_support.py
+          lake env lean --run order17/profile/ExportLedger.lean > "$RUNNER_TEMP/ledger-keys.txt"
+          python order17/profile/check_ledger_keys.py "$RUNNER_TEMP/ledger-keys.txt"
           lake env python order17/profile/assemble_ledger.py --test
           grep -F 'covered_cube_sat' "$RUNNER_TEMP/profile.log"
           grep -F 'order17_ledger_sat' "$RUNNER_TEMP/profile.log"
