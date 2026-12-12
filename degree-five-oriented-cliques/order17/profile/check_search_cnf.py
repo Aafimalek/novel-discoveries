@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "order17" / d) for d in ("leanpass/evidence", "hosted", ".")]
 from cases import cases
 from strong import make
+from surplus import model
 from surplus_cnf import encode
 
 
@@ -31,20 +32,29 @@ def compare(stream, key, source):
 
 
 def main():
-    rows = json.loads((ROOT / "order17/close/case-evidence.json").read_bytes())["strong"]
+    ledger = json.loads((ROOT / "order17/close/case-evidence.json").read_bytes())
+    stage = sys.argv[1] if len(sys.argv) > 1 else "strong"
+    if stage == "strong":
+        rows = ledger["strong"]
+    elif stage == "surplus":
+        final = json.loads((ROOT / "order17/leanpass/evidence/stage3-exits.json").read_bytes())
+        rows = [(r["a"], r["case"], r["b"]) for r in ledger["first"] + final]
+    else:
+        raise ValueError(stage)
     digest = hashlib.sha256()
-    cmd = ["lean", "--run", "order17/profile/ExportSearch.lean"]
+    cmd = ["lean", "--run", "order17/profile/ExportSearch.lean", stage]
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, cwd=ROOT) as proc:
         try:
-            for s, i in sorted(rows):
-                source = make(s, list(cases(s))[i], 1)
-                digest.update(compare(proc.stdout, ("strong", s, i), source))
+            for key in sorted(rows):
+                s, i = key[:2]
+                source = make(s, list(cases(s))[i], 1) if stage == "strong" else model(*key, 1, True)
+                digest.update(compare(proc.stdout, (stage, *key), source))
             if proc.stdout.read(1) or proc.wait() != 0:
                 raise ValueError("unexpected output or failed Lean export")
         except BaseException:
             proc.kill()
             raise
-    print(f"Matched {len(rows)} strengthened formulas, SHA-256 of ordered binary digests {digest.hexdigest()}")
+    print(f"Matched {len(rows)} {stage} formulas, SHA-256 of ordered binary digests {digest.hexdigest()}")
 
 
 if __name__ == "__main__":
