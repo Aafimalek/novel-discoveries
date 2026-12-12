@@ -61,6 +61,16 @@ from 12 December 2026.
   compiled imports printed `[propext]` for the size proof and
   `[propext, Classical.choice, Quot.sound]` for both reductions.
 
+## External formula comparisons
+
+Local runs of `python order17/profile/check_search_cnf.py surplus`
+and `python order17/profile/check_search_cnf.py cube` in the Lean 4.19
+package environment matched all 68 surplus and 26 cube formulas.
+SHA-256 of the ordered binary digests, respectively, was
+`330ee605ec354adfccd51e2ec3bf550a644fe3c18aff234df4345da22d06950b`
+and `e3cdf58959b10a59b80b0fd10e1d22285f5a0612b9edb3e2dfa1fd754f559bd3`.
+These comparisons are reproducibility evidence only.
+
 ## Certificates
 
 * The kernel checked refutations of the complete original inputs for all
@@ -89,11 +99,8 @@ from 12 December 2026.
    The initial run verified 47 pilot and nine cube branches before
    several shards hit the 340-minute limit. The retries use one job
    per unfinished branch and import only the necessary earlier facts.
-2. Check the complete ordered DIMACS streams with
-   `lake env python order17/profile/check_search_cnf.py surplus` and
-   `lake env python order17/profile/check_search_cnf.py cube`.
-   The commands compare 68 and 26 formulas respectively.
-3. Connect the kernel refutations to the generated ledger formulas.
+   Four more pilot checks passed in the retry as of 13:54 UTC on Dec 12.
+2. Connect the kernel refutations to the generated ledger formulas.
    `Order17Support.lean` proves it suffices to check the occurrence
    of every selected premise and discards intervening DIMACS rows.
    Run `lake env python order17/profile/check_support.py` for the (1,1)
@@ -101,9 +108,11 @@ from 12 December 2026.
    passed. `supportConditional` still takes an occurrence premise for
    `baseCNF 1 table1[1]`. This is the first concrete linkage gap.
    A direct kernel comparison of the two full CNFs exceeded local
-   memory. Keep the external DIMACS comparisons as reproducibility
-   evidence only.
-4. Compose the exhaustive exclusion with `upper17`, rebuild in a fresh
+   memory. `Order17CompilerSteps.lean` now proves `snapshot_unsat`
+   from individually checked assertion transitions and clause locations
+   within their output blocks. Its axiom list is `[propext, Quot.sound]`.
+   The concrete transitions and locations still need to be supplied.
+3. Compose the exhaustive exclusion with `upper17`, rebuild in a fresh
    checkout, and run `#print axioms` on the unconditional `upper16`.
 
 The Lean development and replay tooling were developed with OpenAI assistance
