@@ -6,6 +6,7 @@ a kernel declaration fail to typecheck.
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -91,6 +92,7 @@ def modules(index, steps, raw, ids, replay, proof, empty, chunk, share=None):
 open CaseCNF CaseCNF.RawCircuit DegreeFiveOClique.Census DegreeFiveOClique.Order17Replay
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
+set_option Elab.async false
 namespace {ns}
 """
     footer = f"end {ns}\n"
@@ -126,7 +128,14 @@ def check(index, raw, ids, replay, proof, empty, dest, chunk=64, share=None):
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(dest), *paths]))
     files = modules(index, trace.decode().splitlines(), raw.read_text().splitlines(),
                     ids, replay, proof, empty, chunk, share)
-    for name, text in files:
+    # Every transition block imports only the checked data module. Compile
+    # independent blocks in parallel, then join only after every check passes.
+    workers = int(os.environ.get("ORDER17_WORKERS", "1"))
+    if not 1 <= workers <= 4:
+        raise ValueError("invalid Lean process limits")
+
+    def build(item):
+        name, text = item
         src = dest / f"{name}.lean"
         src.write_bytes(text.encode())
         print(hashlib.sha256(src.read_bytes()).hexdigest(), name, flush=True)
@@ -134,9 +143,16 @@ def check(index, raw, ids, replay, proof, empty, dest, chunk=64, share=None):
                              cwd=dest, env=env, stdout=subprocess.PIPE, text=True)
         print(run.stdout, end="", flush=True)
         run.check_returncode()
+        return run
+
+    data, *parts, final = files
+    build(data)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(build, parts))
+    run = build(final)
     expect = f"'Trace{index}.refuted' depends on axioms: [propext, Classical.choice, Quot.sound]"
     if expect not in run.stdout.splitlines():
-        raise ValueError(f"missing or unexpected audit for {name}")
+        raise ValueError(f"missing or unexpected audit for {final[0]}")
 
 
 if __name__ == "__main__":

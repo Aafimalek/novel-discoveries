@@ -4,9 +4,7 @@ on:
     branches: [research/degree-five-oriented-cliques]
     paths:
       - '.github/workflows/degree-five-order17-link.yml'
-      - 'degree-five-oriented-cliques/order17/profile/link_*.py'
-      - 'degree-five-oriented-cliques/order17/profile/ExportTrace.lean'
-      - 'degree-five-oriented-cliques/Order17TraceCommands.lean'
+      - 'degree-five-oriented-cliques/order17/profile/unit_groups.py'
 permissions:
   contents: read
 concurrency:
@@ -16,7 +14,12 @@ jobs:
   unit:
     if: github.repository == 'Aafimalek/novel-discoveries'
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 320
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -30,17 +33,26 @@ jobs:
           lean --version
           lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
           LEAN_NUM_THREADS=2 lake build Order17TraceCommands
-      - name: Check all compiler transitions and audit the linked formula at index 1
+      - name: Replay and link unit refutations with verified prefix reuse
         working-directory: degree-five-oriented-cliques
+        env:
+          GROUP: ${{ matrix.group }}
+          LEAN_NUM_THREADS: 1
+          ORDER17_WORKERS: 2
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          export LEAN_NUM_THREADS=1
-          ulimit -v 12582912
-          lake env python order17/profile/link_unit.py 1 1 1 "$RUNNER_TEMP/unit1"
-      - name: Reuse the checked pair assertions for ledger index 2
-        working-directory: degree-five-oriented-cliques
+          lake env python -u order17/profile/unit_groups.py "$GROUP" 12 "$RUNNER_TEMP/linked"
+      - name: Pack checked modules with hashes
+        if: always()
         run: |
-          export PATH="$HOME/.elan/bin:$PATH"
-          export LEAN_NUM_THREADS=1
-          ulimit -v 12582912
-          lake env python order17/profile/link_unit.py 2 1 2 "$RUNNER_TEMP/unit1" --share 1 272
+          cd "$RUNNER_TEMP/linked"
+          sha256sum *.olean > modules.sha256
+          tar -cf - modules.sha256 *.olean | zstd -T2 -3 -o "$RUNNER_TEMP/modules.tar.zst"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order17-units-${{ matrix.group }}
+          path: ${{ runner.temp }}/modules.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
