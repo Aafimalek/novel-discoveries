@@ -7,10 +7,10 @@ On 28 November 2026 at 17:30:29 UTC, an Mw 5.0 thrust earthquake struck about 5 
 
 ## Findings
 
-1. **The network catalogue already held essentially the whole foreshock sequence.** In the 5.55 days from 1 h before the M3.2 to the mainshock, the search detected 10 events in the source volume, which is 3 km around the epicentre at 8–20 km depth. The catalogue lists 8 there. All 8 catalogued events were found, at 10.0 to 39.7 times the detection noise level (the MAD). The two additions are small, magnitude about 1.0–1.1, and marginal, at 9.2 and 9.5 times the MAD. Time-reversed templates produce false alarms at that level about 0.08 times per day.
-2. **There was no precursory swarm before the M3.2.** In the week before it, the volume yielded one marginal detection (M ≈ 0.6, 9.2 × MAD) and no catalogued event. An equal-length control window six weeks earlier yielded none. Injection tests put the detector's 90% threshold at a median of M 0.7, for events whose waveform matches a template.
+1. **The search found no secure new foreshock. The network catalogue already held essentially the whole sequence.** The window runs 5.55 days, from 1 h before the M3.2 to the mainshock. In it, the templates detected 10 events. The templates come from catalogued events within 3 km of the epicentre at 8–20 km depth, and the detections themselves are not relocated. The catalogue lists 8 events in that volume, and the search found all 8, at 10.0 to 39.7 times the detection noise level (the MAD). The other two detections are small (magnitude about 1.0–1.1) and marginal (9.1 and 9.5 times the MAD). Time-reversed templates raise false alarms at that level about 0.08 times per day, so the window has 0–2 genuine additions. Neither candidate matches any ComCat or SCEDC event within 300 km and 2 minutes, nor any M ≥ 5.5 earthquake worldwide in the 20 minutes before. The one at 06:47:30 is 24 s after a catalogued M2.1 in the M3.2 burst, which makes it the more plausible of the two.
+2. **No precursory swarm was detected before the M3.2.** The week before it gave one marginal detection (M ≈ 0.6, 9.2 × MAD) and no catalogued event. An equal-length control window six weeks earlier gave none. Templates had at least 8 valid channels for 99.96% or more of every window. For events whose waveform matches a template, injection tests put the detector's 90% threshold at a median of M 0.7.
 3. **The foreshocks came in one burst, then almost nothing.** Seven of the ten detections fall within 90 minutes of the M3.2. The rest are one M1.9 event 20 hours later, one marginal event on 25 November, and one M1.5–1.7 event 2 h 54 min before the mainshock. Nothing was detected in the 71.6 hours before that last event. Its waveform matches the 23 November foreshock cluster best: the network correlation with the M1.97 foreshock template is 0.69. This suggests it came from the same patch.
-4. **The pre-registered acceleration test is not significant, and the evidence for acceleration is weak.** An Omori–Utsu decay fitted to the eight detections after the M3.2, excluding the final 24 h, predicts 0.095 events in that last day. One was observed, giving a Poisson probability of 0.091. At the stricter 12 × MAD threshold, the marginal 25 November event drops out, the fitted decay steepens and the probability becomes 0.022. Either way, the case rests on a single M1.5–1.7 event.
+4. **Whether the activity sped up is inconclusive.** An Omori–Utsu decay was fitted to the eight detections after the M3.2, excluding the final 24 h. It predicts 0.095 events in that last day, and one was observed. The Poisson probability is 0.091, which is not significant under the pre-registered 0.05 rule. At 12 × MAD, the marginal 25 November detection drops out and the fitted decay steepens. The probability then becomes 0.022. The test plugs in point estimates from 6–8 tightly clustered events, and both values rest on a single M1.5–1.7 event. Neither supports a firm claim either way.
 
 ![Detections and catalogue, 16–28 November](figure.png)
 
@@ -51,7 +51,8 @@ A network correlation of 1.00 means a template detected its own event. "Uncatalo
 | Recall: catalogued events in B, F and C, using only templates from outside those windows (mostly aftershocks) | 8 of 8 recovered (M1.61–3.2) |
 | False alarms: all templates time-reversed, same threshold and association | 0 in B, 0 in F, 2 in C (at 9.1 and 9.4 × MAD) |
 | Injection threshold (not pre-registered; best case with template-identical waveforms in real noise) | Median M50 = 0.5, median M90 = 0.7 (quartiles 0.62–0.78) over 101 templates |
-| Diurnal noise | Hourly RMS varies by a factor of 1.1 to 3.7 by station, loudest 07–10 local time. All rate comparisons use whole 24 h blocks |
+| Data coverage (not pre-registered) | Every template had at least 8 valid channels for at least 99.96% of B, 99.99% of F and 100% of C |
+| Diurnal noise | Hourly RMS varies by a factor of 1.1 to 3.9 by station, loudest 07–10 local time. The acceleration test compares whole 24 h blocks. C spans the same weekdays and UTC hours as B and F together. Its local hours are one hour later, because daylight time ended on 1 November |
 
 ## Robustness
 
@@ -66,11 +67,17 @@ At 8 × MAD, the time-reversed templates give almost as many detections (15 / 18
 
 ## What this does and does not show
 
-It shows that a standard template-matching search, run as specified in advance, adds at most two small, marginal events to the catalogued foreshock sequence of this earthquake. It finds no swarm in the week before the M3.2 and no sustained activity in the days before the mainshock. The earthquake's precursory seismicity within 3 km is thus the M3.2 burst and one small event three hours before the mainshock. The pre-registered test does not detect acceleration.
+It shows that a standard template-matching search, run as specified in advance, adds no secure event to the catalogued foreshock sequence of this earthquake. Two marginal candidates remain, at the false-alarm level. It finds no swarm in the week before the M3.2 and no sustained activity in the days before the mainshock. The earthquake's precursory seismicity within 3 km is thus the M3.2 burst and one small event three hours before the mainshock. The pre-registered test does not detect acceleration.
 
 It does not identify the fault, and it does not relocate events. The mainshock depth differs between the published solutions (8 to 17.5 km). A first-motion mechanism also disagrees with the moment tensors. It does not cover the aftershocks. It cannot exclude events smaller than the injection threshold, or events whose waveforms differ from every template, for example from more than about 1 km away. The injection threshold is a best case. Real events correlate less well with a template than an injected copy of it.
 
-We searched for earlier work on 13 December 2026: news coverage, the USGS event page and its products, and web searches for SCSN, Temblor, EarthArXiv and AGU items. We found no published template-matching or foreshock analysis of this sequence. Seismologists quoted in news reports called the M3.2 a foreshock.
+We searched for earlier work on 13 December 2026. The search covered:
+
+- news coverage;
+- every product on the USGS event page (key-points text, event-sequence, aftershock forecast and links);
+- web searches naming SCSN, Caltech, Temblor, SCEC, AGU, ESSOAr, EarthArXiv and *Seismological Research Letters*.
+
+We found no template-matching or foreshock analysis of this sequence. The nearest item was a general [SCEC 2026 poster](https://central.scec.org/meetings/2026/am/poster/143) on foreshocks in high-sensitivity catalogues. Seismologists quoted after the mainshock called the M3.2 a foreshock ([CNN](https://www.cnn.com/2026/11/28/us/earthquake-california), [KTLA](https://ktla.com/news/earthquakes/could-a-bigger-earthquake-follow-manhattan-beach-5-0-quake/), [Santa Monica Observer](https://www.smobserved.com/story/2026/11/23/news/earthquake-shakes-santa-monica-bay-los-angeles-county-sunday-night/10236.html)). The coverage did not analyse it further.
 
 ## Data
 
@@ -109,6 +116,7 @@ python matched_filter.py scan           # data/candidates_raw.csv
 python matched_filter.py exact          # data/candidates.csv, data/detections.csv, data/snippets.npz
 python noise_hours.py                   # data/hourly_noise.json
 python injection.py                     # data/injection.json
+python coverage.py                      # data/coverage.json (uptime; catalogue queries need network)
 python analyze.py results.json
 python make_figure.py
 python verify_results.py results.json
@@ -126,7 +134,7 @@ python verify_results.py results.json
 ```
 
 ```text
-[1] 22 file hashes checked
+[1] 24 file hashes checked
 [2] 197 detections recomputed from snippets
 [3] 7 association tables reproduced
 [4] statistics recomputed; Mc = 2.1
@@ -150,7 +158,7 @@ The MAD needs a full day of correlations, so the verifier uses the stored values
 | [`PLAN.md`](PLAN.md), [`config.py`](config.py) | Pre-registered plan, deviations, frozen settings |
 | [`fetch_catalog.py`](fetch_catalog.py), [`fetch_waveforms.py`](fetch_waveforms.py) | Data retrieval with hashing |
 | [`matched_filter.py`](matched_filter.py) | Processing, templates, scan, exact recomputation, association, magnitudes |
-| [`analyze.py`](analyze.py), [`noise_hours.py`](noise_hours.py), [`injection.py`](injection.py) | Pre-registered outcomes and the added checks |
+| [`analyze.py`](analyze.py), [`noise_hours.py`](noise_hours.py), [`injection.py`](injection.py), [`coverage.py`](coverage.py) | Pre-registered outcomes and the added checks |
 | [`verify_results.py`](verify_results.py) | Independent verifier |
 | `data/candidates.csv` | Every peak at 8 × MAD or above, recomputed in double precision |
 | `data/detections.csv`, `data/snippets.npz` | Associated detections, and data snippets for every 9 × MAD detection |

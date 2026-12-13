@@ -36,6 +36,14 @@ DUR = {k: (b - a) / DAY for k, (a, b) in WIN.items()}
 T_MS, T_M32 = ts(C.MAINSHOCK_TIME), ts(C.M32_TIME)
 
 
+DST_END = ts("2026-11-01T09:00:00")   # Pacific daylight time (UTC-7) ends; standard time is UTC-8
+
+
+def local_hour(iso):
+    t = ts(iso)
+    return (int(iso[11:13]) - (7 if t < DST_END else 8)) % 24
+
+
 def window_of(t):
     for k, (a, b) in WIN.items():
         if a <= t < b:
@@ -180,12 +188,15 @@ def main(out_path="results.json"):
                "catalogued": any(abs(ts(d["origin_time"]) - ts(r["time"])) <= C.ASSOCIATION_S for r in vol)}
               for d in primary if window_of(ts(d["origin_time"])) == "F"]
 
-    local_hours = Counter((int(d["origin_time"][11:13]) - 8) % 24 for d in primary
-                          if window_of(ts(d["origin_time"])))
+    local_hours = Counter(local_hour(d["origin_time"]) for d in primary if window_of(ts(d["origin_time"])))
     extra = {"local_hour_counts_primary_BFC": {str(h): local_hours.get(h, 0) for h in range(24)}}
     try:
         hn = json.load(open("data/hourly_noise.json"))
         extra["diurnal_noise_summary"] = hn["summary"]
+    except FileNotFoundError:
+        pass
+    try:
+        extra["coverage"] = json.load(open("data/coverage.json"))
     except FileNotFoundError:
         pass
     try:

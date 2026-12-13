@@ -55,7 +55,7 @@ We push open problems forward in public, one checked step at a time, and credit 
 
 | | Result | Status and checks |
 | :-: | --- | --- |
-| 🔭 | [The foreshocks of the 2026 Mw 5.0 Santa Monica Bay earthquake, searched by template matching](manhattan-beach-foreshocks/) | Reproducible computation from public Southern California Seismic Network data, with an analysis plan committed before any scan. The search with 101 templates adds only two marginal M≈1 events to the 8 catalogued foreshocks. Seven of the ten detections fall within 90 minutes of the 23 November M3.2, and no swarm appears in the week before it. The pre-registered acceleration test is not significant (p = 0.091). An independent NumPy verifier recomputes every detection and statistic in CI. |
+| 🔭 | [The foreshocks of the 2026 Mw 5.0 Santa Monica Bay earthquake, searched by template matching](manhattan-beach-foreshocks/) | Reproducible computation from public Southern California Seismic Network data, with an analysis plan committed before any scan. The search with 101 templates finds no secure new foreshock. It recovers all 8 catalogued foreshocks, plus two marginal M≈1 candidates at the false-alarm level. Seven of the ten detections fall within 90 minutes of the 23 November M3.2, and no swarm is detected in the week before it. Whether activity sped up is inconclusive: the pre-registered test gives p = 0.091, or 0.022 at a stricter threshold, and both rest on a single M1.5 event. An independent NumPy verifier recomputes every detection and statistic in CI. |
 
 More science reports, each with its scope, are listed under [science preprints and reports](#science-preprints-and-reports).
 

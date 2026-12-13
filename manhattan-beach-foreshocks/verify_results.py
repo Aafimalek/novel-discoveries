@@ -309,7 +309,9 @@ def check_stats(res, rows, cands, tmeta, cfg):
         ok = any(abs(t - t_of(e["time"])) <= 2.0 for t in rec)
         check(ok == e["recovered"], f"recall {e['event_id']}")
     extra = res["not_preregistered"]
-    hours = Counter((int(d["origin_time"][11:13]) - 8) % 24 for d in prim if wof(t_of(d["origin_time"])))
+    dst_end = t_of("2026-11-01T09:00:00")
+    hours = Counter((int(d["origin_time"][11:13]) - (7 if t_of(d["origin_time"]) < dst_end else 8)) % 24
+                    for d in prim if wof(t_of(d["origin_time"])))
     check(all(extra["local_hour_counts_primary_BFC"][str(h)] == hours.get(h, 0) for h in range(24)),
           "local-hour counts")
     if "exploratory_injection" in extra:
