@@ -24,7 +24,7 @@ jobs:
       - run: python verify_results.py results.json
       - name: Replay the aftershock outcomes
         working-directory: manhattan-beach-foreshocks/sequence
-        run: python aftershock_analyze.py "${RUNNER_TEMP}/as_replay.json"
+        run: python aftershock_analyze.py "${RUNNER_TEMP}/as_replay.json" && python verify_sequence.py "${RUNNER_TEMP}/as_replay.json"
       - name: Verify the aftershock scan and relocation
         working-directory: manhattan-beach-foreshocks/sequence
         run: python verify_sequence.py
