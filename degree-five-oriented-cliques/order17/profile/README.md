@@ -125,6 +125,23 @@ hard links. The system `tar` must support Zstandard.
 ```sh
 links=$(mktemp -d)
 python order17/profile/collect_links.py "$links" --watch
+```
+
+Search group 3 was interrupted before it could upload modules. To
+supply its five indices from a fresh local replay on the same filesystem,
+use the following commands after setting the toolchain PATH as above.
+
+```sh
+local_build=$(mktemp -d)
+lake env python order17/profile/replay_branch.py "$local_build" 8 35 110 188 204
+lake env python order17/profile/collect_links.py "$links" --add-local "$local_build"
+```
+
+The second command checks the local ranges in Lean before installing
+the modules. Each local receipt records the installed indices and hashes
+separately from hosted jobs. For the complete collection, run
+
+```sh
 python order17/profile/collect_links.py "$links" --verify-only
 lake env python order17/profile/audit_links.py "$links"
 ```

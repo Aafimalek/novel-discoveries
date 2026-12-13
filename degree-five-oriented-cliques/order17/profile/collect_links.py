@@ -122,11 +122,29 @@ def collect(dest):
                 print("Installed", rows, flush=True)
 
 
+def install_local(source, dest):
+    """Check an independent local build before joining it to the hosted modules."""
+    from audit_links import audit
+
+    manifest = {p.name: sha(p) for p in source.glob("*.olean") if MODULE.fullmatch(p.name)}
+    rows = {int(m[1]) for name in manifest if (m := FINAL.fullmatch(name))}
+    audit(source, rows)
+    indices, files = install(source, dest, manifest)
+    report = {"indices": indices, "modules": files}
+    payload = (json.dumps(report, sort_keys=True, indent=2) + "\n").encode()
+    receipt = dest / ("local-" + hashlib.sha256(payload).hexdigest() + ".json")
+    receipt.write_bytes(payload)
+
+
 def verify(dest):
     rows = set()
     for receipt in dest.glob("*-*.json"):
-        report = json.loads(receipt.read_bytes())
-        if RUNS[report["run"]][1] != report["commit"]:
+        payload = receipt.read_bytes()
+        report = json.loads(payload)
+        if receipt.name.startswith("local-"):
+            if receipt.stem != "local-" + hashlib.sha256(payload).hexdigest():
+                raise ValueError(f"changed local receipt {receipt}")
+        elif RUNS[report["run"]][1] != report["commit"]:
             raise ValueError(f"unrecognized source of {receipt}")
         for name, digest in report["modules"].items():
             if not MODULE.fullmatch(name) or sha(dest / name) != digest:
@@ -139,12 +157,17 @@ def verify(dest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path, help="dedicated directory for these builds")
-    parser.add_argument("--verify-only", action="store_true")
-    parser.add_argument("--watch", action="store_true", help="collect until the runs finish")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify-only", action="store_true")
+    mode.add_argument("--add-local", type=Path,
+                      help="import and audit a separate local replay using lake env")
+    mode.add_argument("--watch", action="store_true", help="collect until the runs finish")
     args = parser.parse_args()
     dest = args.dest.resolve()
     dest.mkdir(exist_ok=True, parents=True)
-    if not args.verify_only:
+    if args.add_local:
+        install_local(args.add_local.resolve(), dest)
+    elif not args.verify_only:
         while True:
             try:
                 active = args.watch and any(
@@ -161,7 +184,7 @@ def main():
                 print("GitHub command failed, retrying", exc.returncode, flush=True)
             time.sleep(180)
     rows = verify(dest)
-    print(f"Verified artifact hashes for {len(rows)} linked indices")
+    print(f"Verified module hashes for {len(rows)} linked indices")
     missing = sorted(set(range(299)) - rows)
     if missing:
         raise SystemExit(f"Missing {len(missing)} indices: {missing}")
