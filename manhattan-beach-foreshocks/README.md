@@ -65,6 +65,10 @@ A network correlation of 1.00 means a template detected its own event. "Uncatalo
 
 At 8 × MAD, the time-reversed templates give almost as many detections (15 / 18 / 30) as the forward ones. That threshold is noise-dominated, and its acceleration result means nothing. The pre-registered completeness cut, maximum curvature plus 0.2, gives Mc = 2.1 from only 11 detections. It leaves only the M3.2, so the cut cannot test anything here.
 
+## Follow-up: aftershocks and relocation
+
+A second pre-registered study is in [`sequence/`](sequence/). It scanned the first 13.2 days of aftershocks with the same detector, which found 382 events. About 217 of them match no catalogued event, almost all below M1.5. The aftershocks decay with Omori p = 1.04 ± 0.08. The study also relocated 232 catalogued events with HypoDD. At the rule's damping, the relocation cannot tell which nodal plane of the mainshock ruptured: the relocated geometry depends mainly on the damping.
+
 ## What this does and does not show
 
 It shows that a standard template-matching search, run as specified in advance, adds no secure event to the catalogued foreshock sequence of this earthquake. Two marginal candidates remain, at the false-alarm level. It finds no swarm in the week before the M3.2 and no sustained activity in the days before the mainshock. The earthquake's precursory seismicity within 3 km is thus the M3.2 burst and one small event three hours before the mainshock. The pre-registered test does not detect acceleration.

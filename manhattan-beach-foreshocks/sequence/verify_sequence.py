@@ -176,14 +176,15 @@ def a_stats(res, rows, cands):
                 if best is None or v < best[0]:
                     best = (v, lc, p)
         dc, dp = (hi_c - lo_c) / 60, 2.7 / 60
-        for _ in range(40):
+        for _ in range(80):                      # shrinking local grids; the c-p ridge is flat, so shrink slowly
             v0, lc0, p0 = best
-            for lc in np.linspace(max(lo_c, lc0 - dc), min(hi_c, lc0 + dc), 9):
-                for p in np.linspace(max(0.3, p0 - dp), min(3.0, p0 + dp), 9):
+            for lc in np.linspace(max(lo_c, lc0 - dc), min(hi_c, lc0 + dc), 21):
+                for p in np.linspace(max(0.3, p0 - dp), min(3.0, p0 + dp), 21):
                     v = nll(lc, p)
                     if v < best[0]:
                         best = (v, lc, p)
-            dc, dp = dc / 3, dp / 3
+            if best[0] >= v0 - 1e-12:
+                dc, dp = dc / 1.5, dp / 1.5
         check(best[0] <= block["neg_loglik"] + 1e-3 and abs(best[2] - block["p"]) < 0.02, f"Omori {name}: p {best[2]} vs {block['p']}")
     print("[A4] aftershock statistics recomputed")
 
@@ -347,6 +348,37 @@ def plane(res):
           and cond["replicates_agree"] == (frac.get(sel, 0) / len(reps) >= S["REPLICATE_AGREEMENT"]), "conditions")
     syn = res["synthetic"]
     check(cond["synthetic_discriminates"] == (len(syn) == 2 and all(v["recovered"] for v in syn.values())), "synthetic condition")
+    # refit the committed HypoDD outputs of the second model and the synthetic runs
+    def fit_reloc(path):
+        rows = [l.split() for l in open(path)]
+        cid = Counter(r[23] for r in rows).most_common(1)[0][0]
+        X = []
+        for r in rows:
+            if r[23] != cid or r[0] == S["MAINSHOCK_ID"][2:]:
+                continue
+            ot = datetime(int(r[10]), int(r[11]), int(r[12]), int(r[13]), int(r[14]), tzinfo=timezone.utc).timestamp() + float(r[15])
+            if ot <= t_ms:
+                continue
+            X.append([(float(r[2]) - ref["lon"]) * kx, (float(r[1]) - ref["lat"]) * 111.195, -(float(r[3]) - ref["depth"])])
+        X = np.array(X); w = np.ones(len(X))
+        for _ in range(30):
+            c = (w[:, None] * X).sum(0) / w.sum()
+            _, _, Vt = np.linalg.svd((X - c) * np.sqrt(w)[:, None], full_matrices=False)
+            nr = Vt[2]; d = (X - c) @ nr
+            u = d / (4.685 * 1.4826 * (np.median(np.abs(d - np.median(d))) or 1e-9))
+            wn = np.where(np.abs(u) < 1, (1 - u * u) ** 2, 0.0)
+            if np.allclose(wn, w, atol=1e-6):
+                break
+            w = wn
+        return nr
+    nm2 = fit_reloc("data/hypodd/model2/hypoDD.reloc")
+    c2 = min(nn, key=lambda k: ang(nm2, nn[k]))
+    check(c2 == res["model2_fit"]["closest"] and cond["model2_agrees"] == (c2 == sel), f"model 2 refit {c2}")
+    for name in S["NODAL_PLANES"]:
+        ns = fit_reloc(f"data/hypodd/synthetic_{name}/hypoDD.reloc")
+        a_true = ang(ns, nn[name])
+        rec = min(nn, key=lambda k: ang(ns, nn[k])) == name and a_true <= S["ANGLE_MAX"]
+        check(rec == syn[name]["recovered"] and abs(a_true - syn[name]["angle_to_true"]) < 0.5, f"synthetic refit {name}")
     expect = sel if all(cond.values()) else "cannot discriminate"
     check(res["decision"] == expect, f"decision {res['decision']} vs {expect}")
     print(f"[B3] plane fit, replicates and decision recomputed: {res['decision']}")
