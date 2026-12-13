@@ -16,7 +16,7 @@ jobs:
       max-parallel: 6
       matrix:
         include:
-          - {group: 9, indices: '9 36 111 189 291'}
+          - {group: 306, unit_group: '6'}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -33,6 +33,7 @@ jobs:
       - name: Generate LRAT and check the indexed compiler output
         working-directory: degree-five-oriented-cliques
         env:
+          UNIT_GROUP: ${{ matrix.unit_group }}
           INDICES: ${{ matrix.indices }}
           LEAN_NUM_THREADS: 1
           ORDER17_WORKERS: 2
@@ -40,8 +41,12 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           export PATH="$(lean --print-prefix)/bin:$PATH"
           cadical --version
-          read -ra rows <<< "$INDICES"
-          lake env python -u order17/profile/replay_branch.py "$RUNNER_TEMP/linked" "${rows[@]}"
+          if [[ -n "$UNIT_GROUP" ]]; then
+            lake env python -u order17/profile/unit_groups.py "$UNIT_GROUP" 12 "$RUNNER_TEMP/linked"
+          else
+            read -ra rows <<< "$INDICES"
+            lake env python -u order17/profile/replay_branch.py "$RUNNER_TEMP/linked" "${rows[@]}" --regenerate
+          fi
       - name: Pack checked modules with hashes
         if: always()
         run: |
