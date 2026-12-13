@@ -3,7 +3,7 @@
 The certified computation gives maximum order 16. Lean proves `upper17` and
 checks the witness `known_lower16`. PR [#39](https://github.com/Aafimalek/novel-discoveries/pull/39)
 is open on `research/degree-five-oriented-cliques`. This checkpoint dates
-from 12 December 2026.
+from 13 December 2026.
 
 ## Graph reduction
 
@@ -93,51 +93,53 @@ These comparisons are reproducibility evidence only.
   printed with the replay. Source hashes are in
   `degree-five-oriented-cliques/order17/leanpass/SHA256SUMS`.
 
-## Remaining dependencies of upper16
+## Linked proofs and the remaining dependency
 
-1. Finish the [pilot and cube retries](https://github.com/Aafimalek/novel-discoveries/actions/runs/48977034980).
-   The initial run verified 47 pilot and nine cube branches before
-   several shards hit the 340-minute limit. The retries use one job
-   per unfinished branch and import only the necessary earlier facts.
-   Four more pilot checks passed in the retry as of 13:54 UTC on Dec 12.
-2. Connect the kernel refutations to the generated ledger formulas.
-   `Order17Support.lean` proves it suffices to check the occurrence
-   of every selected premise and discards intervening DIMACS rows.
-   Run `lake env python order17/profile/check_support.py` for the (1,1)
-   smoke test. The compact 146-clause refutation and two negative tests
-   passed. `supportConditional` still takes an occurrence premise for
-   `baseCNF 1 table1[1]`. This is the first concrete linkage gap.
-   A direct kernel comparison of the two full CNFs exceeded local
-   memory. `Order17CompilerSteps.lean` now proves `snapshot_unsat`
-   from individually checked assertion transitions and clause locations
-   within their output blocks. Its axiom list is `[propext, Quot.sound]`.
-   The first complete local linkage succeeded for index 1, row (1,1).
-   The single-file prototype ran `lean -j 1 ClosedRow11.lean` with the
-   project and replay module search paths. Its theorem
-   `base11_unsat : Refuted 1` checks 445 transitions and all 146
-   selected premises. The output was
-   `'base11_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]`.
-   SHA-256 hashes for this check are listed below. The prototype
-   contained machine-specific timing instrumentation and is outside git.
-   The [modular replay](https://github.com/Aafimalek/novel-discoveries/actions/runs/48983306456)
-   uses `lake env python order17/profile/link_unit.py 1 1 1 "$build"`
-   to build a reusable `Trace1.refuted` from the same inputs.
-   The [two-row check](https://github.com/Aafimalek/novel-discoveries/actions/runs/48983837152)
-   then reuses the first 272 assertions for index 2. Locally,
-   `reuse_snapshot` has no axioms and the kernel checked equality
-   of both 272-assertion prefixes. The other 298 complete links remain
-   unconfirmed. See the [instructions](../../degree-five-oriented-cliques/order17/profile/README.md).
-   For index 145, final branch (2,50,2), Lean checked all 506 premise
-   locations in the proposed blocks and sampled steps 562, 563 and 954.
-   This does not establish the full trace of 955 transitions.
-3. `Order17Indexed.lean` checks the conversion from 299 indexed
-   refutations to the ledger premise. The assembly script's `--test`
-   mode printed
-   `'DegreeFiveOClique.assembly_test' depends on axioms: [propext, Classical.choice, Quot.sound]`
-   with an explicit hypothesis `∀ i < 299, Refuted i`.
-   Its `--build` mode rejected a directory missing the 299 links.
-   Rebuild all dependencies from source and run the unconditional
-   assembly and `#print axioms` audit once all links are present.
+All 299 standalone input refutations have passed. The
+[pilot and cube retries](https://github.com/Aafimalek/novel-discoveries/actions/runs/48977034980)
+completed the last 18 inputs. The
+[graph reduction build](https://github.com/Aafimalek/novel-discoveries/actions/runs/48981796382)
+also passed. These runs alone leave the indexed formula link open.
+
+`Order17Indexed.lean` defines `Refuted i` using the program at position
+`i` of Lean's own ledger. The compiler transition proof tracks the
+exact fresh literals, names and emitted clauses. For large counting
+assertions, `Order17CountTrace.lean` tracks each level between chunks.
+`Order17TreeSupport.lean` checks every selected RUP premise against these
+outputs. The empty clause then proves `Trace<i>.refuted : Refuted i`.
+An incorrect prefix choice, clause address, subproof or transition fails
+kernel checking. No hash comparison appears in the Lean deduction.
+
+Clean runner builds are in progress for the
+[147 unit cases](https://github.com/Aafimalek/novel-discoveries/actions/runs/49111276018),
+[58 search cases](https://github.com/Aafimalek/novel-discoveries/actions/runs/49111766147)
+and [94 archive cases](https://github.com/Aafimalek/novel-discoveries/actions/runs/49112433585).
+Use the [replay instructions](../../degree-five-oriented-cliques/order17/profile/README.md)
+to collect the modules, check hashes, and re-import completed ranges in
+Lean 4.19.0. The first hosted group passed the local import audit with
+`lake env python order17/profile/audit_links.py "$links"`. For the first
+13 indices from group 2, the command printed
+
+```text
+'checkedRange98To109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkedRange200To201' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkedRange282To283' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The local run of `audit_links.py "$build" 0 1 2 3 4 5` printed
+`'checkedRange0To6' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+SHA-256 of this generated range source is
+`5736ca49ae2a149b10c57b2d1e7678760eb1bce18d540781f6d43a17a47d1698`.
+
+Do not add local and hosted counts without deduplicating ledger indices.
+The first local prototype for row (1,1) used 445 transitions and 146
+selected premises. Its hashes are below.
+
+`lake env python order17/profile/assemble_ledger.py --test` checked the
+assembly with an explicit hypothesis `∀ i < 299, Refuted i`. Once every
+linked module is available, re-import against rebuilt package sources
+and run `lake env python order17/profile/assemble_ledger.py --build "$links"`.
+The unconditional `upper16` and its final axiom audit are pending.
 
 ## First local linked proof hashes
 
