@@ -67,6 +67,19 @@ def catalog():
     print(n, "rows")
 
 
+def regional():
+    """Not pre-registered: ComCat within 150 km during window A, to match detections to any catalogued event."""
+    url = ("https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc"
+           "&starttime=2026-11-28T18:25:00&endtime=2026-12-12T00:05:00"
+           f"&latitude={S.MAINSHOCK_LAT}&longitude={S.MAINSHOCK_LON}&maxradiuskm=150")
+    _, raw = get(url)
+    raw = raw.replace(b"\r\n", b"\n")
+    open("data/comcat_regional_A.csv", "wb").write(raw)
+    manifest_update("regional", {"url": url, "retrieved_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                 "rows": raw.count(b"\n") - 1, "sha256": sha(raw)})
+    print(raw.count(b"\n") - 1, "rows")
+
+
 def stations():
     url = ("https://service.scedc.caltech.edu/fdsnws/station/1/query?net=CI&level=channel&format=text"
            f"&latitude={S.MAINSHOCK_LAT}&longitude={S.MAINSHOCK_LON}&maxradius={S.PICK_STATION_RADIUS_KM / 111.195:.4f}"
@@ -203,4 +216,4 @@ def events():
 
 
 if __name__ == "__main__":
-    {"catalog": catalog, "stations": stations, "picks": picks, "days": days, "events": events}[sys.argv[1]]()
+    {"catalog": catalog, "regional": regional, "stations": stations, "picks": picks, "days": days, "events": events}[sys.argv[1]]()

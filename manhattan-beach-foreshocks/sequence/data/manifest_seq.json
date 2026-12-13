@@ -2466,5 +2466,11 @@
     "sha256": "427be6a1c9c58b55344398d409666ff496a871ecd61d5f11d7eb2f3aa93b8381"
    }
   ]
+ },
+ "regional": {
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2026-11-28T18:25:00&endtime=2026-12-12T00:05:00&latitude=33.85717&longitude=-118.45983&maxradiuskm=150",
+  "retrieved_utc": "2026-12-13T20:42:44+00:00",
+  "rows": 288,
+  "sha256": "9c29a058905ac6cbcb408e15f01d20508d49f0167df31b54b6d49787d7d52ad5"
  }
 }

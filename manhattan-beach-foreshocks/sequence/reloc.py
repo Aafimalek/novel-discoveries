@@ -302,16 +302,21 @@ def run_hypodd(run, damp, model=(S.MODEL_TOP, S.MODEL_VP), dtcc=None, dtct=None,
     assert n_reloc > 100, (run, n_reloc)
     log = open(os.path.join(run, "hypoDD.log"), errors="replace").read()
     cnds = [float(x) for x in re.findall(r"acond \(CND\)=\s*([0-9.]+)", log)]
-    return {"code": code, "n_reloc": n_reloc, "cnd_last": cnds[-1] if cnds else None, "n_cnd": len(cnds),
-            "iterations": iteration_table(run)}
+    # HypoDD relocates clusters in order of size, one LSQR solve per iteration. The first NITER values
+    # belong to cluster 1, the main cluster (PLAN deviation 9: the last value belongs to the smallest cluster).
+    n_it = sum(st[0] for st in S.HYPODD_SETS)
+    return {"code": code, "n_reloc": n_reloc, "cnd_last": cnds[n_it - 1] if len(cnds) >= n_it else None,
+            "cnd_last_other_clusters": cnds[n_it:][-1:] , "n_cnd": len(cnds), "iterations": iteration_table(run)}
 
 
 def iteration_table(run):
     """HypoDD's per-iteration summary (stdout): RMS of catalogue and correlation residuals in ms."""
-    rows = []
+    rows, cluster = [], None
     for l in open(os.path.join(run, "hypoDD.stdout"), errors="replace"):
+        if "RELOCATION OF CLUSTER:" in l:
+            cluster = int(l.split(":")[1].split()[0])
         p = l.split()
-        if len(p) == 17 and p[0].isdigit() and p[1].isdigit():
+        if cluster == 1 and len(p) == 17 and p[0].isdigit() and p[1].isdigit():
             rows.append({"it": int(p[0]), "ev_pct": int(p[2]), "ct_pct": int(p[3]), "cc_pct": int(p[4]),
                          "rmsct_ms": float(p[5]), "rmscc_ms": float(p[7]), "cnd": float(p[16])})
     return rows
@@ -459,13 +464,14 @@ def synthetic():
     synthetic_runs("synthetic_modelerror", (S.MODEL2_TOP, S.MODEL2_VP))   # not pre-registered
 
 
-def synthetic_runs(prefix, gen_model):
+def synthetic_runs(prefix, gen_model, noise_by_phase=None):
     """Synthetic recovery: true hypocentres on each nodal plane; same pairs, stations and phases.
 
     Data are generated with gen_model and always inverted with the primary model."""
     main_res = json.load(open("data/reloc_main_run.json"))
     damp = main_res["damp"]
     noise = json.load(open("data/reloc_noise.json"))     # RMS of final ct and cc residuals (s), from analyze
+    nz = noise_by_phase or {"ctP": noise["ct"], "ctS": noise["ct"], "ccP": noise["cc"], "ccS": noise["cc"]}
     base = os.path.join(RUNS, "base")
     ev = {e["id"]: e for e in events()}
     sta = station_table()
@@ -497,10 +503,10 @@ def synthetic_runs(prefix, gen_model):
                 t = tt_layered(gen_model[0], gen_model[1], z, d, sel / 1000.0)
                 cache[key] = t * (S.VPVS if ph == "S" else 1.0)
             return cache[key]
-        sct = [(a, b, o, [(s, T(a, s, ph) + rng.normal(0, noise["ct"] / math.sqrt(2)),
-                           T(b, s, ph) + rng.normal(0, noise["ct"] / math.sqrt(2)), w, ph) for s, _x, _y, w, ph in obs])
+        sct = [(a, b, o, [(s, T(a, s, ph) + rng.normal(0, nz["ct" + ph] / math.sqrt(2)),
+                           T(b, s, ph) + rng.normal(0, nz["ct" + ph] / math.sqrt(2)), w, ph) for s, _x, _y, w, ph in obs])
                for a, b, o, obs in ct]
-        scc = [(a, b, o, [(s, T(a, s, ph) - T(b, s, ph) + rng.normal(0, noise["cc"]), None, w, ph)
+        scc = [(a, b, o, [(s, T(a, s, ph) - T(b, s, ph) + rng.normal(0, nz["cc" + ph]), None, w, ph)
                           for s, _x, _y, w, ph in obs]) for a, b, o, obs in cc_]
         run = os.path.join(RUNS, f"{prefix}_{name}")
         os.makedirs(run, exist_ok=True)
@@ -513,5 +519,30 @@ def synthetic_runs(prefix, gen_model):
     json.dump(out, open(f"data/reloc_{prefix}_runs.json", "w", newline="\n"), indent=1)
 
 
+def extra():
+    """Post hoc checks requested in review (not pre-registered)."""
+    out = {}
+    base = os.path.join(RUNS, "base")
+    # 1. damping sensitivity of the plane (the rule picks 150)
+    for d in (20, 40, 70, 100, 150, 300):
+        out[f"damp_{d}"] = run_hypodd(os.path.join(RUNS, f"dampscan_{d}"), d)
+        print("damp", d, out[f"damp_{d}"]["cnd_last"], flush=True)
+    # 2. mainshock without its S picks
+    ms = int(S.MAINSHOCK_ID[2:])
+    ct = read_dt(os.path.join(base, "dt.ct"))
+    ct2 = [(a, b, o, [x for x in obs if not (ms in (a, b) and x[4] == "S")]) for a, b, o, obs in ct]
+    run = os.path.join(RUNS, "extra_ms_noS")
+    os.makedirs(run, exist_ok=True)
+    write_dt(os.path.join(run, "dt.ct.in"), ct2, False)
+    out["mainshock_no_S"] = run_hypodd(run, json.load(open("data/reloc_main_run.json"))["damp"], dtct=os.path.join(run, "dt.ct.in"))
+    print("ms no S", out["mainshock_no_S"]["cnd_last"], flush=True)
+    # 3. synthetic recovery at the independently measured residual level (robust sigma = 1.4826 x median |res|)
+    rr = json.load(open("reloc_results.json"))["residuals_relocated"]
+    nz = {k: 1.4826 * v["median_abs_ms"] / 1000.0 for k, v in rr.items()}
+    out["realnoise_sigma_s"] = nz
+    synthetic_runs("synthetic_realnoise", (S.MODEL_TOP, S.MODEL_VP), nz)
+    json.dump(out, open("data/reloc_extra_runs.json", "w", newline="\n"), indent=1)
+
+
 if __name__ == "__main__":
-    {"prep": prep, "cc": cc, "main": main_run, "resample": resample, "synthetic": synthetic}[sys.argv[1]]()
+    {"prep": prep, "cc": cc, "main": main_run, "resample": resample, "synthetic": synthetic, "extra": extra}[sys.argv[1]]()

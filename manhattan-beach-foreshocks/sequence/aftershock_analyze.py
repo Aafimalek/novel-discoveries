@@ -48,7 +48,10 @@ def omori(times_d, t0, t1):
         return {"n": n}
 
     def I(c, p):
-        return math.log((t1 + c) / (t0 + c)) if abs(p - 1) < 1e-9 else ((t1 + c) ** (1 - p) - (t0 + c) ** (1 - p)) / (1 - p)
+        """Integral of (t+c)^-p over [t0, t1], written with expm1 so it stays accurate near p = 1."""
+        q = 1.0 - p
+        a, b = math.log(t0 + c), math.log(t1 + c)
+        return b - a if abs(q) < 1e-12 else (math.expm1(q * b) - math.expm1(q * a)) / q
 
     def nll_full(x):
         K, c, p = x
@@ -66,8 +69,11 @@ def omori(times_d, t0, t1):
             v = nll_prof((lc, p))
             if best is None or v < best[0]:
                 best = (v, lc, p)
-    res = optimize.minimize(nll_prof, [best[1], best[2]], method="L-BFGS-B",
-                            bounds=[(math.log(1e-5), math.log(5.0)), (0.3, 3.0)])
+    res = optimize.minimize(nll_prof, [best[1], best[2]], method="Nelder-Mead",
+                            options={"xatol": 1e-8, "fatol": 1e-10, "maxiter": 4000})
+    if not (math.log(1e-5) <= res.x[0] <= math.log(5.0) and 0.3 <= res.x[1] <= 3.0):
+        res = optimize.minimize(nll_prof, [best[1], best[2]], method="L-BFGS-B",
+                                bounds=[(math.log(1e-5), math.log(5.0)), (0.3, 3.0)])
     c, p = math.exp(res.x[0]), float(res.x[1])
     K = n / I(c, p)
     x0 = np.array([K, c, p])
@@ -85,6 +91,37 @@ def omori(times_d, t0, t1):
         se = [float("nan")] * 3
     return {"n": n, "K": K, "c_days": c, "p": p, "se_K": float(se[0]), "se_c": float(se[1]), "se_p": float(se[2]),
             "neg_loglik": float(res.fun), "fit_interval_days": [t0, t1]}
+
+
+def clipping():
+    """Largest raw count in each window of the M >= 3.5 templates (needs the parent's raw template files)."""
+    from obspy import read, UTCDateTime
+    tm = json.load(open(os.path.join(PARENT, "data/templates.json")))["templates"]
+    scale = {}
+    for l in open("data/stations.txt"):
+        if not l.startswith("#"):
+            q = l.split("|")
+            if q[2] == "" and q[13].upper() == "M/S":
+                scale[(q[1], q[3])] = float(q[11])      # counts per m/s at the scale frequency
+    clip = []
+    for m in tm:
+        if m["mag"] < 3.5:
+            continue
+        ref = UTCDateTime(m["ref_time"])
+        worst, flat, vel = 0.0, 0, 0.0
+        for ch in m["channels"]:
+            f = os.path.join(PARENT, "cache/templates", f"{m['event_id']}.{ch['station']}.mseed")
+            t = ref + ch["moveout_samples"] / 20.0
+            for tr in read(f).select(channel=ch["channel"]):
+                seg = np.abs(tr.slice(t, t + 3.0).data.astype(np.float64))
+                if len(seg):
+                    worst = max(worst, float(seg.max()))
+                    flat = max(flat, int(np.sum(seg >= 0.999 * seg.max())))   # flat top: several samples at the peak
+                    vel = max(vel, float(seg.max()) / scale[(ch["station"], ch["channel"])])
+        clip.append({"event_id": m["event_id"], "mag": m["mag"], "max_abs_counts": worst, "flag": worst > S.CLIP_COUNTS,
+                     "max_samples_within_0.1pct_of_peak": flat, "max_abs_velocity_m_s": vel})
+    json.dump(clip, open("data/clipping.json", "w", newline="\n"), indent=1)
+    print(clip)
 
 
 def main(out="aftershock_results.json"):
@@ -122,24 +159,24 @@ def main(out="aftershock_results.json"):
     t0, t1 = (A0 - T_MS) / DAY, (A1 - T_MS) / DAY
     om_d = omori([(ts(r["origin_time"]) - T_MS) / DAY for r in detA if r["magnitude"] != "" and float(r["magnitude"]) >= mc_d], t0, t1)
     om_c = omori([(ts(r["time"]) - T_MS) / DAY for r in catA if float(r["mag"]) >= mc_c], t0, t1)
-    # clipping check on the large templates (raw counts in each template window)
-    from obspy import read, UTCDateTime
-    tm = json.load(open(os.path.join(PARENT, "data/templates.json")))["templates"]
-    clip = []
-    for m in tm:
-        if m["mag"] < 3.5:
-            continue
-        ref = UTCDateTime(m["ref_time"])
-        worst = 0.0
-        for ch in m["channels"]:
-            f = os.path.join(PARENT, "cache/templates", f"{m['event_id']}.{ch['station']}.mseed")
-            st = read(f).select(channel=ch["channel"])
-            t = ref + ch["moveout_samples"] / 20.0
-            for tr in st:
-                seg = tr.slice(t, t + 3.0).data
-                if len(seg):
-                    worst = max(worst, float(np.abs(seg).max()))
-        clip.append({"event_id": m["event_id"], "mag": m["mag"], "max_abs_counts": worst, "flag": worst > S.CLIP_COUNTS})
+    clip = json.load(open("data/clipping.json"))
+    # not pre-registered: match every detection in A against the whole 10 km snapshot and a 150 km regional query
+    allcat = [ts(r["time"]) for r in csv.DictReader(open("data/comcat_sequence.csv"))]
+    reg = [ts(r["time"]) for r in csv.DictReader(open("data/comcat_regional_A.csv"))]
+    vol_t = [ts(r["time"]) for r in catA]
+    match = Counter()
+    for r in detA:
+        t = ts(r["origin_time"])
+        if any(abs(t - u) <= C.ASSOCIATION_S for u in vol_t):
+            match["volume_catalogue_2s"] += 1
+        elif any(abs(t - u) <= C.ASSOCIATION_S for u in allcat):
+            match["10km_snapshot_2s"] += 1
+        elif any(abs(t - u) <= 5.0 for u in reg):
+            match["regional_150km_5s"] += 1
+        else:
+            match["unmatched"] += 1
+    unm = [float(r["magnitude"]) for r in detA if r["magnitude"] != ""
+           and not any(abs(ts(r["origin_time"]) - u) <= 5.0 for u in allcat + reg)]
     res = {
         "window_A": S.WINDOW_A, "window_days": t1 - t0,
         "A1_counts": {"detections_by_threshold": fwdA, "time_reversed_by_threshold": revA,
@@ -150,6 +187,9 @@ def main(out="aftershock_results.json"):
         "A4_mc_b": {"detections": {"mc": mc_d, **bvalue(dmag, mc_d)}, "catalogue": {"mc": mc_c, **bvalue(cmag, mc_c)}},
         "A5_omori": {"detections_m_ge_mc": om_d, "catalogue_m_ge_mc": om_c},
         "A6_clipping": clip,
+        "not_preregistered": {"detection_catalogue_match": dict(match), "unmatched_by_mag":
+                              {"lt_1.0": sum(1 for m in unm if m < 1.0), "1.0_to_1.5": sum(1 for m in unm if 1.0 <= m < 1.5),
+                               "ge_1.5": sum(1 for m in unm if m >= 1.5)}},
     }
     json.dump(res, open(out, "w", newline="\n"), indent=1, default=float)
     print(json.dumps({k: res[k] for k in ("A1_counts", "A4_mc_b", "A5_omori")}, indent=1, default=float))
@@ -159,4 +199,7 @@ def main(out="aftershock_results.json"):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if sys.argv[1:2] == ["clipping"]:
+        clipping()
+    else:
+        main(*sys.argv[1:])

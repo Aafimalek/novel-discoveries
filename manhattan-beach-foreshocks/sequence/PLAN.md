@@ -74,7 +74,7 @@ This addendum was written on 14 December 2026, before any aftershock waveform wa
 
 ## Deviations
 
-All of these were recorded before any relocated geometry, plane fit or decision-rule output was examined. What had been seen by then:
+Deviations 1–8 were recorded, and committed in `f990792`, before any relocated geometry, plane fit or decision-rule output was examined. Deviation 9 came later, as its entry explains. What had been seen by then:
 
 - the pipeline counts: 233 events, 18,197 picks, 2,881 linked pairs, 135,578 catalogue and 24,332 correlation differential times, and triplet closure of 1.1 ms (P) and 1.9 ms (S);
 - the damping choice (20, condition number 22) and the final residual RMS (71 ms catalogue, 3 ms correlation);
@@ -88,7 +88,17 @@ All of these were recorded before any relocated geometry, plane fit or decision-
 5. **Exit codes (fix).** Every HypoDD run must now exit with status 0 and write a fresh `hypoDD.reloc` with more than 100 events. Per-run results are saved as the runs proceed.
 6. **Added checks, not pre-registered.** These are reported but do not enter the decision rule.
    - A model-error synthetic test: data generated with the second (basin) model and inverted with the primary model.
-   - A relocation with a smooth-gradient version of the primary model (0.5 km layers), which removes the 5.5 and 16 km interfaces.
+   - A relocation with a smooth-gradient version of the primary model in 1 km layers, which removes the 5.5 and 16 km interfaces. A first try with 0.5 km layers exceeded HypoDD's 50-layer limit and did not run.
    - A check for pile-ups or gaps in relocated depths near those interfaces.
 7. **Chance baseline.** A uniformly random plane normal lies within 25° of one given nodal-plane normal with probability 1 − cos 25° ≈ 9%, and within 25° of either with about 19%.
 8. **Exploratory fallback, used only if the rule gives "cannot discriminate".** Refit the plane using only the main-cluster aftershocks within 2 km horizontally of the relocated mainshock, labelled exploratory.
+9. **Damping rule applied to the wrong cluster (fix, found after the first decision output had been seen).** HypoDD relocates each cluster in turn. The code read the condition number of the last-relocated cluster, the 9-event one, which was 22, instead of the main cluster's, which was 572 at damping 20. A post hoc damping test exposed this. Under the rule as written, the main cluster's condition numbers are:
+
+   | Damping | 20 | 40 | 70 | 100 | 150 |
+   | --- | ---: | ---: | ---: | ---: | ---: |
+   | Condition number | 572 | 274 | 132 | 86 | 57 |
+
+   The rule therefore selects damping 150. The run-summary residuals used for the synthetic noise had also come from the small cluster. They now come from the main cluster. All relocation runs were repeated at the corrected settings. The superseded damping-20 outcome is reported in the README beside the corrected one: a plane at strike 298° and dip 23°, 28.8° from the north-east nodal plane, giving "cannot discriminate".
+10. **Clipping premise (clarification, after Part A results).** The 7.5 × 10⁶-count flag assumed 24-bit full scale. The BH channels here are decimated products and reach 1.08 × 10⁷ counts, so the flag is not a clipping test. The pre-registered flags are still reported, beside two added measures: the number of samples within 0.1% of each window's peak (a flat top) and the peak ground velocity, which is the counts divided by the channel's `Scale` in `data/stations.txt`.
+11. **Omori fit numerics (fix, after Part A results).** The closed-form integral (a^(1−p) − b^(1−p))/(1−p) is unstable near p = 1, and the optimiser stopped at p = 1.000. An independent likelihood profile showed the optimum near 1.04. The integral now uses `expm1`, the fit uses Nelder–Mead, and the verifier uses a separate series form near p = 1.
+12. **Detection matching (added, not pre-registered).** Every detection in window A is matched by time against the whole 10 km snapshot (2 s) and a 150 km regional ComCat query (5 s, `data/comcat_regional_A.csv`), to count the detections that match no catalogued event.

@@ -54,6 +54,8 @@ def fit_plane(X, robust=True):
             break
         w = w_new
     ev = np.sort((s ** 2) / max(w.sum() - 1, 1))[::-1]
+    if n[2] < 0:
+        n = -n                                    # upward normal: positive distances lie above the plane
     strike, dip = plane_from_normal(n)
     return {"normal": n.tolist(), "strike": strike, "dip": dip, "centroid": c.tolist(),
             "eig": ev.tolist(), "planarity": float(ev[2] / ev[1]),
@@ -199,6 +201,20 @@ def main():
                              "lat": rel[idx[i]]["lat"], "lon": rel[idx[i]]["lon"], "depth": rel[idx[i]]["depth"]}
     if ms_id in idx and m32_id in idx:
         special["mainshock_to_M3.2_km"] = float(np.linalg.norm(Xall[idx[ms_id]] - Xall[idx[m32_id]]))
+    # the same quantities in every jackknife and bootstrap replicate
+    repq = {"mainshock_orthogonal_km": [], "M3.2_orthogonal_km": [], "mainshock_to_M3.2_km": []}
+    for run in sorted(glob.glob(os.path.join(R.RUNS, "jack_*")) + glob.glob(os.path.join(R.RUNS, "boot_*"))):
+        rr = main_cluster(R.read_reloc(run)); ids = {r["id"]: r for r in rr}
+        if ms_id not in ids or m32_id not in ids:
+            continue
+        fr = fit_plane(enu(aftershock_rows(rr, ev), ref))
+        nr, cr = np.array(fr["normal"]), np.array(fr["centroid"])
+        xm, x3 = enu([ids[ms_id]], ref)[0], enu([ids[m32_id]], ref)[0]
+        repq["mainshock_orthogonal_km"].append(float((xm - cr) @ nr))
+        repq["M3.2_orthogonal_km"].append(float((x3 - cr) @ nr))
+        repq["mainshock_to_M3.2_km"].append(float(np.linalg.norm(xm - x3)))
+    special["replicates"] = {k: {"n": len(v), "median": float(np.median(v)), "p2.5": float(np.percentile(v, 2.5)),
+                                 "p97.5": float(np.percentile(v, 97.5))} for k, v in repq.items() if v}
     # decision rule
     rep_closest = [v["closest"] for v in reps.values()]
     agree = {k: rep_closest.count(k) / len(rep_closest) for k in S.NODAL_PLANES} if rep_closest else {}
@@ -265,6 +281,42 @@ def main():
         "conditions": conditions, "decision": decision,
         "nodal_planes": S.NODAL_PLANES,
     }
+    # post hoc checks requested in review (not pre-registered)
+    post = {"replicates_within_25deg_of_NP_NE": sum(1 for v in reps.values() if v["angles"]["NP_NE"] <= S.ANGLE_MAX),
+            "replicates_angle_to_NP_NE_range": [min(v["angles"]["NP_NE"] for v in reps.values()),
+                                                max(v["angles"]["NP_NE"] for v in reps.values())]}
+    post["damping_sensitivity"] = {}
+    for d in (20, 40, 70, 100, 150, 300):
+        tag = os.path.join(R.RUNS, f"dampscan_{d}")
+        f = analyse_run(tag, ev, ref) if os.path.exists(os.path.join(tag, "hypoDD.reloc")) else None
+        if f:
+            post["damping_sensitivity"][str(d)] = {k: f[k] for k in ("strike", "dip", "planarity", "angles", "closest")}
+    run = os.path.join(R.RUNS, "extra_ms_noS")
+    if os.path.exists(os.path.join(run, "hypoDD.reloc")):
+        rr = main_cluster(R.read_reloc(run)); ids = {r["id"]: r for r in rr}
+        fr = fit_plane(enu(aftershock_rows(rr, ev), ref))
+        xm, x3 = enu([ids[ms_id]], ref)[0], enu([ids[m32_id]], ref)[0]
+        post["mainshock_without_S_picks"] = {
+            "orthogonal_km": float((xm - np.array(fr["centroid"])) @ np.array(fr["normal"])),
+            "to_M3.2_km": float(np.linalg.norm(xm - x3)), "depth": ids[ms_id]["depth"],
+            "ot_shift_s": ids[ms_id]["ot"] - ev[ms_id]["ot"]}
+    syn_rn = {}
+    for name in S.NODAL_PLANES:
+        run = os.path.join(R.RUNS, f"synthetic_realnoise_{name}")
+        if os.path.exists(os.path.join(run, "hypoDD.reloc")):
+            f = analyse_run(run, ev, ref)
+            tn = normal_from_plane(*S.NODAL_PLANES[name])
+            syn_rn[name] = {"strike": f["strike"], "dip": f["dip"], "angle_to_true": angle(np.array(f["normal"]), tn),
+                            "closest": f["closest"], "planarity": f["planarity"]}
+    post["synthetic_realnoise"] = syn_rn
+    if os.path.exists("data/reloc_extra_runs.json"):
+        post["realnoise_sigma_s"] = json.load(open("data/reloc_extra_runs.json")).get("realnoise_sigma_s")
+    sh = [r["ot"] - ev[r["id"]]["ot"] for r in rel]
+    post["mainshock_ot_shift_percentile"] = float(np.mean(np.array(sh) < (special["mainshock"] and
+                                                  [r for r in rel if r["id"] == ms_id][0]["ot"] - ev[ms_id]["ot"])) * 100)
+    results["not_preregistered"]["post_hoc"] = post
+    json.dump(results, open("reloc_results.json", "w", newline="\n"), indent=1)
+    print("post hoc", json.dumps(post, indent=1))
     json.dump(reps, open("data/reloc_replicates.json", "w", newline="\n"), indent=1)
     json.dump(results, open("reloc_results.json", "w", newline="\n"), indent=1)
     print(json.dumps({k: results[k] for k in ("events_relocated", "aftershocks_in_fit", "damp", "rms_first_iteration_ms",

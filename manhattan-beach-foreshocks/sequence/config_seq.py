@@ -40,11 +40,11 @@ MODEL_VP = [5.5, 6.3, 6.7, 7.8]
 MODEL2_TOP = [0.0, 3.0, 5.5, 16.0, 32.0]
 MODEL2_VP = [4.5, 5.5, 6.3, 6.7, 7.8]
 VPVS = 1.73
-# Not pre-registered: a smooth-gradient version of the primary model in 0.5 km layers
-# (linear through the layer midpoints 2.75, 10.75 and 24 km; 7.8 km/s below 32 km).
-MODEL3_TOP = [0.5 * i for i in range(64)] + [32.0]
-MODEL3_VP = [round(float(__import__("numpy").interp(0.5 * i + 0.25, [0, 2.75, 10.75, 24, 32], [5.5, 5.5, 6.3, 6.7, 6.7])), 4)
-             for i in range(64)] + [7.8]
+# Not pre-registered: a smooth-gradient version of the primary model in 1 km layers (HypoDD allows
+# at most 50 layers), linear through the layer midpoints 2.75, 10.75 and 24 km; 7.8 km/s below 32 km.
+MODEL3_TOP = [float(i) for i in range(32)] + [32.0]
+MODEL3_VP = [round(float(__import__("numpy").interp(i + 0.5, [0, 2.75, 10.75, 24, 32], [5.5, 5.5, 6.3, 6.7, 6.7])), 4)
+             for i in range(32)] + [7.8]
 
 # HypoDD weighting sets: NITER WTCCP WTCCS WRCC WDCC WTCTP WTCTS WRCT WDCT (DAMP chosen by rule)
 HYPODD_SETS = [

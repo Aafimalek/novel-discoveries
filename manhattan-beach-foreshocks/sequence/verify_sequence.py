@@ -159,7 +159,11 @@ def a_stats(res, rows, cands):
             continue
 
         def I(c, p):
-            return math.log((t1 + c) / (t0 + c)) if abs(p - 1) < 1e-9 else ((t1 + c) ** (1 - p) - (t0 + c) ** (1 - p)) / (1 - p)
+            # series in q = 1 - p near zero, closed form elsewhere
+            q, a, b = 1.0 - p, math.log(t0 + c), math.log(t1 + c)
+            if abs(q) < 1e-4:
+                return (b - a) + q * (b * b - a * a) / 2 + q * q * (b ** 3 - a ** 3) / 6
+            return (math.exp(q * b) - math.exp(q * a)) / q
 
         def nll(lc, p):
             c = math.exp(lc); K = len(t) / I(c, p)
