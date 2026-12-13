@@ -27,7 +27,8 @@ def fig_aftershocks():
     ax[0].scatter(td, md, s=8, facecolor="none", edgecolor="#1f6feb", lw=0.6, label=f"Template-matching detections ({len(td)})")
     ax[0].scatter(tc, mc, s=14, marker="x", color="#cf222e", lw=0.8, label=f"ComCat, same volume ({len(tc)})")
     ax[0].set_xscale("log"); ax[0].set_ylabel("Magnitude"); ax[0].legend(fontsize=8, frameon=False, loc="upper right")
-    ax[0].set_title("Aftershocks in the 3 km source volume, 1 h â€“ 13.3 days after the Mw 5.0", fontsize=10)
+    ax[0].set_title("Detections by source-volume templates (not relocated) and ComCat events in the volume, 1 h to 13.2 days",
+                    fontsize=10)
     for t, lab, col in ((np.sort(td), "Detections", "#1f6feb"), (np.sort(tc), "ComCat", "#cf222e")):
         ax[1].step(t, np.arange(1, len(t) + 1), where="post", color=col, label=lab)
     om = res["A5_omori"]["detections_m_ge_mc"]
@@ -38,8 +39,8 @@ def fig_aftershocks():
         t0 = om["fit_interval_days"][0]
         cum = K * (((t + c) ** (1 - p) - (t0 + c) ** (1 - p)) / (1 - p))
         sel = np.sort(td[md >= mcd])
-        ax[1].step(sel, np.arange(1, len(sel) + 1), where="post", color="#1f6feb", ls=":", label=f"Detections M â‰¥ {mcd}")
-        ax[1].plot(t, cum, color="0.3", lw=1, label=f"Omoriâ€“Utsu fit, p = {p:.2f}")
+        ax[1].step(sel, np.arange(1, len(sel) + 1), where="post", color="#1f6feb", ls=":", label=f"Detections M ≥ {mcd}")
+        ax[1].plot(t, cum, color="0.3", lw=1, label=f"Omori–Utsu fit, p = {p:.2f}")
     ax[1].set_xscale("log"); ax[1].set_xlabel("Days after the mainshock"); ax[1].set_ylabel("Cumulative count")
     ax[1].legend(fontsize=8, frameon=False, loc="upper left")
     fig.savefig("fig_aftershocks.png", dpi=150)

@@ -287,12 +287,12 @@ def write_inp(run, damp, model=(S.MODEL_TOP, S.MODEL_VP), sets=S.HYPODD_SETS):
     open(os.path.join(run, "hypoDD.inp"), "w", newline="\n").write("\n".join(lines))
 
 
-def run_hypodd(run, damp, model=(S.MODEL_TOP, S.MODEL_VP), dtcc=None, dtct=None, station=None):
+def run_hypodd(run, damp, model=(S.MODEL_TOP, S.MODEL_VP), dtcc=None, dtct=None, station=None, sets=S.HYPODD_SETS):
     os.makedirs(run, exist_ok=True)
     base = os.path.join(RUNS, "base")
     for name, src in (("dt.cc", dtcc), ("dt.ct", dtct), ("event.sel", None), ("station.dat", station)):
         shutil.copy(src or os.path.join(base, name), os.path.join(run, name))
-    write_inp(run, damp, model)
+    write_inp(run, damp, model, sets)
     for f in ("hypoDD.reloc", "hypoDD.log", "hypoDD.stdout"):
         if os.path.exists(os.path.join(run, f)):
             os.remove(os.path.join(run, f))
@@ -304,7 +304,7 @@ def run_hypodd(run, damp, model=(S.MODEL_TOP, S.MODEL_VP), dtcc=None, dtct=None,
     cnds = [float(x) for x in re.findall(r"acond \(CND\)=\s*([0-9.]+)", log)]
     # HypoDD relocates clusters in order of size, one LSQR solve per iteration. The first NITER values
     # belong to cluster 1, the main cluster (PLAN deviation 9: the last value belongs to the smallest cluster).
-    n_it = sum(st[0] for st in S.HYPODD_SETS)
+    n_it = sum(st[0] for st in sets)
     return {"code": code, "n_reloc": n_reloc, "cnd_last": cnds[n_it - 1] if len(cnds) >= n_it else None,
             "cnd_last_other_clusters": cnds[n_it:][-1:] , "n_cnd": len(cnds), "iterations": iteration_table(run)}
 
@@ -544,5 +544,16 @@ def extra():
     json.dump(out, open("data/reloc_extra_runs.json", "w", newline="\n"), indent=1)
 
 
+def converge():
+    """Post hoc: damping 150 and 300 with three times as many iterations per set."""
+    sets = [(3 * st[0],) + tuple(st[1:]) for st in S.HYPODD_SETS]
+    out = {}
+    for d in (150, 300):
+        out[str(d)] = run_hypodd(os.path.join(RUNS, f"converge_{d}"), d, sets=sets)
+        print("converge", d, out[str(d)]["cnd_last"], out[str(d)]["iterations"][-1], flush=True)
+    json.dump(out, open("data/reloc_converge_runs.json", "w", newline="\n"), indent=1)
+
+
 if __name__ == "__main__":
-    {"prep": prep, "cc": cc, "main": main_run, "resample": resample, "synthetic": synthetic, "extra": extra}[sys.argv[1]]()
+    {"prep": prep, "cc": cc, "main": main_run, "resample": resample, "synthetic": synthetic, "extra": extra,
+     "converge": converge}[sys.argv[1]]()

@@ -150,7 +150,9 @@ def main(out="aftershock_results.json"):
     for a, b in zip(edges[:-1], edges[1:]):
         dm = [float(r["magnitude"]) for r in detA if a <= ts(r["origin_time"]) - T_MS < b and r["magnitude"] != ""]
         cm = [float(r["mag"]) for r in catA if a <= ts(r["time"]) - T_MS < b]
+        c10 = sum(1 for r in csv.DictReader(open("data/comcat_sequence.csv")) if a <= ts(r["time"]) - T_MS < b)
         bins.append({"from_h": a / 3600, "to_h": b / 3600, "detections": len(dm), "catalogued": len(cm),
+                     "catalogued_within_10km": c10,
                      "det_median_mag": float(np.median(dm)) if dm else None,
                      "cat_median_mag": float(np.median(cm)) if cm else None})
     dmag = [float(r["magnitude"]) for r in detA if r["magnitude"] != ""]
@@ -177,6 +179,17 @@ def main(out="aftershock_results.json"):
             match["unmatched"] += 1
     unm = [float(r["magnitude"]) for r in detA if r["magnitude"] != ""
            and not any(abs(ts(r["origin_time"]) - u) <= 5.0 for u in allcat + reg)]
+
+    def unmatched(rows):
+        return [r for r in rows if not any(abs(ts(r["origin_time"]) - u) <= C.ASSOCIATION_S for u in allcat)
+                and not any(abs(ts(r["origin_time"]) - u) <= 5.0 for u in reg)]
+    unm_rows = unmatched(detA)
+    big = [ts(r["time"]) for r in csv.DictReader(open("data/comcat_sequence.csv")) if float(r["mag"]) >= 2.5]
+    coda = sum(1 for r in unm_rows if any(0 < ts(r["origin_time"]) - u <= 60.0 for u in big))
+    det12 = [r for r in get("forward", 12.0) if A0 <= ts(r["origin_time"]) < A1]
+    t6 = 6 * 3600.0 / DAY
+    om6 = omori([(ts(r["origin_time"]) - T_MS) / DAY for r in detA if r["magnitude"] != "" and float(r["magnitude"]) >= mc_d
+                 and (ts(r["origin_time"]) - T_MS) / DAY >= t6], t6, t1)
     res = {
         "window_A": S.WINDOW_A, "window_days": t1 - t0,
         "A1_counts": {"detections_by_threshold": fwdA, "time_reversed_by_threshold": revA,
@@ -187,7 +200,11 @@ def main(out="aftershock_results.json"):
         "A4_mc_b": {"detections": {"mc": mc_d, **bvalue(dmag, mc_d)}, "catalogue": {"mc": mc_c, **bvalue(cmag, mc_c)}},
         "A5_omori": {"detections_m_ge_mc": om_d, "catalogue_m_ge_mc": om_c},
         "A6_clipping": clip,
-        "not_preregistered": {"detection_catalogue_match": dict(match), "unmatched_by_mag":
+        "not_preregistered": {"unmatched_total": len(unm_rows),
+                              "unmatched_within_60s_after_catalogued_M2.5": coda,
+                              "unmatched_at_12xMAD": len(unmatched(det12)), "detections_at_12xMAD": len(det12),
+                              "omori_detections_from_6h": om6,
+                              "detection_catalogue_match": dict(match), "unmatched_by_mag":
                               {"lt_1.0": sum(1 for m in unm if m < 1.0), "1.0_to_1.5": sum(1 for m in unm if 1.0 <= m < 1.5),
                                "ge_1.5": sum(1 for m in unm if m >= 1.5)}},
     }

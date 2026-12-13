@@ -69,6 +69,7 @@
    "to_h": 6.0,
    "detections": 108,
    "catalogued": 43,
+   "catalogued_within_10km": 52,
    "det_median_mag": 1.2469999999999999,
    "cat_median_mag": 1.97
   },
@@ -77,6 +78,7 @@
    "to_h": 24.0,
    "detections": 113,
    "catalogued": 39,
+   "catalogued_within_10km": 45,
    "det_median_mag": 0.968,
    "cat_median_mag": 1.83
   },
@@ -85,6 +87,7 @@
    "to_h": 72.0,
    "detections": 74,
    "catalogued": 26,
+   "catalogued_within_10km": 45,
    "det_median_mag": 1.181,
    "cat_median_mag": 1.745
   },
@@ -93,6 +96,7 @@
    "to_h": 318.49174166666137,
    "detections": 87,
    "catalogued": 23,
+   "catalogued_within_10km": 54,
    "det_median_mag": 1.245,
    "cat_median_mag": 1.9
   }
@@ -208,6 +212,24 @@
   }
  ],
  "not_preregistered": {
+  "unmatched_total": 217,
+  "unmatched_within_60s_after_catalogued_M2.5": 3,
+  "unmatched_at_12xMAD": 101,
+  "detections_at_12xMAD": 257,
+  "omori_detections_from_6h": {
+   "n": 154,
+   "K": 48.05444965971564,
+   "c_days": 0.14415038239781833,
+   "p": 1.1249135240501804,
+   "se_K": 18.677621380266363,
+   "se_c": 0.27676671529501295,
+   "se_p": 0.20719818616785055,
+   "neg_loglik": -320.45696003290993,
+   "fit_interval_days": [
+    0.25,
+    13.27048923611089
+   ]
+  },
   "detection_catalogue_match": {
    "volume_catalogue_2s": 125,
    "regional_150km_5s": 4,

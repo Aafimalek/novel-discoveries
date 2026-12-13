@@ -291,6 +291,12 @@ def main():
         f = analyse_run(tag, ev, ref) if os.path.exists(os.path.join(tag, "hypoDD.reloc")) else None
         if f:
             post["damping_sensitivity"][str(d)] = {k: f[k] for k in ("strike", "dip", "planarity", "angles", "closest")}
+    post["convergence_3x_iterations"] = {}
+    for d in (150, 300):
+        tag = os.path.join(R.RUNS, f"converge_{d}")
+        f = analyse_run(tag, ev, ref) if os.path.exists(os.path.join(tag, "hypoDD.reloc")) else None
+        if f:
+            post["convergence_3x_iterations"][str(d)] = {k: f[k] for k in ("strike", "dip", "planarity", "angles", "closest")}
     run = os.path.join(R.RUNS, "extra_ms_noS")
     if os.path.exists(os.path.join(run, "hypoDD.reloc")):
         rr = main_cluster(R.read_reloc(run)); ids = {r["id"]: r for r in rr}

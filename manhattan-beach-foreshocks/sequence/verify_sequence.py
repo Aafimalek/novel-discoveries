@@ -186,7 +186,31 @@ def a_stats(res, rows, cands):
             if best[0] >= v0 - 1e-12:
                 dc, dp = dc / 1.5, dp / 1.5
         check(best[0] <= block["neg_loglik"] + 1e-3 and abs(best[2] - block["p"]) < 0.02, f"Omori {name}: p {best[2]} vs {block['p']}")
-    print("[A4] aftershock statistics recomputed")
+    allcat = [t_of(r["time"]) for r in csv.DictReader(open("data/comcat_sequence.csv"))]
+    reg = [t_of(r["time"]) for r in csv.DictReader(open("data/comcat_regional_A.csv"))]
+    vol = [t_of(r["time"]) for r in cat]
+    big = [t_of(r["time"]) for r in csv.DictReader(open("data/comcat_sequence.csv")) if float(r["mag"]) >= 2.5]
+    cls = Counter()
+    unmatched = []
+    for r in det:
+        t = t_of(r["origin_time"])
+        if any(abs(t - u) <= 2.0 for u in vol):
+            cls["volume_catalogue_2s"] += 1
+        elif any(abs(t - u) <= 2.0 for u in allcat):
+            cls["10km_snapshot_2s"] += 1
+        elif any(abs(t - u) <= 5.0 for u in reg):
+            cls["regional_150km_5s"] += 1
+        else:
+            cls["unmatched"] += 1; unmatched.append(t)
+    npre = res["not_preregistered"]
+    check(dict(cls) == npre["detection_catalogue_match"], f"match table {dict(cls)}")
+    check(npre["unmatched_within_60s_after_catalogued_M2.5"] == sum(1 for t in unmatched if any(0 < t - u <= 60 for u in big)),
+          "coda count")
+    d12 = [r for r in rows if r["direction"] == "forward" and r["k"] == "12.0" and a0 <= t_of(r["origin_time"]) < a1]
+    u12 = sum(1 for r in d12 if not any(abs(t_of(r["origin_time"]) - u) <= 2.0 for u in allcat)
+              and not any(abs(t_of(r["origin_time"]) - u) <= 5.0 for u in reg))
+    check(npre["unmatched_at_12xMAD"] == u12 and npre["detections_at_12xMAD"] == len(d12), "12 x MAD unmatched")
+    print(f"[A4] aftershock statistics recomputed; unmatched {cls['unmatched']} (9 x MAD), {u12} (12 x MAD)")
 
 
 # ------------------------------------------------------------------ B1
@@ -381,17 +405,28 @@ def plane(res):
         check(rec == syn[name]["recovered"] and abs(a_true - syn[name]["angle_to_true"]) < 0.5, f"synthetic refit {name}")
     expect = sel if all(cond.values()) else "cannot discriminate"
     check(res["decision"] == expect, f"decision {res['decision']} vs {expect}")
-    print(f"[B3] plane fit, replicates and decision recomputed: {res['decision']}")
+    post = res["not_preregistered"]["post_hoc"]
+    for d, rec in post["damping_sensitivity"].items():
+        nd = fit_reloc(f"data/hypodd/damping_{d}/hypoDD.reloc")
+        check(ang(nd, normal(rec["strike"], rec["dip"])) < 0.5, f"damping {d} refit")
+    for d, rec in post.get("convergence_3x_iterations", {}).items():
+        nd = fit_reloc(f"data/hypodd/converge_{d}/hypoDD.reloc")
+        check(ang(nd, normal(rec["strike"], rec["dip"])) < 0.5, f"convergence {d} refit")
+    pos = {r["event_id"]: np.array([(float(r["lon"]) - ref["lon"]) * kx, (float(r["lat"]) - ref["lat"]) * 111.195,
+                                    -float(r["depth_km"])]) for r in rel}
+    dist = float(np.linalg.norm(pos[S["MAINSHOCK_ID"]] - pos["ci41365223"]))
+    check(abs(dist - res["special_events"]["mainshock_to_M3.2_km"]) < 1e-3, f"mainshock-M3.2 distance {dist:.3f}")
+    print(f"[B3] plane fit, replicates, refits and decision recomputed: {res['decision']}")
 
 
-def main():
+def main(as_path="aftershock_results.json"):
     hashes()
     tmeta = json.load(open(os.path.join(PARENT, "data/templates.json")))["templates"]
     rows = list(csv.DictReader(open("data/as_detections.csv")))
     cands = list(csv.DictReader(open("data/as_candidates.csv")))
     snippets(rows, tmeta)
     association(rows, cands)
-    a_stats(json.load(open("aftershock_results.json")), rows, cands)
+    a_stats(json.load(open(as_path)), rows, cands)
     cc_spot()
     rr = json.load(open("reloc_results.json"))
     residuals(rr)
@@ -402,4 +437,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])

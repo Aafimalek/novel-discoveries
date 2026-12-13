@@ -67,7 +67,7 @@ At 8 × MAD, the time-reversed templates give almost as many detections (15 / 18
 
 ## Follow-up: aftershocks and relocation
 
-A second pre-registered study is in [`sequence/`](sequence/). It scanned the first 13.2 days of aftershocks with the same detector, which found 382 events. About 217 of them match no catalogued event, almost all below M1.5. The aftershocks decay with Omori p = 1.04 ± 0.08. The study also relocated 232 catalogued events with HypoDD. At the rule's damping, the relocation cannot tell which nodal plane of the mainshock ruptured: the relocated geometry depends mainly on the damping.
+A second pre-registered study is in [`sequence/`](sequence/). It scanned the first 13.2 days of aftershocks with the same detector, which made 382 detections. 217 of them match no catalogued event, almost all below M1.5, and at least 101 still match none at a threshold with no time-reversed false alarms. The aftershocks decay with Omori p = 1.04 ± 0.08. The study also relocated 232 catalogued events with HypoDD. The pre-registered plane test cannot tell which nodal plane of the mainshock ruptured, because the relocated geometry depends on the damping and the number of iterations.
 
 ## What this does and does not show
 

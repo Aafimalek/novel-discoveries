@@ -8,7 +8,7 @@ RUNS = [("main", "main"), ("model2", "model2"), ("model3", "model3"),
         ("synthetic_modelerror_NP_NE", "synthetic_modelerror_NP_NE"),
         ("synthetic_modelerror_NP_S", "synthetic_modelerror_NP_S"),
         ("synthetic_realnoise_NP_NE", "synthetic_realnoise_NP_NE"), ("synthetic_realnoise_NP_S", "synthetic_realnoise_NP_S"),
-        ("extra_ms_noS", "mainshock_no_S")] + [(f"dampscan_{d}", f"damping_{d}") for d in (20, 40, 70, 100, 150, 300)]
+        ("extra_ms_noS", "mainshock_no_S")] + [(f"dampscan_{d}", f"damping_{d}") for d in (20, 40, 70, 100, 150, 300)]        + [(f"converge_{d}", f"converge_{d}") for d in (150, 300)]
 
 
 def gz(src, dst):
