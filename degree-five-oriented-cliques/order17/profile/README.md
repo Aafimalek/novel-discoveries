@@ -69,6 +69,20 @@ lake env python order17/profile/replay_branch.py "$build" 0
 lake env python order17/profile/replay_branch.py "$build" 145 --archive "$archive"
 ```
 
+[verified-archives.tsv](verified-archives.tsv) records the complete
+formula, solver input and LRAT SHA-256 hashes for each of the 94
+archived indices. The last two digests are over decompressed files.
+Use the artifact name without the `.zip` extension in `gh run download`.
+The pilot, cube and final runs are 48490207491, 48493786674 and
+48498669328 respectively.
+
+If an archived input expires, replace `--archive "$archive"` with
+`--regenerate`. This reconstructs the solver input, checks its recorded
+SHA-256, runs CaDiCaL from the Lean toolchain, and uses the same
+transport and proof checks. Solver versions can produce different
+LRAT proofs of the same formula. The theorem still requires the new
+proof to pass the complete kernel replay.
+
 Use `--prepare-only` to regenerate inputs and compact the proof without
 running Lean. These commands can take hours. The default setting uses
 one compiler worker. Set `ORDER17_WORKERS=2` to allow two independent
@@ -99,6 +113,39 @@ The script checks for missing modules before emitting the final Lean
 source. It requires a successful build and an exact axiom audit.
 The [handoff](../../../docs/agent-handoffs/CODEX-HANDOFF-ORDER17-2026-12-10.md)
 records which checks have actually passed.
+
+## Collecting and rechecking the distributed builds
+
+The pinned Actions runs in `collect_links.py` build the indexed
+proofs on clean runners. Their shared Lean definitions are identical.
+Later runs add support lemmas for large certificates. With Python 3.11+
+and GitHub CLI access, use a new directory on a filesystem that supports
+hard links. The system `tar` must support Zstandard.
+
+```sh
+links=$(mktemp -d)
+python order17/profile/collect_links.py "$links" --watch
+python order17/profile/collect_links.py "$links" --verify-only
+lake env python order17/profile/audit_links.py "$links"
+```
+
+The collector checks the run, commit, artifact digest and module hashes.
+It keeps completed indices from partial jobs and reports missing ones
+with a nonzero exit code. To audit a partial local build, pass the index
+numbers explicitly, for example
+`lake env python order17/profile/audit_links.py "$build" 1 2`.
+The audit imports those modules and proves each contiguous range by
+joining the indexed refutations. Neither file integrity nor the partial
+range audit substitutes for the final Lean theorem.
+
+To rebuild every package module without the package's existing build
+directory in the Lean search path, run
+`lake env python order17/profile/rebuild_sources.py "$fresh"` with a
+new path after fetching the dependencies. This uses one Lean worker,
+checks the manifest and compiles in import order. Use the resulting
+directory and the cached external dependency directories on `LEAN_PATH`
+when running the range and final audits. Generated proof modules are
+built separately by the replay commands above.
 
 OpenAI assisted with the Lean development and replay tooling at Aafi
 Khan Malek's direction.

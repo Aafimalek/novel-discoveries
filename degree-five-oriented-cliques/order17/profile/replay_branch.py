@@ -1,6 +1,7 @@
 """Prepare a non-unit input, replay it, and prove the indexed Lean formula unsatisfiable."""
 
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -32,6 +33,14 @@ def branch_record(stage, key):
         records = evidence["first" if stage == "pilot" else "second"]
     fields = ("a", "case", "b", "cube")[:len(key)]
     record, = (r for r in records if tuple(r[f] for f in fields) == key)
+    idx = sorted(expected()).index((key, stage))
+    with Path(__file__).with_name("verified-archives.tsv").open(newline="") as stream:
+        row, = (item for item in csv.DictReader(stream, delimiter="\t")
+                if int(item["index"]) == idx and item["stage"] == stage)
+    for name, column in (("raw_sha256", "raw_sha256"), ("input_sha256", "input_sha256"),
+                         ("proof_sha256", "lrat_sha256")):
+        if record.setdefault(name, row[column]) != row[column]:
+            raise ValueError(f"archive digest mismatch for {key} {name}")
     return record, fields
 
 
@@ -64,7 +73,7 @@ def inputs(stage, key, dest, archive, regenerate=False):
         for path in (cnf, proof):
             with path.open("rb") as stream:
                 print(hashlib.file_digest(stream, "sha256").hexdigest(), path.name, flush=True)
-        return symbols, original, cnf, proof, record.get("raw_sha256") if record else None
+        return symbols, original, cnf, proof, record["raw_sha256"] if record else None
 
     row, = (r for r in map(json.loads, (archive / "results.jsonl").read_text().splitlines())
             if tuple(r[f] for f in fields) == key)
