@@ -34,10 +34,16 @@ order-17 upper bound. It cannot establish the unconditional theorem.
 
 ## Link a refutation
 
-The first unit job has ledger index 1, side 1 and row 1. The dedicated
-[workflow](../../../.github/workflows/degree-five-order17-link.yml)
-runs two replays with a four-hour deadline and 12 GiB virtual
-memory limit. Keep the build directory outside the checkout.
+The first unit job has ledger index 1, side 1 and row 1. The
+[unit workflow](../../../.github/workflows/degree-five-order17-link.yml)
+runs 12 groups with a 320-minute deadline per group. The
+[search workflow](../../../.github/workflows/degree-five-order17-search-links.yml)
+covers 40 base and 18 strengthened cases with a 340-minute limit per job.
+The [archive workflow](../../../.github/workflows/degree-five-order17-archive-links.yml)
+allows 355 minutes per pilot, final or cube proof. Each job uses the
+hosted runner's memory limit and at most two simultaneous compiler
+checks, plus a single proof replay. Keep the build directory outside
+the checkout.
 
 ```sh
 build=$(mktemp -d)
@@ -48,7 +54,27 @@ lake env python order17/profile/link_unit.py 2 1 2 "$build" --share 1 272
 The second invocation imports the first 272 checked steps from index 1.
 Lean checks equality of the two source prefixes before `reuse_snapshot`
 transfers the state. A shared prefix does not discharge the second
-row's own occurrence check or any remaining transitions.
+row's own occurrence check or any remaining transitions. The first
+328 assertions can be shared by base rows with the same side and
+four degrees, using the proved `take_degrees` identity.
+
+For a search job, put CaDiCaL from the pinned toolchain on PATH.
+For an archive, pass the extracted directory containing `results.jsonl`
+and the corresponding compressed CNF and LRAT files. For example,
+index 145 uses `order17-ledger-shard-2` from run 48498669328.
+
+```sh
+export PATH="$(lean --print-prefix)/bin:$PATH"
+lake env python order17/profile/replay_branch.py "$build" 0
+lake env python order17/profile/replay_branch.py "$build" 145 --archive "$archive"
+```
+
+Use `--prepare-only` to regenerate inputs and compact the proof without
+running Lean. These commands can take hours. The default setting uses
+one compiler worker. Set `ORDER17_WORKERS=2` to allow two independent
+blocks to be checked concurrently. Large inputs use bounded subtrees
+of the proof context and split the final counting assertion at operand
+boundaries. Every transition carries the exact prior compiler state.
 
 The script regenerates and checks the raw unit proof before invoking
 `link_ledger.py`. For other proofs, keep the output of

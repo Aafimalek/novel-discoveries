@@ -81,6 +81,25 @@ noncomputable def tailBlocks{j+1} : BlocksCNF := piece{j} :: {blocks}
     raise ValueError("missing final counter step")
 
 
+def prefix_equation(index, donor, skip):
+    # Comparing two suspended programs by reduction can force the kernel
+    # to evaluate large parts of their different suffixes. First expose
+    # the selected table rows and use the proved shape of the prefix.
+    from check_ledger_keys import expected
+    jobs = sorted(expected())
+    (key, stage), (old, old_stage) = jobs[index], jobs[donor]
+    if skip in (272, 328) and {stage, old_stage} <= {"unit", "base"}:
+        s, row = key
+        t, prev = old
+        name = "take_degrees" if skip == 328 else "take_pairs"
+        finish = "\n  rfl" if skip == 328 else ""
+        return f"""trace_refl current : program = baseAssertions rawOps {s} table{s}[{row}]
+trace_refl previous : Trace{donor}.program = baseAssertions rawOps {t} table{t}[{prev}]
+theorem common : program.take {skip} = Trace{donor}.program.take {skip} := by
+  rw [current, previous, {name}, {name}]{finish}"""
+    return f"trace_refl common : program.take {skip} = Trace{donor}.program.take {skip}"
+
+
 def declarations(index, steps, raw, share=None):
     """Quote the proposed trace and return one check per transition."""
     steps, tail = split_tail(steps)
@@ -114,7 +133,7 @@ trace_refl programLen : program.length = {n}
                 if old != "names0":
                     body.append(f"def {old} := Trace{donor}.{old}\n")
                 body.append(f"""noncomputable def blocks{skip} := Trace{donor}.blocks{skip}
-trace_refl common : program.take {skip} = Trace{donor}.program.take {skip}
+{prefix_equation(index, donor, skip)}
 theorem snap{skip} : Snapshot program {skip} {prev} {old} blocks{skip} :=
   reuse_snapshot Trace{donor}.snap{skip} common
 """)
@@ -192,7 +211,7 @@ namespace {ns}
     shared = f"import Order17Link{share[0]}\n" if share else ""
     # Keep the elaboration heap bounded on the 750k-clause jobs.
     # Split only at top-level command boundaries, before a new block.
-    prelude = shared + "import Order17CountTrace\n"
+    prelude = shared + "import Order17CountTrace\nimport Order17SharedPrefix\n"
     lines, size, serial = [], 0, 0
     for line in body.splitlines(keepends=True):
         if size >= 1_500_000 and line.startswith("trace_clauses "):
