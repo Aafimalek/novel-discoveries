@@ -44,6 +44,8 @@ WINDOWS = {
     "F": ("2026-11-23T04:17:41.120", "2026-11-28T17:30:29.730"),
     "C": ("2026-10-05T00:00:00", "2026-10-17T17:30:29.730"),
 }
+# Days whose last 120 s are fetched so the first scan day of each window has no data edge.
+PREVIOUS_DAY_TAILS = ["2026-11-15", "2026-10-04"]
 SCAN_DAYS = (
     [f"2026-11-{d:02d}" for d in range(16, 29)]
     + [f"2026-10-{d:02d}" for d in range(5, 18)]

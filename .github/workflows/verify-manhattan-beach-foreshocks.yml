@@ -1,0 +1,24 @@
+name: Verify Manhattan Beach foreshock scan
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['manhattan-beach-foreshocks/**', '.github/workflows/verify-manhattan-beach-foreshocks.yml']
+  push:
+    paths: ['manhattan-beach-foreshocks/**', '.github/workflows/verify-manhattan-beach-foreshocks.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: manhattan-beach-foreshocks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy==2.5.5 scipy==1.18.1
+      - run: python analyze.py "${RUNNER_TEMP}/replay.json"
+      - run: python verify_results.py "${RUNNER_TEMP}/replay.json"
+      - run: python verify_results.py results.json

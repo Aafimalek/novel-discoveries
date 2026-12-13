@@ -66,4 +66,8 @@ This study makes no fault identification, relocation or depth claim. The catalog
 
 ## Deviations
 
-None yet.
+Each of these was made after the first scan and before any outcome in this plan was computed.
+
+1. **Day-boundary edge (implementation fix).** The first scan processed each UTC day as a separate file. Every channel then had a 5 s invalid margin at 00:00 UTC, so just after midnight the network mean came from fewer channels than at other times, and its noise was larger than the day-wide MAD allowed for. Both forward and time-reversed templates crossed 8–10 times the MAD at about 00:00:01 on 19, 22 and 28 November. We now prepend the last 61 s of the previous day before filtering. The 5 s margin is measured from the true start and end of each data segment. For the first day of each window, this needs the last 120 s of 15 November and 4 October (`python fetch_waveforms.py tails`). The rebuilt templates are byte-identical. All days were rescanned, and the first scan was discarded.
+2. **Diurnal noise check (clarification).** "The hourly median of the daily MAD" cannot be computed, because the MAD is defined per day. Instead we report the median hourly RMS of the filtered BHZ data at each station by local hour (`noise_hours.py`), beside the local-hour distribution of detections.
+3. **Numerical storage (clarification).** The scan stores the network statistic in half precision while it computes each day's median, MAD and peaks. Every peak is then recomputed in double precision at its sample and the two neighbouring samples. Every threshold test and association uses the recomputed value.

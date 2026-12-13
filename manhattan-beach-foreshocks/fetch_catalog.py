@@ -65,7 +65,7 @@ def main():
                           "phase": phase, "time": pk[3]})
         time.sleep(0.2)
     with open("data/picks.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["event_id", "station", "channel", "phase", "time"])
+        w = csv.DictWriter(f, fieldnames=["event_id", "station", "channel", "phase", "time"], lineterminator="\n")
         w.writeheader(); w.writerows(picks)
     manifest = {
         "retrieved_utc": retrieved,
@@ -78,7 +78,7 @@ def main():
         "picks_rows": len(picks),
         "picks_sha256": hashlib.sha256(open("data/picks.csv", "rb").read()).hexdigest(),
     }
-    json.dump(manifest, open("data/catalog_manifest.json", "w"), indent=1)
+    open("data/catalog_manifest.json", "w", newline="\n").write(json.dumps(manifest, indent=1) + "\n")
     print(f"{len(rows)} ComCat rows, {len(cand)} template candidates, {len(picks)} picks")
 
 
