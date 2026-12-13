@@ -5,6 +5,7 @@ already checked rows. The assembly still requires all 299 actual imports.
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -38,13 +39,46 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def fetch(artifact, tmp):
-    archive = tmp / "modules.zip"
-    with archive.open("wb") as out:
-        subprocess.run(["gh", "api", f"repos/{REPO}/actions/artifacts/{artifact['id']}/zip"],
-                       stdout=out, check=True)
-    if "sha256:" + sha(archive) != artifact["digest"]:
+def download(artifact, dest, chunk=64 * 1024 * 1024):
+    """Keep completed byte ranges across interrupted multi-gigabyte transfers."""
+    size = artifact["size_in_bytes"]
+    path = dest / f".artifact-{int(artifact['id'])}.part"
+    endpoint = f"repos/{REPO}/actions/artifacts/{artifact['id']}/zip"
+    if path.is_symlink() or size <= 0 or chunk <= 0:
+        raise ValueError("invalid download path or size")
+
+    def read_range(start):
+        stop = min(size, start + chunk)
+        cmd = ["gh", "api", "-H", f"Range: bytes={start}-{stop-1}", endpoint]
+        for attempt in range(4):
+            try:
+                data = subprocess.check_output(cmd, timeout=600)
+                if len(data) != stop - start:
+                    raise ValueError(f"unexpected byte count for {start}..{stop}")
+                return data
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                if attempt == 3:
+                    raise
+                time.sleep(2 ** attempt)
+
+    # Bound both concurrent requests and the amount buffered in memory.
+    with path.open("ab") as out, ThreadPoolExecutor(max_workers=2) as pool:
+        offset = out.tell()
+        if offset > size:
+            raise ValueError("oversized partial artifact")
+        for start in range(offset, size, 2 * chunk):
+            for data in pool.map(read_range, range(start, min(size, start + 2 * chunk), chunk)):
+                out.write(data)
+                out.flush()
+            print("Downloaded", artifact["id"], out.tell(), "of", size, flush=True)
+    if "sha256:" + sha(path) != artifact["digest"]:
+        path.unlink()
         raise ValueError("download differs from GitHub artifact digest")
+    return path
+
+
+def fetch(artifact, tmp):
+    archive = download(artifact, tmp.parent)
     with zipfile.ZipFile(archive) as bundle:
         if bundle.namelist() != ["modules.tar.zst"]:
             raise ValueError("unexpected artifact contents")
@@ -120,6 +154,7 @@ def collect(dest):
                 stamp = root / "receipt.json"
                 stamp.write_bytes((json.dumps(report, indent=2) + "\n").encode())
                 stamp.replace(receipt)
+                (dest / f".artifact-{int(item['id'])}.part").unlink()
                 print("Installed", rows, flush=True)
 
 
@@ -179,10 +214,10 @@ def main():
                       flush=True)
                 if not active:
                     break
-            except subprocess.CalledProcessError as exc:
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
                 if not args.watch or exc.cmd[0] != "gh":
                     raise
-                print("GitHub command failed, retrying", exc.returncode, flush=True)
+                print("GitHub command failed, retrying", exc, flush=True)
             time.sleep(180)
     rows = verify(dest)
     print(f"Verified module hashes for {len(rows)} linked indices")

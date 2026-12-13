@@ -147,6 +147,9 @@ lake env python order17/profile/audit_links.py "$links"
 ```
 
 The collector checks the run, commit, artifact digest and module hashes.
+It requests at most two 64 MiB ranges at a time. Restart the command
+in the same directory to resume a partial download. A complete ZIP
+must match GitHub's digest before extraction.
 It keeps completed indices from partial jobs and reports missing ones
 with a nonzero exit code. To audit a partial local build, pass the index
 numbers explicitly, for example
