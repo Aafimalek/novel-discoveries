@@ -79,6 +79,29 @@ noncomputable def blocks{i+1} : BlocksCNF := rev{i} :: blocks{i}
     return "".join(body), addresses, checks, "".join(joins)
 
 
+def premise_parts(positions, proof, blocks, limit=128):
+    """Follow the checker's balanced tree, independently verifying bounded subtrees."""
+    parts = []
+
+    def subtree(lo, hi, tree):
+        mark = f"p{lo}_{hi}"
+        if hi - lo <= limit:
+            parts.append(f"""def {mark}Ids : List (Nat × Nat) := {positions[lo:hi]}
+trace_refl {mark}Ok :
+  checkBlocks {blocks} {mark}Ids ({tree}).support.cnf = true
+theorem {mark} : Occurs {blocks} ({tree}) :=
+  @occurs_part {blocks} {mark}Ids ({tree}) {mark}Ok
+""")
+            return mark
+        mid = (lo + hi) // 2
+        left = subtree(lo, mid, f"premiseHalf true ({tree})")
+        right = subtree(mid, hi, f"premiseHalf false ({tree})")
+        return f"(@occurs_node {blocks} ({tree}) {left} {right})"
+
+    node = subtree(0, len(positions), f"{proof}.cnf")
+    return parts, f"theorem occurrences : Occurs {blocks} {proof}.cnf :=\n  {node}\n"
+
+
 def modules(index, steps, raw, ids, replay, proof, empty, chunk, share=None):
     if not all(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]*", s) for s in (replay, proof)):
         raise ValueError("bad module or theorem name")
@@ -98,26 +121,27 @@ namespace {ns}
     footer = f"end {ns}\n"
     data = f"{stem}Data"
     shared = f"import Order17Link{share[0]}\n" if share else ""
-    yield data, shared + f"import Order17TraceCommands\nimport {replay}\n" + header + body + f"""
-def addresses : List (Nat × Nat) := {[addresses[k-1] for k in ids]}
-theorem occurrences : checkBlocks blocks{n} addresses {proof}.cnf.support.cnf = true :=
-  by decide +kernel
-#print axioms occurrences
-""" + footer
+    yield data, shared + "import Order17TreeSupport\n" + header + body + footer
     imports = []
     for i in range(0, len(checks), chunk):
         name = f"{stem}Steps{i+n-len(checks)}"
         yield name, f"import {data}\n" + header + "".join(checks[i:i+chunk]) + footer
         imports.append(f"import {name}\n")
-    yield stem, "".join(imports) + header + joins + f"""
+    parts, root = premise_parts([addresses[k-1] for k in ids], proof, f"blocks{n}")
+    first = re.sub(r"_Block[0-9]+$", "_Block0", replay)
+    for i in range(0, len(parts), 32):
+        name = f"{stem}Premises{i}"
+        yield name, f"import {data}\nimport {first}\n" + header + "".join(parts[i:i+32]) + footer
+        imports.append(f"import {name}\n")
+    yield stem, f"import {replay}\n" + "".join(imports) + header + root + joins + f"""
 theorem refuted : Refuted {index} :=
-  snapshot_unsat (xs := program) (positions := addresses) snap{n} programLen
+  snapshot_tree_unsat (xs := program) snap{n} programLen
     (rup_step% {proof} {empty}) occurrences
 #print axioms refuted
 """ + footer
 
 
-def check(index, raw, ids, replay, proof, empty, dest, chunk=64, share=None):
+def check(index, raw, ids, replay, proof, empty, dest, chunk=64, share=None, replay_task=None):
     if chunk <= 0 or not 0 <= index < 299:
         raise ValueError("invalid chunk size or index")
     dest = dest.resolve()
@@ -146,9 +170,13 @@ def check(index, raw, ids, replay, proof, empty, dest, chunk=64, share=None):
         return run
 
     data, *parts, final = files
-    build(data)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        list(pool.map(build, parts))
+    with ThreadPoolExecutor(max_workers=workers) as pool, ThreadPoolExecutor(max_workers=1) as rup:
+        pending = rup.submit(replay_task) if replay_task else None
+        build(data)
+        list(pool.map(build, [part for part in parts if "Steps" in part[0]]))
+        if pending:
+            pending.result()
+        list(pool.map(build, [part for part in parts if "Premises" in part[0]]))
     run = build(final)
     expect = f"'Trace{index}.refuted' depends on axioms: [propext, Classical.choice, Quot.sound]"
     if expect not in run.stdout.splitlines():
