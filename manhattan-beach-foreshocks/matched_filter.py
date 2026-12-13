@@ -46,11 +46,14 @@ def process_stream(st, t0, n):
             seg.detrend("demean"); seg.detrend("linear")
             seg.taper(max_percentage=0.05, max_length=5.0, type="cosine")
             seg.filter("bandpass", freqmin=C.FREQMIN, freqmax=C.FREQMAX, corners=C.CORNERS, zerophase=True)
-            factor = seg.stats.sampling_rate / SR
-            assert abs(factor - round(factor)) < 1e-9, seg.stats.sampling_rate
-            if round(factor) > 1:
-                seg.decimate(int(round(factor)), no_filter=True)
-            i0 = int(round((seg.stats.starttime - t0) * SR))
+            # Resample onto the absolute grid t0 + k/SR (t0 is on that grid), so that templates and
+            # continuous data from every station share sample times exactly (PLAN.md, deviation 4).
+            i0 = math.ceil((seg.stats.starttime - t0) * SR - 1e-6)
+            new_start = t0 + i0 / SR
+            npts = int(math.floor((seg.stats.endtime - new_start) * SR + 1e-6)) + 1
+            if npts < 30 * SR:
+                continue
+            seg.interpolate(sampling_rate=SR, method="lanczos", a=20, starttime=new_start, npts=npts)
             x = seg.data
             a, b = max(i0, 0), min(i0 + len(x), n)
             if b <= a:
@@ -116,7 +119,7 @@ def build_templates():
             f = f"cache/templates/{ev}.{sta}.mseed"
             if not os.path.exists(f):
                 continue
-            w0 = t - 120
+            w0 = UTCDateTime(math.floor((t - 120).timestamp * SR) / SR)   # on the absolute sample grid
             proc = process_stream(read(f), w0, int(240 * SR))
             p_t = pk["P"]
             s_t = pk.get("S", t + (p_t - t) * C.VP_VS)
@@ -144,7 +147,7 @@ def build_templates():
     arr = {f"t{i}": np.array([c[3] for c in chans]) for i, chans in enumerate(templates)}
     np.savez("data/templates.npz", **arr)
     json.dump({"templates": meta, "rejected": {k: v for k, v in rejected.items()}},
-              open("data/templates.json", "w"), indent=1)
+              open("data/templates.json", "w", newline=chr(10)), indent=1)
     print(len(meta), "templates;", {k: len(v) for k, v in rejected.items()})
 
 

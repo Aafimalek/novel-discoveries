@@ -308,6 +308,23 @@ def check_stats(res, rows, cands, tmeta, cfg):
     for e in res["recall_outside_window_templates"]["events"]:
         ok = any(abs(t - t_of(e["time"])) <= 2.0 for t in rec)
         check(ok == e["recovered"], f"recall {e['event_id']}")
+    extra = res["not_preregistered"]
+    hours = Counter((int(d["origin_time"][11:13]) - 8) % 24 for d in prim if wof(t_of(d["origin_time"])))
+    check(all(extra["local_hour_counts_primary_BFC"][str(h)] == hours.get(h, 0) for h in range(24)),
+          "local-hour counts")
+    if "exploratory_injection" in extra:
+        inj = json.load(open("data/injection.json"))
+        for key, col in (("median_m50", "m50"), ("median_m90", "m90")):
+            vals = sorted(t[col] for t in inj["templates"] if t[col] is not None)
+            n = len(vals)
+            med = vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2
+            check(abs(med - inj["summary"][key]) < 1e-3, f"injection {key}")
+        for t in inj["templates"]:
+            levels = sorted((t["mag"] + float(dm), f) for dm, f in t["curve_by_offset"].items())
+            for col, lev in (("m50", 0.5), ("m90", 0.9)):
+                first = next((m for m, f in levels if f >= lev), None)
+                check(first is None and t[col] is None or first is not None and t[col] is not None
+                      and abs(first - t[col]) < 1e-6, f"injection {col} {t['event_id']}")
     print(f"[4] statistics recomputed; Mc = {mc}")
 
 

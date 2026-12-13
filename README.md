@@ -51,6 +51,12 @@ We push open problems forward in public, one checked step at a time, and credit 
 | 🔭 | [Eclipse timing supports an outer companion to ASAS J051837-5803.2](asas-j051837-tertiary/) · [Zenodo](https://doi.org/10.5281/zenodo.24778633) | Reproducible computation from 130 TESS eclipses in 34 sectors. The 984-day Gaia orbit improves prediction in three of four withheld TESS campaigns. The outer body is a tertiary candidate with an uncertain mass. |
 | 🔭 | [HD 42730 is a 41-day eclipsing binary](hd-42730-eclipsing-binary/) | Reproducible computation from public NASA TESS data. Five eclipses from 2018 to 2026 give P = 41.084421 d, and centroid and contamination checks place them on the star. Under the stated identical-star and negligible-third-light assumptions, the model disfavors the tested circular 82-day alternative and gives 0.17 ≲ e ≲ 0.66 for a 41-day orbit. The eclipse ephemeris is distinct from the prior Gaia SB2 orbit and automated SPOC detections; masses await radial velocities. |
 
+### 🌍 Seismology
+
+| | Result | Status and checks |
+| :-: | --- | --- |
+| 🔭 | [The foreshocks of the 2026 Mw 5.0 Santa Monica Bay earthquake, searched by template matching](manhattan-beach-foreshocks/) | Reproducible computation from public Southern California Seismic Network data, with an analysis plan committed before any scan. The search with 101 templates adds only two marginal M≈1 events to the 8 catalogued foreshocks. Seven of the ten detections fall within 90 minutes of the 23 November M3.2, and no swarm appears in the week before it. The pre-registered acceleration test is not significant (p = 0.091). An independent NumPy verifier recomputes every detection and statistic in CI. |
+
 More science reports, each with its scope, are listed under [science preprints and reports](#science-preprints-and-reports).
 
 ## Citable preprints

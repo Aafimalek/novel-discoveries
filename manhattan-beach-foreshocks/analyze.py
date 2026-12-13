@@ -180,6 +180,23 @@ def main(out_path="results.json"):
                "catalogued": any(abs(ts(d["origin_time"]) - ts(r["time"])) <= C.ASSOCIATION_S for r in vol)}
               for d in primary if window_of(ts(d["origin_time"])) == "F"]
 
+    local_hours = Counter((int(d["origin_time"][11:13]) - 8) % 24 for d in primary
+                          if window_of(ts(d["origin_time"])))
+    extra = {"local_hour_counts_primary_BFC": {str(h): local_hours.get(h, 0) for h in range(24)}}
+    try:
+        hn = json.load(open("data/hourly_noise.json"))
+        extra["diurnal_noise_summary"] = hn["summary"]
+    except FileNotFoundError:
+        pass
+    try:
+        inj = json.load(open("data/injection.json"))
+        extra["exploratory_injection"] = {
+            "summary": inj["summary"],
+            "by_template": {t["event_id"]: {"mag": t["mag"], "m50": t["m50"], "m90": t["m90"]}
+                            for t in inj["templates"]}}
+    except FileNotFoundError:
+        pass
+
     results = {
         "snapshot": "ComCat snapshot frozen 2026-12-13; 'uncatalogued' is relative to it",
         "templates": {"kept": len(tm), "rejected": {k: len(v) for k, v in meta["rejected"].items()}},
@@ -195,6 +212,7 @@ def main(out_path="results.json"):
             "n": len(recall), "recovered": sum(r["recovered"] for r in recall), "events": recall},
         "self_detection": {"n": len(selfdet), "pass": sum(s["pass"] for s in selfdet), "events": selfdet},
         "foreshock_window_detections": sorted(f_list, key=lambda d: d["origin_time"]),
+        "not_preregistered": extra,
     }
     json.dump(results, open(out_path, "w", newline="\n"), indent=1, default=float)
     p = results["primary_k9"]

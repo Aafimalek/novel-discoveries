@@ -75,7 +75,7 @@ def main(mode):
     man_path = "data/waveform_manifest.json"
     man = json.load(open(man_path)) if os.path.exists(man_path) else {}
     man[mode] = {"fdsn": C.FDSN, "network": C.NETWORK, "channels": "BH?", "files": out}
-    json.dump(man, open(man_path, "w"), indent=1)
+    json.dump(man, open(man_path, "w", newline=chr(10)), indent=1)
     print(mode, sum(r["status"] == "ok" for r in out), "ok of", len(out))
 
 
