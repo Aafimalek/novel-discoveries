@@ -155,6 +155,14 @@ The audit imports those modules and proves each contiguous range by
 joining the indexed refutations. Neither file integrity nor the partial
 range audit substitutes for the final Lean theorem.
 
+[linked.tsv](linked.tsv) lists the completed links recorded at this
+checkpoint. Each row identifies the ledger index, stage, run and job
+and gives SHA-256 digests of the complete CNF, LRAT, generated final
+link source and artifact ZIP. For unit cases the LRAT is the compact
+proof. For local rows the last digest covers the local module receipt.
+The inventory is evidence for reproducibility. Lean uses the actual
+indexed theorems, independently of the inventory.
+
 To rebuild every package module without the package's existing build
 directory in the Lean search path, run
 `lake env python order17/profile/rebuild_sources.py "$fresh"` with a
