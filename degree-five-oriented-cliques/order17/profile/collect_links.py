@@ -1,0 +1,166 @@
+"""Fetch hashed Lean modules from the pinned clean CI builds for local assembly.
+
+Only completed links are installed. A partial job can contribute its
+already checked rows. The assembly still requires all 299 actual imports.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+import time
+import zipfile
+
+REPO = "Aafimalek/novel-discoveries"
+RUNS = {
+    49111276018: ("units", "6e1ef36b40a32de7367136a4c7b4a8061176cff5"),
+    49111766147: ("search", "dda34ccd04fa538be148ffae253f0d0389a8edee"),
+    49112433585: ("archive", "87f0a1db9376f1d442fdbdecf7ca7915e88910ad"),
+}
+MODULE = re.compile(r"Order17(?:Link(\d+)(?:(?:Steps|Premises|Data)\d*)?|_"
+                    r"(?:unitInput|inputProof)(\d+)_Block\d+)\.olean")
+FINAL = re.compile(r"Order17Link(\d+)\.olean")
+
+
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def fetch(artifact, tmp):
+    archive = tmp / "modules.zip"
+    with archive.open("wb") as out:
+        subprocess.run(["gh", "api", f"repos/{REPO}/actions/artifacts/{artifact['id']}/zip"],
+                       stdout=out, check=True)
+    if "sha256:" + sha(archive) != artifact["digest"]:
+        raise ValueError("download differs from GitHub artifact digest")
+    with zipfile.ZipFile(archive) as bundle:
+        if bundle.namelist() != ["modules.tar.zst"]:
+            raise ValueError("unexpected artifact contents")
+        packed = tmp / "modules.tar.zst"
+        with bundle.open(packed.name) as source, packed.open("wb") as target:
+            shutil.copyfileobj(source, target)
+    return packed
+
+
+def unpack(packed, tmp):
+    names = subprocess.check_output(["tar", "-tf", packed], text=True).splitlines()
+    if not all(name == "modules.sha256" or MODULE.fullmatch(name) for name in names):
+        raise ValueError("unexpected module name")
+    if len(names) != len(set(names)) or "modules.sha256" not in names:
+        raise ValueError("missing manifest or duplicate path")
+    subprocess.run(["tar", "-xf", packed, "-C", tmp], check=True)
+    manifest = {}
+    for line in (tmp / "modules.sha256").read_text().splitlines():
+        digest, name = line.split("  ", 1)
+        if not MODULE.fullmatch(name) or name in manifest:
+            raise ValueError(f"invalid manifest entry {name}")
+        path = tmp / name
+        if path.is_symlink() or not path.is_file() or digest != sha(path):
+            raise ValueError(f"bad module {name}")
+        manifest[name] = digest
+    if set(names) != set(manifest) | {"modules.sha256"}:
+        raise ValueError("manifest mismatch")
+    return manifest
+
+
+def install(tmp, dest, manifest):
+    indices = {int(m[1]) for name in manifest if (m := FINAL.fullmatch(name))}
+    if not indices <= set(range(299)):
+        raise ValueError("invalid ledger index")
+    selected = {}
+    for name in sorted(manifest, key=lambda n: bool(FINAL.fullmatch(n))):
+        m = MODULE.fullmatch(name)
+        if int(m[1] or m[2]) not in indices:
+            continue
+        target = dest / name
+        if target.exists():
+            if sha(target) != manifest[name]:
+                raise ValueError(f"refusing to overwrite {name} with different contents")
+        else:
+            os.link(tmp / name, target)
+        selected[name] = manifest[name]
+    return sorted(indices), selected
+
+
+def collect(dest):
+    for run, (family, commit) in RUNS.items():
+        path = f"repos/{REPO}/actions/runs/{run}/artifacts?per_page=100"
+        listing = json.loads(subprocess.check_output(["gh", "api", path]))
+        if listing["total_count"] != len(listing["artifacts"]):
+            raise ValueError("unexpected extra artifact page")
+        for item in listing["artifacts"]:
+            workflow = item["workflow_run"]
+            if (workflow["id"] != run or workflow["head_sha"] != commit or
+                    not re.fullmatch(rf"order17-{family}-\d+", item["name"])):
+                raise ValueError(f"unrecognized artifact {item['id']}")
+            receipt = dest / f"{run}-{item['id']}.json"
+            if receipt.exists():
+                continue
+            if item["expired"]:
+                raise ValueError(f"expired artifact {item['id']}")
+            print("Checking", run, item["name"], item["size_in_bytes"], flush=True)
+            with TemporaryDirectory(dir=dest) as tmp:
+                root = Path(tmp)
+                files = unpack(fetch(item, root), root)
+                rows, installed = install(root, dest, files)
+                report = {"run": run, "commit": commit, "id": item["id"],
+                          "digest": item["digest"], "indices": rows, "modules": installed}
+                stamp = root / "receipt.json"
+                stamp.write_bytes((json.dumps(report, indent=2) + "\n").encode())
+                stamp.replace(receipt)
+                print("Installed", rows, flush=True)
+
+
+def verify(dest):
+    rows = set()
+    for receipt in dest.glob("*-*.json"):
+        report = json.loads(receipt.read_bytes())
+        if RUNS[report["run"]][1] != report["commit"]:
+            raise ValueError(f"unrecognized source of {receipt}")
+        for name, digest in report["modules"].items():
+            if not MODULE.fullmatch(name) or sha(dest / name) != digest:
+                raise ValueError(f"module changed: {name}")
+            if match := FINAL.fullmatch(name):
+                rows.add(int(match[1]))
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dest", type=Path, help="dedicated directory for these builds")
+    parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--watch", action="store_true", help="collect until the runs finish")
+    args = parser.parse_args()
+    dest = args.dest.resolve()
+    dest.mkdir(exist_ok=True, parents=True)
+    if not args.verify_only:
+        while True:
+            try:
+                active = args.watch and any(
+                    json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/runs/{r}"]))
+                    ["status"] != "completed" for r in RUNS)
+                collect(dest)
+                print(f"Collected {len(list(dest.glob('Order17Link*.olean')))} link and support modules",
+                      flush=True)
+                if not active:
+                    break
+            except subprocess.CalledProcessError as exc:
+                if not args.watch or exc.cmd[0] != "gh":
+                    raise
+                print("GitHub command failed, retrying", exc.returncode, flush=True)
+            time.sleep(180)
+    rows = verify(dest)
+    print(f"Verified artifact hashes for {len(rows)} linked indices")
+    missing = sorted(set(range(299)) - rows)
+    if missing:
+        raise SystemExit(f"Missing {len(missing)} indices: {missing}")
+
+
+if __name__ == "__main__":
+    main()

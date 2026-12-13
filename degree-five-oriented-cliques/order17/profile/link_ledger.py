@@ -241,11 +241,22 @@ theorem refuted : Refuted {index} :=
 """ + footer
 
 
+def ensure_compiler():
+    # A focused Lake build (for example, just the unit checker) can leave
+    # the exporter and the shared-prefix lemmas out of the search path.
+    targets = ["Order17CountTrace", "Order17SharedPrefix"]
+    paths = [Path(p) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
+    if any(not any((p / (t + ".olean")).is_file() for p in paths) for t in targets):
+        subprocess.run(["lake", "build", *targets], cwd=ROOT, check=True,
+                       env=dict(os.environ, LEAN_NUM_THREADS="2"))
+
+
 def check(index, raw, ids, replay, proof, empty, dest, chunk=64, share=None, replay_task=None):
     if chunk <= 0 or not 0 <= index < 299:
         raise ValueError("invalid chunk size or index")
     dest = dest.resolve()
     dest.mkdir(exist_ok=True, parents=True)
+    ensure_compiler()
     trace = subprocess.check_output(["lean", "-j", "1", "--run", "order17/profile/ExportTrace.lean",
                                      str(index)], cwd=ROOT)
     paths = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
