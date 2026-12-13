@@ -3,7 +3,7 @@
 The certified computation gives maximum order 16. Lean proves `upper17` and
 checks the witness `known_lower16`. PR [#39](https://github.com/Aafimalek/novel-discoveries/pull/39)
 is open on `research/degree-five-oriented-cliques`. This checkpoint dates
-from 13 December 2026.
+from 14 December 2026.
 
 ## Graph reduction
 
@@ -110,7 +110,22 @@ outputs. The empty clause then proves `Trace<i>.refuted : Refuted i`.
 An incorrect prefix choice, clause address, subproof or transition fails
 kernel checking. No hash comparison appears in the Lean deduction.
 
-Clean runner builds are in progress for the
+All 147 unit, 40 base and 18 strengthened links are now complete.
+The [link inventory](../../degree-five-oriented-cliques/order17/profile/linked.tsv)
+also includes completed archive links. Its run and job numbers identify
+the successful replacements for interrupted jobs in the initial runs.
+The five local indices 8, 35, 110, 188 and 204 were imported together
+and audited against the clean package build.
+
+The command `python order17/profile/rebuild_sources.py "$fresh"` printed
+`Rebuilt 76 source modules` with Lean 4.19.0. Only external dependency
+caches were reused. The first combined check of 190 indexed proofs
+against this build printed `Audited 190 linked indices`. Every range
+had the axiom list `[propext, Classical.choice, Quot.sound]`. SHA-256
+of that generated source is
+`a9e3ff48e6dff3af552b6ad5077557670fc6b854e91c4dcb68a7309318126225`.
+
+The initial distributed runs cover the
 [147 unit cases](https://github.com/Aafimalek/novel-discoveries/actions/runs/49111276018),
 [58 search cases](https://github.com/Aafimalek/novel-discoveries/actions/runs/49111766147)
 and [94 archive cases](https://github.com/Aafimalek/novel-discoveries/actions/runs/49112433585).
