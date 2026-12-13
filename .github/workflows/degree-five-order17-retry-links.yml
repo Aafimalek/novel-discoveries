@@ -16,8 +16,11 @@ jobs:
       max-parallel: 6
       matrix:
         include:
-          - {group: 311, unit_group: '11'}
-          - {group: 7, indices: '7 30 109 164 203'}
+          - {group: 6, indices: '6'}
+          - {group: 28, indices: '28'}
+          - {group: 52, indices: '52'}
+          - {group: 163, indices: '163'}
+          - {group: 202, indices: '202'}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
