@@ -112,13 +112,13 @@ The synthetic tests pass and the real data do not. So the network geometry is no
 The verifier [`verify_sequence.py`](verify_sequence.py) uses only NumPy and the standard library. It shares no code with the pipeline, and it runs in CI:
 
 ```text
-[A1] 74 file hashes checked
+[A1] 79 file hashes checked
 [A2] 385 aftershock detections recomputed from snippets
 [A3] 6 association tables reproduced
-[A4] aftershock statistics recomputed
+[A4] aftershock statistics recomputed; unmatched 217 (9 x MAD), 101 (12 x MAD)
 [B1] 400 cross-correlation measurements recomputed
 [B2] residuals recomputed with independent travel times
-[B3] plane fit, replicates and decision recomputed: cannot discriminate
+[B3] plane fit, replicates, refits and decision recomputed: cannot discriminate
 ALL CHECKS PASSED
 ```
 
