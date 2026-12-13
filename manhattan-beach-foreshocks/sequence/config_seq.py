@@ -40,6 +40,11 @@ MODEL_VP = [5.5, 6.3, 6.7, 7.8]
 MODEL2_TOP = [0.0, 3.0, 5.5, 16.0, 32.0]
 MODEL2_VP = [4.5, 5.5, 6.3, 6.7, 7.8]
 VPVS = 1.73
+# Not pre-registered: a smooth-gradient version of the primary model in 0.5 km layers
+# (linear through the layer midpoints 2.75, 10.75 and 24 km; 7.8 km/s below 32 km).
+MODEL3_TOP = [0.5 * i for i in range(64)] + [32.0]
+MODEL3_VP = [round(float(__import__("numpy").interp(0.5 * i + 0.25, [0, 2.75, 10.75, 24, 32], [5.5, 5.5, 6.3, 6.7, 6.7])), 4)
+             for i in range(64)] + [7.8]
 
 # HypoDD weighting sets: NITER WTCCP WTCCS WRCC WDCC WTCTP WTCTS WRCT WDCT (DAMP chosen by rule)
 HYPODD_SETS = [
@@ -59,6 +64,10 @@ PLANARITY_MAX = 0.25
 ANGLE_MAX = 25.0
 REPLICATE_AGREEMENT = 0.95
 JACKKNIFE_MIN_FRACTION = 0.05
+# Deviation 3: no station reaches 5% of the observations, so drop each of the ten busiest in turn,
+# plus one run without the southern offshore stations.
+JACKKNIFE_TOP = 10
+OFFSHORE_SOUTH = ["CIA", "AVC", "SCI2"]
 N_BOOTSTRAP = 50
 SEED = 20261214
 SPOTCHECK_N = 400

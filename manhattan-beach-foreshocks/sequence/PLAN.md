@@ -74,4 +74,21 @@ This addendum was written on 14 December 2026, before any aftershock waveform wa
 
 ## Deviations
 
-None yet.
+All of these were recorded before any relocated geometry, plane fit or decision-rule output was examined. What had been seen by then:
+
+- the pipeline counts: 233 events, 18,197 picks, 2,881 linked pairs, 135,578 catalogue and 24,332 correlation differential times, and triplet closure of 1.1 ms (P) and 1.9 ms (S);
+- the damping choice (20, condition number 22) and the final residual RMS (71 ms catalogue, 3 ms correlation);
+- the cluster sizes;
+- the synthetic recovery (within 0.5° for both planes).
+
+1. **Clusters (clarification).** HypoDD split the linked events into a main cluster of 222 events and a separate cluster of 9: `ci41583224`, `ci41583240`, `ci41583248`, `ci41583256`, `ci41583264`, `ci41583272`, `ci41583288`, `ci41583368` and `ci41583376`. Double differences do not constrain positions between clusters. Every geometric quantity therefore uses the main cluster only: the plane fits, the reference point, the positions of the mainshock and the M3.2, and the bootstrap spread.
+2. **Mainshock correlation data (fix).** The plan locates the mainshock by picks only, but the first correlation pass did not exclude it (11 pairs). It is now excluded from the correlation measurements. HypoDD had in any case reported zero correlation data used for it. The main, synthetic and resampling runs were repeated.
+3. **Jackknife (fix).** No station carries 5% of the observations; the busiest, RPV, carries 4.65%. The jackknife instead drops each of the ten stations with the most observations in turn (RPV, GOU, DJJ, PDR, BLC, BHP, LAT, CHK, SMF2, MIS). One more run drops the three southern offshore stations together (CIA, AVC, SCI2).
+4. **Planarity (clarification).** The rule's planarity is λ3/λ2 of the bisquare-weighted fit. The unweighted value is also reported. If the two disagree on the 0.25 condition, the result is "cannot discriminate".
+5. **Exit codes (fix).** Every HypoDD run must now exit with status 0 and write a fresh `hypoDD.reloc` with more than 100 events. Per-run results are saved as the runs proceed.
+6. **Added checks, not pre-registered.** These are reported but do not enter the decision rule.
+   - A model-error synthetic test: data generated with the second (basin) model and inverted with the primary model.
+   - A relocation with a smooth-gradient version of the primary model (0.5 km layers), which removes the 5.5 and 16 km interfaces.
+   - A check for pile-ups or gaps in relocated depths near those interfaces.
+7. **Chance baseline.** A uniformly random plane normal lies within 25° of one given nodal-plane normal with probability 1 − cos 25° ≈ 9%, and within 25° of either with about 19%.
+8. **Exploratory fallback, used only if the rule gives "cannot discriminate".** Refit the plane using only the main-cluster aftershocks within 2 km horizontally of the relocated mainshock, labelled exploratory.
