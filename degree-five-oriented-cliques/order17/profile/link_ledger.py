@@ -17,9 +17,75 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def split_tail(steps):
+    for i, line in enumerate(steps):
+        if line.startswith("count "):
+            return steps[:i], steps[i:]
+    return steps, []
+
+
+def tail_declarations(tail, i, prev, names, addresses, raw, body, checks, joins):
+    _, kind, k, length = tail[0].split()
+    k, length = int(k), int(length)
+    operands = {"repeat": f"repeatList rawOps {k}", "weight": "weightOperands"}[kind]
+    body.append(f"""def bits : Program := {operands}
+trace_refl operandsSize : bits.length = {length}
+trace_refl exactTail : program[{i}]? = some (pb .eq {k} bits)
+def levels0 : Counts := blank
+""")
+    joins.append(f"""theorem counted0 : CountSnapshot program {i} {k} bits 0 levels0 {prev} {names} blocks{i} :=
+  begin_count {k} bits snap{i}
+""")
+    p, blocks = 0, f"blocks{i}"
+    for j, line in enumerate(tail[1:]):
+        width, after, size, *levels = line.split()
+        after, size = int(after), int(size)
+        start = 1 + len(addresses)
+        chunk = json.dumps("\n".join(reversed(raw[start:start+size])))
+        addresses.extend((len(tail)-2-j, z) for z in reversed(range(size)))
+        body.append(f"trace_clauses piece{j} {chunk}\n")
+        if width == "end":
+            if j != len(tail)-2 or p != length:
+                raise ValueError("wrong final counter position")
+            body.append(f"noncomputable def blocks{i+1} : BlocksCNF := piece{j} :: {blocks}\n")
+            checks.append(f"""trace_refl finish :
+  finishEq {k} levels{j} ⟨{prev},{names},{blocks}.flatten⟩ =
+    ⟨{after},{names},piece{j} ++ {blocks}.flatten⟩
+""")
+            joins.append(f"""theorem snap{i+1} : Snapshot program {i+1} {after} {names} blocks{i+1} :=
+  @end_count program {i} {k} bits {p} levels{j} {prev} {names} {blocks} {after} piece{j}
+    (lt_of_lt_of_eq (by decide : {i} < {i+1}) programLen.symm)
+    exactTail operandsSize counted{j} finish
+""")
+            return after
+        q = int(width)
+        if len(levels) != k+1 or q <= 0:
+            raise ValueError("invalid counter levels")
+        expr = "blank"
+        for z, lv in enumerate(levels, 1):
+            ident, sign = lv.split("_")
+            expr = f"setAt ({expr}) {z} ({int(ident)}, {sign})"
+        body.append(f"""def levels{j+1} : Counts := {expr}
+noncomputable def tailBlocks{j+1} : BlocksCNF := piece{j} :: {blocks}
+""")
+        checks.append(f"""trace_refl advanceCount{j} :
+  countAll {k} levels{j} ((bits.drop {p}).take {q}) ⟨{prev},{names},{blocks}.flatten⟩ =
+    (levels{j+1}, ⟨{after},{names},piece{j} ++ {blocks}.flatten⟩)
+""")
+        joins.append(f"""theorem counted{j+1} :
+    CountSnapshot program {i} {k} bits {p+q} levels{j+1} {after} {names} tailBlocks{j+1} :=
+  @more_count program {i} {k} bits {p} levels{j} {prev} {names} {blocks} {q} levels{j+1}
+    {after} piece{j} counted{j} advanceCount{j}
+""")
+        p, prev, blocks = p+q, after, f"tailBlocks{j+1}"
+    raise ValueError("missing final counter step")
+
+
 def declarations(index, steps, raw, share=None):
     """Quote the proposed trace and return one check per transition."""
-    n = len(steps)
+    steps, tail = split_tail(steps)
+    n = len(steps) + bool(tail)
+    block_count = len(steps) + max(0, len(tail)-1)
     body = [f"""def program : Program := programAt {index}
 def names0 : Input → Option Nat := fun _ => none
 noncomputable def blocks0 : BlocksCNF := [[[positiveConstant]]]
@@ -33,13 +99,13 @@ trace_refl programLen : program.length = {n}
     variables, count = map(int, raw[0].split()[2:])
     if raw[1] != "1 0" or count != len(raw) - 1:
         raise ValueError("invalid constant or clause count")
-    addresses = [(n, 0)]
+    addresses = [(block_count, 0)]
     prev, old = 1, "names0"
     for i, line in enumerate(steps):
         after, size, *pairs = line.split()
         after, size = int(after), int(size)
         start = 1 + len(addresses)
-        addresses.extend((n-1-i, j) for j in reversed(range(size)))
+        addresses.extend((block_count-1-i, j) for j in reversed(range(size)))
         if i < skip:
             prev = after
             if pairs:
@@ -74,6 +140,8 @@ noncomputable def blocks{i+1} : BlocksCNF := rev{i} :: blocks{i}
     snap{i} (lt_of_lt_of_eq (by decide : {i} < {n}) programLen.symm) checked{i}
 """)
         prev, old = after, new
+    if tail:
+        prev = tail_declarations(tail, n-1, prev, old, addresses, raw, body, checks, joins)
     if len(addresses) != count or prev != variables:
         raise ValueError("trace and input dimensions disagree")
     return "".join(body), addresses, checks, "".join(joins)
@@ -108,7 +176,8 @@ def modules(index, steps, raw, ids, replay, proof, empty, chunk, share=None):
     body, addresses, checks, joins = declarations(index, steps, raw, share)
     if not all(1 <= k <= len(addresses) for k in ids) or not ids:
         raise ValueError("bad premise list")
-    n = len(steps)
+    prefix, tail = split_tail(steps)
+    n = len(prefix) + bool(tail)
     stem = f"Order17Link{index}"
     ns = f"Trace{index}"
     header = f"""
@@ -121,10 +190,22 @@ namespace {ns}
     footer = f"end {ns}\n"
     data = f"{stem}Data"
     shared = f"import Order17Link{share[0]}\n" if share else ""
-    yield data, shared + "import Order17TreeSupport\n" + header + body + footer
+    # Keep the elaboration heap bounded on the 750k-clause jobs.
+    # Split only at top-level command boundaries, before a new block.
+    prelude = shared + "import Order17CountTrace\n"
+    lines, size, serial = [], 0, 0
+    for line in body.splitlines(keepends=True):
+        if size >= 1_500_000 and line.startswith("trace_clauses "):
+            part = f"{data}{serial}"
+            yield part, prelude + header + "".join(lines) + footer
+            prelude = f"import {part}\n"
+            lines, size, serial = [], 0, serial + 1
+        lines.append(line)
+        size += len(line)
+    yield data, prelude + header + "".join(lines) + footer
     imports = []
     for i in range(0, len(checks), chunk):
-        name = f"{stem}Steps{i+n-len(checks)}"
+        name = f"{stem}Steps{i+(share[1] if share else 0)}"
         yield name, f"import {data}\n" + header + "".join(checks[i:i+chunk]) + footer
         imports.append(f"import {name}\n")
     parts, root = premise_parts([addresses[k-1] for k in ids], proof, f"blocks{n}")
@@ -169,10 +250,12 @@ def check(index, raw, ids, replay, proof, empty, dest, chunk=64, share=None, rep
         run.check_returncode()
         return run
 
-    data, *parts, final = files
+    *parts, final = files
     with ThreadPoolExecutor(max_workers=workers) as pool, ThreadPoolExecutor(max_workers=1) as rup:
         pending = rup.submit(replay_task) if replay_task else None
-        build(data)
+        for part in parts:
+            if 'Data' in part[0]:
+                build(part)
         list(pool.map(build, [part for part in parts if "Steps" in part[0]]))
         if pending:
             pending.result()
