@@ -14,10 +14,18 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 9
       matrix:
         include:
-          - {index: 81, stage: cube, shard: 2}
+          - {index: 224, stage: pilot, shard: 6}
+          - {index: 225, stage: pilot, shard: 7}
+          - {index: 226, stage: pilot, shard: 0}
+          - {index: 281, stage: final, shard: 5}
+          - {index: 287, stage: pilot, shard: 1}
+          - {index: 288, stage: pilot, shard: 2}
+          - {index: 289, stage: pilot, shard: 3}
+          - {index: 290, stage: final, shard: 6}
+          - {index: 296, stage: final, shard: 7}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
