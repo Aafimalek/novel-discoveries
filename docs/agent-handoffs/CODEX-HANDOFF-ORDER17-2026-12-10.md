@@ -1,9 +1,10 @@
 # Order-17 oriented-clique formalization
 
-The certified computation gives maximum order 16. Lean proves `upper17` and
-checks the witness `known_lower16`. PR [#39](https://github.com/Aafimalek/novel-discoveries/pull/39)
-is open on `research/degree-five-oriented-cliques`. This checkpoint dates
-from 14 December 2026.
+Lean proved the exact maximum of 16 on 15 December 2026. The
+[final proof](../../degree-five-oriented-cliques/order17/profile/Upper16.lean)
+establishes `upper16`, `no_order17` and `maximum16`. PR
+[#39](https://github.com/Aafimalek/novel-discoveries/pull/39)
+uses the branch `research/degree-five-oriented-cliques`.
 
 ## Graph reduction
 
@@ -56,7 +57,7 @@ from 14 December 2026.
   consists of 147 unit, 40 base, 18 strengthened, 52 pilot, 16 final
   and 26 cube inputs. `order17_ledger_sat` proves an arbitrary candidate
   satisfies at least one generated formula. `bound_of_ledger_unsat`
-  takes the remaining premise `∀ job ∈ ledger, job.formula.Unsat`.
+  uses the premise `∀ job ∈ ledger, job.formula.Unsat`.
   Local `lean -j 1 Order17Ledger.lean` with the package search path and
   compiled imports printed `[propext]` for the size proof and
   `[propext, Classical.choice, Quot.sound]` for both reductions.
@@ -93,13 +94,13 @@ These comparisons are reproducibility evidence only.
   printed with the replay. Source hashes are in
   `degree-five-oriented-cliques/order17/leanpass/SHA256SUMS`.
 
-## Linked proofs and the remaining dependency
+## Linked proofs
 
 All 299 standalone input refutations have passed. The
 [pilot and cube retries](https://github.com/Aafimalek/novel-discoveries/actions/runs/48977034980)
 completed the last 18 inputs. The
 [graph reduction build](https://github.com/Aafimalek/novel-discoveries/actions/runs/48981796382)
-also passed. These runs alone leave the indexed formula link open.
+also passed. The indexed proofs below connect the two results.
 
 `Order17Indexed.lean` defines `Refuted i` using the program at position
 `i` of Lean's own ledger. The compiler transition proof tracks the
@@ -110,9 +111,9 @@ outputs. The empty clause then proves `Trace<i>.refuted : Refuted i`.
 An incorrect prefix choice, clause address, subproof or transition fails
 kernel checking. No hash comparison appears in the Lean deduction.
 
-All 147 unit, 40 base and 18 strengthened links are now complete.
 The [link inventory](../../degree-five-oriented-cliques/order17/profile/linked.tsv)
-also includes completed archive links. Its run and job numbers identify
+covers all 299 indices, including 294 hosted checks and five local checks.
+Its run and job numbers identify
 the successful replacements for interrupted jobs in the initial runs.
 The five local indices 8, 35, 110, 188 and 204 were imported together
 and audited against the clean package build.
@@ -150,11 +151,22 @@ Do not add local and hosted counts without deduplicating ledger indices.
 The first local prototype for row (1,1) used 445 transitions and 146
 selected premises. Its hashes are below.
 
-`lake env python order17/profile/assemble_ledger.py --test` checked the
-assembly with an explicit hypothesis `∀ i < 299, Refuted i`. Once every
-linked module is available, re-import against rebuilt package sources
-and run `lake env python order17/profile/assemble_ledger.py --build "$links"`.
-The unconditional `upper16` and its final axiom audit are pending.
+## Final build and audit
+
+With the fresh project modules and external dependencies on `LEAN_PATH`,
+`python -u order17/profile/assemble_ledger.py --build "$links"` exited
+with code 0. It verified 9,078 module hashes across the 299 indices and
+compiled the unconditional theorem. The [recorded Lean output](../../degree-five-oriented-cliques/order17/profile/Upper16.audit.txt)
+ends with the result of `#print axioms DegreeFiveOClique.upper16`.
+
+```text
+'DegreeFiveOClique.upper16' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The SHA-256 of `Upper16.lean` is
+`0e4ddb4ce379bba502061957506a97bd99517c8ffe88ec498a0eb17a42534043`.
+The SHA-256 of `linked.tsv` is
+`55769f1bc01957f7d02fa4aa754e6c8382a2136b501eb2e6d71787fbc86c400c`.
 
 ## First local linked proof hashes
 
