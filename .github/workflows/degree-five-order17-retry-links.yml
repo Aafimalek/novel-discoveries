@@ -6,21 +6,18 @@ on:
       - '.github/workflows/degree-five-order17-retry-links.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
-  retry:
+  branch:
     if: github.repository == 'Aafimalek/novel-discoveries'
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 8
       matrix:
         include:
-          - {group: 6, indices: '6'}
-          - {group: 28, indices: '28'}
-          - {group: 52, indices: '52'}
-          - {group: 163, indices: '163'}
-          - {group: 202, indices: '202'}
+          - {index: 81, stage: cube, shard: 2}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -34,23 +31,21 @@ jobs:
           lean --version
           lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
           LEAN_NUM_THREADS=2 lake build Order17CountTrace Order17SharedPrefix
-      - name: Generate LRAT and check the indexed compiler output
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.stage == 'pilot' && '48490207491' || matrix.stage == 'cube' && '48493786674' || '48498669328' }}
+          name: ${{ matrix.stage == 'pilot' && 'order17-shard' || matrix.stage == 'cube' && 'order17-hard-cube-shard' || 'order17-ledger-shard' }}-${{ matrix.shard }}
+          path: proof-archive
+      - name: Replay the archive and connect its kernel theorem to the ledger
         working-directory: degree-five-oriented-cliques
         env:
-          UNIT_GROUP: ${{ matrix.unit_group }}
-          INDICES: ${{ matrix.indices }}
+          INDEX: ${{ matrix.index }}
           LEAN_NUM_THREADS: 1
           ORDER17_WORKERS: 2
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          export PATH="$(lean --print-prefix)/bin:$PATH"
-          cadical --version
-          if [[ -n "$UNIT_GROUP" ]]; then
-            lake env python -u order17/profile/unit_groups.py "$UNIT_GROUP" 12 "$RUNNER_TEMP/linked"
-          else
-            read -ra rows <<< "$INDICES"
-            lake env python -u order17/profile/replay_branch.py "$RUNNER_TEMP/linked" "${rows[@]}" --regenerate
-          fi
+          lake env python -u order17/profile/replay_branch.py "$RUNNER_TEMP/linked" "$INDEX" --archive "$GITHUB_WORKSPACE/proof-archive"
       - name: Pack checked modules with hashes
         if: always()
         run: |
@@ -58,9 +53,19 @@ jobs:
           sha256sum *.olean > modules.sha256
           tar -cf - modules.sha256 *.olean | zstd -T2 -3 -o "$RUNNER_TEMP/modules.tar.zst"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        id: upload
+        continue-on-error: true
         with:
-          name: order17-retry-${{ matrix.group }}
+          name: order17-retry-${{ matrix.index }}
+          path: ${{ runner.temp }}/modules.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.upload.outcome == 'failure'
+        with:
+          overwrite: true
+          name: order17-retry-${{ matrix.index }}
           path: ${{ runner.temp }}/modules.tar.zst
           compression-level: 0
           retention-days: 14
