@@ -72,6 +72,11 @@ def count(pairs):
             sum(p.shift > 0 for p in pairs), sum(p.shift < 0 for p in pairs))
 
 
+def spectral_sample(pairs):
+    return [p for p in pairs if p.source and not p.excluded
+            and (p.source == FAV or p.curvature >= 100)]
+
+
 def concentration(pairs, stratify):
     """Chance that all upward labels fall on any one source, given counts per bin."""
     bins = defaultdict(list)

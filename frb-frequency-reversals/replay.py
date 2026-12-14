@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from catalog import CADC, CHIME, NRT, load, sha, subset
+from catalog import CADC, CHIME, NRT, load, sha, spectral_sample
 
 HERE = Path(__file__).resolve().parent
 
@@ -28,10 +28,11 @@ def main(cache, spectra):
               (HERE / "inputs.sha256").read_text().splitlines()}
     acquire(cache, hashes, "cat.csv", CHIME)
     acquire(cache, hashes, "nrt.csv", NRT)
+    subprocess.run([sys.executable, str(HERE / "verify.py"), str(cache)], check=True)
     with TemporaryDirectory() as tmp:
         tasks = [("catalog.py", "events.csv")]
         if spectra:
-            for p in subset(load(cache / "cat.csv")):
+            for p in spectral_sample(load(cache / "cat.csv")):
                 acquire(cache, hashes, p.event + ".h5", CADC + p.event + "_stokesi_dynamic_spectrum.h5")
             tasks.append(("spectra.py", "spectra.csv"))
         for code, table in tasks:
@@ -39,6 +40,10 @@ def main(cache, spectra):
             if (Path(tmp) / table).read_bytes() != (HERE / "results" / table).read_bytes():
                 raise ValueError(f"Result mismatch: {table}")
             print(f"PASS: {table} reproduced byte for byte", flush=True)
+        from chart import render
+        if render(Path(tmp) / "events.csv").encode() != (HERE / "rates.svg").read_bytes():
+            raise ValueError("Chart mismatch")
+        print("PASS: rates.svg reproduced byte for byte")
 
 
 if __name__ == "__main__":

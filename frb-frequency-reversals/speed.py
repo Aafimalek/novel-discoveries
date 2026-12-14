@@ -46,7 +46,11 @@ def analyze(pairs):
         ("interior", lambda p: not p.edge), ("abs shift >= 20 MHz", lambda p: abs(p.shift) >= 20),
         ("gap < 30 ms", lambda p: p.gap_ms < 30), ("5-60 ms", lambda p: 5 <= p.gap_ms <= 60),
         ("S/N >= 30", lambda p: p.snr >= 30), ("zero scattering", lambda p: p.scattering_s == 0),
-        ("narrow", lambda p: p.curvature >= 100)]:
+        ("narrow", lambda p: p.curvature >= 100),
+        ("2022", lambda p: p.event < "FRB20230101"),
+        ("2023", lambda p: p.event >= "FRB20230101"),
+        ("DM margin > 3", lambda p: abs(p.dm_flip) > 3*p.dm_error),
+        ("DM margin > 10", lambda p: abs(p.dm_flip) > 10*p.dm_error)]:
         print(name, end=" ")
         report(list(filter(keep, rows)))
     print("including flags", end=" ")
@@ -56,6 +60,8 @@ def analyze(pairs):
     report(strongest)
     for label, data in [("full", rows), ("one per date", strongest)]:
         print(label, "exact slower-rise rank tail", f"{slow_tail(data):.8g}")
+    least = min(rows, key=lambda p: abs(p.dm_flip)/p.dm_error)
+    print("Smallest DM margin", least.event, round(abs(least.dm_flip)/least.dm_error, 3))
     fast = sorted(rows, key=speed, reverse=True)[:25]
     assert all(p.shift < 0 for p in fast)
     print("Fast subset dates", len({p.event[:11] for p in fast}))
