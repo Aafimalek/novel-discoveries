@@ -3,9 +3,21 @@
 The kernel-checked reduction `order17_ledger_sat` in
 [Order17Ledger.lean](../../Order17Ledger.lean) sends any order-17
 candidate through the 253 rows to a satisfying assignment for at
-least one of 299 generated CNFs. The remaining obligation is to
-refute those very formulas. Separate raw DIMACS refutations and
-external file comparisons alone do not discharge that obligation.
+least one of 299 generated CNFs. [Upper16.lean](Upper16.lean) imports
+the 299 indexed refutations and rules out a candidate of order 17.
+The theorem `DegreeFiveOClique.upper16` applies to arbitrary finite
+vertex types. Its [Lean 4.19.0 audit](Upper16.audit.txt) lists only
+`propext`, `Classical.choice` and `Quot.sound`. The corollary
+`maximum16` combines this upper bound with the published witness.
+
+The checked build used a fresh directory for the 76 project modules,
+cached external dependencies, and the generated proof modules listed
+by index in [linked.tsv](linked.tsv). After verifying 9,078 generated
+module hashes, the final command
+`python order17/profile/assemble_ledger.py --build "$links"` ran with
+the fresh package and dependency search path. It exited with code 0.
+The checked source is kept here outside the default Lake roots because
+the indexed imports occupy about 355 GB unpacked.
 
 ## Reproduce the checks
 
@@ -31,6 +43,41 @@ output is `b103683641453f79726e6e9d6964879ec79ddf33760d08a8d8b96c0bed36a208`.
 The assembly test uses the explicit hypothesis `∀ i < 299, Refuted i`.
 It checks all 299 index positions and the deduction from the existing
 order-17 upper bound. It cannot establish the unconditional theorem.
+
+## Complete replay from sources
+
+The following Bash commands use the `keys` file from the previous step.
+They generate fresh certificates without downloading Actions artifacts.
+Use an empty external build directory. The distributed replay produced
+about 355 GB of uncompressed Lean modules plus intermediate files.
+Large branches can take hours each. Set `ORDER17_WORKERS=1` for one
+compiler worker in addition to the RUP process. The units are grouped
+for prefix reuse. Non-unit indices can be distributed independently.
+
+```bash
+set -euo pipefail
+export PATH="$(lean --print-prefix)/bin:$PATH"
+export LEAN_NUM_THREADS=1 ORDER17_WORKERS=1
+build=$(mktemp -d)
+for group in {0..11}; do
+  lake env python order17/profile/unit_groups.py "$group" 12 "$build"
+done
+while read -r index stage rest; do
+  if [[ "$stage" != unit ]]; then
+    lake env python order17/profile/replay_branch.py "$build" "$index" --regenerate
+  fi
+done < "$keys"
+lake env python order17/profile/assemble_ledger.py --build "$build"
+```
+
+The final generator writes `$build/Upper16.lean`. On an LF checkout,
+`cmp "$build/Upper16.lean" order17/profile/Upper16.lean` checks
+that its source matches the audited copy.
+
+The default Lake build covers the package modules. Each generated
+link depends on the kernel replay of its own certificate. Keep the
+`.olean` outputs together for assembly. If resources permit, set
+`ORDER17_WORKERS=2` to check two transition blocks concurrently.
 
 ## Link a refutation
 
@@ -162,8 +209,8 @@ The audit imports those modules and proves each contiguous range by
 joining the indexed refutations. Neither file integrity nor the partial
 range audit substitutes for the final Lean theorem.
 
-[linked.tsv](linked.tsv) lists the completed links recorded at this
-checkpoint. Each row identifies the ledger index, stage, run and job
+[linked.tsv](linked.tsv) lists all 299 links used for the final audit.
+Each row identifies the ledger index, stage, run and job
 and gives SHA-256 digests of the complete CNF, LRAT, generated final
 link source and artifact ZIP. For unit cases the LRAT is the compact
 proof. For local rows the last digest covers the local module receipt.

@@ -1,0 +1,7 @@
+0e4ddb4ce379bba502061957506a97bd99517c8ffe88ec498a0eb17a42534043 Upper16.lean
+DegreeFiveOClique.upper16.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (A : V → V → Bool) (hc : Oclique A)
+  (hd : ∀ (v : V), inD A v + outD A v ≤ 5) : Fintype.card V ≤ 16
+DegreeFiveOClique.no_order17.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (A : V → V → Bool) (hc : Oclique A)
+  (hd : ∀ (v : V), inD A v + outD A v ≤ 5) : Fintype.card V ≠ 17
+DegreeFiveOClique.maximum16 : IsGreatest {n | ∃ A, Oclique A ∧ ∀ (v : Fin n), inD A v + outD A v ≤ 5} 16
+'DegreeFiveOClique.upper16' depends on axioms: [propext, Classical.choice, Quot.sound]
