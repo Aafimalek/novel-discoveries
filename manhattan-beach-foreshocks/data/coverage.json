@@ -1,0 +1,46 @@
+{
+ "uptime_fraction_with_8_valid_channels": {
+  "B": {
+   "median": 0.9996357179258863,
+   "min": 0.9996159681785622,
+   "max": 0.9996395066529241
+  },
+  "F": {
+   "median": 1.0,
+   "min": 0.9999463059147007,
+   "max": 1.0
+  },
+  "C": {
+   "median": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  }
+ },
+ "catalogue_check": [
+  {
+   "detection": "2026-11-19T14:28:51.750000Z",
+   "comcat_300km_2min": [],
+   "scedc_300km_2min": [],
+   "comcat_global_m55_prev20min": []
+  },
+  {
+   "detection": "2026-11-23T06:47:30.300000Z",
+   "comcat_300km_2min": [
+    "2026-11-23T06:47:06.080Z,33.86817,-118.47617,13.22,2.14,ml,38,143,0.08562,0.22,ci,ci41365271,2026-11-29T11:53:58.122Z,\"6 km WSW of Manhattan Beach, CA\",earthquake,0.45,0.58,0.18,123,reviewed,ci,ci",
+    "2026-11-23T06:47:02.580Z,33.85517,-118.46067,10.92,1.69,ml,52,122,0.09135,0.22,ci,ci41365263,2026-11-23T20:45:41.987Z,\"6 km SW of Manhattan Beach, CA\",earthquake,0.32,0.54,0.22,12,reviewed,ci,ci"
+   ],
+   "scedc_300km_2min": [
+    "41365271 | 2026/11/23 06:47:06.0800 | 33.86817 | -118.4761667 | 13.22    | CI     | SCEDC   | eq | l |   l     |  2.14     | CI        |    6.3 km (   3.9 mi) WSW (az= 253.1) from Manhattan Beach, CA",
+    "41365263 | 2026/11/23 06:47:02.5800 | 33.85517 | -118.4606667 | 10.92    | CI     | SCEDC   | eq | l |   l     |  1.69     | CI        |    5.7 km (   3.5 mi) SW (az= 234.6) from Manhattan Beach, CA"
+   ],
+   "comcat_global_m55_prev20min": []
+  },
+  {
+   "detection": "2026-11-25T15:00:57.470000Z",
+   "comcat_300km_2min": [],
+   "scedc_300km_2min": [],
+   "comcat_global_m55_prev20min": []
+  }
+ ],
+ "catalogue_check_retrieved_utc": "2026-12-13T17:58:19+00:00"
+}
