@@ -1,0 +1,83 @@
+name: Order-17 base and strengthened linked proofs
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-search-links.yml'
+permissions:
+  contents: read
+jobs:
+  search:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {group: 0, indices: '0 26 47 161 193'}
+          - {group: 1, indices: '6 28 52 163 202'}
+          - {group: 2, indices: '7 30 109 164 203'}
+          - {group: 3, indices: '8 35 110 188 204'}
+          - {group: 4, indices: '9 36 111 189 291'}
+          - {group: 5, indices: '10 37 136 190 293'}
+          - {group: 6, indices: '11 39 137 191 294'}
+          - {group: 7, indices: '25 40 156 192 295'}
+          - {group: 8, indices: '27'}
+          - {group: 9, indices: '29'}
+          - {group: 10, indices: '31'}
+          - {group: 11, indices: '112'}
+          - {group: 12, indices: '124'}
+          - {group: 13, indices: '138'}
+          - {group: 14, indices: '146'}
+          - {group: 15, indices: '151'}
+          - {group: 16, indices: '157'}
+          - {group: 17, indices: '159'}
+          - {group: 18, indices: '160'}
+          - {group: 19, indices: '162'}
+          - {group: 20, indices: '185'}
+          - {group: 21, indices: '201'}
+          - {group: 22, indices: '211'}
+          - {group: 23, indices: '222'}
+          - {group: 24, indices: '286'}
+          - {group: 25, indices: '292'}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the compiler and RUP checker from source
+        working-directory: degree-five-oriented-cliques
+        run: |
+          sha256sum -c order17/leanpass/SHA256SUMS
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
+          LEAN_NUM_THREADS=2 lake build Order17TreeSupport
+      - name: Generate LRAT and check the indexed compiler output
+        working-directory: degree-five-oriented-cliques
+        env:
+          INDICES: ${{ matrix.indices }}
+          LEAN_NUM_THREADS: 1
+          ORDER17_WORKERS: 2
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          export PATH="$(lean --print-prefix)/bin:$PATH"
+          cadical --version
+          read -ra rows <<< "$INDICES"
+          lake env python -u order17/profile/replay_branch.py "$RUNNER_TEMP/linked" "${rows[@]}"
+      - name: Pack checked modules with hashes
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/linked"
+          sha256sum *.olean > modules.sha256
+          tar -cf - modules.sha256 *.olean | zstd -T2 -3 -o "$RUNNER_TEMP/modules.tar.zst"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order17-search-${{ matrix.group }}
+          path: ${{ runner.temp }}/modules.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

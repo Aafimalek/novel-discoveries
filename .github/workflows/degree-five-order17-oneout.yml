@@ -1,0 +1,48 @@
+name: Order-17 direct proofs for one-out exclusions
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-oneout.yml'
+permissions:
+  contents: read
+jobs:
+  one-out:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        row: [6, 7, 19]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the kernel checker
+        working-directory: degree-five-oriented-cliques
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic.Sat.FromLRAT
+          lake build Order17KernelRup
+      - name: Regenerate and refute the complete base formula
+        working-directory: degree-five-oriented-cliques
+        env:
+          ROW: ${{ matrix.row }}
+          PYTHONPATH: order17/leanpass/evidence:order17/hosted:order17
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          export PATH="$(lean --print-prefix)/bin:$PATH"
+          cadical --version
+          lake env python -u - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import os
+          from cases import cases
+          from check_search_rows import verify
+          row = int(os.environ["ROW"])
+          with TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as tmp:
+              verify("base", 1, row, list(cases(1))[row], Path(tmp))
+          PY

@@ -1,0 +1,80 @@
+name: Order-17 targeted linked proof retries
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-retry-links.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  branch:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include:
+          - {index: 224, stage: pilot, shard: 6}
+          - {index: 225, stage: pilot, shard: 7}
+          - {index: 226, stage: pilot, shard: 0}
+          - {index: 281, stage: final, shard: 5}
+          - {index: 287, stage: pilot, shard: 1}
+          - {index: 288, stage: pilot, shard: 2}
+          - {index: 289, stage: pilot, shard: 3}
+          - {index: 290, stage: final, shard: 6}
+          - {index: 296, stage: final, shard: 7}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the compiler and RUP checker from source
+        working-directory: degree-five-oriented-cliques
+        run: |
+          sha256sum -c order17/leanpass/SHA256SUMS
+          curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic Mathlib.GroupTheory.Perm.Cycle.Factors
+          LEAN_NUM_THREADS=2 lake build Order17CountTrace Order17SharedPrefix
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.stage == 'pilot' && '48490207491' || matrix.stage == 'cube' && '48493786674' || '48498669328' }}
+          name: ${{ matrix.stage == 'pilot' && 'order17-shard' || matrix.stage == 'cube' && 'order17-hard-cube-shard' || 'order17-ledger-shard' }}-${{ matrix.shard }}
+          path: proof-archive
+      - name: Replay the archive and connect its kernel theorem to the ledger
+        working-directory: degree-five-oriented-cliques
+        env:
+          INDEX: ${{ matrix.index }}
+          LEAN_NUM_THREADS: 1
+          ORDER17_WORKERS: 2
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake env python -u order17/profile/replay_branch.py "$RUNNER_TEMP/linked" "$INDEX" --archive "$GITHUB_WORKSPACE/proof-archive"
+      - name: Pack checked modules with hashes
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/linked"
+          sha256sum *.olean > modules.sha256
+          tar -cf - modules.sha256 *.olean | zstd -T2 -3 -o "$RUNNER_TEMP/modules.tar.zst"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload
+        continue-on-error: true
+        with:
+          name: order17-retry-${{ matrix.index }}
+          path: ${{ runner.temp }}/modules.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.upload.outcome == 'failure'
+        with:
+          overwrite: true
+          name: order17-retry-${{ matrix.index }}
+          path: ${{ runner.temp }}/modules.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

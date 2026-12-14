@@ -1,0 +1,81 @@
+name: Order-17 hard cubes and archived replays
+on:
+  push:
+    branches: [research/degree-five-oriented-cliques]
+    paths:
+      - '.github/workflows/degree-five-order17-split.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: degree-five-order17-split
+  cancel-in-progress: true
+jobs:
+  replay:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48490207491
+          name: order17-shard-${{ matrix.shard }}
+          path: prior-shard
+      - name: Regenerate inputs and replay archived LRAT independently
+        working-directory: degree-five-oriented-cliques/order17/hard
+        env:
+          SHARD: ${{ matrix.shard }}
+          PYTHONPATH: ../hosted:..
+        run: |
+          cc -O2 ../hosted/lrat-check.c -o lrat-check
+          python replay_archived.py "$SHARD" "$GITHUB_WORKSPACE/prior-shard" ./lrat-check
+  cubes:
+    if: github.repository == 'Aafimalek/novel-discoveries'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install and smoke-test compressed LRAT
+        working-directory: degree-five-oriented-cliques/order17/hard
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -qy install --no-install-recommends cadical
+          cadical --version
+          cc -O2 ../hosted/lrat-check.c -o lrat-check
+          printf 'p cnf 1 2\n1 0\n-1 0\n' > /tmp/oc-smoke.cnf
+          status=0
+          cadical -q --lrat --no-binary /tmp/oc-smoke.cnf /tmp/oc-smoke.lrat.gz || status=$?
+          test "$status" -eq 20
+          gzip -dc /tmp/oc-smoke.lrat.gz > /tmp/oc-smoke.lrat
+          ./lrat-check /tmp/oc-smoke.cnf /tmp/oc-smoke.lrat | grep -q 'c VERIFIED'
+      - name: Solve separately normalized hard cubes
+        working-directory: degree-five-oriented-cliques/order17/hard
+        env:
+          SHARD: ${{ matrix.shard }}
+          PYTHONPATH: ../hosted:..
+        run: |
+          python split.py | cmp split-jobs.txt -
+          python runner.py "$SHARD" 13 --split --seconds 600 --check-seconds 130
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order17-hard-cube-shard-${{ matrix.shard }}
+          path: degree-five-oriented-cliques/order17/hard/results/
+          if-no-files-found: warn
+          retention-days: 7
