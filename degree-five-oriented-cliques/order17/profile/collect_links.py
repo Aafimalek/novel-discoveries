@@ -19,6 +19,7 @@ import zipfile
 
 REPO = "Aafimalek/novel-discoveries"
 RUNS = {
+    49184489013: ("retry", "5e009b48fa5b923ee4e993f04cd2310e4a736da8"),
     49132289983: ("retry", "fd2f5bf6fade82389fcaa88fffc3a542cf5681a6"),
     49121127055: ("retry", "39cabec4f4b6cb917fefff29f1ffcc3fbe99bed2"),
     49119517204: ("retry", "edfe7e1771bb1220cfa57933ff9a77745c8c21ce"),
