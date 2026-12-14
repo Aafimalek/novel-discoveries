@@ -109,6 +109,10 @@ present in the same build directory.
 
 Only once all 299 linked modules exist, run
 `lake env python order17/profile/assemble_ledger.py --build "$build"`.
+The output `Upper16.lean` uses `upper16` to prove `no_order17` and
+combines the bound with `known_lower16` to prove `maximum16` as an
+`IsGreatest` statement. The same deductions are exercised in test mode,
+where all three statements take the explicit ledger hypothesis.
 The script checks for missing modules before emitting the final Lean
 source. It requires a successful build and an exact axiom audit.
 The [handoff](../../../docs/agent-handoffs/CODEX-HANDOFF-ORDER17-2026-12-10.md)

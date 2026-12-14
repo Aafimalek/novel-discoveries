@@ -24,11 +24,13 @@ def combine(lo, hi, test):
 
 
 def source(test):
-    imports = ["import Order17Indexed"]
+    imports = ["import Order17Indexed", "import Lower"]
     if not test:
         imports.extend(f"import Order17Link{i}" for i in range(COUNT))
     name = "assembly_test" if test else "upper16"
-    premise = "(h : ∀ i, i < 299 → Refuted i)" if test else ""
+    premise = " (h : ∀ i, i < 299 → Refuted i)" if test else ""
+    suffix = "_test" if test else ""
+    bound = name + (" h" if test else "")
     proof = combine(0, COUNT, test).replace("\n", "\n    ")
     return "\n".join(imports) + f"""
 
@@ -36,7 +38,7 @@ namespace DegreeFiveOClique
 open Census
 
 set_option maxHeartbeats 4000000 in
-theorem {name} {premise}
+theorem {name}{premise}
     {{V : Type*}} [Fintype V] [DecidableEq V] (A : V → V → Bool)
     (hc : Oclique A) (hd : ∀ v, inD A v + outD A v ≤ 5) :
     Fintype.card V ≤ 16 := by
@@ -44,7 +46,24 @@ theorem {name} {premise}
     {proof}
   exact bound_of_ledger_unsat allRows.ledger_unsat A hc hd
 
+theorem no_order17{suffix}{premise}
+    {{V : Type*}} [Fintype V] [DecidableEq V] (A : V → V → Bool)
+    (hc : Oclique A) (hd : ∀ v, inD A v + outD A v ≤ 5) :
+    Fintype.card V ≠ 17 := by
+  have le := {bound} A hc hd
+  omega
+
+theorem maximum16{suffix}{premise} :
+    IsGreatest {{n : ℕ | ∃ A : Fin n → Fin n → Bool,
+      Oclique A ∧ ∀ v, inD A v + outD A v ≤ 5}} 16 := by
+  refine ⟨⟨A16, known_lower16⟩, ?_⟩
+  rintro n ⟨A, hc, hd⟩
+  simpa using {bound} A hc hd
+
 #check DegreeFiveOClique.{name}
+#check DegreeFiveOClique.no_order17{suffix}
+#check DegreeFiveOClique.maximum16{suffix}
+set_option maxHeartbeats 0 in
 #print axioms DegreeFiveOClique.{name}
 
 end DegreeFiveOClique
@@ -69,7 +88,7 @@ def run(dest, test):
     print(result.stdout, end="")
     result.check_returncode()
     expected = f"'DegreeFiveOClique.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
-    if expected not in result.stdout.splitlines():
+    if "declaration uses 'sorry'" in result.stdout or expected not in result.stdout.splitlines():
         raise ValueError(f"unexpected axiom audit for {name}")
 
 
