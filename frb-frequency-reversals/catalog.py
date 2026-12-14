@@ -127,7 +127,7 @@ def main(root, out):
     focus = [p for p in sharp if p.source == FAV]
     rest = [p for p in sharp if p.source != FAV]
     print("events sources up down")
-    for cut in [-math.inf, 25, 50, 70, 90, 100, 110, 125, 150]:
+    for cut in [-math.inf, 25, 35, 50, 70, 90, 100, 110, 125, 150]:
         b = subset(pairs, cut)
         print(f"curvature >= {cut}:", *count(b), "target up/total",
               sum(p.source == FAV and p.shift > 0 for p in b),
@@ -142,12 +142,15 @@ def main(root, out):
         ("S/N >= 30", lambda p: p.snr >= 30)]:
         print(label, "target", *count(list(filter(keep, focus))),
               "others", *count(list(filter(keep, rest))))
-    print("including flags", *count([p for p in pairs if p.source and p.curvature >= 100]))
+    unfiltered = [p for p in pairs if p.source and p.curvature >= 100]
+    print("including flags", *count(unfiltered), Counter(p.source for p in unfiltered if p.shift > 0))
+    print("other events since 20220912", sum(p.event >= "FRB20220912" for p in rest))
     print("apparent singles", *count([p for p in pairs if not p.source and
                                       not p.excluded and p.curvature >= 100]))
     print("prefix", *prefix(full))
     for label, fn in [
         ("pooled", lambda p: 0),
+        ("epoch", lambda p: p.event >= "FRB20220912"),
         ("delay", lambda p: (p.gap_ms >= 10, p.gap_ms >= 30)),
         ("delay and band", lambda p: (p.gap_ms >= 10, p.gap_ms >= 30,
                                       int((p.first_mhz+p.last_mhz)/200))),
@@ -161,6 +164,8 @@ def main(root, out):
         print("Nancay rows, fitted, positive, negative", len(rows), len(drift),
               sum(x > 0 for x in drift), sum(x < 0 for x in drift))
     assert count(focus) == (34, 1, 9, 25) and count(rest) == (56, 27, 0, 56)
+    from speed import analyze
+    analyze(pairs)
     print("PASS: 9 of 9 positive endpoint shifts from FRB20220912A")
 
 

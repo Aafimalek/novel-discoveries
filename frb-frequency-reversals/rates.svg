@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="374" viewBox="0 0 960 374">
+<title>FRB 20220912A. The 25 fastest endpoint shifts all fall in frequency.</title>
+<rect width="960" height="374" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#182538">
+<text x="28" y="34" font-size="21" font-weight="bold">FRB 20220912A</text>
+<text x="245" y="34" font-size="15">Absolute rate of change (MHz/ms)</text>
+<text x="695" y="34" fill="#006889" font-size="15">Falling (41)</text>
+<text x="813" y="34" fill="#a43c11" font-size="15">Rising (15)</text>
+<rect x="76" y="48" width="380" height="228" fill="#ecf6fa"/>
+<path d="M76 56.60H930" stroke="#cdd8e2"/>
+<text x="64" y="60.60" text-anchor="end" font-size="13">30</text>
+<path d="M76 90.00H930" stroke="#cdd8e2"/>
+<text x="64" y="94.00" text-anchor="end" font-size="13">10</text>
+<path d="M76 126.60H930" stroke="#cdd8e2"/>
+<text x="64" y="130.60" text-anchor="end" font-size="13">3</text>
+<path d="M76 160.00H930" stroke="#cdd8e2"/>
+<text x="64" y="164.00" text-anchor="end" font-size="13">1</text>
+<path d="M76 196.60H930" stroke="#cdd8e2"/>
+<text x="64" y="200.60" text-anchor="end" font-size="13">0.3</text>
+<path d="M76 230.00H930" stroke="#cdd8e2"/>
+<text x="64" y="234.00" text-anchor="end" font-size="13">0.1</text>
+<path d="M76 266.60H930" stroke="#cdd8e2"/>
+<text x="64" y="270.60" text-anchor="end" font-size="13">0.03</text>
+<g transform="translate(84.00 56.99)">
+<title>FRB20221206A -29.616 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<text x="84.0" y="299" text-anchor="middle" font-size="13">1</text>
+<g transform="translate(99.20 72.26)">
+<title>FRB20221102C -17.924 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(114.40 85.44)">
+<title>FRB20221206E -11.620 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(129.60 88.93)">
+<title>FRB20221022C -10.360 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(144.80 92.94)">
+<title>FRB20230608A -9.078 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(160.00 100.57)">
+<title>FRB20230427B -7.063 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(175.20 100.80)">
+<title>FRB20221031C -7.009 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(190.40 104.90)">
+<title>FRB20221216A -6.125 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(205.60 107.20)">
+<title>FRB20230314D -5.679 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(220.80 108.84)">
+<title>FRB20221116J -5.381 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<text x="220.8" y="299" text-anchor="middle" font-size="13">10</text>
+<g transform="translate(236.00 109.29)">
+<title>FRB20221117I -5.302 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(251.20 109.78)">
+<title>FRB20221102B -5.217 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(266.40 109.97)">
+<title>FRB20230702E -5.184 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(281.60 110.71)">
+<title>FRB20221115B -5.060 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(296.80 112.02)">
+<title>FRB20221107E -4.846 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(312.00 113.30)">
+<title>FRB20221210C -4.647 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(327.20 113.52)">
+<title>FRB20221205F -4.612 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(342.40 116.86)">
+<title>FRB20221224C -4.134 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(357.60 118.10)">
+<title>FRB20230826B -3.968 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(372.80 124.60)">
+<title>FRB20221210E -3.204 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<text x="372.8" y="299" text-anchor="middle" font-size="13">20</text>
+<g transform="translate(388.00 124.72)">
+<title>FRB20230606A -3.191 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(403.20 126.32)">
+<title>FRB20230316E -3.027 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(418.40 129.22)">
+<title>FRB20221114B -2.752 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(433.60 133.82)">
+<title>FRB20221215A -2.366 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(448.80 134.85)">
+<title>FRB20221116F -2.287 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<text x="448.8" y="299" text-anchor="middle" font-size="13">25</text>
+<g transform="translate(464.00 135.37)">
+<title>FRB20230418C +2.248 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(479.20 135.58)">
+<title>FRB20221231B +2.233 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(494.40 136.07)">
+<title>FRB20221205G +2.197 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(509.60 137.26)">
+<title>FRB20230325B -2.113 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(524.80 138.79)">
+<title>FRB20221012C +2.009 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<text x="524.8" y="299" text-anchor="middle" font-size="13">30</text>
+<g transform="translate(540.00 138.91)">
+<title>FRB20221116E -2.001 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(555.20 142.39)">
+<title>FRB20230826A -1.785 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(570.40 144.38)">
+<title>FRB20230624B -1.672 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(585.60 145.97)">
+<title>FRB20221205B -1.586 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(600.80 148.23)">
+<title>FRB20230808D -1.473 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(616.00 151.82)">
+<title>FRB20221221B -1.309 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(631.20 152.38)">
+<title>FRB20221103C -1.285 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(646.40 153.07)">
+<title>FRB20221021A +1.256 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(661.60 157.77)">
+<title>FRB20221216B -1.076 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(676.80 161.55)">
+<title>FRB20221221A +0.950 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<text x="676.8" y="299" text-anchor="middle" font-size="13">40</text>
+<g transform="translate(692.00 162.81)">
+<title>FRB20221203K +0.912 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(707.20 166.77)">
+<title>FRB20230708C +0.800 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(722.40 171.81)">
+<title>FRB20221202A -0.678 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(737.60 179.58)">
+<title>FRB20221107I +0.525 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(752.80 181.37)">
+<title>FRB20221219E +0.495 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(768.00 184.86)">
+<title>FRB20230628F -0.441 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(783.20 186.82)">
+<title>FRB20230502D +0.414 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(798.40 195.00)">
+<title>FRB20221217C -0.316 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(813.60 197.03)">
+<title>FRB20230329C +0.296 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(828.80 201.04)">
+<title>FRB20221129B -0.259 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<text x="828.8" y="299" text-anchor="middle" font-size="13">50</text>
+<g transform="translate(844.00 202.42)">
+<title>FRB20221203D +0.248 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(859.20 213.42)">
+<title>FRB20221203J -0.173 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(874.40 228.82)">
+<title>FRB20221129A +0.104 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(889.60 229.47)">
+<title>FRB20221030C -0.102 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<g transform="translate(904.80 234.48)">
+<title>FRB20230623A +0.086 MHz/ms</title>
+<path d="M-6 4L0 -6L6 4Z" fill="#b43f10"/>
+</g>
+<g transform="translate(920.00 257.65)">
+<title>FRB20221014D -0.040 MHz/ms</title>
+<path d="M-6 -4L0 6L6 -4Z" fill="#006889"/>
+</g>
+<text x="920.0" y="299" text-anchor="middle" font-size="13">56</text>
+<text x="100" y="216" font-size="17" fill="#006889">25 fastest shifts</text>
+<text x="100" y="240" font-size="15" fill="#006889">All fell in frequency</text>
+<text x="500" y="327" text-anchor="middle" font-size="15">Burst rank from fastest to slowest</text>
+<text x="28" y="359" font-size="12">CHIME/FRB Catalog 2   /   First to last fitted peak per event   /   Logarithmic vertical axis</text>
+</g></svg>
