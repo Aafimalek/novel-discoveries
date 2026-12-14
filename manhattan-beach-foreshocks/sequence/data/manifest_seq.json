@@ -1,0 +1,2476 @@
+{
+ "catalog": {
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2026-11-01&endtime=2026-12-14&latitude=33.85717&longitude=-118.45983&maxradiuskm=10.0",
+  "retrieved_utc": "2026-12-13T19:16:13+00:00",
+  "rows": 241,
+  "sha256": "a2b222290cb58279c40bab3723038085be07288831f8641f9f93896ce472393f"
+ },
+ "stations": {
+  "url": "https://service.scedc.caltech.edu/fdsnws/station/1/query?net=CI&level=channel&format=text&latitude=33.85717&longitude=-118.45983&maxradius=0.8993&starttime=2026-11-20T00:00:00&endtime=2026-12-12T00:00:00",
+  "retrieved_utc": "2026-12-13T19:16:25+00:00",
+  "sha256": "a5441d8c2ae75da410a6ec31d5d3470cbb4cc069473b2b6e65de3160930624a9"
+ },
+ "picks": {
+  "url_template": "https://service.scedc.caltech.edu/fdsnws/event/1/query?eventid={}&includearrivals=true",
+  "retrieved_utc": "2026-12-13T19:19:22+00:00",
+  "events": 233,
+  "picks": 18197,
+  "quakeml_sha256": {
+   "ci41365223": "a2af88f46b6ae87cd75ef29350883bb8a0a4322666a318c04d95544669479040",
+   "ci41365231": "768db3f2d7aa07a8801ba7c9c0cc7e9420488e84f462024f1ffc282442a6706d",
+   "ci41365239": "eb180ed161031c4ceae905b00b5d3ee95a8ff3b4505aa7a5066d9ee73c49a56e",
+   "ci41365255": "a36e9a11d29613d6d45e4f6438fe8f687f35d57e4ae9e04234d64edca86f3d02",
+   "ci41365263": "eab1660d66621af1d5686c938553a3171d1af3c322b71b2405851b4cc044650e",
+   "ci41365271": "dfbdd7b695223d677693dcdaed02a78aabbf6fe2ade72f5a62068305151e2292",
+   "ci41579696": "f701560cf6bb6c4d2904ffcf43418e0972b6b0037981cac800b4ee1b4895a241",
+   "ci41581064": "dad32b4ebc566dffef39404871199c79b8497dea62db3cab8906a4464dde498a",
+   "ci41581136": "8e7cd04e1e029b4a3b956372c1f6e8f579caa30db4f5bd4d7f5b0a2607e7a1f6",
+   "ci41581144": "ef5f3e0a4568e817826f6ea65a7b9030c5b47b3313d1a7cc771188337a396064",
+   "ci41581152": "a6bff96d1f8a9f4039e8f4376a25c092a6668b7fb2d97539b5c80993b5e6a842",
+   "ci10262030": "d80939d775bfdf49b9fda73aa15c7f1af3e26aa1a4e2bec2761b17c7fe1af45f",
+   "ci41581160": "4ddc20d7975f25dae9adb6a8b58980a63fd67ac7302fbfb68397302b0b44fb3e",
+   "ci41581168": "b4f21b3ced50e3f2d2c7f505aa41d8cc33265b939887ddb9eacc1671bf8aabd7",
+   "ci41581176": "594fbf2af0bdf92b66724cc9b5212f3480b92181a4c91f35ddec2b4c8e1f4afe",
+   "ci41581184": "77b4157492ffaf580694619e9d85a51a2a2beecf6c0c141364fcb30266ebf5e8",
+   "ci41581192": "f4550ae6878d7f4c0804e6f8a43be747c0daa645663fb9c3a207c768c02dd1ad",
+   "ci41581200": "407b235934a157f940d1b595d22f328d72c30985396bfc08775a91c94e41b912",
+   "ci41581208": "105d7b06031b0c47e61a51d03213ae3477486849e54035f60a2bcd3f79336f4a",
+   "ci41581216": "cf1dd07a2a8b59b40c1a45b7b17f6a54b280bb01cd2829982702dd6f3fccc36f",
+   "ci41581224": "2c136a81dd28c069a66b45a812863a1791b10791c0cc50783e6bc1b491f1ac25",
+   "ci41581232": "ac6158935321bcd8803658b4475e08ea3b0e10c33b419b77258bd2b50599996f",
+   "ci41581240": "646ce0d6f2e697896e0dc38f20094136985ad3346d5b54bb71e70c09eca6a9d5",
+   "ci41581248": "396929e646125ab6e766ab6acc576f01f5820f0e07b221cc68f5b3b59b4e84c1",
+   "ci41581256": "efbafe66978d6e1098676e10e73c921b3c05025c769b2d6b0189eea07f86943b",
+   "ci10262366": "7f4019017f1450a4f7711f3b590449cac4d092930d3b9e11c11d3c25059f944b",
+   "ci41581272": "ea0ddf5d1c922fa65af29c56c13e94f7975c99edc4520c1911d18510882478e3",
+   "ci41581280": "6c4b1eb61bb8858f9a06e6bc6db1234a3352b3fea7ddbeeee5e0e929b05e0f07",
+   "ci10262390": "ebeb40c2634dc010fc67ee6eb351e300ddb7405a3fbf0cfd146111096890fab2",
+   "ci41581296": "82ab738978d76a3a7cf1c1cad111714060c7e4a4378c915daa7b9c2302413ebf",
+   "ci10262462": "bd4fd177dc7dac0ac2c7d193a6f8366679d9f50bda7c207baa75f8c1d9bd2613",
+   "ci41581304": "0feab939d054b7e240dd1482d6b46a8b24fe6b2faceb66c94d635ed6c0b726be",
+   "ci41581312": "b677145044ecf7acca7e222289ea16b1181f0e5a4c5d0c6e512bc5360af1b093",
+   "ci41581320": "db45d8bef60d6cea40bf90a3929a93d30aac57f51be86cddc7eb4cf5a22d120c",
+   "ci41581328": "9e1cf68bd8b50f293738bc7b3741a28db8e9c973ee5eda2efdd3f4de9c0c8376",
+   "ci41581336": "d63598870739dc363ea6f8b9eb81ea59af9ef6b96dc290cab3c3a8c53f9b1f40",
+   "ci41581344": "e8aca16c921c5dfa477b90b759964fe732fd27ec17c7a0f722ad5b156d79b028",
+   "ci41581360": "b1c5eff090d720be5222accc6914464b08fab43835ae871d8d1b65dd017e270b",
+   "ci41581368": "f600d9402297669b130a9173195ee594810c22ceead87d904ff2a8a9a9447383",
+   "ci41581376": "2cdcad4a3c46bd30c4d6cf9b905556af33ee387aacaf921053a8b877a5f2bd06",
+   "ci41581384": "d2a92e678b449ebcb3924ee8233d4887761019d743a2387d8637db5025134e7a",
+   "ci41581392": "4b046f790c271070cecfa3d18b4657e2a71c5f9bd9a7673fa19e694482f55135",
+   "ci41581400": "6cceb28dd614a6b9ce008287faeb814af2c92ceb59088ca6a644163a9a033f3e",
+   "ci41581408": "525a336e961d1a5c7790790ce60dbe077d4eb6ac93281c0fc87b117ed24135e3",
+   "ci41581416": "10a50c4dded2e000d8441e5e1541c045e7b4de353f3b05e853dd364bdf1ce3d4",
+   "ci41581432": "09dbdda1decc8b6e226fbdad1c3dd177542eeb4192d49e526fc35b3fe156cd2d",
+   "ci41581440": "7381a0318b8be205d4beb960b987227ed1a4dc3cf4fd4950efe00af15c532890",
+   "ci41581448": "3d2b37abe684c223e4d776523d4863f0c977714563b85dd71f2bccf4b3f5a57c",
+   "ci41581472": "34b01e2615340f5f62831fa4a4d209c7421852833629242bb57ebc7fe58c3126",
+   "ci41581480": "aa7d9d47f8013f3fab5f1dae2bce9fc8c114dbfa83e847264abfad3c2ebef1f7",
+   "ci41581488": "816ee7de562ac6ecbd3ab30350d792b3b9d085e3629d1cb6329dab8d707a15a6",
+   "ci41581512": "570d045ca8f4ae899fc5134e98e8f0eafbc719f9448cbecc2c483fb4e72c2e30",
+   "ci41581520": "37c81fe2c4a0fa3e4e2f1e873b544068fe7a546093ba37d880099e144e2e78fb",
+   "ci10262134": "9c2e38f06869559134b74d869cc258377eadc00b19d21f0a75670007ea20167f",
+   "ci41581528": "7d2c54a7f7290e188c20d6775213c7904251a51d482736c77665a2bba92b3580",
+   "ci41581536": "d14d8caf68e0e625809cdf16b1452548753258976e0f5f26ea09dd6df926f6a5",
+   "ci41581544": "1c5d922df57a60d93ee835c1285b1255467f2a363225b6d1d0a7ba6d59810655",
+   "ci41581552": "c0081dc65344e705a025e8ff51ab37ae372dd23e02bfd96fd8e6d2f75ab466c4",
+   "ci41581560": "62ad847fc7ff29cb86e03ad94d34ae3e7500d7c15f4233c4df524e8b9ecd00c3",
+   "ci41581568": "06770cdc9f09e4d639e059daf05938e0817095433b934b1e9cb379bb856fc6aa",
+   "ci41581576": "8b7693a034718277d46f8796739c8075601bb24e0b5c88a9aa9b31235880c0ee",
+   "ci41581592": "f67a78c72ee871828312274540580398b8654c49a696d981051527f6b38e9d93",
+   "ci41581616": "061b1e1d2f79a1a1c610b588dffa7b6203d87a032dd50dedee3e292ca291517f",
+   "ci41581624": "e9870aeb03de8e1de6118cc5cfe9da40228d22621c8730f08f41b5c9eac38eb2",
+   "ci41581632": "2c9e0be640516b1d03feb7507199aadb695e33a012764b39a5599e3772547b9a",
+   "ci41581640": "3c284a4f7fc655efae519057957a314d615ea70521bbc0c58573e070cd56060a",
+   "ci41581648": "6d7c19769b9ce9dcf58d65c9d1a86ff1d31114119d78032b42301f291855e7f4",
+   "ci41581656": "a5541e695c8342be506d5b77169f1377c7296baa741453dc68e3dbb1b2a55226",
+   "ci41581664": "4047038506dc02266f59c8873781591650ae5807592d061217953654edf16bf6",
+   "ci41581680": "838535f2e3ba17077df7a1cfba6aafb63be7d13eb246a0da33ce2e51372b5375",
+   "ci41581688": "91eea4471d7f591497f7d1c3d0b95ccfa6d6f85ba069b0b755e51b034f89fa0d",
+   "ci41581704": "93755d978522a847f2e7a282c5d62d4a838a3f31ab9545d99ddc4551d48a14e7",
+   "ci41581712": "d04e1f65599b1648e1133aba0d96bccfc7c3e73d7dd3ef8ba5f40fc4b55e7e81",
+   "ci41581720": "306377c8cdbd167c656a1cb92a6dc90c867f59882285b1da4e619825dda0b2fd",
+   "ci41581736": "77eeb3bfa488eabf2750959eca966aace138fc2144ff11d58f518ef582fecef8",
+   "ci41581744": "3631ec4e1731c1bcb686343a70edb00d9b3fbb9832b47a0b0620efcfbec0987e",
+   "ci41581752": "7d6d30d12f1a2483c54c4c3697d89ca499f1ca1f6309f8f1f64d2d661eec2e85",
+   "ci41581768": "f50b5e1648a757af78c202df80182c07a9c025498f1fbfdbffc43087732ade8f",
+   "ci41581784": "cc09d2a99cbf03408f1be1bd0a97f44c44652c01d84f92e9cffc910518c07a52",
+   "ci41581792": "b03d8dc2a2d0f3cd15ca62745188f2cb4b23563a29a789337ae7055f76815456",
+   "ci41581800": "41d6917a491201f5af1f3d6a374eae639cecc58295f9452e95a007badab4c45e",
+   "ci41581816": "d3cbd8acacf6043d5997e13e79243941f43aa54bd22afba769e0ffeb293c4fd7",
+   "ci41581824": "3c88d711ab339de99be49a8e447ea154ac74b983baf07e95e6cc4ccc9329dc6c",
+   "ci41581864": "427a44e756661d133fd0543322baae4eb1d9ee5152e7557e599cc006904b2bc3",
+   "ci41581872": "4515fc431434c72a6161f6e35d2c6e8037fe683c2d1468cd6a5466d02a08527a",
+   "ci41581880": "eca0dee0f54c767366c90231fca415d0d10b50cb9a64898594102e49847eae63",
+   "ci41581888": "4c17eb6ce70cb807e6f26b700e1d5a84311d2201b60b86669d833cdb5b2e1a19",
+   "ci41581904": "ff3b0fe0d329509675d8de7b45e98ebc48fe3c977142d251df3b456868dbc77b",
+   "ci41581920": "127abff8499c7b3ff1e92ce0c64a0e6b6b26b82a6af56c39723cf241c6355d7d",
+   "ci41581936": "d6aa7838fd574faa46e4066df2253b6da41f0369a7e64be9c00aa9547b285a95",
+   "ci41581944": "d57f9d4ada7400783c6ae17e1dd9d98e00e0e8c70dbd6961d34356f3222d3f36",
+   "ci41581976": "0f4db86c7ba1cd9f92040018605e6578cbe2509364515d815dfc832a65a18577",
+   "ci41581984": "e07d56ef3a6eff0762a5286135260055698e06ed595933e32e3801b5c70c2fd2",
+   "ci41582008": "262ebdd4969c53e659189f1cf3c2a6fab62ffef1f63d57cbc3a596e77ad5d55a",
+   "ci41582024": "a100851dc93c248bf1df83da5c71940416f32f3d8a28c67f14e41be412c955b4",
+   "ci41582032": "f4b297a0793fa0bfcca8fa2dce1e0d0f56fe1aef138929e2dd57772eae538315",
+   "ci41582048": "bf41dfeb8637c1629a1cb8896ac6166c45bbef809d3053a73884af74a69269b2",
+   "ci41582056": "b9619b3b369b19a461307b222fcd40e95055c6831d4f0cdcb231851253324ebc",
+   "ci41582064": "cfbcdce058712b15d26426f71b240e56a1f1b42fb52eef26b8ad679ff38dd793",
+   "ci41582072": "6d7f16a1d3b73095530baa1888bc281445b951905570edda30cfa8cb09557e0e",
+   "ci41582088": "713e23c5f1ec115123c83b0fc7dc383a508d8f8b463516ceacaaf8e3cf6b397f",
+   "ci41582104": "b5bd4124ee0cf5f2f5eb4d593340692e1fd9e893f086b1d888fe9eb8275ce889",
+   "ci41582112": "93f285d7d98a0ff138a11925103e9aa25a1edde7cd28c727ea49fa5b8ca932c0",
+   "ci41582160": "6532e392dcd9cccae9ff5b0a8b33c9337ac50593ff0323d02b515ad3507ae514",
+   "ci41582168": "c5415154171fad7e4f2ce42c7f255b194dd7a1a572e6cf3657a075aad0f00c2b",
+   "ci41582176": "1c82ea362e24055ba5fccd85f71daa530f9752cf1051b18dd38b05f5583fd982",
+   "ci41582184": "6b60b71203d274b88d93166ed088bad7624fcee0e841ef5fa1f1767f8e9c0506",
+   "ci41582200": "b790daafb95abdd527c7e96fe255eff3dd0870f7889712e197d1393ba78b17c6",
+   "ci41582208": "4f33bcce55c4c4bc7224821c62c1c956619dacc56072290d859824e730fe3e3b",
+   "ci41582232": "9d2c309814d54e736cf9db98352bf20baeba2d49c31b4956880cc60b997c75ec",
+   "ci41582240": "2b451029ef64afa8ba108d9bb3992ada1c8b6179d2132bbfb28d8561507496d8",
+   "ci41582256": "f4adb38f9d23936b5e89fe4a0f279e4a10f47e388829b6989de25822ff44ed36",
+   "ci41582280": "d849454b7a65274cba5d07695d7b91f855a77bdfb5ace10d4997f982108ecf74",
+   "ci41582288": "f9936af2033d35895ffa7192e92a053bdd33b6d4bc6f6892879f9d2ef0a6e81a",
+   "ci41582312": "913aab7131c95b5ebdbf4dc074a15d797cc13d0711b372354dbc01b27d5fd803",
+   "ci41582320": "b0dd65db92a2c2be03efa35ebbc082a2092e1e96d1e4d49aa376f1b9c0153892",
+   "ci41582328": "c8a6a123ec4cfbd29b086002c0619cd8a811f2b3bf0b4bd220e43b200cfbdf95",
+   "ci41582352": "0786cd29a75ea527559783cf1bf796a61d1b75654d30cf3fa327953b43a1d0cf",
+   "ci41582360": "2967a9515cf80a38a56c65f907ab9dc62b0510213a98f307d497889c4663dc82",
+   "ci41582368": "0069fe4b39cf2eb1df1b03d61a3d6cdf8d036eeca7fc259e149a53844ff6c2bd",
+   "ci41582392": "9f4f4a13bdde758f702230696021eb0b8bd512d8bcd5c27359048ead4911e242",
+   "ci41582416": "47336bc722b1564f3a57e3ad5e7f4d209c61f7b3bccfe4be6ee59e5bc7ccf713",
+   "ci41582464": "27a49cf168eeb2560c4e23e79914c92e536d5716778919ee76ad8be7f1340f89",
+   "ci41582472": "a09bb1249b31c647b5dd57e4b21c23f74e695e2e910e6b3b30bfa10d8745eda4",
+   "ci41582480": "7bc892309ea574b4f7842579f09c0f8a5716c4fc2dd6fcf58424ef9aed0841cc",
+   "ci41582488": "f85052a9b44994188556f6bc899108e806ff457b2a30965c8f633d66547156f9",
+   "ci41582536": "2b777a4f0eafd94d214207deaa6655ca482091335e0380ded54a1e9f532c8bb2",
+   "ci41582544": "76b459bc664336404855d2db60bd3d5c649fbc580eadf3f42377812bedad3a30",
+   "ci41582552": "1de070a95b748a4bce54067e3d6906d6035cc8609b20708b942e79c135afaecd",
+   "ci41582568": "8216334a2af5dabc80a8bdb4af39b31ee59ada1596af62c215ae7311480674ac",
+   "ci41582608": "cfd0022966a0ea79d113ae8ddb510cca7a49f213ed2e0ece4ca02dc8fa840c49",
+   "ci41582648": "d68ef5bab7802ff9810d18bc8e6dfcc42bad485a1dc78867ba7b04883d494320",
+   "ci41582664": "ce2525a884ac4d81a0987ed6026f40f71e2b7caaa78020f26d9ab97f9f2b977d",
+   "ci41582792": "c5592e873c33a269f4ddd511f7e820f1c33a536818889540aca321797874d5ca",
+   "ci41582808": "8d9e3cfccff1887a8adc4be05988b671f4a9612d02b7253aa347fa1cb223c124",
+   "ci41582824": "a49c0bb65a6bace367b68934c2e5fa3bc65166eae7114fea8a8ca3aaa355bec5",
+   "ci41582856": "10a3601646cddcc582a977f0a86c0a5919e33af50ed9aaed708a35ee449781e5",
+   "ci41582864": "97f64eb2227f19d3aa4b7d3335f944357e02475ea601218cfd3006bf5832539d",
+   "ci41582904": "31cea60c5b5d3de5b4f3189b9ab99ffa99bc96dfeca8dfaeb92477b980f4f3d2",
+   "ci41582912": "29273522d25f3ccdcbfb2ea596acd8021c624239be399818a4ab94656d6058f5",
+   "ci41582920": "44db1c81632a35a008a7856f176c588449beeb21eeced1a34cfd68aac30a5306",
+   "ci41582936": "3ddc89591f6d6c7f18fcbbd8e3fa38b6f4ebf34e6b77020791117352bb83c13c",
+   "ci41582952": "ab36daa6703533734a99e8d226e061f1ec80442e1fba78f92ffaac9c1d1b43cc",
+   "ci41582960": "56f88f34970294eb11c7c7719f3441f62c718e5b92375bbd988f93774faa6e36",
+   "ci41583024": "ccad436202339ba0b0fdc3e0b1401f2cea55ef11c9a9048e8eec29fdfdd2078b",
+   "ci41583048": "b47ed851d49c82223afab067eb9afeca962c18af17d5cd8cb0858e37f806f237",
+   "ci41583064": "741808eef0feae917a897082f8cfb4b046bccc66c685355421cee6c6125a97af",
+   "ci41583088": "ebade2863eba5567df16ee69c6efdd07a01bf6239d3b8b451fc5c552657df169",
+   "ci41583096": "a24bffd80be798bd048e8f6841fb0cb7af7514841f79351dca00d7c0d92f0f79",
+   "ci41583144": "98c530c36812a2173daafd17bcc35bf53c72afca3a609be2be0680857417b30d",
+   "ci41583176": "cac303ac129dc478120bf6fc7f7497db1b8a1a054fe623de742fa3466e088384",
+   "ci41583200": "36cd88aaea2ac8ba85e590c1c03748adb75a6419289e3e58799b5bf33e714bb7",
+   "ci41583224": "69fd631d7c70255eb7acdb92fff7b79d9d42bff2c81c25f970bb3957f15997aa",
+   "ci41583232": "4fdf0552d09764fd8068c23f40e4ffbd556e4aa5755a601d1a7f16986e528266",
+   "ci41583240": "2f8f351caf39f11a1f5fa8e33ad0b599e7f2f2a5640605ab98fec227b612b5b8",
+   "ci41583248": "9be4886ae44b5179158bcdca36ed912047ada47ecc89aa71b67f0b6529e4c7d0",
+   "ci41583256": "5b896308a2a94e9d917e27c56cf785890e483efdb2dd95c1976ae4c5cb86f85f",
+   "ci41583264": "992663f471c622332983d07a1f524af31e99807b2ea06b627cf3164d076c4ca5",
+   "ci41583272": "7ce81ddd6a523f3f689931138d37a84b0485c70fdbb09c005a6a59b002fed02c",
+   "ci41583288": "a49a0ef4326a2696b4e98ed950e151a171a457763f106ce20de661c87a4b6cc6",
+   "ci41583296": "0c98ee14fff32d77a8b326a0615433af5d4e27d779ad7b001c2504be451f2ec5",
+   "ci41583336": "97c4ab5f7929ec3a068f8ec2c64d9b50f6511f8888ca44775ba6a6afc6ccf06c",
+   "ci41583344": "8845cc32c9dfa4997f11440f650f07729ee6041426357a0a9dfba4276a7aed9b",
+   "ci41583368": "ae950c07fa4ffb0e984516d32f517cc457fceb803e45c016e5a71cb1ba3609f8",
+   "ci41583376": "bd7d5cbab9c14f133ab5dd0bdd90eda9047b4b5b7aa7ad807918d56a1fbf8baa",
+   "ci41583384": "808e95e4dd94aeb61187e24e685b4379c21243305ad9996f685ef0c3d2f03cfc",
+   "ci41583456": "050d38926ce7947d88d84511254a5346ab60e59f202df59ae89a1dcb6be5641c",
+   "ci41583472": "54b37f0a28226710991456ddbc6c7c15ee49a9d27c078072d7cf9589fc77e552",
+   "ci41583496": "bf6a9701120f33e1d6d9c41f45dcfe6796e341038f5215f17ea2e74b325e6caf",
+   "ci41583584": "5959dcaca750bec8d285cecfc29b6952f175c59003277ae767e2006f129a9666",
+   "ci41583864": "c309da8dc73b4229b25dab7a682b6e8604a34ba23007cb89b465220b5b322de8",
+   "ci41583872": "c0b68e7c8fe2db9c26affe97617ceea7409ed738713678d017d9d2e8b24f4421",
+   "ci41583880": "20cc36ffb4ca1443d19849308a285c7a98ab537bdfd187a568e9b046e82aae2c",
+   "ci41583888": "0b15b9274fa69e960cbe6270a7388965fb561e4dae0d7dd65c1ad9da3d51533b",
+   "ci41583896": "08f6d4297bb11837805c759b22b06a394e0074a56402fcc99c5abb6b4c735b92",
+   "ci41583952": "a8d4d6aa37cd26ae0b72826d9bc357b4685503ed4551318a387a6c4d652db0fd",
+   "ci41583960": "d9f3681a3571c6ad67bddfb0aa39ffc585740b734836acd4855dacac6cdb8efc",
+   "ci41583968": "2198c00a2f89b3be85597702db03ae978c22bd2498ee9a7197d667d6ef42edf6",
+   "ci41583992": "5ff4463cf86c30149e1d730020017a9dae40f8a6cd28d66bfa1da27200d2a294",
+   "ci41584032": "506b9f1b16a58b4cf49fdf7ce774be0a55771450bfd7932d86367db4a19fb158",
+   "ci41584128": "7bd959a129062bbd516b0432910fb28de31ed499ed275555e8fd46ac0991fdb9",
+   "ci41584208": "807852eefa722944c9613f3d69d3f23b1fe70bcd728749afa610ca127bbc986e",
+   "ci41584272": "d85b47972436e5162b010b6d79af8756e162ec8e67bb3291d284b41ed1fedaa9",
+   "ci41584304": "6fcc817a2c163c748652a781174b2439a2559968e6b9aeb7072bd7bd5c79ab45",
+   "ci41584344": "58ac4a95f75689cfcb03e4867e1107c0c7a84bad9c25d3f4872192297b3b9623",
+   "ci41584360": "10ae7a073b8ecbbc925faf9e1a346020faa47441c782d984409a454add956699",
+   "ci41584368": "1d91f2a9bd362f375faf8eff101223ca35aecb51345bc1e10c467f8a543b33e9",
+   "ci41584400": "e5d6d63d5f7185477d7929d7660dcffa63e75a177260bfe8ddd6bb98ae0f33d8",
+   "ci41584424": "e2438cbe5bfdb570b62e0dfbecf40bdcb629962da15398045ae87c8db7e692b5",
+   "ci41584576": "d7262df3b28e5b0a01403cf3b64b3fbcb00425b8aabbe1aeb488d3b1286c552e",
+   "ci41584672": "98a3263f1da910394917335b57706b73b18f880613552f46e00bd9def8b8e613",
+   "ci41584680": "0e54679ab42a9ae0db411a96012da3dff832b0c73ca8021c2bbbc4a7f80fcd35",
+   "ci41584720": "ac4ef7f35b910c38fe9ea0f48a28e2a3a0046a355f6e3e16c433caead27161a8",
+   "ci41584824": "e5afea7562dd3586dd11a681b5dcfe373987c57da040fb577c771ab0ac472cd8",
+   "ci41584832": "0224d3042e9fbc52943ca82db6c49a3fc0eb25d5046115a7c3ed7cca6178dc41",
+   "ci41584840": "2eb34025506e2549a07043e6ded0b2461dbb4c28a13082cfd315ff27c2c919a7",
+   "ci41584872": "159ff9e10a8111824149dfa9a4b61dbfe96b2298325719f4ee2f60daa246d84f",
+   "ci41585064": "f9ec8912f47e2946f462c36e757391e28170c41579f057f2f3a683a808a393fe",
+   "ci41585104": "5ae5ee7b2f95069ab1808882b026acb2d732567c81f15dcd12a0686865b55357",
+   "ci41585144": "4f6cc33db30dc5193f67d3e0ac2c1845ece1865e455ab38d0a3508ed94edbbe6",
+   "ci41585160": "ec5b0cc2a6202076de0e698db436e54c7b6bde54d016e5c9346774ffc03804cb",
+   "ci41585208": "0cff5170cd76bec5ffb6da3037d003d134c962ae71ee626f8e80c73918e11a2b",
+   "ci41585256": "4492a03f156fe651d9eca12a5f8f8d0e3b84f8a70598b84679f4470883f620b2",
+   "ci41585592": "63da62af75c16359cad573f0762e3e72e1e742dd9652d4686b672855841aef3c",
+   "ci41585600": "3e588032746595119cdb3ffcad30b26d56b669bfdaff88942e195a73eea054df",
+   "ci41585784": "1919a72f3ae2bd34cabe17d365ab6ee3411a4125ca45a7ab80f7f961f011193b",
+   "ci41585832": "26174626f14a4afff293240bd836d57ff194205edb2ca79b711da5faf6f6efae",
+   "ci41585848": "ddd97732de41ba9340b45c2d32a1fea3914ebfe0fb46230455a26b564c6b910d",
+   "ci41585872": "667e13671a096eaa980866a0d42e06fd7bb483c88b8056f06d6ad65fc42df324",
+   "ci41585896": "c1272116b9e0a213acfe02c766e1dfdf4f56cc504652a09274a52c5754d37c18",
+   "ci41586160": "00ff63bad7a89136ad3e72d46ae173f059868c6573e358c5fe8c878dbfbe5e4a",
+   "ci41586256": "14c5aa73ad1860809c37b3b55fd8ee6408dd21ae8195d03bfe032c92d0526316",
+   "ci41586304": "a422af09db528dc96d74bbdfaba9b8f04844ccb25c602aea93093ff47dd4bbcb",
+   "ci41586344": "3b6969683429f12ac4e979dbeab7ce1b2a28f66b4a313d3e5fa8bdfe34dd3438",
+   "ci41586416": "8149e9141d113cd6ced82e98f695d4ac8e2fd24857711922d19100ab072ed3bf",
+   "ci41586640": "10118c50a3aeb9ff8066830aeea473f724b838f6707985f7e6310cc73aa0683c",
+   "ci41586728": "88db4795a9570c0962acc06c0872fec4447b839789b3f54faf7348c7dfd67a7d",
+   "ci41586912": "d71e9d4cb7a152a7d83e1725e36410e8f8a6026e8b3042c5c1ae3990b922a2eb",
+   "ci41586944": "2f6c6f810103a765b5ee980c96bc481d7948962a352cee6be05a619e5e712f16",
+   "ci41586992": "a9043b5dedbdaf3a1361d1107d2c9241ba12588b311c2902cd08d38974703996",
+   "ci41587096": "f225355c25962fae4e93c27a6b22be2c2c37d0845e8f25e0f3f92a4904caa53c",
+   "ci41587152": "47410203a408e8fec6ba8be09032516137ed3a8685e3a3b047f22ed8ccaec686",
+   "ci41587168": "4c24f59d1e145139ed2597f8d596d787d6a6a2a4c63ac1e91088b35f1bb6e524",
+   "ci41587192": "d31462ce6f3a30c68a4c176ddf42004830f18bf51908e2ef406970b99482bf76",
+   "ci41587240": "c068cdd747b2f3fd6bb82c8eee4d75a771967371c0d5b9b62630c54515b235ae",
+   "ci41587408": "32919706abf71460f3acae649d460787b6c77bd8b11cb4c866b5556cb3dcc5d9",
+   "ci41587608": "566e3ed5623d3a0f60e1e675ff02fe4972d713eadf081e6b3247db5d9fa59180",
+   "ci41587768": "4b426f61f49d1ecd890f94019d1cb7886a291db0ad0a83fe9a6f0d470b3178f2",
+   "ci41588104": "3a50012a15d99cba01c130f1c52b21cbbf878d3db38b414fbb3bda2ff8751a24",
+   "ci41588408": "dff83f7d63198ce4fc1f8a2ad135c72bd6863a339eb483f6050b0199e9e635c4",
+   "ci41588632": "07b18dd67adb343b357afe8209e4e1ed09b6a3b6a3925f054b42aec955ec8807",
+   "ci41588864": "150ba3e500ce344aa33d2c1f32d5250e216e80c720cee8a1e0b2bb8ed00f3fa7",
+   "ci41588904": "d39cecf19ac1d0c30f4eeab9eaaea5383b50316e6318cfe57e4698039273203a"
+  }
+ },
+ "days": [
+  {
+   "file": "cache/days/PDR.2026-11-28.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-11-28T00:00:00.000&endtime=2026-11-29T00:00:00.000",
+   "status": "ok",
+   "sha256": "76d3a043347b767ad529dc2bf9d5884c6402913d14471f9ccfb917eb66916114"
+  },
+  {
+   "file": "cache/days/LAF.2026-11-28.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-11-28T00:00:00.000&endtime=2026-11-29T00:00:00.000",
+   "status": "ok",
+   "sha256": "20d9b5d132b79ca3069652798cb40ced5b2b2fa6b5e60c8caad47c76f830d5f1"
+  },
+  {
+   "file": "cache/days/RPV.2026-11-28.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-11-28T00:00:00.000&endtime=2026-11-29T00:00:00.000",
+   "status": "ok",
+   "sha256": "e9e5e05d675002ff8479698503a4698e7c0ebd1f76eacb80052212e8b59b9097"
+  },
+  {
+   "file": "cache/days/BHP.2026-11-28.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-11-28T00:00:00.000&endtime=2026-11-29T00:00:00.000",
+   "status": "ok",
+   "sha256": "ec618d2f75bc8725335eae13ba3ba2e95ae482a9bddaa85f51b2fc71f5d6b7dc"
+  },
+  {
+   "file": "cache/days/LCG.2026-11-28.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-11-28T00:00:00.000&endtime=2026-11-29T00:00:00.000",
+   "status": "ok",
+   "sha256": "6fffbbcbde6f173e71e72fb0b1091488a7f846359f28738ebec534b4e15e73ad"
+  },
+  {
+   "file": "cache/days/SMF2.2026-11-28.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-11-28T00:00:00.000&endtime=2026-11-29T00:00:00.000",
+   "status": "ok",
+   "sha256": "c6e5af37b8a68431bf13e06a18e94138860af5d7de2008ed6d1ae6e057da9684"
+  },
+  {
+   "file": "cache/days/WTT2.2026-11-28.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-11-28T00:00:00.000&endtime=2026-11-29T00:00:00.000",
+   "status": "ok",
+   "sha256": "fd7c46e0f09a80bb37bf14fa1168bbd68c44bb7607e7f13d8867767ef7177635"
+  },
+  {
+   "file": "cache/days/FMP.2026-11-28.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-11-28T00:00:00.000&endtime=2026-11-29T00:00:00.000",
+   "status": "ok",
+   "sha256": "cb23ecea9a906d857bcf2c992fd5ea79221cfd7e8974c2a792c7bc84b0505526"
+  },
+  {
+   "file": "cache/days/PDR.2026-11-29.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-11-29T00:00:00.000&endtime=2026-11-30T00:00:00.000",
+   "status": "ok",
+   "sha256": "870d7fec4263f10231b835093a20825457f2ec44cbaea2cd3c0118d5437a4c16"
+  },
+  {
+   "file": "cache/days/LAF.2026-11-29.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-11-29T00:00:00.000&endtime=2026-11-30T00:00:00.000",
+   "status": "ok",
+   "sha256": "fb6fa5f70419725abc8a7fe27430135bdf05b76a339dcf8392e1f4e6f3802df4"
+  },
+  {
+   "file": "cache/days/RPV.2026-11-29.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-11-29T00:00:00.000&endtime=2026-11-30T00:00:00.000",
+   "status": "ok",
+   "sha256": "199ed680869bae0b9cdbb35e0df183d23f2d4c6756bcfd4dc71f8e36590c20ef"
+  },
+  {
+   "file": "cache/days/BHP.2026-11-29.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-11-29T00:00:00.000&endtime=2026-11-30T00:00:00.000",
+   "status": "ok",
+   "sha256": "55cec8e7dc0d2aac7280f3a4199f32d9d3fdf601ed5c32221e3ec34323132dfa"
+  },
+  {
+   "file": "cache/days/LCG.2026-11-29.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-11-29T00:00:00.000&endtime=2026-11-30T00:00:00.000",
+   "status": "ok",
+   "sha256": "f419907bf49d5b2cd82c520c4d3ce6bf5628d84877d775c6430140d0fa68bde0"
+  },
+  {
+   "file": "cache/days/SMF2.2026-11-29.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-11-29T00:00:00.000&endtime=2026-11-30T00:00:00.000",
+   "status": "ok",
+   "sha256": "74ed32349ce93819f7127fd031fcd4bb690a64d6faaec72a3abc11376295af59"
+  },
+  {
+   "file": "cache/days/WTT2.2026-11-29.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-11-29T00:00:00.000&endtime=2026-11-30T00:00:00.000",
+   "status": "ok",
+   "sha256": "eb3e3c5ccb59ceb948a15829bdfb4efbbebe3b52d0c90f51c03973191b7ffc92"
+  },
+  {
+   "file": "cache/days/FMP.2026-11-29.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-11-29T00:00:00.000&endtime=2026-11-30T00:00:00.000",
+   "status": "ok",
+   "sha256": "bb74b6def08d96677ad02fd5a2971e0b6a2f5702639b12d1a318f20d8c90d303"
+  },
+  {
+   "file": "cache/days/PDR.2026-11-30.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-11-30T00:00:00.000&endtime=2026-12-01T00:00:00.000",
+   "status": "ok",
+   "sha256": "08b5365e00346167550867d7f583200f8ba789efa06acab211ad38c5d42829e7"
+  },
+  {
+   "file": "cache/days/LAF.2026-11-30.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-11-30T00:00:00.000&endtime=2026-12-01T00:00:00.000",
+   "status": "ok",
+   "sha256": "7b196e8e99a0d39f00429aadf1af3dbdcf9cfe178016db82c868cf868f97fe37"
+  },
+  {
+   "file": "cache/days/RPV.2026-11-30.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-11-30T00:00:00.000&endtime=2026-12-01T00:00:00.000",
+   "status": "ok",
+   "sha256": "fbc27ced82a3fb81e57641be3235a6954b57eca6dbb649f5114d858291f47946"
+  },
+  {
+   "file": "cache/days/BHP.2026-11-30.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-11-30T00:00:00.000&endtime=2026-12-01T00:00:00.000",
+   "status": "ok",
+   "sha256": "14a61ad5df6d9bbeae4375932428295674e93684941be1723162156e548b7343"
+  },
+  {
+   "file": "cache/days/LCG.2026-11-30.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-11-30T00:00:00.000&endtime=2026-12-01T00:00:00.000",
+   "status": "ok",
+   "sha256": "866149a93e84f0bc6f1847175ddfd87c1db0c51cde35b4af1a714e6de8f6bdc5"
+  },
+  {
+   "file": "cache/days/SMF2.2026-11-30.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-11-30T00:00:00.000&endtime=2026-12-01T00:00:00.000",
+   "status": "ok",
+   "sha256": "0ad176207bffc39f55c77796a5841ff59cbfe4b8f53316a73daa8cee2df5a14d"
+  },
+  {
+   "file": "cache/days/WTT2.2026-11-30.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-11-30T00:00:00.000&endtime=2026-12-01T00:00:00.000",
+   "status": "ok",
+   "sha256": "21004579b76192634f25a42792b66ebd96729f06669f0c3679c5ff12ef943be1"
+  },
+  {
+   "file": "cache/days/FMP.2026-11-30.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-11-30T00:00:00.000&endtime=2026-12-01T00:00:00.000",
+   "status": "ok",
+   "sha256": "06539df0d837c341780aa822a6cbbecbec80340696a7b40cebb9b3c5fe887f72"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-01.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-01T00:00:00.000&endtime=2026-12-02T00:00:00.000",
+   "status": "ok",
+   "sha256": "4d4c0655b16d589292acc3b65251fb6ac75b615daa8b75d3dbe9b7139ae53004"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-01.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-01T00:00:00.000&endtime=2026-12-02T00:00:00.000",
+   "status": "ok",
+   "sha256": "3f254b47cc185ea6d4880994d2f23525e2f69b9913008d9727e39214cb82179c"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-01.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-01T00:00:00.000&endtime=2026-12-02T00:00:00.000",
+   "status": "ok",
+   "sha256": "cd8ceabeed58576e7e36eb84c2f61c326aae76ebcab9740121e21d23a4024af2"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-01.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-01T00:00:00.000&endtime=2026-12-02T00:00:00.000",
+   "status": "ok",
+   "sha256": "3bbe276740d163fb92e2f6ecca6a37bd77a78fc0c8370730b0a8cb4629f48a0b"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-01.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-01T00:00:00.000&endtime=2026-12-02T00:00:00.000",
+   "status": "ok",
+   "sha256": "de1c1d8b70b504015cc9020f3c41d1ef1fa30daa49ca29843c82151678f244b9"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-01.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-01T00:00:00.000&endtime=2026-12-02T00:00:00.000",
+   "status": "ok",
+   "sha256": "dd8690d17ec2af0fbcc32761f72fc501c7349546314d840b61e667dada1652a0"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-01.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-01T00:00:00.000&endtime=2026-12-02T00:00:00.000",
+   "status": "ok",
+   "sha256": "9f0e6c8ad67a8f4b3c64917663b5dbba779fb939e1738925ab5f14a78f1ae42d"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-01.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-01T00:00:00.000&endtime=2026-12-02T00:00:00.000",
+   "status": "ok",
+   "sha256": "99ce260e8ebee31c0f51d7c5cffb96aa4d0abac117034f2f086db772ea3ec5b4"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-02.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-02T00:00:00.000&endtime=2026-12-03T00:00:00.000",
+   "status": "ok",
+   "sha256": "b50bd17a5539a4cb3e13a8a2149ce24ab8281cc72f8f82e7fc5b3c145835e9fa"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-02.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-02T00:00:00.000&endtime=2026-12-03T00:00:00.000",
+   "status": "ok",
+   "sha256": "4d903b0c64d8797075a325eae249cb4455b7bc6b531db47bb0e62877a4dc3f98"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-02.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-02T00:00:00.000&endtime=2026-12-03T00:00:00.000",
+   "status": "ok",
+   "sha256": "7aceaef64ef2e307440df7ab2181ecdd17bb55e36079736e797ff0299271e689"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-02.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-02T00:00:00.000&endtime=2026-12-03T00:00:00.000",
+   "status": "ok",
+   "sha256": "df365a5348587d6cd28dcb94f8d9deb19c8736a14f6f8c0de2487537cc6d57ed"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-02.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-02T00:00:00.000&endtime=2026-12-03T00:00:00.000",
+   "status": "ok",
+   "sha256": "bf35fe24015d2fe44d43ef1e396924793037a470d3601b04f5f1e607114b1812"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-02.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-02T00:00:00.000&endtime=2026-12-03T00:00:00.000",
+   "status": "ok",
+   "sha256": "b9b674e3df322ac837fc550d26c3363ccfdd32cf15502a6eacf340d816603f28"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-02.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-02T00:00:00.000&endtime=2026-12-03T00:00:00.000",
+   "status": "ok",
+   "sha256": "83bdc4a343e73e7b43fb63c3ef158bc7a90bebad70809fe8218ff9e77f94bef2"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-02.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-02T00:00:00.000&endtime=2026-12-03T00:00:00.000",
+   "status": "ok",
+   "sha256": "a6d05523821a611731121778222b49dd4d5287741ab1af4f2249b89770448d88"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-03.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-03T00:00:00.000&endtime=2026-12-04T00:00:00.000",
+   "status": "ok",
+   "sha256": "afb7c81312515e6904c5ffeaf1eb264ce2db4c6b7f2b4752d2cf80f5b53d43e6"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-03.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-03T00:00:00.000&endtime=2026-12-04T00:00:00.000",
+   "status": "ok",
+   "sha256": "e281d7e34bddfc655ffc3388c6b9d324fc7d0e00cfd4c093b4e72c249a8d76a9"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-03.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-03T00:00:00.000&endtime=2026-12-04T00:00:00.000",
+   "status": "ok",
+   "sha256": "6660019bbb92a81a4e377c1f0ef5f3015674759b0db67269d56b85545c0d4939"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-03.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-03T00:00:00.000&endtime=2026-12-04T00:00:00.000",
+   "status": "ok",
+   "sha256": "accc5c911bba81229a55d905bdf2cfd697c92f0a32303c9b33992b9e99ea2665"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-03.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-03T00:00:00.000&endtime=2026-12-04T00:00:00.000",
+   "status": "ok",
+   "sha256": "a19d6dfb1ca3e20c63c1a501fa81691e53acecf042942f309853e98fe3bab8f6"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-03.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-03T00:00:00.000&endtime=2026-12-04T00:00:00.000",
+   "status": "ok",
+   "sha256": "aeaa2cf43148565dbe7e76d11762175fe246bde17fe3cab0647677e0b03a7dbb"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-03.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-03T00:00:00.000&endtime=2026-12-04T00:00:00.000",
+   "status": "ok",
+   "sha256": "31455dc9f53d816edfbb98cde20003b76e0131a9386b3a0e8c40157be4437a18"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-03.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-03T00:00:00.000&endtime=2026-12-04T00:00:00.000",
+   "status": "ok",
+   "sha256": "404b3ad962eb3e50ca2945fda050f1d17d5642b6ab09baf6d27f8e79472f8ad2"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-04.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-04T00:00:00.000&endtime=2026-12-05T00:00:00.000",
+   "status": "ok",
+   "sha256": "96e0db9f5faf47ec8b28ff97c8cdad1857f30708f83720fc8fb2fa1103483bba"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-04.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-04T00:00:00.000&endtime=2026-12-05T00:00:00.000",
+   "status": "ok",
+   "sha256": "3958312444b11c59a128ec0f925e00679549cb81aeaf1fca2b467c1fb34f46b5"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-04.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-04T00:00:00.000&endtime=2026-12-05T00:00:00.000",
+   "status": "ok",
+   "sha256": "ddd6d8887725b1228d667ee3616a707ee9230ec38c9ecdbc9cb14d29eeac0a47"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-04.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-04T00:00:00.000&endtime=2026-12-05T00:00:00.000",
+   "status": "ok",
+   "sha256": "726d0bee131e823a533e06e1824b255d317cb7b584254b320c28b9cb36c9efb4"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-04.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-04T00:00:00.000&endtime=2026-12-05T00:00:00.000",
+   "status": "ok",
+   "sha256": "055231114a76b506fb7712d083e9b6601fd50fa32d2fc83fd0d86aff45c032bf"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-04.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-04T00:00:00.000&endtime=2026-12-05T00:00:00.000",
+   "status": "ok",
+   "sha256": "e72fefe07899ab335a8fd27399230d6a78834e4418961b3c9575708666708e2e"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-04.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-04T00:00:00.000&endtime=2026-12-05T00:00:00.000",
+   "status": "ok",
+   "sha256": "c10c5539ecbe56f307e997d027d218826af9cc7f836dc9254e3d677a15861cbc"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-04.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-04T00:00:00.000&endtime=2026-12-05T00:00:00.000",
+   "status": "ok",
+   "sha256": "0ee66b13bdb941a6bbe241eebecf6f9fcf8be973270d58b453c038debfa270c5"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-05.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-05T00:00:00.000&endtime=2026-12-06T00:00:00.000",
+   "status": "ok",
+   "sha256": "153b73c529c1770ffa59d4923dbf297ce298b3e77fb139d31c27a6a830929656"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-05.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-05T00:00:00.000&endtime=2026-12-06T00:00:00.000",
+   "status": "ok",
+   "sha256": "fc01bf320898cb4f8707f459d612cce427f6b8c858c7bdb33c7143ba685ab819"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-05.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-05T00:00:00.000&endtime=2026-12-06T00:00:00.000",
+   "status": "ok",
+   "sha256": "97277f5129eccc667d70b3e2285df1eb4419af429def22f9835f393fe5561b94"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-05.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-05T00:00:00.000&endtime=2026-12-06T00:00:00.000",
+   "status": "ok",
+   "sha256": "71fdb656aae73cd2554397a2cfe907b3f4d1335411391a2ce958002b12844846"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-05.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-05T00:00:00.000&endtime=2026-12-06T00:00:00.000",
+   "status": "ok",
+   "sha256": "fc64ceef7a391a2a7c96d909bb45ef352635bbece02c7ed66c1404aeb1bb022b"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-05.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-05T00:00:00.000&endtime=2026-12-06T00:00:00.000",
+   "status": "ok",
+   "sha256": "b635fe0ff3a25af2ef3c70343a6d61fddbb1052d41dd3524fc30443794f2a609"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-05.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-05T00:00:00.000&endtime=2026-12-06T00:00:00.000",
+   "status": "ok",
+   "sha256": "081b4f78826a008aa6ae7fcb80ce4a1befc2ffcf63e9c489ced898cd3103637a"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-05.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-05T00:00:00.000&endtime=2026-12-06T00:00:00.000",
+   "status": "ok",
+   "sha256": "1027299aa56f51b74abe9eb0d50011e78d1612b166c7af9788be6864c9143726"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-06.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-06T00:00:00.000&endtime=2026-12-07T00:00:00.000",
+   "status": "ok",
+   "sha256": "721736837fc95c2f3d071f00a9372e40aba8cb0a5bfeff8c0e18eac189c845af"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-06.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-06T00:00:00.000&endtime=2026-12-07T00:00:00.000",
+   "status": "ok",
+   "sha256": "c6b355e2a261d8f7894c8250f65966931f76ad12595f8652604e71253495f77c"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-06.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-06T00:00:00.000&endtime=2026-12-07T00:00:00.000",
+   "status": "ok",
+   "sha256": "bef4bf4dc9849e741317c106d7b5c8f513f3a665537b57025aeb072a90749bb7"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-06.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-06T00:00:00.000&endtime=2026-12-07T00:00:00.000",
+   "status": "ok",
+   "sha256": "89fad82d3ffecc51841dcc9d51699ecb26febc1f13de302825faf50566ce23a7"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-06.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-06T00:00:00.000&endtime=2026-12-07T00:00:00.000",
+   "status": "ok",
+   "sha256": "ede1fc31ebd84b9d7e715f202e6689d9d797028ebdafbc49f0c8d127d74befe3"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-06.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-06T00:00:00.000&endtime=2026-12-07T00:00:00.000",
+   "status": "ok",
+   "sha256": "62aadef5e7443972d25ac66b27dbd9810bc181bcee0fc61daa149691304d1a98"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-06.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-06T00:00:00.000&endtime=2026-12-07T00:00:00.000",
+   "status": "ok",
+   "sha256": "31fdcc6671fe99c4678336c2386bb49188ff17d51c62afd9f8a9e2086d2547ac"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-06.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-06T00:00:00.000&endtime=2026-12-07T00:00:00.000",
+   "status": "ok",
+   "sha256": "0ec0cd9cc45921329b185fed47f873547064c0bc7974cccad8681320cd0fe656"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-07.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-07T00:00:00.000&endtime=2026-12-08T00:00:00.000",
+   "status": "ok",
+   "sha256": "288480feb515526bd485e5bd0505c7658792d60e5774c86e142cabbde334a0c9"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-07.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-07T00:00:00.000&endtime=2026-12-08T00:00:00.000",
+   "status": "ok",
+   "sha256": "dd89511d7e053f54253664a7c69d1ae0de588a4a7f760d3ce04383a812bf424c"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-07.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-07T00:00:00.000&endtime=2026-12-08T00:00:00.000",
+   "status": "ok",
+   "sha256": "96e8fbd572883c3fd9e6ce1a77d60d74122d39154ea8450d3baf44536461fe57"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-07.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-07T00:00:00.000&endtime=2026-12-08T00:00:00.000",
+   "status": "ok",
+   "sha256": "fa5fce147f7be7a3a2fa938324a770939c46c2155569e122caeb6f981d345e82"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-07.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-07T00:00:00.000&endtime=2026-12-08T00:00:00.000",
+   "status": "ok",
+   "sha256": "ba8ed326f85faa71a92cfd36ff19207c60bcdc9ceb8a642759265c97441638be"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-07.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-07T00:00:00.000&endtime=2026-12-08T00:00:00.000",
+   "status": "ok",
+   "sha256": "94bf2bd6d37853a36a28c11fc37486b054a2643f6e8a73ad381196ead1def1d0"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-07.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-07T00:00:00.000&endtime=2026-12-08T00:00:00.000",
+   "status": "ok",
+   "sha256": "02274ad4004c291a1d2d2249ac85b79604cbe0d3940a750eb95ba2238c9cc544"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-07.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-07T00:00:00.000&endtime=2026-12-08T00:00:00.000",
+   "status": "ok",
+   "sha256": "aae2bd83924b5a21d786762874d2e5e72316630cc7d7ba3369ff956a6d0b68cc"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-08.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-08T00:00:00.000&endtime=2026-12-09T00:00:00.000",
+   "status": "ok",
+   "sha256": "1ac73cd40e16101fb979e70563eed89c1507ea70ba44e0e50c3e34b0bc93c764"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-08.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-08T00:00:00.000&endtime=2026-12-09T00:00:00.000",
+   "status": "ok",
+   "sha256": "21d79cf878c3a4361d6930566be12c3c0261df9b088977070c5cd4176901c34d"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-08.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-08T00:00:00.000&endtime=2026-12-09T00:00:00.000",
+   "status": "ok",
+   "sha256": "2a9b2cde3ab260c7062678e4d10a864dd24409c630822f904824f46e0f394e2a"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-08.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-08T00:00:00.000&endtime=2026-12-09T00:00:00.000",
+   "status": "ok",
+   "sha256": "b6e826a6f0fec55fb9b1be503b8ec9fe9f485d3191e604c84110522badadb292"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-08.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-08T00:00:00.000&endtime=2026-12-09T00:00:00.000",
+   "status": "ok",
+   "sha256": "00f6129e11c2f402b875ad9475f19bc509718546c36ff10649cd359b71228065"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-08.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-08T00:00:00.000&endtime=2026-12-09T00:00:00.000",
+   "status": "ok",
+   "sha256": "05b9301685df10ad54c88dd50dd28503f9e6ad536d6f64e2e682e16bb9fcff55"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-08.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-08T00:00:00.000&endtime=2026-12-09T00:00:00.000",
+   "status": "ok",
+   "sha256": "97676123cb53470db46b3e2afa7e79278fe31a18a483aba38583250eed3a08dc"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-08.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-08T00:00:00.000&endtime=2026-12-09T00:00:00.000",
+   "status": "ok",
+   "sha256": "2a4779c22c2bd66b3059c695141eb0653394127887b27d195283efb9d2325099"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-09.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-09T00:00:00.000&endtime=2026-12-10T00:00:00.000",
+   "status": "ok",
+   "sha256": "b48254e64d0c698b6b2915c2387d7f0b8d3e58c69190330e775d7ee5ca556c93"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-09.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-09T00:00:00.000&endtime=2026-12-10T00:00:00.000",
+   "status": "ok",
+   "sha256": "d4f114b19dbef54548832cdbd24b1a6fae588a5b50ea85d20b3d27b21f851d8c"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-09.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-09T00:00:00.000&endtime=2026-12-10T00:00:00.000",
+   "status": "ok",
+   "sha256": "7d3a6ab63f5a38b268b7e8d511f0f520febcc5165c156abf75baeaceba31c0ca"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-09.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-09T00:00:00.000&endtime=2026-12-10T00:00:00.000",
+   "status": "ok",
+   "sha256": "2127ffc3425af9698b3e09eb39573cf697092438efb049242d9f8e7d082892ab"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-09.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-09T00:00:00.000&endtime=2026-12-10T00:00:00.000",
+   "status": "ok",
+   "sha256": "3c3f6237e4a5c72c8d745ee398a678ddd2b91e222ce307260262415462c6e092"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-09.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-09T00:00:00.000&endtime=2026-12-10T00:00:00.000",
+   "status": "ok",
+   "sha256": "23656acaf1aee338291c81361db9423097f78ed612768cae4e7018e37f54c7c1"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-09.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-09T00:00:00.000&endtime=2026-12-10T00:00:00.000",
+   "status": "ok",
+   "sha256": "f001f38a644769ffdb078921c461a53face4473a47a572901740dfa938152175"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-09.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-09T00:00:00.000&endtime=2026-12-10T00:00:00.000",
+   "status": "ok",
+   "sha256": "b49fb95f3a96436342140d03cff8492ec990cdbf8c6e57f52c9e65748f232deb"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-10.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-10T00:00:00.000&endtime=2026-12-11T00:00:00.000",
+   "status": "ok",
+   "sha256": "21da7411ee58ae102a1f2a1e6416c36abb368c34d865b7e9fbe6a261a0ef60bb"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-10.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-10T00:00:00.000&endtime=2026-12-11T00:00:00.000",
+   "status": "ok",
+   "sha256": "c6d4f9cc05656da5dee8ade85d208061b3fe7ca1f4c6aebf914701008ab0525b"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-10.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-10T00:00:00.000&endtime=2026-12-11T00:00:00.000",
+   "status": "ok",
+   "sha256": "41c5effc5f4b1258a3dbae7106bf124dd88a4e1601705685e40a59ec84f8e295"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-10.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-10T00:00:00.000&endtime=2026-12-11T00:00:00.000",
+   "status": "ok",
+   "sha256": "e648905ebfb68b3f5d2175931fcad4ba90a768c7a61e723685f26304a7cb6891"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-10.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-10T00:00:00.000&endtime=2026-12-11T00:00:00.000",
+   "status": "ok",
+   "sha256": "0938acc02b5e2dd84a8ed0bf99f1fc8be4d463b0371b0f660182f2e26254c6ee"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-10.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-10T00:00:00.000&endtime=2026-12-11T00:00:00.000",
+   "status": "ok",
+   "sha256": "5814bebebb31acf9c44e7c01501f7db85a4c4a59f05cf12a859c608abfa5437c"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-10.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-10T00:00:00.000&endtime=2026-12-11T00:00:00.000",
+   "status": "ok",
+   "sha256": "1be8c99a53bb54f65d7bdcfe5e8b50b71c7e6bf14c502883c4f7f1798eba9559"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-10.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-10T00:00:00.000&endtime=2026-12-11T00:00:00.000",
+   "status": "ok",
+   "sha256": "631829f08bb2a1d3cf036b894ef0345b732912c141b25109bb40d2c6c45c515f"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-11.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-11T00:00:00.000&endtime=2026-12-12T00:00:00.000",
+   "status": "ok",
+   "sha256": "0ec662023908f54783f55fcb8456fd461a387bc451f990b9a73071abc4bc8909"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-11.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-11T00:00:00.000&endtime=2026-12-12T00:00:00.000",
+   "status": "ok",
+   "sha256": "151629f723a2198f74ec131e2ffa635ea4c8ab6d49775e23b4b788841efcb535"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-11.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-11T00:00:00.000&endtime=2026-12-12T00:00:00.000",
+   "status": "ok",
+   "sha256": "44cbac85723355cb4bad3ecf5698f2a9a61f89c8ea3000ff4381754ea80cbd2b"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-11.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-11T00:00:00.000&endtime=2026-12-12T00:00:00.000",
+   "status": "ok",
+   "sha256": "68d302b1357a108c109b9886843de0ef7debec03f7088e24029e747797c3bd99"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-11.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-11T00:00:00.000&endtime=2026-12-12T00:00:00.000",
+   "status": "ok",
+   "sha256": "49307a73fe49adc58ccab007e063645ceee6dbd26ee14aba8035ee20696b4ac7"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-11.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-11T00:00:00.000&endtime=2026-12-12T00:00:00.000",
+   "status": "ok",
+   "sha256": "9d7de46ad3b20dbe48eb06b3e0bfab8edf96ddcb0592e219edd554630e0ad81b"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-11.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-11T00:00:00.000&endtime=2026-12-12T00:00:00.000",
+   "status": "ok",
+   "sha256": "c5dc59105384810cecb2d6c9d8293d9e7681bc254f15d60b119f712545bcd13f"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-11.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-11T00:00:00.000&endtime=2026-12-12T00:00:00.000",
+   "status": "ok",
+   "sha256": "b70bb321ca96474951e1f7297b435b4f9df5d526517099e52d375f8fd6fcfb1a"
+  },
+  {
+   "file": "cache/days/PDR.2026-11-27.tail.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-11-27T23:58:00.000&endtime=2026-11-28T00:00:00.000",
+   "status": "ok",
+   "sha256": "f3271637d555936a47e0f97d2c48da2811ceb6e1c523dbfd0c5b6af9ce0ac4e0"
+  },
+  {
+   "file": "cache/days/PDR.2026-12-12.head.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=PDR&cha=BH?&starttime=2026-12-12T00:00:00.000&endtime=2026-12-12T00:02:00.000",
+   "status": "ok",
+   "sha256": "234fbc4d79ae1f67d4385ad091c67d8d0b6a99c34d13c6b316da48c14629fbc1"
+  },
+  {
+   "file": "cache/days/LAF.2026-11-27.tail.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-11-27T23:58:00.000&endtime=2026-11-28T00:00:00.000",
+   "status": "ok",
+   "sha256": "692a73c00bb237ec37208a5035650449a0e2b6c7db5e445f0557a033b50a9514"
+  },
+  {
+   "file": "cache/days/LAF.2026-12-12.head.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LAF&cha=BH?&starttime=2026-12-12T00:00:00.000&endtime=2026-12-12T00:02:00.000",
+   "status": "ok",
+   "sha256": "b4d1fd68936e44c84388ed9583529a325b35de7c67b0aaca4faa55cdc3f1936b"
+  },
+  {
+   "file": "cache/days/RPV.2026-11-27.tail.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-11-27T23:58:00.000&endtime=2026-11-28T00:00:00.000",
+   "status": "ok",
+   "sha256": "04e0706dfde548e55f8c6580272c614d5a31b1719db245040d69f2197e0a6c44"
+  },
+  {
+   "file": "cache/days/RPV.2026-12-12.head.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=RPV&cha=BH?&starttime=2026-12-12T00:00:00.000&endtime=2026-12-12T00:02:00.000",
+   "status": "ok",
+   "sha256": "100e0dff3821b2a13767f4301e32ffb7ca88847eb476159094168e0c3a69f118"
+  },
+  {
+   "file": "cache/days/BHP.2026-11-27.tail.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-11-27T23:58:00.000&endtime=2026-11-28T00:00:00.000",
+   "status": "ok",
+   "sha256": "eb9342c9bb0b9334db97f97517d78be5af073d773b1d58be3bed487d2bebfac9"
+  },
+  {
+   "file": "cache/days/BHP.2026-12-12.head.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP&cha=BH?&starttime=2026-12-12T00:00:00.000&endtime=2026-12-12T00:02:00.000",
+   "status": "ok",
+   "sha256": "c0e7b392483b7b3a9e80ec5e4175328d496f8cfa7182d5a9d22da7bc8861c9da"
+  },
+  {
+   "file": "cache/days/LCG.2026-11-27.tail.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-11-27T23:58:00.000&endtime=2026-11-28T00:00:00.000",
+   "status": "ok",
+   "sha256": "1446494e78439614fb83608e55eeb79bb1f7e60d97297ffd0f5350828935fddc"
+  },
+  {
+   "file": "cache/days/LCG.2026-12-12.head.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=LCG&cha=BH?&starttime=2026-12-12T00:00:00.000&endtime=2026-12-12T00:02:00.000",
+   "status": "ok",
+   "sha256": "8a0130c55da360943124b0a7c2f5154cf7f1952cb488e3e09229a2c4b2f0d5b6"
+  },
+  {
+   "file": "cache/days/SMF2.2026-11-27.tail.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-11-27T23:58:00.000&endtime=2026-11-28T00:00:00.000",
+   "status": "ok",
+   "sha256": "2329d4f713aa6cebce8e55c97f5384ff08e3cfdd1467f378b4047742431f655c"
+  },
+  {
+   "file": "cache/days/SMF2.2026-12-12.head.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=SMF2&cha=BH?&starttime=2026-12-12T00:00:00.000&endtime=2026-12-12T00:02:00.000",
+   "status": "ok",
+   "sha256": "ca1f71322641ce5788ca1015ca53e292d6b0f6e33e4a4fa35bb0fc1965d17f4c"
+  },
+  {
+   "file": "cache/days/WTT2.2026-11-27.tail.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-11-27T23:58:00.000&endtime=2026-11-28T00:00:00.000",
+   "status": "ok",
+   "sha256": "091cdb719eb5c695c840cb6de460a519bba1532f7c4a90757510e4986ab22956"
+  },
+  {
+   "file": "cache/days/WTT2.2026-12-12.head.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=WTT2&cha=BH?&starttime=2026-12-12T00:00:00.000&endtime=2026-12-12T00:02:00.000",
+   "status": "ok",
+   "sha256": "33009c0dc2b1715be597a9ecac74793012bfc85b11ef284aba5f70b8b1bdc89f"
+  },
+  {
+   "file": "cache/days/FMP.2026-11-27.tail.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-11-27T23:58:00.000&endtime=2026-11-28T00:00:00.000",
+   "status": "ok",
+   "sha256": "e79b605a1513cd5a284604490bd0dc1854495bf37443fac45cba44a6ec4222cc"
+  },
+  {
+   "file": "cache/days/FMP.2026-12-12.head.mseed",
+   "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=FMP&cha=BH?&starttime=2026-12-12T00:00:00.000&endtime=2026-12-12T00:02:00.000",
+   "status": "ok",
+   "sha256": "d048bada880c88b5be5604ab344c3f29aaaf57852b9dc32d23681ac8e475efc7"
+  }
+ ],
+ "events": {
+  "stations": [
+   "BHP",
+   "BLC",
+   "BRE",
+   "CAC",
+   "CHK",
+   "CIA",
+   "DEC",
+   "DJJ",
+   "DLA",
+   "DSN5",
+   "DSN6",
+   "FMP",
+   "GOU",
+   "GR2",
+   "HLL",
+   "JPLS",
+   "LAF",
+   "LAT",
+   "LBW2",
+   "LCG",
+   "LFP",
+   "LGB",
+   "LLS",
+   "LTP",
+   "MWC",
+   "OAT",
+   "OLI",
+   "PASC",
+   "PDR",
+   "PTD",
+   "RHC2",
+   "RIN",
+   "RIO",
+   "RPV",
+   "RUS",
+   "SMF2",
+   "SPF",
+   "STS",
+   "USC",
+   "WLT",
+   "WSS",
+   "WTT2"
+  ],
+  "files": [
+   {
+    "file": "cache/events/ci41365223.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-23T05:17:36.120&endtime=2026-11-23T05:18:16.120",
+    "status": "ok",
+    "sha256": "7caf7a43483c1cd83c0941c3a4429bff858bd0a96bea9bed3159acf5ea9b3868"
+   },
+   {
+    "file": "cache/events/ci41365231.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-23T05:21:33.960&endtime=2026-11-23T05:22:13.960",
+    "status": "ok",
+    "sha256": "d53664f62b417687c36ccae71092dffbb2953acdb17a7aef41e180c77ff877c7"
+   },
+   {
+    "file": "cache/events/ci41365239.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-23T05:26:48.170&endtime=2026-11-23T05:27:28.170",
+    "status": "ok",
+    "sha256": "d173b2b1cd81d98981397a6c094680681c3dcd7da2c49786e5b862866968c80a"
+   },
+   {
+    "file": "cache/events/ci41365255.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-23T05:59:26.510&endtime=2026-11-23T06:00:06.510",
+    "status": "ok",
+    "sha256": "96a4622c1718a6dab55a8689b625ee22dbfb7bf17666428b9022f7aa472fc7a6"
+   },
+   {
+    "file": "cache/events/ci41365263.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-23T06:46:57.580&endtime=2026-11-23T06:47:37.580",
+    "status": "ok",
+    "sha256": "1334eae4bea94de86a48660be1cc6578780466b86ac5d9100ed1330107428764"
+   },
+   {
+    "file": "cache/events/ci41365271.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-23T06:47:01.080&endtime=2026-11-23T06:47:41.080",
+    "status": "ok",
+    "sha256": "f7a8826b878498ca26b61f37402ab074e7fe47545dab2cfef7269940ba4ab777"
+   },
+   {
+    "file": "cache/events/ci41579696.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-24T01:37:50.600&endtime=2026-11-24T01:38:30.600",
+    "status": "ok",
+    "sha256": "eaade97d0f2819c115f80602c09651363b61725f3861255f583f15fa12849ec0"
+   },
+   {
+    "file": "cache/events/ci41581064.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T14:36:51.150&endtime=2026-11-28T14:37:31.150",
+    "status": "ok",
+    "sha256": "48f46bb2aed5f8456b4ab60297cd1341c45c5050041a9e779d8ee7b53fac248f"
+   },
+   {
+    "file": "cache/events/ci41581136.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:30:24.730&endtime=2026-11-28T17:31:04.730",
+    "status": "ok",
+    "sha256": "5f6f75a9d6b8fc9e2718ca124f2fb0c64724868a91e4cf39a7767709459f6606"
+   },
+   {
+    "file": "cache/events/ci41581144.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:33:15.960&endtime=2026-11-28T17:33:55.960",
+    "status": "ok",
+    "sha256": "f333a5a2a52353e33f63fc43ecf2beaae3d651f400d40a3ab9794fc090de4df7"
+   },
+   {
+    "file": "cache/events/ci41581152.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:33:40.590&endtime=2026-11-28T17:34:20.590",
+    "status": "ok",
+    "sha256": "6f8a4ce66709379f3ca1badda7087ad75d1902a0a2962c2fad0eb6a86633a06c"
+   },
+   {
+    "file": "cache/events/ci10262030.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:34:05.320&endtime=2026-11-28T17:34:45.320",
+    "status": "ok",
+    "sha256": "3759ecbc18903d6bc7bb0e2743b5ac3ee4a5ad6750a4cc99be86d3e12e5186f9"
+   },
+   {
+    "file": "cache/events/ci41581160.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:34:19.650&endtime=2026-11-28T17:34:59.650",
+    "status": "ok",
+    "sha256": "1facb76e931f4d4073059a3f9c9feece13e874662f819667ba5b2dac73ff9bf9"
+   },
+   {
+    "file": "cache/events/ci41581168.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:34:42.630&endtime=2026-11-28T17:35:22.630",
+    "status": "ok",
+    "sha256": "f23a9644878c95b589ad2ff238a6fc819219ab35b28fdfb9ff2174c681a0f915"
+   },
+   {
+    "file": "cache/events/ci41581176.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:35:07.160&endtime=2026-11-28T17:35:47.160",
+    "status": "ok",
+    "sha256": "e1a739df312dc13d6b9c7c56165477fcd837ff7a144d4e58b0cd6d10da5e8efb"
+   },
+   {
+    "file": "cache/events/ci41581184.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:35:20.250&endtime=2026-11-28T17:36:00.250",
+    "status": "ok",
+    "sha256": "a0c4c61ee4c45ddb08ccc7a6d1aa9224fcbea659f7b9ffe319f259defb697064"
+   },
+   {
+    "file": "cache/events/ci41581192.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:40:04.440&endtime=2026-11-28T17:40:44.440",
+    "status": "ok",
+    "sha256": "c7b506a373527dab78b0b5c53559a41c39fa890b0fca0cdbf4c5f1032b50826a"
+   },
+   {
+    "file": "cache/events/ci41581200.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:40:49.850&endtime=2026-11-28T17:41:29.850",
+    "status": "ok",
+    "sha256": "3ea1b8974d55332ee2cbdee602aa21559c1fca7443ed5884ffa615825ac3a9ff"
+   },
+   {
+    "file": "cache/events/ci41581208.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:46:17.850&endtime=2026-11-28T17:46:57.850",
+    "status": "ok",
+    "sha256": "878e52bc47dc6e19e82b6a3110159fb7081051a28228356b429c7876a8747223"
+   },
+   {
+    "file": "cache/events/ci41581216.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:52:34.000&endtime=2026-11-28T17:53:14.000",
+    "status": "ok",
+    "sha256": "c57779d9554bba4233f5f4ffbfb612f9bbb8ea49f2fdaea8dd6eca7209de62d9"
+   },
+   {
+    "file": "cache/events/ci41581224.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:53:30.670&endtime=2026-11-28T17:54:10.670",
+    "status": "ok",
+    "sha256": "0e6c2354a2546376ebfd976817fd884a10feb6adbcec6e1489c6bffb095fa304"
+   },
+   {
+    "file": "cache/events/ci41581232.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:55:38.820&endtime=2026-11-28T17:56:18.820",
+    "status": "ok",
+    "sha256": "94fc686432164126f0b2621321b3a5c4a45370b4e95085e7922605e3b9f35669"
+   },
+   {
+    "file": "cache/events/ci41581240.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:58:06.160&endtime=2026-11-28T17:58:46.160",
+    "status": "ok",
+    "sha256": "b18c59f690121c74598e8569f5c295dfa6dfee6ccbb1486ea314a9418de95c3e"
+   },
+   {
+    "file": "cache/events/ci41581248.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T17:59:25.320&endtime=2026-11-28T18:00:05.320",
+    "status": "ok",
+    "sha256": "79e63987a6b6545aad661e2468c54960a2742ed46efe1c064a632b13e0c30391"
+   },
+   {
+    "file": "cache/events/ci41581256.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:00:14.820&endtime=2026-11-28T18:00:54.820",
+    "status": "ok",
+    "sha256": "e0054b01c4b759a78db266a0cea96d53e5885179c6186a19d6e708cdccc1dee0"
+   },
+   {
+    "file": "cache/events/ci10262366.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:00:23.350&endtime=2026-11-28T18:01:03.350",
+    "status": "ok",
+    "sha256": "efe1101ce2f7d4917a079458d796e36b3e59de3d4968ead0eb20079fc3ef7b33"
+   },
+   {
+    "file": "cache/events/ci41581272.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:01:31.140&endtime=2026-11-28T18:02:11.140",
+    "status": "ok",
+    "sha256": "d43c6892a17a1fcd52d55745c9026caa41d0adfb8417f23a7e5590b760d20df9"
+   },
+   {
+    "file": "cache/events/ci41581280.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:03:24.940&endtime=2026-11-28T18:04:04.940",
+    "status": "ok",
+    "sha256": "2ad1eb53e3d3f1deba2f9b15327f292013267b922d48a4f00d7016abf8ac3711"
+   },
+   {
+    "file": "cache/events/ci10262390.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:03:58.570&endtime=2026-11-28T18:04:38.570",
+    "status": "ok",
+    "sha256": "dcf2de9ccbe478c8da893854a0e490d120c8ea4bc85a16da296d764249b65f00"
+   },
+   {
+    "file": "cache/events/ci41581296.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:04:15.670&endtime=2026-11-28T18:04:55.670",
+    "status": "ok",
+    "sha256": "e201d91a2b753534de26c936a8c71ecf611f02843dd0283055a38fad27dbadc3"
+   },
+   {
+    "file": "cache/events/ci10262462.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:04:53.990&endtime=2026-11-28T18:05:33.990",
+    "status": "ok",
+    "sha256": "f08938548335642bb66813d2734a9a17ebf17b9cce15a45c736ed882388e1293"
+   },
+   {
+    "file": "cache/events/ci41581304.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:05:12.950&endtime=2026-11-28T18:05:52.950",
+    "status": "ok",
+    "sha256": "25bfcbc215f4db0dbe2a6ec56ad57cd03ed2c222f87e83303fa80211fd77963a"
+   },
+   {
+    "file": "cache/events/ci41581312.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:06:31.640&endtime=2026-11-28T18:07:11.640",
+    "status": "ok",
+    "sha256": "3e38839ecdd166fb810d4491c1547234577d7870599ce7574c54b2f4f95149ac"
+   },
+   {
+    "file": "cache/events/ci41581320.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:12:27.650&endtime=2026-11-28T18:13:07.650",
+    "status": "ok",
+    "sha256": "5585f065349916725f1a5cfa641c43b22e9dc75c37d8e4036f3b752875e1e203"
+   },
+   {
+    "file": "cache/events/ci41581328.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:19:22.640&endtime=2026-11-28T18:20:02.640",
+    "status": "ok",
+    "sha256": "77a6e557047f47f084784846c977284bbf80e6e9ec87e6df7b067c1e7a42e76f"
+   },
+   {
+    "file": "cache/events/ci41581336.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:23:08.880&endtime=2026-11-28T18:23:48.880",
+    "status": "ok",
+    "sha256": "9e74c03ed580db0fdc56aefa27719b7025a4b1d54927dac05b136455b6945768"
+   },
+   {
+    "file": "cache/events/ci41581344.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:23:41.920&endtime=2026-11-28T18:24:21.920",
+    "status": "ok",
+    "sha256": "6210e23aa5d0613ec013b928742890011dd4e8742d0a540f1d0b0c3fc2cf96a4"
+   },
+   {
+    "file": "cache/events/ci41581360.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:28:47.560&endtime=2026-11-28T18:29:27.560",
+    "status": "ok",
+    "sha256": "0c4dcafd9fa0b676b81ca51a103e93fba72e6ab8162570dc7fa5fe4ea20e4281"
+   },
+   {
+    "file": "cache/events/ci41581368.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:29:25.120&endtime=2026-11-28T18:30:05.120",
+    "status": "ok",
+    "sha256": "022e392ce9531447075b6902f88cd4359c0c6e7a9988d1d4e9dcec5f5a65d8ac"
+   },
+   {
+    "file": "cache/events/ci41581376.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:30:40.450&endtime=2026-11-28T18:31:20.450",
+    "status": "ok",
+    "sha256": "3ee27b58b8de934f63c214d3ce9415b0a221ea377192ae865c90322cdc555304"
+   },
+   {
+    "file": "cache/events/ci41581384.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:31:28.430&endtime=2026-11-28T18:32:08.430",
+    "status": "ok",
+    "sha256": "06d6d3dff7ec94b12b26dec6caa76041e1c868f604ac25adf664dbaea8e1ced0"
+   },
+   {
+    "file": "cache/events/ci41581392.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:32:24.830&endtime=2026-11-28T18:33:04.830",
+    "status": "ok",
+    "sha256": "c62a7173208be116336c1040970cd5cf9463249396049dd1b2e5d1aec90f5f38"
+   },
+   {
+    "file": "cache/events/ci41581400.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:33:01.620&endtime=2026-11-28T18:33:41.620",
+    "status": "ok",
+    "sha256": "7d7eb5ead045cbf18e312946210b26839a7d617b1c2bd4223d709e69695ad997"
+   },
+   {
+    "file": "cache/events/ci41581408.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:35:31.680&endtime=2026-11-28T18:36:11.680",
+    "status": "ok",
+    "sha256": "71f6fc636e9df5c1c33ec2c1b20682c63730fe4339846fe1049ec4b0c0ab332f"
+   },
+   {
+    "file": "cache/events/ci41581416.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:38:20.430&endtime=2026-11-28T18:39:00.430",
+    "status": "ok",
+    "sha256": "fb57dc23cbebb5f5eb29c59dc9162b15f29b45ad0e4a46c40a4c24c36168ae67"
+   },
+   {
+    "file": "cache/events/ci41581432.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T18:57:04.280&endtime=2026-11-28T18:57:44.280",
+    "status": "ok",
+    "sha256": "cc3f063eaa6eaba6306c2ce6323799c68716d85ad8b2e1a3b60132b4ab3a4086"
+   },
+   {
+    "file": "cache/events/ci41581440.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:00:32.250&endtime=2026-11-28T19:01:12.250",
+    "status": "ok",
+    "sha256": "e9c3514f474078e0a89aeb698c639fea7ebf82b54335ae3478d1b493e27393a6"
+   },
+   {
+    "file": "cache/events/ci41581448.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:03:24.680&endtime=2026-11-28T19:04:04.680",
+    "status": "ok",
+    "sha256": "ed9f7f76a360ba20a7d53e1d88fd11f6fdd9d533792b1ec0a48106798584b7f4"
+   },
+   {
+    "file": "cache/events/ci41581472.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:15:38.310&endtime=2026-11-28T19:16:18.310",
+    "status": "ok",
+    "sha256": "1cceaa4c00ce12245fcbfa22ee5c217ad24f9d8cc4c076c817b4342da4dbf83c"
+   },
+   {
+    "file": "cache/events/ci41581480.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:22:58.160&endtime=2026-11-28T19:23:38.160",
+    "status": "ok",
+    "sha256": "c48769d5855546b70cdc8c94e07115574c638c108d66630f8e894eadf45f20d0"
+   },
+   {
+    "file": "cache/events/ci41581488.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:27:21.480&endtime=2026-11-28T19:28:01.480",
+    "status": "ok",
+    "sha256": "c721fa80fea3cf8c368a62d5c92105cc2536cd5ddcfa79d462e2127ed979ee36"
+   },
+   {
+    "file": "cache/events/ci41581512.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:41:16.010&endtime=2026-11-28T19:41:56.010",
+    "status": "ok",
+    "sha256": "60ff4b7be695d8f1cc37db010cbe1ab02cbcfa34da8ae5940c5718fb17e3278d"
+   },
+   {
+    "file": "cache/events/ci41581520.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:42:59.710&endtime=2026-11-28T19:43:39.710",
+    "status": "ok",
+    "sha256": "09a5302421defc6b2464ad700e8f909e57cc1f61d75824410afcf514905a04d0"
+   },
+   {
+    "file": "cache/events/ci10262134.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:43:10.840&endtime=2026-11-28T19:43:50.840",
+    "status": "ok",
+    "sha256": "624802fd9330df5ae15f7fd09484fe26b57ef399d77d351340a01284af3263fe"
+   },
+   {
+    "file": "cache/events/ci41581528.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:46:32.800&endtime=2026-11-28T19:47:12.800",
+    "status": "ok",
+    "sha256": "22036a7909e72c40cbb7acea501c2d9edf451c8411d60ae442c4ee24accfe721"
+   },
+   {
+    "file": "cache/events/ci41581536.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:47:54.740&endtime=2026-11-28T19:48:34.740",
+    "status": "ok",
+    "sha256": "ad7f02a6bc47120574ecf746b3f22609d32e79f248b549b4ad7ff31aec2c0856"
+   },
+   {
+    "file": "cache/events/ci41581544.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:51:29.540&endtime=2026-11-28T19:52:09.540",
+    "status": "ok",
+    "sha256": "bec4fe298ba64107875175975f4bc45d052af7efe0d15cce708651a0b5347a8b"
+   },
+   {
+    "file": "cache/events/ci41581552.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:51:50.120&endtime=2026-11-28T19:52:30.120",
+    "status": "ok",
+    "sha256": "ae2916198876b5a5812c3ae2478d67d466410afe9e9793c416d6f700aa9a2dfc"
+   },
+   {
+    "file": "cache/events/ci41581560.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:52:06.410&endtime=2026-11-28T19:52:46.410",
+    "status": "ok",
+    "sha256": "f381bf5712f3070f0a2856378cd792908a9b2302edc7c7b69c64a20ed58e815e"
+   },
+   {
+    "file": "cache/events/ci41581568.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:52:34.290&endtime=2026-11-28T19:53:14.290",
+    "status": "ok",
+    "sha256": "493f46f908ac28ded6f69a7bd013eaa31260f0a9c6b7496cb92b09543a2f0e46"
+   },
+   {
+    "file": "cache/events/ci41581576.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:53:57.740&endtime=2026-11-28T19:54:37.740",
+    "status": "ok",
+    "sha256": "893733090d96c147ac5b0eba20f8ce2fbadf6430fe6482d9e780dd7c5467c15b"
+   },
+   {
+    "file": "cache/events/ci41581592.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T19:56:05.150&endtime=2026-11-28T19:56:45.150",
+    "status": "ok",
+    "sha256": "c6791518c5227b2efa4f331a1dfa505d797ce08164d28eb082c17200ac9d31c4"
+   },
+   {
+    "file": "cache/events/ci41581616.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:06:35.910&endtime=2026-11-28T20:07:15.910",
+    "status": "ok",
+    "sha256": "b0086590f9dd614e0d55fc7c93dcdfb558db92f31680b1a04c5778a4fcdca1f5"
+   },
+   {
+    "file": "cache/events/ci41581624.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:12:23.870&endtime=2026-11-28T20:13:03.870",
+    "status": "ok",
+    "sha256": "4025b5abcceec23815c929d3f15596fe5e8e9717cb6e492b8a72f36874bfb64b"
+   },
+   {
+    "file": "cache/events/ci41581632.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:13:07.310&endtime=2026-11-28T20:13:47.310",
+    "status": "ok",
+    "sha256": "ab108bf022f8d5ce66fe901f78707909231c071fd93c9bbb974709ef13a2e874"
+   },
+   {
+    "file": "cache/events/ci41581640.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:15:14.000&endtime=2026-11-28T20:15:54.000",
+    "status": "ok",
+    "sha256": "28c25568e9fc93cfffaf29c44f56cc5bb9859b27f0457a712bb2314400f086ff"
+   },
+   {
+    "file": "cache/events/ci41581648.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:15:34.570&endtime=2026-11-28T20:16:14.570",
+    "status": "ok",
+    "sha256": "b4d3c7ed15e092cf52d797fa91ca207ae99b27458b48fc623d28f6e321bc9393"
+   },
+   {
+    "file": "cache/events/ci41581656.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:18:14.660&endtime=2026-11-28T20:18:54.660",
+    "status": "ok",
+    "sha256": "29f8954dc50d9274b510f34f5eac60c75174981e40c7a398d9f6a8f39e1cc323"
+   },
+   {
+    "file": "cache/events/ci41581664.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:20:00.880&endtime=2026-11-28T20:20:40.880",
+    "status": "ok",
+    "sha256": "03fb255450bed8a2daa02258dad9f82b310ca1f64db9097603462909a5682999"
+   },
+   {
+    "file": "cache/events/ci41581680.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:24:31.930&endtime=2026-11-28T20:25:11.930",
+    "status": "ok",
+    "sha256": "ab3b0f6f76ac4759f9f190a0720c0210dfa564c2b664735e424a374ce7c00892"
+   },
+   {
+    "file": "cache/events/ci41581688.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:30:01.450&endtime=2026-11-28T20:30:41.450",
+    "status": "ok",
+    "sha256": "4241d8525dd0da6316a6561eec6eb5f2bcbe425ccc48ef51d7abf60e79c272e1"
+   },
+   {
+    "file": "cache/events/ci41581704.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T20:56:41.150&endtime=2026-11-28T20:57:21.150",
+    "status": "ok",
+    "sha256": "708d7b1efc7a28bba34292000470045f370b0e00443a2f5c1ae508c5949fc11c"
+   },
+   {
+    "file": "cache/events/ci41581712.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:03:31.380&endtime=2026-11-28T21:04:11.380",
+    "status": "ok",
+    "sha256": "1addccd64535b6df6efe65a8f5b1743b643faa1402321a8b85a3fd23537f9a79"
+   },
+   {
+    "file": "cache/events/ci41581720.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:11:58.140&endtime=2026-11-28T21:12:38.140",
+    "status": "ok",
+    "sha256": "662a0c1af2c5328f370966a1054a292f33528c81cd7aa7d6fc9fcfa9cce7db22"
+   },
+   {
+    "file": "cache/events/ci41581736.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:16:24.510&endtime=2026-11-28T21:17:04.510",
+    "status": "ok",
+    "sha256": "3b336a7f68898aca49b5d59402f02acdac7cb02d043d73ca055b96700b6ca104"
+   },
+   {
+    "file": "cache/events/ci41581744.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:19:18.200&endtime=2026-11-28T21:19:58.200",
+    "status": "ok",
+    "sha256": "d6c62fee3a592b2d11ced87da4b697340c389fd924c95dd8874cb231dff280cb"
+   },
+   {
+    "file": "cache/events/ci41581752.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:24:19.840&endtime=2026-11-28T21:24:59.840",
+    "status": "ok",
+    "sha256": "7837ef86a9f8f93f26b3325b8acf78461f68b1d0e261083adedd05fc35178f7a"
+   },
+   {
+    "file": "cache/events/ci41581768.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:46:17.890&endtime=2026-11-28T21:46:57.890",
+    "status": "ok",
+    "sha256": "4cb7d40afe0268ac076bad19b877262e0993869ec853ff22f3114ef4b3032707"
+   },
+   {
+    "file": "cache/events/ci41581784.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:51:09.850&endtime=2026-11-28T21:51:49.850",
+    "status": "ok",
+    "sha256": "5d68aa40bd3fff6a5cbdeb21c489d0d4096dd6cd8b4f1f99f0544f9449c77dc2"
+   },
+   {
+    "file": "cache/events/ci41581792.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:52:05.570&endtime=2026-11-28T21:52:45.570",
+    "status": "ok",
+    "sha256": "b90d53dfcae8c0be01151e4cb13ab87e2a99a992ec2d50bc6c0b0c07f4762ca9"
+   },
+   {
+    "file": "cache/events/ci41581800.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T21:54:41.600&endtime=2026-11-28T21:55:21.600",
+    "status": "ok",
+    "sha256": "5164ef9c85f4596d9183dca5d2909878f740b95874bfe23c298d47596e878195"
+   },
+   {
+    "file": "cache/events/ci41581816.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T22:06:51.880&endtime=2026-11-28T22:07:31.880",
+    "status": "ok",
+    "sha256": "f37da61b1ce0dc01d1347b3ab72500f27496c5fb5022ff3f2e8419a90cea8c69"
+   },
+   {
+    "file": "cache/events/ci41581824.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T22:08:06.390&endtime=2026-11-28T22:08:46.390",
+    "status": "ok",
+    "sha256": "045f21fbe6a2ff4dde80cf17f39a8d719f6b68e878eaf680d62d1fd8900f206f"
+   },
+   {
+    "file": "cache/events/ci41581864.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T22:27:51.150&endtime=2026-11-28T22:28:31.150",
+    "status": "ok",
+    "sha256": "8943f71d592ecb1e88c134ea474f7cd479f3399282fe9f7955f1754c4ce06558"
+   },
+   {
+    "file": "cache/events/ci41581872.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T22:31:42.980&endtime=2026-11-28T22:32:22.980",
+    "status": "ok",
+    "sha256": "78f65c635739dbaf54dc15055b8d98ff6b524609635343cba8d9fdc0f6a2cd9b"
+   },
+   {
+    "file": "cache/events/ci41581880.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T22:36:13.790&endtime=2026-11-28T22:36:53.790",
+    "status": "ok",
+    "sha256": "da77df8afe17a289f763f95b8357be15fcbd2176bca8b26081bfd019e5367f3d"
+   },
+   {
+    "file": "cache/events/ci41581888.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T22:40:45.710&endtime=2026-11-28T22:41:25.710",
+    "status": "ok",
+    "sha256": "5a5f191a1e50d25909f7fbf19431f1d5bcf07ed321d4e8a733cc2fbe58c5f5b0"
+   },
+   {
+    "file": "cache/events/ci41581904.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T22:50:39.990&endtime=2026-11-28T22:51:19.990",
+    "status": "ok",
+    "sha256": "b0c5240533012ce594d3e08163e8393cf87e96b41bb44e91bc30ac3d3b61fea5"
+   },
+   {
+    "file": "cache/events/ci41581920.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T23:07:40.270&endtime=2026-11-28T23:08:20.270",
+    "status": "ok",
+    "sha256": "d860b62c0fda0b764153f18e82beecefd4a00e8441d05920b2176b4e7a7a5223"
+   },
+   {
+    "file": "cache/events/ci41581936.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T23:15:53.170&endtime=2026-11-28T23:16:33.170",
+    "status": "ok",
+    "sha256": "1c70f0db37ed1f342e048fc9bc3f7118dc808a507f4934eecc54cf54e930a971"
+   },
+   {
+    "file": "cache/events/ci41581944.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T23:29:37.590&endtime=2026-11-28T23:30:17.590",
+    "status": "ok",
+    "sha256": "af6cbe52704313f70147133ca9d137c19e7b12506d6dcbfb72204a0528e408b8"
+   },
+   {
+    "file": "cache/events/ci41581976.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T23:42:21.240&endtime=2026-11-28T23:43:01.240",
+    "status": "ok",
+    "sha256": "f9d398f42c818a64369ff63aae4588191776a6ba348969241882806b40d85085"
+   },
+   {
+    "file": "cache/events/ci41581984.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-28T23:49:47.650&endtime=2026-11-28T23:50:27.650",
+    "status": "ok",
+    "sha256": "b3d09bbc8f0d09cbfc0ec00899828124fe397e850d89d41a83314411d270b518"
+   },
+   {
+    "file": "cache/events/ci41582008.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T00:01:28.830&endtime=2026-11-29T00:02:08.830",
+    "status": "ok",
+    "sha256": "0334c0b083bfdc9fb8a12d74e53f8985af1a3ef8962b262923b3968441d25ece"
+   },
+   {
+    "file": "cache/events/ci41582024.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T00:31:27.180&endtime=2026-11-29T00:32:07.180",
+    "status": "ok",
+    "sha256": "0f01e8db6222a5caa31d52568991fd76ed1ee34daf22362ebbdf0cbb1a22ba3a"
+   },
+   {
+    "file": "cache/events/ci41582032.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T00:50:30.330&endtime=2026-11-29T00:51:10.330",
+    "status": "ok",
+    "sha256": "cb80267d8703067a43cc5d11214c476f9ed9ed715b3bfc4a5799d83e680fe5b7"
+   },
+   {
+    "file": "cache/events/ci41582048.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T01:02:19.020&endtime=2026-11-29T01:02:59.020",
+    "status": "ok",
+    "sha256": "2f674616e59b6a6ef51755cc78a875d2cb515c580a26862e063466bbbde207e6"
+   },
+   {
+    "file": "cache/events/ci41582056.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T01:10:35.590&endtime=2026-11-29T01:11:15.590",
+    "status": "ok",
+    "sha256": "1b0b0cd8465cf1cee9cd347670a179ca50a36479c4a4214b258434d203df59a8"
+   },
+   {
+    "file": "cache/events/ci41582064.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T01:20:12.300&endtime=2026-11-29T01:20:52.300",
+    "status": "ok",
+    "sha256": "6da97e53d5387978a1b52c77333de0cda562bc7f47ea9c28424ec8d778867c08"
+   },
+   {
+    "file": "cache/events/ci41582072.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T01:33:57.440&endtime=2026-11-29T01:34:37.440",
+    "status": "ok",
+    "sha256": "835fb3fd41fb11511d68689d739a2829321691d8ebda884b364b8384fa182641"
+   },
+   {
+    "file": "cache/events/ci41582088.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T02:04:07.310&endtime=2026-11-29T02:04:47.310",
+    "status": "ok",
+    "sha256": "133087c7353f48aa652b5bf0949da3e3be8afa2216e7a2a8f20d78f20d0cf5ee"
+   },
+   {
+    "file": "cache/events/ci41582104.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T02:34:29.540&endtime=2026-11-29T02:35:09.540",
+    "status": "ok",
+    "sha256": "01ecc73c2d9fce89824daa22c474acd762fc0e93a8a121bcd2f7086c457b417e"
+   },
+   {
+    "file": "cache/events/ci41582112.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T02:44:46.280&endtime=2026-11-29T02:45:26.280",
+    "status": "ok",
+    "sha256": "d49d7eae05921eb94f4a5dfb55466c16cba87dd0983d3e6b78f5851a3d86ed3f"
+   },
+   {
+    "file": "cache/events/ci41582160.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T04:07:28.630&endtime=2026-11-29T04:08:08.630",
+    "status": "ok",
+    "sha256": "1ee58b237385260e647ade19bd21dfabb8f6728caabbfc4863751d2890e07330"
+   },
+   {
+    "file": "cache/events/ci41582168.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T04:08:54.750&endtime=2026-11-29T04:09:34.750",
+    "status": "ok",
+    "sha256": "9dc4af002338ff7a3107076d5c5976d3342849dc2e2d97f99d4da148df080eeb"
+   },
+   {
+    "file": "cache/events/ci41582176.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T04:22:19.390&endtime=2026-11-29T04:22:59.390",
+    "status": "ok",
+    "sha256": "e41c1f826fdc8f5ea80a2e2bbbe29e8c85caed838ca768680ae33dc675c26f03"
+   },
+   {
+    "file": "cache/events/ci41582184.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T04:22:41.420&endtime=2026-11-29T04:23:21.420",
+    "status": "ok",
+    "sha256": "79c400ef9e5b22c448858f43665a2daa86ad615ed464d97455e05e68f691b3f4"
+   },
+   {
+    "file": "cache/events/ci41582200.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T04:27:22.900&endtime=2026-11-29T04:28:02.900",
+    "status": "ok",
+    "sha256": "49946308036b3539bfe214bbe6b2a49a3ffa9dc4e0f9812043895227b87291df"
+   },
+   {
+    "file": "cache/events/ci41582208.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T04:56:21.190&endtime=2026-11-29T04:57:01.190",
+    "status": "ok",
+    "sha256": "a80fa4e27bc68926a71ff462399117017a4dbfc371f2cc359d46d9125b938309"
+   },
+   {
+    "file": "cache/events/ci41582232.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T04:59:53.540&endtime=2026-11-29T05:00:33.540",
+    "status": "ok",
+    "sha256": "54098b235b816bf087a403220e19a63ba221c2e3651230b2d2a646f9e2a5d686"
+   },
+   {
+    "file": "cache/events/ci41582240.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T05:07:15.650&endtime=2026-11-29T05:07:55.650",
+    "status": "ok",
+    "sha256": "ff602a135844f080e1151b231acd8be7ccafc8794e6b0ccac6f96702dc131b61"
+   },
+   {
+    "file": "cache/events/ci41582256.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T05:32:44.830&endtime=2026-11-29T05:33:24.830",
+    "status": "ok",
+    "sha256": "c0d1696a73b88806ee21c6b8114cecc226766c1bc532e42559a8f8e03c20e89d"
+   },
+   {
+    "file": "cache/events/ci41582280.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T05:38:11.260&endtime=2026-11-29T05:38:51.260",
+    "status": "ok",
+    "sha256": "58ff1824d12a0f4c2c339e1713c8caa945cb821989c566604ba4037a55bc6bf8"
+   },
+   {
+    "file": "cache/events/ci41582288.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T05:42:07.690&endtime=2026-11-29T05:42:47.690",
+    "status": "ok",
+    "sha256": "490a2781617e859c4107ffef281d97cb1fd3f7ade83a43d9b1757424ba6cdacf"
+   },
+   {
+    "file": "cache/events/ci41582312.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T05:53:44.880&endtime=2026-11-29T05:54:24.880",
+    "status": "ok",
+    "sha256": "2d835c24c3a1ef1ca21582d03d3d94efb9e8fe2f562a43a0a6e62657201768bc"
+   },
+   {
+    "file": "cache/events/ci41582320.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T06:14:10.550&endtime=2026-11-29T06:14:50.550",
+    "status": "ok",
+    "sha256": "39b88a3335695a0754ee59bd38f5cc56f7a957c738824137d79332bd62173e0e"
+   },
+   {
+    "file": "cache/events/ci41582328.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T06:16:43.770&endtime=2026-11-29T06:17:23.770",
+    "status": "ok",
+    "sha256": "3669ef15a8e9b77b7587cfa2ba39b814d3ccaefde89281a5ba03a7380f73803f"
+   },
+   {
+    "file": "cache/events/ci41582352.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T07:16:51.360&endtime=2026-11-29T07:17:31.360",
+    "status": "ok",
+    "sha256": "1bdd6ac3cbc380b5ea3885628888f14e38e901bcc021f3d553c850038ea33aa3"
+   },
+   {
+    "file": "cache/events/ci41582360.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T07:20:47.790&endtime=2026-11-29T07:21:27.790",
+    "status": "ok",
+    "sha256": "c0adf5d32fcd44bdec6aa1f5ce586bbefb3d323eb7da0eb4d51e6198645c7f7a"
+   },
+   {
+    "file": "cache/events/ci41582368.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T07:21:02.260&endtime=2026-11-29T07:21:42.260",
+    "status": "ok",
+    "sha256": "2bd6d7fa783fef0c19f8e1208e605726ba1721949b4ec5649821cff9faf4f7c0"
+   },
+   {
+    "file": "cache/events/ci41582392.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T07:50:50.530&endtime=2026-11-29T07:51:30.530",
+    "status": "ok",
+    "sha256": "72e8c452c81cd3b224312b6cad758111f7dbc5b03a00398d26e2f84e6ecc5f01"
+   },
+   {
+    "file": "cache/events/ci41582416.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T08:42:34.230&endtime=2026-11-29T08:43:14.230",
+    "status": "ok",
+    "sha256": "5bb93869be37ba3d5cd0b0d76b9af15771df6790cb794c3ed26f3bf38ae939d3"
+   },
+   {
+    "file": "cache/events/ci41582464.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T09:39:45.560&endtime=2026-11-29T09:40:25.560",
+    "status": "ok",
+    "sha256": "1a3581647402b1425c975de20f1a44e1a2595bf57cba602dc15e0934c37ba7d8"
+   },
+   {
+    "file": "cache/events/ci41582472.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T09:39:57.900&endtime=2026-11-29T09:40:37.900",
+    "status": "ok",
+    "sha256": "c92eebe1e6f0da5bfd6db6d14e5e4a2e30576d5db72dc4b19a4d6d5ceff37628"
+   },
+   {
+    "file": "cache/events/ci41582480.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T09:53:51.490&endtime=2026-11-29T09:54:31.490",
+    "status": "ok",
+    "sha256": "fea85292ec3b2f60e68ec2ed4c5600f6fc7dd3b3e5a8e716a1bcb3c33fe0547c"
+   },
+   {
+    "file": "cache/events/ci41582488.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T10:12:34.330&endtime=2026-11-29T10:13:14.330",
+    "status": "ok",
+    "sha256": "068876dda0b3823e292aa9061b5ffbcf21b4c13420a51313019eb4b64088f396"
+   },
+   {
+    "file": "cache/events/ci41582536.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T11:13:36.500&endtime=2026-11-29T11:14:16.500",
+    "status": "ok",
+    "sha256": "e753eb1f5a1546aeb6b4d791248bf15ef1a0216e3fba760859a06f1e4f4f3174"
+   },
+   {
+    "file": "cache/events/ci41582544.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T11:14:59.740&endtime=2026-11-29T11:15:39.740",
+    "status": "ok",
+    "sha256": "0ba660b7ccda984dd74740964b437de6b7d8c37fef703cdda1d9bac99ce5b9d8"
+   },
+   {
+    "file": "cache/events/ci41582552.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T11:18:25.100&endtime=2026-11-29T11:19:05.100",
+    "status": "ok",
+    "sha256": "ce99c6321c17c767f1d3756e4233bbaf89d60fcc7c8d26014bf59dfb6f4182c1"
+   },
+   {
+    "file": "cache/events/ci41582568.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T11:32:55.330&endtime=2026-11-29T11:33:35.330",
+    "status": "ok",
+    "sha256": "c7a4d8a28839e2b326bb370e9d7c2689c319fd8586bc156273a7507abc72c89f"
+   },
+   {
+    "file": "cache/events/ci41582608.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T12:29:16.400&endtime=2026-11-29T12:29:56.400",
+    "status": "ok",
+    "sha256": "66162eb4f009be0b759e25961b748b6baacd1bcd0c719ea35ecb59d69b256c66"
+   },
+   {
+    "file": "cache/events/ci41582648.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T12:45:24.740&endtime=2026-11-29T12:46:04.740",
+    "status": "ok",
+    "sha256": "ac4f2ff09a315357bf3f31c0c9fe85a281e6268317f91b1b95793ffa218bd86c"
+   },
+   {
+    "file": "cache/events/ci41582664.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T13:04:58.880&endtime=2026-11-29T13:05:38.880",
+    "status": "ok",
+    "sha256": "9bccd340a30ea051090b0a1407e72f831d4302e6d62ca5c149796b6684583684"
+   },
+   {
+    "file": "cache/events/ci41582792.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T15:34:19.870&endtime=2026-11-29T15:34:59.870",
+    "status": "ok",
+    "sha256": "0f68afacd706cc3e884e602ee4927bdb33e82daa5222c8747a1c1bc42786ed8c"
+   },
+   {
+    "file": "cache/events/ci41582808.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T16:43:09.770&endtime=2026-11-29T16:43:49.770",
+    "status": "ok",
+    "sha256": "ec08bc972ffcfb7f1d79bd984d14fc8262feca01c97110c01ce95af65f13b251"
+   },
+   {
+    "file": "cache/events/ci41582824.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T17:19:43.020&endtime=2026-11-29T17:20:23.020",
+    "status": "ok",
+    "sha256": "56bb9c61ec41f2f9307d5849a77f9540f881450af6bc843bf371bc38a6c1c512"
+   },
+   {
+    "file": "cache/events/ci41582856.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T18:23:21.820&endtime=2026-11-29T18:24:01.820",
+    "status": "ok",
+    "sha256": "49bcac728079dbd4b3151901ca0f0f0149bf22ed00035d6e8183443bb0bf20ad"
+   },
+   {
+    "file": "cache/events/ci41582864.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T18:31:41.700&endtime=2026-11-29T18:32:21.700",
+    "status": "ok",
+    "sha256": "2fcba0b632331ae6eb363bf8bf577acb79e76b5cd58586074a1864661d370800"
+   },
+   {
+    "file": "cache/events/ci41582904.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T21:11:25.090&endtime=2026-11-29T21:12:05.090",
+    "status": "ok",
+    "sha256": "224bf88a0f9c84fb8dcbdaca25d49ed03a7561940d92bf24a34fc0658af131f9"
+   },
+   {
+    "file": "cache/events/ci41582912.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T21:21:31.090&endtime=2026-11-29T21:22:11.090",
+    "status": "ok",
+    "sha256": "c3dcd7a89303e22f660b7add114bff78a6035820f39fb31d2691fc60fdd436a5"
+   },
+   {
+    "file": "cache/events/ci41582920.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T21:56:07.470&endtime=2026-11-29T21:56:47.470",
+    "status": "ok",
+    "sha256": "42a797a9a6d3e013173912fbbce104edfb02917bcc36f326bc85287107134f80"
+   },
+   {
+    "file": "cache/events/ci41582936.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T22:19:02.880&endtime=2026-11-29T22:19:42.880",
+    "status": "ok",
+    "sha256": "47d0e901c2b92d135ee273267a8953a190c19cae05b68737f64abaf190220802"
+   },
+   {
+    "file": "cache/events/ci41582952.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T22:46:54.110&endtime=2026-11-29T22:47:34.110",
+    "status": "ok",
+    "sha256": "4930d2c50a2d85ee803310822042c3d5d35d06c8786146cda13ef873c20f3117"
+   },
+   {
+    "file": "cache/events/ci41582960.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-29T23:02:53.200&endtime=2026-11-29T23:03:33.200",
+    "status": "ok",
+    "sha256": "172fbd76fc3d874f27ae49afa9b4e0a34de6a3190667abf15084b8a5a55a5d5f"
+   },
+   {
+    "file": "cache/events/ci41583024.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T00:37:48.060&endtime=2026-11-30T00:38:28.060",
+    "status": "ok",
+    "sha256": "d1603b4fec9c5d01d7bb4e24dad707826a2d1b96ad849da4617e25011ecacd2d"
+   },
+   {
+    "file": "cache/events/ci41583048.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T00:47:27.410&endtime=2026-11-30T00:48:07.410",
+    "status": "ok",
+    "sha256": "5939474066d290ff564a5dda888cfa8a301030a1de1b2848971035d70a040630"
+   },
+   {
+    "file": "cache/events/ci41583064.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T00:54:17.820&endtime=2026-11-30T00:54:57.820",
+    "status": "ok",
+    "sha256": "4975fd11687a339a10cf9a98363afc7e9f1503a318b4cf72a89a598e04185695"
+   },
+   {
+    "file": "cache/events/ci41583088.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T01:59:04.440&endtime=2026-11-30T01:59:44.440",
+    "status": "ok",
+    "sha256": "7e04a25206982074676f9318bf9b71e111b7455ae3cf28fc902c92f15790b980"
+   },
+   {
+    "file": "cache/events/ci41583096.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T02:31:42.080&endtime=2026-11-30T02:32:22.080",
+    "status": "ok",
+    "sha256": "0fd4f160ac8b7f63e7f3a4599dc6f069c224fc288ed63904d9d81c374ec204e0"
+   },
+   {
+    "file": "cache/events/ci41583144.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T04:46:52.370&endtime=2026-11-30T04:47:32.370",
+    "status": "ok",
+    "sha256": "4b8a2d2a550f445f5f710252a1146815be5e4b6187d2217562649afe58a73908"
+   },
+   {
+    "file": "cache/events/ci41583176.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T08:12:37.490&endtime=2026-11-30T08:13:17.490",
+    "status": "ok",
+    "sha256": "c875289a6e661cc42edfd9f0c825dcfb586c64890c7d0a626b952184277f57ff"
+   },
+   {
+    "file": "cache/events/ci41583200.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T08:42:38.870&endtime=2026-11-30T08:43:18.870",
+    "status": "ok",
+    "sha256": "dc78800ee3e13d85a1cf2076ec53871413c2793ea9819a7ee957ed72b8cd3e5e"
+   },
+   {
+    "file": "cache/events/ci41583224.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T09:52:10.350&endtime=2026-11-30T09:52:50.350",
+    "status": "ok",
+    "sha256": "ee597abea6c80df9d8820eb23f8abf18fcb2789cb34fb740c96b7d352fe33962"
+   },
+   {
+    "file": "cache/events/ci41583232.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T09:52:16.360&endtime=2026-11-30T09:52:56.360",
+    "status": "ok",
+    "sha256": "6344d189b597d9807ba5be381cdbd30ae378fe592ac2a8370e6a2a052cc8acad"
+   },
+   {
+    "file": "cache/events/ci41583240.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T09:56:31.060&endtime=2026-11-30T09:57:11.060",
+    "status": "ok",
+    "sha256": "341efedf00bc753fd9245be7bdb645142d77081e679f7764f0fb06f262e4efc4"
+   },
+   {
+    "file": "cache/events/ci41583248.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T09:57:30.120&endtime=2026-11-30T09:58:10.120",
+    "status": "ok",
+    "sha256": "63ee5538e8de19415e37f6fd90efd4808caa7583ca4590e41fcea22640b080f8"
+   },
+   {
+    "file": "cache/events/ci41583256.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T10:02:09.590&endtime=2026-11-30T10:02:49.590",
+    "status": "ok",
+    "sha256": "d5408dd9477748a0ebe1e159ab03d643ac320e4bfece8885e38ac5fa9370c2f2"
+   },
+   {
+    "file": "cache/events/ci41583264.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T10:10:11.820&endtime=2026-11-30T10:10:51.820",
+    "status": "ok",
+    "sha256": "9c95a42856da4154908d90a6c7675f177652508820f6d1f6903e1eb298600b98"
+   },
+   {
+    "file": "cache/events/ci41583272.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T10:10:45.410&endtime=2026-11-30T10:11:25.410",
+    "status": "ok",
+    "sha256": "ae4faa36329a75e8892620cb169d9569a5f3a60187bf27188a179408a7aa80bc"
+   },
+   {
+    "file": "cache/events/ci41583288.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T10:32:08.150&endtime=2026-11-30T10:32:48.150",
+    "status": "ok",
+    "sha256": "3411c7ce6dd17b42b9aa12de278c297832c0ac7f8516395869b04308dbba242f"
+   },
+   {
+    "file": "cache/events/ci41583296.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T10:42:16.170&endtime=2026-11-30T10:42:56.170",
+    "status": "ok",
+    "sha256": "116210f0360b385a537a52f7d95156928b2a5eb2ead9a7d217b14f6ca9f9c050"
+   },
+   {
+    "file": "cache/events/ci41583336.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T11:48:49.870&endtime=2026-11-30T11:49:29.870",
+    "status": "ok",
+    "sha256": "54617aa016ccb6c70c8787b81a4ca06d7c02610bcd4c81ee425232668f83da8b"
+   },
+   {
+    "file": "cache/events/ci41583344.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T12:14:47.860&endtime=2026-11-30T12:15:27.860",
+    "status": "ok",
+    "sha256": "08705133e527cd023d8a4b9d3926e8fada3865e8ceb3b37a164f9b4ec3a91d6a"
+   },
+   {
+    "file": "cache/events/ci41583368.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T12:37:28.830&endtime=2026-11-30T12:38:08.830",
+    "status": "ok",
+    "sha256": "a6549d71cfe385163ef06d67c9f8d8b59ab4231375bdb93ca308ecb01144cab4"
+   },
+   {
+    "file": "cache/events/ci41583376.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T12:38:41.960&endtime=2026-11-30T12:39:21.960",
+    "status": "ok",
+    "sha256": "c379303a9e6ca0a23029229ba2db39fb480ed1a01b4322cae9e6b383a3f791c2"
+   },
+   {
+    "file": "cache/events/ci41583384.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T12:52:17.540&endtime=2026-11-30T12:52:57.540",
+    "status": "ok",
+    "sha256": "a1bf0f1d7299de644be42c2fc0ffab854f715c36cb791b32b11fdd2ddebe96fe"
+   },
+   {
+    "file": "cache/events/ci41583456.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T14:30:49.400&endtime=2026-11-30T14:31:29.400",
+    "status": "ok",
+    "sha256": "f24bb41a0dd82cc3e6b745201d082c9a16472a42683a2cd3d8f741999554edb9"
+   },
+   {
+    "file": "cache/events/ci41583472.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T14:52:15.290&endtime=2026-11-30T14:52:55.290",
+    "status": "ok",
+    "sha256": "0617b8632140882d0f8dc4781ef440bd8295ac79f74bf4336721ec1b2f67024f"
+   },
+   {
+    "file": "cache/events/ci41583496.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T16:20:04.880&endtime=2026-11-30T16:20:44.880",
+    "status": "ok",
+    "sha256": "e49cfaf299d51af064307ff8e1eb991adec9e8383532d06ed34496656ca59fa8"
+   },
+   {
+    "file": "cache/events/ci41583584.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-11-30T17:59:06.820&endtime=2026-11-30T17:59:46.820",
+    "status": "ok",
+    "sha256": "b0b18da14c5261a1b0a0b9bf0dd997874f82277970e4cbd9c6a475033fc98ba2"
+   },
+   {
+    "file": "cache/events/ci41583864.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T02:43:54.960&endtime=2026-12-01T02:44:34.960",
+    "status": "ok",
+    "sha256": "73a2d357b4678afe935dd83175ecbdae11effbfd8a2eda8b3c6d43618f647cfe"
+   },
+   {
+    "file": "cache/events/ci41583872.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T06:18:45.800&endtime=2026-12-01T06:19:25.800",
+    "status": "ok",
+    "sha256": "988f17180c3035c7d7f733cbab2854bd8afe1b51298eea2deeaa4927ba4fb452"
+   },
+   {
+    "file": "cache/events/ci41583880.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T07:18:30.120&endtime=2026-12-01T07:19:10.120",
+    "status": "ok",
+    "sha256": "a07c2800463e1ca9eb6d570557b539e269d7b355ee636c764c1ca8084b901694"
+   },
+   {
+    "file": "cache/events/ci41583888.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T07:40:56.310&endtime=2026-12-01T07:41:36.310",
+    "status": "ok",
+    "sha256": "ca51404d00b83fb585454b86d0f36524069b5148f80f0258d988f189f700f1b9"
+   },
+   {
+    "file": "cache/events/ci41583896.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T08:14:51.040&endtime=2026-12-01T08:15:31.040",
+    "status": "ok",
+    "sha256": "7477446789a316e53f99157ae269e0b6b8a6ea0d385526fa559e0745c7626364"
+   },
+   {
+    "file": "cache/events/ci41583952.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T12:24:32.800&endtime=2026-12-01T12:25:12.800",
+    "status": "ok",
+    "sha256": "6108146b5e7d044b4ad1c26caedeecfcd1130120e1d9b3c7e9fdc8bc3ec51fb3"
+   },
+   {
+    "file": "cache/events/ci41583960.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T12:58:45.200&endtime=2026-12-01T12:59:25.200",
+    "status": "ok",
+    "sha256": "a53e3bc3420b7348139ea6bc2cdf11f688365a12d93778cdf1a02e3ddf8241c0"
+   },
+   {
+    "file": "cache/events/ci41583968.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T13:28:58.770&endtime=2026-12-01T13:29:38.770",
+    "status": "ok",
+    "sha256": "7e51d0fff05fa008e628de436b6cfd43be14901569769d4f863fdefb63da66a1"
+   },
+   {
+    "file": "cache/events/ci41583992.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T13:38:00.500&endtime=2026-12-01T13:38:40.500",
+    "status": "ok",
+    "sha256": "62ac559ed588cfcfde067c1431c6b64c639b440684a3ce10dfb09cbd388aba50"
+   },
+   {
+    "file": "cache/events/ci41584032.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T15:18:47.470&endtime=2026-12-01T15:19:27.470",
+    "status": "ok",
+    "sha256": "5906eb1fa355e820940a2f3b9ec76961afcc5657061b0b972f671f3593b3a4a5"
+   },
+   {
+    "file": "cache/events/ci41584128.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T20:44:02.760&endtime=2026-12-01T20:44:42.760",
+    "status": "ok",
+    "sha256": "d1052f3f11b994c10169ac9eb540aadb8970d1a66f083c5bbb28b16a6e437148"
+   },
+   {
+    "file": "cache/events/ci41584208.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-01T23:27:52.090&endtime=2026-12-01T23:28:32.090",
+    "status": "ok",
+    "sha256": "fcf4f8a427129b9f5b834861e4fa9a3dab86e8932bd4c93a8d8428f155d868a2"
+   },
+   {
+    "file": "cache/events/ci41584272.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-02T02:32:45.740&endtime=2026-12-02T02:33:25.740",
+    "status": "ok",
+    "sha256": "9f4c390cccd01959dc8d2fc5dbf8f7aaf70574c9b3143e8f86b5a9adade216f2"
+   },
+   {
+    "file": "cache/events/ci41584304.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-02T05:46:33.790&endtime=2026-12-02T05:47:13.790",
+    "status": "ok",
+    "sha256": "d2a84eb8aeb3b166876c75aebf0c67b2df356e705bc93bdd63b581491c7e06f6"
+   },
+   {
+    "file": "cache/events/ci41584344.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-02T08:24:08.460&endtime=2026-12-02T08:24:48.460",
+    "status": "ok",
+    "sha256": "201d4a6b7731139b5ec8bf228ed8307a91f2185d59ede7552d8318d6da5d8ae9"
+   },
+   {
+    "file": "cache/events/ci41584360.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-02T09:18:29.090&endtime=2026-12-02T09:19:09.090",
+    "status": "ok",
+    "sha256": "1088321b5765e76fbccb9be28a38cea77cd7e4bee6c29ee9da71a241e5ae0a0e"
+   },
+   {
+    "file": "cache/events/ci41584368.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-02T10:05:41.740&endtime=2026-12-02T10:06:21.740",
+    "status": "ok",
+    "sha256": "0d75cf87a29c5388480daa27b12d2ddabf409e914b04ba0add0d7fc193bf6fd8"
+   },
+   {
+    "file": "cache/events/ci41584400.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-02T13:07:35.590&endtime=2026-12-02T13:08:15.590",
+    "status": "ok",
+    "sha256": "8dbaba697ca31be790e3e1d75081d6111dbf43fb00a4f7978da57af7b21646b5"
+   },
+   {
+    "file": "cache/events/ci41584424.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-02T15:41:15.190&endtime=2026-12-02T15:41:55.190",
+    "status": "ok",
+    "sha256": "27bb4b63bc24dfc8c583f1fb7779b0d07276d0764748d79921585c28c7b08ecc"
+   },
+   {
+    "file": "cache/events/ci41584576.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-02T22:05:23.020&endtime=2026-12-02T22:06:03.020",
+    "status": "ok",
+    "sha256": "49f8b41b4889d50be06e00cf78778952a68f4139e4eb157865540ea421a9f191"
+   },
+   {
+    "file": "cache/events/ci41584672.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-03T05:50:31.910&endtime=2026-12-03T05:51:11.910",
+    "status": "ok",
+    "sha256": "ab9105757e3b0499b81ac6ab878ebb87fb8d8001e0ee354423ca8351dedec7c3"
+   },
+   {
+    "file": "cache/events/ci41584680.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-03T06:21:14.470&endtime=2026-12-03T06:21:54.470",
+    "status": "ok",
+    "sha256": "3603b86b5e799c152b965c916dc63a8d5a994ba8eba2a90ac754759540fed0b7"
+   },
+   {
+    "file": "cache/events/ci41584720.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-03T12:34:26.630&endtime=2026-12-03T12:35:06.630",
+    "status": "ok",
+    "sha256": "504eca0062bec8d5f3afdc257aa1d3a2c03d5afad5e39256bf484bd7e57214c4"
+   },
+   {
+    "file": "cache/events/ci41584824.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-03T20:05:45.510&endtime=2026-12-03T20:06:25.510",
+    "status": "ok",
+    "sha256": "4b4525cc995ffd8434ed4b14235e4cd8e870c77d1188d582512b526da5318a94"
+   },
+   {
+    "file": "cache/events/ci41584832.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-03T20:13:58.590&endtime=2026-12-03T20:14:38.590",
+    "status": "ok",
+    "sha256": "01f430d15b00ada9c008b207991d429843c5cfe7d51b841828a2ac64b3a89dbf"
+   },
+   {
+    "file": "cache/events/ci41584840.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-03T20:18:50.050&endtime=2026-12-03T20:19:30.050",
+    "status": "ok",
+    "sha256": "90af0361eec194152d571529a16830e7b7862984a3329acb59ab2dc94b477292"
+   },
+   {
+    "file": "cache/events/ci41584872.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-03T20:24:23.170&endtime=2026-12-03T20:25:03.170",
+    "status": "ok",
+    "sha256": "c56c92b29696c24cd04078248ff0a9ad82038ded4ccf4da32ddae5555f374db6"
+   },
+   {
+    "file": "cache/events/ci41585064.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-03T22:48:04.960&endtime=2026-12-03T22:48:44.960",
+    "status": "ok",
+    "sha256": "4f4ff26752b57d3a84ffae5855fb172ae09dbbcf6aabce24ea9655e402d80da6"
+   },
+   {
+    "file": "cache/events/ci41585104.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-04T00:04:18.750&endtime=2026-12-04T00:04:58.750",
+    "status": "ok",
+    "sha256": "6718e11c5c6fa5aef76afa3c16b986b9d9f5bd0bfb811e7db99e36caf0867cb7"
+   },
+   {
+    "file": "cache/events/ci41585144.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-04T01:51:38.050&endtime=2026-12-04T01:52:18.050",
+    "status": "ok",
+    "sha256": "a83926f76480e082c96114ffc00fcce70625273150da4f14f181c64d3ae45ab2"
+   },
+   {
+    "file": "cache/events/ci41585160.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-04T03:50:22.780&endtime=2026-12-04T03:51:02.780",
+    "status": "ok",
+    "sha256": "b90e46a3fafde8c88712839b8531506d59b0fe91608cbba0d5c24582c135405c"
+   },
+   {
+    "file": "cache/events/ci41585208.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-04T08:20:48.180&endtime=2026-12-04T08:21:28.180",
+    "status": "ok",
+    "sha256": "29fd9f195105112565f8a6848d4321f40a4750c831bf6601afd965e157d68c66"
+   },
+   {
+    "file": "cache/events/ci41585256.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-04T11:57:56.970&endtime=2026-12-04T11:58:36.970",
+    "status": "ok",
+    "sha256": "1c27c7cd9b75b2693753e8fe2ee829ce983dfbe60d55723f13477bd641f0c053"
+   },
+   {
+    "file": "cache/events/ci41585592.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-05T02:26:19.970&endtime=2026-12-05T02:26:59.970",
+    "status": "ok",
+    "sha256": "e0602b1601a5b328ab591daf2c03f827dfec5408178fdd89264b396c5a75c037"
+   },
+   {
+    "file": "cache/events/ci41585600.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-05T02:52:49.410&endtime=2026-12-05T02:53:29.410",
+    "status": "ok",
+    "sha256": "016c137cf862c17c415ecd679f44e874de73ca8ded64ed29b1828933d8d54141"
+   },
+   {
+    "file": "cache/events/ci41585784.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-05T15:16:14.790&endtime=2026-12-05T15:16:54.790",
+    "status": "ok",
+    "sha256": "93da39180653b55c58c6d4e82d1ca60a02d01b91a5678b8c4878e1099c26366a"
+   },
+   {
+    "file": "cache/events/ci41585832.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-05T16:23:42.000&endtime=2026-12-05T16:24:22.000",
+    "status": "ok",
+    "sha256": "8c6d0cfa0afdcb6ea7d8cea63768c0660f67e3ba5bcc9b1b6321a0206403eff8"
+   },
+   {
+    "file": "cache/events/ci41585848.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-05T16:30:48.160&endtime=2026-12-05T16:31:28.160",
+    "status": "ok",
+    "sha256": "b22ebf83282b83fbf93325e24c2fdd0cc81e4346e5c451572c47b8235d07cbd6"
+   },
+   {
+    "file": "cache/events/ci41585872.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-05T16:50:53.010&endtime=2026-12-05T16:51:33.010",
+    "status": "ok",
+    "sha256": "ec4191c5bbe694653800dc94fa83a707bc900b04e130204393d0a152a18d5a17"
+   },
+   {
+    "file": "cache/events/ci41585896.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-05T17:14:57.510&endtime=2026-12-05T17:15:37.510",
+    "status": "ok",
+    "sha256": "8eeca1596ea9e53204c963056b65391521c63c751d0f1ba6d30bdee5ef638e69"
+   },
+   {
+    "file": "cache/events/ci41586160.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-06T05:27:32.450&endtime=2026-12-06T05:28:12.450",
+    "status": "ok",
+    "sha256": "1911c31c2e1d048e81bbdbbd535619b68baabd0af741d5a4adc60acf30f02dd5"
+   },
+   {
+    "file": "cache/events/ci41586256.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-06T08:44:04.730&endtime=2026-12-06T08:44:44.730",
+    "status": "ok",
+    "sha256": "51a56defb20c17d0ade027298df2303ead472508bcea0836396cb74cb6126d14"
+   },
+   {
+    "file": "cache/events/ci41586304.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-06T12:24:59.670&endtime=2026-12-06T12:25:39.670",
+    "status": "ok",
+    "sha256": "01c8fc02dfc6f2d65489dc0a57f52c3deb5762f6740b96ffdd939688d733249c"
+   },
+   {
+    "file": "cache/events/ci41586344.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-06T14:18:21.180&endtime=2026-12-06T14:19:01.180",
+    "status": "ok",
+    "sha256": "ae29861965f26094e4bcca8ebdc644ca223375c4993d6362b86a2c538dee272a"
+   },
+   {
+    "file": "cache/events/ci41586416.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-06T18:25:28.880&endtime=2026-12-06T18:26:08.880",
+    "status": "ok",
+    "sha256": "2d0d5d2954e94b714d0374e44840eba2a064e99f9aad760ca52750f1b9ad2514"
+   },
+   {
+    "file": "cache/events/ci41586640.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-07T03:20:45.800&endtime=2026-12-07T03:21:25.800",
+    "status": "ok",
+    "sha256": "3d8325d6cf066f5046a28072acc8b59816bfae335b11f8292e9e998ceb63cfe7"
+   },
+   {
+    "file": "cache/events/ci41586728.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-07T09:42:14.140&endtime=2026-12-07T09:42:54.140",
+    "status": "ok",
+    "sha256": "4aeeaefe6deb0ec6c92353479f6c5a0bd4d986d2ba52b8f33d885f222bed8bcc"
+   },
+   {
+    "file": "cache/events/ci41586912.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-07T20:05:10.020&endtime=2026-12-07T20:05:50.020",
+    "status": "ok",
+    "sha256": "59855a786dd318ad96ad12c384f1c38fb4a31c6ecee5cdd91b8b9483050ff95c"
+   },
+   {
+    "file": "cache/events/ci41586944.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-07T22:58:44.960&endtime=2026-12-07T22:59:24.960",
+    "status": "ok",
+    "sha256": "b5512fa7cd2a660f364b67c3352926fc0508f16b6bb2c47638e033cfa083c4ae"
+   },
+   {
+    "file": "cache/events/ci41586992.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-08T00:43:41.190&endtime=2026-12-08T00:44:21.190",
+    "status": "ok",
+    "sha256": "fcac571ae0ca1a00b04e47af3a6184d504e509f162699715f49373083ca73419"
+   },
+   {
+    "file": "cache/events/ci41587096.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-08T08:16:13.170&endtime=2026-12-08T08:16:53.170",
+    "status": "ok",
+    "sha256": "dd91e4f55d1f8362937b900cd6f9f6bc072e66ead9e71b9e09efa0a3f342ef20"
+   },
+   {
+    "file": "cache/events/ci41587152.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-08T10:50:09.000&endtime=2026-12-08T10:50:49.000",
+    "status": "ok",
+    "sha256": "a231d5ec8ca847efb21ae8d7a68d739a0f93fe945b853e69448d08deb571677f"
+   },
+   {
+    "file": "cache/events/ci41587168.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-08T13:10:05.280&endtime=2026-12-08T13:10:45.280",
+    "status": "ok",
+    "sha256": "9cce380e74a3a217624c1020399dd6517311449d083c7e350fcc7538b2ac9624"
+   },
+   {
+    "file": "cache/events/ci41587192.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-08T14:28:13.680&endtime=2026-12-08T14:28:53.680",
+    "status": "ok",
+    "sha256": "176e1a234740113537f1290b4e6ded0b00107734d5a4c4269bb2cf57047125db"
+   },
+   {
+    "file": "cache/events/ci41587240.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-08T17:21:59.420&endtime=2026-12-08T17:22:39.420",
+    "status": "ok",
+    "sha256": "7203b4624a13593a878ce0b0e3bef4c9bd255ee64d25d909786c54be7a23d582"
+   },
+   {
+    "file": "cache/events/ci41587408.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-08T23:35:47.570&endtime=2026-12-08T23:36:27.570",
+    "status": "ok",
+    "sha256": "be50e8c04a3f8026efcdf7361f802b215c599a8953d15109790f2c1c81e9a2cd"
+   },
+   {
+    "file": "cache/events/ci41587608.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-09T07:12:54.040&endtime=2026-12-09T07:13:34.040",
+    "status": "ok",
+    "sha256": "e3b5b49f7157388128c04a404369349ac9588e2739fabb6bdaf0e81567cf4021"
+   },
+   {
+    "file": "cache/events/ci41587768.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-09T18:37:23.850&endtime=2026-12-09T18:38:03.850",
+    "status": "ok",
+    "sha256": "0bc9f5c138ac057cab5c0f329c1e041204659203015b67448d8bf3d68f389391"
+   },
+   {
+    "file": "cache/events/ci41588104.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-10T06:27:00.170&endtime=2026-12-10T06:27:40.170",
+    "status": "ok",
+    "sha256": "204195de8f8add1759dbb5970a1de091a1167cf92a623aba4ae0e92df20ec56f"
+   },
+   {
+    "file": "cache/events/ci41588408.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-10T18:15:22.280&endtime=2026-12-10T18:16:02.280",
+    "status": "ok",
+    "sha256": "f1104738a46d15193d8dda00eae6f3f0b2f0db7edb18bb58d48a178feb7f1607"
+   },
+   {
+    "file": "cache/events/ci41588632.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-11T02:34:08.970&endtime=2026-12-11T02:34:48.970",
+    "status": "ok",
+    "sha256": "23c65a14d4d3d81e9503c10b61afb4abacd616eecd96d9e64823f15e2001aecd"
+   },
+   {
+    "file": "cache/events/ci41588864.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-11T17:45:34.700&endtime=2026-12-11T17:46:14.700",
+    "status": "ok",
+    "sha256": "941649ea43ea5f10f48cebe197e399452ad650f6a8e121ef125fdfe5cb6ba7ad"
+   },
+   {
+    "file": "cache/events/ci41588904.mseed",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?net=CI&sta=BHP,BLC,BRE,CAC,CHK,CIA,DEC,DJJ,DLA,DSN5,DSN6,FMP,GOU,GR2,HLL,JPLS,LAF,LAT,LBW2,LCG,LFP,LGB,LLS,LTP,MWC,OAT,OLI,PASC,PDR,PTD,RHC2,RIN,RIO,RPV,RUS,SMF2,SPF,STS,USC,WLT,WSS,WTT2&cha=HH?&starttime=2026-12-11T19:13:48.270&endtime=2026-12-11T19:14:28.270",
+    "status": "ok",
+    "sha256": "427be6a1c9c58b55344398d409666ff496a871ecd61d5f11d7eb2f3aa93b8381"
+   }
+  ]
+ },
+ "regional": {
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2026-11-28T18:25:00&endtime=2026-12-12T00:05:00&latitude=33.85717&longitude=-118.45983&maxradiuskm=150",
+  "retrieved_utc": "2026-12-13T20:42:44+00:00",
+  "rows": 288,
+  "sha256": "9c29a058905ac6cbcb408e15f01d20508d49f0167df31b54b6d49787d7d52ad5"
+ }
+}

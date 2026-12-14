@@ -1,0 +1,66 @@
+[
+ {
+  "event_id": "ci41581376",
+  "mag": 3.73,
+  "max_abs_counts": 2702834.0,
+  "flag": false,
+  "max_samples_within_0.1pct_of_peak": 1,
+  "max_abs_velocity_m_s": 0.003968340909557411
+ },
+ {
+  "event_id": "ci41581448",
+  "mag": 3.78,
+  "max_abs_counts": 5964189.0,
+  "flag": false,
+  "max_samples_within_0.1pct_of_peak": 1,
+  "max_abs_velocity_m_s": 0.007055715794835467
+ },
+ {
+  "event_id": "ci41581512",
+  "mag": 4.5,
+  "max_abs_counts": 10799227.0,
+  "flag": true,
+  "max_samples_within_0.1pct_of_peak": 1,
+  "max_abs_velocity_m_s": 0.017051204643312213
+ },
+ {
+  "event_id": "ci41581824",
+  "mag": 4.02,
+  "max_abs_counts": 5405774.0,
+  "flag": false,
+  "max_samples_within_0.1pct_of_peak": 2,
+  "max_abs_velocity_m_s": 0.008540680662983937
+ },
+ {
+  "event_id": "ci41581976",
+  "mag": 3.5,
+  "max_abs_counts": 1888803.0,
+  "flag": false,
+  "max_samples_within_0.1pct_of_peak": 1,
+  "max_abs_velocity_m_s": 0.002965236272923633
+ },
+ {
+  "event_id": "ci41582168",
+  "mag": 3.95,
+  "max_abs_counts": 7653139.0,
+  "flag": true,
+  "max_samples_within_0.1pct_of_peak": 1,
+  "max_abs_velocity_m_s": 0.009764761794988797
+ },
+ {
+  "event_id": "ci41583048",
+  "mag": 3.5,
+  "max_abs_counts": 1347692.0,
+  "flag": false,
+  "max_samples_within_0.1pct_of_peak": 1,
+  "max_abs_velocity_m_s": 0.001922930249237375
+ },
+ {
+  "event_id": "ci41584824",
+  "mag": 4.01,
+  "max_abs_counts": 2802425.0,
+  "flag": false,
+  "max_samples_within_0.1pct_of_peak": 1,
+  "max_abs_velocity_m_s": 0.004427602228092176
+ }
+]
