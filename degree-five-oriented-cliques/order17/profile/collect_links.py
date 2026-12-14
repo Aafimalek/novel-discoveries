@@ -19,6 +19,7 @@ import zipfile
 
 REPO = "Aafimalek/novel-discoveries"
 RUNS = {
+    49227786303: ("retry", "68e0dead5f4ea57bb167068191ffe0df7908150e"),
     49184489013: ("retry", "5e009b48fa5b923ee4e993f04cd2310e4a736da8"),
     49132289983: ("retry", "fd2f5bf6fade82389fcaa88fffc3a542cf5681a6"),
     49121127055: ("retry", "39cabec4f4b6cb917fefff29f1ffcc3fbe99bed2"),
@@ -143,6 +144,14 @@ def collect(dest):
             receipt = dest / f"{run}-{item['id']}.json"
             if receipt.exists():
                 continue
+            # The last nine archive jobs were also started on extra runners.
+            # Use one complete proof per index, even if both builds finish.
+            if run in (49112433585, 49227786303):
+                index = int(item["name"].rsplit("-", 1)[1])
+                if index in (224, 225, 226, 281, 287, 288, 289, 290, 296) and any(
+                        index in json.loads(p.read_bytes())["indices"]
+                        for p in dest.glob("*-*.json")):
+                    continue
             if item["expired"]:
                 raise ValueError(f"expired artifact {item['id']}")
             print("Checking", run, item["name"], item["size_in_bytes"], flush=True)
@@ -173,9 +182,9 @@ def install_local(source, dest):
     receipt.write_bytes(payload)
 
 
-def verify(dest):
+def verify(dest, receipts=None):
     rows = set()
-    for receipt in dest.glob("*-*.json"):
+    for receipt in (dest.glob("*-*.json") if receipts is None else receipts):
         payload = receipt.read_bytes()
         report = json.loads(payload)
         if receipt.name.startswith("local-"):
@@ -213,7 +222,7 @@ def main():
                 collect(dest)
                 print(f"Collected {len(list(dest.glob('Order17Link*.olean')))} link and support modules",
                       flush=True)
-                if not active:
+                if not active or all((dest / f"Order17Link{i}.olean").is_file() for i in range(299)):
                     break
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
                 if not args.watch or exc.cmd[0] != "gh":
