@@ -1,0 +1,288 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Template matching and relative relocation in the 2026 Santa Monica Bay earthquake sequence},
+  pdfauthor={Aafi Khan Malek · Independent researcher},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Template matching and relative relocation in the 2026 Santa
+Monica Bay earthquake sequence}
+\author{Aafi Khan Malek · Independent researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+We studied the sequence around the 28 November 2026 \(M_w\) 5.0
+earthquake in Santa Monica Bay, using an advance-specified
+template-matching search and a follow-up double-difference relocation.
+The nearly 5.55-day foreshock window recovered all eight catalogued
+events in the target volume. Two additional detections were marginal,
+and the primary acceleration test was inconclusive. In 13.2 days after
+the mainshock, 217 of 382 primary-threshold detections did not match the
+frozen catalogue under the specified timing gates; 101 remained
+unmatched in a separate stricter scan. These are candidate detections,
+not confirmed new events. HypoDD relocated 232 catalogued events, but
+the pre-specified tests did not distinguish the moment tensor's two
+nodal planes.
+
+\section{1. Event, data and study
+design}\label{event-data-and-study-design}
+
+The mainshock occurred at 17:30:29 UTC on 28 November 2026, about 5 km
+off Manhattan Beach, California (USGS ComCat
+\href{https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136}{ci41581136}).
+An M3.2 event occurred near the same location on 23 November. We use
+archived Southern California Seismic Network waveforms, with catalogue
+and pick information from
+\href{https://earthquake.usgs.gov/data/comcat/}{USGS ComCat} and the
+\href{https://scedc.caltech.edu/}{Southern California Earthquake Data
+Center}.
+
+The
+\href{https://github.com/Aafimalek/novel-discoveries/blob/f71ccfc/manhattan-beach-foreshocks/PLAN.md}{foreshock
+plan} and
+\href{https://github.com/Aafimalek/novel-discoveries/blob/3bbfccf/manhattan-beach-foreshocks/sequence/PLAN.md}{follow-up
+plan} were committed before the respective scans. The project records
+deviations, including fixes for alignment of the waveform sample grid
+and a later error in the relocation damping selection. The damping error
+was found after an initial decision output had been seen; both versions
+returned an inconclusive decision. We distinguish the planned inference
+from exploratory sensitivity checks.
+
+\section{2. Foreshock search}\label{foreshock-search}
+
+The detector uses 101 event templates on eight broadband stations,
+filtered at 2--8 Hz. Templates are drawn from the target region near the
+mainshock (horizontal radius 3 km and depths 8--20 km). Each valid
+channel uses a three-second window around a picked arrival. Detection
+uses network template correlation and a threshold expressed in multiples
+of the median absolute deviation (MAD). The primary threshold is 9 times
+MAD. Time-reversed templates serve as an empirical background control;
+they do not rule out every source of spurious detection.
+
+The primary window extends from one hour before the M3.2 to the
+mainshock. The detector recovered all eight known events in the target
+volume and returned two additional marginal candidates at 9.1 and 9.5
+times MAD. The reverse-template background was about 0.08 per day at
+this threshold. Seven of the ten detections occurred within 90 minutes
+of the M3.2; in the week preceding that event we found one marginal
+detection and no catalogue event. The main inference is \textbf{no
+secure new foreshock}, not proof that there were none. A
+template-identical injection test estimated a median 90\% recovery
+magnitude of 0.7; this is a best-case sensitivity measure and does not
+apply uniformly to events poorly matched by the templates.
+
+The primary acceleration test predicted 0.095 events in the last 24
+hours and observed one (\(p=0.091\)). The 12-times-MAD sensitivity check
+gave \(p=0.022\), but rests on the same late event. This does not
+establish acceleration.
+
+\section{3. Aftershock scan}\label{aftershock-scan}
+
+The unchanged detector was applied from one hour to about 13.2 days
+after the mainshock. Association was first checked against the nearby
+catalogue using a two-second timing tolerance, then against the
+regional, 150-km snapshot using five seconds. The detections themselves
+were not relocated.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Threshold
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Forward detections
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Time-reversed detections
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Unmatched forward detections
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Primary: 9 times MAD & 382 & 3 & 217 \\
+Stricter: 12 times MAD & 257 & 0 & 101 \\
+\end{longtable}
+
+Leave-one-out processing recovered 123 of 131 catalogued aftershocks in
+the target volume. For the unmatched detections at the primary
+threshold, 216 of 217 have template-relative estimated magnitude below
+1.5. Their status is tied to the frozen catalogue and these association
+gates. Zero reversed detections at the stricter threshold is not an
+independent confirmation of the 101 candidates.
+
+For primary-threshold detections estimated at M1.0 or above, an
+Omori--Utsu fit from one hour gave \(p=1.04\pm0.08\). A post hoc fit
+starting at six hours gave \(p=1.12\pm0.21\). Early catalogue and
+detector incompleteness limit interpretation of the early rate; the
+offset was not well resolved.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\textwidth,height=\textheight]{fig_aftershocks.png}
+\caption{Aftershock sequence from the committed analysis; the plotted
+detections are not separately confirmed events.}
+\end{figure}
+
+\section{4. Relative relocation and the nodal
+planes}\label{relative-relocation-and-the-nodal-planes}
+
+We used HypoDD at commit \texttt{fb40407} with both catalogue and
+waveform-correlation differential times. At the planned damping of 150,
+232 events were relocated. The planarity statistic was 0.45, failing the
+required upper limit 0.25. The best-fit plane was 43 and 47 degrees from
+the two moment-tensor nodal planes; the replicate preferences split 11\%
+versus 89\%, and a second velocity model changed the preference.
+Synthetic recovery worked within 3.3 degrees, but the actual sequence
+failed the pre-specified decision rule. \textbf{The data and analysis do
+not discriminate between the two planes.}
+
+Exploratory refits show why a plane seen in one plot is not a stable
+inference. A weak damping setting yields a thin, shallowly dipping
+sheet; a high setting leaves the cloud close to the catalogue geometry.
+Raising the iteration count also changes the intermediate fit. A
+possible mainshock--foreshock depth difference is exploratory; the
+mainshock is located by picks alone and its fitted origin time shifts
+more than any other event's.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\textwidth,height=\textheight]{fig_relocation.png}
+\caption{Relocated event geometry at several damping settings. The
+apparent sheet is sensitive to the choice of damping.}
+\end{figure}
+
+\section{5. Reproducibility and
+limitations}\label{reproducibility-and-limitations}
+
+The
+\href{https://github.com/Aafimalek/novel-discoveries/tree/a24eec5090bcf14ba360eb708ed3bb1e53a0836b/manhattan-beach-foreshocks}{pinned
+repository snapshot} contains the study plans, pipeline, code, frozen
+catalogue snapshots, committed evidence and checksum lists. From the
+study directory, verify the foreshock outcomes with
+\texttt{python\ verify\_results.py\ results.json}; from
+\texttt{sequence/}, run \texttt{python\ verify\_sequence.py}. The
+documented raw-data replay retrieves the original publicly served
+waveforms using the archived provenance. Replaying the committed
+evidence is not equivalent to rerunning the continuous-waveform search
+or independently confirming a new event. Large external raw-waveform
+files and rebuilt HypoDD binaries are not included in the source
+archive.
+
+The main conclusions are deliberately narrow: no secure additional
+foreshock, a catalogue-relative list of aftershock candidates, and no
+reliable discrimination of the fault plane. The two project folders
+contain sampling, window, control and fit details and distinguish
+exploratory checks from the original plan.
+
+\textbf{AI assistance.} Anthropic Claude (Opus 5.5, in Claude Code)
+prepared and ran the original analyses, checks, and write-up at Aafi
+Khan Malek's direction; OpenAI assistance was used to prepare this
+consolidated manuscript. ORCID:
+\href{https://orcid.org/0009-0008-3211-5028}{0009-0008-3211-5028}.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  USGS ComCat, event
+  \href{https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136}{ci41581136},
+  accessed for the frozen December 2026 study snapshot.
+\item
+  Southern California Earthquake Data Center,
+  \href{https://scedc.caltech.edu/}{data and catalogue services}.
+\item
+  F. Waldhauser and W. L. Ellsworth, \emph{A Double-Difference
+  Earthquake Location Algorithm: Method and Application to the Northern
+  Hayward Fault, California}, Bulletin of the Seismological Society of
+  America \textbf{90} (2000), 1353--1368.
+  \href{https://doi.org/10.1785/0120000006}{doi:10.1785/0120000006}.
+\end{enumerate}
+
+\end{document}
