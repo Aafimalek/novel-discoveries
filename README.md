@@ -43,7 +43,7 @@ We push open problems forward in public, one checked step at a time, and credit 
 | 🧩 | [Erdős Problems #385 and #430: settled for almost all $n$](erdos-385-430/) | Number theory | Lean 4 reductions and density theorems; the square-root bound for almost all integers is Lean-checked without extra hypotheses. Still **open** for every sufficiently large integer |
 | 🧩 | [Nine separated subset sums: lower bound of 149](nine-separated-subset-sums/) | Additive combinatorics | Malek's lower bound of 149 is Lean-checked. [Schubr's follow-up](https://research.luminaryoddities.org/real-and-integer-separated-subset-sums-at-the-harper-bound/v/2) raises it to 152 with replayed exact certificates. The optimum in **[152, 161]** is open. |
 | ✅ | [A sharp upper bound for the McMahon–Manto recurrence](half-sum-envelope/) | Integer sequences | Lean proof of the bound and an infinite family of equality cases for restarts. Independent replay of all 10,000 published terms. |
-| 🏆 | [The maximum order of a degree-five oriented clique is 16](degree-five-oriented-cliques/) | Combinatorics | **Solved.** Lean checks the exact maximum end to end. [Citable preprint](https://doi.org/10.5281/zenodo.25209640) |
+| 🏆 | [The maximum order of a degree-five oriented clique is 16](degree-five-oriented-cliques/) | Combinatorics | **Solved.** Lean checks the exact maximum end to end. [Citable preprint](https://doi.org/10.5281/zenodo.25209640) · [aiXiv:2612.04753](https://aixiv.online/abs/2612.04753) |
 
 ### 🔭 Astronomy
 
@@ -82,7 +82,7 @@ Cite the version-specific [Zenodo](https://zenodo.org) DOI for each paper or rep
 | An affine upper bound for the McMahon–Manto recurrence | v1 | [10.5281/zenodo.24917412](https://doi.org/10.5281/zenodo.24917412) | [2612.02338](https://aixiv.online/abs/2612.02338) · [PDF](https://aixiv.online/pdf/2612.02338) · [Repo PDF](half-sum-envelope/paper/half-sum.pdf) · [LaTeX](half-sum-envelope/paper/half-sum.tex) |
 | Six affine subsequences of the Manto–McMahon sequence A400113 | v1 | [10.5281/zenodo.24917427](https://doi.org/10.5281/zenodo.24917427) | [2612.02340](https://aixiv.online/abs/2612.02340) · [PDF](https://aixiv.online/pdf/2612.02340) · [Repo PDF](six-phase-recurrence/paper/six-phase.pdf) · [LaTeX](six-phase-recurrence/paper/six-phase.tex) |
 | Exact thresholds for high-multiplicity Golomb rulers | v1 | [10.5281/zenodo.24996988](https://doi.org/10.5281/zenodo.24996988) | [2612.02959](https://aixiv.online/abs/2612.02959) · [Hexagon:2612.01190v1](https://hexagonmath.org/2612.01190v1) · [PDF](https://aixiv.online/pdf/2612.02959) · [Repo PDF](padded-golomb-rulers/paper/padded-rulers.pdf) · [LaTeX](padded-golomb-rulers/paper/padded-rulers.tex) · [Lean and replay](padded-golomb-rulers/) |
-| The maximum order of a degree-five oriented clique is 16 | v1 | [10.5281/zenodo.25209640](https://doi.org/10.5281/zenodo.25209640) | [PDF](https://zenodo.org/records/25209640/files/degree-five-oriented-cliques.pdf?download=1) · [LaTeX](degree-five-oriented-cliques/degree-five-oriented-cliques.tex) |
+| The maximum order of a degree-five oriented clique is 16 | v1 | [10.5281/zenodo.25209640](https://doi.org/10.5281/zenodo.25209640) | [2612.04753](https://aixiv.online/abs/2612.04753) · [PDF](https://aixiv.online/pdf/2612.04753) · [Zenodo PDF](https://zenodo.org/records/25209640/files/degree-five-oriented-cliques.pdf?download=1) · [LaTeX](degree-five-oriented-cliques/degree-five-oriented-cliques.tex) · [Lean and replay](degree-five-oriented-cliques/) |
 
 <a id="citable-science-preprints-and-reports"></a>
 

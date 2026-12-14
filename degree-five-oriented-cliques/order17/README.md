@@ -5,8 +5,9 @@ Lean, and order 16 is witnessed in Lean. The
 [completed computational ledger](leanpass/README.md) excludes order 17
 using the written reductions and checked SAT certificates. The text below
 describes the reductions and earlier batches of the ledger. The Lean
-order-17 result currently covers the degree profile, anchor split, and
-parts of the encoding.
+reduction [`order17_ledger_sat`](../Order17Ledger.lean) now formalizes
+every step below, and [`Upper16.lean`](profile/Upper16.lean) combines it
+with kernel replays of all 299 refutations to exclude order 17.
 
 ## Degree profile
 
@@ -112,5 +113,5 @@ is in this repository's Euler verification directory
 Solver version and time budget may affect proof generation; only a
 successfully replayed certificate counts. The checked ID list is an audit
 record, not a proof by itself. This is 184 directly replayed base
-formulas. An end-to-end formal bridge and a decision for every remaining
-case are still needed.
+formulas. The end-to-end formal bridge and the remaining cases were
+completed later; see the [final audit](profile/Upper16.audit.txt).

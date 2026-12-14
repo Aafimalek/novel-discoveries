@@ -1,10 +1,12 @@
 # No oriented clique of maximum degree five has order eighteen
 
+> **Update.** This note covers only order 18. Order 17 has since been excluded as well, so the maximum order is exactly **16**. Lean proves `DegreeFiveOClique.upper16`, `no_order17` and `maximum16` with only the standard axioms ([audit](order17/profile/Upper16.audit.txt)). The full manuscript, covering both orders, is [degree-five-oriented-cliques.tex](degree-five-oriented-cliques.tex) ([PDF on Zenodo](https://zenodo.org/records/25209640/files/degree-five-oriented-cliques.pdf?download=1)).
+
 Aafi Khan Malek, independent researcher
 
 ## Statement and scope
 
-Dybizbański, Ochem, Pinlou, and Szepietowski showed that the maximum order of an oriented clique with maximum degree five is between 16 and 18 (Corollary 25 of *Oriented cliques and colorings of graphs with low maximum degree*, Discrete Mathematics 343 (2020), 111829, [DOI](https://doi.org/10.1016/j.disc.2020.111829), [full text](https://www.lirmm.fr/~pinlou/pdf/dops20.pdf)). We exclude order 18 and hence reduce this range to 16–17. This does not decide existence at order 17, nor does it bound the oriented chromatic number of arbitrary graphs by 17.
+Dybizbański, Ochem, Pinlou, and Szepietowski showed that the maximum order of an oriented clique with maximum degree five is between 16 and 18 (Corollary 25 of *Oriented cliques and colorings of graphs with low maximum degree*, Discrete Mathematics 343 (2020), 111829, [DOI](https://doi.org/10.1016/j.disc.2020.111829), [full text](https://www.lirmm.fr/~pinlou/pdf/dops20.pdf)). Here we exclude order 18, which reduces the range to 16–17. Order 17 is excluded by the separate computer-assisted proof described in the [order-17 notes](order17/README.md) and the [full manuscript](degree-five-oriented-cliques.tex). Neither result bounds the oriented chromatic number of arbitrary graphs.
 
 An oriented graph has neither loops nor opposite arcs. It is an oriented clique if every distinct unordered pair of vertices is joined by a directed path of length one or two in at least one direction. Degrees here are total degrees, not just outdegrees.
 

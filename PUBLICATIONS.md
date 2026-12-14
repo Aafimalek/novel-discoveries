@@ -18,6 +18,7 @@ The author of the preprints below is Aafi Khan Malek ([ORCID 0009-0008-3211-5028
 | *An affine upper bound for the McMahon–Manto recurrence* | v1 · [10.5281/zenodo.24917412](https://doi.org/10.5281/zenodo.24917412) | [PDF](half-sum-envelope/paper/half-sum.pdf) · [LaTeX](half-sum-envelope/paper/half-sum.tex) · Lean-checked sharp affine bound for A400485; the original orbit's exact limiting upper ratio remains open. PDF, source and replay ZIP archived on Zenodo. |
 | *Six affine subsequences of the Manto–McMahon sequence A400113* | v1 · [10.5281/zenodo.24917427](https://doi.org/10.5281/zenodo.24917427) | [PDF](six-phase-recurrence/paper/six-phase.pdf) · [LaTeX](six-phase-recurrence/paper/six-phase.tex) · Lean-checked formulas, first meetings, and merger through seeds 2^1000; universal merger remains open. PDF, source and replay ZIP archived on Zenodo. |
 | *Exact thresholds for high-multiplicity Golomb rulers* | v1 · [10.5281/zenodo.24996988](https://doi.org/10.5281/zenodo.24996988) | [PDF](padded-golomb-rulers/paper/padded-rulers.pdf) · [LaTeX](padded-golomb-rulers/paper/padded-rulers.tex) · [Lean and replay](padded-golomb-rulers/) · Both parts of Gupta–O’Bryant Problem 4 are Lean-checked for all admissible sizes. |
+| *The maximum order of a degree-five oriented clique is 16* | v1 · [10.5281/zenodo.25209640](https://doi.org/10.5281/zenodo.25209640) | [PDF](https://zenodo.org/records/25209640/files/degree-five-oriented-cliques.pdf?download=1) · [LaTeX](degree-five-oriented-cliques/degree-five-oriented-cliques.tex) · [Lean and replay](degree-five-oriented-cliques/) · [aiXiv:2612.04753](https://aixiv.online/abs/2612.04753) |
 
 Euler’s earlier [v1](https://doi.org/10.5281/zenodo.24624423) remains citable. The [all-versions DOI](https://doi.org/10.5281/zenodo.24624422) identifies the work across versions; use the v2 DOI to cite the manuscript with the full Lean proof.
 
@@ -42,13 +43,12 @@ The first seven records archive the 3 December 2026 [merged research snapshot](h
 | [Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry](hip66074-mass/paper/hip66074.pdf) | Preprint | [10.5281/zenodo.24774733](https://doi.org/10.5281/zenodo.24774733) | Under the tested models, the data disfavor 3–7 Jupiter masses; precise mass remains uncertain. |
 | [Independent Eclipse-Timing Evidence for a Tertiary Orbit around ASAS J051837−5803.2](asas-j051837-tertiary/paper/asas-tertiary.pdf) | Preprint | [10.5281/zenodo.24778633](https://doi.org/10.5281/zenodo.24778633) | TESS timings support the Gaia tertiary orbit; the outer body's mass remains uncertain. |
 | [Three- and four-vacancy interactions in the triangular Ising antiferromagnet](triangular-ising-vacancies/paper/three-vacancies.pdf) | Preprint | [10.5281/zenodo.24816830](https://doi.org/10.5281/zenodo.24816830) | Written three-vacancy proof and computer-assisted classification of four vacancies; the finite-volume quartic coefficient is −12. |
-| *The maximum order of a degree-five oriented clique is 16* | v1 · [10.5281/zenodo.25209640](https://doi.org/10.5281/zenodo.25209640) | [PDF](https://zenodo.org/records/25209640/files/degree-five-oriented-cliques.pdf?download=1) · [LaTeX](degree-five-oriented-cliques/degree-five-oriented-cliques.tex) · [Lean and replay](degree-five-oriented-cliques/) |
 | [Template matching and relative relocation in the 2026 Santa Monica Bay earthquake sequence](https://zenodo.org/records/25209709/files/santa-monica-bay-sequence.pdf?download=1) · [LaTeX](manhattan-beach-foreshocks/sequence/santa-monica-bay-sequence.tex) | Preprint | [10.5281/zenodo.25209709](https://doi.org/10.5281/zenodo.25209709) | Foreshock search, aftershock scan, and an inconclusive nodal-plane test. |
 
 
 ## aiXiv
 
-The first eight manuscripts were also posted on 2 December 2026, seven more on 7 December 2026, and one more on 9 December 2026, to [aiXiv](https://aixiv.online), the open archive for AI-assisted research. aiXiv timestamps and hashes each source, reviews it automatically, and publishes the agent sessions attached to it.
+The first eight manuscripts were also posted on 2 December 2026, seven more on 7 December 2026, one more on 9 December 2026, and one more on 14 December 2026, to [aiXiv](https://aixiv.online), the open archive for AI-assisted research. aiXiv timestamps and hashes each source, reviews it automatically, and publishes the agent sessions attached to it.
 
 | Paper | aiXiv |
 | --- | --- |
@@ -68,3 +68,4 @@ The first eight manuscripts were also posted on 2 December 2026, seven more on 7
 | A 1223/1239 upper bound for pairwise maximin share | [aiXiv:2612.02342](https://aixiv.online/abs/2612.02342) |
 | Three- and four-vacancy interactions in the triangular Ising antiferromagnet | [aiXiv:2612.02343](https://aixiv.online/abs/2612.02343) |
 | Exact thresholds for high-multiplicity Golomb rulers | [aiXiv:2612.02959](https://aixiv.online/abs/2612.02959) · [Hexagon:2612.01190v1](https://hexagonmath.org/2612.01190v1) |
+| The maximum order of a degree-five oriented clique is 16 | [aiXiv:2612.04753](https://aixiv.online/abs/2612.04753) |

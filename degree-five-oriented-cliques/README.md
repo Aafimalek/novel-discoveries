@@ -4,6 +4,8 @@
 
 The previous bounds are Corollary 25 of Dybizbański, Ochem, Pinlou and Szepietowski, *Oriented cliques and colorings of graphs with low maximum degree*, Discrete Mathematics 343 (2020), 111829 ([DOI](https://doi.org/10.1016/j.disc.2020.111829), [full text](https://www.lirmm.fr/~pinlou/pdf/dops20.pdf)). The oriented-colouring reference page maintained by Éric Sopena also reports the range 16–18.
 
+The [manuscript](degree-five-oriented-cliques.tex) ([PDF](https://zenodo.org/records/25209640/files/degree-five-oriented-cliques.pdf?download=1), [Zenodo DOI](https://doi.org/10.5281/zenodo.25209640)) presents both exclusions.
+
 The [first proof](paper.md) rules out order 18. Equality at 18 forces every pair to be reached exactly once. A weighted double count then splits the vertices into two directed 9-cycles. Their cross-arcs must satisfy two incompatible requirements.
 
 To exclude order 17, [`order17_ledger_sat`](Order17Ledger.lean) proves that any candidate falls under one of 253 cases and yields a satisfying assignment for at least one of 299 generated CNFs. [`Upper16.lean`](order17/profile/Upper16.lean) combines the 299 indexed refutations with this reduction. The [axiom audit](order17/profile/Upper16.audit.txt) for `DegreeFiveOClique.upper16` lists only `propext`, `Classical.choice` and `Quot.sound`.
