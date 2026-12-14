@@ -1,0 +1,266 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.9in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The maximum order of a degree-five oriented clique is 16},
+  pdfauthor={Aafi Khan Malek · Independent researcher},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The maximum order of a degree-five oriented clique is 16}
+\author{Aafi Khan Malek · Independent researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+The largest oriented clique with maximum total degree at most five has
+16 vertices. This determines the exact value in the range 16--18 given
+by Dybizbański, Ochem, Pinlou and Szepietowski. A direct counting and
+structure argument excludes order 18. A finite reduction excludes order
+17: Lean 4 verifies the reduction from an arbitrary candidate graph to a
+ledger of 299 Boolean formulas, verifies a refutation of every indexed
+formula, and combines those refutations into the graph theorem. The
+lower bound is a previously published construction, also checked in
+Lean. This result concerns oriented cliques, not the oriented chromatic
+number of all degree-five graphs.
+
+\section{1. Statement and prior bound}\label{statement-and-prior-bound}
+
+An oriented graph has no loops and at most one arc between each
+unordered pair. It is an \emph{oriented clique} if each pair of distinct
+vertices is linked, in one direction or the other, by a directed path of
+length at most two. We use the sum of indegree and outdegree as the
+degree.
+
+\textbf{Theorem.} Every finite oriented clique of maximum total degree
+at most five has at most 16 vertices, and there is such a clique with 16
+vertices.
+
+Corollary 25 of Dybizbański et al.~{[}1{]} gives the prior range 16--18.
+The 16-vertex witness in {[}1{]} provides the lower bound; the
+formalization uses that witness, not a new construction. The upper bound
+is the conjunction of the order-18 argument and the order-17 exclusion
+below.
+
+\section{2. The counting bound and the order-18
+obstruction}\label{the-counting-bound-and-the-order-18-obstruction}
+
+\subsection{Saturation}\label{saturation}
+
+Write \(d^-(v),d^+(v)\) for the in- and outdegrees. If the order is
+\(n\), there are \(\binom n2\) pairs to be joined. The number of arcs
+plus the number of directed two-paths is \[
+\sum_v \bigl((d^-(v)+d^+(v))/2+d^-(v)d^+(v)\bigr)\le 17n/2.
+\] The maximum summand occurs only at degree splits \((2,3)\) and
+\((3,2)\). Thus \(n\le18\). If \(n=18\), every vertex has one of those
+splits and every pair has exactly one connecting arc or directed
+two-path. Two-paths with coincident endpoints are impossible because
+opposite arcs are forbidden. The number of outdegree-three vertices
+equals the number of outdegree-two vertices, because total indegree
+equals total outdegree. Denote these two sets by \(P,N\); each has nine
+vertices.
+
+\subsection{The two type classes are directed
+9-cycles}\label{the-two-type-classes-are-directed-9-cycles}
+
+Fix a vertex \(v\). There are 12 directed two-paths with endpoint \(v\):
+five other vertices are adjacent to \(v\), and each of the remaining 12
+must be reached by exactly one such path. Counting the two-paths by
+their middles yields \[
+12=\sum_{v\to u}d^+(u)+\sum_{u\to v}d^-(u)
+  =10+|N^+(v)\cap P|+|N^-(v)\cap N|.
+\] For \(v\in P\), the last two counts add to \(2+d_P^+(v)-d_P^-(v)\),
+so \(d_P^+=d_P^-\); for \(v\in N\) the same reasoning gives
+\(d_N^+=d_N^-\). Let \(s(v)\) be this common internal in- and outdegree.
+Let \(e\) be the number of internal arcs on \(P\), which equals the
+number on \(N\) by counting total degree on each side: both sides have
+total degree 45 and see the same crossing arcs.
+
+Count the unordered pairs within \(P\) by their unique connection. There
+are \(e\) arcs, \(\sum_{v\in P}s(v)^2\) two-paths with a middle in
+\(P\), and \(\sum_{v\in N}(2-s(v))(3-s(v))\) two-paths with a middle in
+\(N\). Thus \[
+36=e+54-5e+\sum_v s(v)^2.
+\] Consequently \(\sum_v(s(v)-1)^2=(4e-18)-4e+18=0\), so \(s(v)=1\)
+everywhere. In either type class, the oriented graph is therefore a
+disjoint union of directed cycles. Length 3 is impossible because an
+adjacent pair also has a directed two-path. Length 4 is impossible
+because each opposite pair has two directed two-paths. Lengths 1 and 2
+are forbidden by definition. A partition of nine into lengths at least
+five has only one part. Each type class is one directed 9-cycle.
+
+\subsection{The last obstruction}\label{the-last-obstruction}
+
+Number \(P\) around its directed cycle, using subscripts modulo 9. Each
+\(N\) vertex has one outgoing arc to \(P\), and each \(P\) vertex has
+one incoming arc from \(N\); label \(N_i\) so that \(N_i\to P_i\). Write
+\(B_{ij}=1\) if \(P_i\to N_j\).
+
+For a pair \(P_i,P_j\), the connections through \(N\) have indicators
+\(B_{ij}\) and \(B_{ji}\). Therefore \(B_{ij}+B_{ji}=0\) for cyclic
+distance one or two, and is 1 for cyclic distance three or four. For
+\(N_i,N_j\) the connections through \(P\) have the \textbf{same}
+indicators. Consequently the squares of the two undirected 9-cycles
+coincide on the same set of labels.
+
+In the square of the standard 9-cycle, adjacent labels at cycle distance
+one have two common neighbors, whereas labels at cycle distance two have
+one common neighbor. Any adjacent pair in another 9-cycle has two common
+neighbors in that cycle's square. Therefore the undirected \(N\)-cycle
+can only use edges of the undirected \(P\)-cycle, and must be that
+cycle. Its orientation is either forward or reverse.
+
+If forward, \(N_i\to N_{i+1}\to P_{i+1}\) and \(N_i\to P_i\to P_{i+1}\)
+duplicate a connection, impossible. Thus \(N_i\to N_{i-1}\).
+
+Now the pair \(P_i,N_{i+2}\) cannot have an arc or a directed two-path
+from \(N_{i+2}\) to \(P_i\), by the matching and the two internal
+cycles. A two-path from \(P_i\) through \(P_{i+1}\) is excluded because
+\(B_{i+1,i+2}=0\). Its only possible connection is through \(N_{i+3}\),
+so \(B_{i,i+3}=1\). Similarly for \(P_i,N_{i-2}\) the only possible
+connection is through \(P_{i+1}\), so \(B_{i+1,i-2}=1\). Substituting
+\(i+2\) for \(i\) in the latter gives \(B_{i+3,i}=1\). These two entries
+are forbidden together by the uniqueness of the connection between
+\(P_i\) and \(P_{i+3}\). This contradiction rules out order 18.
+
+\section{3. The order-17 exclusion}\label{the-order-17-exclusion}
+
+This part is a computer-assisted proof. The Lean code is the complete
+specification of the finite reduction and certificate checks. The
+outline below explains how the theorem follows from those checks.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{From an arbitrary graph to one of 253 anchor patterns.} The
+  formal reduction normalizes an anchor and its local neighbourhood and
+  partitions the admissible local data by degree and adjacency patterns.
+  It keeps the original graph as a witness to satisfiability through the
+  normalization. The patterns are not assumed exhaustive from an
+  external enumerator: the coverage needed by the deduction is proved in
+  Lean.
+\item
+  \textbf{From the patterns to a ledger of 299 formulas.} A formula
+  records an orientation and constraints including the degree bound and
+  the directed path coverage of every pair. Some patterns are discharged
+  directly; others use further counted path constraints or splits, with
+  coverage and symmetry proved in Lean. The exact ledger contains 147
+  unit, 40 base, 18 strengthened, 52 pilot, 26 cube, and 16 final
+  entries. The key theorem, \texttt{order17\_ledger\_sat} in
+  \texttt{Order17Ledger.lean}, says that an arbitrary 17-vertex
+  candidate yields a satisfying assignment to at least one formula
+  \textbf{in Lean's own ledger}.
+\item
+  \textbf{Refuting those formulas, not merely matching their filenames.}
+  A SAT solver supplies LRAT certificates. The transport into Lean
+  tracks the original assertions, their compilation to CNF, and the
+  concrete clauses used by the certificate. For each index \(i\), Lean
+  checks a theorem of type \texttt{Refuted\ i}, referring to the formula
+  at position \(i\) in the ledger. The replay constructs proofs of the
+  reverse-unit-propagation steps needed to derive the empty clause. File
+  digests aid reproducibility but are not premises of the graph theorem.
+\item
+  \textbf{Assembly.} Importing the 299 indexed refutations discharges
+  the exhaustivity reduction's unsatisfiability premise.
+  \texttt{DegreeFiveOClique.no\_order17} follows. Combining it with the
+  order-18 obstruction and the counting bound gives
+  \texttt{DegreeFiveOClique.upper16}, for an arbitrary finite vertex
+  type. The verified 16-vertex witness then gives
+  \texttt{DegreeFiveOClique.maximum16}.
+\end{enumerate}
+
+The end-to-end audit lists only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound} for \texttt{upper16}.
+The proof does not need the solver to be trusted: the kernel checks the
+deductions entered as proofs. Running the default Lake build does not
+replay this full result.
+
+\section{4. Evidence and reproduction}\label{evidence-and-reproduction}
+
+The
+\href{https://github.com/Aafimalek/novel-discoveries/tree/8d7190c1efa91ef7e6ed9891132d5da11e6a1990/degree-five-oriented-cliques}{pinned
+source and proof ledger} contain Lean sources, scripts, evidence indices
+and a smaller smoke test. The
+\href{https://github.com/Aafimalek/novel-discoveries/blob/8d7190c1efa91ef7e6ed9891132d5da11e6a1990/degree-five-oriented-cliques/order17/profile/README.md}{full
+replay instructions} pin Lean 4.19.0. They include an
+artifact-independent route using fresh solver certificates, followed by
+the kernel assembly and audit. The original checked build used a freshly
+rebuilt set of 76 project modules and verified the hashes of 9,078
+generated modules. The full set of compiled proof modules occupied
+approximately 355 GB unpacked; allow additional space for intermediates.
+A conditional assembly test is available but is not a proof of the
+theorem.
+
+The accompanying source archive excludes the bulky compiled caches and
+is not a claim of a new independent full replay. The public branch
+records the audited source and output. This manuscript is a preprint; it
+has not been independently peer-reviewed.
+
+\textbf{AI assistance.} The proof development and formalization were
+prepared with OpenAI assistance at Aafi Khan Malek's direction. ORCID:
+\href{https://orcid.org/0009-0008-3211-5028}{0009-0008-3211-5028}.
+
+\section{References}\label{references}
+
+{[}1{]} J. Dybizbański, P. Ochem, A. Pinlou and A. Szepietowski,
+\emph{Oriented cliques and colorings of graphs with low maximum degree},
+Discrete Mathematics \textbf{343} (2020), 111829.
+\href{https://doi.org/10.1016/j.disc.2020.111829}{doi:10.1016/j.disc.2020.111829}.
+
+\end{document}
