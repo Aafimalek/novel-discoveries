@@ -1,0 +1,71 @@
+Windows / Python 3.13.17 / curl 8.23.0 / NumPy 2.5.5 / h5py 3.16.0
+python replay.py <cache> --spectra
+Standard output, with the external input directory abbreviated above.
+
+PASS: decimal reconstruction grouped by event ID
+events sources up down
+curvature >= -inf: 165 35 20 143 target up/total 15 56
+curvature >= 25: 159 33 19 140 target up/total 14 53
+curvature >= 35: 152 33 19 133 target up/total 14 51
+curvature >= 50: 142 33 17 125 target up/total 12 45
+curvature >= 70: 124 32 11 113 target up/total 9 39
+curvature >= 90: 94 29 9 85 target up/total 9 34
+curvature >= 100: 90 28 9 81 target up/total 9 34
+curvature >= 110: 84 26 9 75 target up/total 9 31
+curvature >= 125: 72 24 6 66 target up/total 6 27
+curvature >= 150: 50 18 4 46 target up/total 4 20
+primary target 34 1 9 25 others 56 27 0 56
+interior target 34 1 9 25 others 55 26 0 55
+doublets target 21 1 8 13 others 31 20 0 31
+gap < 30 ms target 22 1 5 17 others 49 25 0 49
+gap >= 15 ms target 25 1 8 17 others 25 16 0 25
+abs shift >= 20 MHz target 26 1 5 21 others 50 26 0 50
+scattering field zero target 22 1 6 16 others 37 24 0 37
+S/N >= 30 target 25 1 7 18 others 43 22 0 43
+including flags 104 29 10 94 Counter({'FRB20220912A': 10})
+other events since 20220912 3
+apparent singles 33 33 4 29
+prefix 9 4.343162655103234e-05
+conditional pooled 7.4266999e-05
+conditional epoch 0.42162162
+conditional delay 0.00033292417
+conditional delay and band 0.00071770335
+conditional delay and doublet 0.0011997806
+minimum |DM shift| / DM error among rises 53.52
+Nancay rows, fitted, positive, negative 696 198 1 197
+FRB20220912A: up down |median up| |median down| fastest consecutive drops max up
+all 15 41 0.8004 3.1915 25 2.24821
+doublets 11 25 0.8004 3.0274 14 2.24821
+interior 14 40 0.6627 3.1094 24 2.24821
+abs shift >= 20 MHz 10 34 1.0837 4.3731 24 2.24821
+gap < 30 ms 7 27 0.9503 4.8457 19 2.24821
+5-60 ms 11 33 0.9503 3.9682 21 2.24821
+S/N >= 30 11 22 0.8004 2.5195 12 2.24821
+zero scattering 10 31 0.4545 4.6124 26 1.25587
+narrow 9 25 0.4951 3.0274 16 2.24821
+2022 10 29 0.931 3.204 18 2.23253
+2023 5 12 0.4139 3.1094 7 2.24821
+DM margin > 3 15 40 0.8004 3.1094 24 2.24821
+DM margin > 10 15 36 0.8004 2.5591 20 2.24821
+including flags 16 50 0.6627 3.1977 30 2.24821
+highest S/N per date 13 29 0.5251 2.7521 17 2.24821
+full exact slower-rise rank tail 0.00014725617
+one per date exact slower-rise rank tail 0.00037715409
+Smallest DM margin FRB20221206A 1.222
+Fast subset dates 21
+PASS: fastest 25 of 56 are all downward
+PASS: 9 of 9 positive endpoint shifts from FRB20220912A
+PASS: events.csv reproduced byte for byte
+source, fitted sign, n, positive full, short, long, both parities positive
+FRB20220912A up 15 12 12 13 12
+FRB20220912A down 41 3 2 2 1
+others up 0 0 0 0 0
+others down 56 1 1 1 0
+Fastest 25 n, positive full/short/long 25 0 0 0
+Narrow rises n, positive full/short/long 9 8 8 9
+All rises >=20 MHz n, positive full/short/long 10 9 9 9
+Disagreements: FRB20211119D, FRB20221012C, FRB20221014D, FRB20221030C, FRB20221129A, FRB20221129B, FRB20230329C
+Fast disagreements: []
+Concordant: 105 of 112
+PASS: spectra.csv reproduced byte for byte
+PASS: rates.svg reproduced byte for byte

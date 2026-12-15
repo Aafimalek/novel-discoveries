@@ -1,0 +1,48 @@
+name: FRB endpoint measurements
+on:
+  pull_request:
+    paths:
+      - 'frb-frequency-reversals/**'
+      - '.github/workflows/frb-frequency-reversals.yml'
+  workflow_dispatch:
+    inputs:
+      spectra:
+        description: 'Also fetch and check all 112 dynamic spectra'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: frb-frequency-reversals
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - working-directory: frb-frequency-reversals
+        run: |
+          sha256sum -c SHA256SUMS
+          python replay.py data
+          python -m pip install -r requirements.txt
+          python channels.py
+  spectra:
+    if: github.event_name == 'workflow_dispatch' && inputs.spectra
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: frb-frequency-reversals
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - working-directory: frb-frequency-reversals
+        run: |
+          python -m pip install -r requirements.txt
+          python replay.py "$RUNNER_TEMP/frb" --spectra

@@ -1,0 +1,113 @@
+\documentclass[twocolumn]{aastex701}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\newcommand{\kms}{\mathrm{km\,s^{-1}}}
+\newcommand{\Ms}{M_{\odot}}
+\newcommand{\rate}{\mathrm{MHz\,ms^{-1}}}
+\newcommand{\source}{FRB~20220912A}
+\shortauthors{Malek}
+\setlength{\emergencystretch}{1em}
+\shorttitle{Frequency ordering in FRB 20220912A}
+\begin{document}
+\title{The 25 fastest endpoint frequency changes in a CHIME sample of FRB 20220912A are downward}
+\author[0009-0008-3211-5028]{Aafi Khan Malek}
+\affiliation{Independent researcher}
+\email{aafimalek2032@gmail.com}
+\begin{abstract}
+We test whether the direction of a frequency change within a burst depends on its magnitude per unit time. Among 56 eligible multicomponent bursts of \source{} in CHIME/FRB Catalog 2, 41 fall and 15 rise in fitted peak frequency from first to last component. The 25 largest absolute endpoint rates all fall, spanning 21 observing dates. Median magnitudes are 3.19 and 0.80 $\rate$ for falls and rises, respectively. An independent measurement of relative spectral weight on the same intensity data agrees in direction for all 25 fastest events across three window choices. Dispersion uncertainty affects individual rates. The pattern is exploratory and concerns the order of fitted components, which may be distinct pulses.
+\end{abstract}
+\keywords{Fast radio bursts --- Radio transient sources --- Radio spectroscopy}
+
+\section{Motivation}
+Downward frequency evolution is familiar in repeating fast radio bursts. Allen Telescope Array observations of \source{} show downward drift \citep{ata}. Bursts also exhibit a variety of time--frequency morphologies \citep{voltage}. Here we hold the source fixed and ask whether rises and falls occupy similar parts of the distribution of absolute endpoint rates. Conditioning on the direction counts separates this question from the overall excess of falls.
+
+\section{Event selection and statistic}
+We use release 20251231 of CHIME/FRB Catalog 2 \citep{cat}. Grouping 4539 bursts by name gives 340 events with at least two fitted components. We select the exact repeater identifier and reject an event if any component has the exclusion or sidelobe flag. Of 66 multicomponent target events, 56 remain. We sort by the catalog time at 400 MHz and measure
+\begin{equation}
+ r=\frac{\nu_{\rm last}-\nu_{\rm first}}
+ {86400000\,(t_{\rm last}-t_{\rm first})},
+\end{equation}
+where the $\nu$ values are fitted peak frequencies in MHz and the $t$ values are modified Julian dates. A long quiet interval contributes to the denominator. The statistic requires neither a linear track nor emission at intermediate frequencies.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.122cm,y=1.24cm,font=\footnotesize]
+\foreach \x in {1,10,20,30,40,50,56}{\draw (\x,-1.5)--++(0,-.05) node[below]{\x};}
+\foreach \y/\lab in {-1/0.1,0/1,1/10}{\draw[gray!35] (0,\y)--(57,\y);\node[left] at (0,\y){\lab};}
+\draw (0,1.65)--(0,-1.5)--(57,-1.5);
+\draw[dashed,gray] (25.5,-1.5)--(25.5,1.65);
+\foreach \x/\r in {1/-29.6159,2/-17.9238,3/-11.6202,4/-10.3596,5/-9.0783,6/-7.0633,7/-7.0092,8/-6.1251,9/-5.6788,10/-5.3813,11/-5.3019,12/-5.2166,13/-5.1842,14/-5.06,15/-4.8457,16/-4.6468,17/-4.6124,18/-4.1338,19/-3.9682,20/-3.204,21/-3.1915,22/-3.0274,23/-2.7521,24/-2.3661,25/-2.2869,26/2.2482,27/2.2325,28/2.1975,29/-2.1129,30/2.0092,31/-2.001,32/-1.7845,33/-1.6719,34/-1.5863,35/-1.4729,36/-1.3088,37/-1.285,38/1.2559,39/-1.0763,40/0.9503,41/0.9116,42/0.8004,43/-0.6781,44/0.5251,45/0.4951,46/-0.4414,47/0.4139,48/-0.3162,49/0.2958,50/-0.2592,51/0.2477,52/-0.1725,53/0.104,54/-0.1017,55/0.0863,56/-0.0403}{
+\pgfmathsetmacro{\yy}{ln(abs(\r))/ln(10)}
+\ifdim\r pt<0pt
+\fill[blue!65!black] (\x,\yy) circle (1.35pt);
+\else
+\draw[red!75!black,thick] (\x,\yy) circle (1.65pt);
+\fi}
+\node at (28,-2.08){Rank from fastest to slowest};
+\node[rotate=90] at (-7,0){$|r|$ ($\rate$)};
+\node at (42,1.25){\textcolor{blue!65!black}{$\bullet$} Fall \quad \textcolor{red!75!black}{$\circ$} Rise};
+\end{tikzpicture}
+\caption{All 56 endpoint rates in descending order of magnitude on a logarithmic vertical scale. The dashed line precedes the fastest rise. Its position was chosen after inspecting the sample.}\label{fig:rank}
+\end{figure}
+
+\section{Within-source comparison}
+The fastest rise is $2.2482\,\rate$. All 25 faster events fall (Figure~\ref{fig:rank}). The slowest of these falls has magnitude $2.2869\,\rate$. Their small separation cautions against interpreting the boundary as a physical threshold.
+
+We also compare the full distributions. Let $S$ be the sum of the ascending absolute-rate ranks assigned to the 15 rises. If signs are exchangeable conditional on the counts, each set of 15 ranks is equally likely. We count subsets with the recurrence
+\begin{equation}
+ D_j(k,s)=D_{j-1}(k,s)+D_{j-1}(k-1,s-j),
+\end{equation}
+starting with $D_0(0,0)=1$ and zero elsewhere. Summing $D_{56}(15,s)$ through the observed $S$ and dividing by ${56 \choose 15}$ gives a one-sided fraction of 0.0001473. Restricting to the highest fit signal-to-noise ratio per date gives 0.0003772. Dates can share observing conditions and source states. We explored other timing, curvature, width and frequency statistics before reporting this result. These conditional fractions carry no correction for that exploration.
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity to event selection\label{tab:cuts}}
+\begin{tabular}{lrrrrr}
+\toprule
+Selection & $N_+$ & $N_-$ & $M_+$ & $M_-$ & $L$\\
+\midrule
+Primary &15&41&0.80&3.19&25\\
+One per date &13&29&0.53&2.75&17\\
+Two components &11&25&0.80&3.03&14\\
+$|\Delta\nu|\ge20$ MHz &10&34&1.08&4.37&24\\
+Gap 5--60 ms &11&33&0.95&3.97&21\\
+Include flagged &16&50&0.66&3.20&30\\
+2022 &10&29&0.93&3.20&18\\
+2023 &5&12&0.41&3.11&7\\
+\bottomrule
+\end{tabular}
+\tablecomments{Plus and minus denote rises and falls. $M$ is median $|r|$ in $\rate$. $L$ counts falls faster than the fastest rise. Each selection varies the primary sample separately.}
+\end{table}
+
+The direction of the median difference persists under the cuts in Table~\ref{tab:cuts}. A separate sensitivity test changes the dispersion measure until the endpoint lag vanishes at the fitted frequencies. The fastest event, FRB 20221206A, requires a shift of only 1.22 quoted errors. Requiring more than three or ten errors leaves runs of 24 or 20 falls, respectively. This test fixes the peaks. Refitting the components at each trial dispersion measure could change both their identities and their times.
+
+\section{A check using measured intensity}
+We read the measured Stokes $I$ spectra for the 56 target events and 56 comparison bursts. For each endpoint, integrate within 1.5 fitted widths of its time, with a minimum half-window of 1 ms and a maximum of 49\% of the gap. Use channels valid across both windows. For early and late sums $E_i$ and $L_i$ in increasing frequency order, compute
+\begin{equation}
+ C=\sum_{i<j}(E_iL_j-E_jL_i).
+\end{equation}
+A positive sign indicates a shift of weight toward higher frequencies. Scaling either pulse by a positive constant preserves the sign. Proportional noiseless spectra give zero. No fitted peak enters the channel selection. The test shares the catalog timing, masks and dispersion treatment.
+
+The sign agrees with the fitted ordering for 105 of 112 events. Among the target bursts, 12 of 15 rises and 38 of 41 falls agree. All 25 fastest drops have $C<0$ using one, 1.5 and two fitted widths. The seven discrepancies across both samples are FRB 20211119D, 20221012C, 20221014D, 20221030C, 20221129A, 20221129B and 20230329C. Band truncation, scattering, overlap and noise may separate the direction of a peak shift from that of the integrated weight.
+
+\section{Limits on interpretation}
+For an exploratory comparison across repeaters we require spectral running at most $-100$ at both endpoints. This leaves 90 bursts from 28 sources. All nine rises belong to \source{}, which also contributes 25 falls. Only three of the other 56 events occurred on or after 2022 September 12. Under exchangeable signs the fraction placing all rises on any one source is 0.0000743. Conditioning also on counts before and after that date raises it to 0.422. The apparent concentration is confounded by observing epoch.
+
+In a separate Nan\c{c}ay data set \citep{nancy}, the corrected drift column contains 197 negative entries, one positive entry and 498 missing entries. The frequency band and drift estimator differ. These counts cannot replicate the endpoint ranking.
+
+The fastest changes could preferentially join physically related components while widely separated pulses have less ordered frequencies. Detection and decomposition could also select the observed pattern. A prospective test would freeze the primary selection, compare the two directional medians on new events and repeat with one burst per date. It would avoid fitting a new threshold to the validation sample.
+
+\section{Data availability}
+The \href{https://github.com/Aafimalek/novel-discoveries/pull/47}{reproduction package} includes the two source tables, 340 event summaries, per-channel endpoint sums for three gates, hashes and retrieval code for 112 original spectra. With the pinned requirements installed, run \texttt{python replay.py data} and \texttt{python channels.py}. New timing windows require the original CANFAR files.
+
+\begin{acknowledgments}
+We thank the CHIME/FRB and Nan\c{c}ay teams for public data. OpenAI Codex conducted the search, computation and drafting under the author's direction. This exploratory analysis has not been peer reviewed.
+\end{acknowledgments}
+\begin{thebibliography}{}
+\bibitem[CHIME/FRB Collaboration(2025)]{cat} CHIME/FRB Collaboration. 2025, \href{https://doi.org/10.11570/25.0066}{CHIME/FRB Catalog 2}, release 20251231
+\bibitem[Hewitt et al.(2024)]{nancy} Hewitt, D. M., et al. 2024, \href{https://academic.oup.com/mnras/article/534/4/3331/7815195}{MNRAS, 534, 3331}, \href{https://doi.org/10.5281/zenodo.13889738}{data on Zenodo}
+\bibitem[Faber et al.(2024)]{voltage} Faber, J. T., et al. 2024, \href{https://doi.org/10.3847/1538-4357/ad59aa}{ApJ, 974, 274}
+\bibitem[Sheikh et al.(2024)]{ata} Sheikh, S. Z., et al. 2024, \href{https://doi.org/10.1093/mnras/stad3630}{MNRAS, 527, 10425}
+\end{thebibliography}
+\end{document}
