@@ -1,6 +1,6 @@
 # The fastest frequency changes in FRB 20220912A all go down
 
-[Research paper (PDF)](paper/frb-20220912a.pdf) | [Editable source and build instructions](paper/)
+[Research paper (PDF)](paper/frb-20220912a.pdf) | [LaTeX](paper/frb-20220912a.tex) | [Build instructions](paper/)
 
 **Reproducible computation · exploratory radio astronomy**
 
