@@ -1,6 +1,8 @@
-# AASTeX manuscript
+# Wolf 1455 research preprint
 
-[Read the PDF](wolf-1455.pdf) · [Edit the LaTeX source](wolf-1455.tex)
+[Read the PDF](wolf-1455.pdf) · [Edit the LaTeX source](wolf-1455.tex) | [Zenodo metadata](zenodo.md)
+
+Version 1.0 uses a dated preprint header in place of the AASTeX submission banner. The analysis and data link points to the exact research revision used in the paper. The source is self-contained apart from its TeX dependencies.
 
 Build from this directory with AASTeX 7.0.1, booktabs, TikZ and microtype. Run three times to settle the citations and references.
 
