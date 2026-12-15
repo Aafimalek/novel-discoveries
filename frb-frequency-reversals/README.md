@@ -1,5 +1,7 @@
 # The fastest frequency changes in FRB 20220912A all go down
 
+[Research paper (PDF)](paper/frb-20220912a.pdf) | [Editable source and build instructions](paper/)
+
 **Reproducible computation · exploratory radio astronomy**
 
 CHIME recorded bursts from the same source whose components move in opposite directions in radio frequency. The surprising part is how unevenly the directions share the fastest changes. Across 56 eligible multi-component bursts of FRB 20220912A, **the 25 fastest first-to-last changes all fell in frequency**, on 21 different dates. All 15 rises were among the slower 31. The median absolute rate was 3.19 MHz/ms for falls and 0.80 MHz/ms for rises.
