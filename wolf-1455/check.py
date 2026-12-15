@@ -190,7 +190,7 @@ def check_short(data, result, short):
 
 
 def photometry():
-    for file in sorted(ROOT.glob("*.fits")):
+    for file in sorted(ROOT.glob("tess*.fits")):
         with fits.open(file) as hd:
             z = hd[1].data
             t, x = z["TIME"], z["PDCSAP_FLUX"]

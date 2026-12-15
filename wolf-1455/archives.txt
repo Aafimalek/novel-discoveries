@@ -1,0 +1,20 @@
+hires.csv 0
+kpf.csv 0
+nirspec.csv 0
+nirc2.csv 0
+osiris.csv 0
+nires.csv 0
+esi.csv 0
+reslamost5.data.csv 0
+reslamost6.ssa_mrs.csv 0
+reslamost6.ssa_lrs.csv 0
+resrave.main.csv 0
+resrave.dr4.csv 0
+dr19apogeeStar.csv 0
+dr19apogeeVisit.csv 0
+sdss.csv 0
+eso_raw.csv 0
+esoobs.csv 0
+cadcobs.csv 10 timeseries
+irsaobs.csv 1 cube
+Archive search complete. Footprints, epochs, access and table selections limit coverage.

@@ -1,0 +1,25 @@
+NGTS 194551 epochs, 94329 unflagged, last HJD=2457499.510023
+  clipped=False 94329 points in 136 nights
+NGTS n=1141 peak=2.95604 d power=0.4633 at 2.8078 d=0.0202
+  clipped=True 94310 points in 136 nights
+NGTS n=1141 peak=2.95604 d power=0.4761 at 2.8078 d=0.0228
+  partial n=683 peak=2.94924 d power=0.4484 at 2.8078 d=0.0004
+  partial n=458 peak=2.95647 d power=0.5345 at 2.8078 d=0.1242
+  folded bins min count=22 deepest median deficit=0.372%
+TESS 6 n=14608 peak=1.47935 d power=0.3164 at 2.8078 d=0.0790
+  5x5 A-to-B separation=0.313 pixel, modulation offset along=0.250 across=-0.028 pixel
+  7x7 A-to-B separation=0.313 pixel, modulation offset along=0.301 across=-0.041 pixel
+  ZTF 356114400012566 exposures=5 nights=5 r=0.469 omit one night range=-0.490..0.696
+  ZTF 1401107300016051 available overlaps=0
+TESS 32 n=17604 peak=2.95283 d power=0.8220 at 2.8078 d=0.3873
+  5x5 A-to-B separation=0.329 pixel, modulation offset along=0.095 across=-0.073 pixel
+  7x7 A-to-B separation=0.329 pixel, modulation offset along=0.108 across=-0.077 pixel
+  ZTF 356114400012566 exposures=16 nights=11 r=0.881 omit one night range=0.806..0.904
+  ZTF 1401107300016051 exposures=12 nights=6 r=0.935 omit one night range=0.920..0.970
+TESS 98 SAP_FLUX n=12248 peak=2.94747 d power=0.7020 at 2.8078 d=0.0089
+TESS 98 SYS_RM_FLUX n=12248 peak=2.94747 d power=0.6077 at 2.8078 d=0.0114
+TESS 98 DET_FLUX n=12248 peak=9.80609 d power=0.0112 at 2.8078 d=0.0000
+2MASS 2000-11-26 separation=6.156 arcsec
+05350949-0725306 Ks 7.535 cc_flg ddd
+05350988-0725287 Ks 7.905 cc_flg ddd
+PASS: ground and space photometry recover a roughly 2.95-day cycle.

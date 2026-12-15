@@ -22,7 +22,14 @@ for manifest in ("SHA256SUMS", "data.sha256"):
 
 with tempfile.TemporaryDirectory() as folder:
     destination = Path(folder) / "velocities.csv"
-    for args in [["check.py"], ["spectra.py", str(destination)], ["stress.py"]]:
+    for args in [
+        ["check.py"],
+        ["spectra.py", str(destination)],
+        ["stress.py"],
+        ["archives.py"],
+        ["photometry.py"],
+        ["velocity_audit.py"],
+    ]:
         subprocess.run([sys.executable, "-B", *args], check=True)
     reference, actual = [
         np.loadtxt(f, delimiter=",", skiprows=1)

@@ -3,6 +3,8 @@
 **Reproducible computation · 15 December 2026**
 **System architecture and companion masses remain inconclusive.**
 
+**[Follow-up with NGTS, ZTF, 2MASS and TESS](FOLLOWUP.md)** A roughly 2.95-day brightness cycle recurs across telescopes. A new fit using B alone favors a much larger relative redshift at the disputed Gaia visit. The archive search yielded no independent velocity series for confirmation.
+
 Wolf 1455 (LDS 845) is a known visual double in Orion. Gaia measured a slow wobble in each point of light and a much faster velocity cycle in B. The question here is whether **the source of the 2.81-day signal in B also moves on the 548-day orbit**. If so, B could itself be a close pair orbiting a third body. A separate companion to A would bring the proposed total to five.
 
 The most informative result comes from the individual spectra. Using the shape and timing of B's slow sky orbit improves predictions for two measurements extracted from those spectra. **The published velocity column gives a conflicting result.** All three analyses use the same visits.
@@ -50,7 +52,7 @@ python -m pip install -r requirements.txt
 python replay.py
 ```
 
-The replay checks the [source and output hashes](SHA256SUMS) and [input hashes](data.sha256), runs all three analyses offline, and compares the regenerated [per-visit predictions](velocities.csv) numerically. Its last line is
+The replay checks the [source and output hashes](SHA256SUMS) and [input hashes](data.sha256), runs the analyses offline, and compares the regenerated [per-visit predictions](velocities.csv) numerically. Its last line is
 
 ```text
 PASS: all 24 velocity rows and the three prediction comparisons reproduced.
