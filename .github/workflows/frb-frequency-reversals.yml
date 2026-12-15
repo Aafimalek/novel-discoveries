@@ -27,7 +27,9 @@ jobs:
       - working-directory: frb-frequency-reversals
         run: |
           sha256sum -c SHA256SUMS
-          python replay.py "$RUNNER_TEMP/frb"
+          python replay.py data
+          python -m pip install -r requirements.txt
+          python channels.py
   spectra:
     if: github.event_name == 'workflow_dispatch' && inputs.spectra
     runs-on: ubuntu-latest

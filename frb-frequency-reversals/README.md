@@ -55,7 +55,24 @@ The full-gate sign agrees on **105 of 112** spectra. All 25 fast drops have nega
 
 [Hewitt et al.'s Nançay data](https://doi.org/10.5281/zenodo.13889738) provide a separate comparison for the same source. Of 696 rows, the corrected drift column has 197 negative values and one positive value. The 498 empty entries are omitted. The [Nançay study](https://academic.oup.com/mnras/article/534/4/3331/7815195) uses a different band and drift measurement. It supports the existence of a directional imbalance but cannot independently test this endpoint ranking.
 
-## Reproduce
+## Data available in this PR
+
+The two source tables and the endpoint-channel measurements for all 112 spectra are under [data](data/). Run the following from this folder after installing the pinned requirements. Neither command downloads anything when the supplied files are intact.
+
+```sh
+python replay.py data
+python channels.py
+```
+
+The compact archive preserves channel indices, full-window sample counts and the two endpoint sums per retained channel for each of the three windows. It reproduces [all spectral results](results/spectra.csv) including both interleaved-channel checks. The first command verifies the catalog and comparison rows. The second prints
+
+```text
+PASS: all 112 spectral rows reproduced byte for byte from the archived channel sums.
+```
+
+A different timing or masking choice requires the original HDF5 observations. Their public archive links are constructed in [replay.py](replay.py) and their exact hashes are in [inputs.sha256](inputs.sha256). To rebuild the compact product, run the full replay below and then `python channels.py --build ../frb-cache`. Redistribution of the complete telescope archive is outside this repository. The data remain credited to the [CHIME/FRB Collaboration](https://doi.org/10.11570/25.0066) and [Konijn and Hewitt](https://doi.org/10.5281/zenodo.13889738) under their original terms.
+
+## Reproduce from the upstream archive
 
 Run these commands from this folder with Python 3.13 and curl. Use an external cache directory with at least 2 GB free. For the small catalog check only the first two commands are needed.
 
@@ -66,6 +83,6 @@ python -m pip install -r requirements.txt
 python replay.py ../frb-cache --spectra
 ```
 
-The scripts check downloaded bytes against [inputs.sha256](inputs.sha256), work offline with an intact cache, and compare regenerated tables and the chart byte for byte. [verify.py](verify.py) independently regroups the catalog by event ID with decimal timestamps and checks the exact probability routines against brute force on a tiny example. No random seeds are needed. The CSV and HDF5 inputs stay outside Git. [Replay output](replay.txt) records the local versions and results.
+The scripts check downloaded bytes against [inputs.sha256](inputs.sha256), work offline with an intact cache, and compare regenerated tables and the chart byte for byte. [verify.py](verify.py) independently regroups the catalog by event ID with decimal timestamps and checks the exact probability routines against brute force on a tiny example. No random seeds are needed. The raw HDF5 inputs stay in the external cache. [Replay output](replay.txt) records the local versions and results.
 
 OpenAI Codex did the literature search, data acquisition, analysis, code, figure and writing at Aafi Khan Malek's direction. The observations and published fits belong to their respective research teams. Please cite the CHIME/FRB Collaboration and Hewitt et al. when reusing their data. This result has not been independently peer reviewed.

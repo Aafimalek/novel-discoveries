@@ -16,7 +16,7 @@ def contrast(ends):
     return float(np.sum(np.cumsum(a)*b - np.cumsum(b)*a))
 
 
-def measure(path, p):
+def measure(path, p, export=None):
     with h5py.File(path) as h:
         assert h.attrs["tns_name"] == p.event and h.attrs["is_dedispersed"]
         times = h["index_map/times"][:]
@@ -38,6 +38,11 @@ def measure(path, p):
         gates = np.abs(times[None, :]-centers[:, None]) <= half[:, None]
         assert gates.any(axis=1).all() and not np.any(gates[0] & gates[1]), p.event
         ends = np.column_stack([data[:, g].sum(axis=1) for g in gates])
+        if export is not None:
+            export[p.event + "_" + label] = ends
+            if label == "full":
+                export[p.event + "_channels"] = np.flatnonzero(keep)
+                export[p.event + "_bins"] = gates.sum(axis=1)
         values[label] = round(contrast(ends), 5)
         if label == "full":
             values["early_bins"], values["late_bins"] = gates.sum(axis=1)
