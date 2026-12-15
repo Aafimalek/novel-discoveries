@@ -1,0 +1,6 @@
+controls 64 median pair slope 2.932
+DR 3 3016443153610826240 M_G 7.48 matched 19 median 8.127 excess 0.647 as bright 0
+DR 3 3016443153609702912 M_G 8.226 matched 34 median 8.909 excess 0.683 as bright 1
+DR 4 3016443153610826240 M_G 7.508 matched 19 median 8.121 excess 0.613 as bright 0
+DR 4 3016443153609702912 M_G 8.237 matched 32 median 8.928 excess 0.69 as bright 1
+PASS: both sources are bright at their colors in both Gaia releases.

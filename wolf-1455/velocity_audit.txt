@@ -1,0 +1,18 @@
+Largest published error visit t=2302.093462 published=15.781 sigma=3.996
+Visit offsets relative to each series mean, km/s
+  archive=6.20  bright cores=36.30
+blue offset=31.91 peak=2.8078362 power=0.9603 held-out RMS 4.949 -> 2.660 median scale=1.735
+  Flux SSE archive / constant / fast / both [14.125  15.2426 13.9727 13.7476]
+  At largest-error visit [0.8566 0.7999 0.7726 0.7806]
+red offset=38.54 peak=2.8076628 power=0.9724 held-out RMS 3.736 -> 3.768 median scale=0.751
+  Flux SSE archive / constant / fast / both [16.1869 18.171  16.054  15.9278]
+  At largest-error visit [1.1699 1.047  0.9178 0.9049]
+Ca offset=36.76 peak=2.8076628 power=0.9696 held-out RMS 4.904 -> 2.252 median scale=1.881
+  Flux SSE archive / constant / fast / both [4.6476 6.1127 3.8141 3.3466]
+  At largest-error visit [0.5044 0.2917 0.1687 0.1631]
+full offset=38.50 peak=2.8078362 power=0.9720 held-out RMS 4.756 -> 1.770 median scale=1.824
+  Flux SSE archive / constant / fast / both [37.3048 41.9016 36.1896 35.3845]
+  At largest-error visit [2.6545 2.2592 1.9789 1.9656]
+  Visits improved over archive 18
+  Removing two noisiest [32.0165 37.1761 31.8598 31.1963]
+PASS: four relative-shift estimates favor a larger redshift at the disputed visit.

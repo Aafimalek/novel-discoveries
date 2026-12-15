@@ -1,0 +1,15 @@
+80 Jupiter mass reference = 0.076368 solar
+A IsocLum_A0map catalog lower and upper fields 0.06699168 0.6842542
+B inner FLAME_GSPPHOT catalog lower and upper fields 0.124575555 absent
+B outer MultipleLower catalog lower and upper fields 0.139413 0.14508286
+A lowmass_candidate_hrd_proba 0.0028241132
+No GALAH DR4 matches by ID or spectrum box. No Gaia rvs_two_body_orbit rows.
+A fitted photocenter function 0.0006280 solar, unit velocity K=2.926 km/s
+A assumed primary 0.5550: dark companion 0.06207 solar, K at reference mass 3.546 km/s
+A assumed primary 0.6803: dark companion 0.07075 solar, K at reference mass 3.143 km/s
+A assumed primary 0.7133: dark companion 0.07295 solar, K at reference mass 3.054 km/s
+catalog: K=6.691, omit-group range 4.843..7.162 km/s, implied mass if primary traced 0.1766 solar, implied G light fraction 0.1160
+full: K=7.425, omit-group range 6.435..8.141 km/s, implied mass if primary traced 0.1995 solar, implied G light fraction 0.1374
+outside Ca: K=7.661, omit-group range 5.720..10.696 km/s, implied mass if primary traced 0.2070 solar, implied G light fraction 0.1442
+Ca: K=4.303, omit-group range 3.148..4.651 km/s, implied mass if primary traced 0.1074 solar, implied G light fraction 0.0436
+PASS: the catalog treats B hierarchically. A's catalog bounds straddle 80 Jupiter masses.

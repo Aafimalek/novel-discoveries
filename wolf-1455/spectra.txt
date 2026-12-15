@@ -1,0 +1,25 @@
+18 A + 24 B spectra. 19 B groups. Sky template K=3.038 km/s
+archive equal weights peak=2.8080096 d power=0.90979
+  harmonic=False P=2.8079582 fast K=21.075 scale=-0.575 slow K=1.747 fit RMS=4.363
+  held-out RMS 5.798 -> 6.207  wins=9/19 scale range=-0.911..0.105
+  harmonic=True P=2.8079060 fast K=19.530 scale=-0.466 slow K=1.415 fit RMS=3.179
+  held-out RMS 5.036 -> 5.226  wins=10/19 scale range=-0.699..-0.074
+  phase check: 122/179 shifted templates fit better, best offset=150 deg
+other equal weights peak=2.8076628 d power=0.96120
+  harmonic=False P=2.8076941 fast K=28.610 scale=1.597 slow K=4.851 fit RMS=2.566
+  held-out RMS 4.632 -> 3.494  wins=11/19 scale range=1.264..1.893
+  harmonic=True P=2.8077336 fast K=29.219 scale=1.763 slow K=5.355 fit RMS=2.327
+  held-out RMS 5.422 -> 3.848  wins=13/19 scale range=1.455..1.984
+  phase check: 0/179 shifted templates fit better, best offset=0 deg
+cores equal weights peak=2.8076628 d power=0.96792
+  harmonic=False P=2.8078007 fast K=31.402 scale=1.922 slow K=5.839 fit RMS=1.717
+  held-out RMS 4.813 -> 2.161  wins=14/19 scale range=1.765..2.024
+  harmonic=True P=2.8077975 fast K=31.203 scale=1.950 slow K=5.923 fit RMS=1.673
+  held-out RMS 4.889 -> 2.392  wins=16/19 scale range=1.796..2.274
+  phase check: 6/179 shifted templates fit better, best offset=6 deg
+Correlation between extractions=0.9868
+narrow other held-out RMS 4.538 -> 3.553, median scale=1.481
+narrow cores held-out RMS 4.508 -> 2.125, median scale=1.802
+wide other held-out RMS 4.647 -> 3.553, median scale=1.547
+wide cores held-out RMS 5.149 -> 2.285, median scale=2.065
+PASS: two spectral estimators recover the fast cycle and improve grouped predictions with the sky template.

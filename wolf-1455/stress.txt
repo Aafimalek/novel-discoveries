@@ -1,0 +1,24 @@
+A five chronological blocks. Training periods (d) [386.73 387.05 386.66 386.94 388.02]
+  prediction RMS (mas) orbit, cubic, annual+harmonic [0.0929 1.0828 0.8183]
+B five chronological blocks. Training periods (d) [546.34 548.46 548.13 548.65 548.67]
+  prediction RMS (mas) orbit, cubic, annual+harmonic [0.2463 6.2688 5.0184]
+A archive 16 groups RMS 4.401 -> 2.559 median |K|=6.693 km/s
+A full 16 groups RMS 4.447 -> 3.210 median |K|=2.710 km/s
+A other 16 groups RMS 5.144 -> 4.088 median |K|=5.413 km/s
+A Ca windows 16 groups RMS 1.977 -> 1.505 median |K|=1.932 km/s
+disjoint other RMS 4.550 -> 3.552 median scale 1.496
+disjoint cores RMS 4.813 -> 2.161 median scale 1.932
+archive sigma < 3 archive RMS 3.194 -> 3.129 median scale 0.591
+archive sigma < 3 other RMS 3.692 -> 2.660 median scale 1.415
+archive sigma < 3 cores RMS 4.535 -> 2.063 median scale 1.864
+all archive RMS 5.798 -> 6.207 median scale -0.582
+  control RMS (A orbit, linear, annual sine, annual cosine) [6.08  5.992 5.912 5.983]
+all other RMS 4.632 -> 3.494 median scale 1.606
+  control RMS (A orbit, linear, annual sine, annual cosine) [4.733 4.999 4.997 4.676]
+  circular mass function 0.00681 solar. Minimum masses at 0.4, 0.6 solar [0.123 0.158]
+all cores RMS 4.813 -> 2.161 median scale 1.932
+  control RMS (A orbit, linear, annual sine, annual cosine) [4.886 4.902 5.15  5.069]
+  circular mass function 0.00901 solar. Minimum masses at 0.4, 0.6 solar [0.138 0.176]
+A photocentre function 0.000628 solar. Dark companion at 0.4, 0.6 solar [0.05  0.065]
+B photocentre function 0.003431 solar. Dark companion at 0.4, 0.6 solar [0.094 0.121]
+PASS: orbit predictions beat both sky controls. Disjoint pixels retain the spectral gain.
