@@ -4,18 +4,16 @@
 \usepackage{microtype}
 \newcommand{\kms}{\mathrm{km\,s^{-1}}}
 \newcommand{\Ms}{M_{\odot}}
-\newcommand{\rate}{\mathrm{MHz\,ms^{-1}}}
-\newcommand{\source}{FRB~20220912A}
 \shortauthors{Malek}
 \setlength{\emergencystretch}{1em}
 \shorttitle{The multiplicity of Wolf 1455}
 \begin{document}
-\title{Testing the proposed five-star architecture of Wolf 1455 with Gaia epoch spectra and astrometry}
+\title{Testing the proposed five-star architecture of Wolf 1455 with Gaia spectra, astrometry and six-band photometry}
 \author[0009-0008-3211-5028]{Aafi Khan Malek}
 \affiliation{Independent researcher}
 \email{aafimalek2032@gmail.com}
 \begin{abstract}
-Wolf 1455 is a resolved double for which Gaia DR4 already models one component, B, as a hierarchical triple. We ask whether the fast spectroscopic signal in B shares its slower astrometric motion and whether the companion to A must be stellar. We recover periods of 387.12 d in A and 547.94 and 2.80766 d in B. Adding B's astrometric template to the fast velocity model reduces the held-out root mean square error of the calcium-core shifts from 4.81 to 2.16 $\kms$. The published velocities instead give 5.80 and 6.21 $\kms$. For A a dark companion of $0.071\,\Ms$ fits the photocenter orbit. Interpreting the iteratively aligned spectral amplitudes as primary motion requires additional light from the companion. The available observations support a candidate binary plus triple and leave the stellar census open.
+Gaia DR4 reports two astrometric orbits and a 2.81 d spectroscopic signal in the visual double Wolf 1455. We test the proposed binary plus triple using 42 epoch spectra, 150 astrometric transits and six-band photometry. Two oppositely moving copies of one line pattern reduce held-out squared error for A by 5.17\% relative to a single spectrum. A is 0.61 mag brighter than nearby comparison stars at its color. In B a second pattern follows the opposite phase of the fast cycle, but a stationary third pattern predicts as well as a moving one. The dynamical and photometric mass estimates disagree, especially for B. A luminous companion to A is favored. The wide binding energy and a five-star census remain uncertain.
 \end{abstract}
 \keywords{Multiple stars --- Astrometric binary stars --- Spectroscopic binary stars}
 
@@ -90,10 +88,87 @@ Ca region &4.30&3.15--4.65&0.107&0.044\\
 
 The spectral windows in Table~\ref{tab:a} cover 846.6--869.5 nm, exclude the central 0.6 nm on either side of each triplet line, or retain only the central $\pm0.35$ nm, respectively. The re-extractions use iterative template alignment as for B. All amplitudes in Table~\ref{tab:a} exceed the nominal $3.14\,\kms$ reference for an 80 Jupiter mass body. A separate extraction using the median of unaligned training spectra as the template gives a full-band median fitted amplitude of only $2.71\,\kms$ across 16 folds, below that reference. Thus even the side of the mass boundary depends on the estimator. The large variation between windows precludes a secure dynamical classification. The near-threshold calcium omission result is especially sensitive to the adopted primary mass.
 
+\section{Separating the line patterns}
+\subsection{Models and validation}
+A single shift can follow the centroid of two sets of blended lines. We therefore fit the spectral pixels directly. Following the Fourier approach to spectral disentangling \citep{had}, we resample in $\ln\lambda$ and fit
+\begin{equation}
+ Y_{jt}=\sum_\ell S_{\ell j}\exp(-2\pi i f_j v_{\ell t})+\epsilon_{jt},
+\end{equation}
+where $Y_{jt}$ is Fourier mode $j$ at visit $t$, $S_{\ell j}$ is a rest-frame component, and $f_j$ is frequency in inverse velocity units. We subtract a six-bin Gaussian smooth, taper the ends and suppress pixels within 0.55 nm of each calcium center, restoring full weight by 0.85 nm. We retain positive modes 1--280. The continuum is lost. Line amplitudes and broadband flux fractions need not agree.
+
+For specified velocities we solve complex least squares with a penalty $0.5\sum_{\ell j}|S_{\ell j}|^2$ and optimize the velocities through their orbital amplitudes. We also test a more restrictive model in which the components share a line pattern. This reduces the noise fitted by weak components. It may favor similar spectral types. We compare summed squared residuals over held-out groups without the penalty (Table~\ref{tab:cv}). Across all models we condition on the sky fits. The B models initially condition on the fast sinusoid fitted to the calcium shifts. A separate test re-estimates its frequency and phase within each training fold.
+
+\begin{table}[t]
+\centering
+\caption{Prediction errors outside the calcium triplet\label{tab:cv}}
+\begin{tabular}{llr}
+\toprule
+Source & Model & Squared error\\
+\midrule
+A & One shifted spectrum &4.2348\\
+A & Two independent spectra &4.2780\\
+A & Moving and stationary copies &4.1582\\
+A & Variable Gaussian width &4.0619\\
+A & Oppositely moving copies &4.0158\\
+\midrule
+B & One free spectrum &9.3377\\
+B & Three independent spectra &10.2300\\
+B & Primary only, A template &9.2133\\
+B & Primary and outer &9.1835\\
+B & Inner pair only &9.1770\\
+B & Inner pair and stationary copy &9.1296\\
+B & Inner pair and moving outer &9.1385\\
+\bottomrule
+\end{tabular}
+\tablecomments{Compare rows within each source. The last five rows use one pattern learned from A, with independent nonnegative line strengths. Values are in filtered Fourier power units.}
+\end{table}
+
+\subsection{Wolf 1455 A}
+For the normalized sky velocity shape $x(t)$, we fit two copies at $K_1x$ and $-K_2x$. The fit gives $K_1=15.49$ and $K_2=17.25\,\kms$. The weaker copy supplies 0.401 of the fitted line amplitude. Omitting each of 16 visit groups gives ranges 14.78--15.88 and 16.43--17.69 $\kms$. In the blue and red parts of the window the respective pairs are $(15.55,18.88)$ and $(15.68,15.29)$ $\kms$. A width control shifts a single spectrum and convolves it with a Gaussian of dispersion proportional to $|x|$. The paired model reduces error by 5.17\% against a single shift and 1.13\% against this width model, winning 12 of 16 comparisons in each case.
+
+The two independent templates yield similar velocities but predict worse than the single spectrum. Thus the evidence for two luminous stars depends partly on a shared line pattern. Under this assumption the one-tracer masses in Table~\ref{tab:a} lose their dynamical interpretation.
+
+\subsection{Wolf 1455 B}
+We transfer the shared A pattern to B. The inner velocities are $K_s x+K_a u$ and $K_s x-K_b u$, where $x$ is now B's normalized sky shape and $u$ the fast sinusoid. The proposed outer velocity is $-K_o x$. A common offset absorbs the template origin. We find $(K_a,K_b)=(30.93,59.15)$ and $(K_s,K_o)=(4.95,10.33)$ $\kms$. In the two wavelength halves $K_b$ is 59.75 and 58.82 $\kms$. The outer amplitude varies from 3.97 to 17.18 $\kms$ when groups are omitted.
+
+We cross-correlate residuals of the reduced models with the omitted pattern. Of 999 permutations exchanging whole phase vectors between equal-sized visit groups, zero reach the observed peak for the inner secondary and 36 do for the outer component. The search repeats over each amplitude grid. These are conditional diagnostics after model exploration. To check sensitivity we sign-flip residual groups and inject copies with strength 0.10 relative to the A template. For the inner and outer signals we recover 410 and 394 of 500 trials, respectively, within $5\,\kms$ and above the empirical noise threshold. The injections assume an exact template match.
+
+Refitting the fast phase leaves the moving triple ahead of a single spectrum in 16 of 19 groups. It beats the stationary third pattern in only six. With identical inner tracks, a simulated contribution following A's orbit also predicts slightly better in aggregate. This control does not establish contamination. The slow velocity of the third set of lines remains uncertain.
+
+\section{Colors, masses and binding}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=11.5cm,y=-.98cm,font=\footnotesize]
+\foreach \y in {7.5,8,9,10,11}{\draw[gray!25] (1.73,\y)--(2.28,\y);\node[left] at (1.73,\y){\y};}
+\draw (1.73,7.2)--(1.73,11.5)--(2.28,11.5);
+\foreach \x in {1.8,1.9,2.0,2.1,2.2}{\node[below] at (\x,11.5){\x};}
+\foreach \x/\y in {2.0115/8.3854,1.9313/8.3110,2.1367/8.6256,1.8947/8.2483,1.7863/7.7607,2.1934/9.7178,2.2338/9.0984,2.0959/8.8922,2.2168/11.2361,2.1473/8.9618,1.9851/8.9329,2.2240/9.2271,2.2031/9.6503,2.0620/8.3667,2.2285/9.3336,2.1102/9.2589,1.8958/8.6113,2.1839/9.4844,1.8464/8.0748,2.1880/8.9758,1.9931/8.2874,2.1675/8.8812,1.9137/8.2404,2.0588/8.4587,2.0227/8.5423,2.1406/7.7841,2.0316/8.6985,2.1719/8.9511,2.0380/8.4965,1.9099/8.2911,2.1827/9.0730,2.2282/8.9934,2.1985/9.2725,2.0443/8.7703,1.8862/8.0362,1.8894/8.1735,2.0143/8.5384,2.1735/8.5708,2.1818/8.8550,2.1424/8.4951,1.8733/8.0349,2.1425/8.3369,2.2498/9.0245,1.8013/7.9630,1.9009/8.0295,1.9956/9.2656,2.0975/8.7463,2.2259/9.1935,1.8382/8.2628,1.7681/8.1489,2.1094/9.0900,2.1304/9.0101,2.2363/10.3381,1.9136/8.1373,1.8063/8.0929,2.1133/10.0076,2.0219/8.6911,1.9721/8.7047,2.0743/8.6045,1.8801/8.3985,1.9264/8.3097,2.0450/8.3149,1.8133/7.6623,2.0523/8.3893}{\fill[black!55] (\x,\y) circle (1.25pt);}
+\foreach \x/\y/\tag in {1.862/7.508/A,2.148/8.237/B}{
+\fill[blue!65!black] (\x,\y) circle (2.3pt);
+\node[above right,blue!65!black] at (\x,\y){\textbf{\tag}};}
+\node at (2.005,12.22){$G_{\rm BP}-G_{\rm RP}$ (mag)};
+\node[rotate=90] at (1.627,9.35){$M_G$ (mag)};
+\end{tikzpicture}
+\caption{Wolf 1455 in DR4 (blue) and 64 comparison sources in DR3 (gray). Brighter objects appear higher. The selection favors good single-source astrometry in the comparison sample.}\label{fig:cmd}
+\end{figure}
+
+\subsection{Resolved photometry}
+Figure~\ref{fig:cmd} compares the targets with sources within $15^\circ$, with parallaxes 15--40 mas, precise colors and RUWE below 1.2. We adjust stars within 0.1 mag of each target color using the median pairwise slope of the full sample. A and B lie 0.61 and 0.69 mag above the local medians. Using DR3 photometry for both targets gives 0.65 and 0.68 mag. The releases share observations.
+
+We combine Gaia BP, $G$, RP and 2MASS $J,H,K_s$ at DR4 distances. We add fluxes from the 2022 dwarf sequence of \citet{pm}, interpolating magnitudes in mass and minimizing unweighted rms under zero extinction. For A the residual decreases from 0.166 to 0.013 mag with two stars. For B the single, double and triple residuals are 0.184, 0.058 and 0.020 mag. Extra components increase flexibility. The sequence uses DR2 passbands. Both infrared sources carry diffraction-spike warnings. Metallicity, extinction, activity and blending limit the mass inference. Optical bands alone give 0.022 and 0.020 mag for two and three stars in B.
+
+\subsection{A joint consistency test}
+For a relative semimajor axis $a$, secondary mass fraction $q_m$ and light fraction $\beta$, we require $a(q_m-\beta)$ to match the measured photocenter axis within 3\%, an exploratory tolerance. In B we group the inner pair for the slow orbit and impose its fast mass ratio $K_a/K_b$. The best grids give A masses $(0.584,0.530)$ and B masses $(0.532,0.278,0.362)$ in solar units. The six-band residuals are 0.043 and 0.035 mag. These examples predict A amplitudes $(16.85,18.57)$ and B slow amplitudes $(6.56,14.68)$ $\kms$.
+
+An important tension appears when we instead infer the total mass from the sum of the two spectroscopic amplitudes at the astrometric inclination. Scaling $f_{\rm ph}$ by $[(K_1+K_2)/K_{\rm ph}]^3$ gives $0.879\,\Ms$ for A and only $0.436\,\Ms$ for B. The small B value is incompatible with the photometric example. A unique dynamical solution would require more reliable velocity amplitudes.
+
+\subsection{Can the wide pair be bound?}
+The catalog motions give $v_\perp=2.406\,\kms$. The template offset of $2.281\,\kms$ is a proxy for the relative radial velocity. Including calcium changes it to $0.409\,\kms$. At the former value the projected minimum mass rises to $1.57\,\Ms$. For the illustrative $2.286\,\Ms$ composite, the maximum line-of-sight separation for binding is 268 au, from $r<2GM/(v_\perp^2+\Delta v_r^2)$. The parallax difference is $0.044\pm0.052$ mas assuming independent errors, equivalent to a formal depth uncertainty near 17,200 au. The wide orbit is energetically possible but unresolved in depth.
+
 \section{Independent data and prospects}
 NGTS gives a 2.956 d peak from 94,329 unflagged measurements in 1141 half-hour bins. TESS sectors 32 and 98 give 2.953 and 2.947 d. Sector 6 gives 1.479 d, consistent with a harmonic. ZTF photometry near B tracks the sector 32 modulation. Blending prevents a secure attribution. This brightness cycle differs from the 2.81 d velocity period and could reflect rotation.
 
-The recorded archive searches, including GALAH DR4, yielded no independent resolved velocity series. A public-data test would jointly fit moving spectral templates to the Gaia visits and compare the predicted light fractions with resolved colors. Injection and recovery of faint lines would quantify sensitivity. Independent high-resolution spectra separating A and B at multiple phases of both slow orbits would test the line amplitudes, systemic velocities and proposed hierarchy. Five stellar members remain unconfirmed.
+The recorded archive searches, including GALAH DR4, yielded no independent resolved velocity series. The clearest remaining tests are to measure the slow motion of B's third spectrum and determine both systemic velocities. Independent high-resolution spectra separating A and B at multiple phases of both slow orbits would test the line amplitudes, systemic velocities and proposed hierarchy. Five stellar members remain unconfirmed.
 
 \section{Data availability}
 The \href{https://github.com/Aafimalek/novel-discoveries/pull/49}{analysis repository} provides the input extracts, queries, pixel-moment files, checksums and code. Run \texttt{python replay.py} in \texttt{wolf-1455} after installing the pinned requirements.
@@ -105,5 +180,7 @@ We credit ESA/Gaia/DPAC, the national institutions participating in the Gaia Mul
 \bibitem[Gaia Collaboration(2016)]{gaia} Gaia Collaboration. 2016, A\&A, 595, A1, \href{https://doi.org/10.1051/0004-6361/201629272}{The Gaia mission}
 \bibitem[Gaia Collaboration(2026)]{dr4} Gaia Collaboration. 2026, \href{https://arxiv.org/abs/2612.06191}{Gaia Data Release 4: Content and properties}
 \bibitem[Gaia DPAC(2026)]{masses} Gaia DPAC. 2026, Gaia DR4 Documentation, \href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars/ssec_dm_nss_masses.html}{Sect. 25.10.4, Non-single star masses}
+\bibitem[Hadrava(2009)]{had} Hadrava, P. 2009, \href{https://arxiv.org/abs/0909.0172}{Disentangling of spectra: theory and practice}
+\bibitem[Pecaut \& Mamajek(2013)]{pm} Pecaut, M. J., \& Mamajek, E. E. 2013, ApJS, 208, 9, \href{https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt}{online sequence, 2022 April 16}
 \end{thebibliography}
 \end{document}

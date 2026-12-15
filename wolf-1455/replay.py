@@ -30,8 +30,28 @@ with tempfile.TemporaryDirectory() as folder:
         ["photometry.py"],
         ["velocity_audit.py"],
         ["mass_test.py"],
+        ["disentangle.py", folder],
+        ["controls.py"],
+        ["colors.py"],
+        ["field.py"],
     ]:
         subprocess.run([sys.executable, "-B", *args], check=True)
+    for tag in "AB":
+        for label, tol in [("model", 0.05), ("folds", 0.05), ("separated", 0.0005)]:
+            name = f"{tag}-{label}.csv"
+            old, new = [
+                np.loadtxt(f, delimiter=",", skiprows=1)
+                for f in (name, Path(folder) / name)
+            ]
+            assert np.isfinite(new).all()
+            np.testing.assert_allclose(new, old, atol=tol, rtol=0)
+            if label == "folds":
+                np.testing.assert_allclose(new[:, :4], old[:, :4], atol=0.0002, rtol=0)
+                if tag == "A":
+                    assert new[:, 3].sum() < new[:, 2].sum()
+                else:
+                    assert new[:, 3].sum() < new[:, 4].sum() < new[:, 0].sum()
+    print("PASS: six separation products reproduced, including the stationary control.")
     reference, actual = [
         np.loadtxt(f, delimiter=",", skiprows=1)
         for f in ("velocities.csv", destination)

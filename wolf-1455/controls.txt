@@ -1,0 +1,5 @@
+Group prediction sums p pi po psi poi | same inner tracks moving / rest at A / spill from A [9.21668  9.179003 9.190086 9.132666 9.147036 9.147036 9.133346 9.137409]
+Moving wins vs p pi po psi [16 12 13  6] of 19
+Moving wins vs rest at A / spill from A [10  8]
+B fit omitting reference groups of A, range [30.649  4.734  6.015 58.243  2.102  0.712  0.132  0.095] [31.061  5.053 12.637 60.49   2.45   0.733  0.144  0.101]
+PASS: the three-track model beats a single B spectrum after phase refitting.

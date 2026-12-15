@@ -82,3 +82,29 @@ SELECT * FROM galah_dr4.mainspectable WHERE ra BETWEEN 83.78 AND 83.80 AND dec B
 ```
 
 Read the [Gaia mass fields](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars/ssec_dm_nss_masses.html), [processing assumptions](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_masses/ssec_cu4nss_masses_processing.html) and [DR4 known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-issues). Credit ESA/Gaia/DPAC and the GALAH survey via Data Central. The Gaia model for B already uses a lower estimate of the inner system mass for the outer orbit (MultipleLower, flag MA). The two rows are dependent. The SB1 lower field assumes an edge-on orbit. The outer upper field is conditional on the adopted light model. A uses an alternative orbital solution (flag A). Its lower and upper fields follow different assumed flux ratios, 0 and 0.87. The reported low-mass HR diagram score 0.002824 uses model weights and cannot be interpreted as the probability of a five-star system.
+
+## Spectral separation and resolved colors
+
+The two Gaia extracts and the comparison field were retrieved on 15 December 2026. Repeat these ADQL requests on [ESA TAP](https://gea.esac.esa.int/tap-server/tap/sync) with CSV output for [DR3](data/dr3-source.csv), [DR4](data/dr4-source.csv) and the [64 comparison sources](data/control.csv). No request reached the row cap.
+
+```sql
+SELECT * FROM gaiadr3.gaia_source WHERE source_id IN (3016443153610826240,3016443153609702912)
+SELECT * FROM gaiadr4.gaia_source WHERE source_id IN (3016443153610826240,3016443153609702912)
+SELECT TOP 5000 source_id,ra,dec,parallax,parallax_error,phot_g_mean_mag,bp_rp,ruwe,phot_bp_rp_excess_factor FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.7907,-7.4238,15)) AND parallax BETWEEN 15 AND 40 AND parallax_over_error>50 AND bp_rp BETWEEN 1.76 AND 2.25 AND ruwe<1.2 AND phot_bp_mean_flux_over_error>50 AND phot_rp_mean_flux_over_error>50 AND duplicated_source='false'
+```
+
+Both DR4 rows report zero fraction double-lined and have has_systemic_rv false. Any additional line patterns described here are exploratory extractions. The [Gaia epoch documentation](https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu6spe/sec_cu6spe_intro/ssec_cu6spe_epochdataprod.html) describes the archive products. We used the same pinned RVS flux data as the original study. No external RVS double-lined solution is assumed. See [Hadrava (2009)](https://arxiv.org/abs/0909.0172) for Fourier methods.
+
+The [dwarf calibration](data/dwarfs.csv) is a numerical extract from Eric Mamajek's [A Modern Mean Dwarf Stellar Color and Effective Temperature Sequence](https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt), version 2022.04.16, after [Pecaut & Mamajek (2013), ApJS 208, 9](https://doi.org/10.1088/0067-0049/208/1/9). The original table has SHA-256 `1de2edeec17bb3346e0e4e70b999de5ee29947df38474e64cddb7cfacc164b7f`. The following Python reproduces the extract with the upstream file saved as dwarf.txt.
+
+```python
+from pathlib import Path
+out = ['type,mass,bp_rp,g_rp,g,j,j_h,ks']
+for line in Path('dwarf.txt').read_text(encoding='latin1').splitlines():
+    v = line.split()
+    if len(v)==32 and v[0]==v[-1] and v[0][0] in 'KM' and v[0][1].isdigit():
+        out.append(','.join(v[i] for i in [0,30,11,12,13,21,19,22]))
+assert ('\n'.join(out)+'\n').encode() == Path('data/dwarfs.csv').read_bytes()
+```
+
+See the [2MASS catalog guide](https://irsa.ipac.caltech.edu/2MASS/download/allsky/format_psc.html) for the diffraction spike flag. Exact identifiers are taken from the saved SIMBAD [cross-identifications](data/ids.csv). The field comparison uses the same DR4 parallaxes for both releases of the target photometry. DR3 and DR4 overlap in time. Credit ESA/Gaia/DPAC, 2MASS and the cited authors. All extracts retain source terms.

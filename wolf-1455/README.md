@@ -5,13 +5,21 @@
 **Reproducible computation · 15 December 2026**
 **System architecture and companion masses remain inconclusive.**
 
-**[Gaia mass estimates](data/nss_masses.csv) and [new amplitude test](mass_test.txt).** Gaia DR4 already treats B as a hierarchical triple. Its conditional lower mass fields are 0.125 and 0.139 solar masses for the inner and outer companions. For A the fields span 0.067–0.684 under different light assumptions. The dark-companion fit gives 0.071 solar masses, below the 80 Jupiter mass reference. If all the velocity variation traces the primary, the four estimates instead give 0.107–0.207 solar masses and require the companion to supply 4.4–14.4% of the G-band light on the primary side of the barycenter. Those light fractions are predictions to test with spectral decomposition and multiband photometry. They have not been measured. A [different template](stress.txt) gives a full-band median amplitude of 2.71 km/s across folds, below the 3.14 km/s reference. The classification depends on the extraction method. See [assumptions and archive queries](SOURCES.md#companion-masses-and-additional-spectroscopy).
+**[Spectral separation, six-band photometry and binding](SEPARATION.md)**
+
+A luminous companion to A is now favored. Oppositely shifting copies of a shared spectrum lower held-out squared error by 5.17% versus one shift and 1.13% versus variable line width. A is 0.61 mag brighter than its local comparison sample. Two completely free spectra predict worse than one. The result depends on the assumed spectral similarity.
+
+In B, a fast secondary signature repeats in both wavelength halves. A stationary third pattern predicts slightly better than a moving one. The slow amplitudes disagree with the photometric mass model. The wide pair could be bound, but its depth is poorly constrained. **Five bound stars remain unconfirmed.** [Separation output](disentangle.txt) | [Contamination controls](controls.txt) | [Mass and binding tests](colors.txt) | [Field comparison](field.txt)
+
+### Earlier single-tracer tests
+
+**[Gaia mass estimates](data/nss_masses.csv) and [single-tracer amplitude test](mass_test.txt).** Gaia DR4 already treats B as a hierarchical triple. Its conditional lower mass fields are 0.125 and 0.139 solar masses for the inner and outer companions. For A the fields span 0.067–0.684 under different light assumptions. The dark-companion fit gives 0.071 solar masses, below the 80 Jupiter mass reference. If all the velocity variation traces the primary, the four estimates instead give 0.107–0.207 solar masses and require the companion to supply 4.4–14.4% of the G-band light on the primary side of the barycenter. These conditional light fractions can be misleading if the lines are blended, as the separation test suggests. A [different template](stress.txt) gives a full-band median amplitude of 2.71 km/s across folds, below the 3.14 km/s reference. The classification depends on the extraction method. See [assumptions and archive queries](SOURCES.md#companion-masses-and-additional-spectroscopy).
 
 **[Follow-up with NGTS, ZTF, 2MASS and TESS](FOLLOWUP.md)** A roughly 2.95-day brightness cycle recurs across telescopes. A new fit using B alone favors a much larger relative redshift at the disputed Gaia visit. The archive search yielded no independent velocity series for confirmation.
 
 Wolf 1455 (LDS 845) is a known visual double in Orion. Gaia measured a slow wobble in each point of light and a much faster velocity cycle in B. The question here is whether **the source of the 2.81-day signal in B also moves on the 548-day orbit**. If so, B could itself be a close pair orbiting a third body. A separate companion to A would bring the proposed total to five.
 
-The most informative result comes from the individual spectra. Using the shape and timing of B's slow sky orbit improves predictions for two measurements extracted from those spectra. **The published velocity column gives a conflicting result.** All three analyses use the same visits.
+Using the shape and timing of B's slow sky orbit improves predictions for two measurements extracted from those spectra. **The published velocity column gives a conflicting result.** All three analyses use the same visits.
 
 | Velocity measurement in B | Fast cycle alone | With slow orbit | Groups improved |
 |---|---:|---:|---:|
@@ -56,7 +64,7 @@ python -m pip install -r requirements.txt
 python replay.py
 ```
 
-The replay checks the [source and output hashes](SHA256SUMS) and [input hashes](data.sha256), runs the analyses offline, and compares the regenerated [per-visit predictions](velocities.csv) numerically. Its last line is
+The replay checks the [source and output hashes](SHA256SUMS) and [input hashes](data.sha256), runs the analyses offline, verifies six regenerated separation products, and compares the regenerated [per-visit predictions](velocities.csv) numerically. Its last line is
 
 ```text
 PASS: all 24 velocity rows and the three prediction comparisons reproduced.

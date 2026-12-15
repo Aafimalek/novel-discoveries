@@ -1,0 +1,42 @@
+A free one CV 4.23481 fit [7.087]
+A free pair CV 4.27799 fit [15.318 17.973]
+  vs one wins 4 of 16 gain % -1.02
+  omission range [14.266 17.24 ] [16.73 18.95]
+A free-template real spectral correlations [1.    0.599]
+B free p CV 9.33768 fit [29.149  4.498 14.    54.   ]
+B free poi CV 10.23 fit [31.133  5.819 14.647 48.197]
+  vs p wins 0 of 19 gain % -9.556
+  omission range [30.805  5.436 -3.553 46.767] [32.051  6.216 17.037 49.787]
+B free-template real spectral correlations [1.    0.253 0.258]
+A shared one CV 4.23482 fit [7.091]
+A shared static CV 4.15819 fit [18.926 18.     0.58 ]
+A shared width CV 4.06186 fit [ 3.845 17.459]
+A shared pair CV 4.01581 fit [15.485 17.25   0.401]
+  vs one wins 12 of 16 gain % 5.172
+  vs static wins 12 of 16 gain % 3.424
+  vs width wins 12 of 16 gain % 1.134
+  omission range [14.782 16.43   0.384] [15.878 17.689  0.407]
+B fixed p CV 9.21331 fit [29.485  5.101 14.    54.     2.309  0.772]
+B fixed po CV 9.18345 fit [30.998  5.265  9.45  54.     2.36   0.716  0.142]
+B fixed pi CV 9.17704 fit [29.562  4.75  14.    55.496  2.251  0.781  0.106]
+B fixed psi CV 9.12958 fit [30.95   4.73  14.    59.242  2.296  0.732  0.131  0.098]
+B fixed poi CV 9.13845 fit [30.933  4.945 10.332 59.151  2.281  0.728  0.137  0.1  ]
+  vs p wins 16 of 19 gain % 0.813
+  vs po wins 13 of 19 gain % 0.49
+  vs pi wins 13 of 19 gain % 0.421
+  vs psi wins 9 of 19 gain % -0.097
+  omission range [30.596  4.526  3.974 57.619  2.132  0.719  0.129  0.089] [31.354  5.355 17.178 61.025  2.435  0.738  0.148  0.109]
+B residual search for outer K 16 peak 0.3808 scrambles >= peak 36 /999
+  injected line scale 0.0 recovered 4 /500
+  injected line scale 0.05 recovered 126 /500
+  injected line scale 0.1 recovered 394 /500
+  injected line scale 0.15 recovered 479 /500
+B residual search for inner K 60 peak 0.3828 scrambles >= peak 0 /999
+  injected line scale 0.0 recovered 11 /500
+  injected line scale 0.05 recovered 171 /500
+  injected line scale 0.1 recovered 410 /500
+  injected line scale 0.15 recovered 497 /500
+full A [15.137 17.012  0.408] B [30.878  3.497 15.539 53.806  0.409  0.268  0.149  0.115]
+blue A [15.548 18.878  0.388] B [30.799  5.089 11.901 59.751  2.328  0.718  0.086  0.079]
+red A [15.682 15.287  0.423] B [31.237  4.843  8.389 58.82   2.237  0.734  0.177  0.113]
+PASS: A shared pair improves held-out prediction. B tracks remain conditional.

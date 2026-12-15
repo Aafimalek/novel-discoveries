@@ -1,0 +1,44 @@
+3016443153610826240 BP G RP J H Ks absolute [8.404 7.508 6.542 5.331 4.699 4.511] DR3 minus DR4 optical [-0.005 -0.027 -0.007]
+3016443153609702912 BP G RP J H Ks absolute [9.314 8.237 7.166 5.73  5.126 4.885] DR3 minus DR4 optical [ 0.011 -0.011  0.017]
+A single-sequence excess at BP-RP 0.7
+1 slice(None, None, None) RMS 0.1658 m [0.655] G shares [1.] residual [-0.189 -0.103  0.024  0.175  0.193  0.224]
+1 slice(None, 3, None) RMS 0.0773 m [0.645] G shares [1.] residual [-0.059  0.007  0.12   0.231  0.246  0.274]
+1 slice(3, None, None) RMS 0.0313 m [0.69] G shares [1.] residual [-0.644 -0.488 -0.312 -0.021  0.01   0.049]
+2 slice(None, None, None) RMS 0.0133 m [0.61 0.49] G shares [0.722 0.278] residual [ 0.002 -0.024  0.02  -0.001  0.009  0.003]
+2 slice(None, 3, None) RMS 0.0178 m [0.59  0.535] G shares [0.604 0.396] residual [ 0.014 -0.025  0.01  -0.079 -0.074 -0.078]
+2 slice(3, None, None) RMS 0.0034 m [0.595 0.505] G shares [0.674 0.326] residual [ 0.093  0.047  0.082 -0.003  0.004 -0.003]
+B single-sequence excess at BP-RP 0.797
+1 slice(None, None, None) RMS 0.1844 m [0.58] G shares [1.] residual [-0.314 -0.142  0.019  0.165  0.14   0.195]
+1 slice(None, 3, None) RMS 0.1093 m [0.56] G shares [1.] residual [-0.114  0.016  0.15   0.313  0.293  0.335]
+1 slice(3, None, None) RMS 0.0312 m [0.625] G shares [1.] residual [-0.769 -0.54  -0.344 -0.02  -0.04   0.03 ]
+2 slice(None, None, None) RMS 0.0579 m [0.485 0.48 ] G shares [0.506 0.494] residual [-0.052 -0.077 -0.017  0.062  0.055  0.067]
+2 slice(None, 3, None) RMS 0.0221 m [0.485 0.465] G shares [0.53 0.47] residual [ 0.007 -0.026  0.027  0.097  0.092  0.103]
+2 slice(3, None, None) RMS 0.0069 m [0.51  0.475] G shares [0.552 0.448] residual [-0.148 -0.157 -0.089  0.004 -0.004  0.01 ]
+3 slice(None, None, None) RMS 0.0203 m [0.52 0.4  0.25] G shares [0.67  0.257 0.073] residual [ 0.02  -0.042 -0.005  0.004  0.006  0.015]
+3 slice(None, 3, None) RMS 0.0198 m [0.53  0.375 0.23 ] G shares [0.742 0.195 0.063] residual [ 0.011 -0.026  0.019  0.06   0.061  0.072]
+3 slice(3, None, None) RMS 0.0022 m [0.47  0.47  0.225] G shares [0.472 0.472 0.056] residual [-0.012 -0.072 -0.035 -0.003 -0.002  0.002]
+A conditional spectroscopic total 0.879 solar, outer/secondary mass 0.416 required G share 0.384
+A photometry + sky masses [0.584 0.53 ] G shares [0.606 0.394] RMS 0.0426 axis observed/fit 0.08902 0.08777 predicted K [16.853 18.57 ]
+B conditional spectroscopic total 0.436 solar, outer/secondary mass 0.141 required G share 0.125
+B photometry + sky masses [0.532 0.278 0.362] G shares [0.74 0.09 0.17] RMS 0.0353 axis observed/fit 0.19764 0.1923 predicted K [ 6.558 14.678]
+Catalog differential parallax and quadrature error (mas) 0.0438 0.0516 formal depth error au 17205
+Catalog projected au, transverse km/s, template offset km/s 253.62 2.406 2.281
+delta RV 0 minimum binding mass 0.828
+  solar 1.5 max RV at zero depth 2.169 max depth au 383
+  solar 2.286 max RV at zero depth 3.194 max depth au 653
+  solar 2.5 max RV at zero depth 3.42 max depth au 723
+delta RV 2.281 minimum binding mass 1.572
+  solar 1.5 max RV at zero depth 2.169 max depth au unbound
+  solar 2.286 max RV at zero depth 3.194 max depth au 268
+  solar 2.5 max RV at zero depth 3.42 max depth au 314
+delta RV 3 minimum binding mass 2.114
+  solar 1.5 max RV at zero depth 2.169 max depth au unbound
+  solar 2.286 max RV at zero depth 3.194 max depth au 104
+  solar 2.5 max RV at zero depth 3.42 max depth au 160
+unconstrained moving fixed-track loss 9.1142
+unconstrained stationary fixed-track loss 9.11934
+moving wins 9 of 19
+photometric moving fixed-track loss 9.12166
+photometric stationary fixed-track loss 9.13174
+moving wins 11 of 19
+PASS: six-band fits and necessary binding conditions evaluated.
