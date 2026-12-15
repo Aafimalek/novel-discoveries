@@ -1,0 +1,26 @@
+B velocity period=2.8076628 d  power=0.95931  within 0.002 d after omitting one visit=24/24
+A  transits=77  P=387.1210 d  e=0.5401  parallax=24.8945 mas
+   photocentre=2.2161 mas = 0.08902 au  implied K=2.926 km/s
+   position RMS=0.06389 mas
+   18 RVs  free outer scale |2.130|  chi2 omitted=387.60  best of +/-1=190.12
+   fixed-element day holdout RMS without/with inner=0.07842/0.08363
+B  transits=73  P=547.9426 d  e=0.4845  parallax=24.8445 mas
+   photocentre=4.9104 mas = 0.19764 au  implied K=3.038 km/s
+   position RMS=0.15766 mas
+   24 RVs  free outer scale |0.312|  chi2 omitted=77.32  best of +/-1=86.60
+   22 RVs  free outer scale |0.622|  chi2 omitted=46.73  best of +/-1=41.15
+   circular short period semi-amplitude=22.981 km/s
+   fixed-element day holdout RMS without/with inner=0.20276/0.20019
+Pair: 6.3064 arcsec  40.21 pc  253.6 projected au  2.398 km/s transverse
+Projected minimum binding mass=0.822 solar
+Gaia table 3016443153609702912 SB1 2.8076109455767617 flags 0
+Gaia table 3016443153610826240 Orbital 388.0094382501508 flags 54606145481867264
+Gaia table 3016443153610826240 OrbitalAlternativeJerk 388.0180351370423 flags 0
+Gaia table 3016443153609702912 OrbitalAlternativeJerk 547.4321829609684 flags 0
+3016443153610826240 parallax, pmRA*, pmDec 24.84348913082543 78.5757250735733 231.260910769723
+3016443153609702912 parallax, pmRA*, pmDec 24.887243965062055 85.62771637531414 241.72978326336596
+3016443153610915072 parallax, pmRA*, pmDec 0.40417585238210935 1.2795617279440177 -1.7932518676470777
+TESS sector 6  n=14608  strongest period=1.4783 d
+TESS sector 32  n=17604  strongest period=2.9545 d
+B Gaia G  n=75  strongest 2.5-4 day period=3.2621 d
+PASS: three catalog periods recovered. Architecture remains a candidate.

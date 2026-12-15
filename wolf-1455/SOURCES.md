@@ -1,0 +1,37 @@
+# Inputs and search record
+
+The [ESA Gaia archive](https://gea.esac.esa.int/archive/) supplied Gaia DR4 CSV tables on 15 December 2026. The two source IDs are 3016443153610826240 (Wolf 1455 A) and 3016443153609702912 (Wolf 1455 B).
+
+* [A astrometric transits](https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=3016443153610826240&DATA_RELEASE=Gaia%20DR4&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv)
+* [B astrometric transits](https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=3016443153609702912&DATA_RELEASE=Gaia%20DR4&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv)
+* [A velocities](https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE&ID=3016443153610826240&DATA_RELEASE=Gaia%20DR4&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv)
+* [B velocities](https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE&ID=3016443153609702912&DATA_RELEASE=Gaia%20DR4&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv)
+* [B photometry](https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&ID=3016443153609702912&DATA_RELEASE=Gaia%20DR4&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv)
+* [TESS sector 6 light curve](https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018349182500-s0006-0000000388905209-0126-s_lc.fits)
+* [TESS sector 32 light curve](https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020324010417-s0032-0000000388905209-0200-s_lc.fits)
+
+The TESS search used TIC 388905209. These are SPOC two-minute light curves from MAST. All data files are pinned by SHA-256. Run the following ADQL at [ESA TAP](https://gea.esac.esa.int/tap-server/tap/sync) to reproduce the two orbital tables, the field and the multiplicity lookup respectively. Row order can change.
+
+```sql
+SELECT * FROM gaiadr4.nss_two_body_orbit WHERE source_id IN (3016443153610826240,3016443153609702912)
+SELECT * FROM gaiadr4.nss_multiple_orbits WHERE source_id IN (3016443153610826240,3016443153609702912)
+SELECT source_id,ra,dec,parallax,parallax_error,pmra,pmdec,pmra_error,pmdec_error,phot_g_mean_mag,bp_rp,radial_velocity,radial_velocity_error,ruwe FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.7907,-7.4238,0.02))
+SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id IN (3016443153610826240,3016443153609702912)
+```
+
+The exploratory triage started with the following wider query. We considered close sky pairs within 150 arcseconds whose reported parallaxes differed by less than four combined standard errors, separated by more than one arcsecond, with sky-plane velocity difference below 5 km/s calculated at the first source's distance, and both multiple-orbit significance fields above five. This was a search for promising systems, not a complete census. The initial two entries in each pair are resolved sources. Acceleration terms alone were insufficient evidence for additional bodies. Wolf 1455 was selected after also examining the available two-body solutions.
+
+```sql
+SELECT m.source_id,m.solution_type,m.period,m.period_error,m.period2,m.period2_error,m.eccentricity,m.eccentricity2,m.semi_amplitude_primary,m.semi_amplitude_primary2,m.semi_amplitude_secondary,m.significance,m.flags,m.gof,m.center_of_mass_velocity,m.center_of_mass_velocity_error,g.ra,g.dec,g.parallax,g.parallax_error,g.pmra,g.pmdec,g.pmra_error,g.pmdec_error,g.phot_g_mean_mag,g.bp_rp FROM gaiadr4.nss_multiple_orbits AS m JOIN gaiadr4.gaia_source AS g ON g.source_id=m.source_id WHERE g.parallax>0
+```
+
+The [SIMBAD TAP](https://simbad.cfa.harvard.edu/simbad/sim-tap) lookups for ids.csv and prior.csv were
+
+```sql
+SELECT b.main_id,i.id FROM basic as b JOIN ident AS i ON i.oidref=b.oid WHERE b.main_id LIKE 'Wolf 1455%'
+SELECT b.main_id,r.bibcode,r.title FROM basic AS b JOIN has_ref AS h ON b.oid=h.oidref JOIN ref AS r ON h.oidbibref=r.oidbib WHERE b.main_id LIKE 'Wolf 1455%'
+```
+
+Searches used both IDs, Wolf 1455, LDS 845, WDS J05351-0726, TIC 388905209 and the 2MASS identifiers. Neither source ID matched the [244-system candidate list](https://github.com/ipaulsmith/tyc7188-gaia-dr4-search/blob/main/candidates_final.csv) at file SHA-256 `a8a54b192221a5e2df9c9cdc046839e0da069df2e5ca52284738c10ed9f0f1da`. Literature and cross-identification searches are incomplete measures of priority.
+
+This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. Credit ESA/Gaia/DPAC. See [Gaia data credits](https://www.cosmos.esa.int/web/gaia/credits) and [DR4 overview](https://gaia.aip.de/cms/data/gdr4/). This work also used NASA TESS mission data from the Mikulski Archive for Space Telescopes and SIMBAD, operated at CDS, Strasbourg, France. Archive data retain their source terms.
