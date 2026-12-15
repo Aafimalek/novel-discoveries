@@ -34,4 +34,21 @@ SELECT b.main_id,r.bibcode,r.title FROM basic AS b JOIN has_ref AS h ON b.oid=h.
 
 Searches used both IDs, Wolf 1455, LDS 845, WDS J05351-0726, TIC 388905209 and the 2MASS identifiers. Neither source ID matched the [244-system candidate list](https://github.com/ipaulsmith/tyc7188-gaia-dr4-search/blob/main/candidates_final.csv) at file SHA-256 `a8a54b192221a5e2df9c9cdc046839e0da069df2e5ca52284738c10ed9f0f1da`. Literature and cross-identification searches are incomplete measures of priority.
 
-This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. Credit ESA/Gaia/DPAC. See [Gaia data credits](https://www.cosmos.esa.int/web/gaia/credits) and [DR4 overview](https://gaia.aip.de/cms/data/gdr4/). This work also used NASA TESS mission data from the Mikulski Archive for Space Telescopes and SIMBAD, operated at CDS, Strasbourg, France. Archive data retain their source terms.
+## Spectra and supporting references
+
+The Gaia DR4 DataLink requests for [A](https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&ID=3016443153610826240&DATA_RELEASE=Gaia%20DR4&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv) and [B](https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_SPECTRUM_RVS&ID=3016443153609702912&DATA_RELEASE=Gaia%20DR4&DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=csv) return ZIP archives of CSV files. [extract.py](extract.py) checks the source IDs and wavelength grid, then retains the normalized fluxes and transit keys in stable order. Column f0 is 846 nm, and each subsequent column adds 0.025 nm through f960. A second retrieval reproduced both flux file hashes. To repeat the network check separately, run
+
+```sh
+python extract.py replay
+python -c "from pathlib import Path as P; assert all((P('replay')/x.name).read_bytes()==x.read_bytes() for x in P('data').glob('*-flux.csv'))"
+```
+
+See the Gaia DR4 documentation on [epoch astrometry](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html), [RVS spectra](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_spectrum.html) and [transit velocities](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_parameters_single.html). The three calcium centers at 850.035, 854.444 and 866.452 nm follow [Viswanathan et al. (2024), Table 1](https://pure.rug.nl/ws/portalfiles/portal/963000987/aa47944-23.pdf#page=8).
+
+The four ESA TAP queries above correspond to `wolf-nss.csv`, `wolf-mult.csv`, `cone.csv` and `membership.csv` in order. The first two SIMBAD extracts record cross-identifications and the associated bibliography as returned on the search date. The wider search and external candidate list provide context for the selection. Neither is needed to replay the object-level calculation. An incomplete catalog or a reference indexed under a different name can conceal prior work.
+
+## Credit
+
+See Gaia Collaboration, [The Gaia mission (2016)](https://doi.org/10.1051/0004-6361/201629272) and [Gaia Data Release 4. Content and Properties (2026)](https://arxiv.org/abs/2612.06191), and the DR4 papers on [astrometry](https://arxiv.org/abs/2612.03167), [epoch spectra and velocities](https://arxiv.org/abs/2612.04042) and [spectral deblending](https://arxiv.org/abs/2612.06128). See also the [DR4 credit instructions](https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/).
+
+This work has made use of data from the European Space Agency (ESA) mission [Gaia](https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium ([DPAC](https://www.cosmos.esa.int/web/gaia/dpac/consortium)). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. Credit ESA/Gaia/DPAC. See [Gaia data credits](https://www.cosmos.esa.int/web/gaia/credits) and [DR4 overview](https://gaia.aip.de/cms/data/gdr4/). This work also used NASA TESS mission data from the Mikulski Archive for Space Telescopes and SIMBAD, operated at CDS, Strasbourg, France. Archive data retain their source terms.
