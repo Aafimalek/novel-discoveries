@@ -68,3 +68,17 @@ select HJD,SYSFLUX,FLUX_ERR,FLAG from safcat.NGTS_LC_V2 where SOURCE_ID='NGTSJ05
 select HJD,SYSFLUX,FLUX_ERR,FLAG from safcat.NGTS_LC_V2 where SOURCE_ID='NGTSJ053509.7-072525' AND HJD>=2457400
 select * from fp_psc where 1=contains(point('ICRS',ra,dec),circle('ICRS',83.7907,-7.4238,0.004))
 ```
+
+## Companion masses and additional spectroscopy
+
+On 15 December 2026 we requested CSV from [ESA TAP](https://gea.esac.esa.int/tap-server/tap/sync) for the first two statements and [Data Central TAP](https://datacentral.org.au/vo/tap/sync) for the remaining three. In order the archived results under data are nss_masses.csv, rvs_two_body_orbit.csv, galmainspectable.csv, galmainstartable.csv and galbox.csv. Only the first returned rows. Empty GALAH DR4 selections do not exclude observations in another release or archive.
+
+```sql
+SELECT * FROM gaiadr4.nss_masses WHERE source_id IN (3016443153610826240,3016443153609702912)
+SELECT * FROM gaiadr4.rvs_two_body_orbit WHERE source_id IN (3016443153610826240,3016443153609702912)
+SELECT * FROM galah_dr4.mainspectable WHERE gaiadr3_source_id IN (3016443153610826240,3016443153609702912)
+SELECT * FROM galah_dr4.mainstartable WHERE gaiadr3_source_id IN (3016443153610826240,3016443153609702912)
+SELECT * FROM galah_dr4.mainspectable WHERE ra BETWEEN 83.78 AND 83.80 AND dec BETWEEN -7.435 AND -7.41
+```
+
+Read the [Gaia mass fields](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars/ssec_dm_nss_masses.html), [processing assumptions](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_masses/ssec_cu4nss_masses_processing.html) and [DR4 known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-issues). Credit ESA/Gaia/DPAC and the GALAH survey via Data Central. The Gaia model for B already uses a lower estimate of the inner system mass for the outer orbit (MultipleLower, flag MA). The two rows are dependent. The SB1 lower field assumes an edge-on orbit. The outer upper field is conditional on the adopted light model. A uses an alternative orbital solution (flag A). Its lower and upper fields follow different assumed flux ratios, 0 and 0.87. The reported low-mass HR diagram score 0.002824 uses model weights and cannot be interpreted as the probability of a five-star system.

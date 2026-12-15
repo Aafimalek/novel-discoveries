@@ -1,0 +1,109 @@
+\documentclass[twocolumn]{aastex701}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\newcommand{\kms}{\mathrm{km\,s^{-1}}}
+\newcommand{\Ms}{M_{\odot}}
+\newcommand{\rate}{\mathrm{MHz\,ms^{-1}}}
+\newcommand{\source}{FRB~20220912A}
+\shortauthors{Malek}
+\setlength{\emergencystretch}{1em}
+\shorttitle{The multiplicity of Wolf 1455}
+\begin{document}
+\title{Testing the proposed five-star architecture of Wolf 1455 with Gaia epoch spectra and astrometry}
+\author[0009-0008-3211-5028]{Aafi Khan Malek}
+\affiliation{Independent researcher}
+\email{aafimalek2032@gmail.com}
+\begin{abstract}
+Wolf 1455 is a resolved double for which Gaia DR4 already models one component, B, as a hierarchical triple. We ask whether the fast spectroscopic signal in B shares its slower astrometric motion and whether the companion to A must be stellar. We recover periods of 387.12 d in A and 547.94 and 2.80766 d in B. Adding B's astrometric template to the fast velocity model reduces the held-out root mean square error of the calcium-core shifts from 4.81 to 2.16 $\kms$. The published velocities instead give 5.80 and 6.21 $\kms$. For A a dark companion of $0.071\,\Ms$ fits the photocenter orbit. Interpreting the iteratively aligned spectral amplitudes as primary motion requires additional light from the companion. The available observations support a candidate binary plus triple and leave the stellar census open.
+\end{abstract}
+\keywords{Multiple stars --- Astrometric binary stars --- Spectroscopic binary stars}
+
+\section{A test of the hierarchy}
+Wolf 1455 (LDS 845) comprises two sources separated by $6.31$ arcsec. We denote Gaia DR4 sources 3016443153610826240 and 3016443153609702912 by A and B, respectively. The Gaia catalog already contains all three periods and uses the inner mass estimate in modeling B's outer orbit \citep{gaia,dr4,masses}. The test here concerns the motion of the light that produces the spectral lines. For a close binary orbiting a third body, the velocity of the close pair's center of mass should follow the outer orbit.
+
+The fitted parallaxes of 24.89 and 24.84 mas place the pair near 40.2 pc. At a projected separation $r_\perp=254$ au and transverse relative speed $v_\perp=2.40\,\kms$, binding requires a total mass exceeding $r_\perp v_\perp^2/(2G)\simeq0.82\,\Ms$. Unknown depth and radial motion can raise this requirement.
+
+\section{Orbit reconstruction}
+We retain 77 transits of A and 73 of B with at least three usable along-scan CCD positions each. We fit equally weighted transit medians with position, proper motion, parallax and four linear coefficients projecting the Keplerian coordinates
+\begin{equation}
+ X=\cos E-e,\qquad Y=\sqrt{1-e^2}\sin E ,
+\end{equation}
+where $E-e\sin E=2\pi(t-T)/P$. A circular scan over 1800 logarithmically spaced periods from 60 to 1800 d initializes fits from eight phases. The singular values of the projection matrix give the angular semimajor axis $\alpha$ and $\alpha|\cos i|$. Differentiating the reconstructed line-of-sight coordinate gives a velocity template $z(t)$ up to sign. The transit approximation omits CCD covariances.
+
+The fits yield $(P,e,\alpha)$ of $(387.12\,{\rm d},0.540,2.216\,{\rm mas})$ and $(547.94\,{\rm d},0.485,4.910\,{\rm mas})$ for A and B. To test annual confusion we hold out five chronological blocks in turn. The orbital predictions have rms errors of 0.093 and 0.246 mas, compared with 0.818 and 5.018 mas for annual ellipses with a harmonic. The period of A remains between 386.66 and 388.02 d.
+
+\section{The spectroscopic link in B}
+We use all 24 visits of B. A weighted search recovers the 2.807663 d peak within 0.002 d in every single-visit omission. For the prediction test we fit
+\begin{equation}
+ v(t)=\gamma+a\cos\omega t+b\sin\omega t+s z(t),
+\end{equation}
+refining $\omega$ locally around that peak. We compare $s=0$ with a free signed scale. Each fit omits one of 19 groups defined by gaps exceeding one day. The comparison conditions on the selected peak and the full astrometric fit.
+
+We measure relative shifts outside the Ca II triplet by matching a filtered median spectrum of A. A second estimator tracks the bright centers of the three troughs in B with Gaussian kernels of width $11\,\kms$. The fitted intercept absorbs each arbitrary zero point. As a control, we also align B's filtered spectra iteratively, excluding the test group from template construction. Figure~\ref{fig:rms} shows the pooled prediction errors.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.76cm,y=0.65cm,font=\footnotesize]
+\foreach \x in {0,2,4,6}{\draw[gray!35] (\x,0)--(\x,4.5);\node[below] at (\x,0){\x};}
+\foreach \y/\a/\b/\lab in {4/5.80/6.21/Published,3/4.63/3.49/Outside Ca,2/4.81/2.16/Ca cores,1/4.76/1.77/B template}{
+\node[left] at (0,\y){\lab};
+\draw[thick,gray] (\a,\y)--(\b,\y);
+\draw[fill=white,thick] (\a,\y) circle (2.2pt);
+\fill[blue!65!black] (\b,\y) circle (2.2pt);}
+\node at (3,-1){Held-out rms ($\kms$)};
+\end{tikzpicture}
+\caption{Velocity errors for the fast cycle alone (open) and with the slow orbit (filled). Each row uses the same visits. The full B template overlaps both spectral windows.}\label{fig:rms}
+\end{figure}
+
+At BJD(TCB) $2455197.5+2302.09346$ the published velocity is only $6.2\,\kms$ above its series mean. Four B-only windows give offsets between $31.9$ and $38.5\,\kms$. Predicting the filtered flux at this visit with the two-orbit model reduces the squared residual sum from 2.655 for the archive shift to 1.966. Across all visits the corresponding sums are 37.305 and 35.385. The comparison favors a larger relative redshift. The cause remains uncertain. The red interval outside calcium alone shows no predictive gain (3.74 to 3.77 $\kms$). Removing the two least precise visits changes the archive comparison to 3.19 versus 3.13 $\kms$. Activity and blended lines could affect multiple estimators together.
+
+\section{Must A have a stellar companion?}
+Gaia's mass table \citep{masses} gives lower fields of 0.125 and $0.139\,\Ms$ for B's inner and outer companions. The first assumes an edge-on spectroscopic orbit. The outer solution uses the lower inner mass estimate (\texttt{MultipleLower}, flag MA). These estimates share assumptions. For A, the alternative solution (flag A) gives endpoints 0.067 and $0.684\,\Ms$ at different flux ratios. They do not form a single confidence interval.
+
+With $\alpha$ and parallax $\varpi$ in the same units and $P$ in years, the numerical photocenter mass function in solar units is
+\begin{equation}
+ f_{\rm ph}=(\alpha/\varpi)^3/P^2=0.000628 .
+\end{equation}
+For a dark secondary $f_{\rm ph}=m_2^3/(m_1+m_2)^2$. At Gaia's $m_1=0.6803$ this gives $m_2=0.07075$, below the catalog reference of 80 Jupiter masses ($0.07637\,\Ms$). The physical hydrogen-burning boundary depends on composition.
+
+We fit an intercept and scale to 18 velocities of A with the sky shape fixed. For primary semiamplitude $K_1$ and photocenter prediction $K_{\rm ph}=2.926\,\kms$, replace $f_{\rm ph}$ by $f_{\rm ph}(K_1/K_{\rm ph})^3$ to infer $m_2$. If the photocenter lies on the primary side of the barycenter, the companion fraction of total $G$ light must be
+\begin{equation}
+ \beta=\frac{m_2}{m_1+m_2}\left(1-\frac{K_{\rm ph}}{K_1}\right).
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Conditional solutions for A\label{tab:a}}
+\begin{tabular}{lrrrr}
+\toprule
+Tracer & $K_1$ & Omit one group & $m_2$ & $\beta$\\
+\midrule
+Published &6.69&4.84--7.16&0.177&0.116\\
+Full band &7.43&6.44--8.14&0.200&0.137\\
+Outside Ca &7.66&5.72--10.70&0.207&0.144\\
+Ca region &4.30&3.15--4.65&0.107&0.044\\
+\bottomrule
+\end{tabular}
+\tablecomments{Amplitudes in $\kms$, masses in solar units. Ranges show sensitivity to deleting visits grouped by one-day gaps. The light fractions are model requirements.}
+\end{table}
+
+The spectral windows in Table~\ref{tab:a} cover 846.6--869.5 nm, exclude the central 0.6 nm on either side of each triplet line, or retain only the central $\pm0.35$ nm, respectively. The re-extractions use iterative template alignment as for B. All amplitudes in Table~\ref{tab:a} exceed the nominal $3.14\,\kms$ reference for an 80 Jupiter mass body. A separate extraction using the median of unaligned training spectra as the template gives a full-band median fitted amplitude of only $2.71\,\kms$ across 16 folds, below that reference. Thus even the side of the mass boundary depends on the estimator. The large variation between windows precludes a secure dynamical classification. The near-threshold calcium omission result is especially sensitive to the adopted primary mass.
+
+\section{Independent data and prospects}
+NGTS gives a 2.956 d peak from 94,329 unflagged measurements in 1141 half-hour bins. TESS sectors 32 and 98 give 2.953 and 2.947 d. Sector 6 gives 1.479 d, consistent with a harmonic. ZTF photometry near B tracks the sector 32 modulation. Blending prevents a secure attribution. This brightness cycle differs from the 2.81 d velocity period and could reflect rotation.
+
+The recorded archive searches, including GALAH DR4, yielded no independent resolved velocity series. A public-data test would jointly fit moving spectral templates to the Gaia visits and compare the predicted light fractions with resolved colors. Injection and recovery of faint lines would quantify sensitivity. Independent high-resolution spectra separating A and B at multiple phases of both slow orbits would test the line amplitudes, systemic velocities and proposed hierarchy. Five stellar members remain unconfirmed.
+
+\section{Data availability}
+The \href{https://github.com/Aafimalek/novel-discoveries/pull/49}{analysis repository} provides the input extracts, queries, pixel-moment files, checksums and code. Run \texttt{python replay.py} in \texttt{wolf-1455} after installing the pinned requirements.
+
+\begin{acknowledgments}
+We credit ESA/Gaia/DPAC, the national institutions participating in the Gaia Multilateral Agreement, NGTS and ESO, NASA TESS via MAST, ZTF, 2MASS, IRSA, GALAH and CDS SIMBAD. OpenAI Codex conducted the search, computation and drafting under the author's direction. This exploratory study has not been peer reviewed.
+\end{acknowledgments}
+\begin{thebibliography}{}
+\bibitem[Gaia Collaboration(2016)]{gaia} Gaia Collaboration. 2016, A\&A, 595, A1, \href{https://doi.org/10.1051/0004-6361/201629272}{The Gaia mission}
+\bibitem[Gaia Collaboration(2026)]{dr4} Gaia Collaboration. 2026, \href{https://arxiv.org/abs/2612.06191}{Gaia Data Release 4: Content and properties}
+\bibitem[Gaia DPAC(2026)]{masses} Gaia DPAC. 2026, Gaia DR4 Documentation, \href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars/ssec_dm_nss_masses.html}{Sect. 25.10.4, Non-single star masses}
+\end{thebibliography}
+\end{document}

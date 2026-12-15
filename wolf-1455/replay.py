@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory() as folder:
         ["archives.py"],
         ["photometry.py"],
         ["velocity_audit.py"],
+        ["mass_test.py"],
     ]:
         subprocess.run([sys.executable, "-B", *args], check=True)
     reference, actual = [

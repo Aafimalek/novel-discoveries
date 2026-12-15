@@ -1,1 +1,11 @@
-Run `python -m pip install reportlab==5.1.3` and `python -B paper.py` from this folder with Python 3.13. The figure reads the accompanying CSV results. The paper is a research draft under CC BY 4.0. The source code is under MIT.
+# AASTeX manuscript
+
+[Read the PDF](wolf-1455.pdf) · [Edit the LaTeX source](wolf-1455.tex)
+
+Build from this directory with AASTeX 7.0.1, booktabs, TikZ and microtype. Run three times to settle the citations and references.
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error wolf-1455.tex
+```
+
+The archived build used MiKTeX 25.12, pdfTeX 4.23, SOURCE_DATE_EPOCH=1797292800 and FORCE_SOURCE_DATE=1 with an external output directory. The figure is embedded as TikZ. Its values come from the velocity comparisons in spectra.txt and velocity_audit.txt. Table 1 uses mass_test.txt. Follow the [analysis instructions](../README.md) to reproduce the underlying results. Original text and figures are under CC BY 4.0. Survey products retain their source terms.

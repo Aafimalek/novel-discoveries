@@ -1,9 +1,11 @@
 # Wolf 1455 as a candidate five-star system
 
-[Research paper (PDF)](paper/wolf-1455.pdf) | [Editable source and build instructions](paper/)
+[Research paper (PDF)](paper/wolf-1455.pdf) | [LaTeX](paper/wolf-1455.tex) | [Build instructions](paper/)
 
 **Reproducible computation · 15 December 2026**
 **System architecture and companion masses remain inconclusive.**
+
+**[Gaia mass estimates](data/nss_masses.csv) and [new amplitude test](mass_test.txt).** Gaia DR4 already treats B as a hierarchical triple. Its conditional lower mass fields are 0.125 and 0.139 solar masses for the inner and outer companions. For A the fields span 0.067–0.684 under different light assumptions. The dark-companion fit gives 0.071 solar masses, below the 80 Jupiter mass reference. If all the velocity variation traces the primary, the four estimates instead give 0.107–0.207 solar masses and require the companion to supply 4.4–14.4% of the G-band light on the primary side of the barycenter. Those light fractions are predictions to test with spectral decomposition and multiband photometry. They have not been measured. A [different template](stress.txt) gives a full-band median amplitude of 2.71 km/s across folds, below the 3.14 km/s reference. The classification depends on the extraction method. See [assumptions and archive queries](SOURCES.md#companion-masses-and-additional-spectroscopy).
 
 **[Follow-up with NGTS, ZTF, 2MASS and TESS](FOLLOWUP.md)** A roughly 2.95-day brightness cycle recurs across telescopes. A new fit using B alone favors a much larger relative redshift at the disputed Gaia visit. The archive search yielded no independent velocity series for confirmation.
 
@@ -23,7 +25,7 @@ Entries are root mean square (RMS) prediction errors in km/s across 24 visits. S
 
 ## What was already known
 
-Gaia DR4 published all three orbital periods. This study remeasures them, tests how they fit together and identifies a discrepancy between the tabulated and re-extracted velocities. The three signals do not establish priority for the proposed interpretation. The [search record](SOURCES.md) lists the names, catalogs and literature checked.
+Gaia DR4 published all three orbital periods and modeled the hierarchy in B. This study remeasures them, tests how they fit together and identifies a discrepancy between the tabulated and re-extracted velocities. The three signals do not establish priority for the proposed interpretation. The [search record](SOURCES.md) lists the names, catalogs and literature checked.
 
 | Measurement | Fit from individual observations | Gaia DR4 solution |
 |---|---:|---:|

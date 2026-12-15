@@ -1,0 +1,4 @@
+solution_id,source_id,m1,m1_lower,m1_upper,m2,m2_lower,m2_upper,fluxratio,fluxratio_lower,fluxratio_upper,combination_method,m1_ref,flag,exoplanet_candidate_hrd_proba,lowmass_candidate_hrd_proba,correlations
+4329405996008407073,3016443153609702912,0.6878275,0.67568934,0.70421094,,0.124575555,,,,,SB1_M1,FLAME_GSPPHOT,,,,
+4329405996008407073,3016443153610826240,0.6802768,0.5549674,0.71331304,,0.06699168,0.6842542,,0.0,0.87,ORBITAL_M1,IsocLum_A0map,A,0.0,0.0028241132,
+4329405996008407073,3016443153609702912,0.81858194,0.80188215,0.8348692,,0.139413,0.14508286,,0.0,,ORBITAL_M1,MultipleLower,MA,,,
