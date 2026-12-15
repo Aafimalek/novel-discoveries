@@ -1,0 +1,1 @@
+Run `python -m pip install reportlab==5.1.3` and `python -B paper.py` from this folder with Python 3.13. The figure reads the accompanying CSV results. The paper is a research draft under CC BY 4.0. The source code is under MIT.

@@ -1,5 +1,7 @@
 # Wolf 1455 as a candidate five-star system
 
+[Research paper (PDF)](paper/wolf-1455.pdf) | [Editable source and build instructions](paper/)
+
 **Reproducible computation · 15 December 2026**
 **System architecture and companion masses remain inconclusive.**
 
