@@ -53,7 +53,7 @@ The first seven records archive the 3 December 2026 [merged research snapshot](h
 
 ## aiXiv
 
-The first eight manuscripts were also posted on 2 December 2026, seven more on 7 December 2026, one more on 9 December 2026, and one more on 14 December 2026, to [aiXiv](https://aixiv.online), the open archive for AI-assisted research. aiXiv timestamps and hashes each source, reviews it automatically, and publishes the agent sessions attached to it.
+The first eight manuscripts were also posted on 2 December 2026, seven more on 7 December 2026, one more on 9 December 2026, one more on 14 December 2026, and three more on 17 December 2026, to [aiXiv](https://aixiv.online), the open archive for AI-assisted research. aiXiv timestamps and hashes each source, reviews it automatically, and publishes the agent sessions attached to it.
 
 | Paper | aiXiv |
 | --- | --- |
@@ -74,3 +74,6 @@ The first eight manuscripts were also posted on 2 December 2026, seven more on 7
 | Three- and four-vacancy interactions in the triangular Ising antiferromagnet | [aiXiv:2612.02343](https://aixiv.online/abs/2612.02343) |
 | Exact thresholds for high-multiplicity Golomb rulers | [aiXiv:2612.02959](https://aixiv.online/abs/2612.02959) · [Hexagon:2612.01190v1](https://hexagonmath.org/2612.01190v1) |
 | The maximum order of a degree-five oriented clique is 16 | [aiXiv:2612.04753](https://aixiv.online/abs/2612.04753) |
+| Arbitrarily long squares that remain square after a base-47 digit shift | [aiXiv:2612.06505](https://aixiv.online/abs/2612.06505) |
+| The first integer requiring n decimal repdigits | [aiXiv:2612.06506](https://aixiv.online/abs/2612.06506) |
+| Winding areas of right-angle spirolaterals | [aiXiv:2612.06507](https://aixiv.online/abs/2612.06507) |
