@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{17 December 2026}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{The first integer requiring $n$ decimal repdigits}
+\hypersetup{pdftitle={The first integer requiring n decimal repdigits},
+ pdfauthor={Aafi Khan Malek},pdfkeywords={repdigits, additive number theory, OEIS A336748, Lean}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Gilbert Komin's conjecture for OEIS A336748. For every
+$n\ge5$, the least integer whose shortest sum of positive decimal
+repdigits has length $n$ is $(10^{n-1}-3n-3328)/3$. The main step
+constructs a shorter sum for every smaller integer. We normalize
+a greedy expansion and then split repunits in consecutive columns
+to remove the resulting excess. A digit-sum argument excludes
+shorter sums at the threshold. Lean 4 checks both directions.
+\end{abstract}
+
+\section{The threshold}
+
+A decimal repdigit is a positive integer whose decimal digits are all
+equal. Let $r(N)$ be the least number of repdigits summing to $N$,
+allowing repetitions and taking $r(0)=0$. Since 1 is a repdigit, every
+nonnegative integer has such a representation. Falcon Shapiro's
+sequence A336748~\cite{oeis} asks for the first occurrence of each value
+of $r$. For example,
+\[
+ 2219=1111+999+99+9+1.
+\]
+Four summands suffice for every smaller integer but do not suffice for
+2219. The following theorem gives the general threshold.
+
+\begin{theorem}[Komin's conjecture~\cite{komin}]\label{main}
+For every integer $n\ge5$, put
+\[
+ B=\frac{10^{n-1}-3n-3328}{3}.
+\]
+Then $r(B)=n$, and $r(N)\le n-1$ for every integer $0\le N<B$.
+\end{theorem}
+
+Puckett~\cite{puckett} proved the obstruction $r(B)\ge n$ for $n\ge6$
+and cited the computed value at five. The remaining question was
+how to cover the entire interval below $B$. Sections~2 and~3 give a
+construction. Section~4 adapts the obstruction to include $n=5$.
+
+Write $\ell=n-1$ and let $R_j=(10^j-1)/9$. We use the identities
+\begin{equation}\label{basic}
+ R_{j+1}=10R_j+1,\qquad B=3R_\ell-\ell-1110 .
+\end{equation}
+Column $j$ collects all summands of length $j$. A coefficient $d\ge0$
+in that column represents $dR_j$ and costs $\lceil d/9\rceil$ summands,
+by grouping the units of $d$ into nines and a possible remainder.
+
+\newpage
+\section{Covering the interval below the threshold}
+
+Fix $0\le N<B$. Divide greedily by $R_\ell,R_{\ell-1},\ldots,R_1$.
+Before the division by $R_j$ the remainder is less than $R_{j+1}$.
+By~\eqref{basic} the quotient is at most ten, and a quotient of ten
+leaves zero remainder. Thus at most one column costs two summands.
+If any column is empty, or if no quotient is ten, we have used at
+most $\ell$ summands.
+
+\begin{lemma}\label{norm}
+In the only remaining case there are integers $1\le s<\ell$ and
+$1\le d_i\le9$ such that
+\begin{equation}\label{row}
+ N+s=\sum_{i=s+1}^{\ell} d_iR_i,\qquad d_\ell\in\{1,2\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+All columns are occupied, so the ten must occur at length one.
+Replace $10R_1$ by $R_2$, increasing the total by one. If the next
+coefficient has now become ten, repeat the replacement one column
+higher. After $s$ replacements the lowest $s$ columns are empty.
+Reaching column $\ell+1$ would give $N+\ell=R_{\ell+1}$, which
+contradicts $N<B$. The process therefore stops with
+$1\le s<\ell$ and all remaining coefficients between one and nine.
+Since $N+s<3R_\ell$, the top coefficient is at most two.
+\end{proof}
+
+\subsection*{Splitting the leading coefficient}
+
+The normalized sum uses $\ell-s$ terms. We must reduce its value by
+$s$ while using at most $s$ additional terms. Splitting $u$ units at
+length $j$ replaces $uR_j$ by $10uR_{j-1}$, a decrease of $u$.
+Start at the top and move down one column per step. For
+$b=d_\ell$ use the following successive amounts.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$b$ & Condition & Amounts split in descending columns\\
+\midrule
+1 & Any $s$ & $s$ copies of 1\\
+2 & $s$ even & $s/2$ copies of 2\\
+2 & $s\ge5$ odd & $(s-3)/2$ copies of 2 followed by 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row begins with $b$ and sums to $s$. There are at most
+$s\le\ell-1$ splits, so the last one takes place at length at least two.
+
+The first split frees the leading slot. If a column receives $10u$
+units and passes on a split of size $v$, its coefficient changes from
+$d$ to $d+10u-v$, taking $d=0$ in an empty column. At intermediate
+steps $u\le v\le3$, so $0\le10u-v\le9u$. At most $u$ extra terms
+suffice. In the last receiving column $v=0$, and $10u\le9(u+1)$.
+The one additional slot here is paid for by the freed leading slot.
+Thus the net cost increase is at most $s$.
+
+\paragraph{Example.}
+For $\ell=7$ and $N=2666661$, normalization gives
+$N+5=2R_7+4R_6$. Splitting first two and then three units yields
+\[
+ N+5=2R_7+4R_6,\qquad N+3=24R_6,\qquad N=21R_6+30R_5.
+\]
+The last expression costs three terms at length six and four at length
+five. The two cases missing from the table require a different move.
+
+\newpage
+\section{The two exceptional deficits}
+
+It remains to treat $b=2$ with $s=1$ or $s=3$. There must be some
+$i$ with $s<i<\ell$ and $d_i\le8$. Indeed, if all intervening
+coefficients were nine, the identity $9R_i=R_{i+1}-R_i-1$ would give
+\[
+ N=2R_\ell+\sum_{i=s+1}^{\ell-1}9R_i-s
+   =3R_\ell-R_{s+1}-(\ell-1)\ge B,
+\]
+since $R_{s+1}\le R_4=1111$. This argument includes the empty sum.
+
+\paragraph{Deficit one.}
+Increase $d_i$ by ten and decrease $d_{i+1}$ by one.
+The value decreases by one. Since $d_i+10\le18$, this costs at most
+one extra term.
+
+\paragraph{Deficit three with $i\le\ell-3$.}
+Change the coefficients at positions $i,i+1,i+2,i+3$ by
+$(10,9,9,-1)$, respectively. The change in value is
+\[
+ 10R_i+9R_{i+1}+9R_{i+2}-R_{i+3}=-3.
+\]
+The first three coefficients are now at most 18 each. The fourth
+was positive. We need at most three extra terms.
+
+\paragraph{Deficit three near the top.}
+If the smaller coefficient occurs at $\ell-2$ or $\ell-1$, use
+\[
+ 2R_\ell-3=10R_{\ell-2}+19R_{\ell-1}.
+\]
+Delete the top column and add 10 and 19 to the two preceding
+coefficients, respectively. For $\ell\ge6$ both columns were occupied.
+If the lower coefficient was at most eight, the new costs are at most
+two and four. If the upper was at most eight, they are at most three
+and three. Either way, six terms replace three. For $\ell=5$ the lower
+column was empty and the upper coefficient is at most eight, so the
+new costs are at most two and three. For $\ell=4$ there is no such $i$.
+
+\paragraph{Example.}
+Take $\ell=5$ and $N=31107$. The greedy expansion
+$2R_5+7R_4+9R_3+9R_2+10R_1$ costs six terms.
+Normalizing gives $N+3=2R_5+8R_4$. The last replacement gives
+\[
+ N=27R_4+10R_3=9999+9999+9999+999+111.
+\]
+Thus five terms suffice.
+
+We have proved $r(N)\le\ell$ throughout $0\le N<B$.
+Applying this to $B-1$ and adjoining a single 1 gives $r(B)\le\ell+1$.
+To finish Theorem~\ref{main} we must exclude a representation of $B$
+with $\ell$ or fewer terms.
+
+\newpage
+\section{The obstruction at the threshold}
+
+Suppose $B$ is a sum of at most $\ell$ repdigits. Pad the sum to
+$\ell$ slots with zeros. For each term $dR_j$ count $d$ toward $C$ and
+$d\,10^{j-1}$ toward $X$. Then $10X=9B+C$ and $C\le9\ell$.
+By~\eqref{basic}, $9\ell-C=7+10t$ for some integer $t\ge0$, giving
+\[
+ X+t=1000(3\cdot10^{\ell-4}-1),\qquad C+10t=9\ell-7=A+27.
+\]
+Here $A=2+9(\ell-4)$ is the digit sum of the target on the right
+of the first equality, a 2 followed by $\ell-4$ nines and three zeros.
+
+\paragraph{Removing a digit.}
+Reuse $X,C,t,A$ for the current state. When the last target digit
+is $m$, remove the units column from $X$ and divide the remaining
+terms by ten. Let $Z$ be their digit total and $v$ the outgoing
+carry. Then
+\[
+ C+t=Z+m+10v,\qquad A-m\le Z+v,
+\]
+since carrying cannot increase a digit sum. If $t>0$ initially,
+each of the three zeros forces a positive outgoing carry. Each such
+carry costs at least nine units of digit sum, so $C+t\ge A+27$,
+contradicting $C+10t=A+27$. Hence initially $t=0$.
+
+\paragraph{Induction.}
+With $k$ slots left, maintain $C+10t=A+27$ and $0\le9k-C\le7$.
+The latter quantity is the unused capacity. Removing terms can only
+decrease it. For $m=0$ or 9, the two column relations imply
+$t+v\le3$. As $A\equiv2\pmod9$, the unused capacity is
+$t-2$ modulo nine. This excludes $t=1$. If $t=2$, capacity is zero,
+yet $Z=A-m+9-10v$ is one or two modulo nine since $v\le1$.
+If $t=3$, capacity is one and $v=0$, yet $Z=A-m$ needs at least
+seven units of unused capacity. Thus $t=0$ and $Z+10v=A-m+27$,
+so both conditions pass to the shorter word. At the leading 2 we get
+$X+t=2$ and $C+10t=29$, impossible since $C\le X$.
+This proves Theorem~\ref{main}.\hfill\qedsymbol
+
+\paragraph{Verification.}
+In Lean 4.36.0, \texttt{Repdigits.komin}~\cite{lean} proves Theorem~\ref{main}
+for lists of positive repdigits. An independent Python replay
+computes the first eight thresholds. OpenAI Codex (GPT-6) assisted
+with the search, construction, adaptation of the obstruction,
+formalization, verification and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{oeis} F.~Shapiro, \href{https://oeis.org/A336748}{OEIS A336748},
+The On-Line Encyclopedia of Integer Sequences, 2020.
+\bibitem{komin} G.~Komin, \href{https://oeis.org/history?seq=A336748}{Formula conjectured for A336748}, 14 December 2026.
+\bibitem{puckett} N.~Puckett, \href{https://github.com/NoahPuckett-IO/Puckett_Math/blob/d20c4346e4ef78d5db5a8bab1f9e0ab94059a04c/OEIS/A336748-RepdigitSums/THEOREM_A336748_partial.md}{\emph{OEIS A336748: half of Komin's conjecture}}, 14 December 2026.
+\bibitem{lean} A.~K.~Malek, \href{https://github.com/Aafimalek/novel-discoveries/blob/c6fe3258488ef8f695ea3420c6d8ba523a141d9d/repdigit-threshold/A336748.lean}{\texttt{A336748.lean}}, Novel Discoveries, commit \texttt{c6fe325}, 2026.
+\end{thebibliography}
+\end{document}
