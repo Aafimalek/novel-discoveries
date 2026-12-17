@@ -1,0 +1,5 @@
+'Spirolateral.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spirolateral.appling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spirolateral.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+Northward ray scan verified 240 areas and coefficients.
+Orders 9, 10, 11: 209 134 280

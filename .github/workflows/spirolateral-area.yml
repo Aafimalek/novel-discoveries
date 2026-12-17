@@ -1,0 +1,31 @@
+name: Verify spirolateral winding areas
+on:
+  pull_request:
+    paths: ['spirolateral-area/**', '.github/workflows/spirolateral-area.yml']
+  push:
+    branches: [main]
+    paths: ['spirolateral-area/**', '.github/workflows/spirolateral-area.yml']
+permissions:
+  contents: read
+jobs:
+  spirolaterals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify input and output hashes
+        working-directory: spirolateral-area
+        run: sha256sum -c SHA256SUMS.txt
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: spirolateral-area
+          build: true
+          test: false
+          lint: false
+      - name: Compare the axiom audit and the independent finite replay
+        working-directory: spirolateral-area
+        run: |
+          lean -j 2 A402918.lean > "$RUNNER_TEMP/area-checks.txt"
+          python3 check.py >> "$RUNNER_TEMP/area-checks.txt"
+          cat "$RUNNER_TEMP/area-checks.txt"
+          diff -u checks.txt "$RUNNER_TEMP/area-checks.txt"
