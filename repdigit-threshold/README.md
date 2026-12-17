@@ -13,7 +13,7 @@ $$
 For example, $a(5)=2219=1111+999+99+9+1$. Every smaller nonnegative
 integer needs at most four terms, and 2219 cannot be made with four.
 
-[Lean proof](A336748.lean) · [Independent finite replay](check.py) · [Check output](checks.txt)
+[Paper (PDF)](paper/repdigit-threshold.pdf) · [LaTeX source](paper/repdigit-threshold.tex) · [Lean proof](A336748.lean) · [Independent finite replay](check.py) · [Check output](checks.txt)
 
 ## What was known
 
@@ -147,6 +147,8 @@ sha256sum -c SHA256SUMS.txt
 lean A336748.lean
 python3 check.py
 ```
+
+To rebuild the paper, run `pdflatex -no-shell-escape repdigit-threshold.tex` twice from `paper/`. The PDF was built with MiKTeX 25.12.
 
 The optional Lake build is `lake build`. The theorem `Repdigits.komin`
 uses lists of positive decimal repdigits and proves attainment, minimal
