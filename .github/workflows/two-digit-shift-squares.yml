@@ -1,4 +1,4 @@
-name: Two-digit square shifts
+name: Carry-free square shifts
 on:
   pull_request:
     paths: ['two-digit-shift-squares/**', '.github/workflows/two-digit-shift-squares.yml']
@@ -21,3 +21,10 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: two-digit-shift-squares
+      - name: Check arbitrary lengths in the base-47 family
+        working-directory: two-digit-shift-squares
+        run: |
+          lean LongShifts.lean > "$RUNNER_TEMP/long-shifts.log"
+          python3 check_long.py >> "$RUNNER_TEMP/long-shifts.log"
+          cat "$RUNNER_TEMP/long-shifts.log"
+          diff -u long-shifts.log "$RUNNER_TEMP/long-shifts.log"

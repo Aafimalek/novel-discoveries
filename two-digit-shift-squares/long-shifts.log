@@ -1,0 +1,4 @@
+'LongShifts.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongShifts.six_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongShifts.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 251 pairs, from 2 to 1002 digits in steps of four.
