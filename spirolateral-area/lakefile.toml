@@ -1,0 +1,5 @@
+name = "SpirolateralArea"
+defaultTargets = ["A402918"]
+
+[[lean_lib]]
+name = "A402918"

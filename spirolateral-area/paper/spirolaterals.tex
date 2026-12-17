@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Winding areas of right-angle spirolaterals},pdfauthor={Aafi Khan Malek}}
+\newtheorem{theorem}{Theorem}
+\definecolor{sea}{HTML}{86D5C4}
+\definecolor{sky}{HTML}{CEDFF5}
+\definecolor{ink}{HTML}{16304E}
+\newcommand{\tracewalk}[2]{\draw[ink,line width=.56pt] (0,0)
+  foreach \j in {0,...,#2} { -- ++({cos(90*\j)*(mod(\j,#1)+1)},{sin(90*\j)*(mod(\j,#1)+1)}) };
+  \fill[ink] (0,0) circle[radius=1.2pt];}
+\newcommand{\I}{\mathbf{1}}
+\title{Winding areas of right-angle spirolaterals}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+A walk takes steps of lengths $1,2,\ldots,k$ repeatedly, turning left
+through a right angle after each step. We determine the set of unit
+cells with nonzero winding number for every $4\nmid k$. It is a
+disjoint union of at most five rectangles. Counting them proves
+Brooklyn Appling's area and generating function conjectures for
+OEIS A402918. Lean 4 verifies the proof from the individual steps.
+\end{abstract}
+
+\section{The area}
+Start at the origin facing east. Stop when position, heading and step
+length reset together. For $4\nmid k$ this takes two runs through
+$1,\ldots,k$ if $k$ is even and four if $k$ is odd. Indeed, successive
+run displacements are related by a rotation through $90k$ degrees,
+so they sum to zero at the first heading reset between runs. Count
+a cell once if the winding number at its centre is nonzero, regardless of its magnitude.
+
+\begin{theorem}
+Let $k=n+\lfloor(n-1)/3\rfloor$, the $n$th positive integer not
+divisible by four. The area $a(n)$ of the order-$k$ walk is
+\[
+a(n)=\begin{cases}
+(16n^2-24n+11)/3 & n\equiv1\pmod3,\\
+(28n^2-82n+70)/9 & n\equiv2\pmod3,\\
+(16n^2-56n+48)/3 & n\equiv0\pmod3 .
+\end{cases}
+\]
+\end{theorem}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.172cm,y=0.172cm]
+ \fill[sea] (0,-4) rectangle (9,5);
+ \fill[sky] (-4,-4) rectangle (0,4) (9,-3) rectangle (13,5)
+ (1,-8) rectangle (9,-4) (0,5) rectangle (8,9);
+ \tracewalk{9}{35}
+ \node[below] at (4.5,-9) {\small $k=9,\ a(7)=209$};
+\end{tikzpicture}\hspace{.32in}
+\begin{tikzpicture}[x=0.172cm,y=0.172cm]
+ \fill[sea] (0,-4) rectangle (5,10);
+ \fill[sky] (-4,-4) rectangle (0,4) (5,2) rectangle (9,10);
+ \tracewalk{10}{19}
+ \node[below] at (2.5,-6.5) {\small $k=10,\ a(8)=134$};
+\end{tikzpicture}\hspace{.32in}
+\begin{tikzpicture}[x=0.172cm,y=0.172cm]
+ \fill[sea] (-4,2) rectangle (4,10);
+ \fill[sky] (-10,1) rectangle (-4,10) (4,2) rectangle (10,11)
+ (-4,-4) rectangle (5,2) (-5,10) rectangle (4,16);
+ \tracewalk{11}{43}
+ \node[below] at (0,-4.5) {\small $k=11,\ a(9)=280$};
+\end{tikzpicture}
+\caption{Three consecutive orders. Green marks the central rectangle
+and blue the arms. The dot is the starting vertex.}
+\end{figure}
+
+\newpage
+\section{Four steps at a time}
+Write $k=4i+r$ with $r\in\{1,2,3\}$ and set $m=2i$.
+Identify a cell with its lower left corner $(x,y)\in\mathbb Z^2$.
+Write $[l,r;b,t]$ for $[l,r)\times[b,t)$ and use $\I_B$ for an
+indicator. An eastward ray from the cell centre counts a vertical
+edge at abscissa $a$ from height $b$ to height $c$ by
+\[
+ V(a;b,c)=\I_{x<a}(\I_{y<c}-\I_{y<b}).
+\]
+Thus $V(r;b,t)-V(l;b,t)$ is the indicator of $[l,r;b,t]$.
+These signed crossings give the winding number on a closed walk.
+
+\paragraph{One run.}
+Use local coordinates with the initial direction pointing east.
+After $4i$ steps the endpoint is $(-m,-m)$. Replace this prefix by
+the two segments through $(0,-m)$ to the same endpoint. The difference
+in crossing counts is a closed-loop contribution, so it rotates with
+the local coordinate frame. Denote it by $L_i$. Then $L_0=0$ and
+\[
+ L_{i+1}-L_i =
+ \I_{[-m-2,m+1;-m,m+2]}+\I_{[-m-2,0;-m-2,-m]}.
+\]
+Indeed the next vertical edges are at $m+1$ and $-m-2$.
+Adding their contributions to $V(0;0,-m)$ and subtracting
+$V(0;0,-m-2)$ gives this difference. Each new pair of rectangles
+contains the preceding support in its union. Thus $L_i\ge0$ and
+its support is exactly
+\[
+ P_m=\{(u,v)\in[-m,m-1;-m,m]: u<0\ \text{or}\ v\ge 2-m\}.
+\]
+For $m=0$ the set is empty. Rotating cells requires a unit offset
+because the lower left corner changes. For example, for a run
+starting north, relative global cell $(u,v)$ has local coordinates
+$(v,-u-1)$.
+
+\paragraph{Closing the walk.}
+For $r=1,2$ keep the two-segment replacement and append the remaining
+steps. For $r=3$ put $d=m+2$ and replace the entire run by the path
+through $(-d,0)$ to $(-d,d)$. The difference in this case is
+\[
+ H(u,v)=L_i(u,v)+\I_{[0,m+1;-m,0]}(u,v)
+                   +\I_{[-d,m+1;0,d]}(u,v).
+\]
+This follows by adding $V(m+1;-m,d)-V(-d;0,d)$ to the old
+replacement's count. Summing the vertical edges of the replacement
+paths gives the last column below.
+\begin{center}\small
+\begin{tabular}{cll}
+\toprule
+$r$ & Run starts in global coordinates & Combined contribution\\
+\midrule
+1 & $(0,0),(m+1,-m),(2m+1,1),(m,m+1)$ & $+\I_{[0,2m+1;-m,m+1]}$\\
+2 & $(0,0),(m+1,m+2)$ & $+\I_{[0,m+1;-m,2m+2]}$\\
+3 & $(0,0),(-d,d),(0,2d),(d,d)$ & $-\I_{[-d,d;0,2d]}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Add one rotated copy of $L_i$ for each start in the first two rows,
+or one copy of $H$ for each start in the third.
+
+\newpage
+\section{Counting the support}
+For $r=1,2$ the central rectangle in the table is covered. Outside
+it each copy of $P_m$ contributes a rectangular arm. For instance,
+the first copy contributes exactly $[-m,0;-m,m]$ in both cases.
+Rotating gives four arms for $r=1$ and two for $r=2$.
+
+For $r=3$ the minus sign matters. By quarter-turn symmetry about
+$(0,d)$ it suffices to consider $x\ge0$, $y<d$. The copies at
+$(-d,d)$ and $(0,2d)$ vanish there. The last copy has local coordinates
+$(y-d,d-1-x)$. Its second added rectangle cancels the negative
+central term exactly on this quadrant, and its first added rectangle
+vanishes. Its remaining $L_i$ is positive just when $y\ge2$ and
+$x<2m+2$. The first copy is positive just when $x<m+1$ and $y\ge-m$.
+Their union in this quadrant therefore consists of
+\[
+ [0,m+1;-m,2]\ \cup\ [0,2m+2;2,d].
+\]
+Rotating and grouping the inner pieces produces the square
+$[-m,m;2,2m+2]$ and four disjoint arms, one of which is
+$[-m,m+1;-m,2]$. This also covers $m=0$, when the square is empty.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$r$ & Central area & Total arm area & $a(3i+r)$\\
+\midrule
+1 & $(2m+1)^2$ & $4m(2m)$ & $12m^2+4m+1$\\
+2 & $(m+1)(3m+2)$ & $2m(2m)$ & $7m^2+5m+2$\\
+3 & $4m^2$ & $4(m+2)(2m+1)$ & $12m^2+20m+8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution of $m=2i$ and $n=3i+r$ proves the theorem.
+The third difference at stride three vanishes from index ten onward.
+Taking $a(j)=0$ for $j\le0$ and evaluating the first nine coefficients
+gives the second conjecture of~\cite{oeis},
+\[
+\sum_{n\ge1}a(n)z^n =
+\frac{z+2z^2+8z^3+54z^4+34z^5+72z^6+41z^7+20z^8+16z^9}{(1-z^3)^3}.
+\]
+
+\paragraph{Verification and credits.}
+In \texttt{A402918.lean}, the theorems \texttt{appling} and
+\texttt{generating} verify the area and the coefficient identity,
+respectively, using Lean 4.36.0.
+The formal proof checks all four quadrants directly. A separate
+Python scan uses northward rays for the first 240 indices.
+OpenAI Codex (GPT-6) performed the literature search, derived the
+proof, implemented the checks and drafted this note at the author's
+direction. This preprint makes no claim of priority.
+
+\begin{thebibliography}{1}
+\bibitem{oeis} B. Appling, OEIS A402918, 29 November 2026.
+\url{https://oeis.org/A402918}, accessed 17 December 2026.
+\end{thebibliography}
+\end{document}
