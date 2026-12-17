@@ -1,0 +1,31 @@
+name: Verify Komin's repdigit conjecture
+on:
+  pull_request:
+    paths: ['repdigit-threshold/**', '.github/workflows/repdigit-threshold.yml']
+  push:
+    branches: [main]
+    paths: ['repdigit-threshold/**', '.github/workflows/repdigit-threshold.yml']
+permissions:
+  contents: read
+jobs:
+  repdigits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify input and output hashes
+        working-directory: repdigit-threshold
+        run: sha256sum -c SHA256SUMS.txt
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: repdigit-threshold
+          build: true
+          test: false
+          lint: false
+      - name: Compare the axiom audit and the independent finite replay
+        working-directory: repdigit-threshold
+        run: |
+          lean A336748.lean > "$RUNNER_TEMP/repdigit-checks.txt"
+          python3 check.py >> "$RUNNER_TEMP/repdigit-checks.txt"
+          cat "$RUNNER_TEMP/repdigit-checks.txt"
+          diff -u checks.txt "$RUNNER_TEMP/repdigit-checks.txt"

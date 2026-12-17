@@ -1,0 +1,5 @@
+name = "RepdigitThreshold"
+defaultTargets = ["A336748"]
+
+[[lean_lib]]
+name = "A336748"
