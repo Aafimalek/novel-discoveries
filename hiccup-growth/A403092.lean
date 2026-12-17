@@ -460,10 +460,10 @@ theorem longest_spec (n l : Nat) :
           unfold longest at *
           rw [step,tick] at le ⊢
           by_cases f : skip (st n).tape = true
-          · rw [if_pos f] at le ⊢
+          · rw [ite_eq_left f] at le ⊢
             change l ≤ max (max (st n).past (st n).live) 0 at le
             omega
-          · rw [if_neg f] at le ⊢
+          · rw [ite_eq_right f] at le ⊢
             change l ≤ max (st n).past ((st n).live + 1) at le
             change l ≤ (st n).live + 1
             omega
@@ -476,7 +476,6 @@ theorem longest_spec (n l : Nat) :
     have t := (mono b).2
     unfold longest at *
     omega
-
 
 theorem cubeFloor (x : Nat) : ∃ t : Nat, t^3 ≤ x ∧ x < (t+1)^3 := by
   induction x with
