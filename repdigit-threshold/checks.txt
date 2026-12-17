@@ -1,0 +1,11 @@
+'Repdigits.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repdigits.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repdigits.komin' depends on axioms: [propext, Classical.choice, Quot.sound]
+a(1) = 1
+a(2) = 10
+a(3) = 21
+a(4) = 320
+a(5) = 2219
+a(6) = 32218
+a(7) = 332217
+a(8) = 3332216
