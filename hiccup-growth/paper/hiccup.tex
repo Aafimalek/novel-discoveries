@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two growth laws for the hiccup sequence A403092},pdfauthor={Aafi Khan Malek}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\definecolor{ink}{HTML}{183550}
+\definecolor{sea}{HTML}{A3DED1}
+\definecolor{sky}{HTML}{DDEAF7}
+\definecolor{sand}{HTML}{FFCC93}
+\newcommand{\blockrow}[3]{%
+  \node[anchor=east,ink] at (-1,#1) {$#2$};
+  \foreach \w/\c [remember=\edge as \prev (initially 0)] in {#3}{
+    \pgfmathsetmacro{\edge}{\prev+\w}
+    \filldraw[fill=\c,draw=white,line width=1pt] (\prev,#1-.38) rectangle (\edge,#1+.38);
+    \node[ink] at ({(\prev+\edge)/2},#1) {\w};
+  }}
+\title{Two growth laws for the hiccup sequence A403092}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+Cloitre's self-referential sequence takes steps of one or two. Its excess
+over the index grows as $(12n)^{2/3}/4$ with error $O(n^{1/3})$.
+The longest run of unit gaps grows as $(12n)^{1/3}$ with bounded error.
+We prove both empirical growth laws in OEIS A403092 by describing
+the missing integers in successive rows. A two-parameter recurrence
+controls the rows, even when two blocks merge. Lean 4 verifies explicit
+integer bounds for all $n\ge94$.
+\end{abstract}
+
+\section{Two questions about the same gaps}
+Let $a(1)=3$. To compute $a(m)$ for $m\ge2$, let $S$ be the set of
+terms already generated. Test $m$ if $m-5\in S$, and test $m-2$ otherwise.
+Add one to the preceding term if the tested integer belongs to $S$,
+and two if it does not. The first terms are
+\[
+3,\ 5,\ 7,\ 9,\ 10,\ 12,\ 13,\ 15,\ 16,\ 17,\ 18,\ 19,\ 21,\ 23,\ 24,\ldots
+\]
+Write $D(n)=a(n)-n$ and let $M(n)$ be the longest run of ones in
+$a(i+1)-a(i)$ for $1\le i\le n$. Thus $D(n)-2$ counts the twos
+among the first $n-1$ gaps, while $M(n)$ measures how far apart
+successive twos can be, including runs at either end.
+
+\begin{theorem}\label{main}
+For $n\ge94$ put $t=\lfloor\sqrt[3]{12n}\rfloor$. Then
+\[
+t^2-52t-4\ \le\ 4D(n)\ \le\ (t+17)^2,\qquad
+t-18\ \le\ M(n)\ \le\ t+15.
+\]
+In particular,
+\[
+D(n)=\tfrac14(12n)^{2/3}+O(n^{1/3}),\qquad
+M(n)=(12n)^{1/3}+O(1).
+\]
+\end{theorem}
+
+The OEIS entry records the two exponents empirically through $10^7$
+\cite{oeis}. Cloitre, Fokkink, Joshi and Rust describe shrinking and merging
+blocks, state unboundedness and announce a non-morphicity result
+\cite[Example 20]{hic}. We quantify the growth. We make no claim
+about morphicity.
+
+\newpage
+\section{Reading a row of missing integers}
+After $j$ gaps, record the membership of each integer from $j-3$
+through $a(j+1)-1$ in a queue, writing $0$ for present and $1$ for
+missing. Initially the queue is $1^6$. For the next term $m=j+2$,
+the cell at offset zero represents $m-5$. If it is $0$, read offset
+five, otherwise read offset three. Delete the first cell. Append $0$
+for a unit gap and $01$ for a double gap. The appended zero records
+the old endpoint. This proves the queue description by induction.
+The length never decreases and always equals $D(j+1)+4$.
+
+Write $G_b=0^{b-1}1$ and let $P=001$. To scan a block of length $b$,
+start with $P G_b W$, where $W$ starts with two zeros. After $b$
+steps the result is $P W E_b$. The marker reappears because $G_b$
+ends in $001$. The table follows by reading the indicated offsets.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$b$ & gaps taken in order & appended word $E_b$\\
+\midrule
+$b\ge6$ & $1^{b-3}\,2\,1^2$ & $G_{b-1}\,00$\\
+$5$ & $1^5$ & $00000$\\
+$4$ & $1\,2\,1^2$ & $G_3\,00$\\
+$3$ & $2\,1\,2$ & $G_2G_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $b\ge6$ the first three steps read zeros. Each of the next
+$b-6$ steps sees six leading zeros. The remaining three steps read
+$1,0,0$, where the last two zeros come from $W$. Since each next
+block starts with two zeros, scans compose.
+
+Define the following words for $r\ge0$,
+\[
+\begin{aligned}
+T_0&=G_{10}G_4G_3,& T_1&=G_{11}G_5G_4G_3,\\
+T_{r+2}&=G_{r+12}T_r,& R(k,r)&=G_kT_r.
+\end{aligned}
+\]
+A row starts when the queue is $P R(k,r)$ and the preceding gap was
+two. Write $L=|R(k,r)|$. The first row we use starts at $j=94$,
+with $(k,r)=(11,0)$ and record $M(94)=10$, by direct iteration.
+
+\begin{center}
+\begin{tikzpicture}[x=.161cm,y=.58cm,font=\small]
+\blockrow{3}{j=237}{7/sand,14/sea,12/sky,10/sky,4/sky,3/sky}
+\blockrow{2}{287}{6/sand,15/sea,13/sky,11/sky,5/sky,4/sky,3/sky}
+\blockrow{1}{344}{5/sand,16/sea,14/sky,12/sky,10/sky,4/sky,3/sky}
+\blockrow{0}{408}{20/sand,15/sea,13/sky,11/sky,5/sky,4/sky,3/sky}
+\end{tikzpicture}
+
+\small Figure 1. Each width is a distance between missing integers.
+At $j=344$ the first block produces five zeros. These join the
+output of the second block to give length $20$ in the next row.
+\end{center}
+\newpage
+\section{The row transition and its duration}
+\begin{lemma}\label{transition}
+For each row reached from the seed, the next starts at $j+L$ with
+\[
+(k',r')=\begin{cases}
+(k-1,r+1)& k\ge6,\\
+(r+14,r-1)& k=5.
+\end{cases}
+\]
+Every such row satisfies
+\begin{align}
+5\le k\le r+15,\qquad k+r&\ge11,\label{invar}\\
+r+8\le M(j)&\le r+14,\label{rec}
+\end{align}
+with $M(j)\le r+13$ when $k=5$.
+\end{lemma}
+
+\begin{proof}
+Write $T_r=00B_r$. Scanning $T_r$ appends $B_{r+1}$
+and ends with a double gap. If the incoming run has length $u$
+and the previous record is $h$, the final record is $\max(h,u+r+7)$.
+For $r=0,1$ multiply the table entries in order. The emitted words
+are $G_9G_5G_4G_3$ and $G_{10}G_{10}G_4G_3$, respectively.
+For $r+2$, the leading block appends $G_{r+11}00$ and leaves a run
+of length two. The rest appends $B_{r+1}$ by induction. Its contribution
+$2+r+7$ cannot exceed $u+r+9$ from the leading block.
+
+In the full row, the first block supplies the two lookahead zeros
+needed at the far end. For $k\ge6$ the emitted word is
+$G_{k-1}00B_{r+1}=R(k-1,r+1)$. For $k=5$, (\ref{invar}) gives
+$r\ge6$, and $0^5B_{r+1}=G_{r+14}T_{r-1}$. The new record is
+\[
+h'=\begin{cases}
+\max(h,k-3,r+9)& k\ge6,\\
+\max(h,r+12)& k=5.
+\end{cases}
+\]
+Substitution preserves (\ref{invar}) and (\ref{rec}). In particular
+when $k=6$ the old upper bound $r+14$ equals $r'+13$.
+At a merge the stronger bound $r+13$ equals $r'+14$.
+All bounds hold at the seed.
+\end{proof}
+
+The length follows from the recursion for $T_r$, by induction in steps
+of two,
+\begin{equation}\label{len}
+4L=r^2+22r+68+(r\bmod 2)+4k.
+\end{equation}
+In particular $D(j+1)=L-1$. To estimate elapsed time we use
+\[
+U(r,k)=r^3+60r^2+12rk+500r+100k+2000.
+\]
+The mixed term allows the bound to advance even at a merge, where
+$r$ drops by one and the first block becomes long again.
+
+\newpage
+\section{From rows to arbitrary indices}
+\begin{lemma}
+At every row start,
+\[
+r^3\le12j\le U(r,k)\le(r+25)^3.
+\]
+\end{lemma}
+\begin{proof}
+The outer upper estimate follows from $k\le r+15$. The two inner
+inequalities hold at $j=94$. To propagate the lower one, observe
+that $r'^3-r^3\le3r^2+3r+1\le12L$ by (\ref{len}).
+For the upper one expand $U(r',k')-U(r,k)$. When $k\ge6$ this gives
+\[
+3r^2+111r+12k+449 \ \ge\ 3r^2+66r+12k+207\ \ge\ 12L.
+\]
+At a merge put $s=r-1$. The difference becomes
+\[
+9s^2+97s+379\ \ge\ 3s^2+72s+336\ \ge\ 12L.
+\]
+Thus the estimates persist at $j+L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Choose the row with $j\le n<j+L$. Such intervals cover all $n\ge94$
+because their positive integer lengths leave no gaps. The lemma at
+both ends and $r'\le r+1$ give $r^3\le12n\le(r+26)^3$.
+At a row start (\ref{len}) gives $r^2\le4D(j+1)\le(r+16)^2$.
+Both $D$ and $M$ are nondecreasing. Applying the endpoint estimates
+also at the next row yields
+\[
+r^2\le4D(n+1)\le(r+17)^2,\qquad r+8\le M(n)\le r+15.
+\]
+Now $r\le t\le r+26$, so $t^2-r^2\le52t$. Since $D(n+1)-D(n)$
+is zero or one, the asserted bounds follow. Replacing $t$ by
+$(12n)^{1/3}+O(1)$ proves both asymptotic formulas.
+\end{proof}
+
+\paragraph{Verification and credit.}
+In \texttt{A403092.lean}, the theorems \texttt{recurrence} and
+\texttt{longest\_spec} identify the sequence and record.
+Theorems \texttt{growth} and \texttt{estimates} prove the integer bounds.
+The final conversion to big-O notation is written above.
+At Aafi Khan Malek's direction, OpenAI Codex (GPT-6) searched the
+literature, derived the proof, wrote and ran the Lean and Python checks,
+and drafted this paper. The note is licensed under CC BY 4.0.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{oeis} B. Cloitre, \href{https://oeis.org/A403092}{OEIS A403092},
+formula section, revision 10, 11 December 2026.
+\bibitem{hic} B. Cloitre, R. Fokkink, G. Joshi and D. Rust,
+\emph{On hiccup sequences with more than two gaps},
+\href{https://arxiv.org/abs/2612.07657v2}{arXiv:2612.07657v2} (2026), p.~29.
+\end{thebibliography}
+\endgroup
+\end{document}

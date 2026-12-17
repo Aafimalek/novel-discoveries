@@ -1,0 +1,31 @@
+name: Verify A403092 growth estimates
+on:
+  pull_request:
+    paths: ['hiccup-growth/**', '.github/workflows/hiccup-growth.yml']
+  push:
+    branches: [main]
+    paths: ['hiccup-growth/**', '.github/workflows/hiccup-growth.yml']
+permissions:
+  contents: read
+jobs:
+  hiccup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify input and output hashes
+        working-directory: hiccup-growth
+        run: sha256sum -c SHA256SUMS.txt
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: hiccup-growth
+          build: true
+          test: false
+          lint: false
+      - name: Compare the axiom audit and the independent finite replay
+        working-directory: hiccup-growth
+        run: |
+          lean -j 2 A403092.lean > "$RUNNER_TEMP/hiccup-checks.txt"
+          python3 check.py >> "$RUNNER_TEMP/hiccup-checks.txt"
+          cat "$RUNNER_TEMP/hiccup-checks.txt"
+          diff -u checks.txt "$RUNNER_TEMP/hiccup-checks.txt"
