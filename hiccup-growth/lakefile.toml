@@ -1,0 +1,5 @@
+name = "HiccupGrowth"
+defaultTargets = ["A403092"]
+
+[[lean_lib]]
+name = "A403092"

@@ -1,0 +1,10 @@
+'Hiccup.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiccup.longest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiccup.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiccup.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+n=94 excess=26 longest=10 floor_cuberoot=10
+n=1000 excess=123 longest=20 floor_cuberoot=22
+n=10000 excess=585 longest=46 floor_cuberoot=49
+n=100000 excess=2771 longest=103 floor_cuberoot=106
+n=1000000 excess=12999 longest=228 floor_cuberoot=228
+Checked 226 row starts including 5 merges.
