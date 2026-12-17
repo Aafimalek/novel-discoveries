@@ -2,7 +2,11 @@
 
 ## Arbitrarily long pairs in base 47
 
+[Paper (PDF)](paper/long-shifts.pdf) · [LaTeX source](paper/long-shifts.tex)
+
 **Kernel-checked.** Every length $4k+2$ for $k \ge 0$ occurs in base 47. For example, raising each base-47 digit of $23699^2$ by one gives $28213^2$. This result concerns all solutions allowed by [OEIS A402459](https://oeis.org/A402459), whose sequence values record only the smallest square in each base. [Proof and prior work](long-shifts.md) · [Lean source](LongShifts.lean)
+
+To rebuild the paper, run `pdflatex -no-shell-escape long-shifts.tex` twice from `paper/`. The PDF was built with MiKTeX 25.12.
 
 From this folder run `lean LongShifts.lean` with the pinned Lean 4.36.0 standard library. The axiom reports for `LongShifts.family`, `LongShifts.six_digits` and `LongShifts.unbounded` list only `propext`, `Classical.choice` and `Quot.sound`. Run `python check_long.py` for a separate digit-by-digit check with Python 3.13.17. The deterministic replay uses no external inputs or random seed. Its expected output is
 

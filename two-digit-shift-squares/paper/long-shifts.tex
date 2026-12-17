@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\author{Aafi Khan Malek\\\small Independent researcher}
+\date{17 December 2026}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Arbitrarily long squares that remain square\\after a base-47 digit shift}
+\hypersetup{pdftitle={Arbitrarily long squares that remain square after a base-47 digit shift},
+ pdfauthor={Aafi Khan Malek},pdfkeywords={repunit, digit shift, OEIS A402459, Lean}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $k\ge0$ we construct two squares of length $4k+2$ in base 47
+such that each digit of the second exceeds the corresponding digit of
+the first by one. Factoring a repunit gives the two roots. To exclude
+carries at every position, we scale the first square and use a modulus
+for which all positive powers of 47 take just two residues.
+\end{abstract}
+
+\section{A fixed base and unbounded lengths}
+
+In base 47, increasing each digit of $23699^2$ by one gives $28213^2$.
+Writing the most significant digit first, we have
+\[
+\begin{aligned}
+23699^2 &= 561642601 = (2,21,4,28,45,27)_{47},\\
+28213^2 &= 795973369 = (3,22,5,29,46,28)_{47}.
+\end{aligned}
+\]
+Neupane's sequence A402459~\cite{oeis} records the least qualifying
+square in each base. An accompanying observation suggests a five-digit
+bound in bases 4 through 200. The example rules out that bound for
+arbitrary solutions. The least square in each base is a different question.
+Earlier work~\cite{short} classified the bases admitting two-digit pairs.
+Here we fix the base and vary the length.
+
+\begin{theorem}\label{thm}
+Let $k$ be a nonnegative integer, $m=2k+1$ and $q=47^m$. Then
+\[
+ x=\frac{21q+25}{92},\qquad y=\frac{25q+21}{92}
+\]
+are integers. Both $x^2$ and $y^2$ have exactly $2m$ digits in base 47,
+and increasing each digit of $x^2$ by one without carrying gives $y^2$.
+\end{theorem}
+
+\paragraph{Construction.}
+The desired increment is the repunit of length $2m$. Factor it as
+\[
+ 1+47+\cdots+47^{2m-1}=\frac{q^2-1}{46}
+ =\frac{q-1}{23}\cdot\frac{q+1}{2}.
+\]
+Taking these factors as $y-x$ and $y+x$, respectively, gives the
+stated formulas. Since $47^2\equiv1\pmod{92}$, we have
+$q\equiv47\pmod{92}$ and both numerators are divisible by 92.
+Also $q/5<x<y<q$. As $25<47$, both squares lie strictly between
+$47^{2m-1}$ and $47^{2m}$. It remains to rule out the digit 46 in $x^2$.
+
+\newpage
+\section{Detecting a carry with two residues}
+
+Number the positions from the right, starting at zero. We scale the
+square by $D=92^2=8464$ to remove its denominator. The modulus
+$M=47\cdot368=17296$ satisfies two useful relations,
+\[
+ 47D=23M,\qquad 47^3-47=6M.
+\]
+The first converts a forbidden digit into an interval of residues.
+The second makes the residue calculation independent of the length.
+
+\begin{lemma}\label{test}
+Let $z$ be a nonnegative integer. If the digit of $z$ at position $j$
+is 46, then the least nonnegative residue of
+$\lfloor Dz/47^j\rfloor$ modulo $M$ is at least $8832$.
+\end{lemma}
+\begin{proof}
+Write $\lfloor z/47^j\rfloor=47a+46$. Multiplying the defining
+inequalities by $D$ gives
+\[
+ 47D(a+1)-D\ \le\ \left\lfloor Dz/47^j\right\rfloor\ <\ 47D(a+1).
+\]
+The upper endpoint is a multiple of $M$ and $D<M$. The least possible
+residue in this interval is $M-D=8832$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm}]
+We have $Dx^2=441q^2+1050q+625$. Write
+$\lfloor Dx^2/47^j\rfloor=P+t$ using the following two divisions.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Position & $P$ & $P\bmod M$ & $t$\\
+\midrule
+$0\le j<m$ & $(441q+1050)47^{m-j}$ & $3055,5217$
+ & $\lfloor625/47^j\rfloor$\\
+$m\le j<2m$ & $441\cdot47^{2m-j}$ & $3431,5593$
+ & $\lfloor(1050q+625)/47^j\rfloor$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each exponent of 47 in the column for $P$ is positive. Modulo $M$, odd
+powers reduce to 47 and positive even powers to 2209. Substituting these
+two values and $q\equiv47\pmod M$ gives the displayed residues.
+In the first row $0\le t\le625$. In the second row $47^j\ge q$, so
+$0\le t\le1675$. Thus the residue of $P+t$ is at most
+$5593+1675=7268<8832$. Lemma~\ref{test} excludes 46 at every position.
+Adding the repunit now gives the claimed digit shift.
+\end{proof}
+
+\paragraph{Verification.}
+Lean 4.36.0 checks Theorem~\ref{thm} as \texttt{LongShifts.family},
+including both length bounds and every digit equality~\cite{lean}.
+A separate Python replay checks 251 pairs through length 1002.
+OpenAI Codex (GPT-6) assisted with the search, construction, proof,
+formalization, checks and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{oeis} H.~Neupane, \href{https://oeis.org/A402459}{OEIS A402459},
+The On-Line Encyclopedia of Integer Sequences, 2026.
+\bibitem{short} A.~K.~Malek, \emph{Two-digit squares that remain square after a digit shift},
+2026. \href{https://doi.org/10.5281/zenodo.24917401}{doi:10.5281/zenodo.24917401}.
+\bibitem{lean} A.~K.~Malek, \href{https://github.com/Aafimalek/novel-discoveries/blob/aa53ee10a77bb00ddd610ac9bbd82def7c3777c6/two-digit-shift-squares/LongShifts.lean}{\texttt{LongShifts.lean}},
+Novel Discoveries, commit \texttt{aa53ee1}, 2026.
+\end{thebibliography}
+\end{document}
